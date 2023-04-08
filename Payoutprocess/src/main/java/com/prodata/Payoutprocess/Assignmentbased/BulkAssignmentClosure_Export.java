@@ -37,6 +37,9 @@ public class BulkAssignmentClosure_Export implements ExportProcessor {
 	@Autowired
 	SruExportService assignmentbasedservice;
 
+	/**
+	 * API to export
+	 */
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException {
