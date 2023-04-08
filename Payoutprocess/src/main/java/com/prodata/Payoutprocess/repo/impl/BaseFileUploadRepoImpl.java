@@ -1,0 +1,182 @@
+package com.prodata.Payoutprocess.repo.impl;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.model.BaseFileStatus;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
+
+@Service
+public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
+
+	@Autowired
+	NamedParameterJdbcTemplate jdbcTemplate;
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
+	@Override
+	public String insertbasicd_file(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertemp_file(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertonersdata(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayout_file(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayinpayout_fileR1(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayinpayout_fileR2(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR1(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR2(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR3(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR4(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR5(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertAnnuityFile(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public List<String> fetchFileName() {
+
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where flag='Y'",
+				String.class);
+
+	}
+
+	@Override
+	public List<UserModel> fetchEmpId() {
+
+		List<UserModel> li = jdbctemplate.query(
+				"select username from [payout].[dbo].[tbl_user]  where processName = 'Sampling' order by username asc",
+				new UserDataRowMapper());
+		return li;
+	}
+
+	private static class UserDataRowMapper implements RowMapper<UserModel> {
+		@Override
+		public UserModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			UserModel user = new UserModel();
+			user.setUsername(rs.getString("username"));
+			return user;
+		}
+	}
+
+	@Override
+	public List<BaseFileStatus> getReport(String startDate, String endDate, String empList) {
+
+		double countpartialok = jdbctemplate.queryForObject(
+				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark = 'Partial OK'",
+				Integer.class, startDate, endDate, empList);
+		double i = 4;
+		double newcount = countpartialok / i;
+
+		double countneedtobecheck = jdbctemplate.queryForObject(
+				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark='Need To Be Check'",
+				Integer.class, startDate, endDate, empList);
+
+		double addtotalcount = countneedtobecheck + newcount;
+
+		return jdbctemplate.query(
+				"select distinct (select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark='Partial OK') as partialDone,(select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark='Need To Be Check') as needToBeCheckDone,(select distinct process_Name from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=?) as username,"
+						+ addtotalcount + " from [payout].[dbo].[payoutfile]",
+				new reportRowMapper(), startDate, endDate, empList, startDate, endDate, empList, startDate, endDate,
+				empList);
+
+	}
+
+	private static class reportRowMapper implements RowMapper<BaseFileStatus> {
+		@Override
+		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
+			BaseFileStatus baseFileStatus = new BaseFileStatus();
+			baseFileStatus.setPartialOkDone(rs.getString(1));
+			baseFileStatus.setNeedToBeCheckDone(rs.getString(2));
+			baseFileStatus.setUserName(rs.getString(3));
+			baseFileStatus.setTotal(rs.getString(4));
+			return baseFileStatus;
+		}
+	}
+
+	@Override
+	public List<BaseFileStatus> marqueCount() {
+
+		List<BaseFileStatus> li = jdbctemplate.query(
+				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Ok') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found') as oneRsNotFound",
+				new MarqueRowMapper());
+		return li;
+	}
+
+	private static class MarqueRowMapper implements RowMapper<BaseFileStatus> {
+		@Override
+		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
+			BaseFileStatus marque = new BaseFileStatus();
+			marque.setPartialOk(rs.getString("partialOk"));
+			marque.setNeedToBeCheck(rs.getString("needToBeCheck"));
+			marque.setOkToProcess(rs.getString("okToProcess"));
+			marque.setOneRsNotFound(rs.getString("oneRsNotFound"));
+			return marque;
+		}
+	}
+
+}

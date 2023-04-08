@@ -1,0 +1,360 @@
+package com.prodata.Payoutprocess.model;
+
+public class BaseFile {
+
+	String customername, clientid, policyno, assignedid, assignedname, rsoneaccnumber, onersname, ifsccode, srno,
+			remarks, applicationno, accountnumber, Vaccountnumber, micrcode, mergeifsc, bankname, nmcode, branchname,
+			onersaccno, onersifsc, reason, discripancytag, adddiscr, remarkby, remarkdate, bankStatus, bankRemarks,
+			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username;
+
+	public BaseFile() {
+
+	}
+
+	public BaseFile(String customername, String clientid, String policyno, String assignedid, String assignedname,
+			String rsoneaccnumber, String onersname, String ifsccode, String srno, String remarks, String applicationno,
+			String accountnumber, String vaccountnumber, String micrcode, String mergeifsc, String bankname,
+			String nmcode, String branchname, String onersaccno, String onersifsc, String reason, String discripancytag,
+			String adddiscr, String remarkby, String remarkdate, String bankStatus, String bankRemarks, String kycName,
+			String bankProofName, String checkName, String deuDate, String type, String mainPaymentMode) {
+		super();
+		this.customername = customername;
+		this.clientid = clientid;
+		this.policyno = policyno;
+		this.assignedid = assignedid;
+		this.assignedname = assignedname;
+		this.rsoneaccnumber = rsoneaccnumber;
+		this.onersname = onersname;
+		this.ifsccode = ifsccode;
+		this.srno = srno;
+		this.remarks = remarks;
+		this.applicationno = applicationno;
+		this.accountnumber = accountnumber;
+		Vaccountnumber = vaccountnumber;
+		this.micrcode = micrcode;
+		this.mergeifsc = mergeifsc;
+		this.bankname = bankname;
+		this.nmcode = nmcode;
+		this.branchname = branchname;
+		this.onersaccno = onersaccno;
+		this.onersifsc = onersifsc;
+		this.reason = reason;
+		this.discripancytag = discripancytag;
+		this.adddiscr = adddiscr;
+		this.remarkby = remarkby;
+		this.remarkdate = remarkdate;
+		this.bankStatus = bankStatus;
+		this.bankRemarks = bankRemarks;
+		this.kycName = kycName;
+		this.bankProofName = bankProofName;
+		this.checkName = checkName;
+		this.deuDate = deuDate;
+		this.type = type;
+		this.mainPaymentMode = mainPaymentMode;
+	}
+
+	public String getUsername() {
+		return Username;
+	}
+
+	public void setUsername(String username) {
+		Username = username;
+	}
+
+	public String getCustomername() {
+		return customername;
+	}
+
+	public void setCustomername(String customername) {
+		this.customername = customername;
+	}
+
+	public String getClientid() {
+		return clientid;
+	}
+
+	public void setClientid(String clientid) {
+		this.clientid = clientid;
+	}
+
+	public String getPolicyno() {
+		return policyno;
+	}
+
+	public void setPolicyno(String policyno) {
+		this.policyno = policyno;
+	}
+
+	public String getAssignedid() {
+		return assignedid;
+	}
+
+	public void setAssignedid(String assignedid) {
+		this.assignedid = assignedid;
+	}
+
+	public String getAssignedname() {
+		return assignedname;
+	}
+
+	public void setAssignedname(String assignedname) {
+		this.assignedname = assignedname;
+	}
+
+	public String getRsoneaccnumber() {
+		return rsoneaccnumber;
+	}
+
+	public void setRsoneaccnumber(String rsoneaccnumber) {
+		this.rsoneaccnumber = rsoneaccnumber;
+	}
+
+	public String getOnersname() {
+		return onersname;
+	}
+
+	public void setOnersname(String onersname) {
+		this.onersname = onersname;
+	}
+
+	public String getIfsccode() {
+		return ifsccode;
+	}
+
+	public void setIfsccode(String ifsccode) {
+		this.ifsccode = ifsccode;
+	}
+
+	public String getSrno() {
+		return srno;
+	}
+
+	public void setSrno(String srno) {
+		this.srno = srno;
+	}
+
+	public String getRemarks() {
+		return remarks;
+	}
+
+	public void setRemarks(String remarks) {
+		this.remarks = remarks;
+	}
+
+	public String getApplicationno() {
+		return applicationno;
+	}
+
+	public void setApplicationno(String applicationno) {
+		this.applicationno = applicationno;
+	}
+
+	public String getAccountnumber() {
+		return accountnumber;
+	}
+
+	public void setAccountnumber(String accountnumber) {
+		this.accountnumber = accountnumber;
+	}
+
+	public String getVaccountnumber() {
+		return Vaccountnumber;
+	}
+
+	public void setVaccountnumber(String vaccountnumber) {
+		Vaccountnumber = vaccountnumber;
+	}
+
+	public String getMicrcode() {
+		return micrcode;
+	}
+
+	public void setMicrcode(String micrcode) {
+		this.micrcode = micrcode;
+	}
+
+	public String getMergeifsc() {
+		return mergeifsc;
+	}
+
+	public void setMergeifsc(String mergeifsc) {
+		this.mergeifsc = mergeifsc;
+	}
+
+	public String getBankname() {
+		return bankname;
+	}
+
+	public void setBankname(String bankname) {
+		this.bankname = bankname;
+	}
+
+	public String getNmcode() {
+		return nmcode;
+	}
+
+	public void setNmcode(String nmcode) {
+		this.nmcode = nmcode;
+	}
+
+	public String getBranchname() {
+		return branchname;
+	}
+
+	public void setBranchname(String branchname) {
+		this.branchname = branchname;
+	}
+
+	public String getOnersaccno() {
+		return onersaccno;
+	}
+
+	public void setOnersaccno(String onersaccno) {
+		this.onersaccno = onersaccno;
+	}
+
+	public String getOnersifsc() {
+		return onersifsc;
+	}
+
+	public void setOnersifsc(String onersifsc) {
+		this.onersifsc = onersifsc;
+	}
+
+	public String getReason() {
+		return reason;
+	}
+
+	public void setReason(String reason) {
+		this.reason = reason;
+	}
+
+	public String getDiscripancytag() {
+		return discripancytag;
+	}
+
+	public void setDiscripancytag(String discripancytag) {
+		this.discripancytag = discripancytag;
+	}
+
+	public String getAdddiscr() {
+		return adddiscr;
+	}
+
+	public void setAdddiscr(String adddiscr) {
+		this.adddiscr = adddiscr;
+	}
+
+	public String getRemarkby() {
+		return remarkby;
+	}
+
+	public void setRemarkby(String remarkby) {
+		this.remarkby = remarkby;
+	}
+
+	public String getRemarkdate() {
+		return remarkdate;
+	}
+
+	public void setRemarkdate(String remarkdate) {
+		this.remarkdate = remarkdate;
+	}
+
+	public String getBankStatus() {
+		return bankStatus;
+	}
+
+	public void setBankStatus(String bankStatus) {
+		this.bankStatus = bankStatus;
+	}
+
+	public String getBankRemarks() {
+		return bankRemarks;
+	}
+
+	public void setBankRemarks(String bankRemarks) {
+		this.bankRemarks = bankRemarks;
+	}
+
+	public String getKycName() {
+		return kycName;
+	}
+
+	public void setKycName(String kycName) {
+		this.kycName = kycName;
+	}
+
+	public String getBankProofName() {
+		return bankProofName;
+	}
+
+	public void setBankProofName(String bankProofName) {
+		this.bankProofName = bankProofName;
+	}
+
+	public String getCheckName() {
+		return checkName;
+	}
+
+	public void setCheckName(String checkName) {
+		this.checkName = checkName;
+	}
+
+	public String getDeuDate() {
+		return deuDate;
+	}
+
+	public void setDeuDate(String deuDate) {
+		this.deuDate = deuDate;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	public String getMainPaymentMode() {
+		return mainPaymentMode;
+	}
+
+	public void setMainPaymentMode(String mainPaymentMode) {
+		this.mainPaymentMode = mainPaymentMode;
+	}
+
+	public String getSrcebus() {
+		return srcebus;
+	}
+
+	public void setSrcebus(String srcebus) {
+		this.srcebus = srcebus;
+	}
+
+	public String getDeathDate() {
+		return deathDate;
+	}
+
+	public void setDeathDate(String deathDate) {
+		this.deathDate = deathDate;
+	}
+
+	@Override
+	public String toString() {
+		return "BaseFile [customername=" + customername + ", clientid=" + clientid + ", policyno=" + policyno
+				+ ", assignedid=" + assignedid + ", assignedname=" + assignedname + ", rsoneaccnumber=" + rsoneaccnumber
+				+ ", onersname=" + onersname + ", ifsccode=" + ifsccode + ", srno=" + srno + ", remarks=" + remarks
+				+ ", applicationno=" + applicationno + ", accountnumber=" + accountnumber + ", Vaccountnumber="
+				+ Vaccountnumber + ", micrcode=" + micrcode + ", mergeifsc=" + mergeifsc + ", bankname=" + bankname
+				+ ", nmcode=" + nmcode + ", branchname=" + branchname + ", onersaccno=" + onersaccno + ", onersifsc="
+				+ onersifsc + ", reason=" + reason + ", discripancytag=" + discripancytag + ", adddiscr=" + adddiscr
+				+ ", remarkby=" + remarkby + ", remarkdate=" + remarkdate + ", bankStatus=" + bankStatus
+				+ ", bankRemarks=" + bankRemarks + ", kycName=" + kycName + ", bankProofName=" + bankProofName
+				+ ", checkName=" + checkName + ", deuDate=" + deuDate + ", type=" + type + ", mainPaymentMode="
+				+ mainPaymentMode + ", srcebus=" + srcebus + ", deathDate=" + deathDate + ", Username=" + Username
+				+ "]";
+	}
+
+}

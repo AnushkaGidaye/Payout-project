@@ -1,0 +1,142 @@
+package com.prodata.Payoutprocess.Companyinitiated;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import com.prodata.Payoutprocess.Service.BaseFileT_01Service;
+import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
+import com.prodata.Payoutprocess.model.BaseFile;
+import com.prodata.Payoutprocess.model.UserModel;
+
+@Controller
+@RequestMapping("/baseFileT_01")
+public class BaseFile_T01Controller {
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
+	@Autowired
+	BaseFileT_01Service basefileservices;
+
+	@Autowired
+	BaseFileT_180Service baseFileServices;
+
+	@GetMapping("/partialOk")
+	public String partialOk(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		BaseFile getData = null;
+		UserModel u = (UserModel) s.getAttribute("user");
+		String empId = u.getEmpid();
+
+		int countOfuser = basefileservices.getLatestCountPartial(empId, currentdate);
+
+		basefileservices.updateUserPartial(empId);
+		getData = basefileservices.getappDetailsPartial(u.getEmpid());
+		List<String> displaydata = baseFileServices.discripancytag();
+
+		m.addAttribute("getData", getData);
+		m.addAttribute("countOfUser", countOfuser);
+		m.addAttribute("displaydata", displaydata);
+		m.addAttribute("currentdate", currentdate);
+		s.setAttribute("status", status);
+		m.addAttribute("status", status);
+
+		return "CompanyInitiatedT_01";
+	}
+
+	@GetMapping("/NeedToBeCheck")
+	public String NeedToBeCheck(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		BaseFile getData = null;
+		UserModel u = (UserModel) s.getAttribute("user");
+		String empId = u.getEmpid();
+
+		int countOfuser = basefileservices.getLatestCountNtbc(empId, currentdate);
+
+		basefileservices.updateUserNtbc(empId);
+		getData = basefileservices.getappDetailsNtbc(u.getEmpid());
+		List<String> displaydata = baseFileServices.discripancytag();
+
+		m.addAttribute("getData", getData);
+		m.addAttribute("countOfUser", countOfuser);
+		m.addAttribute("displaydata", displaydata);
+		m.addAttribute("currentdate", currentdate);
+		s.setAttribute("status", status);
+		m.addAttribute("status", status);
+
+		return "CompanyInitiatedT_01";
+	}
+
+	@ResponseBody
+	@GetMapping("/Search")
+	public BaseFile search(@RequestParam("policyNo") String policyData, Model m, @RequestParam("status") String status,
+			HttpSession s) {
+
+		BaseFile getData = null;
+
+		if ("partialOk".equalsIgnoreCase(status)) {
+
+			getData = basefileservices.searchpolicyPartialOk(policyData);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
+
+			getData = basefileservices.searchpolicyNeedToBeCheck(policyData);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		}
+
+		return getData;
+
+	}
+
+	@PostMapping("/Back")
+	public String back() {
+		return "BaseFile";
+	}
+
+	@PostMapping("/save")
+	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,
+			@ModelAttribute BaseFile coinitiated) {
+
+		if ("partialOk".equalsIgnoreCase(status)) {
+
+			basefileservices.insertpartialok(coinitiated, policyno);
+
+			return "redirect:/baseFileT_01/partialOk?status=" + status;
+
+		} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
+
+			basefileservices.insertneedtobecheck(coinitiated, policyno);
+
+			return "redirect:/baseFileT_01/NeedToBeCheck?status=" + status;
+
+		}
+
+		return "CompanyInitiatedT_01";
+
+	}
+
+}

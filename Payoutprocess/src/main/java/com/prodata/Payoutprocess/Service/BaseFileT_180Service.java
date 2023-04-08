@@ -1,0 +1,50 @@
+package com.prodata.Payoutprocess.Service;
+
+import java.util.List;
+
+import com.prodata.Payoutprocess.model.BaseFile;
+import com.prodata.Payoutprocess.model.BaseFileStatus;
+
+public interface BaseFileT_180Service {
+
+	public boolean exequeryemp();
+
+	public boolean exeQueryEmpT_04();
+
+	public boolean exeQueryEmpT_01();
+
+	public boolean onerscanso();
+
+	public boolean exequerypayout();
+
+	public boolean exepayoutfile();
+
+	public boolean exepayinfile();
+
+	List<String> discripancytag();
+
+	boolean insertpartialok(BaseFile coinitiated, String policyno);
+
+	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
+
+	int getLatestCountPartial(String empId, String currentdate);
+
+	BaseFile getappDetailsPartial(String empId);
+
+	int updateUserPartial(String empId);
+
+	int getLatestCountNtbc(String empId, String currentdate);
+
+	BaseFile getappDetailsNtbc(String empId);
+
+	int updateUserNtbc(String empId);
+
+	public BaseFile searchpolicyPartialOk(String policyData);
+
+	public BaseFile searchpolicyNeedToBeCheck(String policyData);
+
+	public List<BaseFileStatus> baseFileStatus();
+
+	public List<BaseFileStatus> countOfT180();
+
+}

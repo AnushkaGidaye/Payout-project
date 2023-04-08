@@ -1,0 +1,520 @@
+$(document).ready(function() {
+	
+	$("input[name='accNo']").click(function() {
+		
+		if ($("#yesAcc").is(":checked")) {
+			
+			$("#accountnumber").prop("readonly", false);
+			$("#accountnumber").css("background", "#ffffff");
+			
+		} else if ($("#noAcc").is(":checked")) {
+			
+			$("#accountnumber").prop("readonly", true);
+			$("#accountnumber").css("background", "#d9f6f6");
+			
+		}
+	});
+		
+		$("input[name='vAccNO']").click(function() {
+			
+			if ($("#yesVAcc").is(":checked")) {
+				
+				$("#Vaccountnumber").prop("readonly", false);
+				$("#Vaccountnumber").css("background", "#ffffff");
+				
+			} else if ($("#noVAcc").is(":checked")) {
+				
+				$("#Vaccountnumber").prop("readonly", true);
+				$("#Vaccountnumber").css("background", "#d9f6f6");
+				
+			}
+		});
+		
+		$("input[name='ifsc']").click(function() {
+			
+			if ($("#yesIfsc").is(":checked")) {
+				
+				$("#ifscCode").prop("readonly", false);
+				$("#ifscCode").css("background", "#ffffff");
+				
+			} else if ($("#noIfsc").is(":checked")) {
+				
+				$("#ifscCode").prop("readonly", true);
+				$("#ifscCode").css("background", "#d9f6f6");
+				
+			}
+		});
+		
+		$("#nrenroind").prop("disabled", true);
+		$("#paymentmode").prop("disabled", true);
+		
+		$("input[name='nreNro']").click(function() {
+			
+			if ($("#yesNroNre").is(":checked")) {
+				
+				$("#nrenroind").prop("disabled", false);
+				$("#paymentmode").prop("disabled", false);
+				
+			} else if ($("#noNroNre").is(":checked")) {
+				
+				$("#nrenroind").prop("disabled", true);
+				$("#paymentmode").prop("disabled", true);
+				
+			}
+		});
+	
+					$("#search").click(function() {
+
+						var policyData = {};
+						policyData["policyNo"] = $("#searchpolicyNo").val();
+						policyData["status"] = $("#status").val();
+
+						$.ajax({
+							type : "GET",
+							url : "/Payoutprocess/basefileprocess/Search",
+							cache : false,
+							data : policyData,
+							success : function(data) {
+
+								$("#policyno").val(data.policyno);
+								$("#clientId").val(data.clientid);
+								$("#name").val(data.customername);
+								$("#bankCode").val(data.applicationno);
+								$("#accountnumber").val(data.accountnumber);
+								$("#Vaccountnumber").val(data.accountnumber);
+								$("#ifscCode").val(data.ifsccode);
+								$("#assigneeId").val(data.assignedid);
+								$("#assignname").val(data.assignedname);
+								$("#mmicrCode").val(data.micrcode);
+								$("#mergeifsc").val(data.mergeifsc);
+								$("#bankname").val(data.bankname);
+								$("#nmcode").val(data.nmcode);
+								$("#branchname").val(data.branchname);
+								$("#customername").val(data.customername);
+								$("#onersaccno").val(data.onersaccno);
+								$("#onersifsc").val(data.onersifsc);
+								$("#bankStatus").val(data.bankStatus);
+								$("#bankRemark").val(data.bankRemarks);
+								$("#onersname").val(data.onersname);
+
+							}
+
+						});
+
+					});
+
+					$("#searchT04").click(function() {
+
+						var policyData = {};
+						policyData["policyNo"] = $("#searchpolicyNo").val();
+						policyData["status"] = $("#status").val();
+
+						$.ajax({
+							type : "GET",
+							url : "/Payoutprocess/baseFileT_04/Search",
+							cache : false,
+							data : policyData,
+							success : function(data) {
+								$("#policyno").val(data.policyno);
+								$("#clientId").val(data.clientid);
+								$("#name").val(data.customername);
+								$("#bankCode").val(data.applicationno);
+								$("#accountnumber").val(data.accountnumber);
+								$("#Vaccountnumber").val(data.vaccountnumber);
+								$("#ifscCode").val(data.ifsccode);
+								$("#assigneeId").val(data.assignedid);
+								$("#assignname").val(data.assignedname);
+								$("#mmicrCode").val(data.micrcode);
+								$("#mergeifsc").val(data.mergeifsc);
+								$("#bankname").val(data.bankname);
+								$("#nmcode").val(data.nmcode);
+								$("#branchname").val(data.branchname);
+								$("#customername").val(data.customername);
+								$("#onersaccno").val(data.onersaccno);
+								$("#onersifsc").val(data.onersifsc);
+								$("#bankStatus").val(data.bankStatus);
+								$("#bankRemark").val(data.bankRemarks);
+								$("#onersname").val(data.onersname);
+
+							}
+
+						});
+
+					});
+
+					$("#searchT01").click(function() {
+
+						var policyData = {};
+						policyData["policyNo"] = $("#searchpolicyNo").val();
+						policyData["status"] = $("#status").val();
+
+						$.ajax({
+							type : "GET",
+							url : "/Payoutprocess/baseFileT_01/Search",
+							cache : false,
+							data : policyData,
+							success : function(data) {
+								$("#policyno").val(data.policyno);
+								$("#clientId").val(data.clientid);
+								$("#name").val(data.customername);
+								$("#bankCode").val(data.applicationno);
+								$("#accountnumber").val(data.accountnumber);
+								$("#Vaccountnumber").val(data.vaccountnumber);
+								$("#ifscCode").val(data.ifsccode);
+								$("#assigneeId").val(data.assignedid);
+								$("#assignname").val(data.assignedname);
+								$("#mmicrCode").val(data.micrcode);
+								$("#mergeifsc").val(data.mergeifsc);
+								$("#bankname").val(data.bankname);
+								$("#nmcode").val(data.nmcode);
+								$("#branchname").val(data.branchname);
+								$("#customername").val(data.customername);
+								$("#onersaccno").val(data.onersaccno);
+								$("#onersifsc").val(data.onersifsc);
+								$("#bankStatus").val(data.bankStatus);
+								$("#bankRemark").val(data.bankRemarks);
+								$("#onersname").val(data.onersname);
+
+							}
+
+						});
+
+					});
+
+	// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+					$("#showtable180").hide();
+					$("#showtable04").hide();
+					$("#showtable01").hide();
+					$("#trUserName").hide();
+					$("#idT180").click(function() {
+
+						$("#showtable180").show();
+						$("#showtable04").hide();
+						$("#showtable01").hide();
+					});
+
+					$("#idT04").click(function() {
+
+						$("#showtable04").show();
+						$("#showtable180").hide();
+						$("#showtable01").hide();
+					});
+
+					$("#idT01").click(function() {
+
+						$("#showtable01").show();
+						$("#showtable180").hide();
+						$("#showtable04").hide();
+					});
+
+	// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+					$("#newadddiscr").hide();
+					$("#tr_KycName").hide()
+					$("#tr_BankProofName").hide()
+					var accountnumber = document.getElementById("accountnumber");
+					accountnumber.type = "password";
+					
+					
+
+					$("#namenotmatch").click(function() {
+						if ($("input[name='checkName']").is(":checked")) {
+							
+							$("#newadddiscr").show()
+
+							$('#newadddiscr').change(function(){
+								
+								if($("#newadddiscr").val() == 'Refer To Ipru') {
+									
+									$("#tr_KycName").show()
+									$("#tr_BankProofName").show()
+									
+								}
+								if($("#newadddiscr").val() == 'Discripancy Case') {
+									
+									$("#tr_KycName").hide()
+									$("#tr_BankProofName").hide()
+								}
+								
+								
+							});
+							
+
+						}
+
+					});
+
+					$("#Namechecked").click(function() {
+						if ($("input[name='checkName']").is(":checked")) {
+
+							$("#newadddiscr").hide();
+							$("#tr_KycName").hide()
+							$("#tr_BankProofName").hide()
+
+						}
+
+					});
+					
+					$('#nrenroind').change(function(){	
+					
+					if($("#nrenroind").val() == 'select') {
+						
+						$("#paymentmode option[value='select']").remove();
+						$("#paymentmode option[value='1']").remove();
+						$("#paymentmode option[value='B']").remove();
+						$("#paymentmode option[value='5']").remove();
+						$("#paymentmode option[value='E']").remove();
+						$("#paymentmode option[value='9']").remove();
+						$("#paymentmode option[value='F']").remove();
+						$("#paymentmode option[value='G']").remove();
+						$('#paymentmode').append('<option value="select">---- Select ----</option>');
+					}
+					
+					if($("#nrenroind").val() == 'NRE') {
+				
+						$("#paymentmode option[value='1']").remove();
+						$("#paymentmode option[value='B']").remove();
+						$("#paymentmode option[value='5']").remove();
+						$("#paymentmode option[value='E']").remove();
+						$("#paymentmode option[value='9']").remove();
+						$("#paymentmode option[value='F']").remove();
+						$("#paymentmode option[value='G']").remove();
+						$("#paymentmode option[value='select']").remove();
+						$('#paymentmode').append('<option value="select">---- Select ----</option>');
+						$('#paymentmode').append('<option value="F">DC-NRE</option>');
+						$('#paymentmode').append('<option value="G">NEFT-NRE</option>');
+					}
+					
+					if($("#nrenroind").val() == 'NRO') {
+						
+						$("#paymentmode option[value='F']").remove();
+						$("#paymentmode option[value='G']").remove();
+						$("#paymentmode option[value='1']").remove();
+						$("#paymentmode option[value='B']").remove();
+						$("#paymentmode option[value='5']").remove();
+						$("#paymentmode option[value='E']").remove();
+						$("#paymentmode option[value='9']").remove();
+						$("#paymentmode option[value='select']").remove();
+						$('#paymentmode').append('<option value="select">---- Select ----</option>');
+						$('#paymentmode').append('<option value="1">CHEQUE</option>');
+						$('#paymentmode').append('<option value="B">NEFT</option>');
+						$('#paymentmode').append('<option value="5">Direct Credit</option>');
+						$('#paymentmode').append('<option value="9">ECS</option>');
+						$('#paymentmode').append('<option value="E">AADHAR</option>');
+					}
+					
+					});
+					var paymentMode = $("#paymentmode").val()
+
+	// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+					$("#lablediscripancy").hide();
+					$("#discripancytag").hide();
+					$("#othersreason").hide();
+					$("#others").hide();
+					$("#adddiscr").hide();
+					$("#trlocation").hide();
+					$("#trgrpname").hide();
+					$("#trsubgrp").hide();
+					$("#trassignee").hide();
+					$("#onersstatus").hide();
+
+	$("#selectchoice").change(function() {
+		if ($("#selectchoice").val() == 'yes') {
+			$("#lablediscripancy").show();
+			$("#discripancytag").show();
+			$("#othersreason").show();
+			$("#others").show();
+			document.getElementById("remarks").value = "Discrepancy";
+
+		} else if ($('#selectchoice').val() == 'no') {
+
+			$("#lablediscripancy").hide();
+			$("#discripancytag").hide();
+			$("#othersreason").hide();
+			$("#others").hide();
+			$("#adddiscr").hide();
+			document.getElementById("remarks").value = "Process";
+
+		}
+
+		else {
+
+		}
+
+	});
+
+					$("#others").click(function() {
+						if ($("input[name='others']").is(":checked")) {
+							$("#adddiscr").show();
+						} else {
+							$("#adddiscr").hide();
+						}
+
+					});
+					
+
+						
+
+	
+	// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	
+	$("#trlanno").hide();
+	$("#tdnoc").hide();
+	$("#trloandate").hide();
+	
+	var assignid = $('#assigneeId').val()
+	if ($('#assigneeId').val() != '') {
+		$("#tdnoc").show();
+	} else {
+		$("#tdnoc").hide();	
+	}
+	
+	$("input[name='noc']").click(function() {
+	if ($("#nocyes").is(":checked")) {
+		
+		$("#trlanno").show();
+		$("#trloandate").show();
+		
+		$("#accountnumber").val('');																																																																
+		$("#Vaccountnumber").val('');
+	    $("#ifscCode").val('');													
+		$("#mmicrCode").val('');
+		$("#bankname").val('');	
+		$("#mergeifsc").val('');	
+		$("#nmcode").val('');
+		$("#branchname").val('');
+		$("#nrenroind").val('select');
+		$("#paymentmode").val('select');
+		
+		$("#accountnumber").prop("readonly", false);
+		$("#accountnumber").css("background", "#ffffff");
+		$("#Vaccountnumber").prop("readonly", false);
+		$("#Vaccountnumber").css("background", "#ffffff");
+		$("#ifscCode").prop("readonly", false);
+		$("#ifscCode").css("background", "#ffffff");
+		
+	} else if ($("#nocno").is(":checked")) {
+		
+		$("#accountnumber").prop("readonly", true);
+		$("#accountnumber").css("background", "#d9f6f6");
+		$("#Vaccountnumber").prop("readonly", true);
+		$("#Vaccountnumber").css("background", "#d9f6f6");
+		$("#ifscCode").prop("readonly", true);
+		$("#ifscCode").css("background", "#d9f6f6");
+		$("#nrenroind").val("NRO");	
+			
+		var Str = {};
+		Str["assigneeId"] = $("#assigneeId").val();
+		$.ajax({				
+			type : "GET",
+			dataType : 'json',
+			url : "/Payoutprocess/validation/fetchnonocdata",
+			data : Str,
+			catche : false,
+			success : function(data) {													
+				for (var i = 0; i < data.length; i++) {
+						
+				$("#accountnumber").val(data[i].accountno),	
+				$("#Vaccountnumber").val(data[i].accountno),
+				$("#ifscCode").val(data[i].ifsccode)													
+				$("#mmicrCode").val(data[i].micrcode)
+				$("#bankname").val(data[i].bankname)
+				$("#nmcode").val(data[i].nmcode)
+				$("#branchname").val(data[i].branchname)
+				$("#mergeifsc").val(data[i].mergeifsc)		
+				
+				let text = data[i].ifscCode;
+				let ifsc = text.substring(0,4);					
+			    alert(ifsc)
+				if (ifsc != "ICICI") {
+					$("#paymentmode").val("NEFT");
+				} else {
+					$("#paymentmode").val("Direct Credit");
+				}
+				
+				}																										
+			}																						
+		});																																																																							
+		$("#trlanno").hide();
+		$("#trloandate").hide();								
+	}
+});
+	
+	
+
+						
+
+						 $("#save").click(
+									function() {
+
+										if ($("#Namechecked").is(":checked")
+												|| $("#namenotmatch").is(
+														":checked")) {
+
+										} else {
+											$
+													.confirm({
+														title : 'Error !',
+														content : 'Please Select Name Status',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+
+										if ($("#namenotmatch").is(":checked")
+												&& $('#namenotmatch').val() == 'Refer To Ipru'
+												&& $('#kycName').val() == ''
+												&& $('#bankProofName').val() == '') {
+											$
+													.confirm({
+														title : 'Error !',
+														content : 'Please Enter KYC Name and Bank Proof Name',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+										if ($("#namenotmatch").is(":checked")
+												&& $('#selectchoice').val() == 'no') {
+											$
+													.confirm({
+														title : 'Error !',
+														content : 'Please Select Discripancy Details',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+										if ($("#namenotmatch").is(":checked")
+												&& $('#selectchoice').val() == 'yes'
+												&& $('#discripancytag').val() == '') {
+											$
+													.confirm({
+														title : 'Error !',
+														content : 'Please Select Discripancy Reason',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+									});
+	 
+
+	
+	
+});

@@ -1,0 +1,90 @@
+package com.prodata.Payoutprocess.Service.impl;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.Service.BaseFileT_04Service;
+import com.prodata.Payoutprocess.model.BaseFile;
+import com.prodata.Payoutprocess.model.BaseFileStatus;
+import com.prodata.Payoutprocess.repo.BaseFileT_04Repo;
+
+@Service
+public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
+
+	@Autowired
+	BaseFileT_04Repo basefilerepo;
+
+	@Override
+	public List<String> discripancytag() {
+		return basefilerepo.discripancytag();
+	}
+
+	// ------------------------------------------------------------------------------------------------------------------------
+
+	@Override
+	public boolean insertpartialok(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertpartialok(coinitiated, policyno);
+	}
+
+	@Override
+	public boolean insertneedtobecheck(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertneedtobecheck(coinitiated, policyno);
+	}
+
+	// ------------------------------------------------------------------------------------------------------------------------
+
+	@Override
+	public int getLatestCountPartial(String empId, String currentdate) {
+		return basefilerepo.getLatestCountPartial(empId, currentdate);
+	}
+
+	@Override
+	public BaseFile getappDetailsPartial(String empId) {
+		return basefilerepo.getappDetailsPartial(empId);
+	}
+
+	@Override
+	public int updateUserPartial(String empId) {
+		return basefilerepo.updateUserPartial(empId);
+	}
+
+	@Override
+	public int getLatestCountNtbc(String empId, String currentdate) {
+		return basefilerepo.getLatestCountNtbc(empId, currentdate);
+	}
+
+	@Override
+	public BaseFile getappDetailsNtbc(String empId) {
+		return basefilerepo.getappDetailsNtbc(empId);
+	}
+
+	@Override
+	public int updateUserNtbc(String empId) {
+		return basefilerepo.updateUserNtbc(empId);
+	}
+
+	@Override
+	public BaseFile searchpolicyPartialOk(String policyData) {
+		return basefilerepo.searchpolicyPartialOk(policyData);
+	}
+
+	@Override
+	public BaseFile searchpolicyNeedToBeCheck(String policyData) {
+		return basefilerepo.searchpolicyNeedToBeCheck(policyData);
+	}
+
+	@Override
+	public List<BaseFileStatus> baseFileStatusT04() {
+		return basefilerepo.baseFileStatusT04();
+	}
+
+	@Override
+	public List<BaseFileStatus> countOfT04() {
+		return basefilerepo.countOfT04();
+	}
+
+	// ------------------------------------------------------------------------------------------------------------------------
+
+}

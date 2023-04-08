@@ -1,0 +1,376 @@
+package com.prodata.Payoutprocess.Service.impl;
+
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.Service.SruUploadService;
+import com.prodata.Payoutprocess.model.SruModel;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.SruUploadRepo;
+
+@Service
+public class SruUploadServiceImpl implements SruUploadService {
+
+	@Autowired
+	SruUploadRepo assignmentbasedrepo;
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
+//	@Override
+//	public void insertsrufile(List<MapSqlParameterSource> paramList, HttpSession s) {
+//
+//		try {
+//
+//			UserModel user = (UserModel) s.getAttribute("user");
+//			String username = user.getEmpid();
+//
+//			Date date = Calendar.getInstance().getTime();
+//			DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+//			String today = Formatter.format(date);
+//
+//			String sql = "if not exists(select 1 from [payout].[dbo].[sru_masterfile] where policyno = :policyno and callid = :callid) "
+//					+ "insert into [payout].[dbo].[sru_masterfile]"
+//					+ "([callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],"
+//					+ "[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],"
+//					+ "[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],"
+//					+ "[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],"
+//					+ "[phone2],[location],[flag],[upl_date],[upl_name],[assignto],[CurrentStatus],[remarks]) values "
+//					+ "(:callid,:policyno,:applicationno,:assigneddate,:assignedtime,:assignedby,:assigneegroup,"
+//					+ ":assigneesubgroup,:assignee,:notesbyassignor,:notesbyassignee,:recvddate,:calltype,"
+//					+ ":subtype,:tracker,:callstatus,:source,:reference,:tat,:callcategory,:owner,:hni,:productname,"
+//					+ ":prodcode,:agentid,:advisorname,:status,:closuretype,:firstname,:lastname,:emailid,:mobileno,"
+//					+ ":phone1,:phone2,:location,'Y','" + today + "',('" + username + "'),('" + username + "'),"
+//					+ "'DE POOL','Freash Case')";
+//
+//			String sql1 = "if exists(select 1 from [payout].[dbo].[sru_masterfile] where policyno = :policyno and callid = :callid )"
+//					+ "update [payout].[dbo].[sru_masterfile] set [callid]=:callid,policyno=:policyno,applicationno=:applicationno,"
+//					+ "assigneddate=:assigneddate,assignedtime=:assignedtime,assignedby=:assignedby,assigneegroup=:assigneegroup,"
+//					+ "assigneesubgroup=:assigneesubgroup,assignee=:assignee,notesbyassignor=:notesbyassignor,"
+//					+ "notesbyassignee=:notesbyassignee,recvddate=:recvddate,calltype=:calltype,subtype=:subtype,tracker=:tracker,"
+//					+ "callstatus=:callstatus,source=:source,reference=:reference,tat=:tat,[callcategory]=:callcategory,"
+//					+ "[owner]=:owner,[hni]=:hni,[productname]=:productname,[prodcode]=:prodcode,[agentid]=:agentid,"
+//					+ "[advisorname]=:advisorname,[status]=:status,[closuretype]=:closuretype,[firstname]=:firstname,"
+//					+ "[lastname]=:lastname,[emailid]=:emailid,[mobileno]=:mobileno,[phone1]=:phone1,[phone2]=:phone2,"
+//					+ "[location]=:location,CurrentStatus='DE POOL',remarks='Reassign Case',flag='Y',upl_date='"
+//					+ today + "',upl_name='" + username + "',assignto='" + username
+//					+ "'   where policyno = :policyno and callid = :callid";
+//
+//			assignmentbasedrepo.insertsrufile(sql, sql1, paramList);
+//
+//		} catch (Exception e) {
+//
+//			e.printStackTrace();
+//		}
+//
+//	}
+
+	@Override
+	public String insertSruUploadFile(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		try {
+
+			UserModel user = (UserModel) s.getAttribute("user");
+			String username = user.getEmpid();
+
+			Date date = Calendar.getInstance().getTime();
+			DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+			String today = Formatter.format(date);
+
+			jdbctemplate.update("truncate table [payout].[dbo].[sru_UploadFile]");
+
+			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[policyno],[applicationno],[assigneddate],[assignedtime],"
+					+ "[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],"
+					+ "[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],"
+					+ "[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
+					+ " values (:callid,:policyno,:applicationno,:assigneddate,:assignedtime,:assignedby,:assigneegroup,"
+					+ ":assigneesubgroup,:assignee,:notesbyassignor,:notesbyassignee,:recvddate,:calltype,:subtype,:tracker,:callstatus,:source,:reference,"
+					+ ":tat,:callcategory,:owner,:hni,:productname,:prodcode,:agentid,:advisorname,:status,:closuretype,:firstname,:lastname,:emailid,:mobileno,"
+					+ ":phone1,:phone2,:location,'Y',('" + username + "'),'" + today + "',('" + username
+					+ "'),'DE POOL')";
+
+			return assignmentbasedrepo.insertSruFile(sql, paramList);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+		return null;
+
+	}
+
+	@Override
+	public void insertsrufile(String callid, String policyno, String applicationno, String assigneddate,
+			String assignedtime, String assignedby, String assigneegroup, String assigneesubgroup, String assignee,
+			String notesbyassignor, String notesbyassignee, String recvddate, String calltype, String subtype,
+			String tracker, String callstatus, String source, String reference, double tat, String callcategory,
+			String owner, String hni, String productname, String prodcode, String agentid, String advisorname,
+			String status, String closuretype, String firstname, String lastname, String emailid, String mobileno,
+			String phone1, String phone2, String location, List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		try {
+
+			MapSqlParameterSource param = new MapSqlParameterSource();
+			param.addValue("callid", callid);
+			param.addValue("policyno", policyno);
+			param.addValue("applicationno", applicationno);
+			param.addValue("assigneddate", assigneddate);
+			param.addValue("assignedtime", assignedtime);
+			param.addValue("assignedby", assignedby);
+			param.addValue("assigneegroup", assigneegroup);
+			param.addValue("assigneesubgroup", assigneesubgroup);
+			param.addValue("assignee", assignee);
+			param.addValue("notesbyassignor", notesbyassignor);
+			param.addValue("notesbyassignee", notesbyassignee);
+			param.addValue("recvddate", recvddate);
+			param.addValue("calltype", calltype);
+			param.addValue("subtype", subtype);
+			param.addValue("tracker", tracker);
+			param.addValue("callstatus", callstatus);
+			param.addValue("source", source);
+			param.addValue("reference", reference);
+			param.addValue("tat", tat);
+			param.addValue("callcategory", callcategory);
+			param.addValue("owner", owner);
+			param.addValue("hni", hni);
+			param.addValue("productname", productname);
+			param.addValue("prodcode", prodcode);
+			param.addValue("agentid", agentid);
+			param.addValue("advisorname", advisorname);
+			param.addValue("status", status);
+			param.addValue("closuretype", closuretype);
+			param.addValue("firstname", firstname);
+			param.addValue("lastname", lastname);
+			param.addValue("emailid", emailid);
+			param.addValue("mobileno", mobileno);
+			param.addValue("phone1", phone1);
+			param.addValue("phone2", phone2);
+			param.addValue("location", location);
+
+			paramList.add(param);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+	}
+
+	@Override
+	public String insertEmailData(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		try {
+
+			UserModel user = (UserModel) s.getAttribute("user");
+			String username = user.getEmpid();
+
+			Date date = Calendar.getInstance().getTime();
+			DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+			String today = Formatter.format(date);
+
+			jdbctemplate.update("truncate table [payout].[dbo].[sru_UploadFile]");
+
+			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[policyno],[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
+					+ " values (:callid,:policyno,'Y',('" + username + "'),'" + today + "',('" + username
+					+ "'),'DE POOL')";
+
+			return assignmentbasedrepo.insertEmailData(sql, paramList);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+		return null;
+
+	}
+
+	@Override
+	public void insertEmailData(String callid, String policyno, List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		try {
+
+			MapSqlParameterSource param = new MapSqlParameterSource();
+			param.addValue("callid", callid);
+			param.addValue("policyno", policyno);
+			paramList.add(param);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+	}
+
+	@Override
+	public String queryExe(HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update(
+				"update a set a.remarks='Assign to SRU' , a.flag='Y' , a.CurrentStatus='DE POOL' FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[sru_UploadFile] b where a.policyno=b.policyno and a.callid=b.callid");
+		jdbctemplate.update(
+				"update a set a.remarks='Assign to SRU' FROM [payout].[dbo].[sru_UploadFile] a,[payout].[dbo].sru_masterfile b where a.policyno=b.policyno and a.callid=b.callid");
+		jdbctemplate.update(
+				"update [payout].[dbo].[sru_UploadFile] set remarks = 'Fresh Case' , CurrentStatus='DE POOL' , flag='Y' where remarks is NULL");
+		jdbctemplate.update(
+				"insert into [payout].[dbo].[sru_masterfile] ([callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks) select [callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks from [payout].[dbo].[sru_UploadFile] where remarks = 'Fresh Case'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[sru_FileName] set freshCase=(select count(*) from sru_masterfile where remarks = 'Fresh Case') where fileName='Assignment Report'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[sru_FileName] set total=(select count(*) from sru_masterfile where remarks in ('Fresh Case','Assign to SRU')) where fileName='Assignment Report'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[sru_FileName] set reAssignCase = (select count(*) from sru_masterfile where remarks = 'Assign to SRU') where fileName='Assignment Report'");
+
+		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set emp_id='" + username
+				+ "' where fileName='Assignment Report'");
+		jdbctemplate.update("update [payout].[dbo].[sru_masterfile] set Hold_flag = NULL");
+		jdbctemplate.update(
+				"update a set a.Hold_callId=b.[call id],a.Hold_contractNo=b.[contract no],a.Hold_Source=b.source,a.Hold_Subtype=b.subtype,a.Hold_ownership=b.ownership,a.Hold_Department=b.department,a.Hold_flag='Yes' FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].holdfile b where a.policyno=b.[contract no]");
+		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='N' where fileName='Assignment Report'");
+
+		return null;
+
+	}
+
+	@Override
+	public String insertsruoners(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		jdbctemplate.update("truncate table [payout].[dbo].[onersdata]");
+		String sql = "insert into [payout].[dbo].[onersdata](policyno,lifeasianame,accountno,ifsccode,paymentreason,uploadedby,uploadedon,ibankuploadtime,bankbenename,bankstatus,bankrefno,bankremark,namematchstatus,finalstatus,statusremarks,finalstatusby,finalstatustime,upl_date,upl_name) values (:policyno,:lifeasianame,:accountno,:ifsccode,:paymentreason,:uploadedby,:uploadedon,:ibankuploadtime,:bankbenename,:bankstatus,:bankrefno,:bankremark,:namematchstatus,:finalstatus,:statusremarks,:finalstatusby,:finalstatustime,'"
+				+ today + "',('" + username + "'))";
+		return assignmentbasedrepo.insertsruoners(sql, paramList);
+	}
+
+	@Override
+	public void insertsruoners(String policyno, String lifeasianame, String accountno, String ifsccode,
+			String paymentreason, String uploadedby, String uploadedon, String ibankuploadtime, String bankbenename,
+			String bankstatus, String bankrefno, String bankremark, String namematchstatus, String finalstatus,
+			String statusremarks, String finalstatusby, String finalstatustime, List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyno", policyno);
+		param.addValue("lifeasianame", lifeasianame);
+		param.addValue("accountno", accountno);
+		param.addValue("ifsccode", ifsccode);
+		param.addValue("paymentreason", paymentreason);
+		param.addValue("uploadedby", uploadedby);
+		param.addValue("uploadedon", uploadedon);
+		param.addValue("ibankuploadtime", ibankuploadtime);
+		param.addValue("bankbenename", bankbenename);
+		param.addValue("bankstatus", bankstatus);
+		param.addValue("bankrefno", bankrefno);
+		param.addValue("bankremark", bankremark);
+		param.addValue("namematchstatus", namematchstatus);
+		param.addValue("finalstatus", finalstatus);
+		param.addValue("statusremarks", statusremarks);
+		param.addValue("finalstatusby", finalstatusby);
+		param.addValue("finalstatustime", finalstatustime);
+		paramList.add(param);
+
+	}
+
+	@Override
+	public String insertbo_sap(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level_sru]");
+		String sql = "insert into [payout].[dbo].[payout contract level_sru]([contractno],[applicationno],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath]) values (:contractno,:applicationno,:assignename,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath)";
+		return assignmentbasedrepo.insertbo_sap(sql, paramList);
+	}
+
+	@Override
+	public void insertbo_sap(String contractno, String applicationno, String assignename, String clientnumber,
+			String policystatus, double suspenseamt, String custfullname, String custindicator, String dateofdeath,
+			List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("applicationno", applicationno);
+		param.addValue("assignename", assignename);
+		param.addValue("clientnumber", clientnumber);
+		param.addValue("policystatus", policystatus);
+		param.addValue("suspenseamt", suspenseamt);
+		param.addValue("custfullname", custfullname);
+		param.addValue("custindicator", custindicator);
+		param.addValue("dateofdeath", dateofdeath);
+		paramList.add(param);
+
+	}
+
+	@Override
+	public String insertpaymadate(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[paymandateatt_crremark]");
+		String sql = "insert into [payout].[dbo].[paymandateatt_crremark]([contractno],[modeofpayment],[factoryhouse],[bankbranchcode],[ifsccode],[accountno],[accounttype],[name],[amount],[type],[dispatchby],[branchname],[instruction],[gmid],[sascode],[sastype],[clientid],[bankdetailsremarks],[pmmremarks],[minoraltrremark],[remark]) values (:contractno,:modeofpayment,:factoryhouse,:bankbranchcode,:ifsccode,:accountno,:accounttype,:name,:amount,:type,:dispatchby,:branchname,:instruction,:gmid,:sascode,:sastype,:clientid,:bankdetailsremarks,:pmmremarks,:minoraltrremark,:remark)";
+		return assignmentbasedrepo.insertpaymadate(sql, paramList);
+	}
+
+	@Override
+	public void insertpaymadate(String contractno, String modeofpayment, String factoryhouse, String bankbranchcode,
+			String ifsccode, String accountno, String accounttype, String name, String amount, String type,
+			String dispatchby, String branchname, String instruction, String gmid, String sascode, String sastype,
+			String clientid, String bankdetailsremarks, String pmmremarks, String minoraltrremark, String remark,
+			List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("modeofpayment", modeofpayment);
+		param.addValue("factoryhouse", factoryhouse);
+		param.addValue("bankbranchcode", bankbranchcode);
+		param.addValue("ifsccode", ifsccode);
+		param.addValue("accountno", accountno);
+		param.addValue("accounttype", accounttype);
+		param.addValue("name", name);
+		param.addValue("amount", amount);
+		param.addValue("type", type);
+		param.addValue("dispatchby", dispatchby);
+		param.addValue("branchname", branchname);
+		param.addValue("instruction", instruction);
+		param.addValue("gmid", gmid);
+		param.addValue("sascode", sascode);
+		param.addValue("sastype", sastype);
+		param.addValue("clientid", clientid);
+		param.addValue("bankdetailsremarks", bankdetailsremarks);
+		param.addValue("pmmremarks", pmmremarks);
+		param.addValue("minoraltrremark", minoraltrremark);
+		param.addValue("remark", remark);
+
+		paramList.add(param);
+
+	}
+
+	@Override
+	public String prnnoquery() {
+
+		jdbctemplate
+				.update("update [payout].[dbo].[paymandateatt_crremark] set [prnno] = dbo.udf_GetNumeric([remark])");
+		jdbctemplate.update(
+				"update a set a.prn = b.prnno,a.CurrentStatus='PAYMENT CREATION DONE',a.remarks='Payment Creation Done'  FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[paymandateatt_crremark] b where a.policyno=b.contractno");
+		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='N' where fileName='Payment Report'");
+		return null;
+	}
+
+	@Override
+	public List<SruModel> sruFileCount() {
+		return assignmentbasedrepo.sruFileCount();
+	}
+
+}

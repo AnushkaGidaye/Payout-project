@@ -1,0 +1,40 @@
+package com.prodata.Payoutprocess.repo;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import com.prodata.Payoutprocess.model.ExportBulkCallCreation;
+import com.prodata.Payoutprocess.model.ExportFC24;
+import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
+import com.prodata.Payoutprocess.model.ExportIBankManual;
+import com.prodata.Payoutprocess.model.ExportMandateVerification;
+import com.prodata.Payoutprocess.model.ExportPayoutFile;
+import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
+import com.prodata.Payoutprocess.model.Export_SamplingFile;
+import com.prodata.Payoutprocess.model.Export_re1uplcordy;
+
+public interface BaseFileExportRepo {
+
+	List<ExportPayoutFile> exportpayoutfile(String startdate, String enddate);
+
+	List<ExportFC24> paymandateatt(String startdate, String enddate, int offset, int rownum);
+
+	int exportfc24();
+
+	List<ExportBulkCallCreation> exportbulkcall(String startdate, String enddate, int offset, int rownum);
+
+	int exportcount();
+
+	List<ExportMandateVerification> mandateverification(String startdate, String enddate, HttpSession s);
+
+	List<Export_re1uplcordy> Re1uplcordy(String startdate, String enddate);
+
+	List<ExportIBankManual> ibankmanual(String startdate, String enddate);
+
+	List<ExportHoldBifurcation> holdbifurcation(String startdate, String enddate);
+
+	List<ExportSummaryBaseFile> summaryformat(String startdate, String enddate);
+
+	List<Export_SamplingFile> productivity(String startdate, String enddate);
+}

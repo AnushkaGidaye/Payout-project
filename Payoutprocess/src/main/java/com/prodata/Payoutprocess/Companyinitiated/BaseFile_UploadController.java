@@ -1,0 +1,136 @@
+package com.prodata.Payoutprocess.Companyinitiated;
+
+import java.io.IOException;
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
+
+@Controller
+@RequestMapping("/uploadBaseFile")
+public class BaseFile_UploadController {
+
+	@Autowired
+	ApplicationContext context;
+
+	@Autowired
+	BaseFileUploadRepo baseFileUploadRepo;
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
+	@GetMapping("/reUpload")
+	public String reUpload(Model m) {
+
+		jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y'");
+		List<String> uploadList = baseFileUploadRepo.fetchFileName();
+		m.addAttribute("uploadList", uploadList);
+		return "BaseFile";
+
+	}
+
+	@PostMapping("/uploadFile")
+	public String uploadFile(@RequestParam("file") MultipartFile file,
+			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
+			throws IOException, IndexOutOfBoundsException {
+
+		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
+			model.addAttribute("notvalidationMessageass", "Please Select File");
+
+		}
+
+		UploadProcessor fileProcessor = null;
+
+		if ("Basic D".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(BasicD_Upload.class);
+
+		} else if ("Epm File-180".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(EpmFile_180_Upload.class);
+
+		} else if ("Gl Query".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(GlQuery_Upload.class);
+
+		} else if ("Payin Payout File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PayinPayout_Upload.class);
+
+		} else if ("Payout File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(MainBaseFile_Upload.class);
+
+		} else if ("OneRs Cordys File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(Oners_Upload.class);
+
+		} else if ("Epm File-04".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(EpmFile_04_Upload.class);
+
+		} else if ("Epm File-01".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(EpmFile_01_Upload.class);
+
+		} else {
+
+			model.addAttribute("notvalidationMessageass", "Plase Select Dropdown");
+
+		}
+
+		String response = fileProcessor.processFile(file, s);
+
+		if (response.equals("failed")) {
+
+			model.addAttribute("notvalidationMessageass", "Please Select Correct File");
+
+		} else if (response.equals("bascid sucess")) {
+
+			model.addAttribute("validationMessageass", "BasicD File Sucessfully Uploaded");
+
+		} else if (response.equals("emp sucess")) {
+
+			model.addAttribute("validationMessageass", "EMP File Sucessfully Uploaded");
+
+		} else if (response.equals("glquery sucess")) {
+
+			model.addAttribute("validationMessageass", "Gl Query File Sucessfully Uploaded");
+
+		} else if (response.equals("payoutpayin sucess")) {
+
+			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");
+
+		} else if (response.equals("payout sucess")) {
+
+			model.addAttribute("validationMessageass", "Payout File Sucessfully Uploaded");
+
+		} else if (response.equals("onersfile sucess")) {
+
+			model.addAttribute("validationMessageass", "OneRs File Sucessfully Uploaded");
+
+		} else if (response.equals("column")) {
+
+			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
+
+		}
+		List<String> uploadList = baseFileUploadRepo.fetchFileName();
+		model.addAttribute("uploadList", uploadList);
+		return "BaseFile";
+	}
+
+}

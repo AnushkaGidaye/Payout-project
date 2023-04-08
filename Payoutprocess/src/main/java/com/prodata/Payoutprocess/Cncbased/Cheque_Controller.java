@@ -1,0 +1,79 @@
+package com.prodata.Payoutprocess.Cncbased;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.prodata.Payoutprocess.Service.ChequeService;
+import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
+
+@Controller
+@RequestMapping("/Cheque")
+public class Cheque_Controller {
+
+	@Autowired
+	ChqueUploadRepo chequeUploadRepo;
+
+	@Autowired
+	ChequeService checkReprocessingService;
+
+	@GetMapping("/chequePage")
+	public String chequePage(Model m) {
+
+		List<String> uploadList = chequeUploadRepo.fetchFileName();
+		m.addAttribute("uploadList", uploadList);
+
+		return "ChequePage";
+
+	}
+
+	@PostMapping("/back")
+	public String back() {
+		
+		return "redirect:/Cheque/chequePage";
+		
+	}
+
+	@GetMapping("/ChequeCases")
+	public String Cheque(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.chequeCount(s);
+		List<Cheque> list = checkReprocessingService.chequeCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodoListCheque";
+
+	}
+
+	@PostMapping("/searchCase")
+	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		List<Cheque> list = checkReprocessingService.searchCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "TodoListCheque";
+	}
+
+}

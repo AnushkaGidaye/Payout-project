@@ -1,0 +1,376 @@
+package com.prodata.Payoutprocess.Companyinitiated;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import com.prodata.Payoutprocess.Service.BaseFileT_01Service;
+import com.prodata.Payoutprocess.Service.BaseFileT_04Service;
+import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
+import com.prodata.Payoutprocess.model.BaseFile;
+import com.prodata.Payoutprocess.model.BaseFileStatus;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
+
+@Controller
+@RequestMapping("/basefileprocess")
+public class BaseFile_T180Controller {
+
+	@Autowired
+	BaseFileT_180Service baseFileServices;
+
+	@Autowired
+	BaseFileT_04Service baseFileServicesT04;
+
+	@Autowired
+	BaseFileT_01Service baseFileServicesT01;
+
+	@Autowired
+	BaseFileUploadRepo baseFileUploadRepo;
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
+	@GetMapping("/baseFileStatus")
+	public String baseFileStatus(Model m) {
+
+		try {
+
+			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
+			m.addAttribute("empIdList", empIdList);
+			
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "SamplingStatus";
+
+	}
+
+	@PostMapping("/showDashBorad")
+	public String dashBorad(Model m, @RequestParam("sdate") String startDate, @RequestParam("edate") String endDate,
+			@RequestParam("empList") String empList) {
+
+		try {
+
+			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
+			List<BaseFileStatus> reportlist = new ArrayList<BaseFileStatus>();
+			List<BaseFileStatus> reportlist1 = new ArrayList<BaseFileStatus>();
+			BaseFileStatus p = new BaseFileStatus();
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+
+			if (empList.equals("all")) {
+
+				for (int i = 0; i < empIdList.size(); i++) {
+
+					UserModel u1 = empIdList.get(i);
+					String uname = u1.getUsername();
+					reportlist = baseFileUploadRepo.getReport(startDate, endDate, uname);
+
+					for (int j = 0; j < reportlist.size(); j++) {
+
+						p = reportlist.get(j);
+						if (p.getUserName() != null) {
+							reportlist1.add(p);
+
+						}
+					}
+
+				}
+				m.addAttribute("report", reportlist1);
+				m.addAttribute("empIdList", empIdList);
+				m.addAttribute("marqueCount", marqueCount);
+
+			} else {
+				reportlist = baseFileUploadRepo.getReport(startDate, endDate, empList);
+				try {
+					p = reportlist.get(0);
+				} catch (Exception e) {
+
+					m.addAttribute("error", "No Task Allocated for " + empList);
+
+				}
+
+				if (p.getUserName() == null) {
+
+					m.addAttribute("error", "No Task Allocated for " + empList);
+
+				} else {
+
+					m.addAttribute("report", reportlist);
+					m.addAttribute("empIdList", empIdList);
+					m.addAttribute("marqueCount", marqueCount);
+
+				}
+
+			}
+			m.addAttribute("employee", empList);
+			m.addAttribute("empIdList", empIdList);
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+		return "SamplingStatus";
+	}
+
+	@GetMapping("/basefile")
+	public String basefile(Model m) {
+
+		try {
+
+			List<String> uploadList = baseFileUploadRepo.fetchFileName();
+			m.addAttribute("uploadList", uploadList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFile";
+
+	}
+
+	@PostMapping("/exeQuery")
+	public String exeQuery(Model m) {
+
+		try {
+
+			baseFileServices.exequerypayout();
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+			List<String> uploadList = baseFileUploadRepo.fetchFileName();
+			m.addAttribute("uploadList", uploadList);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+
+		return "BaseFile";
+	}
+
+	@GetMapping("/partialOk")
+	public String partialOk(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		try {
+
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
+
+			BaseFile getData = null;
+			UserModel u = (UserModel) s.getAttribute("user");
+			String empId = u.getEmpid();
+
+			String userName = jdbctemplate.queryForObject(
+					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
+
+			int countOfuser = baseFileServices.getLatestCountPartial(empId, currentdate);
+
+			baseFileServices.updateUserPartial(empId);
+			getData = baseFileServices.getappDetailsPartial(u.getEmpid());
+
+			List<String> displaydata = baseFileServices.discripancytag();
+
+			m.addAttribute("getData", getData);
+			m.addAttribute("countOfuser", countOfuser);
+			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
+			m.addAttribute("currentdate", currentdate);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+
+		return "companyinitiatedT_180";
+
+	}
+
+	@GetMapping("/NeedToBeCheck")
+	public String NeedToBeCheck(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		try {
+
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
+
+			BaseFile getData = null;
+			UserModel u = (UserModel) s.getAttribute("user");
+			String empId = u.getEmpid();
+
+			String userName = jdbctemplate.queryForObject(
+					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
+
+			int countOfuser = baseFileServices.getLatestCountNtbc(empId, currentdate);
+
+			baseFileServices.updateUserNtbc(empId);
+			getData = baseFileServices.getappDetailsNtbc(u.getEmpid());
+
+			List<String> displaydata = baseFileServices.discripancytag();
+
+			m.addAttribute("getData", getData);
+			m.addAttribute("countOfuser", countOfuser);
+			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
+			m.addAttribute("currentdate", currentdate);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+
+		return "companyinitiatedT_180";
+
+	}
+
+	@ResponseBody
+	@GetMapping("/Search")
+	public BaseFile search(@RequestParam("policyNo") String policyData, Model m, @RequestParam("status") String status,
+			HttpSession s) {
+
+		try {
+
+			BaseFile getData = null;
+
+			if ("partialOk".equalsIgnoreCase(status)) {
+
+				getData = baseFileServices.searchpolicyPartialOk(policyData);
+				s.setAttribute("status", status);
+				m.addAttribute("status", status);
+
+			} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
+
+				getData = baseFileServices.searchpolicyNeedToBeCheck(policyData);
+				s.setAttribute("status", status);
+				m.addAttribute("status", status);
+
+			}
+
+			return getData;
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+		return null;
+
+	}
+
+	@PostMapping("/Back")
+	public String back(Model m) {
+
+		try {
+
+			List<String> uploadList = baseFileUploadRepo.fetchFileName();
+			m.addAttribute("uploadList", uploadList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFile";
+
+	}
+
+	@PostMapping("/save")
+	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,
+			@ModelAttribute BaseFile coinitiated) {
+
+		try {
+
+			if ("partialOk".equalsIgnoreCase(status)) {
+
+				baseFileServices.insertpartialok(coinitiated, policyno);
+
+				return "redirect:/basefileprocess/partialOk?status=" + status;
+
+			} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
+
+				baseFileServices.insertneedtobecheck(coinitiated, policyno);
+
+				return "redirect:/basefileprocess/NeedToBeCheck?status=" + status;
+
+			}
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "companyinitiatedT_180";
+
+	}
+
+	@GetMapping("/status")
+	public String status(Model m) {
+
+		try {
+
+			List<BaseFileStatus> l = new ArrayList<BaseFileStatus>();
+			List<BaseFileStatus> l1 = new ArrayList<BaseFileStatus>();
+			List<BaseFileStatus> l2 = new ArrayList<BaseFileStatus>();
+			List<BaseFileStatus> total_T180 = new ArrayList<BaseFileStatus>();
+			List<BaseFileStatus> total_T04 = new ArrayList<BaseFileStatus>();
+			List<BaseFileStatus> total_T01 = new ArrayList<BaseFileStatus>();
+
+			l = baseFileServices.baseFileStatus();
+			l1 = baseFileServicesT04.baseFileStatusT04();
+			l2 = baseFileServicesT01.baseFileStatusT01();
+			total_T180 = baseFileServices.countOfT180();
+			total_T04 = baseFileServicesT04.countOfT04();
+			total_T01 = baseFileServicesT01.countOfT01();
+
+			m.addAttribute("listOfCount", l);
+			m.addAttribute("listOfCountl1", l1);
+			m.addAttribute("listOfCountl2", l2);
+			m.addAttribute("total_T180", total_T180);
+			m.addAttribute("total_T04", total_T04);
+			m.addAttribute("total_T01", total_T01);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFileStatus";
+
+	}
+}
