@@ -162,7 +162,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	public List<BaseFileStatus> marqueCount() {
 
 		List<BaseFileStatus> li = jdbctemplate.query(
-				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Ok') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found') as oneRsNotFound",
+				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Ok' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound",
 				new MarqueRowMapper());
 		return li;
 	}

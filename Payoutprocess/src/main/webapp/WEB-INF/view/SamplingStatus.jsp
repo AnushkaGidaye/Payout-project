@@ -145,6 +145,13 @@
 									href="../statusExportSRU/okToProcessExport">Download</a></td>
 
 							</tr>
+							<tr>
+								<td scope="row" align="left"><b>Discrepancy Cases</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getOneRsNotFound() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportSRU/okToProcessExport">Download</a></td>
+
+							</tr>
 
 						</c:forEach>
 					</tbody>

@@ -62,16 +62,16 @@
 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
 				</b>
-<!-- 				<br> -->
-<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
-<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
-<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-<!-- 				</b> -->
-<!-- 				<br> -->
-<%-- 				<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
-<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
-<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-<!-- 				</b> -->
+				<!-- 				<br> -->
+				<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+				<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+				<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+				<!-- 				</b> -->
+				<!-- 				<br> -->
+				<%-- 				<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+				<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+				<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+				<!-- 				</b> -->
 			</c:forEach>
 		</marquee>
 		<nav class="navigation">
@@ -83,6 +83,7 @@
 						<li><a
 							href="../basefileprocess/NeedToBeCheck?status=NeedToBeCheck">Need
 								To Be Check</a></li>
+						<li><a href="#">Discrepancy Pool</a></li>
 					</ul>
 				</li>
 				<li>T - 04

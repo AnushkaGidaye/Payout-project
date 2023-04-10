@@ -34,7 +34,7 @@ import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ExportFC24;
 
 @Service
-public class PaymentCreation_Export implements ExportProcessor {
+public class PaymentCreation_FC24_Export implements ExportProcessor {
 
 	@Autowired
 	SruExportService assignmentbasedservice;

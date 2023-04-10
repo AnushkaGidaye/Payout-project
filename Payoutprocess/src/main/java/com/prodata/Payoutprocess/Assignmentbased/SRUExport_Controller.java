@@ -49,7 +49,7 @@ public class SRUExport_Controller {
 
 			} else if ("Payment Creation - FC24".equalsIgnoreCase(srudropdown)) {
 
-				export = context.getBean(PaymentCreation_Export.class);
+				export = context.getBean(PaymentCreation_FC24_Export.class);
 
 			} else if ("Payment Authorization - SE06".equalsIgnoreCase(srudropdown)) {
 
