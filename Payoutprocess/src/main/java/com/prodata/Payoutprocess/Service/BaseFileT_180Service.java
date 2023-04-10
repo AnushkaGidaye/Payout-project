@@ -47,4 +47,12 @@ public interface BaseFileT_180Service {
 
 	public List<BaseFileStatus> countOfT180();
 
+	int getLatestCountDiscrepancy(String userName, String currentdate);
+
+	BaseFile getappDetailsDiscrepancy(String empId);
+
+	int updateUserDiscrepancy(String empId);
+
+	boolean insertdiscrepancyCase(BaseFile coinitiated, String policyno);
+
 }

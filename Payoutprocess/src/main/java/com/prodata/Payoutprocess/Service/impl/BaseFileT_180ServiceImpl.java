@@ -121,11 +121,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'One Rs Ok' , finalRemark = 'One Rs Ok' where custname = onersname");
+					"update [payout].[dbo].[payoutfile] set remark = 'One Rs Ok'  where custname = onersname");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , finalRemark = 'Need To Be Check' where onersname = 'NA'");
+					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where onersname = 'NA'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark ='Partial OK' , finalRemark = 'Partial OK' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
+					"update [payout].[dbo].[payoutfile] set remark ='Partial OK' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -392,6 +392,26 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	@Override
 	public List<BaseFileStatus> countOfT180() {
 		return companyinitiatedrepo.countOfT180();
+	}
+
+	@Override
+	public int getLatestCountDiscrepancy(String userName, String currentdate) {
+		return companyinitiatedrepo.getLatestCountDiscrepancy(userName, currentdate);
+	}
+
+	@Override
+	public BaseFile getappDetailsDiscrepancy(String empId) {
+		return companyinitiatedrepo.getappDetailsDiscrepancy(empId);
+	}
+
+	@Override
+	public int updateUserDiscrepancy(String empId) {
+		return companyinitiatedrepo.updateUserDiscrepancy(empId);
+	}
+
+	@Override
+	public boolean insertdiscrepancyCase(BaseFile coinitiated, String policyno) {
+		return companyinitiatedrepo.insertdiscrepancyCase(coinitiated, policyno);
 	}
 
 }

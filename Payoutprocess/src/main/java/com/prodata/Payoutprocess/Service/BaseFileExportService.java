@@ -30,5 +30,7 @@ public interface BaseFileExportService {
 
 	List<ExportSummaryBaseFile> summaryformat(String startdate, String enddate);
 
-	List<Export_SamplingFile> productivity(String startdate, String enddate);
+	List<Export_SamplingFile> productivityOkCases(String startdate, String enddate);
+
+	List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate);
 }

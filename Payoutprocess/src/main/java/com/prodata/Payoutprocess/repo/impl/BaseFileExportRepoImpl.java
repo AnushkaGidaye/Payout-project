@@ -142,7 +142,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 		final String query = "select contractno,'','Co-Initiated','',custfullname,onersname,kyc_name,'" + ipriId + "','"
 				+ ipriName
-				+ "','','','' from [payout].[dbo].[payoutfile] where namediscripancy != 'Name matched' and convert(date,[processdate],105) between '"
+				+ "','','','' from [payout].[dbo].[payoutfile] where namediscripancy = 'Refer To Ipru' and flag = 'N' and convert(date,[processdate],105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportMandateVerification>>() {
@@ -244,9 +244,30 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	}
 
 	@Override
-	public List<Export_SamplingFile> productivity(String startdate, String enddate) {
+	public List<Export_SamplingFile> productivityOkCases(String startdate, String enddate) {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,process_Name,processdate from [payout].[dbo].[payoutfile] where flag='N'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and status='Process' and namediscripancy = 'Name matched'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate) {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and status='Discrepancy'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override

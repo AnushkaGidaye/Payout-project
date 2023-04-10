@@ -83,7 +83,9 @@
 						<li><a
 							href="../basefileprocess/NeedToBeCheck?status=NeedToBeCheck">Need
 								To Be Check</a></li>
-						<li><a href="#">Discrepancy Pool</a></li>
+						<li><a
+							href="../basefileprocess/discrepancyCase?status=discrepancyCase">Discrepancy
+								Pool</a></li>
 					</ul>
 				</li>
 				<li>T - 04

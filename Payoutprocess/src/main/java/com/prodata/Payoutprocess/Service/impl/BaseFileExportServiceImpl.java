@@ -464,8 +464,13 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	}
 
 	@Override
-	public List<Export_SamplingFile> productivity(String startdate, String enddate) {
-		return companyinitiatedexportrepo.productivity(startdate, enddate);
+	public List<Export_SamplingFile> productivityOkCases(String startdate, String enddate) {
+		return companyinitiatedexportrepo.productivityOkCases(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate) {
+		return companyinitiatedexportrepo.productivityDiscrepancyCases(startdate, enddate);
 	}
 
 }
