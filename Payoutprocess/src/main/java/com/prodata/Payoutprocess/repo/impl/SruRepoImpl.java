@@ -29,8 +29,8 @@ public class SruRepoImpl implements SruRepo {
 
 	@Override
 	public boolean insertSplitPayment(SruModel assignment) {
-		
-		System.out.println("split "+assignment.getSplitRemarks());
+
+		System.out.println("split " + assignment.getSplitRemarks());
 
 		try {
 
@@ -103,44 +103,21 @@ public class SruRepoImpl implements SruRepo {
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ?",
 						assignment.getPolicyno(), assignment.getCallid());
 
-			} else if (assignment.getRemarks().equals("Stop Payment pool")) {
+			}
+
+			else if (assignment.getPaymentmode().equals("A")) {
 
 				jdbctemplate.update(
 						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,"
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
-								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='STOP PAYMENT POOL',  flag = 'N',status = ?  where policyno = ? and callid = ?",
+								+ " [processdate] = ? ,remarks = 'Web Payment' ,onersstatus = 'One Rs Ok',CurrentStatus='OK TO PROCESS',  flag = 'D' , status = ?  where policyno = ? and callid = ?",
 						assignment.getMailredate(), assignment.getSuspenseamt(), assignment.getNrenroind(),
 						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
 						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
 						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
 						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
-						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrnno(),
-						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarks(),
-						assignment.getRemarkstatus(), assignment.getPolicyno(), assignment.getCallid());
-
-				jdbctemplate.update(
-						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ?",
-						assignment.getPolicyno(), assignment.getCallid());
-
-				jdbctemplate.update(
-						"update a set a.cheq_Amt=b.Net_Amt,a.cheq_Date=b.Dispatch_Date,a.cheq_Number=b.Cheque_No FROM payout.[dbo].sru_masterfile a,[payout].[dbo].[Cheque_TOT] b where a.prn=b.PRN and a.policyno=? and a.callid=?",
-						assignment.getPolicyno(), assignment.getCallid());
-
-			} else if (assignment.getRemarks().equals("Unclaim Pool")) {
-
-				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,"
-								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
-								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  transactio_No = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
-								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='UNCLAIM PAYMENT POOL',  flag = 'N',status = ?  where policyno = ? and callid = ?",
-						assignment.getMailredate(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
-						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
-						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
-						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
-						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getTransactionno(),
+						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrn(),
 						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
 						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarks(),
 						assignment.getRemarkstatus(), assignment.getPolicyno(), assignment.getCallid());
@@ -188,21 +165,49 @@ public class SruRepoImpl implements SruRepo {
 	}
 
 	@Override
+	public boolean insertStopUnclaim(SruModel assignment, String policyno) {
+
+		jdbctemplate.update(
+				"Update [payout].[dbo].[sru_masterfile] set remarks='Name Checking Done' ,onersstatus = 'One Rs Ok', CurrentStatus = ? , [assignto] = ? ,  [processdate] = ? , flag = 'D' , status = ?"
+						+ " where policyno = ? and callid = ?",
+				assignment.getRemarks(), assignment.getRemarkby(), assignment.getRemarkdate(),
+				assignment.getRemarkstatus(), assignment.getPolicyno(), assignment.getCallid());
+
+		return false;
+	}
+
+	@Override
 	public boolean insertNameChecking(SruModel assignment, String policyno) {
 
 		try {
 
 			if (assignment.getCheckName().equals("Name Match")) {
 
-				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set remarks='One Rs Ok' ,status='Process', CurrentStatus='OK TO PROCESS' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'D' , reassignCase = NULL where [policyno] = ? and callid = ?",
-						assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
-						assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
+				if (assignment.getRemarks().equals("Unclaim Pool")) {
+
+					jdbctemplate.update(
+							"Update [payout].[dbo].[sru_masterfile] set remarks='Unclaim Payment' ,status='Process', CurrentStatus='UNCLAIM PAYMENT POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'N' , reassignCase = NULL where [policyno] = ? and callid = ?",
+							assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
+							assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
+
+				} else if (assignment.getRemarks().equals("Stop Payment")) {
+
+					jdbctemplate.update(
+							"Update [payout].[dbo].[sru_masterfile] set remarks='Stop Payment' ,status='Process', CurrentStatus='STOP PAYMENT POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'N' , reassignCase = NULL where [policyno] = ? and callid = ?",
+							assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
+							assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
+
+				} else {
+					jdbctemplate.update(
+							"Update [payout].[dbo].[sru_masterfile] set remarks='Name Checking Done' ,onersstatus = 'One Rs Ok' , status='Process', CurrentStatus='OK TO PROCESS' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'D' , reassignCase = NULL where [policyno] = ? and callid = ?",
+							assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
+							assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
+				}
 
 			} else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set remarks='Name Mismatch' ,status='Discrepancy', CurrentStatus='DISCREPANCY POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'D' , reassignCase = NULL where [policyno] = ? and callid = ?",
+						"Update [payout].[dbo].[sru_masterfile] set remarks='Name Mismatch' ,status='Discrepancy', CurrentStatus='DISCREPANCY POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'N' , reassignCase = NULL where [policyno] = ? and callid = ?",
 						assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
 						assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
 
@@ -357,7 +362,7 @@ public class SruRepoImpl implements SruRepo {
 		if ("Split".equals(split)) {
 
 			List<SruModel> l = jdbctemplate.query(
-					"select callid,policyno,onersifsc,onersaccno,onersname,bankstatus,bankremarks,clientname from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and flag = 'N' and paymentmode != 'A' and CurrentStatus in ('NEED TO BE CHECK','PARTIAL OK') and splitpayment = 'Split' and assignto = '"
+					"select callid,policyno,onersifsc,onersaccno,onersname,bankstatus,bankremarks,clientname,remarks from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and flag = 'N' and paymentmode != 'A' and CurrentStatus in ('NEED TO BE CHECK','PARTIAL OK') and splitpayment = 'Split' and assignto = '"
 							+ username + "'",
 					new fetchnamecheckingpolicy(), policyNo, callId);
 			return l;
@@ -365,7 +370,7 @@ public class SruRepoImpl implements SruRepo {
 		} else {
 
 			List<SruModel> l = jdbctemplate.query(
-					"select callid,policyno,onersifsc,onersaccno,onersname,bankstatus,bankremarks,clientname from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and flag = 'N' and paymentmode != 'A' and CurrentStatus in ('NEED TO BE CHECK','PARTIAL OK') and splitpayment is NULL and assignto = '"
+					"select callid,policyno,onersifsc,onersaccno,onersname,bankstatus,bankremarks,clientname,remarks from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and flag = 'N' and paymentmode != 'A' and CurrentStatus in ('NEED TO BE CHECK','PARTIAL OK') and splitpayment is NULL and assignto = '"
 							+ username + "'",
 					new fetchnamecheckingpolicy(), policyNo, callId);
 			return l;
@@ -386,6 +391,7 @@ public class SruRepoImpl implements SruRepo {
 			assignment.setBankStatus(rs.getString("bankstatus"));
 			assignment.setBankRemarks(rs.getString("bankremarks"));
 			assignment.setCustname(rs.getString("clientname"));
+			assignment.setRemarks(rs.getString("remarks"));
 
 			return assignment;
 		}

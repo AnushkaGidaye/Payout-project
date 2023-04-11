@@ -138,4 +138,9 @@ public class SruServiceImpl implements SruService {
 		return assignmentbasedrepo.insertSplitPayment(assignment);
 	}
 
+	@Override
+	public boolean insertStopUnclaim(SruModel assignment, String policyno) {
+		return assignmentbasedrepo.insertStopUnclaim(assignment, policyno);
+	}
+
 }

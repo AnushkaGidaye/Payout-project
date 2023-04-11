@@ -218,9 +218,9 @@ public class SruUploadServiceImpl implements SruUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update(
-				"update a set a.remarks='Assign to SRU' , a.flag='Y' , a.CurrentStatus='DE POOL' FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[sru_UploadFile] b where a.policyno=b.policyno and a.callid=b.callid");
+				"update a set a.remarks='Assign to SRU' , a.flag='Y' , a.CurrentStatus='DE POOL' FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[sru_UploadFile] b where a.policyno=b.policyno and a.callid=b.callid and a.CurrentStatus='DISCREPANCY POOL'");
 		jdbctemplate.update(
-				"update a set a.remarks='Assign to SRU' FROM [payout].[dbo].[sru_UploadFile] a,[payout].[dbo].sru_masterfile b where a.policyno=b.policyno and a.callid=b.callid");
+				"update a set a.remarks='Assign to SRU' FROM [payout].[dbo].[sru_UploadFile] a,[payout].[dbo].sru_masterfile b where a.policyno=b.policyno and a.callid=b.callid and b.CurrentStatus='DISCREPANCY POOL'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[sru_UploadFile] set remarks = 'Fresh Case' , CurrentStatus='DE POOL' , flag='Y' where remarks is NULL");
 		jdbctemplate.update(

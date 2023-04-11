@@ -285,4 +285,34 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		});
 	}
 
+	@Override
+	public List<Export_SamplingFile> okToProcessStatusFile() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkStatusFile() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckStatusFile() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Export_SamplingFile> discrepancyCaseStatusFile() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

@@ -473,4 +473,29 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.productivityDiscrepancyCases(startdate, enddate);
 	}
 
+	@Override
+	public List<Export_SamplingFile> okToProcessStatusFile() {
+		return companyinitiatedexportrepo.okToProcessStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkStatusFile() {
+		return companyinitiatedexportrepo.partialOkStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckStatusFile() {
+		return companyinitiatedexportrepo.needToBeCheckStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
+		return companyinitiatedexportrepo.oneRsNotDoneStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> discrepancyCaseStatusFile() {
+		return companyinitiatedexportrepo.discrepancyCaseStatusFile();
+	}
+
 }

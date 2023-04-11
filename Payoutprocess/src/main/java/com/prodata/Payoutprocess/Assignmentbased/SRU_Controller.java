@@ -323,13 +323,13 @@ public class SRU_Controller {
 
 			} else if (status.equals("stopPaymentPool")) {
 
-				assignmentservice.insertSruData(assignment, policyno);
+				assignmentservice.insertStopUnclaim(assignment, policyno);
 
 				return "redirect:/SruProcess/toDoListStopPayemnt?status=" + status;
 
 			} else if (status.equals("unclaimPool")) {
 
-				assignmentservice.insertSruData(assignment, policyno);
+				assignmentservice.insertStopUnclaim(assignment, policyno);
 
 				return "redirect:/SruProcess/toDoListUnclaim?status=" + status;
 
@@ -558,8 +558,6 @@ public class SRU_Controller {
 	public String policyDetailsNameChecking(@RequestParam("policyNo") String policyNo,
 			@RequestParam("Callid") String callId, Model m, HttpSession s,
 			@RequestParam(name = "split", defaultValue = "NULL") String split) {
-
-		System.out.println("split " + split);
 
 		try {
 
