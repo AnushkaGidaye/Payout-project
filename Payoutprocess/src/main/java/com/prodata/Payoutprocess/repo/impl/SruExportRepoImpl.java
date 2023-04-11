@@ -135,7 +135,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_Re1authentication> re1exportfile(String startdate, String enddate) {
 
-		final String query = "select policyno,clientname,bankaccno,ifsc,clientid,'SRU' from [payout].[dbo].[sru_masterfile] where flag = 'N' and CurrentStatus='ReOne POOL' and convert(date,[processdate],105) between '"
+		final String query = "select policyno,clientname,bankaccno,ifsc,clientid,'SRU' from [payout].[dbo].[sru_masterfile] where flag = 'N' and CurrentStatus='ReOne POOL' or convert(date,[processdate],105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_Re1authentication>>() {
