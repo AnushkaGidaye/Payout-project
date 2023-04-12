@@ -4,6 +4,10 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -22,13 +26,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.AnnuityServices;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
-import com.prodata.Payoutprocess.model.ExportAnnuityFile;
+import com.prodata.Payoutprocess.model.Export_AnnuityFile;
 
-public class Annuity_FileExport implements ExportProcessor{
-	
+@Service
+public class Annuity_FileExport implements ExportProcessor {
+
 	@Autowired
 	AnnuityServices annuityServices;
 
@@ -61,14 +67,6 @@ public class Annuity_FileExport implements ExportProcessor{
 		XSSFCell headerCell20 = rowHeader.createCell(19);
 		XSSFCell headerCell21 = rowHeader.createCell(20);
 		XSSFCell headerCell22 = rowHeader.createCell(21);
-		XSSFCell headerCell23 = rowHeader.createCell(22);
-		XSSFCell headerCell24 = rowHeader.createCell(23);
-		XSSFCell headerCell25 = rowHeader.createCell(24);
-		XSSFCell headerCell26 = rowHeader.createCell(25);
-		XSSFCell headerCell27 = rowHeader.createCell(26);
-		XSSFCell headerCell28 = rowHeader.createCell(27);
-		XSSFCell headerCell29 = rowHeader.createCell(28);
-		XSSFCell headerCell30 = rowHeader.createCell(29);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -149,28 +147,28 @@ public class Annuity_FileExport implements ExportProcessor{
 		style6.setBorderRight(BorderStyle.THIN);
 		style6.setBorderLeft(BorderStyle.THIN);
 
-		headerCell1.setCellValue("CONTRACT_NUMBER");
+		headerCell1.setCellValue("CHDRNUM");
 		headerCell1.setCellStyle(style3);
 
-		headerCell2.setCellValue("MATURITY_DATE");
+		headerCell2.setCellValue("Repnum");
 		headerCell2.setCellStyle(style);
 
-		headerCell3.setCellValue("TYPE");
+		headerCell3.setCellValue("Application no");
 		headerCell3.setCellStyle(style3);
 
-		headerCell4.setCellValue("APP NO");
+		headerCell4.setCellValue("REGPAYFREQ");
 		headerCell4.setCellStyle(style3);
 
-		headerCell5.setCellValue("Calldesc");
+		headerCell5.setCellValue("NEXT_PAYDATE");
 		headerCell5.setCellStyle(style3);
 
-		headerCell6.setCellValue("Recvd(D)");
+		headerCell6.setCellValue("DUE DATE");
 		headerCell6.setCellStyle(style3);
 
-		headerCell7.setCellValue("EPM A/c");
+		headerCell7.setCellValue("Calldesc");
 		headerCell7.setCellStyle(style3);
 
-		headerCell8.setCellValue("TRUE/FASLE");
+		headerCell8.setCellValue("Recvd(D)");
 		headerCell8.setCellStyle(style3);
 
 		headerCell9.setCellValue("Mandate Ref No.");
@@ -191,55 +189,31 @@ public class Annuity_FileExport implements ExportProcessor{
 		headerCell14.setCellValue("Mandate Status");
 		headerCell14.setCellStyle(style4);
 
-		headerCell15.setCellValue("IFSC CODE");
+		headerCell15.setCellValue("IFSC");
 		headerCell15.setCellStyle(style3);
 
-		headerCell16.setCellValue("New IFSC");
+		headerCell16.setCellValue("Merger ifsc");
 		headerCell16.setCellStyle(style);
 
-		headerCell17.setCellValue("Type");
+		headerCell17.setCellValue("Death Date");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("Mode");
+		headerCell18.setCellValue("Customer Client Number");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("NM CODE");
+		headerCell19.setCellValue("Cust Full Name");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("Death Date");
+		headerCell20.setCellValue("RS1_Name");
 		headerCell20.setCellStyle(style3);
 
-		headerCell21.setCellValue("Srcebus");
+		headerCell21.setCellValue("RemarkOners");
 		headerCell21.setCellStyle(style5);
 
-		headerCell22.setCellValue("Trustee client id");
+		headerCell22.setCellValue("Remark");
 		headerCell22.setCellStyle(style5);
 
-		headerCell23.setCellValue("Trustee Name");
-		headerCell23.setCellStyle(style5);
-
-		headerCell24.setCellValue("Assignee id");
-		headerCell24.setCellStyle(style6);
-
-		headerCell25.setCellValue("Assignee name");
-		headerCell25.setCellStyle(style6);
-
-		headerCell26.setCellValue("Client Number");
-		headerCell26.setCellStyle(style6);
-
-		headerCell27.setCellValue("Cust Full Name");
-		headerCell27.setCellStyle(style6);
-
-		headerCell28.setCellValue("RS1 name ");
-		headerCell28.setCellStyle(style3);
-
-		headerCell29.setCellValue("RS1 STATUS");
-		headerCell29.setCellStyle(style3);
-
-		headerCell30.setCellValue("Remark");
-		headerCell30.setCellStyle(style3);
-
-		List<ExportAnnuityFile> transactionList = annuityServices.annuityFile(startdate, enddate);
+		List<Export_AnnuityFile> transactionList = annuityServices.annuityFile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -289,34 +263,40 @@ public class Annuity_FileExport implements ExportProcessor{
 			remarkoners.setCellValue(transactionList.get(row - 1).getRemarkoners());
 			remark.setCellValue(transactionList.get(row - 1).getRemark());
 
-			chdrnum.setCellStyle(style3);
-			repnum.setCellStyle(style3);
-			applicationno.setCellStyle(style3);
-			regpayfreq.setCellStyle(style3);
-			nextpaydate.setCellStyle(style3);
-			duedate.setCellStyle(style3);
-			calldesc.setCellStyle(style3);
-			recvd.setCellStyle(style3);
-			mandaterefno.setCellStyle(style3);
-			reqntype.setCellStyle(style3);
-			effectivedate.setCellStyle(style3);
-			bankacc.setCellStyle(style3);
-			bankaccno.setCellStyle(style3);
-			mandatestatus.setCellStyle(style3);
-			ifsc.setCellStyle(style3);
-			mergerifsc.setCellStyle(style3);
-			deathdate.setCellStyle(style3);
-			customerclientnumber.setCellStyle(style3);
-			custfullname.setCellStyle(style3);
-			rs1name.setCellStyle(style3);
-			remarkoners.setCellStyle(style3);
-			remark.setCellStyle(style3);
+			chdrnum.setCellStyle(style1);
+			repnum.setCellStyle(style1);
+			applicationno.setCellStyle(style1);
+			regpayfreq.setCellStyle(style1);
+			nextpaydate.setCellStyle(style1);
+			duedate.setCellStyle(style1);
+			calldesc.setCellStyle(style1);
+			recvd.setCellStyle(style1);
+			mandaterefno.setCellStyle(style1);
+			reqntype.setCellStyle(style1);
+			effectivedate.setCellStyle(style1);
+			bankacc.setCellStyle(style1);
+			bankaccno.setCellStyle(style1);
+			mandatestatus.setCellStyle(style1);
+			ifsc.setCellStyle(style1);
+			mergerifsc.setCellStyle(style1);
+			deathdate.setCellStyle(style1);
+			customerclientnumber.setCellStyle(style1);
+			custfullname.setCellStyle(style1);
+			rs1name.setCellStyle(style1);
+			remarkoners.setCellStyle(style1);
+			remark.setCellStyle(style1);
 
 		}
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/Companyinitiated/payout/Output/Payout File.xlsx")) {
+				"//192.168.6.211//upload/Payout/Coinitiated Export/Annuity File/Annuity File_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/Companyinitiated/payout/Output/Payout File.xlsx";
+			String fileName = "//192.168.6.211//upload/Payout/Coinitiated Export/Annuity File/Annuity File_" + today
+					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

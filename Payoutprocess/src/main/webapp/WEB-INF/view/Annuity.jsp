@@ -62,7 +62,7 @@
 				<li>Annuity Case
 					<ul class="sub-menu">
 						<li><a href="../annuity/partialOk?status=partialOk">Partial Ok</a></li>
-						<li><a href="#">Need To Be Check</a></li>
+						<li><a href="../annuity/needToBeCheck?status=NeedToBeCheck">Need To Be Check</a></li>
 					</ul>
 				</li>
 				<li><a href="#">Status</a></li>

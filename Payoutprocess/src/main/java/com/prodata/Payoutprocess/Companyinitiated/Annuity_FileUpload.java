@@ -51,18 +51,18 @@ public class Annuity_FileUpload implements UploadProcessor {
 				Date maturitydate = row.getCell(1) != null ? row.getCell(1).getDateCellValue() : null;
 				String type = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 
-				uplfilesservice.insertpayout_file(contractno, maturitydate, type, paramList);
+				uplfilesservice.insertAnnuityFile(contractno, maturitydate, type, paramList);
 
 			}
 
-			uplfilesservice.insertpayout_file(paramList, s);
+			uplfilesservice.insertAnnuityFile(paramList, s);
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Annuity File'");
 
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
-		return "payout sucess";
+		return "annuity sucess";
 	}
 
 }

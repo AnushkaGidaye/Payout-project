@@ -1,14 +1,14 @@
 package com.prodata.Payoutprocess.model;
 
-public class ExportBulkAssignClosure {
+public class Export_BulkAssignClosure {
 
 	String callid, assignegrp, subgrp, assignee, notebyassignee, documentreceived;
 
-	public ExportBulkAssignClosure() {
+	public Export_BulkAssignClosure() {
 
 	}
 
-	public ExportBulkAssignClosure(String callid, String assignegrp, String subgrp, String assignee,
+	public Export_BulkAssignClosure(String callid, String assignegrp, String subgrp, String assignee,
 			String notebyassignee, String documentreceived) {
 		super();
 		this.callid = callid;

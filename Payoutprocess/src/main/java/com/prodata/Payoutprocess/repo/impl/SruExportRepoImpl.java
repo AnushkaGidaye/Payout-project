@@ -11,14 +11,14 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.ExportBoSru;
+import com.prodata.Payoutprocess.model.Export_BoSru;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.Export_Re1authentication;
 import com.prodata.Payoutprocess.model.Export_SE06;
 import com.prodata.Payoutprocess.model.Export_StopPayment;
 import com.prodata.Payoutprocess.model.Export_Unclaim;
-import com.prodata.Payoutprocess.model.ExportBulkAssignClosure;
-import com.prodata.Payoutprocess.model.ExportBulkAssignCreation;
+import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
+import com.prodata.Payoutprocess.model.Export_BulkAssignCreation;
 import com.prodata.Payoutprocess.model.Export_srufile;
 import com.prodata.Payoutprocess.repo.SruExportRepo;
 
@@ -90,7 +90,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	}
 
 	@Override
-	public List<ExportBulkAssignCreation> blukassignmentcreation(String startdate, String enddate) {
+	public List<Export_BulkAssignCreation> blukassignmentcreation(String startdate, String enddate) {
 
 		jdbcTemplate.update(
 				"update [payout].[dbo].[sru_masterfile] set reason = CONCAT('Payment Process Done ' , prn) where reason is NULL");
@@ -98,12 +98,12 @@ public class SruExportRepoImpl implements SruExportRepo {
 		final String query = "select callid,'CustomerService','SRU','SRU',reason,'J2' from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportBulkAssignCreation>>() {
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkAssignCreation>>() {
 			@Override
-			public List<ExportBulkAssignCreation> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<ExportBulkAssignCreation> studentList = new ArrayList<ExportBulkAssignCreation>();
+			public List<Export_BulkAssignCreation> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_BulkAssignCreation> studentList = new ArrayList<Export_BulkAssignCreation>();
 				while (rs.next()) {
-					ExportBulkAssignCreation student = new ExportBulkAssignCreation(rs.getString(1), rs.getString(2),
+					Export_BulkAssignCreation student = new Export_BulkAssignCreation(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6));
 					studentList.add(student);
 				}
@@ -113,17 +113,17 @@ public class SruExportRepoImpl implements SruExportRepo {
 	}
 
 	@Override
-	public List<ExportBulkAssignClosure> blukassignmentclosure(String startdate, String enddate) {
+	public List<Export_BulkAssignClosure> blukassignmentclosure(String startdate, String enddate) {
 
 		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts','',CONCAT('Payment Process Done ' , prn) from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportBulkAssignClosure>>() {
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkAssignClosure>>() {
 			@Override
-			public List<ExportBulkAssignClosure> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<ExportBulkAssignClosure> studentList = new ArrayList<ExportBulkAssignClosure>();
+			public List<Export_BulkAssignClosure> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_BulkAssignClosure> studentList = new ArrayList<Export_BulkAssignClosure>();
 				while (rs.next()) {
-					ExportBulkAssignClosure student = new ExportBulkAssignClosure(rs.getString(1), rs.getString(2),
+					Export_BulkAssignClosure student = new Export_BulkAssignClosure(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6));
 					studentList.add(student);
 				}
@@ -153,16 +153,16 @@ public class SruExportRepoImpl implements SruExportRepo {
 	}
 
 	@Override
-	public List<ExportBoSru> boformatexport() {
+	public List<Export_BoSru> boformatexport() {
 
 		final String query = "select callid,policyno from [payout].[dbo].[sru_masterfile] where flag='Y' and remarks = 'Fresh Case'";
 
-		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportBoSru>>() {
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BoSru>>() {
 			@Override
-			public List<ExportBoSru> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<ExportBoSru> studentList = new ArrayList<ExportBoSru>();
+			public List<Export_BoSru> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_BoSru> studentList = new ArrayList<Export_BoSru>();
 				while (rs.next()) {
-					ExportBoSru student = new ExportBoSru(rs.getString(1), rs.getString(2));
+					Export_BoSru student = new Export_BoSru(rs.getString(1), rs.getString(2));
 					studentList.add(student);
 				}
 				return studentList;

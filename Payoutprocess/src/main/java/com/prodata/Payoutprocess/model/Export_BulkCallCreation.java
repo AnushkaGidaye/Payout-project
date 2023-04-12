@@ -1,15 +1,15 @@
 package com.prodata.Payoutprocess.model;
 
-public class ExportBulkCallCreation {
+public class Export_BulkCallCreation {
 
 	String policyno, appnumber, custtype, custid, agentid, tracker, category, mastercalltype, calltype, subtype, city,
 			location, clienttype, calldesc, callsource, callsourceref, fisrtname, lastename;
 
-	public ExportBulkCallCreation() {
+	public Export_BulkCallCreation() {
 
 	}
 
-	public ExportBulkCallCreation(String policyno, String appnumber, String custtype, String custid, String agentid,
+	public Export_BulkCallCreation(String policyno, String appnumber, String custtype, String custid, String agentid,
 			String tracker, String category, String mastercalltype, String calltype, String subtype, String city,
 			String location, String clienttype, String calldesc, String callsource, String callsourceref,
 			String fisrtname, String lastename) {

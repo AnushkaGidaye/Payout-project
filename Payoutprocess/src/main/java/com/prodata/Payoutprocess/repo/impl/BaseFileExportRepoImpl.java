@@ -17,7 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Repository;
 
-import com.prodata.Payoutprocess.model.ExportBulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
@@ -106,18 +106,18 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	}
 
 	@Override
-	public List<ExportBulkCallCreation> exportbulkcall(String startdate, String enddate, int offset, int rownum) {
+	public List<Export_BulkCallCreation> exportbulkcall(String startdate, String enddate, int offset, int rownum) {
 
 		final String query = "select contractno,appno,'dbo.customer','00000000','00000000','ipru33338','InternalTrackin','Settlements','Payouts','Refund of premiums','','','NULL','Please refer approval and process payout','Finops','Analysis','','' from (select record = ROW_NUMBER() over(order by contractno asc) ,* from [payout].[dbo].[payoutfile] where [accno remark] in ('Payout Acc','Epm Acc') and remark='Need To Be Check' order by contractno asc offset "
 				+ offset + " rows) as countif where countif.record <= " + rownum
 				+ " and [accno remark] in ('Payout Acc','Epm Acc') and remark='Need To Be Check'";
 
-		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportBulkCallCreation>>() {
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkCallCreation>>() {
 			@Override
-			public List<ExportBulkCallCreation> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<ExportBulkCallCreation> studentList = new ArrayList<ExportBulkCallCreation>();
+			public List<Export_BulkCallCreation> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_BulkCallCreation> studentList = new ArrayList<Export_BulkCallCreation>();
 				while (rs.next()) {
-					ExportBulkCallCreation student = new ExportBulkCallCreation(rs.getString(1), rs.getString(2),
+					Export_BulkCallCreation student = new Export_BulkCallCreation(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),

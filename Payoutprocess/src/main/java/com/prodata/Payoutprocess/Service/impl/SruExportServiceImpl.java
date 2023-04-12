@@ -10,9 +10,9 @@ import com.prodata.Payoutprocess.Service.SruExportService;
 import com.prodata.Payoutprocess.model.Export_SE06;
 import com.prodata.Payoutprocess.model.Export_StopPayment;
 import com.prodata.Payoutprocess.model.Export_Unclaim;
-import com.prodata.Payoutprocess.model.ExportBulkAssignClosure;
-import com.prodata.Payoutprocess.model.ExportBulkAssignCreation;
-import com.prodata.Payoutprocess.model.ExportBoSru;
+import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
+import com.prodata.Payoutprocess.model.Export_BulkAssignCreation;
+import com.prodata.Payoutprocess.model.Export_BoSru;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.Export_Re1authentication;
 import com.prodata.Payoutprocess.model.Export_srufile;
@@ -43,12 +43,12 @@ public class SruExportServiceImpl implements SruExportService {
 	}
 
 	@Override
-	public List<ExportBulkAssignCreation> blukassignmentcreation(String startdate, String enddate) {
+	public List<Export_BulkAssignCreation> blukassignmentcreation(String startdate, String enddate) {
 		return assignmentrepo.blukassignmentcreation(startdate, enddate);
 	}
 
 	@Override
-	public List<ExportBulkAssignClosure> blukassignmentclosure(String startdate, String enddate) {
+	public List<Export_BulkAssignClosure> blukassignmentclosure(String startdate, String enddate) {
 		return assignmentrepo.blukassignmentclosure(startdate, enddate);
 	}
 
@@ -58,7 +58,7 @@ public class SruExportServiceImpl implements SruExportService {
 	}
 
 	@Override
-	public List<ExportBoSru> boformatexport() {
+	public List<Export_BoSru> boformatexport() {
 		return assignmentrepo.boformatexport();
 	}
 
