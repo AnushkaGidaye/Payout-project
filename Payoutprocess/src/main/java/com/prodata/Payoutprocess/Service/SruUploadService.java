@@ -27,6 +27,8 @@ public interface SruUploadService {
 
 	public String queryExe(HttpSession s);
 
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
 	public String insertEmailData(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertEmailData(String callid, String policyno, List<MapSqlParameterSource> list, HttpSession s);
@@ -57,6 +59,8 @@ public interface SruUploadService {
 			String dispatchby, String branchname, String instruction, String gmid, String sascode, String sastype,
 			String clientid, String bankdetailsremarks, String pmmremarks, String minoraltrremark, String remark,
 			List<MapSqlParameterSource> list);
+
+	// -------------------------------------------------------------------------------------------------------------------------------------------
 
 	public String prnnoquery();
 

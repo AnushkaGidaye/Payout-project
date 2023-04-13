@@ -42,7 +42,7 @@ public class SamplingProductivity_Export implements ExportProcessor {
 			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
-		XSSFSheet sheet = workbook.createSheet("Prcess Cases");
+		XSSFSheet sheet = workbook.createSheet("Ok To Process");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
 		XSSFCell headerCell2 = rowHeader.createCell(1);
@@ -113,7 +113,8 @@ public class SamplingProductivity_Export implements ExportProcessor {
 		headerCell13.setCellValue("Sampling Date");
 		headerCell13.setCellStyle(style1);
 
-		List<Export_SamplingFile> transactionList = companyinitiateexportservice.productivity(startdate, enddate);
+		List<Export_SamplingFile> transactionList = companyinitiateexportservice.productivityOkCases(startdate,
+				enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -160,135 +161,134 @@ public class SamplingProductivity_Export implements ExportProcessor {
 			processByDate.setCellStyle(style1);
 
 		}
-		
-//		XSSFSheet sheet = workbook.createSheet("Prcess Cases");
-//		XSSFRow rowHeader = sheet.createRow(0);
-//		XSSFCell headerCell1 = rowHeader.createCell(0);
-//		XSSFCell headerCell2 = rowHeader.createCell(1);
-//		XSSFCell headerCell3 = rowHeader.createCell(2);
-//		XSSFCell headerCell4 = rowHeader.createCell(3);
-//		XSSFCell headerCell5 = rowHeader.createCell(4);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
-//		XSSFCell headerCell7 = rowHeader.createCell(6);
-//		XSSFCell headerCell8 = rowHeader.createCell(7);
-//		XSSFCell headerCell9 = rowHeader.createCell(8);
-//		XSSFCell headerCell10 = rowHeader.createCell(9);
-//		XSSFCell headerCell11 = rowHeader.createCell(10);
-//		XSSFCell headerCell12 = rowHeader.createCell(11);
-//		XSSFCell headerCell13 = rowHeader.createCell(12);
-//
-//		XSSFFont font = workbook.createFont();
-//		font.setFontName("Calibri");
-//		font.setFontHeightInPoints((short) 11);
-//
-//		DataFormat fmt2 = workbook.createDataFormat();
-//		CellStyle cellStyle = workbook.createCellStyle();
-//		cellStyle.setDataFormat(fmt2.getFormat("@"));
-//
-//		XSSFCellStyle style1 = workbook.createCellStyle();
-//		style1.setFont(font);
-//		style1.setDataFormat(fmt2.getFormat("@"));
-//		style1.setBorderTop(BorderStyle.THIN);
-//		style1.setBorderBottom(BorderStyle.THIN);
-//		style1.setBorderRight(BorderStyle.THIN);
-//		style1.setBorderLeft(BorderStyle.THIN);
-//
-//		headerCell1.setCellValue("Policy No");
-//		headerCell1.setCellStyle(style1);
-//
-//		headerCell2.setCellValue("Application Number");
-//		headerCell2.setCellStyle(style1);
-//
-//		headerCell3.setCellValue("Payment Mode");
-//		headerCell3.setCellStyle(style1);
-//
-//		headerCell4.setCellValue("Account Number");
-//		headerCell4.setCellStyle(style1);
-//
-//		headerCell5.setCellValue("Ifsc Code");
-//		headerCell5.setCellStyle(style1);
-//
-//		headerCell6.setCellValue("Micr Code");
-//		headerCell6.setCellStyle(style1);
-//
-//		headerCell7.setCellValue("Bank Name");
-//		headerCell7.setCellStyle(style1);
-//
-//		headerCell8.setCellValue("Branch Name");
-//		headerCell8.setCellStyle(style1);
-//
-//		headerCell9.setCellValue("Cust Full Name");
-//		headerCell9.setCellStyle(style1);
-//
-//		headerCell10.setCellValue("Client Number");
-//		headerCell10.setCellStyle(style1);
-//
-//		headerCell11.setCellValue("Final Remarks");
-//		headerCell11.setCellStyle(style1);
-//
-//		headerCell12.setCellValue("Sampler Name");
-//		headerCell12.setCellStyle(style1);
-//
-//		headerCell13.setCellValue("Sampling Date");
-//		headerCell13.setCellStyle(style1);
-//
-//		List<Export_SamplingFile> transactionList = companyinitiateexportservice.productivity(startdate, enddate);
-//		for (int row = 1; row <= transactionList.size(); row++) {
-//			XSSFRow empDataRow = sheet.createRow(row);
-//
-//			XSSFCell contractNo = empDataRow.createCell(0);
-//			XSSFCell applicationNo = empDataRow.createCell(1);
-//			XSSFCell paymentMode = empDataRow.createCell(2);
-//			XSSFCell bankAccNo = empDataRow.createCell(3);
-//			XSSFCell ifscCode = empDataRow.createCell(4);
-//			XSSFCell micrCode = empDataRow.createCell(5);
-//			XSSFCell bankName = empDataRow.createCell(6);
-//			XSSFCell branchName = empDataRow.createCell(7);
-//			XSSFCell custFullName = empDataRow.createCell(8);
-//			XSSFCell clientNumber = empDataRow.createCell(9);
-//			XSSFCell finalRemarks = empDataRow.createCell(10);
-//			XSSFCell processByName = empDataRow.createCell(11);
-//			XSSFCell processByDate = empDataRow.createCell(12);
-//
-//			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
-//			applicationNo.setCellValue(transactionList.get(row - 1).getApplicationNo());
-//			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
-//			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
-//			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-//			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
-//			bankName.setCellValue(transactionList.get(row - 1).getBankName());
-//			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
-//			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
-//			clientNumber.setCellValue(transactionList.get(row - 1).getClientNumber());
-//			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
-//			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
-//			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
-//
-//			contractNo.setCellStyle(style1);
-//			applicationNo.setCellStyle(style1);
-//			paymentMode.setCellStyle(style1);
-//			bankAccNo.setCellStyle(style1);
-//			ifscCode.setCellStyle(style1);
-//			micrCode.setCellStyle(style1);
-//			bankName.setCellStyle(style1);
-//			branchName.setCellStyle(style1);
-//			custFullName.setCellStyle(style1);
-//			clientNumber.setCellStyle(style1);
-//			finalRemarks.setCellStyle(style1);
-//			processByName.setCellStyle(style1);
-//			processByDate.setCellStyle(style1);
-//
-//		}
+
+		XSSFSheet sheet1 = workbook.createSheet("Discrepancy Case");
+		XSSFRow rowHeader1 = sheet1.createRow(0);
+		XSSFCell headerCell14 = rowHeader1.createCell(0);
+		XSSFCell headerCell15 = rowHeader1.createCell(1);
+		XSSFCell headerCell16 = rowHeader1.createCell(2);
+		XSSFCell headerCell17 = rowHeader1.createCell(3);
+		XSSFCell headerCell18 = rowHeader1.createCell(4);
+		XSSFCell headerCell19 = rowHeader1.createCell(5);
+		XSSFCell headerCell20 = rowHeader1.createCell(6);
+		XSSFCell headerCell21 = rowHeader1.createCell(7);
+		XSSFCell headerCell22 = rowHeader1.createCell(8);
+		XSSFCell headerCell23 = rowHeader1.createCell(9);
+		XSSFCell headerCell24 = rowHeader1.createCell(10);
+		XSSFCell headerCell25 = rowHeader1.createCell(11);
+		XSSFCell headerCell26 = rowHeader1.createCell(12);
+
+		XSSFFont font1 = workbook.createFont();
+		font1.setFontName("Calibri");
+		font1.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt21 = workbook.createDataFormat();
+		CellStyle cellStyle1 = workbook.createCellStyle();
+		cellStyle1.setDataFormat(fmt21.getFormat("@"));
+
+		XSSFCellStyle style11 = workbook.createCellStyle();
+		style11.setFont(font1);
+		style11.setDataFormat(fmt21.getFormat("@"));
+		style11.setBorderTop(BorderStyle.THIN);
+		style11.setBorderBottom(BorderStyle.THIN);
+		style11.setBorderRight(BorderStyle.THIN);
+		style11.setBorderLeft(BorderStyle.THIN);
+
+		headerCell14.setCellValue("Policy No");
+		headerCell14.setCellStyle(style11);
+
+		headerCell15.setCellValue("Application Number");
+		headerCell15.setCellStyle(style11);
+
+		headerCell16.setCellValue("Payment Mode");
+		headerCell16.setCellStyle(style11);
+
+		headerCell17.setCellValue("Account Number");
+		headerCell17.setCellStyle(style11);
+
+		headerCell18.setCellValue("Ifsc Code");
+		headerCell18.setCellStyle(style11);
+
+		headerCell19.setCellValue("Micr Code");
+		headerCell19.setCellStyle(style11);
+
+		headerCell20.setCellValue("Bank Name");
+		headerCell20.setCellStyle(style11);
+
+		headerCell21.setCellValue("Branch Name");
+		headerCell21.setCellStyle(style11);
+
+		headerCell22.setCellValue("Cust Full Name");
+		headerCell22.setCellStyle(style11);
+
+		headerCell23.setCellValue("Client Number");
+		headerCell23.setCellStyle(style11);
+
+		headerCell24.setCellValue("Discrepancy Reason");
+		headerCell24.setCellStyle(style11);
+
+		headerCell25.setCellValue("Sampler Name");
+		headerCell25.setCellStyle(style11);
+
+		headerCell26.setCellValue("Sampling Date");
+		headerCell26.setCellStyle(style11);
+
+		List<Export_SamplingFile> transactionList1 = companyinitiateexportservice
+				.productivityDiscrepancyCases(startdate, enddate);
+		for (int row = 1; row <= transactionList1.size(); row++) {
+			XSSFRow empDataRow = sheet1.createRow(row);
+
+			XSSFCell contractNo = empDataRow.createCell(0);
+			XSSFCell applicationNo = empDataRow.createCell(1);
+			XSSFCell paymentMode = empDataRow.createCell(2);
+			XSSFCell bankAccNo = empDataRow.createCell(3);
+			XSSFCell ifscCode = empDataRow.createCell(4);
+			XSSFCell micrCode = empDataRow.createCell(5);
+			XSSFCell bankName = empDataRow.createCell(6);
+			XSSFCell branchName = empDataRow.createCell(7);
+			XSSFCell custFullName = empDataRow.createCell(8);
+			XSSFCell clientNumber = empDataRow.createCell(9);
+			XSSFCell finalRemarks = empDataRow.createCell(10);
+			XSSFCell processByName = empDataRow.createCell(11);
+			XSSFCell processByDate = empDataRow.createCell(12);
+
+			contractNo.setCellValue(transactionList1.get(row - 1).getContractNo());
+			applicationNo.setCellValue(transactionList1.get(row - 1).getApplicationNo());
+			paymentMode.setCellValue(transactionList1.get(row - 1).getPaymentMode());
+			bankAccNo.setCellValue(transactionList1.get(row - 1).getBankAccNo());
+			ifscCode.setCellValue(transactionList1.get(row - 1).getIfscCode());
+			micrCode.setCellValue(transactionList1.get(row - 1).getMicrCode());
+			bankName.setCellValue(transactionList1.get(row - 1).getBankName());
+			branchName.setCellValue(transactionList1.get(row - 1).getBranchName());
+			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());
+			clientNumber.setCellValue(transactionList1.get(row - 1).getClientNumber());
+			finalRemarks.setCellValue(transactionList1.get(row - 1).getFinalRemarks());
+			processByName.setCellValue(transactionList1.get(row - 1).getProcessByName());
+			processByDate.setCellValue(transactionList1.get(row - 1).getProcessByDate());
+
+			contractNo.setCellStyle(style11);
+			applicationNo.setCellStyle(style11);
+			paymentMode.setCellStyle(style11);
+			bankAccNo.setCellStyle(style11);
+			ifscCode.setCellStyle(style11);
+			micrCode.setCellStyle(style11);
+			bankName.setCellStyle(style11);
+			branchName.setCellStyle(style11);
+			custFullName.setCellStyle(style11);
+			clientNumber.setCellStyle(style11);
+			finalRemarks.setCellStyle(style11);
+			processByName.setCellStyle(style11);
+			processByDate.setCellStyle(style11);
+
+		}
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/Payout/Coinitiated Export/Re1 Cordys/Re1UploadSampleFile" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("Re1UploadSampleFile" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/Payout/Coinitiated Export/Re1 Cordys/Re1UploadSampleFile" + today
-					+ ".xlsx";
+			String fileName = "Re1UploadSampleFile" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

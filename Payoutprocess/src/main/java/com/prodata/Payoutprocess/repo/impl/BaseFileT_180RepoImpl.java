@@ -33,51 +33,45 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		if (T_180Flag.equals("N")) {
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='GCB' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-180' and type='GCB'");
+					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='GCB' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-180' and type='GCB'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='FRU' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-180' and type='FRU'");
+					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='FRU' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-180' and type='FRU'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='EO' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-180' and type='EO'");
+					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='EO' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-180' and type='EO'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus]  set total = (select count(*) from [payout].[dbo].[payoutfile] where type='MU' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-180' and type='MU'");
+					"update [payout].[dbo].[BaseFileStatus]  set total = (select count(*) from [payout].[dbo].[payoutfile] where type='MU' and flag = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-180' and type='MU'");
+
 			jdbctemplate
 					.update("update [payout].[dbo].[BaseFileStatus] set pending = total where [processName] = 'T-180'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[BaseFileStatus] set done = total-pending where processName='T-180'");
 
-//			jdbctemplate.update(
-//					"update [payout].[dbo].[BaseFileStatus]  set total = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc')  where processName ='countOfT180'");
-//			jdbctemplate.update(
-//					"update [payout].[dbo].[BaseFileStatus] set partialOk = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='countOfT180'");
-//			jdbctemplate.update(
-//					"update [payout].[dbo].[BaseFileStatus] set needToBeCheck = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='countOfT180'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[BaseFileStatus]  set total = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate')  where processName ='countOfT180'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[BaseFileStatus] set partialOk = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate') where processName ='countOfT180'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[BaseFileStatus] set needToBeCheck = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate') where processName ='countOfT180'");
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus]  set total = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark in ('Need To Be Check','Partial OK'))  where processName ='countOfT180'");
+					"update [payout].[dbo].[baseFileSummary] set [countOfBaseFile] = (select count(*) from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate') where fileCount = 'T-180'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set partialOk = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Partial OK') where processName ='countOfT180'");
+					"update [payout].[dbo].[baseFileSummary] set [mandateToBeAttached] = (select count(*) from [payout].[dbo].[payoutfile] where remark='One Rs Ok' and [accno remark] != 'No Mandate') where fileCount = 'T-180'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set needToBeCheck = (select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Need To Be Check') where processName ='countOfT180'");
-
-			jdbctemplate.update(
-					"update [payout].[dbo].[baseFileSummary] set [countOfBaseFile] = (select count(*) from [payout].[dbo].[payoutfile]) where fileCount = 'T-180'");
-			jdbctemplate.update(
-					"update [payout].[dbo].[baseFileSummary] set [mandateToBeAttached] = (select count(*) from [payout].[dbo].[payoutfile] where remark='One Rs Ok') where fileCount = 'T-180'");
-			jdbctemplate.update(
-					"update [payout].[dbo].[baseFileSummary] set [mandateToBeDetached] = (select count(*) from [payout].[dbo].[payoutfile] where remark in ('Need To Be Check','Partial OK')) where fileCount = 'T-180'");
+					"update [payout].[dbo].[baseFileSummary] set [mandateToBeDetached] = (select count(*) from [payout].[dbo].[payoutfile] where remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where fileCount = 'T-180'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[baseFileSummary] set [noMandateCount] = (select count(*) from [payout].[dbo].[payoutfile] where [accno remark]='No Mandate') where fileCount = 'T-180'");
 
 		} else if (T_04Flag.equals("N")) {
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='GCB' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-04' and type='GCB'");
+					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='GCB' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-04' and type='GCB'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='FRU' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-04' and type='FRU'");
+					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='FRU' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-04' and type='FRU'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='EO' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-04' and type='EO'");
+					"update [payout].[dbo].[BaseFileStatus] set total = (select count(*) from [payout].[dbo].[payoutfile] where type='EO' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-04' and type='EO'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[BaseFileStatus]  set total = (select count(*) from [payout].[dbo].[payoutfile] where type='MU' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc') where processName ='T-04' and type='MU'");
+					"update [payout].[dbo].[BaseFileStatus]  set total = (select count(*) from [payout].[dbo].[payoutfile] where type='MU' and [T04_flag] = 'Y' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') where processName ='T-04' and type='MU'");
 			jdbctemplate
 					.update("update [payout].[dbo].[BaseFileStatus] set pending = total where [processName] = 'T-04'");
 			jdbctemplate
@@ -195,11 +189,35 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	}
 
 	@Override
+	public BaseFile searchpolicyPartialOk(String policyData) {
+
+		BaseFile getdata = null;
+
+		getdata = jdbctemplate.queryForObject(
+				"select reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Partial OK' and current_Status = 'REONE PENDING' and [accno remark] != 'No Mandate'",
+				new BaseFileRowMapper(), policyData);
+
+		return getdata;
+	}
+
+	@Override
+	public BaseFile searchpolicyNeedToBeCheck(String policyData) {
+
+		BaseFile getdata = null;
+
+		getdata = jdbctemplate.queryForObject(
+				"select reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Need To Be Check' and current_Status = 'REONE PENDING' and [accno remark] != 'No Mandate'",
+				new BaseNtbcRowMapper(), policyData);
+
+		return getdata;
+	}
+
+	@Override
 	public int getLatestCountPartial(String empId, String currentdate) {
 
 		return jdbctemplate.queryForObject(
-				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=?", Integer.class,
-				empId, currentdate);
+				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=? and remark = 'Partial OK'",
+				Integer.class, empId, currentdate);
 	}
 
 	@Override
@@ -208,23 +226,23 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		BaseFile getData = null;
 
 		try {
-			
+
 			int count = jdbctemplate.queryForObject(
-					"select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc'",
+					"select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING'",
 					Integer.class);
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc'");
+					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING'");
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Partial OK' and [accno remark] != 'Epm Acc' order by maturitydate desc",
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate desc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
-						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc')",
+						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING')",
 						empId);
 
 				jdbctemplate.update(
-						"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc'");
+						"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING'");
 			}
 
 		} catch (Exception e) {
@@ -272,7 +290,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 		int i = 0;
 		jdbctemplate.update(
-				"update [payout].[dbo].[payoutfile] set [assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where  [assignto] = ? and flag = 'Y')",
+				"update [payout].[dbo].[payoutfile] set [assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where [assignto] = ? and flag = 'Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING')",
 				empId);
 
 		return i;
@@ -282,8 +300,8 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	public int getLatestCountNtbc(String empId, String currentdate) {
 
 		return jdbctemplate.queryForObject(
-				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=?", Integer.class,
-				empId, currentdate);
+				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=? and remark = 'Need To Be Check'",
+				Integer.class, empId, currentdate);
 	}
 
 	@Override
@@ -293,21 +311,21 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 		try {
 			int count = jdbctemplate.queryForObject(
-					"select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc'",
+					"select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING'",
 					Integer.class);
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc'");
+					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING'");
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'Epm Acc' order by maturitydate desc",
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate desc",
 						new BaseNtbcRowMapper());
 				jdbctemplate.update(
-						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc')",
+						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING')",
 						empId);
 
 				jdbctemplate.update(
-						"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and [accno remark] != 'Epm Acc'");
+						"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING'");
 			}
 
 		} catch (Exception e) {
@@ -355,7 +373,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 		int i = 0;
 		jdbctemplate.update(
-				"update [payout].[dbo].[payoutfile] set [assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where  [assignto] = ? and flag = 'Y')",
+				"update [payout].[dbo].[payoutfile] set [assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where  [assignto] = ? and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING')",
 				empId);
 
 		return i;
@@ -377,10 +395,10 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			if (coinitiated.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? ,process_Name=?, [processdate] = ? ,  flag = 'N' , status = ? where contractno = ? and remark='Partial OK'",
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark='DISCREPANCY' , [current_Status] = 'REONE DONE' where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-						coinitiated.getDiscripancytag(), coinitiated.getRemarkby(), coinitiated.getUsername(),
-						coinitiated.getRemarkdate(), coinitiated.getRemarks(), coinitiated.getPolicyno());
+						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+						coinitiated.getRemarks(), coinitiated.getPolicyno());
 
 				if (coinitiated.getDiscripancytag().equals("NRE BANK ACCOUNT HOLDER")) {
 					jdbctemplate.update(
@@ -392,17 +410,26 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			} else if (coinitiated.getAdddiscr() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? ,process_Name=?, [processdate] = ? ,  flag = 'N' , status = ? where contractno = ? and remark='Partial OK'",
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark='DISCREPANCY' , [current_Status] = 'REONE DONE' where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-						coinitiated.getAdddiscr(), coinitiated.getRemarkby(), coinitiated.getUsername(),
-						coinitiated.getRemarkdate(), coinitiated.getRemarks(), coinitiated.getPolicyno());
+						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+						coinitiated.getRemarks(), coinitiated.getPolicyno());
+
+			} else if (coinitiated.getReason().equals("Refer To Ipru")) {
+
+				jdbctemplate.update(
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? ,  [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark='REFER TO IPRU' , [current_Status] = 'REONE DONE' where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
+						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+						coinitiated.getPolicyno());
 
 			} else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [namediscripancy] = ? , [assignto] = ? , [processdate] = ? ,process_Name=?,  flag = 'N' , status = ? , finalRemark = 'One Rs Ok' where contractno = ? and remark='Partial OK'",
-						coinitiated.getCheckName(), coinitiated.getRemarkby(), coinitiated.getRemarkdate(),
-						coinitiated.getUsername(), coinitiated.getRemarks(), coinitiated.getPolicyno());
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ?  , [namediscripancy] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark = 'OK TO PROCESS' ,  [current_Status] = 'REONE DONE' where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
+						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
+						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+						coinitiated.getPolicyno());
 
 			}
 
@@ -422,10 +449,10 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			if (coinitiated.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? ,process_Name=?, [processdate] = ? ,  flag = 'N', status = ?  where contractno = ? and remark='Need To Be Check'",
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N', status = ? , finalRemark='DISCREPANCY' ,[current_Status] = 'REONE DONE'  where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-						coinitiated.getDiscripancytag(), coinitiated.getRemarkby(), coinitiated.getUsername(),
-						coinitiated.getRemarkdate(), coinitiated.getRemarks(), coinitiated.getPolicyno());
+						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+						coinitiated.getRemarks(), coinitiated.getPolicyno());
 
 				if (coinitiated.getDiscripancytag().equals("NRE BANK ACCOUNT HOLDER")) {
 					jdbctemplate.update(
@@ -437,17 +464,26 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			} else if (coinitiated.getAdddiscr() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? ,process_Name=?, [processdate] = ? ,  flag = 'N' , status = ? where contractno = ? and remark='Need To Be Check'",
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark='DISCREPANCY' , [current_Status] = 'REONE DONE' where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-						coinitiated.getAdddiscr(), coinitiated.getRemarkby(), coinitiated.getUsername(),
-						coinitiated.getRemarkdate(), coinitiated.getRemarks(), coinitiated.getPolicyno());
+						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+						coinitiated.getRemarks(), coinitiated.getPolicyno());
+
+			} else if (coinitiated.getReason().equals("Refer To Ipru")) {
+
+				jdbctemplate.update(
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? ,  [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark='REFER TO IPRU' , [current_Status] = 'REONE DONE' where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
+						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+						coinitiated.getPolicyno());
 
 			} else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [namediscripancy] = ? , [assignto] = ? ,process_Name=?, [processdate] = ? ,  flag = 'N' , status = ? , [remark] = 'One Rs Ok' where contractno = ? and remark='Need To Be Check'",
-						coinitiated.getCheckName(), coinitiated.getRemarkby(), coinitiated.getUsername(),
-						coinitiated.getRemarkdate(), coinitiated.getRemarks(), coinitiated.getPolicyno());
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , [finalRemark] = 'OK TO PROCESS' , [current_Status] = 'REONE DONE' where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
+						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
+						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+						coinitiated.getPolicyno());
 
 			}
 
@@ -457,30 +493,6 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		}
 
 		return false;
-	}
-
-	@Override
-	public BaseFile searchpolicyPartialOk(String policyData) {
-
-		BaseFile getdata = null;
-
-		getdata = jdbctemplate.queryForObject(
-				"select remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,onersname,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Partial OK'",
-				new BaseFileRowMapper(), policyData);
-
-		return getdata;
-	}
-
-	@Override
-	public BaseFile searchpolicyNeedToBeCheck(String policyData) {
-
-		BaseFile getdata = null;
-
-		getdata = jdbctemplate.queryForObject(
-				"select remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,onersname,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Need To Be Check'",
-				new BaseNtbcRowMapper(), policyData);
-
-		return getdata;
 	}
 
 	@Override
@@ -528,6 +540,70 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			mainCount.setTotalNeedToBeCheck_T180(rs.getString("needToBeCheck"));
 			return mainCount;
 		}
+	}
+
+	@Override
+	public int getLatestCountDiscrepancy(String userName, String currentdate) {
+
+		return jdbctemplate.queryForObject(
+				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=?", Integer.class,
+				userName, currentdate);
+	}
+
+	@Override
+	public BaseFile getappDetailsDiscrepancy(String empId) {
+
+		BaseFile getData = null;
+
+		try {
+
+			int count = jdbctemplate.queryForObject(
+					"select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'",
+					Integer.class);
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'");
+
+			if (count > 0) {
+				getData = jdbctemplate.queryForObject(
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate' order by maturitydate desc",
+						new BaseFileRowMapper());
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag='Y' and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate')",
+						empId);
+
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'");
+			}
+
+		} catch (Exception e) {
+			getData = null;
+			e.printStackTrace();
+		}
+
+		return getData;
+	}
+
+	@Override
+	public int updateUserDiscrepancy(String empId) {
+
+		int i = 0;
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set [assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where  [assignto] = ? and flag = 'Y' and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate')",
+				empId);
+
+		return i;
+	}
+
+	@Override
+	public boolean insertdiscrepancyCase(BaseFile coinitiated, String policyno) {
+
+		jdbctemplate.update(
+				"Update [payout].[dbo].[payoutfile] set bankaccno = ? , [ifsccode] = ? , [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? ,branchname = ?, [disc_user] = ? , disc_flag = 'N' , current_Status = 'REONE PENDING'   where contractno = ? and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'",
+				coinitiated.getAccountnumber(), coinitiated.getIfsccode(), coinitiated.getMicrcode(),
+				coinitiated.getMergeifsc(), coinitiated.getBankname(), coinitiated.getNmcode(),
+				coinitiated.getBranchname(), coinitiated.getUsername(), coinitiated.getPolicyno());
+
+		return false;
 	}
 
 }

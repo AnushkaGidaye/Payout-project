@@ -13,6 +13,8 @@ public interface SruRepo {
 
 	boolean insertSruData(SruModel assignment, String policyno);
 
+	boolean insertStopUnclaim(SruModel assignment, String policyno);
+
 	boolean insertNameChecking(SruModel assignment, String policyno);
 
 	boolean insertSplitPayment(SruModel assignment);

@@ -24,17 +24,14 @@ public class Annuity_ExportController {
 	ApplicationContext context;
 
 	@PostMapping("/exportFileAnnuity")
-	public ResponseEntity<InputStreamResource> Exportfile(
-			@RequestParam("annuityDropDown") String annuityDropDown, Model model,
-			@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate, HttpSession s)
-			throws IOException, IndexOutOfBoundsException {
+	public ResponseEntity<InputStreamResource> Exportfile(@RequestParam("annuityDropDown") String annuityDropDown,
+			Model model, @RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate,
+			HttpSession s) throws IOException, IndexOutOfBoundsException {
 
 		ResponseEntity<InputStreamResource> response = null;
 		try {
 
 			ExportProcessor export = null;
-			
-			System.out.println("-------- " + annuityDropDown);
 
 			if ("Annuity File".equalsIgnoreCase(annuityDropDown)) {
 

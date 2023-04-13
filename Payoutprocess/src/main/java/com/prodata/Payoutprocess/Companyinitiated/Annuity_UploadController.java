@@ -73,7 +73,7 @@ public class Annuity_UploadController {
 
 		} else if ("Annuity File".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(MainBaseFile_Upload.class);
+			fileProcessor = context.getBean(Annuity_FileUpload.class);
 
 		} else {
 
@@ -103,7 +103,7 @@ public class Annuity_UploadController {
 
 			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");
 
-		} else if (response.equals("payout sucess")) {
+		} else if (response.equals("annuity sucess")) {
 
 			model.addAttribute("validationMessageass", "Annuity File Sucessfully Uploaded");
 

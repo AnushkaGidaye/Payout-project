@@ -29,7 +29,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
-import com.prodata.Payoutprocess.model.ExportBulkAssignClosure;
+import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
 
 @Service
 public class BulkAssignmentClosure_Export implements ExportProcessor {
@@ -89,7 +89,7 @@ public class BulkAssignmentClosure_Export implements ExportProcessor {
 		headerCell6.setCellValue("Document Received");
 		headerCell6.setCellStyle(style);
 
-		List<ExportBulkAssignClosure> transactionList = assignmentbasedservice.blukassignmentclosure(startdate,
+		List<Export_BulkAssignClosure> transactionList = assignmentbasedservice.blukassignmentclosure(startdate,
 				enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);

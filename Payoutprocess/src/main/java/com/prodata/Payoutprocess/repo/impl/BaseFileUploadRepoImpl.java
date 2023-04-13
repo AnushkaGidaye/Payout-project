@@ -127,19 +127,19 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	public List<BaseFileStatus> getReport(String startDate, String endDate, String empList) {
 
 		double countpartialok = jdbctemplate.queryForObject(
-				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark = 'Partial OK'",
+				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark = 'Partial OK'",
 				Integer.class, startDate, endDate, empList);
 		double i = 4;
 		double newcount = countpartialok / i;
 
 		double countneedtobecheck = jdbctemplate.queryForObject(
-				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark='Need To Be Check'",
+				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark='Need To Be Check'",
 				Integer.class, startDate, endDate, empList);
 
 		double addtotalcount = countneedtobecheck + newcount;
 
 		return jdbctemplate.query(
-				"select distinct (select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark='Partial OK') as partialDone,(select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=? and flag='N' and remark='Need To Be Check') as needToBeCheckDone,(select distinct process_Name from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and process_Name=?) as username,"
+				"select distinct (select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark='Partial OK') as partialDone,(select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark='Need To Be Check') as needToBeCheckDone,(select distinct assignto from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=?) as username,"
 						+ addtotalcount + " from [payout].[dbo].[payoutfile]",
 				new reportRowMapper(), startDate, endDate, empList, startDate, endDate, empList, startDate, endDate,
 				empList);
@@ -162,7 +162,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	public List<BaseFileStatus> marqueCount() {
 
 		List<BaseFileStatus> li = jdbctemplate.query(
-				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Ok') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found') as oneRsNotFound",
+				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate' and flag='Y') as discrepancy",
 				new MarqueRowMapper());
 		return li;
 	}
@@ -175,6 +175,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 			marque.setNeedToBeCheck(rs.getString("needToBeCheck"));
 			marque.setOkToProcess(rs.getString("okToProcess"));
 			marque.setOneRsNotFound(rs.getString("oneRsNotFound"));
+			marque.setDiscrepancyCases(rs.getString("discrepancy"));
 			return marque;
 		}
 	}

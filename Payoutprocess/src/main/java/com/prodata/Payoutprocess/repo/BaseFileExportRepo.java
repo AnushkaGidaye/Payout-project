@@ -4,7 +4,7 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import com.prodata.Payoutprocess.model.ExportBulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
@@ -22,7 +22,7 @@ public interface BaseFileExportRepo {
 
 	int exportfc24();
 
-	List<ExportBulkCallCreation> exportbulkcall(String startdate, String enddate, int offset, int rownum);
+	List<Export_BulkCallCreation> exportbulkcall(String startdate, String enddate, int offset, int rownum);
 
 	int exportcount();
 
@@ -36,5 +36,17 @@ public interface BaseFileExportRepo {
 
 	List<ExportSummaryBaseFile> summaryformat(String startdate, String enddate);
 
-	List<Export_SamplingFile> productivity(String startdate, String enddate);
+	List<Export_SamplingFile> productivityOkCases(String startdate, String enddate);
+
+	List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate);
+	
+	List<Export_SamplingFile> okToProcessStatusFile();
+
+	List<Export_SamplingFile> partialOkStatusFile();
+
+	List<Export_SamplingFile> needToBeCheckStatusFile();
+
+	List<Export_SamplingFile> oneRsNotDoneStatusFile();
+
+	List<Export_SamplingFile> discrepancyCaseStatusFile();
 }

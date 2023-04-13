@@ -50,7 +50,7 @@ public class BaseFile_T180Controller {
 
 			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
 			m.addAttribute("empIdList", empIdList);
-			
+
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
 
@@ -184,13 +184,14 @@ public class BaseFile_T180Controller {
 					String.class);
 
 			BaseFile getData = null;
+
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
 			String userName = jdbctemplate.queryForObject(
 					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
 
-			int countOfuser = baseFileServices.getLatestCountPartial(empId, currentdate);
+			int countOfuser = baseFileServices.getLatestCountPartial(userName, currentdate);
 
 			baseFileServices.updateUserPartial(empId);
 			getData = baseFileServices.getappDetailsPartial(u.getEmpid());
@@ -225,16 +226,59 @@ public class BaseFile_T180Controller {
 					String.class);
 
 			BaseFile getData = null;
+
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
 			String userName = jdbctemplate.queryForObject(
 					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
 
-			int countOfuser = baseFileServices.getLatestCountNtbc(empId, currentdate);
+			int countOfuser = baseFileServices.getLatestCountNtbc(userName, currentdate);
 
 			baseFileServices.updateUserNtbc(empId);
 			getData = baseFileServices.getappDetailsNtbc(u.getEmpid());
+
+			List<String> displaydata = baseFileServices.discripancytag();
+
+			m.addAttribute("getData", getData);
+			m.addAttribute("countOfuser", countOfuser);
+			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
+			m.addAttribute("currentdate", currentdate);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+
+		return "companyinitiatedT_180";
+
+	}
+
+	@GetMapping("/discrepancyCase")
+	public String discrepancyCase(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		try {
+
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
+
+			BaseFile getData = null;
+
+			UserModel u = (UserModel) s.getAttribute("user");
+			String empId = u.getEmpid();
+
+			String userName = jdbctemplate.queryForObject(
+					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
+
+			int countOfuser = baseFileServices.getLatestCountDiscrepancy(userName, currentdate);
+
+			baseFileServices.updateUserDiscrepancy(empId);
+			getData = baseFileServices.getappDetailsDiscrepancy(u.getEmpid());
 
 			List<String> displaydata = baseFileServices.discripancytag();
 
@@ -327,6 +371,12 @@ public class BaseFile_T180Controller {
 				baseFileServices.insertneedtobecheck(coinitiated, policyno);
 
 				return "redirect:/basefileprocess/NeedToBeCheck?status=" + status;
+
+			} else if ("discrepancyCase".equalsIgnoreCase(status)) {
+
+				baseFileServices.insertdiscrepancyCase(coinitiated, policyno);
+
+				return "redirect:/basefileprocess/discrepancyCase?status=" + status;
 
 			}
 

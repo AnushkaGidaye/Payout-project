@@ -1,14 +1,14 @@
 package com.prodata.Payoutprocess.model;
 
-public class ExportBoSru {
+public class Export_BoSru {
 
 	String callid, policyno;
 
-	public ExportBoSru() {
+	public Export_BoSru() {
 
 	}
 
-	public ExportBoSru(String callid, String policyno) {
+	public Export_BoSru(String callid, String policyno) {
 		super();
 		this.callid = callid;
 		this.policyno = policyno;

@@ -16,6 +16,14 @@
 	top: 850px;
 }
 
+img#close {
+position:absolute;
+right:-14px;
+top:-14px;
+cursor:pointer;
+height: 35px;
+}
+
 img#close1 {
 position:absolute;
 right:-14px;

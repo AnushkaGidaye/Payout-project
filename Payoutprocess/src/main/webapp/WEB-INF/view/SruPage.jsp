@@ -42,7 +42,7 @@
 		<c:forEach var="countOfCurrentStatus"
 			items="${ countOfCurrentStatus }">
 			<marquee width="100%" direction="left" height="50px"
-				scrollamount="17">
+				scrollamount="19">
 				<b> DE POOL = <label>"${ countOfCurrentStatus.getDePool() }"</label>
 					ReOne POOL = <label>"${ countOfCurrentStatus.getReOnePool() }"</label>
 					DISCREPANCY POOL = <label>"${ countOfCurrentStatus.getDiscrepancyPool() }"</label>
@@ -124,24 +124,23 @@
 				<form action="../Sruexport/Exportfile" method="post">
 					<div style="margin-left: 71px">
 						<b>Select File:</b> <select name="srudropdown">
+							<option>BO Format Upload File</option>
 							<option>Re1 Authentication File</option>
 							<option>Payment Creation - FC24</option>
 							<option>Payment Authorization - SE06</option>
 							<option>Bulk Assignment Closure File</option>
 							<option>Bulk Assignment Creation File</option>
-							<option>Sru Master File</option>
-							<option>BO Format Upload File</option>
 							<option>Stop Payment File</option>
 							<option>Unclaim File</option>
+							<option>Sru Master File</option>
 						</select>
 					</div>
 					<br> <b>Start Date :</b> <input type="text"
 						class="datepicker1" name="startdate" autocomplete="off"> <b>End
 						Date :</b> <input type="text" class="datepicker1" name="enddate"
-						autocomplete="off"> <br>
-					<br> <input type="submit" class="mybutton2"
-						style="margin-left: 190px" formmethod="post"
-						value="Download Report">
+						autocomplete="off"> <br> <br> <input
+						type="submit" class="mybutton2" style="margin-left: 190px"
+						formmethod="post" value="Download Report">
 				</form>
 			</div>
 		</div>

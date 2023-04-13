@@ -121,6 +121,13 @@
 									</tr>
 
 									<tr>
+										<td><b>Remarks </b></td>
+										<td style="padding-left: 10px;"><input type="hidden"
+											value="${policylist.getRemarks() }" name="remarks"
+											id="remarks" class="readonly" style="width: 380px"></td>
+									</tr>
+
+									<tr>
 										<td><b>Bank Proof </b></td>
 										<td style="padding-left: 10px;"><select name="bankproof"
 											id="bankproof" style="width: 185px;" tabindex=1>

@@ -285,7 +285,10 @@
 										<td style="padding-left: 10px;"><input type="text"
 											name="nmcode" id="nmcode" value="${getData.getNmcode() }"
 											readonly tabindex=-1 value="" onDrag="return false"
-											onDrop="return false" class="readonly"></td>
+											onDrop="return false" class="readonly"><input
+											type="radio" id="yesNmCode" name="nmCode" value="Yes"
+											style="width: 30px">Yes <input style="width: 30px"
+											type="radio" id="noNmCode" name="nmCode" value="No" checked>No</td>
 									</tr>
 
 									<tr>

@@ -22,7 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
-import com.prodata.Payoutprocess.model.ExportBulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
@@ -247,7 +247,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 			int offset = index * 1000;
 			rownum = rownum + 1000;
 
-			List<ExportBulkCallCreation> payoutlist = companyinitiatedexportrepo.exportbulkcall(startdate, enddate,
+			List<Export_BulkCallCreation> payoutlist = companyinitiatedexportrepo.exportbulkcall(startdate, enddate,
 					offset, rownum);
 
 			createbulkcall(payoutlist, startdate, enddate, index);
@@ -256,7 +256,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 
 	}
 
-	public void createbulkcall(List<ExportBulkCallCreation> transactionList, String startdate, String enddate,
+	public void createbulkcall(List<Export_BulkCallCreation> transactionList, String startdate, String enddate,
 			int index) {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
@@ -464,8 +464,38 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	}
 
 	@Override
-	public List<Export_SamplingFile> productivity(String startdate, String enddate) {
-		return companyinitiatedexportrepo.productivity(startdate, enddate);
+	public List<Export_SamplingFile> productivityOkCases(String startdate, String enddate) {
+		return companyinitiatedexportrepo.productivityOkCases(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate) {
+		return companyinitiatedexportrepo.productivityDiscrepancyCases(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> okToProcessStatusFile() {
+		return companyinitiatedexportrepo.okToProcessStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkStatusFile() {
+		return companyinitiatedexportrepo.partialOkStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckStatusFile() {
+		return companyinitiatedexportrepo.needToBeCheckStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
+		return companyinitiatedexportrepo.oneRsNotDoneStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> discrepancyCaseStatusFile() {
+		return companyinitiatedexportrepo.discrepancyCaseStatusFile();
 	}
 
 }

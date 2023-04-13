@@ -1,16 +1,16 @@
 package com.prodata.Payoutprocess.model;
 
-public class ExportAnnuityFile {
+public class Export_AnnuityFile {
 
 	String chdrnum, repnum, applicationno, regpayfreq, nextpaydate, duedate, calldesc, recvd, mandaterefno, reqntype,
 			effectivedate, bankacc, bankaccno, mandatestatus, ifsc, mergerifsc, deathdate, customerclientnumber,
 			custfullname, rs1name, remarkoners, remark;
 
-	public ExportAnnuityFile() {
+	public Export_AnnuityFile() {
 
 	}
 
-	public ExportAnnuityFile(String chdrnum, String repnum, String applicationno, String regpayfreq, String nextpaydate,
+	public Export_AnnuityFile(String chdrnum, String repnum, String applicationno, String regpayfreq, String nextpaydate,
 			String duedate, String calldesc, String recvd, String mandaterefno, String reqntype, String effectivedate,
 			String bankacc, String bankaccno, String mandatestatus, String ifsc, String mergerifsc, String deathdate,
 			String customerclientnumber, String custfullname, String rs1name, String remarkoners, String remark) {

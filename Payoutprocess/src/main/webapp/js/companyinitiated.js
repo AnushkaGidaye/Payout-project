@@ -1,49 +1,66 @@
 $(document).ready(function() {
 	
-	$("input[name='accNo']").click(function() {
+
+						$("input[name='accNo']").click(function() {
+
+						if ($("#yesAcc").is(":checked")) {
+
+							$("#accountnumber").prop("readonly", false);
+							$("#accountnumber").css("background", "#ffffff");
+
+						} else if ($("#noAcc").is(":checked")) {
+
+							$("#accountnumber").prop("readonly", true);
+							$("#accountnumber").css("background", "#d9f6f6");
+
+						}
+					});
+
+					$("input[name='vAccNO']").click(function() {
+
+						if ($("#yesVAcc").is(":checked")) {
+
+							$("#Vaccountnumber").prop("readonly", false);
+							$("#Vaccountnumber").css("background", "#ffffff");
+
+						} else if ($("#noVAcc").is(":checked")) {
+
+							$("#Vaccountnumber").prop("readonly", true);
+							$("#Vaccountnumber").css("background", "#d9f6f6");
+
+						}
+					});
+
+					$("input[name='ifsc']").click(function() {
+
+						if ($("#yesIfsc").is(":checked")) {
+
+							$("#ifscCode").prop("readonly", false);
+							$("#ifscCode").css("background", "#ffffff");
+
+						} else if ($("#noIfsc").is(":checked")) {
+
+							$("#ifscCode").prop("readonly", true);
+							$("#ifscCode").css("background", "#d9f6f6");
+
+						}
+					});
 		
-		if ($("#yesAcc").is(":checked")) {
-			
-			$("#accountnumber").prop("readonly", false);
-			$("#accountnumber").css("background", "#ffffff");
-			
-		} else if ($("#noAcc").is(":checked")) {
-			
-			$("#accountnumber").prop("readonly", true);
-			$("#accountnumber").css("background", "#d9f6f6");
-			
-		}
-	});
-		
-		$("input[name='vAccNO']").click(function() {
-			
-			if ($("#yesVAcc").is(":checked")) {
-				
-				$("#Vaccountnumber").prop("readonly", false);
-				$("#Vaccountnumber").css("background", "#ffffff");
-				
-			} else if ($("#noVAcc").is(":checked")) {
-				
-				$("#Vaccountnumber").prop("readonly", true);
-				$("#Vaccountnumber").css("background", "#d9f6f6");
-				
-			}
-		});
-		
-		$("input[name='ifsc']").click(function() {
-			
-			if ($("#yesIfsc").is(":checked")) {
-				
-				$("#ifscCode").prop("readonly", false);
-				$("#ifscCode").css("background", "#ffffff");
-				
-			} else if ($("#noIfsc").is(":checked")) {
-				
-				$("#ifscCode").prop("readonly", true);
-				$("#ifscCode").css("background", "#d9f6f6");
-				
-			}
-		});
+
+					$("input[name='nmCode']").click(function() {
+
+						if ($("#yesNmCode").is(":checked")) {
+
+							$("#nmcode").prop("readonly", false);
+							$("#nmcode").css("background", "#ffffff");
+
+						} else if ($("#noNmCode").is(":checked")) {
+
+							$("#nmcode").prop("readonly", true);
+							$("#nmcode").css("background", "#d9f6f6");
+
+						}
+					});
 		
 		$("#nrenroind").prop("disabled", true);
 		$("#paymentmode").prop("disabled", true);
@@ -242,6 +259,7 @@ $(document).ready(function() {
 							
 
 						}
+						
 
 					});
 
@@ -443,29 +461,43 @@ $(document).ready(function() {
 });
 	
 	
-
-						
-
 						 $("#save").click(
 									function() {
-
-										if ($("#Namechecked").is(":checked")
-												|| $("#namenotmatch").is(
-														":checked")) {
-
-										} else {
+										
+										if ($('#namenotmatch').val() == 'select') {
+											
 											$
-													.confirm({
-														title : 'Error !',
-														content : 'Please Select Name Status',
-														buttons : {
-															OK : function() {
-																return true;
-															}
-														}
-													});
-											return false;
+											.confirm({
+												title : 'Error !',
+												content : 'Please Select Dropdown',
+												buttons : {
+													OK : function() {
+														return true;
+													}
+												}
+											});
+									        return false;
+
 										}
+
+										
+//										if ($("#namenotmatch").is(":checked")
+//												&& $('#namenotmatch').val() == 'Discripancy Case'
+//												&& $('#selectchoice').val() == 'no') {
+//											
+//										}else {
+//											$
+//											.confirm({
+//												title : 'Error !',
+//												content : 'Please Select Discripancy Details',
+//												buttons : {
+//													OK : function() {
+//														return true;
+//													}
+//												}
+//											});
+//									return false;
+//										}
 
 										if ($("#namenotmatch").is(":checked")
 												&& $('#namenotmatch').val() == 'Refer To Ipru'
@@ -483,20 +515,7 @@ $(document).ready(function() {
 													});
 											return false;
 										}
-										if ($("#namenotmatch").is(":checked")
-												&& $('#selectchoice').val() == 'no') {
-											$
-													.confirm({
-														title : 'Error !',
-														content : 'Please Select Discripancy Details',
-														buttons : {
-															OK : function() {
-																return true;
-															}
-														}
-													});
-											return false;
-										}
+										
 										if ($("#namenotmatch").is(":checked")
 												&& $('#selectchoice').val() == 'yes'
 												&& $('#discripancytag').val() == '') {
@@ -518,3 +537,46 @@ $(document).ready(function() {
 	
 	
 });
+
+function getIfscDetails(x) {
+	var ifsc = x.value;
+	
+	if (ifsc.length == 11) {
+		
+			$.get("/Payoutprocess/validation/getIfscDetails",
+							{
+								"ifsc" : ifsc
+							},   
+							function(data) {
+								if (!data) {
+									$.confirm({
+										title : 'Error !',
+										content : 'Invalid Dc Mode',
+										buttons : {
+											OK : function() {
+												$("#ifscCode").val('');
+												$("#mmicrCode").val('');
+												$("#bankname").val('');
+												$("#nmcode").val('');
+												$("#mergeifsc").val('');
+												$("#branchname").val('');
+												
+								
+											}
+										}
+									});
+									return false;
+								} else {
+									
+									document.getElementById("mmicrCode").value = data.micrcode;
+									document.getElementById("bankname").value = data.bankname;
+									document.getElementById("nmcode").value = data.nmcode;
+									document.getElementById("mergeifsc").value = data.mergeifsc;
+									document.getElementById("branchname").value = data.branchname;
+									
+									
+								}
+							});
+	      
+	}
+}

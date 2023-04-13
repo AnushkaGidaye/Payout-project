@@ -464,20 +464,16 @@
 													Select ----</option>
 												<c:if
 													test="${ currentStatus != 'STOP PAYMENT POOL' && currentStatus != 'UNCLAIM PAYMENT POOL'}">
-													<option value="Stop Payment pool" id="stopPayment">Stop
+													<option value="Stop Payment" id="stopPayment">Stop
 														Payment</option>
-													<option value="Unclaim Pool" id="unclaim">Unclaim
+													<option value="Unclaim Payment" id="unclaim">Unclaim
 														Payment</option>
 												</c:if>
 												<c:if test="${ currentStatus == 'STOP PAYMENT POOL' }">
-													<option value="ReOne POOL" id="process">Process</option>
-													<option value="DISCREPANCY POOL" id="notProcess">Not
-														Process</option>
+													<option value="OK TO PROCESS" id="process">Process</option>
 												</c:if>
 												<c:if test="${ currentStatus == 'UNCLAIM PAYMENT POOL' }">
-													<option value="ReOne POOL" id="process">Process</option>
-													<option value="DISCREPANCY POOL" id="notProcess">Not
-														Process</option>
+													<option value="OK TO PROCESS" id="process">Process</option>
 												</c:if>
 										</select></td>
 									</tr>
