@@ -61,7 +61,7 @@
 				<b> T-180 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }"
 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
-				</b>
+					DISCREPANCY CASES = "${ marqueCount.getDiscrepancyCases() }" </b>
 				<!-- 				<br> -->
 				<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
 				<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>

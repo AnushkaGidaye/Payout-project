@@ -14,6 +14,8 @@ public interface BaseFileT_180Service {
 	public boolean exeQueryEmpT_01();
 
 	public boolean onerscanso();
+	
+	public boolean exeOneRsUploadQuery();
 
 	public boolean exequerypayout();
 

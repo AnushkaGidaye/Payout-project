@@ -71,8 +71,6 @@ public class ReOneAuthenticationImpl implements ReOneAuthenticationService {
 	@Override
 	public String exeQueryForOneRs(HttpSession s) {
 
-		System.out.println("query part exe");
-
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);

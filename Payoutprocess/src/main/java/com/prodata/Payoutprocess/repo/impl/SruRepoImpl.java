@@ -30,8 +30,6 @@ public class SruRepoImpl implements SruRepo {
 	@Override
 	public boolean insertSplitPayment(SruModel assignment) {
 
-		System.out.println("split " + assignment.getSplitRemarks());
-
 		try {
 
 			jdbctemplate.update(
@@ -152,6 +150,14 @@ public class SruRepoImpl implements SruRepo {
 				jdbctemplate.update(
 						"update a set a.onersname=b.beneficiaryName,a.onersaccno=b.accountno,a.onersifsc=b.ifsccode,a.bankstatus=b.bankstatus,a.bankremarks=b.bankremarks FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[onersconso] b where a.policyno=b.policyno and a.bankaccno=b.accountno and a.ifsc=b.ifsccode and a.policyno=?",
 						assignment.getPolicyno());
+
+				if (assignment.getRemarks().equals("Stop Payment")) {
+
+					jdbctemplate.update(
+							"update a set a.cheq_Amt=b.Net_Amt,a.cheq_Date=b.Dispatch_Date,a.cheq_Number=b.Cheque_No FROM payout.[dbo].sru_masterfile a,[payout].[dbo].[Cheque_TOT] b where a.prn=b.PRN and a.policyno=? and a.callid=?",
+							assignment.getPolicyno(), assignment.getCallid());
+
+				}
 
 			}
 

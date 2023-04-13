@@ -286,11 +286,9 @@ public class SamplingProductivity_Export implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/Payout/Coinitiated Export/Re1 Cordys/Re1UploadSampleFile" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("Re1UploadSampleFile" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/Payout/Coinitiated Export/Re1 Cordys/Re1UploadSampleFile" + today
-					+ ".xlsx";
+			String fileName = "Re1UploadSampleFile" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

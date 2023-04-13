@@ -61,6 +61,8 @@ public class PayinPayout_Upload implements UploadProcessor {
 				String bankacc = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 				String bankaccno = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 				String mandatestatus = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
+				
+				//bankaccno.replace(".", "").replace(" ", "");
 
 				uplfilesservice.insertpayinpayout_fileR1(contractno, mandateref, reqntype, effdate, bankacc, bankaccno,
 						mandatestatus, paramList);

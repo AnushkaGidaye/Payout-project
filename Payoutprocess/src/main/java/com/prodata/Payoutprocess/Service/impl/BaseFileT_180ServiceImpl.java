@@ -121,11 +121,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'One Rs Ok'  where custname = onersname");
+					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS' , flag='N' where custname = onersname");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where onersname = 'NA'");
+					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where onersname = 'NA'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark ='Partial OK' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
+					"update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where remark is NULL and [accno remark] != 'No Mandate'");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -133,8 +135,14 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set clientnumber = trusteeclientid where trusteeclientid is not null");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set custfullname = trusteename where trusteename is not null");
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set ifsccode = newifsc  where newifsc is not null");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set deathdate='-' where deathdate='99999999'");
+
+			jdbctemplate
+					.update("update [payout].[dbo].payoutfile set len_AccNo = LEN(bankaccno) where len_AccNo is NULL");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number' where len_AccNo <= '5'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid IFSC Code' where ifsccode is null and [accno remark] != 'No Mandate'");
 
 		} else if (T_04Flag.equals("N")) {
 
@@ -412,6 +420,12 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	@Override
 	public boolean insertdiscrepancyCase(BaseFile coinitiated, String policyno) {
 		return companyinitiatedrepo.insertdiscrepancyCase(coinitiated, policyno);
+	}
+
+	@Override
+	public boolean exeOneRsUploadQuery() {
+		
+		return false;
 	}
 
 }
