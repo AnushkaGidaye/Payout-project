@@ -6,22 +6,27 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Data Entry Page</title>
-
-<spring:url value="../js/jquery.min.js" var="jqueryminjs" />
-<script src="${ jqueryminjs }"></script>
-
-<spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
-<link rel="stylesheet" href="${ bootstrapmincss }">
+<title>Base DashBoard</title>
+<%-- <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" /> --%>
+<%-- <link rel="stylesheet" href="${ bootstrapmincss }"> --%>
 
 <spring:url value="../js/bootstrap.min.js" var="bootstrapminjs" />
 <script src="${ bootstrapminjs }"></script>
 
+<spring:url value="../js/jquery.min.js" var="jqueryminjs" />
+<script src="${ jqueryminjs }"></script>
+
 <spring:url value="../js/jquery-confirm.min.js" var="jqueryconfirmmin" />
 <script src="${ jqueryconfirmmin }"></script>
 
+<spring:url value="../js/jquery-ui.min.js" var="jqueryuimin" />
+<script src="${ jqueryuimin }"></script>
+
 <spring:url value="../css/jquery-confirm.min.css" var="jqueryconfirmcss" />
 <link rel="stylesheet" href="${ jqueryconfirmcss }">
+
+<spring:url value="../css/jquery-ui.min.css" var="jqueryuimincss" />
+<link rel="stylesheet" href="${ jqueryuimincss }">
 
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
@@ -29,7 +34,12 @@
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
 
-<link rel="stylesheet" href="../css/dataentry.css">
+<spring:url value="../js/datePicker.js" var="datepickerjs" />
+<script src="${ datepickerjs }"></script>
+
+<!-- <link href="../css/style.css" rel='stylesheet' type='text/css' /> -->
+<link href="../css/dataentry.css" rel='stylesheet' type='text/css' />
+
 <jsp:include page="onlyheader.jsp"></jsp:include>
 </head>
 <body>
@@ -40,10 +50,11 @@
 			<div align="center" style="margin: 12px;">
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
-				<button type="submit" class="reset resetdata" name="search"
+				<button type="submit" class="btn btn-primary" name="search"
 					id="search">Search</button>
-				<label>${ countOfuser }</label>
+				<label><b>${ countOfuser }</b></label>
 			</div>
+
 
 			<form action="/Payoutprocess/basefileprocess/save" method="post">
 				<input type="hidden" name="status" id="status" value="${ status }">
@@ -73,12 +84,7 @@
 											onDrop="return false" class="readonly"></td>
 									</tr>
 
-									<tr>
-										<td><b>Customer Name</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											style="width: 308px" name="name" id="name" class="readonly"
-											readonly value="${getData.getCustomername() }"></td>
-									</tr>
+
 
 									<tr>
 										<td><b>Due Date</b></td>
@@ -88,11 +94,6 @@
 											value="${getData.getDeuDate() }"></td>
 									</tr>
 
-
-								</table>
-							</div>
-							<div class="col-sm-6 col-md-6">
-								<table class="">
 									<tr>
 										<td><b>Payment mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
@@ -109,20 +110,18 @@
 									</tr>
 
 									<tr>
-										<td><b>Type</b></td>
+										<td><b>Customer Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="type" id="type" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"
-											value="${getData.getType() }"></td>
+											style="width: 308px" name="name" id="name" class="readonly"
+											readonly value="${getData.getCustomername() }"></td>
 									</tr>
 
-									<tr>
-										<td><b>srcebus</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="srcebus" id="srcebus" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"
-											value="${getData.getSrcebus() }"></td>
-									</tr>
+
+
+								</table>
+							</div>
+							<div class="col-sm-6 col-md-6">
+								<table class="">
 
 									<tr>
 										<td><b>Death Date</b></td>
@@ -132,7 +131,37 @@
 											value="${getData.getDeathDate() }"></td>
 									</tr>
 
+									<tr>
+										<td><b>Type</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="type" id="type" readonly tabindex=-1
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getType() }"></td>
+									</tr>
 
+									<tr>
+										<td><b>EPM Received Date</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="epmRecevDate" id="epmRecevDate" readonly
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getEpmRecevDate() }"></td>
+									</tr>
+
+									<tr>
+										<td><b>EPM Call Desc</b></td>
+										<td style="padding-left: 10px;"><textarea
+												name="epmCallDesc" id="epmCallDesc" readonly cols="30"
+												rows="2" onDrag="return false" onDrop="return false"
+												class="readonly">${getData.getEpmCallDesc() }</textarea></td>
+									</tr>
+
+									<tr>
+										<td><b>EPM Account Number</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="epmAccNumber" id="epmAccNumber" readonly
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getEpmAccNumber() }"></td>
+									</tr>
 
 								</table>
 							</div>
@@ -212,11 +241,16 @@
 									</tr>
 
 									<tr>
-										<td><b>Instructions </b></td>
-										<td colspan=2 style="padding-left: 10px;"><input
-											type="text" name="instructions" id="instructions" readonly
-											class="readonly" onDrag="return false" onDrop="return false"></td>
+										<td><b>NM Code </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="nmcode" id="nmcode" value="${getData.getNmcode() }"
+											readonly tabindex=-1 value="" onDrag="return false"
+											onDrop="return false" class="readonly"><input
+											type="radio" id="yesNmCode" name="nmCode" value="Yes"
+											style="width: 30px">Yes <input style="width: 30px"
+											type="radio" id="noNmCode" name="nmCode" value="No" checked>No</td>
 									</tr>
+
 								</table>
 							</div>
 							<div class="col-sm-6 col-md-6">
@@ -232,17 +266,20 @@
 											type="radio" id="nocno" name="noc" value="nonoc">&nbsp;No
 										</td>
 									</tr>
+
 									<tr id="trloandate">
-										<td><b>NOC Date </b></td>
-										<td style="padding-left: 10px;"><input type="date"
-											name="landate" autocomplete="off"></td>
+										<td><b>NOC Date : </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="landate" class="datepicker1" autocomplete="off"></td>
 									</tr>
+
 									<tr id="trlanno">
-										<td><b>LAN No </b></td>
+										<td><b>LAN No : </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="loanno" id="loanno" onDrag="return false"
 											onDrop="return false"></td>
 									</tr>
+
 									<tr>
 										<td><b>Assignee Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
@@ -280,16 +317,7 @@
 											onDrop="return false" class="readonly"></td>
 									</tr>
 
-									<tr>
-										<td><b>NM Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="nmcode" id="nmcode" value="${getData.getNmcode() }"
-											readonly tabindex=-1 value="" onDrag="return false"
-											onDrop="return false" class="readonly"><input
-											type="radio" id="yesNmCode" name="nmCode" value="Yes"
-											style="width: 30px">Yes <input style="width: 30px"
-											type="radio" id="noNmCode" name="nmCode" value="No" checked>No</td>
-									</tr>
+
 
 									<tr>
 										<td><b>Branch Name </b></td>
@@ -502,12 +530,11 @@
 					</div>
 				</div>
 
-
 				<div align="center">
-					<button type="submit" class="save" id="save" name="submit"
-						value="Save and Next">Save and Next</button>
+					<button type="submit" class="btn btn-success" id="save"
+						name="submit" value="Save and Next">Save and Next</button>
 
-					<button type="submit" class="back backdata" id="back" name="back"
+					<button type="submit" class="btn btn-danger" id="back" name="back"
 						formaction="../basefileprocess/Back" formmethod="post">Back</button>
 
 				</div>

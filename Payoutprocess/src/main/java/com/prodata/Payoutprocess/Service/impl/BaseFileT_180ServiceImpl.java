@@ -424,7 +424,32 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 	@Override
 	public boolean exeOneRsUploadQuery() {
-		
+
+		jdbctemplate.update(
+				"update a set a.rs1name=b.bankbenname,a.bank_remark=b.bankremarks,a.[bank_status]=b.bankstatus,a.onersifsc=b.ifsccode,a.onersaccno=b.accountno from [payout].[dbo].[payoutfile] a,[payout].[dbo].[onersconso] b where a.[bankaccno]=b.accountno and a.[accno remark] != 'No Mandate' and a.remark='One Rs Not Found'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] SET onersname = rs1name where remark = 'One Rs Not Found' and [accno remark] != 'No Mandate'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set onersname = LOWER(onersname) where remark = 'One Rs Not Found' and [accno remark] != 'No Mandate'");
+		jdbctemplate
+				.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where onersname is NULL");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set onersname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(onersname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where onersname is NOT NULL and [accno remark] != 'No Mandate'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,4,LEN(onersname)-1) where (onersname like 'mrs%') and onersname is NOT NULL and [accno remark] != 'No Mandate'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,3,LEN(onersname)-1) where (onersname like 'mr%' OR onersname like 'ms%') and onersname is NOT NULL and [accno remark] != 'No Mandate'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL and [accno remark] != 'No Mandate'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS' , flag='N' where custname = onersname");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where remark = 'One Rs Not Found' and [accno remark] != 'No Mandate' and onersname = 'NA'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark = 'One Rs Not Found' and [accno remark] != 'No Mandate'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where remark is NULL and [accno remark] != 'No Mandate'");
+
 		return false;
 	}
 

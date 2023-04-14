@@ -5,7 +5,8 @@ public class BaseFile {
 	String customername, clientid, policyno, assignedid, assignedname, rsoneaccnumber, onersname, ifsccode, srno,
 			remarks, applicationno, accountnumber, Vaccountnumber, micrcode, mergeifsc, bankname, nmcode, branchname,
 			onersaccno, onersifsc, reason, discripancytag, adddiscr, remarkby, remarkdate, bankStatus, bankRemarks,
-			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username;
+			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username,
+			epmRecevDate, epmCallDesc, epmAccNumber;
 
 	public BaseFile() {
 
@@ -16,7 +17,8 @@ public class BaseFile {
 			String accountnumber, String vaccountnumber, String micrcode, String mergeifsc, String bankname,
 			String nmcode, String branchname, String onersaccno, String onersifsc, String reason, String discripancytag,
 			String adddiscr, String remarkby, String remarkdate, String bankStatus, String bankRemarks, String kycName,
-			String bankProofName, String checkName, String deuDate, String type, String mainPaymentMode) {
+			String bankProofName, String checkName, String deuDate, String type, String mainPaymentMode, String srcebus,
+			String deathDate, String username, String epmRecevDate, String epmCallDesc, String epmAccNumber) {
 		super();
 		this.customername = customername;
 		this.clientid = clientid;
@@ -51,14 +53,12 @@ public class BaseFile {
 		this.deuDate = deuDate;
 		this.type = type;
 		this.mainPaymentMode = mainPaymentMode;
-	}
-
-	public String getUsername() {
-		return Username;
-	}
-
-	public void setUsername(String username) {
+		this.srcebus = srcebus;
+		this.deathDate = deathDate;
 		Username = username;
+		this.epmRecevDate = epmRecevDate;
+		this.epmCallDesc = epmCallDesc;
+		this.epmAccNumber = epmAccNumber;
 	}
 
 	public String getCustomername() {
@@ -341,6 +341,38 @@ public class BaseFile {
 		this.deathDate = deathDate;
 	}
 
+	public String getUsername() {
+		return Username;
+	}
+
+	public void setUsername(String username) {
+		Username = username;
+	}
+
+	public String getEpmRecevDate() {
+		return epmRecevDate;
+	}
+
+	public void setEpmRecevDate(String epmRecevDate) {
+		this.epmRecevDate = epmRecevDate;
+	}
+
+	public String getEpmCallDesc() {
+		return epmCallDesc;
+	}
+
+	public void setEpmCallDesc(String epmCallDesc) {
+		this.epmCallDesc = epmCallDesc;
+	}
+
+	public String getEpmAccNumber() {
+		return epmAccNumber;
+	}
+
+	public void setEpmAccNumber(String epmAccNumber) {
+		this.epmAccNumber = epmAccNumber;
+	}
+
 	@Override
 	public String toString() {
 		return "BaseFile [customername=" + customername + ", clientid=" + clientid + ", policyno=" + policyno
@@ -354,6 +386,7 @@ public class BaseFile {
 				+ ", bankRemarks=" + bankRemarks + ", kycName=" + kycName + ", bankProofName=" + bankProofName
 				+ ", checkName=" + checkName + ", deuDate=" + deuDate + ", type=" + type + ", mainPaymentMode="
 				+ mainPaymentMode + ", srcebus=" + srcebus + ", deathDate=" + deathDate + ", Username=" + Username
+				+ ", epmRecevDate=" + epmRecevDate + ", epmCallDesc=" + epmCallDesc + ", epmAccNumber=" + epmAccNumber
 				+ "]";
 	}
 

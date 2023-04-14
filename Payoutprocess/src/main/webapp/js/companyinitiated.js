@@ -62,23 +62,24 @@ $(document).ready(function() {
 						}
 					});
 		
-		$("#nrenroind").prop("disabled", true);
-		$("#paymentmode").prop("disabled", true);
-		
-		$("input[name='nreNro']").click(function() {
-			
-			if ($("#yesNroNre").is(":checked")) {
-				
-				$("#nrenroind").prop("disabled", false);
-				$("#paymentmode").prop("disabled", false);
-				
-			} else if ($("#noNroNre").is(":checked")) {
-				
-				$("#nrenroind").prop("disabled", true);
-				$("#paymentmode").prop("disabled", true);
-				
-			}
-		});
+
+							$("#nrenroind").prop("disabled", true);
+					$("#paymentmode").prop("disabled", true);
+
+					$("input[name='nreNro']").click(function() {
+
+						if ($("#yesNroNre").is(":checked")) {
+
+							$("#nrenroind").prop("disabled", false);
+							$("#paymentmode").prop("disabled", false);
+
+						} else if ($("#noNroNre").is(":checked")) {
+
+							$("#nrenroind").prop("disabled", true);
+							$("#paymentmode").prop("disabled", true);
+
+						}
+					});
 	
 					$("#search").click(function() {
 
@@ -274,6 +275,9 @@ $(document).ready(function() {
 
 					});
 					
+					
+					
+					
 					$('#nrenroind').change(function(){	
 					
 					if($("#nrenroind").val() == 'select') {
@@ -338,30 +342,32 @@ $(document).ready(function() {
 					$("#trassignee").hide();
 					$("#onersstatus").hide();
 
-	$("#selectchoice").change(function() {
-		if ($("#selectchoice").val() == 'yes') {
-			$("#lablediscripancy").show();
-			$("#discripancytag").show();
-			$("#othersreason").show();
-			$("#others").show();
-			document.getElementById("remarks").value = "Discrepancy";
+					$("#selectchoice")
+							.change(
+									function() {
+										if ($("#selectchoice").val() == 'yes') {
+											$("#lablediscripancy").show();
+											$("#discripancytag").show();
+											$("#othersreason").show();
+											$("#others").show();
+											document.getElementById("remarks").value = "Discrepancy";
 
-		} else if ($('#selectchoice').val() == 'no') {
+										} else if ($('#selectchoice').val() == 'no') {
 
-			$("#lablediscripancy").hide();
-			$("#discripancytag").hide();
-			$("#othersreason").hide();
-			$("#others").hide();
-			$("#adddiscr").hide();
-			document.getElementById("remarks").value = "Process";
+											$("#lablediscripancy").hide();
+											$("#discripancytag").hide();
+											$("#othersreason").hide();
+											$("#others").hide();
+											$("#adddiscr").hide();
+											document.getElementById("remarks").value = "Process";
 
-		}
+										}
 
-		else {
+										else {
 
-		}
+										}
 
-	});
+									});
 
 					$("#others").click(function() {
 						if ($("input[name='others']").is(":checked")) {
@@ -394,7 +400,7 @@ $(document).ready(function() {
 		
 		$("#trlanno").show();
 		$("#trloandate").show();
-		
+			
 		$("#accountnumber").val('');																																																																
 		$("#Vaccountnumber").val('');
 	    $("#ifscCode").val('');													
@@ -464,79 +470,18 @@ $(document).ready(function() {
 						 $("#save").click(
 									function() {
 										
-										if ($('#namenotmatch').val() == 'select') {
-											
-											$
-											.confirm({
-												title : 'Error !',
-												content : 'Please Select Dropdown',
-												buttons : {
-													OK : function() {
-														return true;
-													}
-												}
-											});
-									        return false;
-
-										}
-
-										
-//										if ($("#namenotmatch").is(":checked")
-//												&& $('#namenotmatch').val() == 'Discripancy Case'
-//												&& $('#selectchoice').val() == 'no') {
-//											
-//										}else {
-//											$
-//											.confirm({
-//												title : 'Error !',
-//												content : 'Please Select Discripancy Details',
-//												buttons : {
-//													OK : function() {
-//														return true;
-//													}
-//												}
-//											});
-//									return false;
-//										}
-
-										if ($("#namenotmatch").is(":checked")
-												&& $('#namenotmatch').val() == 'Refer To Ipru'
-												&& $('#kycName').val() == ''
-												&& $('#bankProofName').val() == '') {
-											$
-													.confirm({
-														title : 'Error !',
-														content : 'Please Enter KYC Name and Bank Proof Name',
-														buttons : {
-															OK : function() {
-																return true;
-															}
-														}
-													});
-											return false;
-										}
-										
-										if ($("#namenotmatch").is(":checked")
-												&& $('#selectchoice').val() == 'yes'
-												&& $('#discripancytag').val() == '') {
-											$
-													.confirm({
-														title : 'Error !',
-														content : 'Please Select Discripancy Reason',
-														buttons : {
-															OK : function() {
-																return true;
-															}
-														}
-													});
-											return false;
-										}
 									});
 	 
 
 	
 	
 });
+
+function dialogbox1_hide() {
+	
+	document.getElementById('show1').style.display = "none";
+
+}
 
 function getIfscDetails(x) {
 	var ifsc = x.value;

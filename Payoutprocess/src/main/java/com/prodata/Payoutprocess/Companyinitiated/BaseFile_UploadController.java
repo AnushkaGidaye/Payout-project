@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.model.BaseFileStatus;
 import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 
 @Controller
@@ -37,8 +38,13 @@ public class BaseFile_UploadController {
 	public String reUpload(Model m) {
 
 		jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y'");
+
 		List<String> uploadList = baseFileUploadRepo.fetchFileName();
 		m.addAttribute("uploadList", uploadList);
+
+		List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+		m.addAttribute("marqueCount", marqueCount);
+
 		return "BaseFile";
 
 	}
@@ -128,8 +134,13 @@ public class BaseFile_UploadController {
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 
 		}
+		
 		List<String> uploadList = baseFileUploadRepo.fetchFileName();
 		model.addAttribute("uploadList", uploadList);
+
+		List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+		model.addAttribute("marqueCount", marqueCount);
+
 		return "BaseFile";
 	}
 

@@ -32,13 +32,15 @@
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
-<jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
 
 <spring:url value="../js/datePicker.js" var="datepickerjs" />
 <script src="${ datepickerjs }"></script>
+
+
+<jsp:include page="onlyheader.jsp"></jsp:include>
 </head>
 <body>
 	<div class="container border" style="margin-top: -30px;">
