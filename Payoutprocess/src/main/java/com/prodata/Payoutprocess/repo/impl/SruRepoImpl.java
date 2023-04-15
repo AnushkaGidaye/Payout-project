@@ -205,7 +205,7 @@ public class SruRepoImpl implements SruRepo {
 
 				} else {
 					jdbctemplate.update(
-							"Update [payout].[dbo].[sru_masterfile] set remarks='Name Checking Done' ,onersstatus = 'One Rs Ok' , status='Process', CurrentStatus='OK TO PROCESS' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'D' , reassignCase = NULL where [policyno] = ? and callid = ?",
+							"Update [payout].[dbo].[sru_masterfile] set remarks='Assigned to SRU' ,onersstatus = 'One Rs Ok' , status='Process', CurrentStatus='OK TO PROCESS' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'D' , reassignCase = NULL where [policyno] = ? and callid = ?",
 							assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
 							assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
 				}
@@ -213,7 +213,7 @@ public class SruRepoImpl implements SruRepo {
 			} else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set remarks='Name Mismatch' ,status='Discrepancy', CurrentStatus='DISCREPANCY POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'N' , reassignCase = NULL where [policyno] = ? and callid = ?",
+						"Update [payout].[dbo].[sru_masterfile] set remarks='Assigned to SRU' ,status='Discrepancy', CurrentStatus='DISCREPANCY POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'N' , reassignCase = NULL where [policyno] = ? and callid = ?",
 						assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
 						assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
 

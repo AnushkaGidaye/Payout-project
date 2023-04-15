@@ -96,24 +96,32 @@ $(document).ready(function() {
 
 								$("#policyno").val(data.policyno);
 								$("#clientId").val(data.clientid);
+								$("#dueDate").val(data.deuDate);
+								$("#mainPaymentMode").val(data.mainPaymentMode);
+								$("#applicationno").val(data.applicationno);
 								$("#name").val(data.customername);
-								$("#bankCode").val(data.applicationno);
+								$("#deathDate").val(data.deathDate);
+								$("#type").val(data.type);
+								$("#epmRecevDate").val(data.epmRecevDate);
+								$("#epmCallDesc").val(data.epmCallDesc);
+								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
 								$("#Vaccountnumber").val(data.accountnumber);
-								$("#ifscCode").val(data.ifsccode);
+								$("#ifsccode").val(data.ifsccode);
+								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
-								$("#nmcode").val(data.nmcode);
 								$("#branchname").val(data.branchname);
-								$("#customername").val(data.customername);
+								$("#onersname").val(data.onersname);
 								$("#onersaccno").val(data.onersaccno);
 								$("#onersifsc").val(data.onersifsc);
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
-								$("#onersname").val(data.onersname);
+								$("#customername").val(data.customername);
+							
 
 							}
 
@@ -133,26 +141,34 @@ $(document).ready(function() {
 							cache : false,
 							data : policyData,
 							success : function(data) {
+								
 								$("#policyno").val(data.policyno);
 								$("#clientId").val(data.clientid);
+								$("#dueDate").val(data.deuDate);
+								$("#mainPaymentMode").val(data.mainPaymentMode);
+								$("#applicationno").val(data.applicationno);
 								$("#name").val(data.customername);
-								$("#bankCode").val(data.applicationno);
+								$("#deathDate").val(data.deathDate);
+								$("#type").val(data.type);
+								$("#epmRecevDate").val(data.epmRecevDate);
+								$("#epmCallDesc").val(data.epmCallDesc);
+								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
-								$("#Vaccountnumber").val(data.vaccountnumber);
-								$("#ifscCode").val(data.ifsccode);
+								$("#Vaccountnumber").val(data.accountnumber);
+								$("#ifsccode").val(data.ifsccode);
+								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
-								$("#nmcode").val(data.nmcode);
 								$("#branchname").val(data.branchname);
-								$("#customername").val(data.customername);
+								$("#onersname").val(data.onersname);
 								$("#onersaccno").val(data.onersaccno);
 								$("#onersifsc").val(data.onersifsc);
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
-								$("#onersname").val(data.onersname);
+								$("#customername").val(data.customername);
 
 							}
 
@@ -172,26 +188,34 @@ $(document).ready(function() {
 							cache : false,
 							data : policyData,
 							success : function(data) {
+								
 								$("#policyno").val(data.policyno);
 								$("#clientId").val(data.clientid);
+								$("#dueDate").val(data.deuDate);
+								$("#mainPaymentMode").val(data.mainPaymentMode);
+								$("#applicationno").val(data.applicationno);
 								$("#name").val(data.customername);
-								$("#bankCode").val(data.applicationno);
+								$("#deathDate").val(data.deathDate);
+								$("#type").val(data.type);
+								$("#epmRecevDate").val(data.epmRecevDate);
+								$("#epmCallDesc").val(data.epmCallDesc);
+								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
-								$("#Vaccountnumber").val(data.vaccountnumber);
-								$("#ifscCode").val(data.ifsccode);
+								$("#Vaccountnumber").val(data.accountnumber);
+								$("#ifsccode").val(data.ifsccode);
+								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
-								$("#nmcode").val(data.nmcode);
 								$("#branchname").val(data.branchname);
-								$("#customername").val(data.customername);
+								$("#onersname").val(data.onersname);
 								$("#onersaccno").val(data.onersaccno);
 								$("#onersifsc").val(data.onersifsc);
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
-								$("#onersname").val(data.onersname);
+								$("#customername").val(data.customername);
 
 							}
 
@@ -469,6 +493,57 @@ $(document).ready(function() {
 	
 						 $("#save").click(
 									function() {
+										
+										var nameRadioButton = $("input[type='radio'][name='checkName']:checked").val();
+
+												if  (nameRadioButton == undefined) {
+										
+												$.confirm({
+													title: 'Error!',
+													content: 'Please Select Name Discrepancy',
+													buttons: {
+														OK: function() {
+															return true;
+														}
+													}
+												});
+												return false;
+										
+										
+											}
+												
+												if  (nameRadioButton == 'on') {
+													
+													$.confirm({
+														title: 'Error!',
+														content: 'Please Select Dropdown',
+														buttons: {
+															OK: function() {
+																return true;
+															}
+														}
+													});
+													return false;
+											
+											
+												}
+												
+
+										if (nameRadioButton == 'Refer To Ipru' && $("#kycName").val() == '') {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please Enter KYC Name',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+
+										}
 										
 									});
 	 

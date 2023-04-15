@@ -26,13 +26,23 @@
 <spring:url value="../css/jquery-confirm.min.css" var="jqueryconfirmcss" />
 <link rel="stylesheet" href="${ jqueryconfirmcss }">
 
+<spring:url value="../css/jquery-ui.min.css" var="jqueryuimincss" />
+<link rel="stylesheet" href="${ jqueryuimincss }">
+
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
+
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
+
+<spring:url value="../js/datePicker.js" var="datepickerjs" />
+<script src="${ datepickerjs }"></script>
+
+<link href="../css/style.css" rel='stylesheet' type='text/css' />
+
 <style>
 .exebtn {
 	text-decoration: none;
@@ -142,7 +152,7 @@
 			<br> <br>
 			<div class="col-md-6 col-sm-6">
 				<form action="../exportcoinitiated/exportfile" method="post">
-					<div style="margin-left: 71px">
+					<div align="center">
 						<b>Select File:</b> <select name="coinitiateddropdown"
 							class="selectpicker show-menu-arrow">
 							<option>Mandate Verification File</option>
@@ -156,11 +166,16 @@
 							<option>User Productivity</option>
 						</select>
 					</div>
-					<br> <b>Start Date :</b> <input type="date" name="startdate">
-					<b>End Date :</b> <input type="date" name="enddate"> <br>
-					<br> <input type="submit" class="mybutton2"
-						style="margin-left: 160px" formmethod="post"
-						value="Download Report">
+					<br> <b>Start Date : </b><input type="text"
+						class="datepicker1" placeholder="Select Start Date ..."
+						name="startdate" autocomplete="off"> <b>End Date : </b><input
+						type="text" placeholder="Select End Date ..." class="datepicker1"
+						name="enddate" autocomplete="off"> <br>
+					<br>
+					<div align="center">
+						<input type="submit" class="mybutton2" style="margin-left: 160px"
+							formmethod="post" value="Download Report">
+					</div>
 				</form>
 			</div>
 		</div>

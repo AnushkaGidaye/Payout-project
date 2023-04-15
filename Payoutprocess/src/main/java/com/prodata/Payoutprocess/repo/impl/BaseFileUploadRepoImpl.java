@@ -98,6 +98,12 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 
 	@Override
+	public String insertNmCodeList(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
 	public List<String> fetchFileName() {
 
 		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where flag='Y'",
@@ -162,7 +168,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	public List<BaseFileStatus> marqueCount() {
 
 		List<BaseFileStatus> li = jdbctemplate.query(
-				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate' and flag='Y') as discrepancy",
+				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate') as discrepancy",
 				new MarqueRowMapper());
 		return li;
 	}

@@ -7,8 +7,8 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>Base DashBoard</title>
-<%-- <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" /> --%>
-<%-- <link rel="stylesheet" href="${ bootstrapmincss }"> --%>
+<spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
+<link rel="stylesheet" href="${ bootstrapmincss }">
 
 <spring:url value="../js/bootstrap.min.js" var="bootstrapminjs" />
 <script src="${ bootstrapminjs }"></script>
@@ -37,7 +37,6 @@
 <spring:url value="../js/datePicker.js" var="datepickerjs" />
 <script src="${ datepickerjs }"></script>
 
-<!-- <link href="../css/style.css" rel='stylesheet' type='text/css' /> -->
 <link href="../css/dataentry.css" rel='stylesheet' type='text/css' />
 
 <jsp:include page="onlyheader.jsp"></jsp:include>
@@ -50,10 +49,13 @@
 			<div align="center" style="margin: 12px;">
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
-				<button type="submit" class="btn btn-primary" name="search"
+				<button type="submit" class="search searchData" name="search"
 					id="search">Search</button>
-				<label><b>${ countOfuser }</b></label>
+				<%-- 				<label style="float: right;"><b>${ countOfuser }</b></label> --%>
+				<button disabled class="User userCount"
+					style="float: right;">${ countOfuser }</button>
 			</div>
+
 
 
 			<form action="/Payoutprocess/basefileprocess/save" method="post">
@@ -104,8 +106,8 @@
 									<tr>
 										<td><b>Application No</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="bankCode" id="bankCode" readonly onDrag="return false"
-											onDrop="return false" class="readonly"
+											name="applicationno" id="applicationno" readonly
+											onDrag="return false" onDrop="return false" class="readonly"
 											value="${getData.getApplicationno() }"></td>
 									</tr>
 
@@ -376,9 +378,10 @@
 									<tr>
 										<td><b>Bank Remark </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="bankRemark" readonly value="${getData.getBankRemarks() }"
-											name="bankRemarks" onDrag="return false"
-											onDrop="return false" autocomplete="off" class="readonly"></td>
+											style="width: 360px" id="bankRemark" readonly
+											value="${getData.getBankRemarks() }" name="bankRemarks"
+											onDrag="return false" onDrop="return false"
+											autocomplete="off" class="readonly"></td>
 									</tr>
 
 								</table>
@@ -531,10 +534,10 @@
 				</div>
 
 				<div align="center">
-					<button type="submit" class="btn btn-success" id="save"
-						name="submit" value="Save and Next">Save and Next</button>
+					<button type="submit" class="save savedata" id="save" name="submit"
+						value="Save and Next">Save and Next</button>
 
-					<button type="submit" class="btn btn-danger" id="back" name="back"
+					<button type="submit" class="back backdata" id="back" name="back"
 						formaction="../basefileprocess/Back" formmethod="post">Back</button>
 
 				</div>

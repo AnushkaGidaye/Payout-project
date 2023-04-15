@@ -59,6 +59,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandatestatus is null");
 			jdbctemplate.update(
+					"update [payout].[dbo].payoutfile set effectivedate = FORMAT(cast(effectivedate as date),'dd-MM-yyyy')");
+			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set bankaccno = replace(bankaccno,' ', '') where bankaccno is NOT NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set bankaccno = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace([bankaccno], '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where bankaccno is NOT NULL");
@@ -451,6 +453,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 				"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where remark is NULL and [accno remark] != 'No Mandate'");
 
 		return false;
+	}
+
+	@Override
+	public BaseFile searchPolicyDiscrepancy(String policyData) {
+		return companyinitiatedrepo.searchPolicyDiscrepancy(policyData);
 	}
 
 }

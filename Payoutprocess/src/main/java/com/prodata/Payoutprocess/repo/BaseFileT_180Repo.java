@@ -45,6 +45,8 @@ public interface BaseFileT_180Repo {
 	public BaseFile searchpolicyPartialOk(String policyData);
 
 	public BaseFile searchpolicyNeedToBeCheck(String policyData);
+	
+	public BaseFile searchPolicyDiscrepancy(String policyData);
 
 	public List<BaseFileStatus> baseFileStatus();
 

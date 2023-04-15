@@ -321,6 +321,12 @@ public class BaseFile_T180Controller {
 				s.setAttribute("status", status);
 				m.addAttribute("status", status);
 
+			} else if ("discrepancyCase".equalsIgnoreCase(status)) {
+
+				getData = baseFileServices.searchPolicyDiscrepancy(policyData);
+				s.setAttribute("status", status);
+				m.addAttribute("status", status);
+
 			}
 
 			return getData;

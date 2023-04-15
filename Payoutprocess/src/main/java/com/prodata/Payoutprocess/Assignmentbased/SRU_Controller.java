@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.SruService;
 import com.prodata.Payoutprocess.Service.ValidationService;
 import com.prodata.Payoutprocess.model.Cheque;
@@ -96,9 +97,14 @@ public class SRU_Controller {
 	}
 
 	@GetMapping("/SruPage")
-	public String srupage(Model m) {
+	public String srupage(Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/login";
+			}
 
 			List<SruModel> l = new ArrayList<SruModel>();
 			List<String> uploadList = sruUploadRepo.fetchFileName();
@@ -140,7 +146,7 @@ public class SRU_Controller {
 		try {
 
 			jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='Y'");
-			jdbctemplate.update("update [sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
+			jdbctemplate.update("update [payout].[dbo].[sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
 
 			List<String> uploadList = sruUploadRepo.fetchFileName();
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();

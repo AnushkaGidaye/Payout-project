@@ -98,9 +98,44 @@ input[type=radio] {
 	border-radius: 15px;
 }
 
+.search {
+	background-color: #808080;
+	Green border: thin;
+	color: white;
+	padding: 8px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 15px;
+	margin: 4px 2px;
+	cursor: pointer;
+}
+
+.searchData {
+	border-radius: 15px;
+}
+
+.User {
+	background-color: #00ff00;
+	Green border: thin;
+	color: black;
+	padding: 8px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 15px;
+	margin: 4px 2px;
+	cursor: pointer;
+}
+
+.userCount {
+	border-radius: 40%;
+}
+
 .back {
-	background-color: #ff0000; /* red */
-	border: thin;
+	
+	background-color: #ff0000;
+	Green border: thin;
 	color: white;
 	padding: 8px;
 	text-align: center;

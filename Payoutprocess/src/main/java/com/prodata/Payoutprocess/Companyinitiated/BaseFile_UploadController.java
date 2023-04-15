@@ -93,6 +93,10 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(EpmFile_01_Upload.class);
 
+		} else if ("NM_Code File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(NMCodeFile_Upload.class);
+
 		} else {
 
 			model.addAttribute("notvalidationMessageass", "Plase Select Dropdown");
@@ -129,12 +133,16 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "OneRs File Sucessfully Uploaded");
 
+		} else if (response.equals("NMCodesucess")) {
+
+			model.addAttribute("validationMessageass", "NM Code File Sucessfully Uploaded");
+
 		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 
 		}
-		
+
 		List<String> uploadList = baseFileUploadRepo.fetchFileName();
 		model.addAttribute("uploadList", uploadList);
 

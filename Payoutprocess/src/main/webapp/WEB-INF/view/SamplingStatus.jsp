@@ -123,35 +123,35 @@
 								<td scope="row" align="left"><b>OK TO PROCESS</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getOkToProcess() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/dePoolExport">Download</a></td>
+									href="../statusExportBaseFile/okToProcessExport">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>PARTIAL OK</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getPartialOk() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/reOnePool">Download</a></td>
+									href="../statusExportBaseFile/partialOKExport">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>NEED TO BE CHECK</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheck() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/discrepancyPoolExport">Download</a></td>
+									href="../statusExportBaseFile/needToBeCheck">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>ONE RS NOT DONE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getOneRsNotFound() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/okToProcessExport">Download</a></td>
+									href="../statusExportBaseFile/oneRsNotDone">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>Discrepancy Cases</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/okToProcessExport">Download</a></td>
+									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
 
 							</tr>
 

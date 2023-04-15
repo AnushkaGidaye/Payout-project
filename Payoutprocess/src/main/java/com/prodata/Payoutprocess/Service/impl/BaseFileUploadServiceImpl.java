@@ -350,4 +350,21 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		paramList.add(param);
 	}
 
+	@Override
+	public String insertNmCodeList(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[NM_Code_List]");
+
+		String sql = "insert into [payout].[dbo].[NM_Code_List](ifscCode,NM_Code) values(:ifscCode,:NM_Code)";
+		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
+	}
+
+	@Override
+	public void insertNmCodeList(String ifscCode, String NM_Code, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("NM_Code", NM_Code);
+		paramList.add(param);
+	}
+
 }

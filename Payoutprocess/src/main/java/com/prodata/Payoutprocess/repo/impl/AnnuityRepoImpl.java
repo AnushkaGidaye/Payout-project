@@ -43,11 +43,11 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 			public List<Export_AnnuityFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<Export_AnnuityFile> studentList = new ArrayList<Export_AnnuityFile>();
 				while (rs.next()) {
-					Export_AnnuityFile student = new Export_AnnuityFile(rs.getString(1), rs.getString(2), rs.getString(3),
-							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
-							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
-							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+					Export_AnnuityFile student = new Export_AnnuityFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
 					studentList.add(student);
 				}
 				return studentList;
@@ -81,7 +81,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 						"select top(1) [chdrNum],applicationNo,deuDate,deathDate,mandateRefNo,reqType,clientNumber,callDesc,bankAccNo,ifsc_code,MICR_Code,mergeIfsc,Bank_Name,nmCode,Branch_Name,custFullName,oneRsName,OneRsAccNo,OneRsIfscCode,BankStatus,BankRemark  from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'PARTIAL OK' order by deuDate desc",
 						new AnnuityFileRowMapper());
 				jdbctemplate.update(
-						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(SELECT TOP (1) [chdrNum] FROM [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag='Y' and remark = 'PARTIAL OK')",
+						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(select top(1) [chdrNum] from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'PARTIAL OK' order by deuDate desc)",
 						empId);
 
 				jdbctemplate.update(

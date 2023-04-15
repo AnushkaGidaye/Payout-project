@@ -31,7 +31,10 @@ public class SRUMaterFile_Upload implements UploadProcessor {
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
+
 		try {
+
+			// readXsl(file);
 
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
 			XSSFSheet sheet = workbook.getSheetAt(0);
@@ -149,5 +152,14 @@ public class SRUMaterFile_Upload implements UploadProcessor {
 		}
 		return true;
 	}
+
+//	public void readXsl(MultipartFile file) throws InvalidFormatException, IOException {
+//
+//		Workbook workbook = WorkbookFactory.create(file.getInputStream());
+//		Sheet sheet = workbook.getSheetAt(0);
+//		Row row = sheet.getRow(1);
+//		Cell cell = row.getCell(1);
+//		System.out.println(cell.getStringCellValue());
+//	}
 
 }
