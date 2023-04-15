@@ -313,4 +313,26 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 		return false;
 	}
 
+	@Override
+	public List<AnnuityFile> marqueCount() {
+
+//		List<BaseFileStatus> li = jdbctemplate.query(
+//				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate') as discrepancy",
+//				new MarqueRowMapper());
+//		return li;
+	}
+	
+//	private static class MarqueRowMapper implements RowMapper<BaseFileStatus> {
+//		@Override
+//		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
+//			BaseFileStatus marque = new BaseFileStatus();
+//			marque.setPartialOk(rs.getString("partialOk"));
+//			marque.setNeedToBeCheck(rs.getString("needToBeCheck"));
+//			marque.setOkToProcess(rs.getString("okToProcess"));
+//			marque.setOneRsNotFound(rs.getString("oneRsNotFound"));
+//			marque.setDiscrepancyCases(rs.getString("discrepancy"));
+//			return marque;
+//		}
+//	}
+
 }
