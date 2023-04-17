@@ -467,13 +467,13 @@
 										<td><b>Remark </b></td>
 										<td style="padding-left: 10px;"><select tabindex=9
 											style="width: 185px" name="remarks" id="remarks"
-											onchange="onChangeDisc()"><option value="ReOne Pool">----
-													Select ----</option>
+											onchange="onChangeDisc()"><option
+													value="Assigne To SRU">---- Select ----</option>
 												<c:if
 													test="${ currentStatus != 'STOP PAYMENT POOL' && currentStatus != 'UNCLAIM PAYMENT POOL'}">
 													<option value="Stop Payment" id="stopPayment">Stop
 														Payment</option>
-													<option value="Unclaim Payment" id="unclaim">Unclaim</option>
+													<option value="Unclaim" id="unclaim">Unclaim</option>
 													<option value="Stale Reversal" id="staleReversal">Stale
 														Reversal</option>
 												</c:if>
@@ -649,194 +649,258 @@
 					<c:forEach var="policylist" items="${ policylist }">
 						<h2>Split Payment</h2>
 						<hr>
-						<div class="row scriteria" id="content">
-							<div class="col-sm-6 col-md-6">
-								<table>
+						<div class="panel panel-primary">
 
-									<tr>
-										<td><b>Policy no </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="policyno" id="policyno" class="readonly"
-											value="${policylist.getPolicyno() }" readonly></td>
-									</tr>
+							<div class="panel-body" id="border">
+								<div class="panel-heading" align="center">
+									<b>Data Entry</b>
+								</div>
+								<div class="row scriteria" id="content">
+									<div class="col-sm-6 col-md-6">
+										<table>
 
-
-									<tr>
-										<td><b>NRE/NRO <span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><select
-											name="splitNreNro" id="splitNreNro" onchange="nrenroind()"
-											style="width: 200px; height: 35px">
-												<option value="select">---- Select ----</option>
-												<option value="NRE" id="nre">NRE</option>
-												<option value="NRO" id="nro">NRO</option>
-												<option value="webReversal" id="webReversal">Web
-													Reversal</option>
-										</select></td>
-									</tr>
-
-									<tr>
-										<td><b>Payment Mode <span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><select
-											name="splitPaymentMode" id="splitPaymentMode"
-											style="width: 200px; height: 35px" tabindex=10>
-												<option value="select">---- Select ----</option>
-										</select></td>
-									</tr>
-
-									<tr>
-										<td><b>Account No<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											id="splitAccNo" name="splitAccNo" onDrag="return false"
-											onDrop="return false" autocomplete="off" tabindex=3></td>
-									</tr>
-
-									<tr>
-										<td><b>V Account No<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											id="splitVAccNo" name="splitVAccNo"
-											onkeypress="return IsAlphaNumeric(event)"
-											onDrag="return false" onDrop="return false"
-											autocomplete="off" tabindex=4></td>
-									</tr>
-
-									<tr>
-										<td><b>IFSC code<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitIfscCode" id="splitIfscCode"
-											onblur="getsplitIfscCode(this)"
-											onkeypress="getIfscDetails(this)" onDrag="return false"
-											onDrop="return false" autocomplete="off" tabindex=5></td>
-									</tr>
-
-									<tr>
-										<td><b>Final Amount<span class="starmark">*</span>
-										</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitFinalAmt" id="splitFinalAmt" tabindex=6
-											onDrag="return false" onDrop="return false"
-											autocomplete="off"></td>
-									</tr>
+											<tr>
+												<td><b>Policy no </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="policyno" id="policyno" class="readonly"
+													value="${policylist.getPolicyno() }" readonly></td>
+											</tr>
 
 
+											<tr>
+												<td><b>NRE/NRO <span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><select
+													name="splitNreNro" id="splitNreNro" onchange="nrenroind()"
+													style="width: 200px; height: 35px">
+														<option value="select">---- Select ----</option>
+														<option value="NRE" id="nre">NRE</option>
+														<option value="NRO" id="nro">NRO</option>
+														<option value="webReversal" id="webReversal">Web
+															Reversal</option>
+												</select></td>
+											</tr>
 
+											<tr>
+												<td><b>Payment Mode <span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><select
+													name="splitPaymentMode" id="splitPaymentMode"
+													style="width: 200px; height: 35px" tabindex=10>
+														<option value="select">---- Select ----</option>
+												</select></td>
+											</tr>
 
-									<tr>
-										<td><b>Merge IFSC code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitMergeIfsc" id="splitMergeIfsc"
-											onDrag="return false" onDrop="return false" readonly
-											autocomplete="off" class="readonly"></td>
-									</tr>
+											<tr>
+												<td><b>Account No<span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													id="splitAccNo" name="splitAccNo" onDrag="return false"
+													onDrop="return false" autocomplete="off" tabindex=3></td>
+											</tr>
 
+											<tr>
+												<td><b>V Account No<span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													id="splitVAccNo" name="splitVAccNo"
+													onkeypress="return IsAlphaNumeric(event)"
+													onDrag="return false" onDrop="return false"
+													autocomplete="off" tabindex=4></td>
+											</tr>
 
+											<tr>
+												<td><b>IFSC code<span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitIfscCode" id="splitIfscCode"
+													onblur="getsplitIfscCode(this)"
+													onkeypress="getIfscDetails(this)" onDrag="return false"
+													onDrop="return false" autocomplete="off" tabindex=5></td>
+											</tr>
 
-									<tr>
-										<td><b>NM Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitNmCode" id="splitNmCode" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"></td>
-									</tr>
+											<tr>
+												<td><b>Final Amount<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitFinalAmt" id="splitFinalAmt" tabindex=6
+													onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
 
 
 
 
+											<tr>
+												<td><b>Merge IFSC code </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitMergeIfsc" id="splitMergeIfsc"
+													onDrag="return false" onDrop="return false" readonly
+													autocomplete="off" class="readonly"></td>
+											</tr>
 
 
-								</table>
+
+											<tr>
+												<td><b>NM Code </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitNmCode" id="splitNmCode" readonly tabindex=-1
+													onDrag="return false" onDrop="return false"
+													class="readonly"></td>
+											</tr>
+
+										</table>
+									</div>
+									<div class="col-sm-6 col-md-6">
+										<table>
+
+											<tr>
+												<td><b>Call Id </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="callid" id="callid"
+													value="${policylist.getCallid() }" class="readonly"
+													readonly></td>
+											</tr>
+
+											<tr>
+												<td><b>MICR Code </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitMicrCode" id="splitMicrCode"
+													onblur="getMicrDetails(this)"
+													onkeypress="getMicrDetails(this)" readonly
+													onDrag="return false" autocomplete="off"
+													onDrop="return false" class="readonly"></td>
+											</tr>
+											<tr>
+												<td><b>Bank Name </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitBankName" id="splitBankName" readonly
+													tabindex=-1 onDrag="return false" onDrop="return false"
+													class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>Branch Name </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitBranchName" style="width: 308px"
+													id="splitBranchName" readonly tabindex=-1
+													onDrag="return false" onDrop="return false"
+													class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>Product Code<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitProductCode" id="splitProductCode" tabindex=6
+													onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
+
+											<tr>
+												<td><b>Payment Reason<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitPaymentReason" id="splitPaymentReason"
+													tabindex=6 onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
+
+											<tr>
+												<td><b>Payment Type<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitPaymentType" id="splitPaymentType" tabindex=6
+													onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
+
+											<tr>
+												<td><b>Remark </b></td>
+												<td style="padding-left: 10px;"><select tabindex=9
+													style="width: 200px; height: 35px" name="splitRemarks"
+													id="splitRemarks" onchange="onChangeDisc()"><option
+															value="ReOne Pool">---- Select ----</option>
+
+														<option value="Stop Payment pool" id="stopPayment">Stop
+															Payment</option>
+														<option value="Unclaim Pool" id="unclaim">Unclaim
+															Payment</option>
+
+												</select></td>
+											</tr>
+
+											<tr>
+												<td><b>Bank Proof </b></td>
+												<td style="padding-left: 10px;"><select
+													name="splitBankProof" id="splitBankProof"
+													style="width: 200px; height: 35px" tabindex=1>
+														<option value="select">---- Select ----</option>
+														<option value="Cheque Copy" id="cheqcopy">Cheque
+															Copy</option>
+														<option value="Passbook" id="passbook">Passbook</option>
+														<option value="Bank Statement" id="bankstatement">Bank
+															Statement</option>
+												</select></td>
+											</tr>
+										</table>
+									</div>
+								</div>
 							</div>
-							<div class="col-sm-6 col-md-6">
-								<table>
+						</div>
+						<div class="panel panel-primary" id="box">
+							<div class="panel-body" id="border">
+								<div class="panel-heading" align="center">
+									<b>Discrepancy Details</b>
+								</div>
+								<div class="row scriteria" id="content">
+									<div class="col-sm-8 col-md-8">
+										<br> <label id="discrepancyraised"><b>Discrepancy
+												Raised</b></label> <select id="selectchoice">
+											<option value="yes">Yes</option>
+											<option value="no" selected>No</option>
+										</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
+												Reason</b></label> <select name="Splitdiscripancytag"
+											id="Splitdiscripancytag" style="width: 200px; height: 35px">
+											<option value="">----select Discrepancy----</option>
+											<c:forEach var="displaydata" items="${displaydata }">
+												<option value="${displaydata}">${displaydata}</option>
+											</c:forEach>
+										</select> <br> <br>
 
-									<tr>
-										<td><b>Call Id </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="callid" id="callid" value="${policylist.getCallid() }"
-											class="readonly" readonly></td>
-									</tr>
-
-									<tr>
-										<td><b>MICR Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitMicrCode" id="splitMicrCode"
-											onblur="getMicrDetails(this)"
-											onkeypress="getMicrDetails(this)" readonly
-											onDrag="return false" autocomplete="off"
-											onDrop="return false" class="readonly"></td>
-									</tr>
-									<tr>
-										<td><b>Bank Name </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitBankName" id="splitBankName" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"></td>
-									</tr>
-
-									<tr>
-										<td><b>Branch Name </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitBranchName" style="width: 308px"
-											id="splitBranchName" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"></td>
-									</tr>
-
-									<tr>
-										<td><b>Product Code<span class="starmark">*</span>
-										</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitProductCode" id="splitProductCode" tabindex=6
-											onDrag="return false" onDrop="return false"
-											autocomplete="off"></td>
-									</tr>
-
-									<tr>
-										<td><b>Payment Reason<span class="starmark">*</span>
-										</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitPaymentReason" id="splitPaymentReason" tabindex=6
-											onDrag="return false" onDrop="return false"
-											autocomplete="off"></td>
-									</tr>
-
-									<tr>
-										<td><b>Payment Type<span class="starmark">*</span>
-										</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitPaymentType" id="splitPaymentType" tabindex=6
-											onDrag="return false" onDrop="return false"
-											autocomplete="off"></td>
-									</tr>
-
-									<tr>
-										<td><b>Remark </b></td>
-										<td style="padding-left: 10px;"><select tabindex=9
-											style="width: 200px; height: 35px" name="splitRemarks"
-											id="splitRemarks" onchange="onChangeDisc()"><option
-													value="ReOne Pool">---- Select ----</option>
-
-												<option value="Stop Payment pool" id="stopPayment">Stop
-													Payment</option>
-												<option value="Unclaim Pool" id="unclaim">Unclaim
-													Payment</option>
-
-										</select></td>
-									</tr>
-
-									<tr>
-										<td><b>Bank Proof </b></td>
-										<td style="padding-left: 10px;"><select
-											name="splitBankProof" id="splitBankProof"
-											style="width: 200px; height: 35px" tabindex=1>
-												<option value="select">---- Select ----</option>
-												<option value="Cheque Copy" id="cheqcopy">Cheque
-													Copy</option>
-												<option value="Passbook" id="passbook">Passbook</option>
-												<option value="Bank Statement" id="bankstatement">Bank
-													Statement</option>
-										</select></td>
-									</tr>
+										<lable id="othersreason"> <b>Other Reason</b></lable>
+										&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
+											class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
+											type="text" name="Splitadddiscr" id="Splitadddiscr"
+											autocomplete="off" style="width: 650px;"> <br> <br>
 
 
-
-								</table>
+									</div>
+									<div class="col-sm-4 col-md-4">
+										<table class="fdetails">
+											<tr id="trlocation">
+												<td><b>Location</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="Splitlocation" style="width: 308px"
+													id="Splitlocation" tabindex=-1 onblur="fetchlocation()"
+													autocomplete="off"></td>
+											</tr>
+											<tr id="trgrpname">
+												<td><b>Assignee Group</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="Splitgroupname" style="width: 308px"
+													id="Splitgroupname" readonly tabindex=-1 class="readonly"></td>
+											</tr>
+											<tr id="trassignee">
+												<td><b>Assignee</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="Splitassignee" style="width: 308px" id="Splitassigne"
+													readonly tabindex=-1 class="readonly"></td>
+											</tr>
+											<tr id="trsubgrp">
+												<td><b>Sub Group</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="Splitsubgroup" style="width: 308px"
+													id="Splitsubgroup" readonly tabindex=-1 class="readonly"></td>
+											</tr>
+										</table>
+									</div>
+								</div>
 							</div>
 						</div>
 

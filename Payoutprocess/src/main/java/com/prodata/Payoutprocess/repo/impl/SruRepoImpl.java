@@ -132,7 +132,7 @@ public class SruRepoImpl implements SruRepo {
 						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,"
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
-								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne POOL',  flag = 'N' , status = ?  where policyno = ? and callid = ?",
+								+ " [processdate] = ? ,remarks = '1RS Authentication Pending' ,CurrentStatus='ReOne POOL',  flag = 'N' , status = ?  where policyno = ? and callid = ?",
 						assignment.getMailredate(), assignment.getSuspenseamt(), assignment.getNrenroind(),
 						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
 						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
@@ -140,8 +140,8 @@ public class SruRepoImpl implements SruRepo {
 						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
 						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrn(),
 						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarks(),
-						assignment.getRemarkstatus(), assignment.getPolicyno(), assignment.getCallid());
+						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarkstatus(),
+						assignment.getPolicyno(), assignment.getCallid());
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ?",
@@ -261,7 +261,7 @@ public class SruRepoImpl implements SruRepo {
 		String username = user.getEmpid();
 
 		List<SruModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and assignto = '"
+				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID,applicationno,remarks from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and assignto = '"
 						+ username + "'",
 				new srucaseRowMapper());
 		return l;
@@ -275,6 +275,8 @@ public class SruRepoImpl implements SruRepo {
 			assignment.setCallid(rs.getString("callid"));
 			assignment.setPolicyno(rs.getString("policyno"));
 			assignment.setId(rs.getString("ID"));
+			assignment.setApplicationno(rs.getString("applicationno"));
+			assignment.setRemarks(rs.getString("remarks"));
 
 			return assignment;
 		}

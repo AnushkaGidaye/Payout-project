@@ -1,7 +1,6 @@
 package com.prodata.Payoutprocess.Companyinitiated;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -48,10 +47,12 @@ public class Annuity_FileUpload implements UploadProcessor {
 				if (row.getCell(1) == null)
 					break;
 				String contractno = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-				Date maturitydate = row.getCell(1) != null ? row.getCell(1).getDateCellValue() : null;
-				String type = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+				String repNum = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+				String ApplicationNo = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+				String regPay = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
+				String nextPayDate = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
 
-				uplfilesservice.insertAnnuityFile(contractno, maturitydate, type, paramList);
+				uplfilesservice.insertAnnuityFile(contractno, repNum, ApplicationNo, regPay, nextPayDate, paramList);
 
 			}
 

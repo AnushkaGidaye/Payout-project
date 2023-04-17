@@ -38,19 +38,23 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(MandateVerification_Export.class);
 
-			} else if ("FC24 File".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Payment Creation File".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(PaymentCreation_Export.class);
 
-			} else if ("Re1 Cordy File".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Re1 Authentication File".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(ReOneUploadCordy_Export.class);
 
-			} else if ("I Bank Manual".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("I Bank Manual File".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(IBankManual_Export.class);
 
-			} else if ("Hold Bifurcation".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Bulk call Creation File".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(BulkCallCreation_Export.class);
+
+			} else if ("Hold Bifurcation File".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(HoldBifurcation_Export.class);
 
@@ -58,16 +62,16 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(SummaryBaseFile_Export.class);
 
-			} else if ("Payout File".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Base File Report".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MainBaseFile_Export.class);
 
-			} else if ("User Productivity".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Sampling Productivity Report".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(SamplingProductivity_Export.class);
 
 			}
-			response = export.fileexport(startdate, enddate,s);
+			response = export.fileexport(startdate, enddate, s);
 
 		} catch (Exception e) {
 

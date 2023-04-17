@@ -123,13 +123,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS' , flag='N' where custname = onersname");
+					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process System Done' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS' , flag='N' where custname = onersname");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where onersname = 'NA'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where remark is NULL and [accno remark] != 'No Mandate'");
+					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where remark is NULL and [accno remark] != 'No Mandate'");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

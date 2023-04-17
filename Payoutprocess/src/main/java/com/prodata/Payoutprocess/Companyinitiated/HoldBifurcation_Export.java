@@ -39,7 +39,8 @@ public class HoldBifurcation_Export implements ExportProcessor {
 	BaseFileExportService Companyinitiateexportservice;
 
 	@Override
-	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate,HttpSession s) throws IOException {
+	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
+			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
@@ -174,10 +175,10 @@ public class HoldBifurcation_Export implements ExportProcessor {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/payout/Assignmentbased Export/Payment Creation/Pay_Mandate_ATT_Payment_CR_FC24 "
-						+ today + ".xlsx")) {
+				"//192.168.6.211//upload/payout/Coinitiated Export/HoldBifurcation/Hold Bifurcation File_" + today
+						+ ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/Payment Creation/Pay_Mandate_ATT_Payment_CR_FC24 "
+			String fileName = "//192.168.6.211//upload/payout/Coinitiated Export/HoldBifurcation/Hold Bifurcation File_"
 					+ today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

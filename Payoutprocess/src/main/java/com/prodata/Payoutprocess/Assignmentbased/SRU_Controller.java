@@ -103,7 +103,7 @@ public class SRU_Controller {
 
 			if (!ValidateSession.validateUser(s)) {
 
-				return "redirect:/user/Logout";
+				return "redirect:/user/validateUser";
 			}
 
 			List<SruModel> l = new ArrayList<SruModel>();
@@ -141,12 +141,18 @@ public class SRU_Controller {
 	}
 
 	@GetMapping("/reUpload")
-	public String reUpload(Model m) {
+	public String reUpload(Model m, HttpSession s) {
 
 		try {
 
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
 			jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='Y'");
-			jdbctemplate.update("update [payout].[dbo].[sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
+			jdbctemplate.update(
+					"update [payout].[dbo].[sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
 
 			List<String> uploadList = sruUploadRepo.fetchFileName();
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
@@ -170,6 +176,11 @@ public class SRU_Controller {
 		String msg = null;
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			assignmentservice.insertSplitPayment(assignment);
 

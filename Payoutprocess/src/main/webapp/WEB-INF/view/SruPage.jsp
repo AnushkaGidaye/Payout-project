@@ -83,7 +83,8 @@
 				<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
 				<form action="../UploadSruFiles/uploadFiles" name="excel"
 					enctype="multipart/form-data">
-					<b>Select File:</b> <select name="dropdownfiles">
+					<b>Select File:</b> <select name="dropdownfiles"
+						style="width: 200px; height: 30px">
 						<option>--------select--------</option>
 						<c:forEach var="uploadList" items="${uploadList }">
 							<option value="${uploadList}">${uploadList}</option>
@@ -123,14 +124,15 @@
 			<div class="col-md-6 col-sm-6">
 				<form action="../Sruexport/Exportfile" method="post">
 					<div style="margin-left: 71px">
-						<b>Select File:</b> <select name="srudropdown">
-							<option>BO Format Upload File</option>
-							<option>Re1 Authentication File</option>
-							<option>Payment Creation - FC24</option>
-							<option>Payment Authorization - SE06</option>
-							<option>Bulk Assignment Closure File</option>
-							<option>Bulk Assignment Creation File</option>
-							<option>Stop Payment File</option>
+						<b>Select File:</b> <select name="srudropdown"
+							style="width: 200px; height: 30px">
+							<option>BO Upload(Fresh Case)</option>
+							<option>Re1 Authentication</option>
+							<option>Payment Creation</option>
+							<option>Payment Authorization</option>
+							<option>Bulk Assignment Closure</option>
+							<option>Bulk Assignment Creation</option>
+							<option>Stop Payment</option>
 							<option>Unclaim File</option>
 							<option>Sru Master File</option>
 						</select>

@@ -139,6 +139,7 @@
 				<form action="../uploadBaseFile/uploadFile" name="excel"
 					enctype="multipart/form-data">
 					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
+						style="width: 200px; height: 30px"
 						class="selectpicker show-menu-arrow">
 						<option>--------select--------</option>
 						<c:forEach var="uploadList" items="${uploadList }">
@@ -163,23 +164,23 @@
 				<form action="../exportcoinitiated/exportfile" method="post">
 					<div align="center">
 						<b>Select File:</b> <select name="coinitiateddropdown"
+							style="width: 250px; height: 30px"
 							class="selectpicker show-menu-arrow">
 							<option>Mandate Verification File</option>
-							<option>FC24 File</option>
-							<option>Re1 Cordy File</option>
-							<option>I Bank Manual</option>
-							<option>Hold Bifurcation</option>
-							<option>Bulk call Creation</option>
+							<option>Payment Creation File</option>
+							<option>Re1 Authentication File</option>
+							<option>I Bank Manual File</option>
+							<option>Hold Bifurcation File</option>
+							<option>Bulk call Creation File</option>
 							<option>180 Summary File</option>
-							<option>Payout File</option>
-							<option>User Productivity</option>
+							<option>Base File Report</option>
+							<option>Sampling Productivity Report</option>
 						</select>
 					</div>
 					<br> <b>Start Date : </b><input type="text"
-						class="datepicker1" placeholder="Select Start Date ..."
-						name="startdate" autocomplete="off"> <b>End Date : </b><input
-						type="text" placeholder="Select End Date ..." class="datepicker1"
-						name="enddate" autocomplete="off"> <br> <br>
+						class="datepicker1" name="startdate" autocomplete="off"> <b>End
+						Date : </b><input type="text" class="datepicker1" name="enddate"
+						autocomplete="off"> <br> <br>
 					<div align="center">
 						<input type="submit" class="mybutton2" style="margin-left: 160px"
 							formmethod="post" value="Download Report">

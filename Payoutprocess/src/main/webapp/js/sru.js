@@ -6,14 +6,14 @@ function onChangeDisc() {
 	
 	var remarks =$("#remarks").val();
 	
-	if(remarks == "Stop Payment pool" ){
+	if(remarks == "Stop Payment" ){
 		
 		document.getElementById('myFirstDialog2').style.display = "block";
 	
 	}
 	
 	
-	else if(remarks == "Unclaim Pool" ){
+	else if(remarks == "Unclaim" ){
 		
 		document.getElementById('myFirstDialog1').style.display = "block";
 	
@@ -81,7 +81,18 @@ $(document).ready(function(){
 		var splitMergeIfsc = $("#splitMergeIfsc").val();
 		var splitBankName = $("#splitBankName").val();
 		var splitNmCode = $("#splitNmCode").val();
-		var splitBranchName = $("#splitBranchName").val();
+		var splitBranchName = $("#splitBranchName").val();		
+		var splitProductCode = $("#splitProductCode").val();
+		var splitPaymentReason = $("#splitPaymentReason").val();
+		var splitPaymentType = $("#splitPaymentType").val();
+		var splitRemarks = $("#splitRemarks").val();
+		var splitBankProof = $("#splitBankProof").val();
+		var Splitdiscripancytag = $("#Splitdiscripancytag").val();
+		var Splitadddiscr = $("#Splitadddiscr").val();
+		var Splitlocation = $("#Splitlocation").val();
+		var Splitgroupname = $("#Splitgroupname").val();
+		var Splitassignee = $("#Splitassignee").val();
+		var Splitsubgroup = $("#Splitsubgroup").val();
 		
 
 		
@@ -653,7 +664,7 @@ $('#splitNreNro').change(function(){
 //------------------------------------------------------------------------------------------------------------------------------------------------------
 			
 		
-				if ($("#ifscCode").val() == '') {
+				if ($("#statusCase").val() == 'Process' && $("#ifscCode").val() == '') {
 					$.confirm({
 						   title : 'Error !',
 							   content : 'IFSC Code Should Not Be Empty',
@@ -666,10 +677,23 @@ $('#splitNreNro').change(function(){
 					   return false;
 				    }
 				
-				if ($("#finalamt").val() == '') {
+				if ($("#statusCase").val() == 'Process' && $("#finalamt").val() == '') {
 					$.confirm({
 						   title : 'Error !',
 							   content : 'Please Enter Final Amount',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                   });
+					   return false;
+				    }
+				
+				if ($("#statusCase").val() == 'Process' && $("#paymentreason").val() == '') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'Please Enter Payment Reason',
 							   buttons : { 
 								   OK : function() {
 										return true;

@@ -335,18 +335,22 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		String sql = "insert into [payout].[dbo].[Annity_File](chdrNum,nextPayDate,type,upl_date,upl_name,flag) values(:contractno,:maturitydate,:type,'"
+		String sql = "insert into [payout].[dbo].[Annity_File](chdrNum,repNum,applicationNo,regPay,nextPayDate,upl_date,upl_name,flag) values(:contractno,:repNum,:ApplicationNo,:regPay,:nextPayDate,'"
 				+ today + "',('" + username + "'),'Y')";
 		return companyinitiateduplrepo.insertAnnuityFile(sql, paramList);
 	}
 
 	@Override
-	public void insertAnnuityFile(String contractno, Date maturitydate, String type,
-			List<MapSqlParameterSource> paramList) {
+	public void insertAnnuityFile(String contractno, String repNum, String ApplicationNo, String regPay,
+			String nextPayDate, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
+
 		param.addValue("contractno", contractno);
-		param.addValue("maturitydate", maturitydate);
-		param.addValue("type", type);
+		param.addValue("repNum", repNum);
+		param.addValue("ApplicationNo", ApplicationNo);
+		param.addValue("regPay", regPay);
+		param.addValue("nextPayDate", nextPayDate);
+
 		paramList.add(param);
 	}
 

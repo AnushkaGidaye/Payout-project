@@ -78,7 +78,8 @@ public interface BaseFileUploadService {
 
 	public String insertAnnuityFile(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertAnnuityFile(String contractno, Date maturitydate, String type, List<MapSqlParameterSource> list);
+	public void insertAnnuityFile(String contractno, String repNum, String ApplicationNo, String regPay,
+			String nextPayDate, List<MapSqlParameterSource> list);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 

@@ -120,7 +120,14 @@
 						<c:forEach var="marqueCount" items="${ marqueCount }">
 
 							<tr>
-								<td scope="row" align="left"><b>OK TO PROCESS</b></td>
+								<td scope="row" align="left"><b>OK TO PROCESS ONE RS</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getOkToProcess() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/okToProcessExport">Download</a></td>
+
+							</tr>
+							<tr>
+								<td scope="row" align="left"><b>CHECKING DONE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getOkToProcess() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/okToProcessExport">Download</a></td>
@@ -148,14 +155,14 @@
 
 							</tr>
 							<tr>
-								<td scope="row" align="left"><b>No Mandate</b></td>
+								<td scope="row" align="left"><b>NO MANDATE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
 
 							</tr>
 							<tr>
-								<td scope="row" align="left"><b>Discrepancy Cases</b></td>
+								<td scope="row" align="left"><b>DISCREPANCY CASE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/discrepancyCase">Download</a></td>

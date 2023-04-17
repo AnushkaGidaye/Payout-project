@@ -512,39 +512,6 @@ $(document).ready(function() {
 										
 											}
 												
-												if  (nameRadioButton == 'on') {
-													
-													$.confirm({
-														title: 'Error!',
-														content: 'Please Select Dropdown',
-														buttons: {
-															OK: function() {
-																return true;
-															}
-														}
-													});
-													return false;
-											
-											
-												}
-												
-
-										if (nameRadioButton == 'Refer To Ipru' && $("#kycName").val() == '') {
-
-											$
-													.confirm({
-														title : 'Error!',
-														content : 'Please Enter KYC Name',
-														buttons : {
-															OK : function() {
-																return true;
-															}
-														}
-													});
-											return false;
-
-										}
-										
 									});
 	 
 

@@ -169,7 +169,7 @@
 				<table class="responsive-table" id="statusTable1">
 					<thead>
 						<tr>
-							<th scope="col" align="center"><b>Current Status</b></th>
+							<th scope="col" align="center"><b>Remarks</b></th>
 						</tr>
 					</thead>
 					<tbody>
