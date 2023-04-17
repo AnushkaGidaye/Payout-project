@@ -132,7 +132,7 @@
 									<c:forEach var="list" items="${ list }">
 										<tr align="center" id="myUL">
 											<td>${list.getSrno() }</td>
-											<td><b>Policy No :</b> <a
+											<td><a
 												href="/Payoutprocess/SruProcess/policyDetailsSru?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}&Id=${list.getId()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>

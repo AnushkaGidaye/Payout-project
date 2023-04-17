@@ -110,9 +110,9 @@
 
 					<thead>
 						<tr>
-							<th align="center"><b></b></th>
-							<th align="center"><b>T - 180</b></th>
-							<th align="center"><b></b></th>
+							<th align="center"><b>Pool Name</b></th>
+							<th align="center"><b>Count</b></th>
+							<th align="center"><b>Download Report</b></th>
 						</tr>
 					</thead>
 
@@ -148,12 +148,20 @@
 
 							</tr>
 							<tr>
+								<td scope="row" align="left"><b>No Mandate</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
+
+							</tr>
+							<tr>
 								<td scope="row" align="left"><b>Discrepancy Cases</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
 
 							</tr>
+
 
 						</c:forEach>
 					</tbody>

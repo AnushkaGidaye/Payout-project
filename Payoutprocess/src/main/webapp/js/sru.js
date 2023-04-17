@@ -549,7 +549,7 @@ $('#splitNreNro').change(function(){
          $("#save").click(function() {
 		 
 
-		 if ($("#remarkstatus").val() == 'Process' && $('#nrenroind').val() == 'select') {
+		 if ($("#statusCase").val() == 'Process' && $('#nrenroind').val() == 'select') {
 				$.confirm({
 					   title : 'Error !',
 						   content : 'Please Select NRE/NRO Indication',
@@ -578,24 +578,6 @@ $('#splitNreNro').change(function(){
 					return false;
 				}
 			}
-			
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-		 
-		    if ($("#remarkstatus").val() == 'Process') {
-				if ($("#paymentmode").val() == 'select') {
-					$.confirm({
-						title : 'Error !',
-						content : 'Payment Mode Should not be Empty',
-						buttons : {
-							OK : function() {
-								return true;
-							}
-						}
-					});
-					return false;
-				}
-				
-			}
 		   	
 //------------------------------------------------------------------------------------------------------------------------------------------------------
 			
@@ -604,7 +586,7 @@ $('#splitNreNro').change(function(){
 			if (accno != vaccno) {
 				$.confirm({
 							title : 'Error !',
-							content : 'Please Enter Correct Account Number',
+							content : 'Account Number Not Matched',
 							buttons : {
 								OK : function() {
 									$('#accountnumber').val('')
@@ -618,11 +600,11 @@ $('#splitNreNro').change(function(){
 //------------------------------------------------------------------------------------------------------------------------------------------------------    
 		    
 		 
-		    if ($("#remarkstatus").val() == 'Process' && $('#paymentmode').val() != '1') {
-			if ($("#Accountnumber").val() == '') {
+		    if ($("#statusCase").val() == 'Process' && $('#accountnumber').val() == '')  {
+			
 				$.confirm({
 					title : 'Error !',
-					content : 'Account Number Should not be Empty',
+					content : 'Account Number Should Not Be Empty',
 					buttons : {
 						OK : function() {
 							return true;
@@ -630,13 +612,13 @@ $('#splitNreNro').change(function(){
 					}
 				});
 				return false;
-			}
+			
 		}
 		    
 //------------------------------------------------------------------------------------------------------------------------------------------------------    
 		    
 		    if ($('#paymentmode').val() == '5' || $('#paymentmode').val() == 'F') {
-			if ($("#Accountnumber").val().length != 12 && $("#remarkstatus").val() == 'Process') {
+			if ($("#Accountnumber").val().length != 12 && $("#statusCase").val() == 'Process') {
 				$.confirm({
 					title : 'Error !',
 					content : 'Account Number must be 12 Digit',
@@ -670,48 +652,33 @@ $('#splitNreNro').change(function(){
 				
 //------------------------------------------------------------------------------------------------------------------------------------------------------
 			
-		    if ($('#paymentmode').val() == 'B' || $('#paymentmode').val() == 'G') {
-		    	if ($("#ifscCode").val() == '' && $("#remarkstatus").val() == 'Process') {		
-		    		$.confirm({
-		    			title : 'Error !',
-		    			content : 'IFSC Code Should Not Be Empty.',
-		    			buttons : {
-		    				OK : function() {
-		    					return true;
-		    				}
-		    			}
-		    		});
-		    		return false;
-		    	}
-		    	
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-		    	
-		    	
-		    	if ($("#ifscCode").val().length != 11) {		
-		    		$.confirm({
-		    			title : 'Error !',
-		    			content : 'IFSC Code Should be 11 digit.',
-		    			buttons : {
-		    				OK : function() {
-		    					$("#ifscCode").val('');
-		    					$("#mmicrCode").val('');
-		    					$("#bankname").val('');
-		    					$("#nmcode").val('');
-		    					$("#mergeifsc").val('');
-		    					$("#branchname").val('');
-		    				}
-		    			}
-		    		});		
-		    		return false;
-		    	}
-
-		    	else if ($("#ifscCode").val().length == 11 && $("#bankname").val() == '') {
-		    		$("#ifscCode").next().focus();
-		    		return false;
-		    	}
-
-		    	return true;
-		    }	
+		
+				if ($("#ifscCode").val() == '') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'IFSC Code Should Not Be Empty',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                   });
+					   return false;
+				    }
+				
+				if ($("#finalamt").val() == '') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'Please Enter Final Amount',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                   });
+					   return false;
+				    }
+			     
     
 //------------------------------------------------------------------------------------------------------------------------------------------------------
                    
@@ -752,20 +719,7 @@ $('#splitNreNro').change(function(){
     
 //------------------------------------------------------------------------------------------------------------------------------------------------------
 	
-    $('#paymentmode').click(function(){
-    	if($("#nrenroind").val() == 'select') {
-    		$.confirm({
-    			title : 'Error !',
-    			content : 'Please Select NRE/NRO Indication',
-    			buttons : {
-    				OK : function() {
-    					return true;
-    				}
-    			}
-    		});		
-    		return false;
-    	}
-    }); 
+    
   });    
   });
 

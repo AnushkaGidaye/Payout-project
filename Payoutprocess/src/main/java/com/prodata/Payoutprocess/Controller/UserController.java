@@ -34,6 +34,15 @@ public class UserController {
 		return "header";
 	}
 
+	@GetMapping("validateUser")
+	public String validateUser() {
+
+		jdbctemplate.update("update [payout].[dbo].[tbl_user] set [Valid Status]='Offline'");
+		
+		return "login";
+
+	}
+
 	@GetMapping("/Logout")
 	public String login(@ModelAttribute("user") UserModel user, HttpSession s) {
 
@@ -52,7 +61,7 @@ public class UserController {
 
 		if ("login".equalsIgnoreCase(result)) {
 			s.setAttribute("user", user);
-			
+
 			jdbctemplate.update("update [payout].[dbo].[tbl_user] set [Valid Status]='Online' where [emp id] = ?",
 					user.getEmpid());
 			return "header";

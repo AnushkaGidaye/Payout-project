@@ -103,7 +103,7 @@ public class SRU_Controller {
 
 			if (!ValidateSession.validateUser(s)) {
 
-				return "redirect:/user/login";
+				return "redirect:/user/Logout";
 			}
 
 			List<SruModel> l = new ArrayList<SruModel>();

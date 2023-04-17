@@ -25,11 +25,17 @@
 <spring:url value="../css/jquery-confirm.min.css" var="jqueryconfirmcss" />
 <link rel="stylesheet" href="${ jqueryconfirmcss }">
 
+<spring:url value="../css/jquery-ui.min.css" var="jqueryuimincss" />
+<link rel="stylesheet" href="${ jqueryuimincss }">
+
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
 <spring:url value="../js/sru.js" var="srujs" />
 <script src="${ srujs }"></script>
+
+<spring:url value="../js/datePicker.js" var="datepickerjs" />
+<script src="${ datepickerjs }"></script>
 
 <link rel="stylesheet" href="../css/dataentry.css">
 <link rel="stylesheet" href="../css/Element.css">
@@ -390,10 +396,11 @@
 											type="radio" id="nocno" name="noc" value="nonoc">&nbsp;No
 										</td>
 									</tr>
+
 									<tr id="trloandate">
-										<td><b>NOC Date </b></td>
-										<td style="padding-left: 10px;"><input type="date"
-											name="landate" autocomplete="off"></td>
+										<td><b>NOC Date : </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="landate" class="datepicker1" autocomplete="off"></td>
 									</tr>
 									<tr id="trlanno">
 										<td><b>LAN No </b></td>
@@ -466,8 +473,9 @@
 													test="${ currentStatus != 'STOP PAYMENT POOL' && currentStatus != 'UNCLAIM PAYMENT POOL'}">
 													<option value="Stop Payment" id="stopPayment">Stop
 														Payment</option>
-													<option value="Unclaim Payment" id="unclaim">Unclaim
-														Payment</option>
+													<option value="Unclaim Payment" id="unclaim">Unclaim</option>
+													<option value="Stale Reversal" id="staleReversal">Stale
+														Reversal</option>
 												</c:if>
 												<c:if test="${ currentStatus == 'STOP PAYMENT POOL' }">
 													<option value="OK TO PROCESS" id="process">Process</option>
@@ -622,7 +630,7 @@
 
 
 				<div align="center">
-					<button type="submit" class="save" id="save" name="submit"
+					<button type="submit" class="save savedata" id="save" name="submit"
 						value="Save and Next">Save and Next</button>
 
 					<button type="submit" class="back backdata" id="back" name="back"
@@ -712,6 +720,28 @@
 
 
 
+									<tr>
+										<td><b>Merge IFSC code </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="splitMergeIfsc" id="splitMergeIfsc"
+											onDrag="return false" onDrop="return false" readonly
+											autocomplete="off" class="readonly"></td>
+									</tr>
+
+
+
+									<tr>
+										<td><b>NM Code </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="splitNmCode" id="splitNmCode" readonly tabindex=-1
+											onDrag="return false" onDrop="return false" class="readonly"></td>
+									</tr>
+
+
+
+
+
+
 								</table>
 							</div>
 							<div class="col-sm-6 col-md-6">
@@ -733,26 +763,10 @@
 											onDrag="return false" autocomplete="off"
 											onDrop="return false" class="readonly"></td>
 									</tr>
-
-									<tr>
-										<td><b>Merge IFSC code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitMergeIfsc" id="splitMergeIfsc"
-											onDrag="return false" onDrop="return false" readonly
-											autocomplete="off" class="readonly"></td>
-									</tr>
-
 									<tr>
 										<td><b>Bank Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="splitBankName" id="splitBankName" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"></td>
-									</tr>
-
-									<tr>
-										<td><b>NM Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitNmCode" id="splitNmCode" readonly tabindex=-1
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>
 
@@ -764,62 +778,61 @@
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>
 
+									<tr>
+										<td><b>Product Code<span class="starmark">*</span>
+										</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="splitProductCode" id="splitProductCode" tabindex=6
+											onDrag="return false" onDrop="return false"
+											autocomplete="off"></td>
+									</tr>
 
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Product Code<span class="starmark">*</span> -->
-									<!-- 										</b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-									<!-- 											name="splitProductCode" id="splitProductCode" tabindex=6 -->
-									<!-- 											onDrag="return false" onDrop="return false" -->
-									<!-- 											autocomplete="off"></td> -->
-									<!-- 									</tr> -->
+									<tr>
+										<td><b>Payment Reason<span class="starmark">*</span>
+										</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="splitPaymentReason" id="splitPaymentReason" tabindex=6
+											onDrag="return false" onDrop="return false"
+											autocomplete="off"></td>
+									</tr>
 
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Payment Reason<span class="starmark">*</span> -->
-									<!-- 										</b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-									<!-- 											name="splitPaymentReason" id="splitPaymentReason" tabindex=6 -->
-									<!-- 											onDrag="return false" onDrop="return false" -->
-									<!-- 											autocomplete="off"></td> -->
-									<!-- 									</tr> -->
+									<tr>
+										<td><b>Payment Type<span class="starmark">*</span>
+										</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="splitPaymentType" id="splitPaymentType" tabindex=6
+											onDrag="return false" onDrop="return false"
+											autocomplete="off"></td>
+									</tr>
 
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Payment Type<span class="starmark">*</span> -->
-									<!-- 										</b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-									<!-- 											name="splitPaymentType" id="splitPaymentType" tabindex=6 -->
-									<!-- 											onDrag="return false" onDrop="return false" -->
-									<!-- 											autocomplete="off"></td> -->
-									<!-- 									</tr> -->
+									<tr>
+										<td><b>Remark </b></td>
+										<td style="padding-left: 10px;"><select tabindex=9
+											style="width: 200px; height: 35px" name="splitRemarks"
+											id="splitRemarks" onchange="onChangeDisc()"><option
+													value="ReOne Pool">---- Select ----</option>
 
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Remark </b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><select tabindex=9 -->
-									<!-- 											style="width: 200px; height: 35px" name="splitRemarks" -->
-									<!-- 											id="splitRemarks" onchange="onChangeDisc()"><option -->
-									<!-- 													value="ReOne Pool">---- Select ----</option> -->
+												<option value="Stop Payment pool" id="stopPayment">Stop
+													Payment</option>
+												<option value="Unclaim Pool" id="unclaim">Unclaim
+													Payment</option>
 
-									<!-- 												<option value="Stop Payment pool" id="stopPayment">Stop -->
-									<!-- 													Payment</option> -->
-									<!-- 												<option value="Unclaim Pool" id="unclaim">Unclaim -->
-									<!-- 													Payment</option> -->
+										</select></td>
+									</tr>
 
-									<!-- 										</select></td> -->
-									<!-- 									</tr> -->
-
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Bank Proof </b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><select -->
-									<!-- 											name="splitBankProof" id="splitBankProof" -->
-									<!-- 											style="width: 200px; height: 35px" tabindex=1> -->
-									<!-- 												<option value="select">---- Select ----</option> -->
-									<!-- 												<option value="Cheque Copy" id="cheqcopy">Cheque -->
-									<!-- 													Copy</option> -->
-									<!-- 												<option value="Passbook" id="passbook">Passbook</option> -->
-									<!-- 												<option value="Bank Statement" id="bankstatement">Bank -->
-									<!-- 													Statement</option> -->
-									<!-- 										</select></td> -->
-									<!-- 									</tr> -->
+									<tr>
+										<td><b>Bank Proof </b></td>
+										<td style="padding-left: 10px;"><select
+											name="splitBankProof" id="splitBankProof"
+											style="width: 200px; height: 35px" tabindex=1>
+												<option value="select">---- Select ----</option>
+												<option value="Cheque Copy" id="cheqcopy">Cheque
+													Copy</option>
+												<option value="Passbook" id="passbook">Passbook</option>
+												<option value="Bank Statement" id="bankstatement">Bank
+													Statement</option>
+										</select></td>
+									</tr>
 
 
 

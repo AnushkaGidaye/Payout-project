@@ -45,7 +45,8 @@
 					id="AnnuitySearch">
 				<button type="submit" class="search searchData" name="search"
 					id="search">Search</button>
-				<label>${ countOfuser }</label>
+				<button disabled class="User userCount"
+					style="float: right;">${ countOfuser }</button>
 			</div>
 
 			<form action="/Payoutprocess/annuity/save" method="post">
