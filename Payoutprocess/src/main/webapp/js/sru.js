@@ -81,7 +81,7 @@ $(document).ready(function(){
 		var splitMergeIfsc = $("#splitMergeIfsc").val();
 		var splitBankName = $("#splitBankName").val();
 		var splitNmCode = $("#splitNmCode").val();
-		var splitBranchName = $("#splitBranchName").val();		
+		var splitBranchName = $("#splitBranchName").val();	
 		var splitProductCode = $("#splitProductCode").val();
 		var splitPaymentReason = $("#splitPaymentReason").val();
 		var splitPaymentType = $("#splitPaymentType").val();
@@ -101,18 +101,30 @@ $(document).ready(function(){
 				url: "/Payoutprocess/SruProcess/insertSplitPayment",
 				data: {
 					
-						"splitPolicyNO" : splitPolicyNO,
+						//"splitPolicyNO" : splitPolicyNO,
 						"splitNreNro" : splitNreNro,
 						"splitPaymentMode" : splitPaymentMode,
 						"splitAccNo" : splitAccNo,
 						"splitIfscCode" : splitIfscCode,
 						"splitFinalAmt" : splitFinalAmt,
-						"splitCallId" : splitCallId,
+						//"splitCallId" : splitCallId,
 						"splitMicrCode" : splitMicrCode,
 						"splitMergeIfsc" : splitMergeIfsc,
 						"splitBankName" : splitBankName,
 						"splitNmCode" : splitNmCode,
-						"splitBranchName" : splitBranchName   
+						"splitBranchName" : splitBranchName,
+						"splitProductCode" : splitProductCode,
+						"splitPaymentReason" : splitPaymentReason,
+						"splitPaymentType" : splitPaymentType,
+						"splitRemarks" : splitRemarks,
+						"splitBankProof" : splitBankProof,
+						"Splitdiscripancytag" : Splitdiscripancytag,
+						"Splitadddiscr" : Splitadddiscr,
+						"Splitlocation" : Splitlocation,
+						"Splitgroupname" : Splitgroupname,
+						"Splitassignee" : Splitassignee,
+						"Splitsubgroup" : Splitsubgroup
+
 				},
 
 				success: function(data) {

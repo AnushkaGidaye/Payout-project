@@ -123,7 +123,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process System Done' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS' , flag='N' where custname = onersname");
+					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS ONE RS' , flag='N' where custname = onersname");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where onersname = 'NA'");
 			jdbctemplate.update(

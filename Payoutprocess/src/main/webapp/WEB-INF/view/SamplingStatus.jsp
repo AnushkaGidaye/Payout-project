@@ -121,16 +121,16 @@
 
 							<tr>
 								<td scope="row" align="left"><b>OK TO PROCESS ONE RS</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getOkToProcess() }</td>
+								<td data-title="Released" align="center">${ marqueCount.getOkToProcessOneRs() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/okToProcessExport">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>CHECKING DONE</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getOkToProcess() }</td>
+								<td data-title="Released" align="center">${ marqueCount.getCheckingDone() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/okToProcessExport">Download</a></td>
+									href="../statusExportBaseFile/chekingDone">Download</a></td>
 
 							</tr>
 							<tr>
@@ -156,9 +156,9 @@
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>NO MANDATE</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
+								<td data-title="Released" align="center">${ marqueCount.getNoMandate() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
+									href="../statusExportBaseFile/noMandate">Download</a></td>
 
 							</tr>
 							<tr>

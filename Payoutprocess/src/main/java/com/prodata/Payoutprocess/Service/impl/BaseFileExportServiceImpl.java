@@ -498,4 +498,14 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.discrepancyCaseStatusFile();
 	}
 
+	@Override
+	public List<Export_SamplingFile> checkingDone() {
+		return companyinitiatedexportrepo.checkingDone();
+	}
+
+	@Override
+	public List<Export_SamplingFile> noMandate() {
+		return companyinitiatedexportrepo.noMandate();
+	}
+
 }

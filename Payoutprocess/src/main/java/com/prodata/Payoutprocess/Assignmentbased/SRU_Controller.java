@@ -59,10 +59,38 @@ public class SRU_Controller {
 		}
 	}
 
-	@GetMapping("/SruStatus")
-	public String SruStatus(Model m) {
+	@ResponseBody
+	@GetMapping("/insertSplitPayment")
+	public String saveApproverChecking(HttpSession s, Model m, @ModelAttribute SruModel assignment) {
+
+		String msg = null;
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			assignmentservice.insertSplitPayment(assignment);
+
+			msg = "Record Added Successfully...!!!";
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return msg;
+	}
+
+	@GetMapping("/SruStatus")
+	public String SruStatus(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			m.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
@@ -77,9 +105,14 @@ public class SRU_Controller {
 	}
 
 	@GetMapping("/searchStatusPolicy")
-	public String searchStatusPolicy(@RequestParam("policyNo") String policyNo, Model m) {
+	public String searchStatusPolicy(@RequestParam("policyNo") String policyNo, Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			m.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
@@ -167,29 +200,6 @@ public class SRU_Controller {
 
 		return "SruPage";
 
-	}
-
-	@ResponseBody
-	@GetMapping("/insertSplitPayment")
-	public String saveApproverChecking(HttpSession s, Model m, @ModelAttribute SruModel assignment) {
-
-		String msg = null;
-
-		try {
-
-			if (!ValidateSession.validateUser(s)) {
-
-				return "redirect:/user/validateUser";
-			}
-
-			assignmentservice.insertSplitPayment(assignment);
-
-			msg = "Record Added Successfully...!!!";
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return msg;
 	}
 
 	// ================================================================================================================================================================================================================

@@ -31,14 +31,17 @@ public class SruRepoImpl implements SruRepo {
 	public boolean insertSplitPayment(SruModel assignment) {
 
 		try {
-
+			
 			jdbctemplate.update(
-					"insert into [payout].[dbo].[sru_masterfile] (policyno,callid,paymentmode,bankaccno,ifsc,finalamt,micrcode,mergeifsc,bankname,nmcode,branchname,splitpayment,flag,assignto,processdate,CurrentStatus,status) values (?,?,?,?,?,?,?,?,?,?,?,'Split','Y',?,?,'ReOne POOL',?)",
+					"insert into [payout].[dbo].[sru_masterfile] (policyno,callid,paymentmode,bankaccno,ifsc,finalamt,micrcode,mergeifsc,bankname,nmcode,branchname,productcode,paymentreason,paymentype,remarks,bankproof,reason,location1,assigneegroup,assigne,subgroup,splitpayment,flag,assignto,processdate,CurrentStatus,status) "
+							+ "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'Split','Y','shubham','18-04-2023','1Rs Authentication Pending','Process')",
 					assignment.getSplitPolicyNO(), assignment.getSplitCallId(), assignment.getSplitPaymentMode(),
 					assignment.getSplitAccNo(), assignment.getSplitIfscCode(), assignment.getSplitFinalAmt(),
 					assignment.getSplitMicrCode(), assignment.getSplitMergeIfsc(), assignment.getSplitBankName(),
-					assignment.getSplitNmCode(), assignment.getSplitBranchName(), assignment.getRemarkby(),
-					assignment.getRemarkdate(), assignment.getRemarkstatus());
+					assignment.getSplitNmCode(), assignment.getSplitBranchName(), assignment.getSplitProductCode(),
+					assignment.getSplitPaymentReason(), assignment.getSplitPaymentType(), assignment.getSplitRemarks(),
+					assignment.getSplitBankProof(), assignment.getSplitdiscripancytag(), assignment.getSplitlocation(),
+					assignment.getSplitgroupname(), assignment.getSplitassignee(), assignment.getSplitsubgroup());
 
 		} catch (Exception e) {
 

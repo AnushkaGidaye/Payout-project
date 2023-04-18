@@ -168,7 +168,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	public List<BaseFileStatus> marqueCount() {
 
 		List<BaseFileStatus> li = jdbctemplate.query(
-				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate') as discrepancy",
+				"select (select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS ONE RS' and [accno remark] != 'No Mandate') as okToProcessOneRs,(select count(*) as count from [payout].[dbo].[payoutfile] where flag='N' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') as checkingDone,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate') as discrepancy,(select count(*) as count from [payout].[dbo].[payoutfile] where [accno remark] = 'No Mandate') as noMandate",
 				new MarqueRowMapper());
 		return li;
 	}
@@ -177,11 +177,14 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		@Override
 		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
 			BaseFileStatus marque = new BaseFileStatus();
+			marque.setOkToProcessOneRs(rs.getString("okToProcessOneRs"));
+			marque.setCheckingDone(rs.getString("checkingDone"));
 			marque.setPartialOk(rs.getString("partialOk"));
 			marque.setNeedToBeCheck(rs.getString("needToBeCheck"));
 			marque.setOkToProcess(rs.getString("okToProcess"));
 			marque.setOneRsNotFound(rs.getString("oneRsNotFound"));
 			marque.setDiscrepancyCases(rs.getString("discrepancy"));
+			marque.setNoMandate(rs.getString("noMandate"));
 			return marque;
 		}
 	}

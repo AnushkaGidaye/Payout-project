@@ -70,6 +70,8 @@
 						<li><a
 							href="../SruProcess/toDoListUnclaim?status=unclaimPool">Unclaim
 								Payment</a></li>
+						<li><a
+							href="../SruProcess/toDoListDiscrepancy?status=discrepancyPool">Others</a></li>
 					</ul>
 				</li>
 				<li><a href="../SruProcess/toDoListNameChecking">Name Check</a></li>

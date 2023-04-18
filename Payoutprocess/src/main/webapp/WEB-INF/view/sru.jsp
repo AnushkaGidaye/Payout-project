@@ -715,18 +715,6 @@
 											</tr>
 
 											<tr>
-												<td><b>Final Amount<span class="starmark">*</span>
-												</b></td>
-												<td style="padding-left: 10px;"><input type="text"
-													name="splitFinalAmt" id="splitFinalAmt" tabindex=6
-													onDrag="return false" onDrop="return false"
-													autocomplete="off"></td>
-											</tr>
-
-
-
-
-											<tr>
 												<td><b>Merge IFSC code </b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="splitMergeIfsc" id="splitMergeIfsc"
@@ -734,14 +722,22 @@
 													autocomplete="off" class="readonly"></td>
 											</tr>
 
-
-
 											<tr>
 												<td><b>NM Code </b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="splitNmCode" id="splitNmCode" readonly tabindex=-1
 													onDrag="return false" onDrop="return false"
 													class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>MICR Code </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitMicrCode" id="splitMicrCode"
+													onblur="getMicrDetails(this)"
+													onkeypress="getMicrDetails(this)" readonly
+													onDrag="return false" autocomplete="off"
+													onDrop="return false" class="readonly"></td>
 											</tr>
 
 										</table>
@@ -757,15 +753,7 @@
 													readonly></td>
 											</tr>
 
-											<tr>
-												<td><b>MICR Code </b></td>
-												<td style="padding-left: 10px;"><input type="text"
-													name="splitMicrCode" id="splitMicrCode"
-													onblur="getMicrDetails(this)"
-													onkeypress="getMicrDetails(this)" readonly
-													onDrag="return false" autocomplete="off"
-													onDrop="return false" class="readonly"></td>
-											</tr>
+
 											<tr>
 												<td><b>Bank Name </b></td>
 												<td style="padding-left: 10px;"><input type="text"
@@ -781,6 +769,15 @@
 													id="splitBranchName" readonly tabindex=-1
 													onDrag="return false" onDrop="return false"
 													class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>Final Amount<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitFinalAmt" id="splitFinalAmt" tabindex=6
+													onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
 											</tr>
 
 											<tr>
@@ -815,12 +812,12 @@
 												<td style="padding-left: 10px;"><select tabindex=9
 													style="width: 200px; height: 35px" name="splitRemarks"
 													id="splitRemarks" onchange="onChangeDisc()"><option
-															value="ReOne Pool">---- Select ----</option>
-
-														<option value="Stop Payment pool" id="stopPayment">Stop
+															value="Assigne To SRU">---- Select ----</option>
+														<option value="Stop Payment" id="stopPayment">Stop
 															Payment</option>
-														<option value="Unclaim Pool" id="unclaim">Unclaim
-															Payment</option>
+														<option value="Unclaim" id="unclaim">Unclaim</option>
+														<option value="Stale Reversal" id="staleReversal">Stale
+															Reversal</option>
 
 												</select></td>
 											</tr>
@@ -856,7 +853,7 @@
 											<option value="no" selected>No</option>
 										</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
 												Reason</b></label> <select name="Splitdiscripancytag"
-											id="Splitdiscripancytag" style="width: 200px; height: 35px">
+											id="Splitdiscripancytag" style="width: 250px; height: 25px">
 											<option value="">----select Discrepancy----</option>
 											<c:forEach var="displaydata" items="${displaydata }">
 												<option value="${displaydata}">${displaydata}</option>
@@ -889,7 +886,7 @@
 											<tr id="trassignee">
 												<td><b>Assignee</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="Splitassignee" style="width: 308px" id="Splitassigne"
+													name="Splitassignee" style="width: 308px" id="Splitassignee"
 													readonly tabindex=-1 class="readonly"></td>
 											</tr>
 											<tr id="trsubgrp">

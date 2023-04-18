@@ -6,7 +6,8 @@ public class BaseFileStatus {
 			pending_T01, totalCount_T180, totalPartialOk_T180, totalNeedToBeCheck_T180, totalCount_T04,
 			totalPartialOk_T04, totalNeedToBeCheck_T04, totalCount_T01, totalPartialOk_T01, totalNeedToBeCheck_T01;
 	String userName, partialOkDone, needToBeCheckDone, total;
-	String okToProcess, partialOk, needToBeCheck, oneRsNotFound, discrepancyCases;
+	String okToProcess, partialOk, needToBeCheck, oneRsNotFound, discrepancyCases, okToProcessOneRs, checkingDone,
+			noMandate;
 
 	public BaseFileStatus() {
 
@@ -46,6 +47,30 @@ public class BaseFileStatus {
 		this.partialOk = partialOk;
 		this.needToBeCheck = needToBeCheck;
 		this.oneRsNotFound = oneRsNotFound;
+	}
+
+	public String getOkToProcessOneRs() {
+		return okToProcessOneRs;
+	}
+
+	public void setOkToProcessOneRs(String okToProcessOneRs) {
+		this.okToProcessOneRs = okToProcessOneRs;
+	}
+
+	public String getCheckingDone() {
+		return checkingDone;
+	}
+
+	public void setCheckingDone(String checkingDone) {
+		this.checkingDone = checkingDone;
+	}
+
+	public String getNoMandate() {
+		return noMandate;
+	}
+
+	public void setNoMandate(String noMandate) {
+		this.noMandate = noMandate;
 	}
 
 	public String getDiscrepancyCases() {
