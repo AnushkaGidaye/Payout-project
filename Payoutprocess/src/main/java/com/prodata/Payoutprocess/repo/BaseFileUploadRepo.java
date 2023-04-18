@@ -34,6 +34,8 @@ public interface BaseFileUploadRepo {
 	public String insertglquery_fileR5(String query, List<MapSqlParameterSource> params);
 
 	public String insertAnnuityFile(String query, List<MapSqlParameterSource> params);
+	
+	public String insertNmCodeList(String query, List<MapSqlParameterSource> params);
 
 	List<String> fetchFileName();
 

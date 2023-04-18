@@ -38,6 +38,7 @@
 
 </head>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
+<link href="../css/dataentry.css" rel='stylesheet' type='text/css' />
 <body>
 	<div class="container border">
 		<div class="row ">
@@ -141,8 +142,9 @@
 					</button>
 
 				</form>
-				<!-- 				<button type="submit" formaction="../SruProcess/SruPage" name="back" -->
-				<!-- 					style="margin-right: 45px;" formmethod="get">Back</button> -->
+<!-- 				<button type="submit" formaction="../SruProcess/SruPage" name="back" -->
+<!-- 					class="back backdata" style="float: right;" formmethod="get">Back</button> -->
+
 
 				<br>
 				<table class="responsive-table" id="statusTable1">
@@ -169,7 +171,7 @@
 				<table class="responsive-table" id="statusTable1">
 					<thead>
 						<tr>
-							<th scope="col" align="center"><b>Current Status</b></th>
+							<th scope="col" align="center"><b>Remarks</b></th>
 						</tr>
 					</thead>
 					<tbody>

@@ -38,7 +38,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<ExportPayoutFile> exportpayoutfile(String startdate, String enddate) {
 
-		final String query = "select [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],bank_remark,[remark] from [payout].[dbo].[payoutfile] where convert(date,upl_date,105) between '"
+		final String query = "select [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],bank_remark,[remark] from [payout].[dbo].[payoutfile] where convert(date,maturitydate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportPayoutFile>>() {
@@ -64,7 +64,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public int exportfc24() {
 
 		int rowcountfc24 = jdbcTemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[payoutfile] where [accno remark]='Payout Acc' and reqntype in ('F','G') and remark = 'One Rs Ok' or [accno remark] = 'Payin Acc' and remark = 'One Rs Ok'",
+				"select count(*) from [payout].[dbo].[payoutfile] where [accno remark]='Mandate Acc' and reqntype in ('F','G') and finalRemark = 'OK TO PROCESS'",
 				Integer.class);
 
 		return rowcountfc24;
@@ -74,9 +74,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<ExportFC24> paymandateatt(String startdate, String enddate, int offset, int rownum) {
 
-		final String query = "select contractno,reqntype,'01',nmcode,ifsccode,bankaccno,'S',custfullname,'','','',branchname,'','','','',clientnumber,'' from (select record = ROW_NUMBER() over(order by contractno asc) ,* from [payout].[dbo].[payoutfile] where [accno remark]='Payout Acc' and reqntype in ('F','G') and remark = 'One Rs Ok' or [accno remark] = 'Payin Acc' and remark = 'One Rs Ok' order by contractno asc offset "
+		final String query = "select contractno,reqntype,'01',nmcode,ifsccode,bankaccno,'S',custfullname,'','','',branchname,'','','','',clientnumber,'' from (select record = ROW_NUMBER() over(order by contractno asc) ,* from [payout].[dbo].[payoutfile] where and [accno remark]='Mandate Acc' and reqntype in ('F','G') and finalRemark = 'OK TO PROCESS' order by contractno asc offset "
 				+ offset + " rows) as countif where countif.record <= " + rownum
-				+ " and [accno remark]='Payout Acc' and reqntype in ('F','G') and remark = 'One Rs Ok' or [accno remark] = 'Payin Acc' and remark = 'One Rs Ok'";
+				+ " and [accno remark]='Mandate Acc' and reqntype in ('F','G') and finalRemark = 'OK TO PROCESS'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportFC24>>() {
 			@Override
@@ -98,7 +98,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public int exportcount() {
 
 		int rowcountbulkfile = jdbcTemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[payoutfile] where [accno remark] in ('Payout Acc','Epm Acc') and remark='Need To Be Check'",
+				"select count(*) from [payout].[dbo].[payoutfile] where [accno remark] in ('Mandate Acc','Epm Acc') and remark='Need To Be Check'",
 				Integer.class);
 
 		return rowcountbulkfile;
@@ -108,9 +108,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_BulkCallCreation> exportbulkcall(String startdate, String enddate, int offset, int rownum) {
 
-		final String query = "select contractno,appno,'dbo.customer','00000000','00000000','ipru33338','InternalTrackin','Settlements','Payouts','Refund of premiums','','','NULL','Please refer approval and process payout','Finops','Analysis','','' from (select record = ROW_NUMBER() over(order by contractno asc) ,* from [payout].[dbo].[payoutfile] where [accno remark] in ('Payout Acc','Epm Acc') and remark='Need To Be Check' order by contractno asc offset "
+		final String query = "select contractno,appno,'dbo.customer','00000000','00000000','ipru33338','InternalTrackin','Settlements','Payouts','Refund of premiums','','','NULL','Please refer approval and process payout','Finops','Analysis','','' from (select record = ROW_NUMBER() over(order by contractno asc) ,* from [payout].[dbo].[payoutfile] where [accno remark] in ('Mandate Acc','Epm Acc') and remark='Need To Be Check' order by contractno asc offset "
 				+ offset + " rows) as countif where countif.record <= " + rownum
-				+ " and [accno remark] in ('Payout Acc','Epm Acc') and remark='Need To Be Check'";
+				+ " and [accno remark] in ('Mandate Acc','Epm Acc') and remark='Need To Be Check'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkCallCreation>>() {
 			@Override
@@ -246,7 +246,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> productivityOkCases(String startdate, String enddate) {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and status='Process' and namediscripancy = 'Name matched'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and namediscripancy = 'Name matched' and finalRemark='OK TO PROCESS'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -267,7 +267,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate) {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and status='Discrepancy'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and finalRemark='DISCREPANCY' and namediscripancy = 'Discripancy Case'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -287,32 +287,149 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 	@Override
 	public List<Export_SamplingFile> okToProcessStatusFile() {
-		// TODO Auto-generated method stub
-		return null;
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS ONE RS' and [accno remark] != 'No Mandate'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
 	}
 
 	@Override
 	public List<Export_SamplingFile> partialOkStatusFile() {
-		// TODO Auto-generated method stub
-		return null;
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
 	}
 
 	@Override
 	public List<Export_SamplingFile> needToBeCheckStatusFile() {
-		// TODO Auto-generated method stub
-		return null;
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
 	}
 
 	@Override
 	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
-		// TODO Auto-generated method stub
-		return null;
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
 	}
 
 	@Override
 	public List<Export_SamplingFile> discrepancyCaseStatusFile() {
-		// TODO Auto-generated method stub
-		return null;
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<Export_SamplingFile> checkingDone() {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark in ('Need To Be Check','Partial OK') and flag='Y' and [accno remark] != 'No Mandate'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<Export_SamplingFile> noMandate() {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,[accno remark],assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] = 'No Mandate'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
 	}
 
 }

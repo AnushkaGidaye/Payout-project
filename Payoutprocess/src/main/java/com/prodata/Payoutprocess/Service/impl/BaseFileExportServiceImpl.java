@@ -220,7 +220,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/Payout/Coinitiated Export/PayMandateATTPayment/Pay_Mandate_ATT_Payment_CR_FC24_"
+				"//192.168.6.211//upload/Payout/Coinitiated Export/Payment Creation/Pay_Mandate_ATT_Payment_CR_FC24_"
 						+ today + ".xlsx")) {
 
 			workbook.write(outputStream);
@@ -496,6 +496,16 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	@Override
 	public List<Export_SamplingFile> discrepancyCaseStatusFile() {
 		return companyinitiatedexportrepo.discrepancyCaseStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> checkingDone() {
+		return companyinitiatedexportrepo.checkingDone();
+	}
+
+	@Override
+	public List<Export_SamplingFile> noMandate() {
+		return companyinitiatedexportrepo.noMandate();
 	}
 
 }

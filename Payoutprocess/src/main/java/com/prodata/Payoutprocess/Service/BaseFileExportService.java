@@ -36,11 +36,15 @@ public interface BaseFileExportService {
 
 	List<Export_SamplingFile> okToProcessStatusFile();
 
+	List<Export_SamplingFile> checkingDone();
+
 	List<Export_SamplingFile> partialOkStatusFile();
 
 	List<Export_SamplingFile> needToBeCheckStatusFile();
 
 	List<Export_SamplingFile> oneRsNotDoneStatusFile();
+
+	List<Export_SamplingFile> noMandate();
 
 	List<Export_SamplingFile> discrepancyCaseStatusFile();
 

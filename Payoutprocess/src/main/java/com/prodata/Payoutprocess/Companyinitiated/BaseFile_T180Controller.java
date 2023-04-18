@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.BaseFileT_01Service;
 import com.prodata.Payoutprocess.Service.BaseFileT_04Service;
 import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
@@ -44,9 +45,14 @@ public class BaseFile_T180Controller {
 	JdbcTemplate jdbctemplate;
 
 	@GetMapping("/baseFileStatus")
-	public String baseFileStatus(Model m) {
+	public String baseFileStatus(Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
 			m.addAttribute("empIdList", empIdList);
@@ -65,9 +71,14 @@ public class BaseFile_T180Controller {
 
 	@PostMapping("/showDashBorad")
 	public String dashBorad(Model m, @RequestParam("sdate") String startDate, @RequestParam("edate") String endDate,
-			@RequestParam("empList") String empList) {
+			@RequestParam("empList") String empList, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
 			List<BaseFileStatus> reportlist = new ArrayList<BaseFileStatus>();
@@ -133,9 +144,14 @@ public class BaseFile_T180Controller {
 	}
 
 	@GetMapping("/basefile")
-	public String basefile(Model m) {
+	public String basefile(Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<String> uploadList = baseFileUploadRepo.fetchFileName();
 			m.addAttribute("uploadList", uploadList);
@@ -153,9 +169,14 @@ public class BaseFile_T180Controller {
 	}
 
 	@PostMapping("/exeQuery")
-	public String exeQuery(Model m) {
+	public String exeQuery(Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			baseFileServices.exequerypayout();
 
@@ -178,6 +199,11 @@ public class BaseFile_T180Controller {
 	public String partialOk(Model m, HttpSession s, @RequestParam("status") String status) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			String currentdate = jdbctemplate.queryForObject(
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
@@ -221,6 +247,11 @@ public class BaseFile_T180Controller {
 
 		try {
 
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
 			String currentdate = jdbctemplate.queryForObject(
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
@@ -262,6 +293,11 @@ public class BaseFile_T180Controller {
 	public String discrepancyCase(Model m, HttpSession s, @RequestParam("status") String status) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			String currentdate = jdbctemplate.queryForObject(
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
@@ -321,6 +357,12 @@ public class BaseFile_T180Controller {
 				s.setAttribute("status", status);
 				m.addAttribute("status", status);
 
+			} else if ("discrepancyCase".equalsIgnoreCase(status)) {
+
+				getData = baseFileServices.searchPolicyDiscrepancy(policyData);
+				s.setAttribute("status", status);
+				m.addAttribute("status", status);
+
 			}
 
 			return getData;
@@ -335,9 +377,14 @@ public class BaseFile_T180Controller {
 	}
 
 	@PostMapping("/Back")
-	public String back(Model m) {
+	public String back(Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<String> uploadList = baseFileUploadRepo.fetchFileName();
 			m.addAttribute("uploadList", uploadList);
@@ -356,9 +403,14 @@ public class BaseFile_T180Controller {
 
 	@PostMapping("/save")
 	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,
-			@ModelAttribute BaseFile coinitiated) {
+			@ModelAttribute BaseFile coinitiated, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			if ("partialOk".equalsIgnoreCase(status)) {
 

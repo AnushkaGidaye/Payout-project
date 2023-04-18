@@ -55,33 +55,58 @@
 <body>
 	<div class="container border" style="margin-top: -30px;">
 		<marquee width="100%" direction="left" height="40px" scrollamount="16">
-<%-- 			<c:forEach var="marqueCount" items="${ marqueCount }"> --%>
-				<b> T-180 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }"
-					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
-					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
-				</b>
-				<!-- 				<br> -->
-				<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
-				<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
-				<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-				<!-- 				</b> -->
-				<!-- 				<br> -->
-				<%-- 				<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
-				<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
-				<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-				<!-- 				</b> -->
-<%-- 			</c:forEach> --%>
+			<%-- 			<c:forEach var="marqueCount" items="${ marqueCount }"> --%>
+			<b> T-180 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }"
+				PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
+				"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
+			</b>
+			<!-- 				<br> -->
+			<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+			<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+			<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+			<!-- 				</b> -->
+			<!-- 				<br> -->
+			<%-- 				<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+			<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+			<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+			<!-- 				</b> -->
+			<%-- 			</c:forEach> --%>
 		</marquee>
 		<nav class="navigation">
 			<ul class="menu">
-
-
-				<li>Annuity Case
+				<li>T - 180
 					<ul class="sub-menu">
 						<li><a href="../annuity/partialOk?status=partialOk">Partial
 								Ok</a></li>
 						<li><a href="../annuity/needToBeCheck?status=NeedToBeCheck">Need
 								To Be Check</a></li>
+						<li><a
+							href="../basefileprocess/discrepancyCase?status=discrepancyCase">Discrepancy
+								Pool</a></li>
+					</ul>
+				</li>
+				<li>T - 04
+					<ul class="sub-menu">
+						<li><a href="../basefileprocess/partialOk?status=partialOk">Partial
+								Ok</a></li>
+						<li><a
+							href="../basefileprocess/NeedToBeCheck?status=NeedToBeCheck">Need
+								To Be Check</a></li>
+						<li><a
+							href="../basefileprocess/discrepancyCase?status=discrepancyCase">Discrepancy
+								Pool</a></li>
+					</ul>
+				</li>
+				<li>T - 01
+					<ul class="sub-menu">
+						<li><a href="../basefileprocess/partialOk?status=partialOk">Partial
+								Ok</a></li>
+						<li><a
+							href="../basefileprocess/NeedToBeCheck?status=NeedToBeCheck">Need
+								To Be Check</a></li>
+						<li><a
+							href="../basefileprocess/discrepancyCase?status=discrepancyCase">Discrepancy
+								Pool</a></li>
 					</ul>
 				</li>
 				<li><a href="#">Status</a></li>

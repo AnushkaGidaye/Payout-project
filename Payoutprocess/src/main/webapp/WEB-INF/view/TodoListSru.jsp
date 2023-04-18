@@ -80,29 +80,33 @@
 
 						<c:if test="${ status == 'dePool'}">
 							<button type="submit" formaction="../SruProcess/searchSru"
-								name="search">Search</button>
+								name="search" class="search searchData">Search</button>
 						</c:if>
 						<c:if test="${ status == 'discrepancyPool'}">
 							<button type="submit"
-								formaction="../SruProcess/searchDiscrepancy" name="search">Search</button>
+								formaction="../SruProcess/searchDiscrepancy" name="search"
+								class="search searchData">Search</button>
 						</c:if>
 						<c:if test="${ status == 'stopPaymentPool'}">
 							<button type="submit"
-								formaction="../SruProcess/searchStopPayemnt" name="search">Search</button>
+								formaction="../SruProcess/searchStopPayemnt" name="search"
+								class="search searchData">Search</button>
 						</c:if>
 						<c:if test="${ status == 'unclaimPool'}">
 							<button type="submit" formaction="../SruProcess/searchUnclaim"
-								name="search">Search</button>
+								class="search searchData" name="search">Search</button>
 						</c:if>
 
 
 						<br> <br>
 						<div align="center">
 							<button type="submit" formaction="../SruProcess/SruPage"
-								name="back" style="margin-right: 45px;" formmethod="get">Back</button>
+								class="back backdata" name="back" style="margin-right: 45px;"
+								formmethod="get">Back</button>
 
 							<button type="submit" formaction="../SruProcess/toDoListSru"
-								name="reset" style="margin-right: 20px;" formmethod="get">Reset</button>
+								name="reset" style="margin-right: 20px;" formmethod="get"
+								class="reset resetData">Reset</button>
 
 						</div>
 					</div>
@@ -123,19 +127,23 @@
 							<table class="table niya">
 								<thead>
 									<tr class="clr" align="center">
-										<th><b>Serial No.</b></th>
-										<th><b>Policy no</b></th>
+										<th><b>Serial Number</b></th>
+										<th><b>Policy Number</b></th>
 										<th><b>Call id</b></th>
+										<th><b>Application Number</b></th>
+										<th><b>Remarks</b></th>
 									</tr>
 								</thead>
 								<tbody id="print">
 									<c:forEach var="list" items="${ list }">
-										<tr align="center" id="myUL">
+										<tr align="left" id="myUL">
 											<td>${list.getSrno() }</td>
-											<td><b>Policy No :</b> <a
+											<td><a
 												href="/Payoutprocess/SruProcess/policyDetailsSru?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}&Id=${list.getId()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
+											<td>${list.getApplicationno() }</td>
+											<td>${list.getRemarks() }</td>
 										</tr>
 									</c:forEach>
 								</tbody>

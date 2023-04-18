@@ -14,7 +14,7 @@ public interface BaseFileT_180Service {
 	public boolean exeQueryEmpT_01();
 
 	public boolean onerscanso();
-	
+
 	public boolean exeOneRsUploadQuery();
 
 	public boolean exequerypayout();
@@ -44,6 +44,8 @@ public interface BaseFileT_180Service {
 	public BaseFile searchpolicyPartialOk(String policyData);
 
 	public BaseFile searchpolicyNeedToBeCheck(String policyData);
+
+	public BaseFile searchPolicyDiscrepancy(String policyData);
 
 	public List<BaseFileStatus> baseFileStatus();
 

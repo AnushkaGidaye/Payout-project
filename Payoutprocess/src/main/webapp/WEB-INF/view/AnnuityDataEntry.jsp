@@ -43,9 +43,10 @@
 			<div align="center" style="margin: 12px;">
 				<b>Policy No : </b><input type="text" name="AnnuitySearch"
 					id="AnnuitySearch">
-				<button type="submit" class="reset resetdata" name="search"
+				<button type="submit" class="search searchData" name="search"
 					id="search">Search</button>
-				<label>${ countOfuser }</label>
+				<button disabled class="User userCount"
+					style="float: right;">${ countOfuser }</button>
 			</div>
 
 			<form action="/Payoutprocess/annuity/save" method="post">
@@ -123,10 +124,11 @@
 
 									<tr>
 										<td><b>Call Desc</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="callDesc" id="callDesc" readonly onDrag="return false"
-											onDrop="return false" class="readonly"
-											value="${getData.getCallDesc() }"></td>
+										<td style="padding-left: 10px;"><textarea name="callDesc"
+												id="callDesc" readonly cols="30" rows="2"
+												onDrag="return false" onDrop="return false" class="readonly">${getData.getCallDesc() }</textarea>
+
+										</td>
 									</tr>
 
 
@@ -290,9 +292,10 @@
 									<tr>
 										<td><b>Branch Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="branchname" style="width: 308px" id="branchname"
-											readonly tabindex=-1 value="${getData.getBranchname() }"
-											onDrag="return false" onDrop="return false" class="readonly"></td>
+											style="width: 360px" name="branchname" style="width: 308px"
+											id="branchname" readonly tabindex=-1
+											value="${getData.getBranchname() }" onDrag="return false"
+											onDrop="return false" class="readonly"></td>
 									</tr>
 
 								</table>
@@ -494,7 +497,7 @@
 
 
 				<div align="center">
-					<button type="submit" class="save" id="save" name="submit"
+					<button type="submit" class="save savedata" id="save" name="submit"
 						value="Save and Next">Save and Next</button>
 
 					<button type="submit" class="back backdata" id="back" name="back"

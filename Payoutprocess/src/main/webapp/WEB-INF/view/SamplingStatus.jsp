@@ -32,13 +32,15 @@
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
-<jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
 
 <spring:url value="../js/datePicker.js" var="datepickerjs" />
 <script src="${ datepickerjs }"></script>
+
+
+<jsp:include page="onlyheader.jsp"></jsp:include>
 </head>
 <body>
 	<div class="container border" style="margin-top: -30px;">
@@ -108,9 +110,9 @@
 
 					<thead>
 						<tr>
-							<th align="center"><b></b></th>
-							<th align="center"><b>T - 180</b></th>
-							<th align="center"><b></b></th>
+							<th align="center"><b>Pool Name</b></th>
+							<th align="center"><b>Count</b></th>
+							<th align="center"><b>Download Report</b></th>
 						</tr>
 					</thead>
 
@@ -118,40 +120,55 @@
 						<c:forEach var="marqueCount" items="${ marqueCount }">
 
 							<tr>
-								<td scope="row" align="left"><b>OK TO PROCESS</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getOkToProcess() }</td>
+								<td scope="row" align="left"><b>OK TO PROCESS ONE RS</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getOkToProcessOneRs() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/dePoolExport">Download</a></td>
+									href="../statusExportBaseFile/okToProcessExport">Download</a></td>
+
+							</tr>
+							<tr>
+								<td scope="row" align="left"><b>CHECKING DONE</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getCheckingDone() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/chekingDone">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>PARTIAL OK</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getPartialOk() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/reOnePool">Download</a></td>
+									href="../statusExportBaseFile/partialOKExport">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>NEED TO BE CHECK</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheck() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/discrepancyPoolExport">Download</a></td>
+									href="../statusExportBaseFile/needToBeCheck">Download</a></td>
 
 							</tr>
 							<tr>
 								<td scope="row" align="left"><b>ONE RS NOT DONE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getOneRsNotFound() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/okToProcessExport">Download</a></td>
+									href="../statusExportBaseFile/oneRsNotDone">Download</a></td>
 
 							</tr>
 							<tr>
-								<td scope="row" align="left"><b>Discrepancy Cases</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
+								<td scope="row" align="left"><b>NO MANDATE</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getNoMandate() }</td>
 								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportSRU/okToProcessExport">Download</a></td>
+									href="../statusExportBaseFile/noMandate">Download</a></td>
 
 							</tr>
+							<tr>
+								<td scope="row" align="left"><b>DISCREPANCY CASE</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
+
+							</tr>
+
 
 						</c:forEach>
 					</tbody>

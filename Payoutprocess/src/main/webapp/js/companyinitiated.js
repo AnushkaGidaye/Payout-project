@@ -62,23 +62,24 @@ $(document).ready(function() {
 						}
 					});
 		
-		$("#nrenroind").prop("disabled", true);
-		$("#paymentmode").prop("disabled", true);
-		
-		$("input[name='nreNro']").click(function() {
-			
-			if ($("#yesNroNre").is(":checked")) {
-				
-				$("#nrenroind").prop("disabled", false);
-				$("#paymentmode").prop("disabled", false);
-				
-			} else if ($("#noNroNre").is(":checked")) {
-				
-				$("#nrenroind").prop("disabled", true);
-				$("#paymentmode").prop("disabled", true);
-				
-			}
-		});
+
+							$("#nrenroind").prop("disabled", true);
+					$("#paymentmode").prop("disabled", true);
+
+					$("input[name='nreNro']").click(function() {
+
+						if ($("#yesNroNre").is(":checked")) {
+
+							$("#nrenroind").prop("disabled", false);
+							$("#paymentmode").prop("disabled", false);
+
+						} else if ($("#noNroNre").is(":checked")) {
+
+							$("#nrenroind").prop("disabled", true);
+							$("#paymentmode").prop("disabled", true);
+
+						}
+					});
 	
 					$("#search").click(function() {
 
@@ -95,24 +96,32 @@ $(document).ready(function() {
 
 								$("#policyno").val(data.policyno);
 								$("#clientId").val(data.clientid);
+								$("#dueDate").val(data.deuDate);
+								$("#mainPaymentMode").val(data.mainPaymentMode);
+								$("#applicationno").val(data.applicationno);
 								$("#name").val(data.customername);
-								$("#bankCode").val(data.applicationno);
+								$("#deathDate").val(data.deathDate);
+								$("#type").val(data.type);
+								$("#epmRecevDate").val(data.epmRecevDate);
+								$("#epmCallDesc").val(data.epmCallDesc);
+								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
 								$("#Vaccountnumber").val(data.accountnumber);
-								$("#ifscCode").val(data.ifsccode);
+								$("#ifsccode").val(data.ifsccode);
+								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
-								$("#nmcode").val(data.nmcode);
 								$("#branchname").val(data.branchname);
-								$("#customername").val(data.customername);
+								$("#onersname").val(data.onersname);
 								$("#onersaccno").val(data.onersaccno);
 								$("#onersifsc").val(data.onersifsc);
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
-								$("#onersname").val(data.onersname);
+								$("#customername").val(data.customername);
+							
 
 							}
 
@@ -132,26 +141,34 @@ $(document).ready(function() {
 							cache : false,
 							data : policyData,
 							success : function(data) {
+								
 								$("#policyno").val(data.policyno);
 								$("#clientId").val(data.clientid);
+								$("#dueDate").val(data.deuDate);
+								$("#mainPaymentMode").val(data.mainPaymentMode);
+								$("#applicationno").val(data.applicationno);
 								$("#name").val(data.customername);
-								$("#bankCode").val(data.applicationno);
+								$("#deathDate").val(data.deathDate);
+								$("#type").val(data.type);
+								$("#epmRecevDate").val(data.epmRecevDate);
+								$("#epmCallDesc").val(data.epmCallDesc);
+								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
-								$("#Vaccountnumber").val(data.vaccountnumber);
-								$("#ifscCode").val(data.ifsccode);
+								$("#Vaccountnumber").val(data.accountnumber);
+								$("#ifsccode").val(data.ifsccode);
+								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
-								$("#nmcode").val(data.nmcode);
 								$("#branchname").val(data.branchname);
-								$("#customername").val(data.customername);
+								$("#onersname").val(data.onersname);
 								$("#onersaccno").val(data.onersaccno);
 								$("#onersifsc").val(data.onersifsc);
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
-								$("#onersname").val(data.onersname);
+								$("#customername").val(data.customername);
 
 							}
 
@@ -171,26 +188,34 @@ $(document).ready(function() {
 							cache : false,
 							data : policyData,
 							success : function(data) {
+								
 								$("#policyno").val(data.policyno);
 								$("#clientId").val(data.clientid);
+								$("#dueDate").val(data.deuDate);
+								$("#mainPaymentMode").val(data.mainPaymentMode);
+								$("#applicationno").val(data.applicationno);
 								$("#name").val(data.customername);
-								$("#bankCode").val(data.applicationno);
+								$("#deathDate").val(data.deathDate);
+								$("#type").val(data.type);
+								$("#epmRecevDate").val(data.epmRecevDate);
+								$("#epmCallDesc").val(data.epmCallDesc);
+								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
-								$("#Vaccountnumber").val(data.vaccountnumber);
-								$("#ifscCode").val(data.ifsccode);
+								$("#Vaccountnumber").val(data.accountnumber);
+								$("#ifsccode").val(data.ifsccode);
+								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
-								$("#nmcode").val(data.nmcode);
 								$("#branchname").val(data.branchname);
-								$("#customername").val(data.customername);
+								$("#onersname").val(data.onersname);
 								$("#onersaccno").val(data.onersaccno);
 								$("#onersifsc").val(data.onersifsc);
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
-								$("#onersname").val(data.onersname);
+								$("#customername").val(data.customername);
 
 							}
 
@@ -274,6 +299,9 @@ $(document).ready(function() {
 
 					});
 					
+					
+					
+					
 					$('#nrenroind').change(function(){	
 					
 					if($("#nrenroind").val() == 'select') {
@@ -338,30 +366,32 @@ $(document).ready(function() {
 					$("#trassignee").hide();
 					$("#onersstatus").hide();
 
-	$("#selectchoice").change(function() {
-		if ($("#selectchoice").val() == 'yes') {
-			$("#lablediscripancy").show();
-			$("#discripancytag").show();
-			$("#othersreason").show();
-			$("#others").show();
-			document.getElementById("remarks").value = "Discrepancy";
+					$("#selectchoice")
+							.change(
+									function() {
+										if ($("#selectchoice").val() == 'yes') {
+											$("#lablediscripancy").show();
+											$("#discripancytag").show();
+											$("#othersreason").show();
+											$("#others").show();
+											document.getElementById("remarks").value = "Discrepancy";
 
-		} else if ($('#selectchoice').val() == 'no') {
+										} else if ($('#selectchoice').val() == 'no') {
 
-			$("#lablediscripancy").hide();
-			$("#discripancytag").hide();
-			$("#othersreason").hide();
-			$("#others").hide();
-			$("#adddiscr").hide();
-			document.getElementById("remarks").value = "Process";
+											$("#lablediscripancy").hide();
+											$("#discripancytag").hide();
+											$("#othersreason").hide();
+											$("#others").hide();
+											$("#adddiscr").hide();
+											document.getElementById("remarks").value = "Process";
 
-		}
+										}
 
-		else {
+										else {
 
-		}
+										}
 
-	});
+									});
 
 					$("#others").click(function() {
 						if ($("input[name='others']").is(":checked")) {
@@ -394,7 +424,7 @@ $(document).ready(function() {
 		
 		$("#trlanno").show();
 		$("#trloandate").show();
-		
+			
 		$("#accountnumber").val('');																																																																
 		$("#Vaccountnumber").val('');
 	    $("#ifscCode").val('');													
@@ -464,79 +494,36 @@ $(document).ready(function() {
 						 $("#save").click(
 									function() {
 										
-										if ($('#namenotmatch').val() == 'select') {
-											
-											$
-											.confirm({
-												title : 'Error !',
-												content : 'Please Select Dropdown',
-												buttons : {
-													OK : function() {
-														return true;
+										var nameRadioButton = $("input[type='radio'][name='checkName']:checked").val();
+
+												if  (nameRadioButton == undefined) {
+										
+												$.confirm({
+													title: 'Error!',
+													content: 'Please Select Name Discrepancy',
+													buttons: {
+														OK: function() {
+															return true;
+														}
 													}
-												}
-											});
-									        return false;
-
-										}
-
+												});
+												return false;
 										
-//										if ($("#namenotmatch").is(":checked")
-//												&& $('#namenotmatch').val() == 'Discripancy Case'
-//												&& $('#selectchoice').val() == 'no') {
-//											
-//										}else {
-//											$
-//											.confirm({
-//												title : 'Error !',
-//												content : 'Please Select Discripancy Details',
-//												buttons : {
-//													OK : function() {
-//														return true;
-//													}
-//												}
-//											});
-//									return false;
-//										}
-
-										if ($("#namenotmatch").is(":checked")
-												&& $('#namenotmatch').val() == 'Refer To Ipru'
-												&& $('#kycName').val() == ''
-												&& $('#bankProofName').val() == '') {
-											$
-													.confirm({
-														title : 'Error !',
-														content : 'Please Enter KYC Name and Bank Proof Name',
-														buttons : {
-															OK : function() {
-																return true;
-															}
-														}
-													});
-											return false;
-										}
 										
-										if ($("#namenotmatch").is(":checked")
-												&& $('#selectchoice').val() == 'yes'
-												&& $('#discripancytag').val() == '') {
-											$
-													.confirm({
-														title : 'Error !',
-														content : 'Please Select Discripancy Reason',
-														buttons : {
-															OK : function() {
-																return true;
-															}
-														}
-													});
-											return false;
-										}
+											}
+												
 									});
 	 
 
 	
 	
 });
+
+function dialogbox1_hide() {
+	
+	document.getElementById('show1').style.display = "none";
+
+}
 
 function getIfscDetails(x) {
 	var ifsc = x.value;

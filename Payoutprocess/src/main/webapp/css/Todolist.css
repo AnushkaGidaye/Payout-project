@@ -25,6 +25,57 @@
 	padding: 2%;
 }
 
+.search {
+	background-color: #808080;
+	Green border: thin;
+	color: white;
+	padding: 8px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 15px;
+	margin: 4px 2px;
+	cursor: pointer;
+}
+
+.searchData {
+	border-radius: 15px;
+}
+
+.reset {
+	background-color: #00b300;
+	Green border: thin;
+	color: white;
+	padding: 8px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 15px;
+	margin: 4px 2px;
+	cursor: pointer;
+}
+
+.resetData {
+	border-radius: 15px;
+}
+
+.back {
+	background-color: #ff0000;
+	Green border: thin;
+	color: white;
+	padding: 8px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 15px;
+	margin: 4px 2px;
+	cursor: pointer;
+}
+
+.backdata {
+	border-radius: 15px;
+}
+
 #logoutbtn {
 	margin-right: 0;
 	float: right;

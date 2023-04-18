@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.SruService;
 import com.prodata.Payoutprocess.Service.ValidationService;
 import com.prodata.Payoutprocess.model.Cheque;
@@ -58,10 +59,38 @@ public class SRU_Controller {
 		}
 	}
 
-	@GetMapping("/SruStatus")
-	public String SruStatus(Model m) {
+	@ResponseBody
+	@GetMapping("/insertSplitPayment")
+	public String saveApproverChecking(HttpSession s, Model m, @ModelAttribute SruModel assignment) {
+
+		String msg = null;
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			assignmentservice.insertSplitPayment(assignment);
+
+			msg = "Record Added Successfully...!!!";
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return msg;
+	}
+
+	@GetMapping("/SruStatus")
+	public String SruStatus(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			m.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
@@ -76,9 +105,14 @@ public class SRU_Controller {
 	}
 
 	@GetMapping("/searchStatusPolicy")
-	public String searchStatusPolicy(@RequestParam("policyNo") String policyNo, Model m) {
+	public String searchStatusPolicy(@RequestParam("policyNo") String policyNo, Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			m.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
@@ -96,9 +130,14 @@ public class SRU_Controller {
 	}
 
 	@GetMapping("/SruPage")
-	public String srupage(Model m) {
+	public String srupage(Model m, HttpSession s) {
 
 		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
 
 			List<SruModel> l = new ArrayList<SruModel>();
 			List<String> uploadList = sruUploadRepo.fetchFileName();
@@ -135,12 +174,18 @@ public class SRU_Controller {
 	}
 
 	@GetMapping("/reUpload")
-	public String reUpload(Model m) {
+	public String reUpload(Model m, HttpSession s) {
 
 		try {
 
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
 			jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='Y'");
-			jdbctemplate.update("update [sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
+			jdbctemplate.update(
+					"update [payout].[dbo].[sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
 
 			List<String> uploadList = sruUploadRepo.fetchFileName();
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
@@ -155,24 +200,6 @@ public class SRU_Controller {
 
 		return "SruPage";
 
-	}
-
-	@ResponseBody
-	@GetMapping("/insertSplitPayment")
-	public String saveApproverChecking(HttpSession s, Model m, @ModelAttribute SruModel assignment) {
-
-		String msg = null;
-
-		try {
-
-			assignmentservice.insertSplitPayment(assignment);
-
-			msg = "Record Added Successfully...!!!";
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return msg;
 	}
 
 	// ================================================================================================================================================================================================================

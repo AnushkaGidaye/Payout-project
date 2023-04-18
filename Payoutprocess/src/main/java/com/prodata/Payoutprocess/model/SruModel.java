@@ -13,7 +13,8 @@ public class SruModel {
 			splitIfscCode, splitFinalAmt, splitMicrCode, splitMergeIfsc, splitBankName, splitNmCode, splitBranchName,
 			splitPolicyNO, splitCallId, splitPayment, dePool, reOnePool, discrepancyPool, okToProcess, partialOK,
 			needToBeCheck, stopPayment, unclaim, paymentCreationPool, splitProductCode, splitPaymentReason,
-			splitPaymentType, splitRemarks, splitBankProof;
+			splitPaymentType, splitRemarks, splitBankProof, Splitdiscripancytag, Splitadddiscr, Splitlocation,
+			Splitgroupname, Splitassignee, Splitsubgroup;
 
 	public SruModel() {
 
@@ -136,6 +137,54 @@ public class SruModel {
 		this.splitPaymentType = splitPaymentType;
 		this.splitRemarks = splitRemarks;
 		this.splitBankProof = splitBankProof;
+	}
+
+	public String getSplitdiscripancytag() {
+		return Splitdiscripancytag;
+	}
+
+	public void setSplitdiscripancytag(String splitdiscripancytag) {
+		Splitdiscripancytag = splitdiscripancytag;
+	}
+
+	public String getSplitadddiscr() {
+		return Splitadddiscr;
+	}
+
+	public void setSplitadddiscr(String splitadddiscr) {
+		Splitadddiscr = splitadddiscr;
+	}
+
+	public String getSplitlocation() {
+		return Splitlocation;
+	}
+
+	public void setSplitlocation(String splitlocation) {
+		Splitlocation = splitlocation;
+	}
+
+	public String getSplitgroupname() {
+		return Splitgroupname;
+	}
+
+	public void setSplitgroupname(String splitgroupname) {
+		Splitgroupname = splitgroupname;
+	}
+
+	public String getSplitassignee() {
+		return Splitassignee;
+	}
+
+	public void setSplitassignee(String splitassignee) {
+		Splitassignee = splitassignee;
+	}
+
+	public String getSplitsubgroup() {
+		return Splitsubgroup;
+	}
+
+	public void setSplitsubgroup(String splitsubgroup) {
+		Splitsubgroup = splitsubgroup;
 	}
 
 	public String getSplitProductCode() {
@@ -947,7 +996,10 @@ public class SruModel {
 				+ ", stopPayment=" + stopPayment + ", unclaim=" + unclaim + ", paymentCreationPool="
 				+ paymentCreationPool + ", splitProductCode=" + splitProductCode + ", splitPaymentReason="
 				+ splitPaymentReason + ", splitPaymentType=" + splitPaymentType + ", splitRemarks=" + splitRemarks
-				+ ", splitBankProof=" + splitBankProof + "]";
+				+ ", splitBankProof=" + splitBankProof + ", Splitdiscripancytag=" + Splitdiscripancytag
+				+ ", Splitadddiscr=" + Splitadddiscr + ", Splitlocation=" + Splitlocation + ", Splitgroupname="
+				+ Splitgroupname + ", Splitassignee=" + Splitassignee + ", Splitsubgroup=" + Splitsubgroup + "]";
 	}
 
+	
 }

@@ -43,11 +43,11 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 			public List<Export_AnnuityFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<Export_AnnuityFile> studentList = new ArrayList<Export_AnnuityFile>();
 				while (rs.next()) {
-					Export_AnnuityFile student = new Export_AnnuityFile(rs.getString(1), rs.getString(2), rs.getString(3),
-							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
-							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
-							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+					Export_AnnuityFile student = new Export_AnnuityFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
 					studentList.add(student);
 				}
 				return studentList;
@@ -81,7 +81,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 						"select top(1) [chdrNum],applicationNo,deuDate,deathDate,mandateRefNo,reqType,clientNumber,callDesc,bankAccNo,ifsc_code,MICR_Code,mergeIfsc,Bank_Name,nmCode,Branch_Name,custFullName,oneRsName,OneRsAccNo,OneRsIfscCode,BankStatus,BankRemark  from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'PARTIAL OK' order by deuDate desc",
 						new AnnuityFileRowMapper());
 				jdbctemplate.update(
-						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(SELECT TOP (1) [chdrNum] FROM [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag='Y' and remark = 'PARTIAL OK')",
+						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(select top(1) [chdrNum] from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'PARTIAL OK' order by deuDate desc)",
 						empId);
 
 				jdbctemplate.update(
@@ -312,5 +312,28 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 
 		return false;
 	}
+
+	@Override
+	public List<AnnuityFile> marqueCount() {
+		return null;
+
+//		List<BaseFileStatus> li = jdbctemplate.query(
+//				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate') as discrepancy",
+//				new MarqueRowMapper());
+//		return li;
+	}
+	
+//	private static class MarqueRowMapper implements RowMapper<BaseFileStatus> {
+//		@Override
+//		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
+//			BaseFileStatus marque = new BaseFileStatus();
+//			marque.setPartialOk(rs.getString("partialOk"));
+//			marque.setNeedToBeCheck(rs.getString("needToBeCheck"));
+//			marque.setOkToProcess(rs.getString("okToProcess"));
+//			marque.setOneRsNotFound(rs.getString("oneRsNotFound"));
+//			marque.setDiscrepancyCases(rs.getString("discrepancy"));
+//			return marque;
+//		}
+//	}
 
 }

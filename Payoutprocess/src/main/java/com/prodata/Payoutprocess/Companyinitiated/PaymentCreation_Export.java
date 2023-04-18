@@ -37,11 +37,11 @@ public class PaymentCreation_Export implements ExportProcessor {
 
 		companyinitiateexportservice.exportfc24(startdate, enddate);
 
-		File dir = new File("//192.168.6.211//upload/Payout/Coinitiated Export/PayMandateATTPayment");
+		File dir = new File("//192.168.6.211//upload/Payout/Coinitiated Export/Payment Creation");
 		zipDirectory(dir,
-				"//192.168.6.211//upload/Payout/Coinitiated Export/PayMandateATTPayment/Pay_Mandate_ATT_Payment_CR_FC24.zip");
+				"//192.168.6.211//upload/Payout/Coinitiated Export/Payment Creation/Pay_Mandate_ATT_Payment_CR_FC24.zip");
 		File zipfile = new File(
-				"//192.168.6.211//upload/Payout/Coinitiated Export/PayMandateATTPayment/Pay_Mandate_ATT_Payment_CR_FC24.zip");
+				"//192.168.6.211//upload/Payout/Coinitiated Export/Payment Creation/Pay_Mandate_ATT_Payment_CR_FC24.zip");
 		InputStreamResource resource = new InputStreamResource(new FileInputStream(zipfile));
 
 		return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment;filename=" + zipfile.getName())

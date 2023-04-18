@@ -363,7 +363,7 @@ public class SruUploadServiceImpl implements SruUploadService {
 		jdbctemplate
 				.update("update [payout].[dbo].[paymandateatt_crremark] set [prnno] = dbo.udf_GetNumeric([remark])");
 		jdbctemplate.update(
-				"update a set a.prn = b.prnno,a.CurrentStatus='PAYMENT CREATION DONE',a.remarks='Payment Creation Done'  FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[paymandateatt_crremark] b where a.policyno=b.contractno");
+				"update a set a.prn = b.prnno,a.CurrentStatus='PAYMENT CREATION DONE',a.remarks='Assigned to SRU'  FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[paymandateatt_crremark] b where a.policyno=b.contractno");
 		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='N' where fileName='Payment Report'");
 		return null;
 	}

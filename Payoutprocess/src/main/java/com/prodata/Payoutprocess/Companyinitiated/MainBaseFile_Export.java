@@ -39,7 +39,8 @@ public class MainBaseFile_Export implements ExportProcessor {
 	BaseFileExportService companyinitiateexportservice;
 
 	@Override
-	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate,HttpSession s) throws IOException {
+	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
+			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
@@ -348,9 +349,9 @@ public class MainBaseFile_Export implements ExportProcessor {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/payout/Coinitiated Export/PayoutFile/Payout File_" + today + ".xlsx")) {
+				"//192.168.6.211//upload/payout/Coinitiated Export/Base File/Payout File_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Coinitiated Export/PayoutFile/Payout File_" + today
+			String fileName = "//192.168.6.211//upload/payout/Coinitiated Export/Base File/Payout File_" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

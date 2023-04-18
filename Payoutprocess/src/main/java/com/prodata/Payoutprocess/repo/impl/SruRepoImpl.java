@@ -31,14 +31,17 @@ public class SruRepoImpl implements SruRepo {
 	public boolean insertSplitPayment(SruModel assignment) {
 
 		try {
-
+			
 			jdbctemplate.update(
-					"insert into [payout].[dbo].[sru_masterfile] (policyno,callid,paymentmode,bankaccno,ifsc,finalamt,micrcode,mergeifsc,bankname,nmcode,branchname,splitpayment,flag,assignto,processdate,CurrentStatus,status) values (?,?,?,?,?,?,?,?,?,?,?,'Split','Y',?,?,'ReOne POOL',?)",
+					"insert into [payout].[dbo].[sru_masterfile] (policyno,callid,paymentmode,bankaccno,ifsc,finalamt,micrcode,mergeifsc,bankname,nmcode,branchname,productcode,paymentreason,paymentype,remarks,bankproof,reason,location1,assigneegroup,assigne,subgroup,splitpayment,flag,assignto,processdate,CurrentStatus,status) "
+							+ "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'Split','Y','shubham','18-04-2023','1Rs Authentication Pending','Process')",
 					assignment.getSplitPolicyNO(), assignment.getSplitCallId(), assignment.getSplitPaymentMode(),
 					assignment.getSplitAccNo(), assignment.getSplitIfscCode(), assignment.getSplitFinalAmt(),
 					assignment.getSplitMicrCode(), assignment.getSplitMergeIfsc(), assignment.getSplitBankName(),
-					assignment.getSplitNmCode(), assignment.getSplitBranchName(), assignment.getRemarkby(),
-					assignment.getRemarkdate(), assignment.getRemarkstatus());
+					assignment.getSplitNmCode(), assignment.getSplitBranchName(), assignment.getSplitProductCode(),
+					assignment.getSplitPaymentReason(), assignment.getSplitPaymentType(), assignment.getSplitRemarks(),
+					assignment.getSplitBankProof(), assignment.getSplitdiscripancytag(), assignment.getSplitlocation(),
+					assignment.getSplitgroupname(), assignment.getSplitassignee(), assignment.getSplitsubgroup());
 
 		} catch (Exception e) {
 
@@ -132,7 +135,7 @@ public class SruRepoImpl implements SruRepo {
 						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,"
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
-								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne POOL',  flag = 'N' , status = ?  where policyno = ? and callid = ?",
+								+ " [processdate] = ? ,remarks = '1RS Authentication Pending' ,CurrentStatus='ReOne POOL',  flag = 'N' , status = ?  where policyno = ? and callid = ?",
 						assignment.getMailredate(), assignment.getSuspenseamt(), assignment.getNrenroind(),
 						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
 						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
@@ -140,8 +143,8 @@ public class SruRepoImpl implements SruRepo {
 						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
 						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrn(),
 						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarks(),
-						assignment.getRemarkstatus(), assignment.getPolicyno(), assignment.getCallid());
+						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarkstatus(),
+						assignment.getPolicyno(), assignment.getCallid());
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ?",
@@ -205,7 +208,7 @@ public class SruRepoImpl implements SruRepo {
 
 				} else {
 					jdbctemplate.update(
-							"Update [payout].[dbo].[sru_masterfile] set remarks='Name Checking Done' ,onersstatus = 'One Rs Ok' , status='Process', CurrentStatus='OK TO PROCESS' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'D' , reassignCase = NULL where [policyno] = ? and callid = ?",
+							"Update [payout].[dbo].[sru_masterfile] set remarks='Assigned to SRU' ,onersstatus = 'One Rs Ok' , status='Process', CurrentStatus='OK TO PROCESS' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'D' , reassignCase = NULL where [policyno] = ? and callid = ?",
 							assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
 							assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
 				}
@@ -213,7 +216,7 @@ public class SruRepoImpl implements SruRepo {
 			} else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set remarks='Name Mismatch' ,status='Discrepancy', CurrentStatus='DISCREPANCY POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'N' , reassignCase = NULL where [policyno] = ? and callid = ?",
+						"Update [payout].[dbo].[sru_masterfile] set remarks='Assigned to SRU' ,status='Discrepancy', CurrentStatus='DISCREPANCY POOL' , namediscripancy = ? , reason = ? , assignto = ? , processdate = ? , [flag] = 'N' , reassignCase = NULL where [policyno] = ? and callid = ?",
 						assignment.getCheckName(), assignment.getReason(), assignment.getRemarkby(),
 						assignment.getRemarkdate(), assignment.getPolicyno(), assignment.getCallid());
 
@@ -261,7 +264,7 @@ public class SruRepoImpl implements SruRepo {
 		String username = user.getEmpid();
 
 		List<SruModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and assignto = '"
+				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID,applicationno,remarks from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and assignto = '"
 						+ username + "'",
 				new srucaseRowMapper());
 		return l;
@@ -275,6 +278,8 @@ public class SruRepoImpl implements SruRepo {
 			assignment.setCallid(rs.getString("callid"));
 			assignment.setPolicyno(rs.getString("policyno"));
 			assignment.setId(rs.getString("ID"));
+			assignment.setApplicationno(rs.getString("applicationno"));
+			assignment.setRemarks(rs.getString("remarks"));
 
 			return assignment;
 		}

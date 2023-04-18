@@ -26,13 +26,23 @@
 <spring:url value="../css/jquery-confirm.min.css" var="jqueryconfirmcss" />
 <link rel="stylesheet" href="${ jqueryconfirmcss }">
 
+<spring:url value="../css/jquery-ui.min.css" var="jqueryuimincss" />
+<link rel="stylesheet" href="${ jqueryuimincss }">
+
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
+
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
+
+<spring:url value="../js/datePicker.js" var="datepickerjs" />
+<script src="${ datepickerjs }"></script>
+
+<link href="../css/style.css" rel='stylesheet' type='text/css' />
+
 <style>
 .exebtn {
 	text-decoration: none;
@@ -106,8 +116,17 @@
 								To Be Check</a></li>
 					</ul>
 				</li>
+
+				<li>Dashboard
+					<ul class="sub-menu">
+
+						<li><a href="../basefileprocess/baseFileStatus">T - 180</a></li>
+					</ul>
+				</li>
+
+
 				<!-- 				<li><a href="../basefileprocess/status">Status</a></li> -->
-				<li><a href="../basefileprocess/baseFileStatus">Dashboard</a></li>
+				<!-- 				<li><a href="../basefileprocess/baseFileStatus">Dashboard</a></li> -->
 			</ul>
 		</nav>
 		<br> <br> <br> <br> <br>
@@ -120,6 +139,7 @@
 				<form action="../uploadBaseFile/uploadFile" name="excel"
 					enctype="multipart/form-data">
 					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
+						style="width: 200px; height: 30px"
 						class="selectpicker show-menu-arrow">
 						<option>--------select--------</option>
 						<c:forEach var="uploadList" items="${uploadList }">
@@ -142,25 +162,29 @@
 			<br> <br>
 			<div class="col-md-6 col-sm-6">
 				<form action="../exportcoinitiated/exportfile" method="post">
-					<div style="margin-left: 71px">
+					<div align="center">
 						<b>Select File:</b> <select name="coinitiateddropdown"
+							style="width: 250px; height: 30px"
 							class="selectpicker show-menu-arrow">
 							<option>Mandate Verification File</option>
-							<option>FC24 File</option>
-							<option>Re1 Cordy File</option>
-							<option>I Bank Manual</option>
-							<option>Hold Bifurcation</option>
-							<option>Bulk call Creation</option>
+							<option>Payment Creation File</option>
+							<option>Re1 Authentication File</option>
+							<option>I Bank Manual File</option>
+							<option>Hold Bifurcation File</option>
+							<option>Bulk call Creation File</option>
 							<option>180 Summary File</option>
-							<option>Payout File</option>
-							<option>User Productivity</option>
+							<option>Base File Report</option>
+							<option>Sampling Productivity Report</option>
 						</select>
 					</div>
-					<br> <b>Start Date :</b> <input type="date" name="startdate">
-					<b>End Date :</b> <input type="date" name="enddate"> <br>
-					<br> <input type="submit" class="mybutton2"
-						style="margin-left: 160px" formmethod="post"
-						value="Download Report">
+					<br> <b>Start Date : </b><input type="text"
+						class="datepicker1" name="startdate" autocomplete="off"> <b>End
+						Date : </b><input type="text" class="datepicker1" name="enddate"
+						autocomplete="off"> <br> <br>
+					<div align="center">
+						<input type="submit" class="mybutton2" style="margin-left: 160px"
+							formmethod="post" value="Download Report">
+					</div>
 				</form>
 			</div>
 		</div>
