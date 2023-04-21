@@ -68,7 +68,7 @@
 	<div class="container border" style="margin-top: -30px;">
 		<marquee width="100%" direction="left" height="40px" scrollamount="16">
 			<c:forEach var="marqueCount" items="${ marqueCount }">
-				<b> T-180 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }"
+				<b> T-180 -- OK TO PROCESS ONE RS = "${ marqueCount.getOkToProcessOneRs() }"
 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
 					DISCREPANCY CASES = "${ marqueCount.getDiscrepancyCases() }" </b>
@@ -175,6 +175,7 @@
 							<option>180 Summary File</option>
 							<option>Base File Report</option>
 							<option>Sampling Productivity Report</option>
+							<option>Sampling Conso Report</option>
 						</select>
 					</div>
 					<br> <b>Start Date : </b><input type="text"

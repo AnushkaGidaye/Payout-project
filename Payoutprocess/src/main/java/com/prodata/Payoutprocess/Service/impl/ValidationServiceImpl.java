@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ValidationService;
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.repo.ValidationRepo;
 
 @Service
@@ -33,6 +34,11 @@ public class ValidationServiceImpl implements ValidationService {
 	@Override
 	public List<Cheque> listofbranchlocation(String location) {
 		return validationrepo.listofbranchlocation(location);
+	}
+
+	@Override
+	public List<SruModel> SplitBranchLocation(String location) {
+		return validationrepo.SplitBranchLocation(location);
 	}
 
 }

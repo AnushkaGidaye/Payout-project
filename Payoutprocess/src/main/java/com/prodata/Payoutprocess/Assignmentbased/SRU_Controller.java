@@ -7,6 +7,8 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -41,6 +43,28 @@ public class SRU_Controller {
 	@Autowired
 	ValidationService validationservices;
 
+	// ================================================================================================================================================================================
+
+	/*
+	 * Split Discrepancy Location Fetch
+	 */
+
+	@GetMapping("/fetchlocation")
+	public ResponseEntity<List<SruModel>> getfetchlocation(@RequestParam("Splitlocation") String location, Model u) {
+
+		List<SruModel> l = new ArrayList<SruModel>();
+
+		l = validationservices.SplitBranchLocation(location);
+
+		ResponseEntity<List<SruModel>> response = new ResponseEntity<List<SruModel>>(l, HttpStatus.OK);
+
+		return response;
+	}
+
+	/*
+	 * Split Ifsc Details Fetch
+	 */
+
 	@GetMapping("/getIfscDetails")
 	@ResponseBody
 	public Cheque getIfscDetails(@RequestParam("splitIfsc") String splitIfsc) {
@@ -59,6 +83,10 @@ public class SRU_Controller {
 		}
 	}
 
+	/*
+	 * Split Data Insert
+	 */
+
 	@ResponseBody
 	@GetMapping("/insertSplitPayment")
 	public String saveApproverChecking(HttpSession s, Model m, @ModelAttribute SruModel assignment) {
@@ -72,15 +100,33 @@ public class SRU_Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			assignmentservice.insertSplitPayment(assignment);
+			String result = assignmentservice.insertSplitPayment(assignment, s);
 
-			msg = "Record Added Successfully...!!!";
+			if (result.equals("AlreadyInserted")) {
+
+				msg = "Record Alredy Present";
+
+			} else if (result.equals("AddedRecord")) {
+
+				msg = "Record Added Successfully...!!!";
+
+			} else {
+
+				msg = "Something Went Wrong...!!!";
+
+			}
 
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		return msg;
 	}
+
+	// ================================================================================================================================================================================
+
+	/*
+	 * Status Page Show and count show
+	 */
 
 	@GetMapping("/SruStatus")
 	public String SruStatus(Model m, HttpSession s) {
@@ -103,6 +149,10 @@ public class SRU_Controller {
 		return "SruStatus";
 
 	}
+
+	/*
+	 * Status Part Show Policy Details
+	 */
 
 	@GetMapping("/searchStatusPolicy")
 	public String searchStatusPolicy(@RequestParam("policyNo") String policyNo, Model m, HttpSession s) {
@@ -129,6 +179,12 @@ public class SRU_Controller {
 
 	}
 
+	// ================================================================================================================================================================================
+
+	/*
+	 * SRU Main Page
+	 */
+
 	@GetMapping("/SruPage")
 	public String srupage(Model m, HttpSession s) {
 
@@ -141,36 +197,20 @@ public class SRU_Controller {
 
 			List<SruModel> l = new ArrayList<SruModel>();
 			List<String> uploadList = sruUploadRepo.fetchFileName();
+			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 
 			l = sruUploadRepo.sruFileCount();
 
 			m.addAttribute("uploadList", uploadList);
 			m.addAttribute("listOfCount", l);
-
-			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			m.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
+
 		} catch (Exception e) {
 
 			e.printStackTrace();
 		}
 
 		return "SruPage";
-	}
-
-	@PostMapping("/allocation")
-	public String allocation(@RequestParam("dropdownuser") String employee, @RequestParam("noofcases") int noofcase,
-			@RequestParam("newuser") String allocationemployee, Model m, HttpSession s, UserModel user) {
-
-		try {
-
-			assignmentservice.allocationsrucase(employee, allocationemployee, noofcase);
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-		}
-		return "redirect:/SruProcess/toDoListSru";
-
 	}
 
 	@GetMapping("/reUpload")
@@ -204,67 +244,6 @@ public class SRU_Controller {
 
 	// ================================================================================================================================================================================================================
 
-	@GetMapping("/toDoListSru")
-	public String toDoListSru(HttpSession s, Model m, UserModel user, @RequestParam("status") String status) {
-
-		try {
-
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
-			int count = assignmentservice.sruCount(s);
-			List<SruModel> list = assignmentservice.SruCaseList(s);
-
-			m.addAttribute("list", list);
-			m.addAttribute("count", count);
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
-			m.addAttribute("status", status);
-			s.setAttribute("status", status);
-
-			return "TodoListSru";
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-		}
-
-		return "TodoListSru";
-
-	}
-
-	@PostMapping("/reset")
-	public String reset() {
-
-		return "TodoListSru";
-
-	}
-
-	@PostMapping("/searchSru")
-	public String searchSru(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
-
-		try {
-
-			List<SruModel> list = assignmentservice.searchSruCase(s, policyno);
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
-
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
-			m.addAttribute("list", list);
-			m.addAttribute("count", list.size());
-
-			return "TodoListSru";
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-
-		}
-
-		return "TodoListSru";
-
-	}
-
 	@PostMapping("/backSru")
 	public String backSru(@RequestParam("status") String status) {
 
@@ -278,13 +257,9 @@ public class SRU_Controller {
 
 				return "redirect:/SruProcess/toDoListDiscrepancy?status=" + status;
 
-			} else if (status.equals("stopPaymentPool")) {
+			} else if (status.equals("others")) {
 
-				return "redirect:/SruProcess/toDoListStopPayemnt?status=" + status;
-
-			} else if (status.equals("unclaimPool")) {
-
-				return "redirect:/SruProcess/toDoListUnclaim?status=" + status;
+				return "redirect:/SruProcess/toDoListOthers?status=" + status;
 
 			}
 
@@ -299,25 +274,39 @@ public class SRU_Controller {
 
 	@GetMapping("/policyDetailsSru")
 	public String policyDetails(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callId,
-			@RequestParam("Id") String Id, Model m, HttpSession s) {
+			@RequestParam("Id") String Id, Model m, HttpSession s,
+			@RequestParam(name = "split", defaultValue = "NULL") String split) {
 
 		try {
 
-			String currentStatus = jdbctemplate.queryForObject(
-					"select CurrentStatus from [payout].[dbo].[sru_masterfile] where policyno='" + policyNo + "'",
-					String.class);
+			if ("Split".equals(split)) {
+
+				String currentStatus = jdbctemplate
+						.queryForObject("select CurrentStatus from [payout].[dbo].[sru_masterfile] where policyno='"
+								+ policyNo + "' and splitpayment = 'Split'", String.class);
+
+				m.addAttribute("currentStatus", currentStatus);
+
+			} else {
+
+				String currentStatus = jdbctemplate
+						.queryForObject("select CurrentStatus from [payout].[dbo].[sru_masterfile] where policyno='"
+								+ policyNo + "' and splitpayment is NULL", String.class);
+
+				m.addAttribute("currentStatus", currentStatus);
+
+			}
 
 			String currentdate = jdbctemplate.queryForObject(
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			List<SruModel> policylist = assignmentservice.fetchSruPolicy(policyNo, s, callId, Id);
+			List<SruModel> policylist = assignmentservice.fetchSruPolicy(policyNo, s, callId, Id, split);
 			List<String> displaydata = assignmentservice.fetchdiscripancytag();
 
 			m.addAttribute("policylist", policylist);
 			m.addAttribute("displaydata", displaydata);
 			s.setAttribute("currentdate", currentdate);
-			m.addAttribute("currentStatus", currentStatus);
 
 			return "sru";
 
@@ -348,17 +337,11 @@ public class SRU_Controller {
 
 				return "redirect:/SruProcess/toDoListDiscrepancy?status=" + status;
 
-			} else if (status.equals("stopPaymentPool")) {
+			} else if (status.equals("others")) {
 
-				assignmentservice.insertStopUnclaim(assignment, policyno);
+				assignmentservice.insertOtherData(assignment, policyno);
 
-				return "redirect:/SruProcess/toDoListStopPayemnt?status=" + status;
-
-			} else if (status.equals("unclaimPool")) {
-
-				assignmentservice.insertStopUnclaim(assignment, policyno);
-
-				return "redirect:/SruProcess/toDoListUnclaim?status=" + status;
+				return "redirect:/SruProcess/toDoListOthers?status=" + status;
 
 			}
 
@@ -373,20 +356,64 @@ public class SRU_Controller {
 
 	// ================================================================================================================================================================================================================
 
+	@GetMapping("/toDoListSru")
+	public String toDoListSru(HttpSession s, Model m, UserModel user, @RequestParam("status") String status) {
+
+		try {
+
+			int count = assignmentservice.sruCount(s);
+			List<SruModel> list = assignmentservice.SruCaseList(s);
+
+			m.addAttribute("list", list);
+			m.addAttribute("count", count);
+			m.addAttribute("status", status);
+			s.setAttribute("status", status);
+
+			return "TodoListSru";
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "TodoListSru";
+
+	}
+
+	@PostMapping("/searchSru")
+	public String searchSru(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		try {
+
+			List<SruModel> list = assignmentservice.searchSruCase(s, policyno);
+
+			m.addAttribute("list", list);
+			m.addAttribute("count", list.size());
+
+			return "TodoListSru";
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+
+		return "TodoListSru";
+
+	}
+
+	// ================================================================================================================================================================================================================
+
 	@GetMapping("/toDoListDiscrepancy")
 	public String toDoListDiscrepancy(HttpSession s, Model m, UserModel user, @RequestParam("status") String status) {
 
 		try {
 
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
 			int count = assignmentservice.discrepancyCount(s);
 			List<SruModel> list = assignmentservice.discrepancyList(s);
 
 			m.addAttribute("list", list);
 			m.addAttribute("count", count);
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
 			m.addAttribute("status", status);
 			s.setAttribute("status", status);
 
@@ -405,11 +432,7 @@ public class SRU_Controller {
 		try {
 
 			List<SruModel> list = assignmentservice.searchDiscrepancy(s, policyno);
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
 
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
 			m.addAttribute("list", list);
 			m.addAttribute("count", list.size());
 
@@ -424,20 +447,16 @@ public class SRU_Controller {
 
 	// ================================================================================================================================================================================================================
 
-	@GetMapping("/toDoListStopPayemnt")
-	public String toDoListStopPayemnt(HttpSession s, Model m, UserModel user, @RequestParam("status") String status) {
+	@GetMapping("/toDoListOthers")
+	public String toDoListOthers(HttpSession s, Model m, UserModel user, @RequestParam("status") String status) {
 
 		try {
 
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
-			int count = assignmentservice.stopPayemntCount(s);
-			List<SruModel> list = assignmentservice.stopPaymentList(s);
+			int count = assignmentservice.otherPoolCount(s);
+			List<SruModel> list = assignmentservice.otherPoolList(s);
 
 			m.addAttribute("list", list);
 			m.addAttribute("count", count);
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
 			m.addAttribute("status", status);
 			s.setAttribute("status", status);
 
@@ -450,68 +469,13 @@ public class SRU_Controller {
 
 	}
 
-	@PostMapping("/searchStopPayemnt")
-	public String searchStopPayemnt(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+	@PostMapping("/searchOthers")
+	public String searchOthers(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
 
 		try {
 
-			List<SruModel> list = assignmentservice.searchStopPayment(s, policyno);
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
+			List<SruModel> list = assignmentservice.searchOthers(s, policyno);
 
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
-			m.addAttribute("list", list);
-			m.addAttribute("count", list.size());
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-		}
-
-		return "TodoListSru";
-
-	}
-
-	// ================================================================================================================================================================================================================
-
-	@GetMapping("/toDoListUnclaim")
-	public String toDoListUnclaim(HttpSession s, Model m, UserModel user, @RequestParam("status") String status) {
-
-		try {
-
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
-			int count = assignmentservice.unclaimCount(s);
-			List<SruModel> list = assignmentservice.unclaimList(s);
-			m.addAttribute("status", status);
-			s.setAttribute("status", status);
-
-			m.addAttribute("list", list);
-			m.addAttribute("count", count);
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-		}
-
-		return "TodoListSru";
-
-	}
-
-	@PostMapping("/searchUnclaim")
-	public String searchUnclaim(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
-
-		try {
-
-			List<SruModel> list = assignmentservice.searchStopPayment(s, policyno);
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
-
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
 			m.addAttribute("list", list);
 			m.addAttribute("count", list.size());
 
@@ -531,15 +495,11 @@ public class SRU_Controller {
 
 		try {
 
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
 			int count = assignmentservice.sruNameCheckingCount(s);
 			List<SruModel> list = assignmentservice.SruNameChecking(s);
 
 			m.addAttribute("list", list);
 			m.addAttribute("count", count);
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
 
 		} catch (Exception e) {
 
@@ -563,11 +523,7 @@ public class SRU_Controller {
 
 		try {
 			List<SruModel> list = assignmentservice.searchNameChecking(s, policyno);
-			List<UserModel> userlist = assignmentservice.userlist(user, s);
-			List<UserModel> loginuser = assignmentservice.loginusername(user, s);
 
-			m.addAttribute("userlist", userlist);
-			m.addAttribute("loginuser", loginuser);
 			m.addAttribute("list", list);
 			m.addAttribute("count", list.size());
 

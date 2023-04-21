@@ -64,14 +64,8 @@
 						<li><a
 							href="../SruProcess/toDoListDiscrepancy?status=discrepancyPool">Discrepancy
 								Pool</a></li>
-						<li><a
-							href="../SruProcess/toDoListStopPayemnt?status=stopPaymentPool">Stop
-								Payment</a></li>
-						<li><a
-							href="../SruProcess/toDoListUnclaim?status=unclaimPool">Unclaim
-								Payment</a></li>
-						<li><a
-							href="../SruProcess/toDoListDiscrepancy?status=discrepancyPool">Others</a></li>
+						<li><a href="../SruProcess/toDoListOthers?status=others">Others</a></li>
+
 					</ul>
 				</li>
 				<li><a href="../SruProcess/toDoListNameChecking">Name Check</a></li>

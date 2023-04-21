@@ -9,7 +9,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.BaseFile;
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.repo.ValidationRepo;
 
 @Service
@@ -42,14 +44,17 @@ public class ValidationRepoImpl implements ValidationRepo {
 	@Override
 	public Cheque getifsccode(String ifscCode) {
 
-		int i = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[mergeifsc_nm_bankname] where [oldifsc] = ?", Integer.class,
+		int i = jdbctemplate.queryForObject(
+				"select count(*) from [payout].[dbo].[mergeifsc_nm_bankname] where [oldifsc] = ?", Integer.class,
 				ifscCode);
 		if (i > 0) {
-			Cheque cheque1 = jdbctemplate.queryForObject("select newifsc,newnmcode,bankname,branchname from [payout].[dbo].[mergeifsc_nm_bankname] where [oldifsc] = ?",
+			Cheque cheque1 = jdbctemplate.queryForObject(
+					"select newifsc,newnmcode,bankname,branchname from [payout].[dbo].[mergeifsc_nm_bankname] where [oldifsc] = ?",
 					new ifscRowMapper1(), ifscCode);
 			return cheque1;
 		} else {
-			Cheque cheque = jdbctemplate.queryForObject("select [Micr Code],[Nm Code],[Bank Name],[branch name] from [payout].[dbo].[BankCredentials] where [Ifsc Code] = ?",
+			Cheque cheque = jdbctemplate.queryForObject(
+					"select [Micr Code],[Nm Code],[Bank Name],[branch name] from [payout].[dbo].[BankCredentials] where [Ifsc Code] = ?",
 					new ifscRowMapper(), ifscCode);
 			return cheque;
 
@@ -121,7 +126,28 @@ public class ValidationRepoImpl implements ValidationRepo {
 			cnc.setGroupname(rs.getString("groupname"));
 			cnc.setAssignee(rs.getString("assignee"));
 			cnc.setSubgroup(rs.getString("subgroup"));
-			
+
+			return cnc;
+		}
+	}
+
+	@Override
+	public List<SruModel> SplitBranchLocation(String location) {
+
+		List<SruModel> l = jdbctemplate.query(
+				"select groupname,assignee,subgroup from [payout].[dbo].[branchlocation] where location = ?",
+				new locationrowmapper1(), location);
+		return l;
+	}
+
+	private static class locationrowmapper1 implements RowMapper<SruModel> {
+		@Override
+		public SruModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			SruModel cnc = new SruModel();
+			cnc.setSplitgroupname(rs.getString("groupname"));
+			cnc.setSplitassignee(rs.getString("assignee"));
+			cnc.setSplitsubgroup(rs.getString("subgroup"));
+
 			return cnc;
 		}
 	}

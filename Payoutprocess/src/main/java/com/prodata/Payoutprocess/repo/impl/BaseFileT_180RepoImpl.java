@@ -400,8 +400,8 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	public int getLatestCountDiscrepancy(String userName, String currentdate) {
 
 		return jdbctemplate.queryForObject(
-				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=?", Integer.class,
-				userName, currentdate);
+				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=? and current_Status='DISCREPANCY POOL'",
+				Integer.class, userName, currentdate);
 	}
 
 	@Override

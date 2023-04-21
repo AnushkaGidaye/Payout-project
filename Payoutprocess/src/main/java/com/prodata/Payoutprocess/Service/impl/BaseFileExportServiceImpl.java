@@ -499,13 +499,23 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	}
 
 	@Override
-	public List<Export_SamplingFile> checkingDone() {
-		return companyinitiatedexportrepo.checkingDone();
+	public List<Export_SamplingFile> noMandate() {
+		return companyinitiatedexportrepo.noMandate();
 	}
 
 	@Override
-	public List<Export_SamplingFile> noMandate() {
-		return companyinitiatedexportrepo.noMandate();
+	public List<Export_SamplingFile> CheckingOkCases() {
+		return companyinitiatedexportrepo.CheckingOkCases();
+	}
+
+	@Override
+	public List<Export_SamplingFile> CheckingDiscrepancyCases() {
+		return companyinitiatedexportrepo.CheckingDiscrepancyCases();
+	}
+
+	@Override
+	public List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.samplingConsoReport(startdate, enddate);
 	}
 
 }

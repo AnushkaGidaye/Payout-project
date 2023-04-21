@@ -70,6 +70,10 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(SamplingProductivity_Export.class);
 
+			} else if ("Sampling Conso Report".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(SamplingCansoExport.class);
+
 			}
 			response = export.fileexport(startdate, enddate, s);
 

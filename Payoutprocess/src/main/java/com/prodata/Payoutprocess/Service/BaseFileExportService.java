@@ -36,7 +36,9 @@ public interface BaseFileExportService {
 
 	List<Export_SamplingFile> okToProcessStatusFile();
 
-	List<Export_SamplingFile> checkingDone();
+	List<Export_SamplingFile> CheckingOkCases();
+
+	List<Export_SamplingFile> CheckingDiscrepancyCases();
 
 	List<Export_SamplingFile> partialOkStatusFile();
 
@@ -47,5 +49,7 @@ public interface BaseFileExportService {
 	List<Export_SamplingFile> noMandate();
 
 	List<Export_SamplingFile> discrepancyCaseStatusFile();
+
+	List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate);
 
 }

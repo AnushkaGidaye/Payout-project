@@ -31,7 +31,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_srufile> srufile(String startdate, String enddate) {
 
-		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,CurrentStatus,prn,status from [payout].[dbo].[sru_masterfile]";
+		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile]";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_srufile>>() {
 			@Override
@@ -92,8 +92,8 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_BulkAssignCreation> blukassignmentcreation(String startdate, String enddate) {
 
-		jdbcTemplate.update(
-				"update [payout].[dbo].[sru_masterfile] set reason = CONCAT('Payment Process Done ' , prn) where reason is NULL");
+//		jdbcTemplate.update(
+//				"update [payout].[dbo].[sru_masterfile] set reason = CONCAT('Payment Process Done ' , prn) where reason is NULL");
 
 		final String query = "select callid,'CustomerService','SRU','SRU',reason,'J2' from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
 				+ startdate + "' and '" + enddate + "'";
@@ -115,7 +115,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_BulkAssignClosure> blukassignmentclosure(String startdate, String enddate) {
 
-		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts','',CONCAT('Payment Process Done ' , prn) from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
+		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts','',reason from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkAssignClosure>>() {
@@ -173,7 +173,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_StopPayment> stopPayment(String startdate, String enddate) {
 
-		final String query = "select mailrecdate,'SRU',prn,cheq_Amt,cheq_Date,cheq_Number,'','',clientname,policyno,'',callid,'SELF DECLARATION' from [payout].[dbo].[sru_masterfile] where CurrentStatus='STOP PAYMENT POOL' and flag='N'";
+		final String query = "select mailrecdate,'SRU',prn,cheq_Amt,cheq_Date,cheq_Number,'','',clientname,policyno,'',callid,'SELF DECLARATION' from [payout].[dbo].[sru_masterfile] where remarks='Stop Payment' and onersstatus='One Rs Ok' and flag='N'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_StopPayment>>() {
 			@Override
@@ -194,7 +194,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_Unclaim> unclaimPayment(String startdate, String enddate) {
 
-		final String query = "select '','',callid,policyno,transactio_No,'','','','','','','Only send for unclaimed Reinstatment' from [payout].[dbo].[sru_masterfile] where CurrentStatus='UNCLAIM PAYMENT POOL' and flag='N'";
+		final String query = "select '','',callid,policyno,transactio_No,'','','','','','','Only send for unclaimed Reinstatment' from [payout].[dbo].[sru_masterfile] where remarks='Unclaim' and onersstatus='One Rs Ok' and flag='N'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_Unclaim>>() {
 			@Override
@@ -324,7 +324,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_srufile> stopPayment() {
 
-		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile] where CurrentStatus = 'STOP PAYMENT POOL'";
+		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile] where remarks = 'Stop Payment' and onersstatus='One Rs Ok'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_srufile>>() {
 			@Override
@@ -346,7 +346,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_srufile> unclaim() {
 
-		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile] where CurrentStatus = 'UNCLAIM PAYMENT POOL'";
+		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile] where remarks = 'Unclaim' and onersstatus='One Rs Ok'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_srufile>>() {
 			@Override
@@ -368,7 +368,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_srufile> paymentCreation() {
 
-		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile] where CurrentStatus = 'PAYMENT CREATION'";
+		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile] where CurrentStatus = 'PAYMENT CREATION DONE'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_srufile>>() {
 			@Override

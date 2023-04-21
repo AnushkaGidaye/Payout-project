@@ -47,7 +47,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			jdbctemplate.update(
-					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.bankaccno,a.mandatestatus=b.mandatestatus,a.nmcode=b.bankacc from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
+					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.modify_banckAccNo,a.mandatestatus=b.mandatestatus,a.nmcode=b.bankacc from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
 			jdbctemplate.update(
 					"update a set a.mandaterefno = b.mandateref from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandaterefno is null");
 			jdbctemplate.update(
@@ -55,16 +55,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update a set a.bankacc = b.bankkey from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankacc is null");
 			jdbctemplate.update(
-					"update a set a.bankaccno = b.bankacckey from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankaccno is null");
+					"update a set a.bankaccno = b.modify_banckAccNo from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankaccno is null");
 			jdbctemplate.update(
 					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandatestatus is null");
 			jdbctemplate.update(
 					"update [payout].[dbo].payoutfile set effectivedate = FORMAT(cast(effectivedate as date),'dd-MM-yyyy')");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set bankaccno = replace(bankaccno,' ', '') where bankaccno is NOT NULL");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set bankaccno = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace([bankaccno], '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where bankaccno is NOT NULL");
-
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'True' where epmac=bankaccno");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=bankaccno");
 			jdbctemplate.update(
@@ -123,7 +118,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS ONE RS' , flag='N' where custname = onersname");
+					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS ONE RS' , flag='N' , assignto = 'System Done' where custname = onersname");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where onersname = 'NA'");
 			jdbctemplate.update(
@@ -145,6 +140,10 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Account Number Less Than Five Digit',flag='D' where len_AccNo <= '5'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is NUll',flag='D' where ifsccode is null and [accno remark] != 'No Mandate'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number',flag='D' where ifsccode like 'ICIC%' and len_AccNo <> '12' and  [accno remark] != 'No Mandate'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',flag='D' where ifsccode like 'PMC%' and [accno remark] != 'No Mandate'");
 
 		} else if (T_04Flag.equals("N")) {
 

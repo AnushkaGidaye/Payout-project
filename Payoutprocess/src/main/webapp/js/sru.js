@@ -3,23 +3,23 @@ function getmaccountno(x) {
 }
 
 function onChangeDisc() {
-	
-	var remarks =$("#remarks").val();
-	
-	if(remarks == "Stop Payment" ){
-		
+
+	var remarks = $("#remarks").val();
+
+	if (remarks == "Stop Payment") {
+
 		document.getElementById('myFirstDialog2').style.display = "block";
-	
-	}
-	
-	
-	else if(remarks == "Unclaim" ){
-		
+
+	} else if (remarks == "Unclaim") {
+
 		document.getElementById('myFirstDialog1').style.display = "block";
-	
+
+	} else if (remarks == "otherRemarks") {
+
+		document.getElementById('myFirstDialog3').style.display = "block";
+
 	}
 
-	
 }
 
 function dialogbox1_hide() {
@@ -33,6 +33,58 @@ function dialogbox2_hide() {
 	document.getElementById('show2').style.display = "none";
 
 }
+
+function dialogbox3_hide() {
+	
+	document.getElementById('show3').style.display = "none";
+
+}
+
+function onChangeSplitDisc() {
+
+	var remarks = $("#splitRemarks").val();
+
+	if (remarks == "Stop Payment") {
+
+		document.getElementById('myFirstDialog5').style.display = "block";
+
+	} else if (remarks == "Unclaim") {
+
+		document.getElementById('myFirstDialog4').style.display = "block";
+
+	} else if (remarks == "splitotherRemarks") {
+
+		document.getElementById('myFirstDialog6').style.display = "block";
+
+	}
+
+}
+
+function dialogbox4_hide() {
+	
+	document.getElementById('show4').style.display = "none";
+
+}
+
+function dialogbox5_hide() {
+	
+	document.getElementById('show5').style.display = "none";
+
+}
+
+function dialogbox6_hide() {
+	
+	document.getElementById('show6').style.display = "none";
+
+}
+
+
+
+
+
+
+
+
 //-------------------------------------------------------------- Account Number Validation -------------------------------------------------------------
 
 var specialKeys = new Array();
@@ -67,8 +119,198 @@ function IsAlphaNumeric(e) {
 //-------------------------------------------------------------- Account Number Validation -------------------------------------------------------------
 
 $(document).ready(function(){
+
+	$("#namePageremarks").hide();
+	$("#trId").hide();
+	$("#divOtherRemarks").hide();
+	
+	if ($("#holdCallId").val() == '') {
+		
+		$("#divHold").hide();
+		
+	} else {
+		
+		$("#divHold").show();
+	}
+	
+	
+	$("#search").click(function() {
+	
+		if ($("#policyno").val() == '') {
+			$.confirm({
+				   title : 'Error !',
+					   content : 'Enter Policy Number',
+					   buttons : { 
+						   OK : function() {
+								return true;
+								            }
+							      }
+	                   });
+			   return false;
+		    }
+		
+	});
+
 	
 	$("#vsavebtn").click(function() {
+		
+		 if ($("#SplitSelectChoice").val() == 'no' && $('#splitNreNro').val() == 'select') {
+				$.confirm({
+					   title : 'Error !',
+						   content : 'Please Select NRE/NRO Indication',
+						   buttons : { 
+							   OK : function() {
+									return true;
+									            }
+								      }
+		                   });
+			      return false;
+		    } 
+		 
+		 else if ($('#splitNreNro').val() != 'select') {		
+				if ($("#splitPaymentMode").val() == 'select' && $("#SplitSelectChoice").val() == 'no') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'Please Select Payment Mode',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                      });
+					return false;
+				}
+			}
+		 
+		    var splitaccno = $("#splitAccNo").val();
+			var splitvaccno = $("#splitVAccNo").val();
+			if (splitaccno != splitvaccno) {
+				$.confirm({
+							title : 'Error !',
+							content : 'Account Number Not Matched',
+							buttons : {
+								OK : function() {
+									$('#splitAccNo').val('')
+									$('#splitVAccNo').val('')
+								}
+							}
+						});
+				return false;
+			}
+		   
+//------------------------------------------------------------------------------------------------------------------------------------------------------    
+		    
+		 
+		    if ($("#SplitSelectChoice").val() == 'no' && $('#splitAccNo').val() == '')  {
+			
+				$.confirm({
+					title : 'Error !',
+					content : 'Account Number Should Not Be Empty',
+					buttons : {
+						OK : function() {
+							return true;
+						}
+					}
+				});
+				return false;
+			
+		}
+		    
+//------------------------------------------------------------------------------------------------------------------------------------------------------    
+		    
+		    if ($('#splitPaymentMode').val() == '5' || $('#splitPaymentMode').val() == 'F') {
+			if ($("#splitAccNo").val().length != 12 && $("#SplitSelectChoice").val() == 'no') {
+				$.confirm({
+					title : 'Error !',
+					content : 'Account Number must be 12 Digit',
+					buttons : {
+						OK : function() {
+							$("#splitAccNo").val('');
+							$("#splitVAccNo").val('');
+						}
+					}
+				});
+				return false;
+			}
+		}
+
+//------------------------------------------------------------------------------------------------------------------------------------------------------
+		    if ($("#SplitSelectChoice").val() == 'no' && $("#splitIfscCode").val() == '') {
+				$.confirm({
+					   title : 'Error !',
+						   content : 'IFSC Code Should Not Be Empty',
+						   buttons : { 
+							   OK : function() {
+									return true;
+									            }
+								      }
+		                   });
+				   return false;
+			    }
+		    
+			if ($('#splitPaymentMode').val() == 'B' || $('#splitPaymentMode').val() == 'G') {
+				if ($("#splitIfscCode").val().length != 11) {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'IFSC Code must be 11 Digit.',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                   });
+					   return false;
+				    }
+			     }
+				
+//------------------------------------------------------------------------------------------------------------------------------------------------------
+			
+		
+				
+				
+				if ($("#SplitSelectChoice").val() == 'no' && $("#splitFinalAmt").val() == '') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'Please Enter Final Amount',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                   });
+					   return false;
+				    }
+				
+				if ($("#SplitSelectChoice").val() == 'no' && $("#splitPaymentReason").val() == '') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'Please Enter Payment Reason',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                   });
+					   return false;
+				    }
+				
+				if ($("#splitBankProof").val() == 'select' && $("#SplitSelectChoice").val() == 'no') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'Plese Select Bank Proof',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                   });
+					   return false;
+				    }
+			     
+		 
+		 
+		 
+		 
 
 		var splitPolicyNO = $("#policyno").val();
 		var splitNreNro = $("#splitNreNro").val();
@@ -93,6 +335,9 @@ $(document).ready(function(){
 		var Splitgroupname = $("#Splitgroupname").val();
 		var Splitassignee = $("#Splitassignee").val();
 		var Splitsubgroup = $("#Splitsubgroup").val();
+		var SplitTransactionNo = $("#SplitTransactionNo").val();
+		var splitPrnNO = $("#splitPrnNO").val();
+		var SplitotherRemarks = $("#SplitotherRemarks").val();
 		
 
 		
@@ -101,13 +346,13 @@ $(document).ready(function(){
 				url: "/Payoutprocess/SruProcess/insertSplitPayment",
 				data: {
 					
-						//"splitPolicyNO" : splitPolicyNO,
+						"splitPolicyNO" : splitPolicyNO,
 						"splitNreNro" : splitNreNro,
 						"splitPaymentMode" : splitPaymentMode,
 						"splitAccNo" : splitAccNo,
 						"splitIfscCode" : splitIfscCode,
 						"splitFinalAmt" : splitFinalAmt,
-						//"splitCallId" : splitCallId,
+						"splitCallId" : splitCallId,
 						"splitMicrCode" : splitMicrCode,
 						"splitMergeIfsc" : splitMergeIfsc,
 						"splitBankName" : splitBankName,
@@ -123,7 +368,10 @@ $(document).ready(function(){
 						"Splitlocation" : Splitlocation,
 						"Splitgroupname" : Splitgroupname,
 						"Splitassignee" : Splitassignee,
-						"Splitsubgroup" : Splitsubgroup
+						"Splitsubgroup" : Splitsubgroup,
+						"SplitTransactionNo" : SplitTransactionNo,
+						"splitPrnNO" : splitPrnNO,
+						"SplitotherRemarks" : SplitotherRemarks
 
 				},
 
@@ -479,6 +727,62 @@ $('#splitNreNro').change(function(){
 
 	});
 	
+	
+	
+	
+	
+	
+	//-------------------------------------------------------------- Split Discrepancy hide and show -------------------------------------------------------------
+
+	$("#Splitlablediscripancy").hide();
+	$("#Splitdiscripancytag").hide();
+	$("#Splitothersreason").hide();
+	$("#Splitothers").hide();
+	$("#Splitadddiscr").hide();	
+	$("#SplitTrlocation").hide();
+	$("#SplitTrgrpname").hide();
+	$("#SplitTrsubgrp").hide();
+	$("#SplitTrassignee").hide();
+	//$("#onersstatus").hide();
+	
+	$("#SplitSelectChoice").change(function() {
+		if ($("#SplitSelectChoice").val()=='yes') {
+			$("#Splitlablediscripancy").show();
+			$("#Splitdiscripancytag").show();
+			$("#Splitothersreason").show();
+			$("#Splitothers").show();
+			$("#SplitTrlocation").show();
+			$("#SplitTrgrpname").show();
+			$("#SplitTrsubgrp").show();
+			$("#SplitTrassignee").show();
+			//document.getElementById("statusCase").value = "Discrepancy";
+		
+		} 
+		else if ($('#SplitSelectChoice').val() == 'no') {
+			
+			$("#Splitlablediscripancy").hide();
+			$("#Splitdiscripancytag").hide();
+			$("#Splitothersreason").hide();
+			$("#Splitothers").hide();
+			$("#SplitTrlocation").hide();
+			$("#SplitTrgrpname").hide();
+			$("#SplitTrsubgrp").hide();
+			$("#SplitTrassignee").hide();
+			//document.getElementById("statusCase").value = "Process";
+			
+		}
+
+	});
+	
+	$("#others").click(function() {
+		if ($("input[name='others']").is(":checked")) {
+			$("#adddiscr").show();
+		} else {
+			$("#adddiscr").hide();
+		}
+
+	});
+	
 	//-------------------------------------------------------------- Assigned Id and Assigned name Validation -------------------------------------------------------------
 	
 	$("#trlanno").hide();
@@ -549,7 +853,7 @@ $('#splitNreNro').change(function(){
 				
 				let text = data[i].ifsccode;
 				let ifsc = text.substring(0,4);					
-			    alert(ifsc)
+			    
 				if (ifsc != "ICICI") {
 					$("#paymentmode").val("NEFT");
 				} else {
@@ -572,35 +876,35 @@ $('#splitNreNro').change(function(){
          $("#save").click(function() {
 		 
 
-		 if ($("#statusCase").val() == 'Process' && $('#nrenroind').val() == 'select') {
-				$.confirm({
-					   title : 'Error !',
-						   content : 'Please Select NRE/NRO Indication',
-						   buttons : { 
-							   OK : function() {
-									return true;
-									            }
-								      }
-		                   });
-			      return false;
-		    }
-
-//------------------------------------------------------------------------------------------------------------------------------------------------------	
-		 
-		 if ($('#nrenroind').val() != 'select') {		
-				if ($("#paymentmode").val() == 'select') {
-					$.confirm({
-						   title : 'Error !',
-							   content : 'Please Select Payment Mode',
-							   buttons : { 
-								   OK : function() {
-										return true;
-										            }
-									      }
-			                      });
-					return false;
-				}
-			}
+//		 if ($("#statusCase").val() == 'Process' && $('#nrenroind').val() == 'select') {
+//				$.confirm({
+//					   title : 'Error !',
+//						   content : 'Please Select NRE/NRO Indication',
+//						   buttons : { 
+//							   OK : function() {
+//									return true;
+//									            }
+//								      }
+//		                   });
+//			      return false;
+//		    }
+//
+////------------------------------------------------------------------------------------------------------------------------------------------------------	
+//		 
+//		 if ($('#nrenroind').val() != 'select') {		
+//				if ($("#paymentmode").val() == 'select') {
+//					$.confirm({
+//						   title : 'Error !',
+//							   content : 'Please Select Payment Mode',
+//							   buttons : { 
+//								   OK : function() {
+//										return true;
+//										            }
+//									      }
+//			                      });
+//					return false;
+//				}
+//			}
 		   	
 //------------------------------------------------------------------------------------------------------------------------------------------------------
 			
@@ -782,6 +1086,29 @@ function fetchlocation(){
 	
 }
 
+function fetchlocation1(){
+	var Str = {};
+	Str["Splitlocation"] = $("#Splitlocation").val();
+	$.ajax({				
+		type : "GET",
+		dataType : 'json',
+		url : "/Payoutprocess/SruProcess/fetchlocation",
+		data : Str,
+		catche : false,
+		success : function(data) {													
+			for (var i = 0; i < data.length; i++) {
+					
+			$("#Splitgroupname").val(data[i].splitgroupname),	
+			$("#Splitassignee").val(data[i].splitassignee),
+			$("#Splitsubgroup").val(data[i].splitsubgroup)													
+			
+			
+			}																										
+		}																						
+	});					
+	
+}
+
 function getIfscDetails(x) {
 	var ifsc = x.value;
 	
@@ -827,7 +1154,7 @@ function getIfscDetails(x) {
 
 function getsplitIfscCode(x) {
 	var splitIfsc = x.value;
-	alert(splitIfsc)
+	
 	
 	if (splitIfsc.length == 11) {
 		

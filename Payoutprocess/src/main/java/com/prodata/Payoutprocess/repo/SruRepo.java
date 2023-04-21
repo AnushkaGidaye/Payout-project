@@ -5,49 +5,52 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import com.prodata.Payoutprocess.model.SruModel;
-import com.prodata.Payoutprocess.model.UserModel;
 
 public interface SruRepo {
 
 	List<String> fetchdiscripancytag();
 
-	boolean insertSruData(SruModel assignment, String policyno);
+	// -------------------------------------------------------------------------------------------------------------
 
-	boolean insertStopUnclaim(SruModel assignment, String policyno);
+	boolean insertSruData(SruModel assignment, String policyno);
 
 	boolean insertNameChecking(SruModel assignment, String policyno);
 
-	boolean insertSplitPayment(SruModel assignment);
+	public String insertSplitPayment(SruModel assignment, HttpSession s);
+
+	boolean insertOtherData(SruModel assignment, String policyno);
+
+	// -------------------------------------------------------------------------------------------------------------
 
 	int sruCount(HttpSession s);
 
 	List<SruModel> SruCaseList(HttpSession s);
 
+	// -------------------------------------------------------------------------------------------------------------
+
 	int sruNameCheckingCount(HttpSession s);
 
 	List<SruModel> SruNameChecking(HttpSession s);
 
-	int stopPayemntCount(HttpSession s);
-
-	List<SruModel> stopPaymentList(HttpSession s);
-
-	int unclaimCount(HttpSession s);
-
-	List<SruModel> unclaimList(HttpSession s);
+	// -------------------------------------------------------------------------------------------------------------
 
 	int discrepancyCount(HttpSession s);
 
 	List<SruModel> discrepancyList(HttpSession s);
 
-	List<UserModel> userlist(UserModel user, HttpSession s);
+	// -------------------------------------------------------------------------------------------------------------
 
-	List<UserModel> loginusername(UserModel user, HttpSession s);
+	int otherPoolCount(HttpSession s);
 
-	public boolean allocationsrucase(String employee, String allocationemployee, int noofcase);
+	List<SruModel> otherPoolList(HttpSession s);
 
-	List<SruModel> fetchSruPolicy(String policyNo, HttpSession s, String callId, String Id);
+	// -------------------------------------------------------------------------------------------------------------
+
+	List<SruModel> fetchSruPolicy(String policyNo, HttpSession s, String callId, String Id, String split);
 
 	List<SruModel> fetchNameChecking(String policyNo, HttpSession s, String callId, String split);
+
+	// -------------------------------------------------------------------------------------------------------------
 
 	List<SruModel> searchSruCase(HttpSession s, String policyno);
 
@@ -55,7 +58,6 @@ public interface SruRepo {
 
 	List<SruModel> searchNameChecking(HttpSession s, String policyno);
 
-	List<SruModel> searchStopPayment(HttpSession s, String policyno);
+	List<SruModel> searchOthers(HttpSession s, String policyno);
 
-	List<SruModel> searchUnclaim(HttpSession s, String policyno);
 }

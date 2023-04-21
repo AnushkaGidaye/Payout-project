@@ -5,9 +5,9 @@ public class DemoAccVaidation {
 	public static void main(String[] args) {
 
 		String regex = "[0-9]+";
-		String value = "ICIC000";
+		String value = "008011100065954�";
 
-		System.out.println(value.substring(0, 4).equalsIgnoreCase("ICIC"));
+		System.out.println(value.replace("�", ""));
 
 	}
 
