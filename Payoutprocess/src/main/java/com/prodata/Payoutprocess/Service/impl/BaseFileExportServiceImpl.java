@@ -518,4 +518,19 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.samplingConsoReport(startdate, enddate);
 	}
 
+	@Override
+	public List<Export_SamplingFile> partialOkPendingStatusFile() {
+		return companyinitiatedexportrepo.partialOkPendingStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckPendingStatusFile() {
+		return companyinitiatedexportrepo.needToBeCheckPendingStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> SamplingConsoReport() {
+		return companyinitiatedexportrepo.SamplingConsoReport();
+	}
+
 }

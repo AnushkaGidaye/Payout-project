@@ -40,6 +40,8 @@ public interface BaseFileExportRepo {
 
 	List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate);
 
+	List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate);
+
 	List<Export_SamplingFile> okToProcessStatusFile();
 
 	List<Export_SamplingFile> CheckingOkCases();
@@ -48,7 +50,11 @@ public interface BaseFileExportRepo {
 
 	List<Export_SamplingFile> partialOkStatusFile();
 
+	List<Export_SamplingFile> partialOkPendingStatusFile();
+
 	List<Export_SamplingFile> needToBeCheckStatusFile();
+
+	List<Export_SamplingFile> needToBeCheckPendingStatusFile();
 
 	List<Export_SamplingFile> oneRsNotDoneStatusFile();
 
@@ -56,5 +62,5 @@ public interface BaseFileExportRepo {
 
 	List<Export_SamplingFile> discrepancyCaseStatusFile();
 
-	List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate);
+	List<Export_SamplingFile> SamplingConsoReport();
 }

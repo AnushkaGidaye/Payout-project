@@ -876,35 +876,35 @@ $('#splitNreNro').change(function(){
          $("#save").click(function() {
 		 
 
-//		 if ($("#statusCase").val() == 'Process' && $('#nrenroind').val() == 'select') {
-//				$.confirm({
-//					   title : 'Error !',
-//						   content : 'Please Select NRE/NRO Indication',
-//						   buttons : { 
-//							   OK : function() {
-//									return true;
-//									            }
-//								      }
-//		                   });
-//			      return false;
-//		    }
-//
-////------------------------------------------------------------------------------------------------------------------------------------------------------	
-//		 
-//		 if ($('#nrenroind').val() != 'select') {		
-//				if ($("#paymentmode").val() == 'select') {
-//					$.confirm({
-//						   title : 'Error !',
-//							   content : 'Please Select Payment Mode',
-//							   buttons : { 
-//								   OK : function() {
-//										return true;
-//										            }
-//									      }
-//			                      });
-//					return false;
-//				}
-//			}
+		 if ($("#statusCase").val() == 'Process' && $('#nrenroind').val() == 'select') {
+				$.confirm({
+					   title : 'Error !',
+						   content : 'Please Select NRE/NRO Indication',
+						   buttons : { 
+							   OK : function() {
+									return true;
+									            }
+								      }
+		                   });
+			      return false;
+		    }
+
+//------------------------------------------------------------------------------------------------------------------------------------------------------	
+		 
+		 if ($('#nrenroind').val() != 'select') {		
+				if ($("#paymentmode").val() == 'select') {
+					$.confirm({
+						   title : 'Error !',
+							   content : 'Please Select Payment Mode',
+							   buttons : { 
+								   OK : function() {
+										return true;
+										            }
+									      }
+			                      });
+					return false;
+				}
+			}
 		   	
 //------------------------------------------------------------------------------------------------------------------------------------------------------
 			

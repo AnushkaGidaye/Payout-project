@@ -164,7 +164,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		String sql = "insert into [payout].[dbo].[payoutfile](contractno,maturitydate,type,upl_date,upl_name,flag) values(:contractno,:maturitydate,:type,'"
+		String sql = "insert into [payout].[dbo].[payoutfile](contractno,maturitydate,type,T04_DueDate,upl_date,upl_name,flag) values(:contractno,:maturitydate,:type,:maturitydate,'"
 				+ today + "',('" + username + "'),'Y')";
 		return companyinitiateduplrepo.insertpayout_file(sql, paramList);
 	}
@@ -176,6 +176,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("contractno", contractno);
 		param.addValue("maturitydate", maturitydate);
 		param.addValue("type", type);
+		param.addValue("deuDate", maturitydate);
 		paramList.add(param);
 	}
 
