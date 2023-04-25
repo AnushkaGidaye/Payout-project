@@ -142,7 +142,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		jdbctemplate.update(
 				"update [payout].[dbo].[sru_masterfile] set [oneRsName_modify] = SUBSTRING([oneRsName_modify],5,LEN([oneRsName_modify])-1) where ([oneRsName_modify] like 'miss%') and [oneRsName_modify] is NOT NULL");
 		jdbctemplate.update(
-				"update [payout].[dbo].[sru_masterfile] set onersstatus = 'One Rs Ok' , namediscripancy='Name Match' ,status = 'Process',CurrentStatus='OK TO PROCESS',remarks='Name Checking Done'  where [clientName_modify] = [oneRsName_modify]");
+				"update [payout].[dbo].[sru_masterfile] set onersstatus = 'One Rs Ok' , namediscripancy='Name Match' ,status = 'Process',CurrentStatus='OK TO PROCESS' where [clientName_modify] = [oneRsName_modify]");
 		jdbctemplate.update(
 				"update [payout].[dbo].[sru_masterfile] set onersstatus = 'Need To Be Check' , CurrentStatus='NEED TO BE CHECK' where [oneRsName_modify] = 'NA'");
 		jdbctemplate.update(
@@ -164,7 +164,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		String sql = "insert into [payout].[dbo].[payoutfile](contractno,maturitydate,type,upl_date,upl_name,flag) values(:contractno,:maturitydate,:type,'"
+		String sql = "insert into [payout].[dbo].[payoutfile](contractno,maturitydate,type,T04_DueDate,upl_date,upl_name,flag) values(:contractno,:maturitydate,:type,:maturitydate,'"
 				+ today + "',('" + username + "'),'Y')";
 		return companyinitiateduplrepo.insertpayout_file(sql, paramList);
 	}
@@ -176,6 +176,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("contractno", contractno);
 		param.addValue("maturitydate", maturitydate);
 		param.addValue("type", type);
+		param.addValue("deuDate", maturitydate);
 		paramList.add(param);
 	}
 
@@ -186,7 +187,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[payinpayoutdetailsR1]");
 
-		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR1](contractno,mandateref,reqntype,effdate,bankacc,bankaccno,mandatestatus) values(:contractno,:mandateref,:reqntype,:effdate,:bankacc,:bankaccno,:mandatestatus)";
+		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR1](contractno,mandateref,reqntype,effdate,bankacc,bankaccno,mandatestatus,modify_banckAccNo) values(:contractno,:mandateref,:reqntype,:effdate,:bankacc,:bankaccno,:mandatestatus,:modify_banckAccNo)";
 		return companyinitiateduplrepo.insertpayinpayout_fileR1(sql, paramList);
 	}
 
@@ -201,6 +202,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("bankacc", bankacc);
 		param.addValue("bankaccno", bankaccno);
 		param.addValue("mandatestatus", mandatestatus);
+		param.addValue("modify_banckAccNo", bankaccno.replace("�", "").replace(".", "").replace(",", "").trim());
 		paramList.add(param);
 	}
 
@@ -209,7 +211,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[payinpayoutdetailsR2]");
 
-		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR2](chdrnum,bankacckey,bankkey,effdate,mandatestatus,mandateref,facthous,ifsc) values(:chdrnum,:bankacckey,:bankkey,:effdate,:mandatestatus,:mandateref,:facthous,:ifsc)";
+		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR2](chdrnum,bankacckey,bankkey,effdate,mandatestatus,mandateref,facthous,ifsc,modify_banckAccNo) values(:chdrnum,:bankacckey,:bankkey,:effdate,:mandatestatus,:mandateref,:facthous,:ifsc,:modify_banckAccNo)";
 		return companyinitiateduplrepo.insertpayinpayout_fileR2(sql, paramList);
 	}
 
@@ -226,6 +228,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("mandateref", mandateref);
 		param.addValue("facthous", facthous);
 		param.addValue("ifsc", ifsc);
+		param.addValue("modify_banckAccNo", bankacckey.replace("�", "").replace(".", "").replace(",", "").trim());
 		paramList.add(param);
 	}
 

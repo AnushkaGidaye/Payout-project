@@ -14,7 +14,8 @@ public class SruModel {
 			splitPolicyNO, splitCallId, splitPayment, dePool, reOnePool, discrepancyPool, okToProcess, partialOK,
 			needToBeCheck, stopPayment, unclaim, paymentCreationPool, splitProductCode, splitPaymentReason,
 			splitPaymentType, splitRemarks, splitBankProof, Splitdiscripancytag, Splitadddiscr, Splitlocation,
-			Splitgroupname, Splitassignee, Splitsubgroup;
+			Splitgroupname, Splitassignee, Splitsubgroup, otherRemarks, SplitTransactionNo, splitPrnNO,
+			SplitotherRemarks;
 
 	public SruModel() {
 
@@ -137,6 +138,38 @@ public class SruModel {
 		this.splitPaymentType = splitPaymentType;
 		this.splitRemarks = splitRemarks;
 		this.splitBankProof = splitBankProof;
+	}
+
+	public String getSplitTransactionNo() {
+		return SplitTransactionNo;
+	}
+
+	public void setSplitTransactionNo(String splitTransactionNo) {
+		SplitTransactionNo = splitTransactionNo;
+	}
+
+	public String getSplitPrnNO() {
+		return splitPrnNO;
+	}
+
+	public void setSplitPrnNO(String splitPrnNO) {
+		this.splitPrnNO = splitPrnNO;
+	}
+
+	public String getSplitotherRemarks() {
+		return SplitotherRemarks;
+	}
+
+	public void setSplitotherRemarks(String splitotherRemarks) {
+		SplitotherRemarks = splitotherRemarks;
+	}
+
+	public String getOtherRemarks() {
+		return otherRemarks;
+	}
+
+	public void setOtherRemarks(String otherRemarks) {
+		this.otherRemarks = otherRemarks;
 	}
 
 	public String getSplitdiscripancytag() {
@@ -998,8 +1031,9 @@ public class SruModel {
 				+ splitPaymentReason + ", splitPaymentType=" + splitPaymentType + ", splitRemarks=" + splitRemarks
 				+ ", splitBankProof=" + splitBankProof + ", Splitdiscripancytag=" + Splitdiscripancytag
 				+ ", Splitadddiscr=" + Splitadddiscr + ", Splitlocation=" + Splitlocation + ", Splitgroupname="
-				+ Splitgroupname + ", Splitassignee=" + Splitassignee + ", Splitsubgroup=" + Splitsubgroup + "]";
+				+ Splitgroupname + ", Splitassignee=" + Splitassignee + ", Splitsubgroup=" + Splitsubgroup
+				+ ", otherRemarks=" + otherRemarks + ", SplitTransactionNo=" + SplitTransactionNo + ", splitPrnNO="
+				+ splitPrnNO + ", SplitotherRemarks=" + SplitotherRemarks + "]";
 	}
 
-	
 }

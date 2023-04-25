@@ -30,6 +30,10 @@ public class ReOneAuthenticationImpl implements ReOneAuthenticationService {
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
+	public static boolean isAlpha(String s) {
+		return s != null && s.matches("^[a-zA-Z]*$");
+	}
+
 	@Override
 	public void insertOneRsFile(List<MapSqlParameterSource> paramList, HttpSession s) {
 
@@ -62,6 +66,10 @@ public class ReOneAuthenticationImpl implements ReOneAuthenticationService {
 		String regex = "[0-9]+";
 		String remark;
 
+		if (isAlpha(ifscCode.substring(0, 4)) == true) {
+			System.out.println("valid");
+		}
+
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("policyNo", policyNo);
 		param.addValue("beneName", beneName);
@@ -93,8 +101,6 @@ public class ReOneAuthenticationImpl implements ReOneAuthenticationService {
 				"update [payout].[dbo].[oneRsAuthentication]  set [policyNo]= (RIGHT('00000000'+CAST(ISNULL([policyNo],0) AS VARCHAR),8))");
 		jdbctemplate.update(
 				"update [payout].[dbo].[oneRsAuthentication]  set [addRefNo]= (RIGHT('00000000'+CAST(ISNULL([addRefNo],0) AS VARCHAR),8))");
-//		jdbctemplate.update(
-//				"update [payout].[dbo].[oneRsAuthentication] set accNoDigit = LEFT(beneAccNo, 4) where accNoDigit is NULL");
 		jdbctemplate.update(
 				"update [payout].[dbo].[oneRsAuthentication] set ifscCode = CONCAT('ICIC000',accNoDigit) where ifscCode like 'ICIC000%'");
 		jdbctemplate.update(
@@ -106,11 +112,13 @@ public class ReOneAuthenticationImpl implements ReOneAuthenticationService {
 		jdbctemplate.update(
 				"update [payout].[dbo].[oneRsAuthentication] set [lenIfsc] = LEN([ifscCode]) where [lenIfsc] is NULL");
 		jdbctemplate.update(
-				"update [payout].[dbo].[oneRsAuthentication] set [remark] = 'Invalid Account Number' where ifscCode like 'ICIC%' and [lenAcc] != 12");
+				"update [payout].[dbo].[oneRsAuthentication] set [remark] = 'Invalid Account Number' where ifscCode like 'ICIC%' and [lenAcc] <> 12");
 		jdbctemplate.update(
 				"update [payout].[dbo].[oneRsAuthentication] set [remark] = 'Invalid Account Number' where [lenAcc] > 18");
 		jdbctemplate.update(
-				"update [payout].[dbo].[oneRsAuthentication] set [remark] = 'Invalid Ifsc Code' where [lenIfsc] > 11");
+				"update [payout].[dbo].[oneRsAuthentication] set [remark] = 'Invalid Account Number' where [lenAcc] <= 5");
+		jdbctemplate.update(
+				"update [payout].[dbo].[oneRsAuthentication] set [remark] = 'Invalid Ifsc Code' where [lenIfsc] <> 11");
 		jdbctemplate.update(
 				"update [payout].[dbo].[oneRsAuthentication] set [paymentReason] = CONCAT([paymentReason],'_','Prodata','_','"
 						+ today + "') where flag is NULL");

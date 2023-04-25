@@ -51,12 +51,8 @@
 					id="searchpolicyNo">
 				<button type="submit" class="search searchData" name="search"
 					id="search">Search</button>
-				<%-- 				<label style="float: right;"><b>${ countOfuser }</b></label> --%>
-				<button disabled class="User userCount"
-					style="float: right;">${ countOfuser }</button>
+				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button>
 			</div>
-
-
 
 			<form action="/Payoutprocess/basefileprocess/save" method="post">
 				<input type="hidden" name="status" id="status" value="${ status }">
@@ -164,6 +160,15 @@
 											onDrag="return false" onDrop="return false" class="readonly"
 											value="${getData.getEpmAccNumber() }"></td>
 									</tr>
+									<c:if test="${ status == 'discrepancyCase'}">
+										<tr>
+											<td><b>Discrepancy Reason</b></td>
+											<td style="padding-left: 10px;"><input type="text"
+												name="discrepancyReason" id="discrepancyReason" readonly
+												onDrag="return false" onDrop="return false" class="readonly"
+												value="${getData.getDiscrepancyReason() }"></td>
+										</tr>
+									</c:if>
 
 								</table>
 							</div>
@@ -431,6 +436,19 @@
 											onDrop="return false" autocomplete="off"></td>
 									</tr>
 
+									<tr>
+										<td><b>Bank Proof <span class="starmark">*</span></b></td>
+										<td style="padding-left: 10px;"><select name="bankproof"
+											id="bankproof" style="width: 185px" tabindex=1>
+												<option value="select">---- Select ----</option>
+												<option value="Cheque Copy" id="cheqcopy">Cheque
+													Copy</option>
+												<option value="Passbook" id="passbook">Passbook</option>
+												<option value="Bank Statement" id="bankstatement">Bank
+													Statement</option>
+										</select></td>
+									</tr>
+
 								</table>
 							</div>
 						</div>
@@ -548,7 +566,7 @@
 		<div align="center">
 			<c:if test="${getData == null}">
 				<h2 id="noData">No Data Available</h2>
-				<form action="../baseFileT_04/Back" method="post">
+				<form action="../basefileprocess/Back" method="post">
 					<button type="submit" class="back backdata" id="back" name="back">Back</button>
 				</form>
 			</c:if>

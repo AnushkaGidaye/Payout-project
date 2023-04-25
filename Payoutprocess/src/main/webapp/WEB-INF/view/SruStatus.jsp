@@ -114,7 +114,7 @@
 
 							</tr>
 							<tr>
-								<td scope="row" align="left"><b>Payment Creation</b></td>
+								<td scope="row" align="left"><b>Payment Creation Done</b></td>
 								<td data-title="Released" align="center">${ countOfCurrentStatus.getPaymentCreationPool() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportSRU/paymentCreationExport">Download</a></td>
@@ -140,10 +140,7 @@
 					<button type="submit" formaction="../SruProcess/searchStatusPolicy">
 						<i class="fa fa-search"></i>
 					</button>
-
 				</form>
-<!-- 				<button type="submit" formaction="../SruProcess/SruPage" name="back" -->
-<!-- 					class="back backdata" style="float: right;" formmethod="get">Back</button> -->
 
 
 				<br>

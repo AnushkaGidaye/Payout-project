@@ -34,18 +34,28 @@ public interface BaseFileExportService {
 
 	List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate);
 
+	List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate);
+
 	List<Export_SamplingFile> okToProcessStatusFile();
 
-	List<Export_SamplingFile> checkingDone();
+	List<Export_SamplingFile> CheckingOkCases();
+
+	List<Export_SamplingFile> CheckingDiscrepancyCases();
 
 	List<Export_SamplingFile> partialOkStatusFile();
 
+	List<Export_SamplingFile> partialOkPendingStatusFile();
+
 	List<Export_SamplingFile> needToBeCheckStatusFile();
+
+	List<Export_SamplingFile> needToBeCheckPendingStatusFile();
 
 	List<Export_SamplingFile> oneRsNotDoneStatusFile();
 
 	List<Export_SamplingFile> noMandate();
 
 	List<Export_SamplingFile> discrepancyCaseStatusFile();
+
+	List<Export_SamplingFile> SamplingConsoReport();
 
 }

@@ -156,7 +156,7 @@
 				</div>
 
 
-				<div class="panel panel-primary">
+				<div class="panel panel-primary" id="divHold">
 					<div class="panel-body" id="border">
 						<div class="panel-heading" align="center">
 							<b>Hold Data</b>
@@ -467,22 +467,23 @@
 										<td><b>Remark </b></td>
 										<td style="padding-left: 10px;"><select tabindex=9
 											style="width: 185px" name="remarks" id="remarks"
-											onchange="onChangeDisc()"><option
-													value="Assigne To SRU">---- Select ----</option>
-												<c:if
-													test="${ currentStatus != 'STOP PAYMENT POOL' && currentStatus != 'UNCLAIM PAYMENT POOL'}">
+											onchange="onChangeDisc()">
+
+												<c:if test="${ currentStatus != 'OTHERS POOL'}">
+													<option value="Assigne To SRU">---- Select ----</option>
 													<option value="Stop Payment" id="stopPayment">Stop
 														Payment</option>
 													<option value="Unclaim" id="unclaim">Unclaim</option>
 													<option value="Stale Reversal" id="staleReversal">Stale
 														Reversal</option>
+													<option value="otherRemarks" id="otherRemarks">Others</option>
 												</c:if>
-												<c:if test="${ currentStatus == 'STOP PAYMENT POOL' }">
-													<option value="OK TO PROCESS" id="process">Process</option>
+
+												<c:if test="${ currentStatus == 'OTHERS POOL' }">
+													<option value="Assigne To SRU">---- Select ----</option>
+													<option value="Assigne To SRU" id="process">Process</option>
 												</c:if>
-												<c:if test="${ currentStatus == 'UNCLAIM PAYMENT POOL' }">
-													<option value="OK TO PROCESS" id="process">Process</option>
-												</c:if>
+
 										</select></td>
 									</tr>
 
@@ -565,7 +566,7 @@
 					</div>
 				</div>
 
-				<div class="panel panel-primary">
+				<div class="panel panel-primary" id="divOtherRemarks">
 					<div class="panel-body" id="border">
 						<div class="panel-heading" align="center">
 							<b>Other Remarks</b>
@@ -604,6 +605,12 @@
 											type="text" name="reference" autocomplete="off"></td>
 									</tr>
 
+									<tr id="trId">
+										<td style="padding-left: 10px; margin-top: 5px;"><input
+											type="hidden" value="${policylist.getId() }" name="id"
+											id="id" class="readonly" readonly></td>
+									</tr>
+
 								</table>
 
 							</div>
@@ -625,6 +632,14 @@
 						src="../image/3.png" onclick="dialogbox2_hide()"> <label><b>PRN
 							No.</b></label> <input type="text" id="prnno" name="prnno" autocomplete="off">
 					</dialog>
+
+				</div>
+
+				<div id="show3">
+					<dialog id="myFirstDialog3"> <img id="close"
+						src="../image/3.png" onclick="dialogbox3_hide()"> <label><b>Other
+							Remarks :</b></label> <input type="text" id="otherRemarks"
+						name="otherRemarks" autocomplete="off"> </dialog>
 
 				</div>
 
@@ -811,13 +826,14 @@
 												<td><b>Remark </b></td>
 												<td style="padding-left: 10px;"><select tabindex=9
 													style="width: 200px; height: 35px" name="splitRemarks"
-													id="splitRemarks" onchange="onChangeDisc()"><option
+													id="splitRemarks" onchange="onChangeSplitDisc()"><option
 															value="Assigne To SRU">---- Select ----</option>
 														<option value="Stop Payment" id="stopPayment">Stop
 															Payment</option>
 														<option value="Unclaim" id="unclaim">Unclaim</option>
 														<option value="Stale Reversal" id="staleReversal">Stale
 															Reversal</option>
+														<option value="splitotherRemarks" id="splitotherRemarks">Others</option>
 
 												</select></td>
 											</tr>
@@ -848,10 +864,10 @@
 								<div class="row scriteria" id="content">
 									<div class="col-sm-8 col-md-8">
 										<br> <label id="discrepancyraised"><b>Discrepancy
-												Raised</b></label> <select id="selectchoice">
+												Raised</b></label> <select id="SplitSelectChoice">
 											<option value="yes">Yes</option>
 											<option value="no" selected>No</option>
-										</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
+										</select> <br> <br> <label id="Splitlablediscripancy"><b>Discrepancy
 												Reason</b></label> <select name="Splitdiscripancytag"
 											id="Splitdiscripancytag" style="width: 250px; height: 25px">
 											<option value="">----select Discrepancy----</option>
@@ -860,9 +876,9 @@
 											</c:forEach>
 										</select> <br> <br>
 
-										<lable id="othersreason"> <b>Other Reason</b></lable>
-										&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
-											class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
+										<lable id="Splitothersreason"> <b>Other Reason</b></lable>
+										&nbsp;&nbsp;<input type="checkbox" id="Splitothers"
+											name="Splitothers" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
 											type="text" name="Splitadddiscr" id="Splitadddiscr"
 											autocomplete="off" style="width: 650px;"> <br> <br>
 
@@ -870,26 +886,26 @@
 									</div>
 									<div class="col-sm-4 col-md-4">
 										<table class="fdetails">
-											<tr id="trlocation">
+											<tr id="SplitTrlocation">
 												<td><b>Location</b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="Splitlocation" style="width: 308px"
-													id="Splitlocation" tabindex=-1 onblur="fetchlocation()"
+													id="Splitlocation" tabindex=-1 onblur="fetchlocation1()"
 													autocomplete="off"></td>
 											</tr>
-											<tr id="trgrpname">
+											<tr id="SplitTrgrpname">
 												<td><b>Assignee Group</b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="Splitgroupname" style="width: 308px"
 													id="Splitgroupname" readonly tabindex=-1 class="readonly"></td>
 											</tr>
-											<tr id="trassignee">
+											<tr id="SplitTrassignee">
 												<td><b>Assignee</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="Splitassignee" style="width: 308px" id="Splitassignee"
-													readonly tabindex=-1 class="readonly"></td>
+													name="Splitassignee" style="width: 308px"
+													id="Splitassignee" readonly tabindex=-1 class="readonly"></td>
 											</tr>
-											<tr id="trsubgrp">
+											<tr id="SplitTrsubgrp">
 												<td><b>Sub Group</b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="Splitsubgroup" style="width: 308px"
@@ -900,7 +916,30 @@
 								</div>
 							</div>
 						</div>
+						<div id="show4">
+							<dialog id="myFirstDialog4"> <img id="close"
+								src="../image/3.png" onclick="dialogbox4_hide()"> <label><b>Transaction
+									No.</b></label> <input type="text" id="SplitTransactionNo" name="SplitTransactionNo"
+								autocomplete="off"> </dialog>
 
+						</div>
+
+
+						<div id="show5">
+							<dialog id="myFirstDialog5"> <img id="close"
+								src="../image/3.png" onclick="dialogbox5_hide()"> <label><b>PRN
+									No.</b></label> <input type="text" id="splitPrnNO" name="splitPrnNO"
+								autocomplete="off"> </dialog>
+
+						</div>
+
+						<div id="show6">
+							<dialog id="myFirstDialog6"> <img id="close"
+								src="../image/3.png" onclick="dialogbox6_hide()"> <label><b>Other
+									Remarks :</b></label> <input type="text" id="SplitotherRemarks"
+								name="SplitotherRemarks" autocomplete="off"> </dialog>
+
+						</div>
 						<hr>
 
 

@@ -3,14 +3,17 @@ package com.prodata.Payoutprocess.repo;
 import java.util.List;
 
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.SruModel;
 
 public interface ValidationRepo {
-	
+
 	Cheque getpaymentmode(String paymentmode);
-	
+
 	Cheque getifsccode(String ifscCode);
 
 	List<Cheque> listofnoc(String assignid);
-	
+
 	List<Cheque> listofbranchlocation(String location);
+
+	List<SruModel> SplitBranchLocation(String location);
 }

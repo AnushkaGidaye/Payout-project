@@ -31,19 +31,26 @@
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
 
+<spring:url value="../js/datePicker.js" var="datepickerjs" />
+<script src="${ datepickerjs }"></script>
+
 <link rel="stylesheet" href="../css/dataentry.css">
+
 <jsp:include page="onlyheader.jsp"></jsp:include>
 </head>
 <body>
-	<div class="mainborder">
+	<div class="mainborder"
+		style="margin-top: -30px; margin-left: 20px; margin-right: 20px;">
 		<c:if test="${getData != null}">
 
 			<div align="center" style="margin: 12px;">
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
-				<button type="submit" class="reset resetdata" name="search"
+				<button type="submit" class="search searchData" name="search"
 					id="searchT04">Search</button>
+				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button>
 			</div>
+
 			<form action="/Payoutprocess/baseFileT_04/save" method="post">
 				<input type="hidden" name="status" id="status" value="${ status }">
 
@@ -442,6 +449,13 @@
 											class="readonly"></td>
 									</tr>
 
+									<tr id="trUserName">
+										<td><b>Username</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											readonly tabindex=-1 name="Username" id="Username"
+											value="${ userName }" class="readonly"></td>
+									</tr>
+
 								</table>
 							</div>
 							<div class="col-sm-6 col-md-6">
@@ -475,11 +489,13 @@
 
 
 				<div align="center">
-					<button type="submit" class="save" id="save" name="submit"
+
+					<button type="submit" class="save savedata" id="save" name="submit"
 						value="Save and Next">Save and Next</button>
 
 					<button type="submit" class="back backdata" id="back" name="back"
 						formaction="../baseFileT_04/Back">Back</button>
+
 
 				</div>
 

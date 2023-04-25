@@ -490,13 +490,21 @@ $(document).ready(function() {
 	}
 });
 	
+	if  ($("#status").val() == 'partialOk') {
+
+		$("#Namechecked").prop('checked',true);
+
+	}
+
+	
 	
 						 $("#save").click(
-									function() {
+									function() {	
 										
 										var nameRadioButton = $("input[type='radio'][name='checkName']:checked").val();
-
-												if  (nameRadioButton == undefined) {
+										
+										
+												if  (nameRadioButton == undefined && $("#status").val() == 'NeedToBeCheck') {
 										
 												$.confirm({
 													title: 'Error!',
@@ -511,6 +519,22 @@ $(document).ready(function() {
 										
 										
 											}
+												
+												if  ($("#bankproof").val() == 'select' && $("#status").val() != 'partialOk') {
+													
+													$.confirm({
+														title: 'Error!',
+														content: 'Please Select Bank Proof',
+														buttons: {
+															OK: function() {
+																return true;
+															}
+														}
+													});
+													return false;
+											
+											
+												}
 												
 									});
 	 

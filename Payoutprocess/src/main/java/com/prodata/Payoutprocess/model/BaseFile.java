@@ -6,7 +6,7 @@ public class BaseFile {
 			remarks, applicationno, accountnumber, Vaccountnumber, micrcode, mergeifsc, bankname, nmcode, branchname,
 			onersaccno, onersifsc, reason, discripancytag, adddiscr, remarkby, remarkdate, bankStatus, bankRemarks,
 			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username,
-			epmRecevDate, epmCallDesc, epmAccNumber;
+			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof;
 
 	public BaseFile() {
 
@@ -59,6 +59,22 @@ public class BaseFile {
 		this.epmRecevDate = epmRecevDate;
 		this.epmCallDesc = epmCallDesc;
 		this.epmAccNumber = epmAccNumber;
+	}
+
+	public String getBankproof() {
+		return bankproof;
+	}
+
+	public void setBankproof(String bankproof) {
+		this.bankproof = bankproof;
+	}
+
+	public String getDiscrepancyReason() {
+		return discrepancyReason;
+	}
+
+	public void setDiscrepancyReason(String discrepancyReason) {
+		this.discrepancyReason = discrepancyReason;
 	}
 
 	public String getCustomername() {
@@ -387,7 +403,7 @@ public class BaseFile {
 				+ ", checkName=" + checkName + ", deuDate=" + deuDate + ", type=" + type + ", mainPaymentMode="
 				+ mainPaymentMode + ", srcebus=" + srcebus + ", deathDate=" + deathDate + ", Username=" + Username
 				+ ", epmRecevDate=" + epmRecevDate + ", epmCallDesc=" + epmCallDesc + ", epmAccNumber=" + epmAccNumber
-				+ "]";
+				+ ", discrepancyReason=" + discrepancyReason + ", bankproof=" + bankproof + "]";
 	}
 
 }

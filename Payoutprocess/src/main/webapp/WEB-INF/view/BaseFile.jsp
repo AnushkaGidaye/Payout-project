@@ -66,24 +66,24 @@
 </head>
 <body>
 	<div class="container border" style="margin-top: -30px;">
-		<marquee width="100%" direction="left" height="40px" scrollamount="16">
-			<c:forEach var="marqueCount" items="${ marqueCount }">
-				<b> T-180 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }"
-					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
-					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
-					DISCREPANCY CASES = "${ marqueCount.getDiscrepancyCases() }" </b>
-				<!-- 				<br> -->
-				<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
-				<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
-				<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-				<!-- 				</b> -->
-				<!-- 				<br> -->
-				<%-- 				<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
-				<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
-				<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-				<!-- 				</b> -->
-			</c:forEach>
-		</marquee>
+		<!-- 		<marquee width="100%" direction="left" height="40px" scrollamount="16"> -->
+		<%-- 			<c:forEach var="marqueCount" items="${ marqueCount }"> --%>
+		<%-- 				<b> T-180 -- OK TO PROCESS ONE RS = "${ marqueCount.getOkToProcessOneRs() }" --%>
+		<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+		<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+		<%-- 					DISCREPANCY CASES = "${ marqueCount.getDiscrepancyCases() }" </b> --%>
+		<!-- 								<br> -->
+		<%-- 								<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+		<%-- 									PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+		<%-- 									"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+		<!-- 								</b> -->
+		<!-- 								<br> -->
+		<%-- 								<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+		<%-- 									PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+		<%-- 									"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+		<!-- 								</b> -->
+		<%-- 			</c:forEach> --%>
+		<!-- 		</marquee> -->
 		<nav class="navigation">
 			<ul class="menu">
 				<li>T - 180
@@ -154,7 +154,9 @@
 									class="upload" formmethod="post" value="Upload File"></b></td>
 						</tr>
 					</table>
-					<br>
+					<br> <b>Select Date : </b><input type="text"
+						class="datepicker1" name="dateT01" id="dateT01" autocomplete="off">
+
 					<button formaction="../basefileprocess/exeQuery" formmethod="post"
 						class="exebtn">Execute Files</button>
 				</form>
@@ -175,6 +177,7 @@
 							<option>180 Summary File</option>
 							<option>Base File Report</option>
 							<option>Sampling Productivity Report</option>
+							<option>Sampling Conso Report</option>
 						</select>
 					</div>
 					<br> <b>Start Date : </b><input type="text"

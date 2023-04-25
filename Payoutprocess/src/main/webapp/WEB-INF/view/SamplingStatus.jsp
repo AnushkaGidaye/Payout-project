@@ -134,17 +134,32 @@
 
 							</tr>
 							<tr>
-								<td scope="row" align="left"><b>PARTIAL OK</b></td>
+								<td scope="row" align="left"><b>PARTIAL OK DONE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getPartialOk() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/partialOKExport">Download</a></td>
 
 							</tr>
 							<tr>
-								<td scope="row" align="left"><b>NEED TO BE CHECK</b></td>
+								<td scope="row" align="left"><b>PARTIAL OK PENDING</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getPartialOkPending() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/partialOKPending">Download</a></td>
+
+							</tr>
+							<tr>
+								<td scope="row" align="left"><b>NEED TO BE CHECK DONE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheck() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/needToBeCheck">Download</a></td>
+
+							</tr>
+							<tr>
+								<td scope="row" align="left"><b>NEED TO BE CHECK
+										PENDING</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheckPending() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/needToBeCheckPending">Download</a></td>
 
 							</tr>
 							<tr>
@@ -166,6 +181,13 @@
 								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
+
+							</tr>
+							<tr>
+								<td scope="row" align="left"><b>CONSO COUNT</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getConsoCount() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/ConsoReport">Download</a></td>
 
 							</tr>
 

@@ -59,9 +59,6 @@ public class BasicD_Upload implements UploadProcessor {
 				String policystatus = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
 				String applicationno = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 
-				//custfullname.replace(" ","").toLowerCase();
-				//custfullname.replace("MRS.", "").replace("MRS ", "")
-				
 				uplfilesservice.insertbasicd_file(contractno, customerclientno, custfullname, policystatus,
 						applicationno, paramList);
 

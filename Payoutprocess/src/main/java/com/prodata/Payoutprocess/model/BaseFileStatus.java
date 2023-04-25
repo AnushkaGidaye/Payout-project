@@ -7,7 +7,7 @@ public class BaseFileStatus {
 			totalPartialOk_T04, totalNeedToBeCheck_T04, totalCount_T01, totalPartialOk_T01, totalNeedToBeCheck_T01;
 	String userName, partialOkDone, needToBeCheckDone, total;
 	String okToProcess, partialOk, needToBeCheck, oneRsNotFound, discrepancyCases, okToProcessOneRs, checkingDone,
-			noMandate;
+			noMandate, consoCount, partialOkPending, needToBeCheckPending;
 
 	public BaseFileStatus() {
 
@@ -47,6 +47,30 @@ public class BaseFileStatus {
 		this.partialOk = partialOk;
 		this.needToBeCheck = needToBeCheck;
 		this.oneRsNotFound = oneRsNotFound;
+	}
+
+	public String getConsoCount() {
+		return consoCount;
+	}
+
+	public void setConsoCount(String consoCount) {
+		this.consoCount = consoCount;
+	}
+
+	public String getPartialOkPending() {
+		return partialOkPending;
+	}
+
+	public void setPartialOkPending(String partialOkPending) {
+		this.partialOkPending = partialOkPending;
+	}
+
+	public String getNeedToBeCheckPending() {
+		return needToBeCheckPending;
+	}
+
+	public void setNeedToBeCheckPending(String needToBeCheckPending) {
+		this.needToBeCheckPending = needToBeCheckPending;
 	}
 
 	public String getOkToProcessOneRs() {
@@ -309,7 +333,10 @@ public class BaseFileStatus {
 				+ totalPartialOk_T01 + ", totalNeedToBeCheck_T01=" + totalNeedToBeCheck_T01 + ", userName=" + userName
 				+ ", partialOkDone=" + partialOkDone + ", needToBeCheckDone=" + needToBeCheckDone + ", total=" + total
 				+ ", okToProcess=" + okToProcess + ", partialOk=" + partialOk + ", needToBeCheck=" + needToBeCheck
-				+ ", oneRsNotFound=" + oneRsNotFound + "]";
+				+ ", oneRsNotFound=" + oneRsNotFound + ", discrepancyCases=" + discrepancyCases + ", okToProcessOneRs="
+				+ okToProcessOneRs + ", checkingDone=" + checkingDone + ", noMandate=" + noMandate + ", consoCount="
+				+ consoCount + ", partialOkPending=" + partialOkPending + ", needToBeCheckPending="
+				+ needToBeCheckPending + "]";
 	}
 
 }

@@ -217,7 +217,7 @@ public class PaymentCreation_FC24_Export implements ExportProcessor {
 		}
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[sru_masterfile] set CurrentStatus='PAYMENT CREATION POOL' , remarks='Payment Creation Pending' where CurrentStatus='OK TO PROCESS' and Hold_flag is NULL");
+				"update [payout].[dbo].[sru_masterfile] set CurrentStatus='PAYMENT CREATION POOL' , remarks='Assigne To SRU' where CurrentStatus='OK TO PROCESS' and Hold_flag is NULL");
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
