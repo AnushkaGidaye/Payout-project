@@ -257,7 +257,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -279,7 +279,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -300,7 +300,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -311,7 +311,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> partialOkStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'N'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'N'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -321,7 +321,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -332,7 +332,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> needToBeCheckStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'N'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'N'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -342,7 +342,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -353,7 +353,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] = 'Mandate Acc' and flag != 'D'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -363,7 +363,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -384,7 +384,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -405,7 +405,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -416,7 +416,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> CheckingOkCases() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark in ('Need To Be Check','Partial OK') and flag='N' and status='Process' and [accno remark] != 'No Mandate'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where remark in ('Need To Be Check','Partial OK') and flag='N' and status='Process' and [accno remark] != 'No Mandate'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -426,7 +426,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -447,7 +447,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -458,7 +458,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate) {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -468,7 +468,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -489,7 +489,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -510,7 +510,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -521,7 +521,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> SamplingConsoReport() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -531,7 +531,95 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13));
+							rs.getString(13), rs.getString(14));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T04_finalRemarks,T04_assignto,T04_ProcessDate from [payout].[dbo].[payoutfile] where T04_Flag='N' and namediscripancy = 'Name matched' and T04_finalRemarks='OK TO PROCESS' and convert(date,T04_ProcessDate,105) between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T04_discripancyreason,T04_assignto,T04_ProcessDate from [payout].[dbo].[payoutfile] where T04_Flag='N' and status='Discrepancy' and namediscripancy = 'Discripancy Case' and convert(date,T04_ProcessDate,105) between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate) {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where T01_Flag='N' and namediscripancy = 'Name matched' and T04_finalRemarks='OK TO PROCESS' and convert(date,T04_ProcessDate,105) between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportDiscrepancyCase(String startdate, String enddate) {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where T01_Flag='N' and status='Discrepancy' and namediscripancy = 'Discripancy Case' and convert(date,T04_ProcessDate,105) between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14));
 					studentList.add(student);
 				}
 				return studentList;

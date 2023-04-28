@@ -42,6 +42,8 @@ public interface BaseFileExportRepo {
 
 	List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate);
 
+	// =================================================================================================================================
+
 	List<Export_SamplingFile> okToProcessStatusFile();
 
 	List<Export_SamplingFile> CheckingOkCases();
@@ -63,4 +65,14 @@ public interface BaseFileExportRepo {
 	List<Export_SamplingFile> discrepancyCaseStatusFile();
 
 	List<Export_SamplingFile> SamplingConsoReport();
+
+	// =================================================================================================================================
+
+	List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate);
+
+	List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate);
+
+	List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate);
+
+	List<Export_SamplingFile> co_Initiated_EpmExportDiscrepancyCase(String startdate, String enddate);
 }

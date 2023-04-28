@@ -41,8 +41,9 @@
 			<div align="center" style="margin: 12px;">
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
-				<button type="submit" class="reset resetdata" name="search"
+				<button type="submit" class="search searchData" name="search"
 					id="searchT01">Search</button>
+				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button>
 			</div>
 			<form action="/Payoutprocess/baseFileT_04/save" method="post">
 
@@ -476,8 +477,11 @@
 
 
 				<div align="center">
-					<button type="submit" class="save" id="save" name="submit"
+
+
+					<button type="submit" class="save savedata" id="save" name="submit"
 						value="Save and Next">Save and Next</button>
+
 
 					<button type="submit" class="back backdata" id="back" name="back"
 						formaction="../baseFileT_01/Back">Back</button>

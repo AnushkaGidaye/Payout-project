@@ -3,7 +3,7 @@ package com.prodata.Payoutprocess.model;
 public class Export_SamplingFile {
 
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, micrCode, bankName, branchName, custFullName,
-			clientNumber, finalRemarks, processByName, processByDate;
+			clientNumber, finalRemarks, processByName, processByDate, remarks;
 
 	public Export_SamplingFile() {
 
@@ -11,7 +11,7 @@ public class Export_SamplingFile {
 
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String micrCode, String bankName, String branchName, String custFullName,
-			String clientNumber, String finalRemarks, String processByName, String processByDate) {
+			String clientNumber, String finalRemarks, String processByName, String processByDate, String remarks) {
 		super();
 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
@@ -26,6 +26,15 @@ public class Export_SamplingFile {
 		this.finalRemarks = finalRemarks;
 		this.processByName = processByName;
 		this.processByDate = processByDate;
+		this.remarks = remarks;
+	}
+
+	public String getRemarks() {
+		return remarks;
+	}
+
+	public void setRemarks(String remarks) {
+		this.remarks = remarks;
 	}
 
 	public String getContractNo() {
@@ -138,7 +147,7 @@ public class Export_SamplingFile {
 				+ paymentMode + ", bankAccNo=" + bankAccNo + ", ifscCode=" + ifscCode + ", micrCode=" + micrCode
 				+ ", bankName=" + bankName + ", branchName=" + branchName + ", custFullName=" + custFullName
 				+ ", clientNumber=" + clientNumber + ", finalRemarks=" + finalRemarks + ", processByName="
-				+ processByName + ", processByDate=" + processByDate + "]";
+				+ processByName + ", processByDate=" + processByDate + ", remarks=" + remarks + "]";
 	}
 
 }

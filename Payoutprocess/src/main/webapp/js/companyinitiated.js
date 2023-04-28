@@ -520,7 +520,7 @@ $(document).ready(function() {
 										
 											}
 												
-												if  ($("#bankproof").val() == 'select' && $("#status").val() != 'partialOk') {
+												if  ($("#bankproof").val() == 'select' && $("#status").val() != 'partialOk' && $("#newadddiscr").val() != 'Discripancy Case') {
 													
 													$.confirm({
 														title: 'Error!',

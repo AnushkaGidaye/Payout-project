@@ -59,7 +59,7 @@ public class Annuity_UploadController {
 
 			fileProcessor = context.getBean(BasicD_Upload.class);
 
-		} else if ("Epm File".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Epm File-180".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(EpmFile_180_Upload.class);
 
@@ -114,6 +114,6 @@ public class Annuity_UploadController {
 		}
 		List<String> uploadList = annuityRepo.fetchFileName();
 		model.addAttribute("uploadList", uploadList);
-		return "BaseFile";
+		return "Annuity";
 	}
 }

@@ -59,11 +59,11 @@ public class AnnuityServicesImpl implements AnnuityServices {
 		jdbcTemplate.update(
 				"update a set a.oneRsName=b.bankbenname,a.OneRsAccNo=b.accountno,a.OneRsIfscCode=b.ifsccode,a.BankStatus=b.bankstatus,a.BankRemark=b.bankremarks  from [payout].[dbo].[Annity_File] a,[payout].[dbo].[onersconso] b where a.bankAccNo=b.accountno and a.[accno remark] != 'No Mandate'");
 		jdbcTemplate.update(
-				"update a set a.ifsc_code = b.ifscCode from [payout].[dbo].[Annity_File] a,[payout].[dbo].[NM_Code_List] b where a.bankAccNo=b.NM_Code and a.[accno remark] != 'No Mandate'");
+				"update a set a.ifsc_code = b.ifscCode from [payout].[dbo].[Annity_File] a,[payout].[dbo].[NM_Code_List] b where a.nmCode=b.NM_Code and a.[accno remark] != 'No Mandate'");
 		jdbcTemplate.update(
 				"update a set a.nmcode = b.NM_Code from [payout].[dbo].[Annity_File] a,[payout].[dbo].[NM_Code_List] b where a.ifsc_code=b.ifscCode and a.[accno remark] != 'No Mandate'");
 		jdbcTemplate.update(
-				"update a set a.ifsc_code = b.[Ifsc Code],a.Bank_Name=b.[Bank Name],a.Branch_Name=b.[branch name],a.MICR_Code=b.[Micr Code] from [payout].[dbo].[Annity_File] a,[payout].[dbo].[BankCredentials] b where a.bankAccNo=b.[Nm Code] and a.[accno remark] != 'No Mandate'");
+				"update a set a.ifsc_code = b.[Ifsc Code],a.Bank_Name=b.[Bank Name],a.Branch_Name=b.[branch name],a.MICR_Code=b.[Micr Code] from [payout].[dbo].[Annity_File] a,[payout].[dbo].[BankCredentials] b where a.nmCode=b.[Nm Code] and a.[accno remark] != 'No Mandate'");
 		jdbcTemplate.update(
 				"update a set a.mergeifsc=b.newifsc,a.nmcode=b.newnmcode,a.Bank_Name=b.bankname,a.Branch_Name=b.branchname from [payout].[dbo].[Annity_File] a,[payout].[dbo].[mergeifsc_nm_bankname] b where a.ifsc_code=b.[oldifsc] and [accno remark]!='No Mandate'");
 		jdbcTemplate.update(

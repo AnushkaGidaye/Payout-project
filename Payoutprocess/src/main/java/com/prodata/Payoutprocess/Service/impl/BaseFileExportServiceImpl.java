@@ -533,4 +533,24 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.SamplingConsoReport();
 	}
 
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportOKCase(startdate,enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportDiscrepancyCase(startdate,enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportOkCase(startdate,enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportDiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportDiscrepancyCase(startdate,enddate);
+	}
+
 }

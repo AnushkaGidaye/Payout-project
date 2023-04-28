@@ -6,7 +6,7 @@ public class BaseFile {
 			remarks, applicationno, accountnumber, Vaccountnumber, micrcode, mergeifsc, bankname, nmcode, branchname,
 			onersaccno, onersifsc, reason, discripancytag, adddiscr, remarkby, remarkdate, bankStatus, bankRemarks,
 			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username,
-			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof;
+			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof, finalRemarks;
 
 	public BaseFile() {
 
@@ -59,6 +59,14 @@ public class BaseFile {
 		this.epmRecevDate = epmRecevDate;
 		this.epmCallDesc = epmCallDesc;
 		this.epmAccNumber = epmAccNumber;
+	}
+
+	public String getFinalRemarks() {
+		return finalRemarks;
+	}
+
+	public void setFinalRemarks(String finalRemarks) {
+		this.finalRemarks = finalRemarks;
 	}
 
 	public String getBankproof() {
@@ -403,7 +411,8 @@ public class BaseFile {
 				+ ", checkName=" + checkName + ", deuDate=" + deuDate + ", type=" + type + ", mainPaymentMode="
 				+ mainPaymentMode + ", srcebus=" + srcebus + ", deathDate=" + deathDate + ", Username=" + Username
 				+ ", epmRecevDate=" + epmRecevDate + ", epmCallDesc=" + epmCallDesc + ", epmAccNumber=" + epmAccNumber
-				+ ", discrepancyReason=" + discrepancyReason + ", bankproof=" + bankproof + "]";
+				+ ", discrepancyReason=" + discrepancyReason + ", bankproof=" + bankproof + ", finalRemarks="
+				+ finalRemarks + "]";
 	}
 
 }

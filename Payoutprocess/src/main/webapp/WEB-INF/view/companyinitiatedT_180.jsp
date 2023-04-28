@@ -545,6 +545,12 @@
 											onDrop="return false"></td>
 									</tr>
 
+<!-- 									<tr> -->
+<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+<!-- 											name="finalRemarks" autocomplete="off" onDrag="return false" -->
+<%-- 											value="${getData.getFinalRemarks() }" onDrop="return false"></td> --%>
+<!-- 									</tr> -->
+
 								</table>
 							</div>
 						</div>

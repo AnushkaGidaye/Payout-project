@@ -164,6 +164,8 @@ public class BaseFile_T04Controller {
 		try {
 
 			if ("partialOk".equalsIgnoreCase(status)) {
+				
+				System.out.println("in ");
 
 				basefileservices.insertpartialok(coinitiated, policyno);
 

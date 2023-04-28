@@ -178,7 +178,7 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			baseFileServices.exequerypayout();
+			baseFileServices.exequerypayout(DateT01);
 
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
