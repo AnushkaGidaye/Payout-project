@@ -113,7 +113,8 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 		headerCell13.setCellValue("Sampling Date");
 		headerCell13.setCellStyle(style1);
 
-		List<Export_SamplingFile> transactionList = companyinitiateexportservice.co_InitiatedExportOKCase(startdate,enddate);
+		List<Export_SamplingFile> transactionList = companyinitiateexportservice.co_InitiatedExportOKCase(startdate,
+				enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -136,7 +137,7 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -233,7 +234,7 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 		headerCell26.setCellStyle(style11);
 
 		List<Export_SamplingFile> transactionList1 = companyinitiateexportservice
-				.co_InitiatedExportDiscrepancyCase(startdate,enddate);
+				.co_InitiatedExportDiscrepancyCase(startdate, enddate);
 		for (int row = 1; row <= transactionList1.size(); row++) {
 			XSSFRow empDataRow = sheet1.createRow(row);
 
@@ -256,7 +257,7 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 			paymentMode.setCellValue(transactionList1.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList1.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList1.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList1.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList1.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList1.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList1.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());

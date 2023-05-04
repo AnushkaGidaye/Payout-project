@@ -48,7 +48,7 @@
 					id="searchpolicyNo">
 				<button type="submit" class="search searchData" name="search"
 					id="searchT04">Search</button>
-				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button>
+				<button disabled class="User userCount" style="float: right;">${ countOfUser1 }</button>
 			</div>
 
 			<form action="/Payoutprocess/baseFileT_04/save" method="post">

@@ -66,6 +66,8 @@ public interface BaseFileExportService {
 
 	List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate);
 
+	List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate);
+
 	List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate);
 
 	List<Export_SamplingFile> co_Initiated_EpmExportDiscrepancyCase(String startdate, String enddate);

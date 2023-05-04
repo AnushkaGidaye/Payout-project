@@ -49,6 +49,7 @@ public class BaseFile_T04Controller {
 					String.class);
 
 			BaseFile getData = null;
+
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
@@ -59,11 +60,13 @@ public class BaseFile_T04Controller {
 
 			basefileservices.updateUserPartial(empId);
 			getData = basefileservices.getappDetailsPartial(u.getEmpid());
+
 			List<String> displaydata = baseFileServices.discripancytag();
 
 			m.addAttribute("getData", getData);
-			m.addAttribute("countOfUser", countOfuser);
+			m.addAttribute("countOfUser1", countOfuser);
 			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
 			m.addAttribute("currentdate", currentdate);
 			s.setAttribute("status", status);
 			m.addAttribute("status", status);
@@ -104,8 +107,9 @@ public class BaseFile_T04Controller {
 			List<String> displaydata = baseFileServices.discripancytag();
 
 			m.addAttribute("getData", getData);
-			m.addAttribute("countOfUser", countOfuser);
+			m.addAttribute("countOfUser1", countOfuser);
 			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
 			m.addAttribute("currentdate", currentdate);
 			s.setAttribute("status", status);
 			m.addAttribute("status", status);
@@ -164,8 +168,6 @@ public class BaseFile_T04Controller {
 		try {
 
 			if ("partialOk".equalsIgnoreCase(status)) {
-				
-				System.out.println("in ");
 
 				basefileservices.insertpartialok(coinitiated, policyno);
 

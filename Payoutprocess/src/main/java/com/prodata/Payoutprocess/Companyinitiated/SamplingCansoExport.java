@@ -142,7 +142,7 @@ public class SamplingCansoExport implements ExportProcessor {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());

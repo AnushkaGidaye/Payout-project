@@ -23,8 +23,6 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	@Override
 	public boolean exequerypayout(String DateT01) {
 
-		System.out.println("date  ========== " + DateT01);
-
 		String T_180Flag = jdbctemplate
 				.queryForObject("select flag from [COI_FileName] where fileName = 'Epm File-180'", String.class);
 		String T_04Flag = jdbctemplate.queryForObject("select flag from [COI_FileName] where fileName = 'Epm File-04'",
@@ -154,6 +152,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 		} else if (T_04Flag.equals("N")) {
 
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set maturitydate = FORMAT(cast(maturitydate as date),'dd-MM-yyyy') where type is null");
 			jdbctemplate.update(
 					"update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[basic_d] b where a.contractno=b.contractno");
 
@@ -175,17 +175,17 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			jdbctemplate.update(
-					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
-			jdbctemplate.update(
-					"update a set a.mandaterefno = b.mandateref from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandaterefno is null");
-			jdbctemplate.update(
-					"update a set a.effectivedate = b.effdate from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.effectivedate is null");
-			jdbctemplate.update(
-					"update a set a.bankacc = b.bankkey from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankacc is null");
-			jdbctemplate.update(
-					"update a set a.bankaccno = b.bankacckey from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankaccno is null");
-			jdbctemplate.update(
-					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandatestatus is null");
+					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno");
+//			jdbctemplate.update(
+//					"update a set a.mandaterefno = b.mandateref from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum");
+//			jdbctemplate.update(
+//					"update a set a.effectivedate = b.effdate from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum");
+//			jdbctemplate.update(
+//					"update a set a.bankacc = b.bankkey from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum");
+//			jdbctemplate.update(
+//					"update a set a.bankaccno = b.bankacckey from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum");
+//			jdbctemplate.update(
+//					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum");
 
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'True' where epmac=bankaccno");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=bankaccno");
@@ -204,8 +204,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.ifsccode = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[payoutfile] a,[payout].[dbo].[BankCredentials] b where a.bankacc=b.[Nm Code]");
 			jdbctemplate.update(
 					"update a set a.newifsc = b.newifsc,a.mergeifsc=b.newifsc,a.nmcode=b.newnmcode,a.bankname=b.bankname,a.branchname=b.branchname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[mergeifsc_nm_bankname] b where a.ifsccode=b.[oldifsc]");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set ifsccode = newifsc  where newifsc is not null and T04_Flag='Y'");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set ifsccode = newifsc  where newifsc is not null");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -221,7 +220,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.assigneename = b.custfullname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[glregqueryR3] b where a.assigneeid=b.clientnumber");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'One Rs Not Found' where onersname is NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] SET custname = custfullname , onersname = rs1name where custname is NULL and onersname is NULL");
 			jdbctemplate.update(
@@ -259,20 +259,20 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set custfullname = trusteename where trusteename is not null");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set deathdate='-' where deathdate='99999999'");
 
-			jdbctemplate
-					.update("update [payout].[dbo].payoutfile set len_AccNo = LEN(bankaccno) where len_AccNo is NULL");
-			jdbctemplate.update(
-					"update [payout].[dbo].payoutfile set len_IfscCode = LEN(ifsccode) where len_IfscCode is NULL");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is Wrong',T04_Flag='D' where len_IfscCode <> '11'");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Account Number Less Than Five Digit',T04_Flag='D' where len_AccNo <= '5'");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is NUll',T04_Flag='D' where ifsccode is null");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number',T04_Flag='D' where ifsccode like 'ICIC%' and len_AccNo <> '12'");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',T04_Flag='D' where ifsccode like 'PMC%'");
+//			jdbctemplate
+//					.update("update [payout].[dbo].payoutfile set len_AccNo = LEN(bankaccno) where len_AccNo is NULL");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].payoutfile set len_IfscCode = LEN(ifsccode) where len_IfscCode is NULL");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is Wrong',T04_Flag='D' where len_IfscCode <> '11'");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Account Number Less Than Five Digit',T04_Flag='D' where len_AccNo <= '5'");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is NUll',T04_Flag='D' where ifsccode is null");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number',T04_Flag='D' where ifsccode like 'ICIC%' and len_AccNo <> '12'");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',T04_Flag='D' where ifsccode like 'PMC%'");
 
 		} else if (T_01Flag.equals("N")) {
 

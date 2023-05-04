@@ -9,7 +9,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.BaseFile;
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.repo.ValidationRepo;
