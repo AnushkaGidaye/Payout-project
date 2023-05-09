@@ -169,9 +169,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set bankaccno = replace(bankaccno,' ', '') where bankaccno is NOT NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set bankaccno = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace([bankaccno], '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where bankaccno is NOT NULL");
+			
+			//
 			jdbctemplate.update(
 					"update a set a.T04_Remarks='Ok To Process' , T04_flag = 'N' , T04_assignto='System Done' , [current_Status] = 'REONE DONE' , T04_finalRemarks='OK TO PROCESS ONE RS' FROM [payout].[dbo].[payoutfile] a,[payout].[dbo].[payoutfile] b  where a.epmac = b.bankaccno and a.epmac = a.bankaccno and a.bankaccno = b.bankaccno and a.T04_Flag='Y'");
-
+            //
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			jdbctemplate.update(
@@ -220,8 +222,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.assigneename = b.custfullname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[glregqueryR3] b where a.assigneeid=b.clientnumber");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'One Rs Not Found' where onersname is NULL");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'One Rs Not Found' where onersname is NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] SET custname = custfullname , onersname = rs1name where custname is NULL and onersname is NULL");
 			jdbctemplate.update(
