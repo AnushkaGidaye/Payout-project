@@ -165,19 +165,33 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set bankaccno = replace(bankaccno,' ', '') where bankaccno is NOT NULL");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set bankaccno = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace([bankaccno], '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where bankaccno is NOT NULL");
-			
+
 			//
-			jdbctemplate.update(
-					"update a set a.T04_Remarks='Ok To Process' , T04_flag = 'N' , T04_assignto='System Done' , [current_Status] = 'REONE DONE' , T04_finalRemarks='OK TO PROCESS ONE RS' FROM [payout].[dbo].[payoutfile] a,[payout].[dbo].[payoutfile] b  where a.epmac = b.bankaccno and a.epmac = a.bankaccno and a.bankaccno = b.bankaccno and a.T04_Flag='Y'");
-            //
+			// jdbctemplate.update("update a set a.T04_Remarks='Ok To Process' , T04_flag =
+			// 'N' , T04_assignto='System Done' , [current_Status] = 'REONE DONE' ,
+			// T04_finalRemarks='OK TO PROCESS ONE RS' FROM [payout].[dbo].[payoutfile]
+			// a,[payout].[dbo].[payoutfile] b where a.epmac = b.bankaccno and a.epmac =
+			// a.bankaccno and a.bankaccno = b.bankaccno and a.T04_Flag='Y'");
+			//
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+			// jdbctemplate.update("update a set
+			// a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.bankaccno,a.mandatestatus=b.mandatestatus
+			// from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b
+			// where a.contractno=b.contractno");
+
 			jdbctemplate.update(
-					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno");
+					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.T04_AccNo=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set T04_AccNo = replace(T04_AccNo,' ', '') where T04_AccNo is NOT NULL");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set T04_AccNo = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace([T04_AccNo], '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where T04_AccNo is NOT NULL");
+
+			jdbctemplate.update(
+					"update payoutfile set T04_Remarks='Ok To Process' , T04_flag = 'N' , T04_assignto='System Done' , [current_Status] = 'REONE DONE' ,T04_finalRemarks='OK TO PROCESS ONE RS' where bankaccno=T04_AccNo and (finalRemark='Ok To Process' or finalRemark='OK TO PROCESS ONE RS') and maturitydate='"
+							+ DateT01 + "'");
+
 //			jdbctemplate.update(
 //					"update a set a.mandaterefno = b.mandateref from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum");
 //			jdbctemplate.update(
@@ -189,15 +203,15 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //			jdbctemplate.update(
 //					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum");
 
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'True' where epmac=bankaccno");
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=bankaccno");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'True' where epmac=T04_AccNo");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=T04_AccNo");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set [accno remark] = 'Epm Acc' where truefasle = 'True'");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			jdbctemplate.update(
-					"update a set a.rs1name=b.bankbenname,a.bank_remark=b.bankremarks,a.[bank_status]=b.bankstatus,a.onersifsc=b.ifsccode,a.onersaccno=b.accountno from [payout].[dbo].[payoutfile] a,[payout].[dbo].[onersconso] b where a.[bankaccno]=b.accountno");
+					"update a set a.rs1name=b.bankbenname,a.bank_remark=b.bankremarks,a.[bank_status]=b.bankstatus,a.onersifsc=b.ifsccode,a.onersaccno=b.accountno from [payout].[dbo].[payoutfile] a,[payout].[dbo].[onersconso] b where a.T04_AccNo=b.accountno");
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.ifscCode from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.bankacc=b.NM_Code");
 			jdbctemplate.update(
@@ -222,8 +236,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.assigneename = b.custfullname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[glregqueryR3] b where a.assigneeid=b.clientnumber");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-//			jdbctemplate.update(
-//					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'One Rs Not Found' where onersname is NULL");
+
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] SET custname = custfullname , onersname = rs1name where custname is NULL and onersname is NULL");
 			jdbctemplate.update(
@@ -241,13 +254,16 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'Ok To Process' , [current_Status] = 'REONE DONE'  , T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_Flag='N' , T04_assignto = 'System Done' where custname = onersname and maturitydate='"
+					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'One Rs Not Found' where onersname is NULL and maturitydate = '"
 							+ DateT01 + "'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING' ,T04_Flag='Y' where onersname = 'NA' and maturitydate='"
+					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'Ok To Process' , [current_Status] = 'REONE DONE'  , T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_Flag='N' , T04_assignto = 'System Done' where custname = onersname and T04_Remarks is null and maturitydate='"
 							+ DateT01 + "'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING',T04_Flag='Y'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL and maturitydate='"
+					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING' ,T04_Flag='Y' where onersname = 'NA' and T04_Remarks is null and maturitydate='"
+							+ DateT01 + "'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING',T04_Flag='Y'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL and T04_Remarks is null and maturitydate='"
 							+ DateT01 + "'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set T04_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING',T04_Flag = 'Y' where T04_Remarks is NULL and maturitydate='"
