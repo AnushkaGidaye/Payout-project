@@ -15,6 +15,7 @@
 <title>Login Page</title>
 </head>
 <body>
+<c:set var="user" scope="session" value="${ user}"/>
 	<div class="container">
 		<div class="forms-container">
 			<div class="signin-signup">

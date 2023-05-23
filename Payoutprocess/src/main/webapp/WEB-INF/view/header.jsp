@@ -575,7 +575,7 @@
 
 
 
-												
+
 
 
 
@@ -708,6 +708,49 @@
 
 											</div>
 
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</li>
+
+
+						<li class="nav-item dropdown dropdown-mega position-static">
+							<a class="nav-link1 dropdown-toggle" href="#"
+							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
+								<b>Disbursal</b>
+						</a>
+							<div class="dropdown-menu shadow">
+								<div class="mega-content px-md-4">
+									<div class="border container-fluid">
+										<div class="row">
+
+											<div class="col-sm-4 col-md-4">
+
+												<a class="custom"
+													href="../Exfileupload/uplexcepfile"
+													data-bs-auto-close="outside">Exception</a>
+
+											</div>
+
+
+											<div class="col-sm-4 col-md-4">
+
+												<a class="custom"
+													href="../reOneAuthentication/RsOneAuthentication"
+													data-bs-auto-close="outside">Hold</a>
+
+											</div>
+
+
+											<div class="col-sm-4 col-md-4">
+
+												<a class="custom"
+													href="../reOneAuthentication/RsOneAuthentication"
+													data-bs-auto-close="outside">Web Refund</a>
+
+											</div>
 
 										</div>
 									</div>
