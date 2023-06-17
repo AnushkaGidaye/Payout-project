@@ -279,7 +279,7 @@ public class ExceptionEleCpdCordysExport  implements ExcepExport{
 	
 	
 		
-		List<ExceptionELECPDCordys> transactionList = exceptionRepo.ExceptionELECPDCordysfile(startdate, enddate,vendname,splname);
+		List<ExceptionELECPDCordys> transactionList = exceptionRepo.ExceptionELECPDCordysfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

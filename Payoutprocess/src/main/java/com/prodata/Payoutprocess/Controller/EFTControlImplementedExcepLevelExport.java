@@ -133,7 +133,7 @@ public class EFTControlImplementedExcepLevelExport implements ExcepExport {
 
 		
 
-		List<EFTControlImplementedExcepLevelModel> transactionList = exceptionRepo.EFTcontrolimplementedExcepLevelfile(startdate, enddate,vendname,splname);
+		List<EFTControlImplementedExcepLevelModel> transactionList = exceptionRepo.EFTcontrolimplementedExcepLevelfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

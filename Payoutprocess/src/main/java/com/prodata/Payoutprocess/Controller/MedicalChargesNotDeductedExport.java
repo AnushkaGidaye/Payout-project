@@ -127,7 +127,7 @@ public class MedicalChargesNotDeductedExport  implements ExcepExport {
 
 	
 
-		List<MedicalChargesNotDeductedModel> transactionList = exceptionRepo.MedicalChargesNotDeductedfile(startdate, enddate,vendname,splname);
+		List<MedicalChargesNotDeductedModel> transactionList = exceptionRepo.MedicalChargesNotDeductedfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

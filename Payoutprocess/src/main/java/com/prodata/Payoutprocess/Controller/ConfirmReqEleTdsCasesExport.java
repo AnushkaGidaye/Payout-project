@@ -133,7 +133,7 @@ public class ConfirmReqEleTdsCasesExport implements ExcepExport {
 		headerCell14.setCellValue("VENDOR");
 		headerCell14.setCellStyle(style);
 
-		List<ConfirmReqEleTdsCasesModel> transactionList = exceptionRepo.ConfirmReqEleTdsCasesfile(startdate, enddate,vendname,splname);
+		List<ConfirmReqEleTdsCasesModel> transactionList = exceptionRepo.ConfirmReqEleTdsCasesfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

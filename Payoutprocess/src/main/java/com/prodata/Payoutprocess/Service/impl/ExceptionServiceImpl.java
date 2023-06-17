@@ -223,7 +223,7 @@ public class ExceptionServiceImpl {
 
 						exceptionRepo.uplMedicalTriggerCases(string);
 						int count = jdbcTemplate.queryForObject(
-								"select count(*) from  [payout].[dbo].[Medical_Trigger]", Integer.class);
+								"select count(*) from  [payout].[dbo].[Medical_Trigger_Cases]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "Uploaded"));
 							file.renameTo(fileRename);
@@ -511,7 +511,6 @@ public class ExceptionServiceImpl {
 			if (string.contains("Exception Discrepancy Report PRODATA") && string.contains(today)) { // file name thevycha jo file
 																					// manager
 
-				jdbcTemplate.update("truncate table [payout].[dbo].[Exception_Discrepancy_Report_PRODATA]");
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
@@ -555,7 +554,7 @@ public class ExceptionServiceImpl {
 			if (string.contains("Exception Mail Action File") && string.contains(today)) { // file name thevycha jo file
 																					// manager
 
-				jdbcTemplate.update("truncate table [payout].[dbo].[Exception_Mail_Action_File]");
+			//	jdbcTemplate.update("truncate table [payout].[dbo].[Exception_Mail_Action_File]");
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
@@ -599,12 +598,12 @@ public class ExceptionServiceImpl {
 			if (string.contains("Mail Request Reversal PRN File") && string.contains(today)) { // file name thevycha jo file
 																					// manager
 
-				jdbcTemplate.update("truncate table [payout].[dbo].[Mail_Request_Reversal_PRN]");
+		//		jdbcTemplate.update("truncate table [payout].[dbo].[Mail_Request_Reversal_PRN]");
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
 
-						exceptionRepo.uploadMailRequestReversalPRNFile(string, username);
+						exceptionRepo.uploadMailRequestReversalPRNFile(string, string);
 						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
 								"select count(*) from [payout].[dbo].[Mail_Request_Reversal_PRN]", Integer.class);
 						if (count > 0) {
@@ -628,9 +627,223 @@ public class ExceptionServiceImpl {
 		return str;
 	}
 	
+    
+	public String UploadTotElectronic() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = formatter.format(date);
+
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/Assignee & MWPA input"); 
+
+		String[] n = directory.list();
+		File file = null;
+
+		String str = "";
+		for (String string : n) {
+			if (string.contains("TOT Electronic") && string.contains(today)) { 
+				
+			//	jdbcTemplate.update("truncate table [payout].[dbo].[tbl_TotElectronic]");
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+
+						exceptionRepo.uploadTOTElectronicFile(string);
+						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
+								"select count(*) from [payout].[dbo].[tbl_TotElectronic]", Integer.class);
+						if (count > 0) {
+							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
+							file.renameTo(fileRename);
+							str = "TOTElectronicsucess";
+						}
+
+					} catch (Exception e) {
+						e.printStackTrace();
+
+					}
+
+				}
+
+			} else if (string.contains("TOT Electronic") && string.contains("Uploaded")) {
+				System.out.println("Inside else if");
+				str = "wrong";
+			}
+		}
+		return str;
+	}
+
+	
+	public String UploadAssigneeBO() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = formatter.format(date);
+
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/Assignee & MWPA input"); 
+
+		String[] n = directory.list();
+		File file = null;
+
+		String str = "";
+		for (String string : n) {
+			if (string.contains("Assignee BO") && string.contains(today)) { 
+				
+				System.out.println("Assignee BO file");
+			//	jdbcTemplate.update("truncate table [payout].[dbo].[tbl_BoAssignee]");
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+
+						exceptionRepo.uploadAssigneeBoFile(string);
+						int count = jdbcTemplate.queryForObject( 
+								"select count(*) from [payout].[dbo].[tbl_BoAssignee]", Integer.class);
+						if (count > 0) {
+							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
+							file.renameTo(fileRename);
+							str = "AssigneeBOsucess";
+						}
+
+					} catch (Exception e) {
+						e.printStackTrace();
+
+					}
+
+				}
+
+			} else if (string.contains("Assignee BO") && string.contains("Uploaded")) {
+				System.out.println("Inside else if");
+				str = "wrong";
+			}
+		}
+		return str;
+	}
 
 
+	public String UploadFinopsPayoutClosureMIS() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = formatter.format(date);
 
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/Assignee & MWPA input"); 
 
+		String[] n = directory.list();
+		File file = null;
+
+		String str = "";
+		for (String string : n) {
+			if (string.contains("Finops Payout Closure MIS") && string.contains(today)) { 
+				
+			//	jdbcTemplate.update("truncate table [payout].[dbo].[tbl_FinopsPayoutClosureMIS] ");
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+
+						exceptionRepo.uploadFinopsPayoutClosureMISFile(string);
+						int count = jdbcTemplate.queryForObject( 
+								"select count(*) from [payout].[dbo].[tbl_FinopsPayoutClosureMIS] ", Integer.class);
+						if (count > 0) {
+							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
+							file.renameTo(fileRename);
+							str = "Finopssucess";
+						}
+
+					} catch (Exception e) {
+						e.printStackTrace();
+
+					}
+
+				}
+
+			} else if (string.contains("Finops Payout Closure MIS") && string.contains("Uploaded")) {
+				System.out.println("Inside else if");
+				str = "wrong";
+			}
+		}
+		return str;
+	}
+
+	public String UploadNeedToCheckDE() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = formatter.format(date);
+
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/Assignee & MWPA input"); 
+
+		String[] n = directory.list();
+		File file = null;
+
+		String str = "";
+		for (String string : n) {
+			if (string.contains("Need To Check DE") && string.contains(today)) { 
+				
+			//	jdbcTemplate.update("truncate table [payout].[dbo].[TBL_NeedCheckDE]");
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+
+						exceptionRepo.uploadNeedCheckDEFile(string);
+						int count = jdbcTemplate.queryForObject( 
+								"select count(*) from [payout].[dbo].[TBL_NeedCheckDE]", Integer.class);
+						if (count > 0) {
+							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
+							file.renameTo(fileRename);
+							str = "NeedToChecksucess";
+						}
+
+					} catch (Exception e) {
+						e.printStackTrace();
+
+					}
+
+				}
+
+			} else if (string.contains("Need To Check DE") && string.contains("Uploaded")) {
+				str = "wrong";
+			}
+		}
+		return str;
+	}
+	
+	
+	public String UploadCordysVendor() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = formatter.format(date);
+
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/Assignee & MWPA input"); 
+
+		String[] n = directory.list();
+		File file = null;
+
+		String str = "";
+		for (String string : n) {
+			if (string.contains("CordysVendor") && string.contains(today)) { 
+				
+			//	jdbcTemplate.update("truncate table [payout].[dbo].[CordysVendor]");
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+
+						exceptionRepo.uploadCordysVendorFile(string);
+						int count = jdbcTemplate.queryForObject( 
+								"select count(*) from [payout].[dbo].[CordysVendor]", Integer.class);
+						if (count > 0) {
+							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
+							file.renameTo(fileRename);
+							str = "CordysVendorsucess";
+						}
+
+					} catch (Exception e) {
+						e.printStackTrace();
+
+					}
+
+				}
+
+			} else if (string.contains("CordysVendor") && string.contains("Uploaded")) {
+				System.out.println("Inside else if");
+				str = "wrong";
+			}
+		}
+		return str;
+	}
 
 }

@@ -463,7 +463,7 @@ public class ELEExport implements ExcepExport {
 
 	
 		
-		List<ELEDataModel> transactionList = exceptionRepo.ELEDDatafile(startdate, enddate,vendname,splname);
+		List<ELEDataModel> transactionList = exceptionRepo.ELEDDatafile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

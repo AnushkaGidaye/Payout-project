@@ -2,9 +2,15 @@ package com.prodata.Payoutprocess.repo;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.AssigneeAttachedCPDELEIPRUModel;
 import com.prodata.Payoutprocess.model.AssigneeAttachedCPDELELoanModel;
+import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISBOAssigneeModel;
+import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISBOMWModel;
+import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISCncDataModel;
+import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISMainDataAssigneeeModel;
+import com.prodata.Payoutprocess.model.AssigneeMWPAMisTableModel;
 import com.prodata.Payoutprocess.model.BoModel;
 import com.prodata.Payoutprocess.model.CPDDataModel;
 import com.prodata.Payoutprocess.model.ConfiReqEmployerEmployeeModel;
@@ -18,7 +24,11 @@ import com.prodata.Payoutprocess.model.ExceptionClaimsProdataModel;
 import com.prodata.Payoutprocess.model.ExceptionDiscrepancyReporPDModel;
 import com.prodata.Payoutprocess.model.ExceptionELECPDCordys;
 import com.prodata.Payoutprocess.model.ExceptionELECPDModel;
+import com.prodata.Payoutprocess.model.ExceptionNeedToCheckLifeasiaModel;
+import com.prodata.Payoutprocess.model.MaindataMWPAModel;
 import com.prodata.Payoutprocess.model.MedicalChargesNotDeductedModel;
+import com.prodata.Payoutprocess.model.NeedCheckAssigneeModel;
+import com.prodata.Payoutprocess.model.NeedCheckDeMWPAModel;
 import com.prodata.Payoutprocess.model.ProcessConNpsExcepModel;
 import com.prodata.Payoutprocess.model.ServicingPoliciesMWPAModel;
 import com.prodata.Payoutprocess.model.SpoolModel;
@@ -26,8 +36,9 @@ import com.prodata.Payoutprocess.model.StampDutyNotDeductedModel;
 import com.prodata.Payoutprocess.model.UploadSingleExceptionBulkModel;
 import com.prodata.Payoutprocess.model.VendorModel;
 
-
+@Service
 public interface ExceptionRepo {
+	
 	List<String> exceptionFileName();
 	
 
@@ -59,11 +70,31 @@ public interface ExceptionRepo {
 	
 	boolean uploadMailRequestReversalPRNFile(String string,String username);
 	
+	boolean uploadTOTElectronicFile(String string);
+
+	boolean uploadAssigneeBoFile(String string);
+	 
+	boolean  uploadFinopsPayoutClosureMISFile(String string);
+	
+	boolean  uploadCordysVendorFile(String string);
+
+	boolean  uploadNeedCheckDEFile(String string);
+
 	boolean setlUsername(String uname);
 
+//	void exportfc24(String startdate, String enddate,String vendname, String splname);
+	int exportfc24();
 	
+	List<UploadSingleExceptionBulkModel> export(String startdate, String enddate, String vendname,String splname,int offset, int rownum);
+
+	List<UploadSingleExceptionBulkModel> UploadSingleExceptionBulkfile(String startdate, String enddate,String vendname,String splname);
+
+	
+	int exportcount();
 	
 	Boolean excuteQuery();
+	
+	Boolean excMwpaQuery();
 	
 	List<BoModel> Bofile(String startdate, String enddate,String vendname,String splname);
 
@@ -102,13 +133,30 @@ public interface ExceptionRepo {
 	
 	List<ExceptionDiscrepancyReporPDModel> ExceptionDiscrepancyReporPDfile(String startdate, String enddate,String vendname,String splname);
 	
-	List<UploadSingleExceptionBulkModel> UploadSingleExceptionBulkfile(String startdate, String enddate,String vendname,String splname);
 
 	List<ProcessConNpsExcepModel> ProcessConNpsExcepModelfile(String startdate, String enddate,String vendname,String splname);
 
 	List<ConfirmReqEleTdsCasesModel> ConfirmReqEleTdsCasesfile(String startdate, String enddate,String vendname,String splname);
 	 
 	
+	List<ExceptionNeedToCheckLifeasiaModel>NeedToCheckLifeasiafile(String startdate, String enddate,String vendname,String splname);
+
+	List<NeedCheckAssigneeModel>NeedCheckAssigneefile(String startdate, String enddate,String vendname,String splname);
+
+	List<NeedCheckDeMWPAModel>NeedCheckDeMWPAfile(String startdate, String enddate,String vendname,String splname);
+
+	List<AssigneeMWPACasesMISCncDataModel>AssigneeMWPACasesMISCncfile(String startdate, String enddate,String vendname,String splname);
+
+	List<AssigneeMWPACasesMISMainDataAssigneeeModel>AssigneeMWPACasesMISMainDataAssigneeefile(String startdate, String enddate,String vendname,String splname);
+
+	List<MaindataMWPAModel>AssigneeMWPACasesMISMaindataMWPAfile(String startdate, String enddate,String vendname,String splname);
+
+	List<AssigneeMWPACasesMISBOAssigneeModel>AssigneeMWPACasesMISBOAssigneefile(String startdate, String enddate,String vendname,String splname);
+
+	List<AssigneeMWPACasesMISBOMWModel>AssigneeMWPACasesMISBOMWfile(String startdate, String enddate,String vendname,String splname);
+
+	List<AssigneeMWPAMisTableModel>AssigneeMWPAMisTablefile(String startdate, String enddate,String vendname,String splname);
+
 	
 	List<SpoolModel> spoolonedata();
     

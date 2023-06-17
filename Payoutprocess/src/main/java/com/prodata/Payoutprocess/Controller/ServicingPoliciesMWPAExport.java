@@ -137,7 +137,7 @@ public class ServicingPoliciesMWPAExport implements ExcepExport{
 		headerCell14.setCellValue("VENDOR");
 		headerCell14.setCellStyle(style);
 
-		List<ServicingPoliciesMWPAModel> transactionList = exceptionRepo.ServicingPoliciesMWPAfile(startdate, enddate,vendname,splname);
+		List<ServicingPoliciesMWPAModel> transactionList = exceptionRepo.ServicingPoliciesMWPAfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

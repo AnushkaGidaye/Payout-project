@@ -135,7 +135,7 @@ public class ProcessConNpsExcepExport  implements ExcepExport{
 		headerCell14.setCellValue("Vendor");
 		headerCell14.setCellStyle(style);
 
-		List<ProcessConNpsExcepModel> transactionList = exceptionRepo.ProcessConNpsExcepModelfile(startdate, enddate,vendname,splname);
+		List<ProcessConNpsExcepModel> transactionList = exceptionRepo.ProcessConNpsExcepModelfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

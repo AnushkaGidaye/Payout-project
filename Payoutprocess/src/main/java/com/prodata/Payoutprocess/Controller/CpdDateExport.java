@@ -472,7 +472,7 @@ public class CpdDateExport implements ExcepExport {
 //		headerCell98.setCellStyle(style);
 //
 //		
-		List<CPDDataModel> transactionList = exceptionRepo.CPDDDatafile(startdate, enddate,vendname,splname);
+		List<CPDDataModel> transactionList = exceptionRepo.CPDDDatafile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

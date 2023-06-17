@@ -1,10 +1,12 @@
 package com.prodata.Payoutprocess.Controller;
 
+import java.io.File;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,12 +16,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Service.impl.ExceptionServiceImpl;
 import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.ExceptionAssigneeMWPARepo;
 import com.prodata.Payoutprocess.repo.ExceptionRepo;
 import com.prodata.Payoutprocess.repo.impl.ExceptionRepoImpl;
 
 @Controller
 @RequestMapping("/Exfileupload")
 public class ExceptionController {
+
+	@Autowired
+	ApplicationContext context;
 
 	@Autowired
 	JdbcTemplate jdbcTemplate;
@@ -29,7 +35,7 @@ public class ExceptionController {
 
 	@Autowired
 	ExceptionServiceImpl ExceptionService;
-	
+
 	@Autowired
 	ExceptionRepoImpl excption;
 
@@ -46,12 +52,21 @@ public class ExceptionController {
 
 	@GetMapping("/exceuteQuery")
 	public String exceuteQuery() {
+
 		exceptionRepo.excuteQuery();
 
 		return "Exception";
 
 	}
-	
+
+	@GetMapping("/exceuteMwpaQuery")
+	public String exceuteMwpaQuery() {
+
+		exceptionRepo.excMwpaQuery();
+
+		return "ExcepMWPAAssignee";
+
+	}
 
 	@GetMapping("/discrpancy")
 	public String discrpancy(Model m) {
@@ -64,12 +79,18 @@ public class ExceptionController {
 		return "Discrapancy";
 	}
 
+	@GetMapping("/MWPAAssignee")
+	public String MWPAAssignee(Model m) {
+		return "ExcepMWPAAssignee";
+	}
+
 	@GetMapping("/excepupload")
 	public String excepupload(@RequestParam("dropdownfiles") String dropdownfiles, Model m, HttpSession s) {
 
+		System.out.println("inn------------------------------");
+
 		List<String> FileNameList = exceptionRepo.exceptionFileName();
 		m.addAttribute("FileNameList", FileNameList);
-		
 
 		if ("DisbursalSpoolCases".equalsIgnoreCase(dropdownfiles)) { // database madhe jo name ahe file cha to samme
 																		// name
@@ -95,12 +116,25 @@ public class ExceptionController {
 			} else if (j == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
 			}
-
+//
+//		} else if ("BulkSingleExptProcessingPoolCases".equals(dropdownfiles)) {
+//
+//			System.out.println("inn+++++++++++++++++++++++++++++++++");
+//			// String k = "";
+//			String k = ExceptionService.uplBulkExptCasefile();  sucessBulkSingle
+//
+//			if (k == "sucessBulkSingle") {
+//				m.addAttribute("validationMessageass",
+//						"Bulk Single Expt Processing Pool Cases File Uploaded Sucessfully ...");
+//			} else if (k == "wrong") {
+//				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+//			}
 		} else if ("BulkSingleExptProcessingPoolCases".equals(dropdownfiles)) {
-			String k = "";
-			k = ExceptionService.uplBulkExptCasefile();
-			
-			
+
+			System.out.println("inn+++++++++++++++++++++++++++++++++");
+			// String k = "";
+			String k = ExceptionService.uplBulkExptCasefile();
+
 			if (k == "sucessBulkSingle") {
 				m.addAttribute("validationMessageass",
 						"Bulk Single Expt Processing Pool Cases File Uploaded Sucessfully ...");
@@ -136,6 +170,8 @@ public class ExceptionController {
 		else if ("Payout Collection Prompt".equals(dropdownfiles)) {
 			String q = "";
 			q = ExceptionService.uplPayoutCollectionPromptfile();
+
+			System.out.println("inn******************");
 
 			if (q == "sucessPayoutCollection") {
 				m.addAttribute("validationMessageass", "Payout Collection Prompt File Uploaded Sucessfully ...");
@@ -241,57 +277,260 @@ public class ExceptionController {
 	}
 
 	@GetMapping("/discrpupload")
-    public String  discrpupload(@RequestParam("dropdownfiles") String dropdownfiles, Model m, HttpSession s) {
-		
-		
+	public String discrpupload(@RequestParam("dropdownfiles") String dropdownfiles, Model m, HttpSession s) {
+
 //		List<String> FileNameList = exceptionRepo.exceptionFileName();
 //		m.addAttribute("FileNameList", FileNameList);
-		
-		UserModel user =(UserModel) s.getAttribute("user");
-		String userName=user.getEmpid();		
 
-		System.out.println(userName+"User Name");
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		System.out.println(userName + "User Name");
 		System.out.println("in");
-		
-    
-		if ("Exception Discrepancy Report PRODATA".equalsIgnoreCase(dropdownfiles)) { // database madhe jo name ahe file cha to samme
+
+		if ("Exception Discrepancy Report PRODATA".equalsIgnoreCase(dropdownfiles)) { // database madhe jo name ahe file
+																						// cha to samme
 			// name
-            String i = ""; // lihycha ani tyla match karycha
+			String i = ""; // lihycha ani tyla match karycha
 
-         i = ExceptionService.UploadExceptionDiscrepancyReport(userName);// file upload karan ek service ahe mhnun service cha obj banun
-        // method call kelA AHE
+			i = ExceptionService.UploadExceptionDiscrepancyReport(userName);// file upload karan ek service ahe mhnun
+																			// service cha obj banun
+			// method call kelA AHE
 
-          if (i == "sucess_ExceptionDiscrepancy") { // service madhe return madhun yeto
-          m.addAttribute("validationMessageass", "Exception Discrepancy Report.PRODATA File Uploaded Sucessfully ...");
-           } else if (i == "wrong") {
-          m.addAttribute("notvalidationMessageass", "Please Check File and Column");
-          }
+			if (i == "sucess_ExceptionDiscrepancy") { // service madhe return madhun yeto
+				m.addAttribute("validationMessageass",
+						"Exception Discrepancy Report.PRODATA File Uploaded Sucessfully ...");
+			} else if (i == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
 
-          }else if ("Exception Mail Action File".equalsIgnoreCase(dropdownfiles)) {
-          String j = "";
+		} else if ("Exception Mail Action File".equalsIgnoreCase(dropdownfiles)) {
+			String j = "";
 
-             j = ExceptionService.ExceptionMailAction(userName);
+			j = ExceptionService.ExceptionMailAction(userName);
 
-         if (j == "sucess_ExceptionMail") {
-      
-        	 m.addAttribute("validationMessageass", "Exception Mail Action File Uploaded Sucessfully ...");
-     
-         } else if (j == "wrong") {
-                m.addAttribute("notvalidationMessageass", "Please Check File and Column");
-         }
+			if (j == "sucess_ExceptionMail") {
 
-        } else if ("Mail Request Reversal PRN File".equals(dropdownfiles)) {
-          String k = "";
-         k = ExceptionService.MailRequestReversalPRN(userName);
+				m.addAttribute("validationMessageass", "Exception Mail Action File Uploaded Sucessfully ...");
 
-        if (k == "sucess_MailRequestReversal") {
-         m.addAttribute("validationMessageass", "Mail Request Reversal PRN File File Uploaded Sucessfully ...");
-        } else if (k == "wrong") {
-            m.addAttribute("notvalidationMessageass", "Please Check File and Column");
-      }
+			} else if (j == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
 
+		} else if ("Mail Request Reversal PRN File".equals(dropdownfiles)) {
+			String k = "";
+			k = ExceptionService.MailRequestReversalPRN(userName);
 
-	}
+			if (k == "sucess_MailRequestReversal") {
+				m.addAttribute("validationMessageass", "Mail Request Reversal PRN File File Uploaded Sucessfully ...");
+			} else if (k == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
+
+		}
 		return "Discrapancy";
-	}
 }
+
+	@GetMapping("/mwpaAssupload")
+	public String mwpaAssupload(@RequestParam("dropdownfiles") String dropdownfiles, Model m, HttpSession s) {
+
+//		List<String> FileNameList = exceptionRepo.exceptionFileName();
+////		m.addAttribute("FileNameList", FileNameList);
+//		
+//		UserModel user =(UserModel) s.getAttribute("user");
+//		String userName=user.getEmpid();		
+//
+//		System.out.println(userName+"User Name");
+		System.out.println("in");
+
+		String filePath = "//192.168.6.211/Upload/Exception automation file/Assignee & MWPA input/";
+		System.out.println("path" + dropdownfiles);
+		
+		if ("TOT Electronic".equalsIgnoreCase(dropdownfiles)) { 
+          String i = "";
+
+         i = ExceptionService.UploadTotElectronic();
+
+         System.out.println("===" + i);
+          if (i == "TOTElectronicsucess") { 
+           m.addAttribute("validationMessageass", "TOT Electronic File Uploaded Sucessfully ...");
+            } else if (i == "wrong") {
+          m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+           }
+          
+		}  else if("Assignee BO".equalsIgnoreCase(dropdownfiles)) { 
+              String p = "";
+
+             p = ExceptionService.UploadAssigneeBO();
+
+             System.out.println("===" + p);
+              if (p == "AssigneeBOsucess") { 
+               m.addAttribute("validationMessageass", "Assignee BO File Uploaded Sucessfully ...");
+                } else if (p == "wrong") {
+              m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+                }
+          } else if("Finops Payout Closure MIS".equalsIgnoreCase(dropdownfiles)) { 
+                   
+        	  String z = "";
+
+                   z = ExceptionService.UploadFinopsPayoutClosureMIS();
+
+                   jdbcTemplate.update(
+           				"DELETE FROM [payout].[dbo].[tbl_FinopsPayoutClosureMIS] WHERE SUBSTRING(RecvdDate, 4, 2) <> RIGHT('00' + CAST(MONTH(GETDATE()) AS VARCHAR(2)), 2);");
+
+
+                    if (z == "Finopssucess") { 
+                     m.addAttribute("validationMessageass", "Finops Payout Closure MIS File Uploaded Sucessfully ...");
+                      } else if (z == "wrong") {
+                    m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+                      }
+                    
+           } else if("CordysVendor".equalsIgnoreCase(dropdownfiles)) { 
+                String x = "";
+
+                x = ExceptionService.UploadCordysVendor();
+
+                 if (x == "CordysVendorsucess") { 
+                  m.addAttribute("validationMessageass", "Cordys Vendor File Uploaded Sucessfully ...");
+                   } else if (x == "wrong") {
+                 m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+                   }
+                 
+           }else if("Need To Check DE".equalsIgnoreCase(dropdownfiles)) { 
+                 String y = "";
+
+                 y = ExceptionService.UploadNeedToCheckDE();
+
+                  if (y == "NeedToChecksucess") { 
+                   m.addAttribute("validationMessageass", "Cordys Vendor File Uploaded Sucessfully ...");
+                    } else if (y == "wrong") {
+                  m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+                    }
+
+           }
+                    
+
+
+	//	--------------------java through code------------------------------------
+           else if ("TOT Electronic".equalsIgnoreCase(dropdownfiles)) {
+			// name
+			String i = "";
+			System.out.println("filein");
+			// String filePath = "//192.168.6.211/upload/Web
+			// Reversal/ElectronicDisbursal/Input/";
+			ExceptionAssigneeMWPARepo fileupload = null;
+			filePath = filePath + "TOT Electronic.xlsx";
+			fileupload = context.getBean(AssigneeMWPAController.class);
+			String response = fileupload.fileUpload(new File(filePath), s);
+
+			// i = ExceptionService.UploadExceptionDiscrepancyReport(userName);
+
+			if (i == "TOTElectronicsucess") {
+				m.addAttribute("validationMessageass", "TOT Electronic File Uploaded Sucessfully ...");
+			} else if (i == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
+
+		} else if ("TOT Cheque".equalsIgnoreCase(dropdownfiles)) {
+			String j = "";
+
+//			j = ExceptionService.ExceptionMailAction(userName);
+
+			ExceptionAssigneeMWPARepo fileupload = null;
+			filePath = filePath + "TOT Cheque.xlsx";
+			fileupload = context.getBean(ExceptionTotChequeController.class);
+			String response = fileupload.fileUpload(new File(filePath), s);
+
+			if (j == "sucessTOTCheque") {
+
+				m.addAttribute("validationMessageass", "Exception TOT Cheque Uploaded Sucessfully ...");
+
+			} else if (j == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
+
+		} else if ("MWPA_BO".equals(dropdownfiles)) {
+			String k = "";
+
+			ExceptionAssigneeMWPARepo fileupload = null;
+			filePath = filePath + "MWPA_BO.xlsx";
+			fileupload = context.getBean(ExceptionMwpaBOController.class);
+			String response = fileupload.fileUpload(new File(filePath), s);
+
+			if (k == "sucess_MWPA_BO") {
+				m.addAttribute("validationMessageass", "MWPA_BO File Uploaded Sucessfully ...");
+			} else if (k == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
+
+//		} else if ("Finops Payout Closure MIS".equals(dropdownfiles)) {
+//			String l = "";
+//
+//			ExceptionAssigneeMWPARepo fileupload = null;
+//			filePath = filePath + "Finops Payout Closure MIS.xlsx";
+//			fileupload = context.getBean(FinopsPayoutClosureMISController.class);
+//			String response = fileupload.fileUpload(new File(filePath), s);
+//			
+////			jdbcTemplate.update("DELETE FROM [payout].[dbo].[tbl_FinopsPayoutClosureMIS] WHERE MONTH(RecvdDate) <> MONTH(GETDATE())");
+//			
+//			if (l == "sucessFinopsPayout") {
+//				m.addAttribute("validationMessageass", "Finops Payout Closure MIS File Uploaded Sucessfully ...");
+//			} else if (l == "wrong") {
+//				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+//			}
+
+		} else if ("DisbursalSpoolCases".equals(dropdownfiles)) {
+			String M = "";
+//			k = ExceptionService.MailRequestReversalPRN(userName);
+
+			ExceptionAssigneeMWPARepo fileupload = null;
+			filePath = filePath + "DisbursalSpoolCases.xls";
+			fileupload = context.getBean(ExceptionDisbursalSpoolCasesController.class);
+			String response = fileupload.fileUpload(new File(filePath), s);
+
+			if (M == "sucessDisbursalSpool") {
+				m.addAttribute("validationMessageass", "DisbursalSpoolCases File Uploaded Sucessfully ...");
+			} else if (M == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
+
+//		} else if ("Assignee BO".equals(dropdownfiles)) {
+//			String N = "";
+//
+//			ExceptionAssigneeMWPARepo fileupload = null;
+//			filePath = filePath + "Assignee BO.xlsx";
+//			fileupload = context.getBean(ExceptionAssigneeBoController.class);
+//			String response = fileupload.fileUpload(new File(filePath), s);
+//
+//			if (N == "sucessAssignee") {
+//				m.addAttribute("validationMessageass", "Assignee BO File Uploaded Sucessfully ...");
+//			} else if (N == "wrong") {
+//				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+//			}
+
+		}else if ("Need To Be check Lifeasia".equals(dropdownfiles)) {
+			String N = "";
+
+			ExceptionAssigneeMWPARepo fileupload = null;
+			filePath = filePath + "Need To Be check Lifeasia.xlsx";
+			fileupload = context.getBean(ExceptionNeedCheckLifeasiaController.class);
+			String response = fileupload.fileUpload(new File(filePath), s);
+
+			if (N == "sucessLifeasia") {
+				m.addAttribute("validationMessageass", "Need To Be check Lifeasia Uploaded Sucessfully ...");
+			} else if (N == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
+
+		}
+		
+		
+		return "ExcepMWPAAssignee";
+	
+	
+}
+}
+
+	
+
+	

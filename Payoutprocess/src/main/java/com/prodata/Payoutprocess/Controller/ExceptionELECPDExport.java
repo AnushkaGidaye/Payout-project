@@ -294,7 +294,7 @@ public class ExceptionELECPDExport implements ExcepExport {
 		headerCell54.setCellValue("Cordy's Status");
 		headerCell54.setCellStyle(style);
 
-		List<ExceptionELECPDModel> transactionList = exceptionRepo.ExceptionELECPDfile(startdate, enddate,vendname,splname);
+		List<ExceptionELECPDModel> transactionList = exceptionRepo.ExceptionELECPDfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

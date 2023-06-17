@@ -87,7 +87,7 @@ public class BoExport implements ExcepExport {
 			headerCell1.setCellStyle(style);
 
 			
-			List<BoModel> transactionList = exceptionRepo.Bofile(startdate, enddate,vendname,splname);
+			List<BoModel> transactionList = exceptionRepo.Bofile(startdate, enddate,splname,vendname);
 			for (int row = 1; row <= transactionList.size(); row++) {
 				XSSFRow empDataRow = sheet.createRow(row);
                 XSSFCell chdrnum = empDataRow.createCell(0);

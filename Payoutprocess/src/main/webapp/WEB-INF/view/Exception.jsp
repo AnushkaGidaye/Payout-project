@@ -67,29 +67,34 @@
 </style>
 </head>
 <body>
-
-
-	<div class="row ">
+	<div class="row">
 		<div class="col-md-6 col-sm-6">
-			<h2 class="successmsg">${validationMessageass }</h2>
-			<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
+			<h2 class="successmsg">${validationMessageass}</h2>
+			<h2 class="notsuccessmsg">${notvalidationMessageass}</h2>
 
 			<form action="../Exfileupload/excepupload" name="excel" method="get"
 				enctype="multipart/form-data">
-				<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
-					style="width: 200px; height: 30px"
-					class="selectpicker show-menu-arrow">
-					<option>--------select--------</option>
-					<c:forEach var="FileNameList" items="${FileNameList }">
-						<option value="${FileNameList}">${FileNameList}</option>
-					</c:forEach>
-				</select> <br> <br> <br> <br>
-				<button formaction="../Exfileupload/exceuteQuery" formmethod="get"
-					class="exebtn">Execute Files</button>
-				<button formaction="../Exfileupload/excepupload" formmethod="get"
-					class="exebtn">Upload Files</button>
-				<button formaction="../Exfileupload/discrpancy" formmethod="get"
-					class="exebtn">Discrepancy</button>
+				<div align="center">
+					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
+						style="width: 200px; height: 30px"
+						class="selectpicker show-menu-arrow">
+						<option>--------select--------</option>
+						<c:forEach var="FileNameList" items="${FileNameList}">
+							<option value="${FileNameList}">${FileNameList}</option>
+						</c:forEach>
+					</select>
+				</div>
+				<br> <br> <br> <br>
+				<div align="center">
+					<button formaction="../Exfileupload/excepupload" formmethod="get"
+						class="exebtn">Upload Files</button>
+					<button formaction="../Exfileupload/exceuteQuery" formmethod="get"
+						class="exebtn">Execute Files</button>
+					<button formaction="../Exfileupload/discrpancy" formmethod="get"
+						class="exebtn">Discrepancy</button>
+					<button formaction="../Exfileupload/MWPAAssignee" formmethod="get"
+						class="exebtn">MWPA & Assignee</button>
+				</div>
 			</form>
 		</div>
 		<br> <br>
@@ -110,67 +115,70 @@
 						<option>ELE DATA</option>
 						<option>Exception above ₹1.00 Lakhs checking _CLAIM CASE</option>
 						<option>Exception above ₹1.00 Lakhs checking_PRODATA</option>
-						<option>Exception Claims-PRODATA</option>
+						<option>Exception Cordys Report</option>
 						<option>Exception Discrepancy Report.PRODATA</option>
 						<option>EXCEPTION FINAL REPORT ELE & CPD Cordys</option>
-						<option>EXCEPTION FINAL REPORT ELE & CPD</option>
+						<!-- <option>EXCEPTION FINAL REPORT ELE & CPD</option> -->
 						<option>Medical Charges not deducted</option>
 						<option>Servicing of Policies tagged under MWPA</option>
 						<option>Stamp duty not deducted</option>
 						<option>UploadSingleExceptionBulkFile</option>
 						<option>Process confirmation - NPS EXCEPTION</option>
 						<option>All</option>
-
-
 					</select>
 				</div>
-				<br> <b>Start Date : </b><input type="date" class="datepicker1"
-					name="startdate" autocomplete="off"> <b>End Date : </b><input
-					type="date" class="datepicker1" name="enddate" autocomplete="off">
+				<br>
+				<div align="center">
+					<b>Start Date:</b> <input type="date" class="datepicker1"
+						name="startdate" autocomplete="off"> <b>End Date:</b> <input
+						type="date" class="datepicker1" name="enddate" autocomplete="off">
+				</div>
 				<br> <br>
-					<table>
+				<table>
 					<tr>
-					<td>
-					<TH>Spool: </Th>
-					      
-					</td>
-					<td>  </td>
-					<td>
-					<th><b>Vendor: </b><th>
-					</td>
+						<td><b>Spool:</b></td>
+						<td></td>
+						<td><b>Vendor:</b></td>
 					</tr>
 					<tr>
-					<td>
-					<select name="splname" id="splname" style="width: 250px; height: 200px"
-						multiple>
-						<option>
-						<option>
-					    </select>
-					</td>
-					<td>  </td>
-					<td>
-					<select name="vendname" id="vendname"	style="width: 250px; height: 200px"
-						multiple>
-						<option>
-						</option>
-					</select> 
-					</td>
+						<td><select name="splname" id="splname"
+							style="width: 250px; height: 200px" multiple>
+								<option></option>
+								<option></option>
+						</select></td>
+						<td></td>
+						<td><select name="vendname" id="vendname"
+							style="width: 250px; height: 200px" multiple>
+								<option></option>
+						</select></td>
 					</tr>
-					</table>
-<!-- 					<div class="col-md-3 col-sm-3">  -->
-						 
-					  
-<!-- 					    </div> -->
-				 		<br>
-					  <div align="center">
+				</table>
+				<br>
+				<div align="center">
 					<input type="submit" class="mybutton2" style="margin-left: 160px"
 						formmethod="post" name="download" id="download"
 						value="Download Report">
-					
-				  </div>
+				</div>
 			</form>
 		</div>
 	</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

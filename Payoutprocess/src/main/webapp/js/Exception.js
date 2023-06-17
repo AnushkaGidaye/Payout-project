@@ -490,7 +490,7 @@ $("#selectchoice").change(function(){
 		})
             break;
             
-            case 'Exception Claims-PRODATA':
+            case 'Exception Cordys Report':
              $.ajax({
                 type: "GET",
                 url: "/Payoutprocess/exportExcepFile/spooltime",

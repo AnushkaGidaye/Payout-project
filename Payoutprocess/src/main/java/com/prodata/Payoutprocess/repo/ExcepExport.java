@@ -14,7 +14,8 @@ public interface ExcepExport {
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s,String vendname,String splname)
 			throws IOException;
 
-//	public void fileexport(String startdate, String enddate, String splname, String vendname,HttpSession s);
+
+
 
 	
 }

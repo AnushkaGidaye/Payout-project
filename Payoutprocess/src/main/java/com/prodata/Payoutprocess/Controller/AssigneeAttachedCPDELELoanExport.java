@@ -137,7 +137,7 @@ public class AssigneeAttachedCPDELELoanExport implements ExcepExport {
 		headerCell14.setCellValue("vender");
 		headerCell14.setCellStyle(style);
 
-		List<AssigneeAttachedCPDELELoanModel> transactionList = exceptionRepo.AssigneeAttachedCPDELELoanfile(startdate, enddate,vendname,splname);
+		List<AssigneeAttachedCPDELELoanModel> transactionList = exceptionRepo.AssigneeAttachedCPDELELoanfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

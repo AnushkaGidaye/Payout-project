@@ -165,7 +165,7 @@ public class Excep1LakhCheckClaimExport implements ExcepExport{
 
 		
 
-		List<Excep1LakhCheckClaimModel> transactionList = exceptionRepo.Excep1LakhCheckClaimfile(startdate, enddate,vendname,splname);
+		List<Excep1LakhCheckClaimModel> transactionList = exceptionRepo.Excep1LakhCheckClaimfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

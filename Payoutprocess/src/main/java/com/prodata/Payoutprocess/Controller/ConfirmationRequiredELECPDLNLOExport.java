@@ -138,7 +138,7 @@ public class ConfirmationRequiredELECPDLNLOExport implements ExcepExport{
 		headerCell14.setCellValue("Vendor");
 		headerCell14.setCellStyle(style);
 
-		List<ConfirmationRequiredELECPDLNLOModel> transactionList = exceptionRepo.ConfirmationRequiredELECPDLNLOfile(startdate, enddate,vendname,splname);
+		List<ConfirmationRequiredELECPDLNLOModel> transactionList = exceptionRepo.ConfirmationRequiredELECPDLNLOfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

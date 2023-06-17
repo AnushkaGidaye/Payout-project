@@ -125,7 +125,7 @@ public class StampDutyNotDeductedExport implements ExcepExport {
 
 			
 		
-		List<StampDutyNotDeductedModel> transactionList = exceptionRepo.StampDutyNotDeductedfile(startdate, enddate,vendname,splname);
+		List<StampDutyNotDeductedModel> transactionList = exceptionRepo.StampDutyNotDeductedfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

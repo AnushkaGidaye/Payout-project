@@ -219,7 +219,7 @@ public class ExceptionClaimsProdataExport implements ExcepExport {
 		headerCell35.setCellValue("ACCNT_BAL_LC_CW");
 		headerCell35.setCellStyle(style);
 
-		List<ExceptionClaimsProdataModel> transactionList = exceptionRepo.ExceptionClaimsProdatafile(startdate, enddate,vendname,splname);
+		List<ExceptionClaimsProdataModel> transactionList = exceptionRepo.ExceptionClaimsProdatafile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -340,9 +340,9 @@ public class ExceptionClaimsProdataExport implements ExcepExport {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211/Upload/Exception automation file/output/Exception Claims-PRODATA" + today + ".xlsx")) {
+				"//192.168.6.211/Upload/Exception automation file/output/Exception Cordys Report" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211/Upload/Exception automation file/output/Exception Claims-PRODATA" + today + ".xlsx";
+			String fileName = "//192.168.6.211/Upload/Exception automation file/output/Exception Cordys Report" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

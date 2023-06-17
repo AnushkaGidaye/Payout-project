@@ -277,7 +277,7 @@ public class ExceptionDiscrepancyReporPDExport implements ExcepExport{
 		headerCell49.setCellStyle(style);
 
 			
-		List<ExceptionDiscrepancyReporPDModel> transactionList = exceptionRepo.ExceptionDiscrepancyReporPDfile(startdate, enddate,vendname,splname);
+		List<ExceptionDiscrepancyReporPDModel> transactionList = exceptionRepo.ExceptionDiscrepancyReporPDfile(startdate, enddate,splname,vendname);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
