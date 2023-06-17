@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.AnnuityFile;
-import com.prodata.Payoutprocess.model.BaseFileStatus;
 import com.prodata.Payoutprocess.model.Export_AnnuityFile;
 
 @Service

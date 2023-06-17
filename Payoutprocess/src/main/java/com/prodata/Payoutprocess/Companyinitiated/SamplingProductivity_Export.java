@@ -137,7 +137,7 @@ public class SamplingProductivity_Export implements ExportProcessor {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -257,7 +257,7 @@ public class SamplingProductivity_Export implements ExportProcessor {
 			paymentMode.setCellValue(transactionList1.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList1.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList1.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList1.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList1.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList1.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList1.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());
@@ -286,9 +286,9 @@ public class SamplingProductivity_Export implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Re1UploadSampleFile" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("Sampling Productivity_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Re1UploadSampleFile" + today + ".xlsx";
+			String fileName = "Sampling Productivity_" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

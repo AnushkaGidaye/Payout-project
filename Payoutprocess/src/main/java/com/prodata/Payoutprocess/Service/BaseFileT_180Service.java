@@ -17,7 +17,7 @@ public interface BaseFileT_180Service {
 
 	public boolean exeOneRsUploadQuery();
 
-	public boolean exequerypayout();
+	public boolean exequerypayout(String DateT01);
 
 	public boolean exepayoutfile();
 

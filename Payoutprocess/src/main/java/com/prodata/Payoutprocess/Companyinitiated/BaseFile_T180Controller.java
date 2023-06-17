@@ -171,6 +171,7 @@ public class BaseFile_T180Controller {
 	@PostMapping("/exeQuery")
 	public String exeQuery(Model m, HttpSession s, @RequestParam("dateT01") String DateT01) {
 
+		System.out.println("date " + DateT01);
 		try {
 
 			if (!ValidateSession.validateUser(s)) {
@@ -178,7 +179,7 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			baseFileServices.exequerypayout();
+			baseFileServices.exequerypayout(DateT01);
 
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);

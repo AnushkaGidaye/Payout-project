@@ -9,9 +9,11 @@ public interface BaseFileT_04Service {
 
 	List<String> discripancytag();
 
-	boolean insertpartialok(BaseFile coinitiated, String policyno);
+	boolean insertpartialok(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
 
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
+	
+	public BaseFile oneRsNotDone(BaseFile coinitiated, String policyno);
 
 	int getLatestCountPartial(String empId, String currentdate);
 
