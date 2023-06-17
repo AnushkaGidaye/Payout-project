@@ -13,8 +13,8 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 @ComponentScan(basePackages = "com.prodata.Payoutprocess")
 public class Dbconnection {
 
-	@Value("${server.name}")
-	public String serverName;
+	//Value("${server.name}")
+//	public String serverName;
 
 	@Bean
 	public DataSource getDataSource() {
