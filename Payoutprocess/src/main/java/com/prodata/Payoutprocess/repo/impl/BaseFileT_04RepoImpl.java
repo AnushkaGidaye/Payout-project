@@ -42,7 +42,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T04_assignto is null or T04_assignto = '') and T04_flag = 'Y' and  T04_Remarks = 'Partial OK'  order by T04_DueDate Asc",
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T04_assignto is null or T04_assignto = '') and T04_flag = 'Y' and  T04_Remarks = 'Partial OK'  order by T04_DueDate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set T04_assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (T04_assignto is null or T04_assignto = '') and T04_flag = 'Y' and  T04_Remarks = 'Partial OK' order by T04_DueDate Asc)",
@@ -93,7 +93,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T04_assignto is null or T04_assignto = '') and T04_flag = 'Y' and T04_Remarks = 'Need To Be Check' order by maturitydate Asc",
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T04_assignto is null or T04_assignto = '') and T04_flag = 'Y' and T04_Remarks = 'Need To Be Check' order by maturitydate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set T04_assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (T04_assignto is null or T04_assignto = '') and T04_flag='Y' and T04_Remarks = 'Need To Be Check' order by T04_DueDate Asc)",
@@ -133,7 +133,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			baseFileModel.setClientid(rs.getString("clientnumber"));
 			baseFileModel.setCustomername(rs.getString("custfullname"));
 			baseFileModel.setApplicationno(rs.getString("appno"));
-			baseFileModel.setAccountnumber(rs.getString("bankaccno"));
+			baseFileModel.setAccountnumber(rs.getString("T04_AccNo"));
 			baseFileModel.setIfsccode(rs.getString("ifsccode"));
 			baseFileModel.setOnersaccno(rs.getString("onersaccno"));
 			baseFileModel.setOnersname(rs.getString("rs1name"));
@@ -157,6 +157,20 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			return baseFileModel;
 		}
 	}
+	
+	private static class BaseFileRemarkUpdate implements RowMapper<BaseFile> {
+		@Override
+		public BaseFile mapRow(ResultSet rs, int rowNum) throws SQLException {
+			BaseFile baseFileModel = new BaseFile();
+
+			baseFileModel.setIfsccode(rs.getString("ifsccode"));
+			baseFileModel.setVaccountnumber(rs.getString("T04_AccNo"));
+			return baseFileModel;
+		}
+	}
+
+	
+	
 
 	@Override
 	public List<String> discripancytag() {
@@ -172,7 +186,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where T04_flag = 'Y'  and T04_Remarks = 'Partial OK' and [contractno] =  ?",
+				"select reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where T04_flag = 'Y'  and T04_Remarks = 'Partial OK' and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
@@ -184,14 +198,14 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where T04_flag = 'Y' and T04_Remarks = 'Need To Be Check' and [contractno] =  ?",
+				"select reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where T04_flag = 'Y' and T04_Remarks = 'Need To Be Check' and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
 	}
 
 	@Override
-	public boolean insertpartialok(BaseFile coinitiated, String policyno) {
+	public boolean insertpartialok(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
 
 		try {
 
@@ -238,6 +252,10 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 						coinitiated.getBankproof(), coinitiated.getPolicyno());
 
 			}
+			
+			if(isOneRupeeNotDone) {
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set T04_Remarks='ONE RS NOT DONE' WHERE contractno=? and T04_Remarks = 'Partial OK'",coinitiated.getPolicyno());
+			}
 
 		} catch (Exception e) {
 
@@ -246,6 +264,21 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 		return false;
 	}
+	
+	// =========Added Coding for 'One Rs Not Done'==========
+	public BaseFile insertOneRsNotDone(BaseFile coinitiated, String policyno) {
+		
+		BaseFile getdata = null;
+
+		getdata = jdbctemplate.queryForObject(
+				"select ifsccode,T04_AccNo from payoutfile where contractno=? and T04_Remarks = 'Partial OK'",
+				new BaseFileRemarkUpdate(), policyno);
+
+		return getdata ;
+		
+	}
+
+	// =================================END===================================
 
 	@Override
 	public boolean insertneedtobecheck(BaseFile coinitiated, String policyno) {

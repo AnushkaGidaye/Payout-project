@@ -169,7 +169,17 @@ public class BaseFile_T04Controller {
 
 			if ("partialOk".equalsIgnoreCase(status)) {
 
-				basefileservices.insertpartialok(coinitiated, policyno);
+				// if(!coinitiated.getVaccountnumber().equals(db) || coinitiated.
+
+				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+
+				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
+
+					basefileservices.insertpartialok(coinitiated, policyno, true);
+				} else {
+					basefileservices.insertpartialok(coinitiated, policyno, false);
+				}
 
 				return "redirect:/baseFileT_04/partialOk?status=" + status;
 

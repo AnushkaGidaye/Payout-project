@@ -268,59 +268,14 @@
 
 
 
-												<div class="col-sm-3 col-md-3">
-													<a class="nav-link dropdown-toggle" href="#"
-														data-bs-toggle="dropdown" data-bs-auto-close="outside">
-														TOF</a>
-													<div class="dropdown-menu shadow">
-														<div class="mega-content px-md-4">
-															<div class="container-fluid">
-																<div class="border">
-																	<div class="row">
-																		<div class="col-lg-6 col-sm-6 py-4 px-xl-5 px-4">
-																			<div class="list-group">
-																				<a class="list-group-item" href="#"><b>Transfer
-																						Of Funds Towards Re-Investment </b></a> <a
-																					class="list-group-item" href="#"><b>Refund
-																						Cheque Resubmitted</b></a> <a class="list-group-item"
-																					href="#"><b>Payout Chq Towards Renewal</b></a> <a
-																					class="list-group-item" href="#"><b>Direct
-																						Policy Transfer</b></a> <a class="list-group-item"
-																					href="#"><b>Payout Chq Towards Reinvestment</b></a>
-																			</div>
-																		</div>
-																		<div class="col-lg-6 col-sm-6 py-4 px-xl-5 px-4">
+													<div class="col-sm-3 col-md-3">
 
-																			<div class="list-gro'up">
-																				<form action="../Upload/uploadfile" name="excel"
-																					enctype="multipart/form-data">
-																					<table>
-																						<tr>
-																							<td><b><input type="file" name="file"
-																									class="subfile" /></b></td>
-																							<td class="mytest"><b> <input
-																									type="submit" class="subupload"
-																									formmethod="post" value="Upload File"></b></td>
-																						</tr>
-																					</table>
-																				</form>
-																				<br> <br>
-																				<div class="mycenter">
-																					<a href="../Tof/Cnctof">
-																						<button class="mybutton2">Download Report</button>
-																					</a>
-																				</div>
-																			</div>
+													<a class="custom" href="../tofprocess/tofpage"
+														data-bs-auto-close="outside">TOF</a>
 
-																		</div>
-																	</div>
-																</div>
-															</div>
-														</div>
-													</div>
 												</div>
-
-
+												
+												
 
 												<div class="col-sm-3 col-md-3">
 													<a class="nav-link dropdown-toggle" href="#"

@@ -11,6 +11,7 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.xmlbeans.impl.xb.xsdschema.Public;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,6 +23,7 @@ import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
 import com.prodata.Payoutprocess.model.ExportMandateVerification;
+import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
@@ -588,9 +590,37 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	}
 
 	@Override
+	public List<ExportOneRsData> co_initiatedOneRsData(String startdate, String enddate) {
+
+		final String query = "select contractno,custfullname,T04_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[payoutfile] where T04_Remarks='ONE RS NOT DONE' AND convert(date,maturitydate,105) between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		System.out.println("query4 " + query);
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportOneRsData>>() {
+
+			@Override
+			public List<ExportOneRsData> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExportOneRsData> onersdataList = new ArrayList<ExportOneRsData>();
+				while (rs.next()) {
+					ExportOneRsData oners = new ExportOneRsData(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6));
+					onersdataList.add(oners);
+					
+				}
+				return onersdataList;
+				
+			}
+
+		});
+
+	}
+
+
+	
+	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
-		final String query = "select [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],bank_remark,T04_Remarks from [payout].[dbo].[payoutfile] where convert(date,maturitydate,105) between '"
+		final String query = "select [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T04_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],bank_remark,T04_Remarks from [payout].[dbo].[payoutfile] where convert(date,maturitydate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query3 " + query);

@@ -9,7 +9,7 @@ public interface BaseFileT_04Repo {
 
 	List<String> discripancytag();
 
-	boolean insertpartialok(BaseFile coinitiated, String policyno);
+	boolean insertpartialok(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
 
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
 
@@ -32,4 +32,8 @@ public interface BaseFileT_04Repo {
 	public List<BaseFileStatus> baseFileStatusT04();
 
 	public List<BaseFileStatus> countOfT04();
+	
+	public BaseFile insertOneRsNotDone(BaseFile coinitiated, String policyno);
+	
+	
 }

@@ -29,6 +29,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 
@@ -534,6 +535,80 @@ public class Co_Initiated_Export implements ExportProcessor {
 			remark.setCellStyle(style1);
 
 		}
+		// =============One RS not Done Sheet=====================
+
+		XSSFSheet sheet12 = workbook.createSheet("ONE RS NOT DONE");
+		XSSFRow rowHeader12 = sheet12.createRow(0);
+		XSSFCell headerCell59 = rowHeader12.createCell(0);
+		XSSFCell headerCell60 = rowHeader12.createCell(1);
+		XSSFCell headerCell61 = rowHeader12.createCell(2);
+		XSSFCell headerCell62 = rowHeader12.createCell(3);
+		XSSFCell headerCell63 = rowHeader12.createCell(4);
+		XSSFCell headerCell64 = rowHeader12.createCell(5);
+
+		XSSFFont font12 = workbook.createFont();
+		font12.setFontName("Calibri");
+		font12.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt212 = workbook.createDataFormat();
+		CellStyle cellStyle12 = workbook.createCellStyle();
+		cellStyle12.setDataFormat(fmt212.getFormat("@"));
+
+		XSSFCellStyle style3 = workbook.createCellStyle();
+		style3.setFont(font11);
+		style3.setDataFormat(fmt212.getFormat("@"));
+		style3.setBorderTop(BorderStyle.THIN);
+		style3.setBorderBottom(BorderStyle.THIN);
+		style3.setBorderRight(BorderStyle.THIN);
+		style3.setBorderLeft(BorderStyle.THIN);
+
+		headerCell59.setCellValue("POLICY_NO");
+		headerCell59.setCellStyle(style3);
+
+		headerCell60.setCellValue("BENEFICIARY_NAME");
+		headerCell60.setCellStyle(style3);
+
+		headerCell61.setCellValue("BENE_ACCOUNT_NO");
+		headerCell61.setCellStyle(style3);
+
+		headerCell62.setCellValue("IFSC_CODE");
+		headerCell62.setCellStyle(style3);
+
+		headerCell63.setCellValue("ADDITIONAL_REF_NO");
+		headerCell63.setCellStyle(style3);
+
+		headerCell64.setCellValue("PAYMENT_REASON");
+		headerCell64.setCellStyle(style3);
+
+		List<ExportOneRsData> transactionList4 = companyinitiateexportservice.co_initiatedAllOneRsData(startdate,enddate);
+		//policyNo, beneficiaryName, beneAccountNo, ifscCode, additionalRefNo, paymentReason
+		for (int row = 1; row <= transactionList4.size(); row++) {
+			XSSFRow empDataRow = sheet12.createRow(row);
+
+			XSSFCell policyNo = empDataRow.createCell(0);
+			XSSFCell beneficiaryName = empDataRow.createCell(1);
+			XSSFCell beneAccountNo = empDataRow.createCell(2);
+			XSSFCell ifscCode = empDataRow.createCell(3);
+			XSSFCell additionalRefNo = empDataRow.createCell(4);
+			XSSFCell paymentReason = empDataRow.createCell(5);
+
+			policyNo.setCellValue(transactionList4.get(row - 1).getPolicyNo());
+			beneficiaryName.setCellValue(transactionList4.get(row - 1).getBeneficiaryName());
+			beneAccountNo.setCellValue(transactionList4.get(row - 1).getBeneAccountNo());
+			ifscCode.setCellValue(transactionList4.get(row - 1).getIfscCode());
+			additionalRefNo.setCellValue(transactionList4.get(row - 1).getAdditionalRefNo());
+			paymentReason.setCellValue(transactionList4.get(row - 1).getPaymentReason());
+			
+			policyNo.setCellStyle(style2);
+			beneficiaryName.setCellStyle(style2);
+			beneAccountNo.setCellStyle(style2);
+			ifscCode.setCellStyle(style2);
+			additionalRefNo.setCellStyle(style2);
+			paymentReason.setCellStyle(style2);
+
+		}
+
+		// ==============End==================
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");

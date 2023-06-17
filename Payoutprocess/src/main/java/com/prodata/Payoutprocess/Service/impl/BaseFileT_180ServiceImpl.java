@@ -32,8 +32,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 		if (T_180Flag.equals("N")) {
 
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set [maturitydate] = FORMAT(cast([maturitydate] as date),'dd-MM-yyyy') where appno is NULL");
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set [maturitydate] = FORMAT(cast([maturitydate] as date),'dd-MM-yyyy') where appno is NULL");
+
 			jdbctemplate.update(
 					"update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[basic_d] b where a.contractno=b.contractno");
 
@@ -41,8 +41,15 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 			jdbctemplate.update(
 					"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where a.contractno=b.policyno and b.flag='Y'");
+
+			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set [epmac] = (select
+			// case when CHARINDEX('Account NO:',calldesc)> 0 then
+			// REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA'
+			// end from [payout].[dbo].[payoutfile] acc where payoutfile.contractno =
+			// acc.contractno)");
+
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
+					"UPDATE [payout].[dbo].[payoutfile] SET [epmac] = (SELECT TOP 1 CASE WHEN CHARINDEX('Account NO:', calldesc) > 0 THEN REVERSE(LEFT(REVERSE(calldesc), CHARINDEX(':', REVERSE(calldesc)) - 1)) ELSE 'NA' END FROM [payout].[dbo].[payoutfile] acc WHERE payoutfile.contractno = acc.contractno)");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -161,8 +168,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 			jdbctemplate.update(
 					"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where b.flag='Y' and a.contractno=b.policyno");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
+
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
+					"UPDATE pf SET pf.[epmac] = CASE WHEN CHARINDEX('Account NO:', acc.calldesc) > 0 THEN REVERSE(LEFT(REVERSE(acc.calldesc), CHARINDEX(':', REVERSE(acc.calldesc)) - 1)) ELSE 'NA' END FROM [payout].[dbo].[payoutfile] pf INNER JOIN [payout].[dbo].[payoutfile] acc ON pf.contractno = acc.contractno WHERE pf.epmac IS NULL");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -181,7 +191,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			// where a.contractno=b.contractno");
 
 			jdbctemplate.update(
-					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.T04_AccNo=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno");
+					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.T04_AccNo=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
 
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set T04_AccNo = replace(T04_AccNo,' ', '') where T04_AccNo is NOT NULL");
@@ -277,6 +287,21 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set custfullname = trusteename where trusteename is not null");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set deathdate='-' where deathdate='99999999'");
 
+			jdbctemplate.update(
+					"update payoutfile set T04_Remarks='No Mandate Found' where T04_Remarks='One Rs Not Found' and T04_AccNo is null and ifsccode is null");
+
+			jdbctemplate.update(
+					"update payoutfile set T04_Remarks='No Mandate Found' where mandaterefno is null and (T04_Remarks='Partial OK' or T04_Remarks='Need To Be Check')");
+
+			jdbctemplate.update(
+					"UPDATE payoutfile SET T04_Remarks='No Mandate Found' where T04_Remarks='Ok To Process' and (T04_AccNo IS NULL OR T04_AccNo='')");
+
+			jdbctemplate
+					.update("UPDATE payoutfile SET reqntype='5'  where ifsccode like '%ICIC%' and LEN(T04_AccNo)='12'");
+			jdbctemplate.update(
+					"UPDATE payoutfile SET reqntype='B'  where ifsccode  like '%ICIC%' and LEN(T04_AccNo)>'12'");
+			jdbctemplate.update("UPDATE payoutfile SET reqntype='B'  where ifsccode not like '%ICIC%'");
+
 //			jdbctemplate
 //					.update("update [payout].[dbo].payoutfile set len_AccNo = LEN(bankaccno) where len_AccNo is NULL");
 //			jdbctemplate.update(
@@ -296,8 +321,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 			jdbctemplate.update(
 					"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where b.flag='Y' and a.contractno=b.policyno");
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -305,6 +329,15 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=bankaccno");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set [accno remark] = 'Epm Acc' where truefasle = 'True'");
+			
+			
+			
+			
+			//////////////////////////////////////////////////////////////////////////////////////////
+			
+			
+			
+			
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

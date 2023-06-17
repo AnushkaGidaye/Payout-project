@@ -27,6 +27,7 @@ import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
 import com.prodata.Payoutprocess.model.ExportMandateVerification;
+import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
@@ -557,5 +558,10 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 		return companyinitiatedexportrepo.co_initiatedAllData(startdate, enddate);
 	}
+
+	@Override
+	public List<ExportOneRsData> co_initiatedAllOneRsData(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedOneRsData(startdate, enddate);
+		}
 
 }

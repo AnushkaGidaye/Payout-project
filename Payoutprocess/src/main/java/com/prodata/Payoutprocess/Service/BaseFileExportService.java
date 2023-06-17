@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
 import com.prodata.Payoutprocess.model.ExportMandateVerification;
+import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
@@ -67,6 +68,8 @@ public interface BaseFileExportService {
 	List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate);
 
 	List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate);
+
+	List<ExportOneRsData> co_initiatedAllOneRsData(String startdate, String enddate);
 
 	List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate);
 

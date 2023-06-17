@@ -374,6 +374,9 @@ $(document).ready(function() {
 											$("#discripancytag").show();
 											$("#othersreason").show();
 											$("#others").show();
+											$("#hideBankProof").hide();
+
+											
 											document.getElementById("remarks").value = "Discrepancy";
 
 										} else if ($('#selectchoice').val() == 'no') {
@@ -383,6 +386,8 @@ $(document).ready(function() {
 											$("#othersreason").hide();
 											$("#others").hide();
 											$("#adddiscr").hide();
+											$("#hideBankProof").show();
+
 											document.getElementById("remarks").value = "Process";
 
 										}
@@ -519,7 +524,16 @@ $(document).ready(function() {
 										
 										
 											}
-												
+//												else if($("#discrepancyraised").change(function() {
+//													if($("#discrepancyraised").val()=="yes"){
+//														$("#bankproof").hide();
+//													}
+//													else{
+//														$("#bankproof").show();
+//														
+//													}
+//													
+//												}));
 												if  ($("#bankproof").val() == 'select' && $("#status").val() != 'partialOk' && $("#newadddiscr").val() != 'Discripancy Case') {
 													
 													$.confirm({
@@ -535,6 +549,7 @@ $(document).ready(function() {
 											
 											
 												}
+												
 												
 									});
 	 

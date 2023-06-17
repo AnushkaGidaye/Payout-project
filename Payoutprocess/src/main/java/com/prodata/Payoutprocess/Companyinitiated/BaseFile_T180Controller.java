@@ -171,6 +171,7 @@ public class BaseFile_T180Controller {
 	@PostMapping("/exeQuery")
 	public String exeQuery(Model m, HttpSession s, @RequestParam("dateT01") String DateT01) {
 
+		System.out.println("date " + DateT01);
 		try {
 
 			if (!ValidateSession.validateUser(s)) {

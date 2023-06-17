@@ -13,18 +13,18 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.prodata.Payoutprocess.Service.CncFileService;
-import com.prodata.Payoutprocess.Service.CncFileUploadService;
-import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.Cncbased_services;
+import com.prodata.Payoutprocess.Service.Cncbasedupl_service;
+import com.prodata.Payoutprocess.Service.FileProcessor;
 
 @Service
-public class HoldFile_Upload implements UploadProcessor {
+public class HoldFile_Upload implements FileProcessor {
 
 	@Autowired
-	CncFileUploadService cncbaseduplservice;
+	Cncbasedupl_service cncbaseduplservice;
 
 	@Autowired
-	CncFileService cncbasedservice;
+	Cncbased_services cncbasedservice;
 
 	String fileHeaders[] = { "CALL_ID", "Hold Date", "Till Date", "Ageing", "CONTRACT_NO", "SOURCE", "CALLTYPE",
 			"SUBTYPE", "RECVDBY" };

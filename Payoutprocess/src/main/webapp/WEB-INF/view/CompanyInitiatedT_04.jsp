@@ -424,7 +424,7 @@
 											onDrop="return false" autocomplete="off"></td>
 									</tr>
 
-									<tr>
+									<tr id="hideBankProof">
 										<td><b>Bank Proof <span class="starmark">*</span></b></td>
 										<td style="padding-left: 10px;"><select name="bankproof"
 											id="bankproof" style="width: 185px" tabindex=1>
@@ -453,8 +453,8 @@
 							<div class="col-sm-8 col-md-8">
 								<br> <label id="discrepancyraised"><b>Discrepancy
 										Raised</b></label> <select id="selectchoice">
-									<option value="yes">Yes</option>
-									<option value="no" selected>No</option>
+									<option value="yes" id="yes">Yes</option>
+									<option value="no" id="no" selected>No</option>
 								</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
 										Reason</b></label> <select name="discripancytag" id="discripancytag"
 									id="discripancytag">

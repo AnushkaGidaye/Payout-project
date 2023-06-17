@@ -24,13 +24,18 @@ public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
 	// ------------------------------------------------------------------------------------------------------------------------
 
 	@Override
-	public boolean insertpartialok(BaseFile coinitiated, String policyno) {
-		return basefilerepo.insertpartialok(coinitiated, policyno);
+	public boolean insertpartialok(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertpartialok(coinitiated, policyno, isOneRupeeNotDone);
 	}
 
 	@Override
 	public boolean insertneedtobecheck(BaseFile coinitiated, String policyno) {
 		return basefilerepo.insertneedtobecheck(coinitiated, policyno);
+	}
+	
+	@Override
+	public BaseFile oneRsNotDone(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertOneRsNotDone(coinitiated, policyno);
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------------
