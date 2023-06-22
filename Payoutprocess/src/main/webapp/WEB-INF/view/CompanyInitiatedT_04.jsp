@@ -48,7 +48,7 @@
 					id="searchpolicyNo">
 				<button type="submit" class="search searchData" name="search"
 					id="searchT04">Search</button>
-				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button>
+				<button disabled class="User userCount" style="float: right;">${ countOfUser1 }</button>
 			</div>
 
 			<form action="/Payoutprocess/baseFileT_04/save" method="post">
@@ -63,55 +63,67 @@
 						<div class="row scriteria" id="content">
 							<div class="col-sm-6 col-md-6">
 								<table class="">
-
 									<tr>
 										<td><b>Policy No</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="policyno" id="policyno" onDrag="return false"
-											onDrop="return false" readonly tabindex=-1
+											onDrop="return false" readonly
 											value="${getData.getPolicyno() }" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="clientId" readonly tabindex=-1
+											name="clientId" id="clientId" readonly
 											value="${getData.getClientid() }" onDrag="return false"
 											onDrop="return false" class="readonly"></td>
+									</tr>
+
+
+
+									<tr>
+										<td><b>Due Date</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="dueDate" id="dueDate" readonly onDrag="return false"
+											onDrop="return false" class="readonly"
+											value="${getData.getDeuDate() }"></td>
+									</tr>
+
+									<tr>
+										<td><b>Payment mode</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											value="${getData.getMainPaymentMode() }" id="mainPaymentMode"
+											name="mainPaymentMode" readonly class="readonly"></td>
+									</tr>
+
+									<tr>
+										<td><b>Application No</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="applicationno" id="applicationno" readonly
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getApplicationno() }"></td>
 									</tr>
 
 									<tr>
 										<td><b>Customer Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											style="width: 308px" name="name" class="readonly" readonly
-											tabindex=-1 value="${getData.getCustomername() }"></td>
+											style="width: 308px" name="name" id="name" class="readonly"
+											readonly value="${getData.getCustomername() }"></td>
 									</tr>
 
-									<tr>
-										<td><b>Due Date</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="dueDate" id="dueDate" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"
-											value="${getData.getDeuDate() }"></td>
-									</tr>
 
 
 								</table>
 							</div>
 							<div class="col-sm-6 col-md-6">
 								<table class="">
-									<tr>
-										<td><b>Payment mode</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											readonly tabindex=-1 class="readonly"></td>
-									</tr>
 
 									<tr>
-										<td><b>Application No</b></td>
+										<td><b>Death Date</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="bankCode" readonly tabindex=-1 onDrag="return false"
-											onDrop="return false" class="readonly"
-											value="${getData.getApplicationno() }"></td>
+											name="deathDate" id="deathDate" readonly tabindex=-1
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getDeathDate() }"></td>
 									</tr>
 
 									<tr>
@@ -122,7 +134,29 @@
 											value="${getData.getType() }"></td>
 									</tr>
 
+									<tr>
+										<td><b>EPM Received Date</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="epmRecevDate" id="epmRecevDate" readonly
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getEpmRecevDate() }"></td>
+									</tr>
 
+									<tr>
+										<td><b>EPM Call Desc</b></td>
+										<td style="padding-left: 10px;"><textarea
+												name="epmCallDesc" id="epmCallDesc" readonly cols="30"
+												rows="2" onDrag="return false" onDrop="return false"
+												class="readonly">${getData.getEpmCallDesc() }</textarea></td>
+									</tr>
+
+									<tr>
+										<td><b>EPM Account Number</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="epmAccNumber" id="epmAccNumber" readonly
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getEpmAccNumber() }"></td>
+									</tr>
 
 								</table>
 							</div>
@@ -140,7 +174,6 @@
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
 
-
 									<tr>
 										<td><b>NRE/NRO </b></td>
 										<td style="padding-left: 10px;"><select name="nrenroind"
@@ -149,7 +182,9 @@
 												<option value="select">---- Select ----</option>
 												<option value="NRE" id="nre">NRE</option>
 												<option value="NRO" id="nro">NRO</option>
-										</select></td>
+										</select><input type="radio" id="yesNroNre" name="nreNro" value="Yes"
+											style="width: 30px">Yes <input style="width: 30px"
+											type="radio" id="noNroNre" name="nreNro" value="No" checked>No</td>
 									</tr>
 
 									<tr>
@@ -201,11 +236,16 @@
 									</tr>
 
 									<tr>
-										<td><b>Instructions </b></td>
-										<td colspan=2 style="padding-left: 10px;"><input
-											type="text" name="instructions" id="instructions" readonly
-											class="readonly" onDrag="return false" onDrop="return false"></td>
+										<td><b>NM Code </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="nmcode" id="nmcode" value="${getData.getNmcode() }"
+											readonly tabindex=-1 value="" onDrag="return false"
+											onDrop="return false" class="readonly"><input
+											type="radio" id="yesNmCode" name="nmCode" value="Yes"
+											style="width: 30px">Yes <input style="width: 30px"
+											type="radio" id="noNmCode" name="nmCode" value="No" checked>No</td>
 									</tr>
+
 								</table>
 							</div>
 							<div class="col-sm-6 col-md-6">
@@ -221,17 +261,20 @@
 											type="radio" id="nocno" name="noc" value="nonoc">&nbsp;No
 										</td>
 									</tr>
+
 									<tr id="trloandate">
-										<td><b>NOC Date </b></td>
-										<td style="padding-left: 10px;"><input type="date"
-											name="landate" autocomplete="off"></td>
+										<td><b>NOC Date : </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="landate" class="datepicker1" autocomplete="off"></td>
 									</tr>
+
 									<tr id="trlanno">
-										<td><b>LAN No </b></td>
+										<td><b>LAN No : </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="loanno" id="loanno" onDrag="return false"
 											onDrop="return false"></td>
 									</tr>
+
 									<tr>
 										<td><b>Assignee Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
@@ -269,13 +312,7 @@
 											onDrop="return false" class="readonly"></td>
 									</tr>
 
-									<tr>
-										<td><b>NM Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="nmcode" id="nmcode" value="${getData.getNmcode() }"
-											readonly tabindex=-1 value="" onDrag="return false"
-											onDrop="return false" class="readonly"></td>
-									</tr>
+
 
 									<tr>
 										<td><b>Branch Name </b></td>
@@ -300,11 +337,11 @@
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
 									<tr>
-										<td><b>Customer Name </b></td>
+										<td><b>Re1 Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="customername" id="customername" tabindex=-1
-											value="${getData.getCustomername() }" class="readonly"
-											style="width: 380px"></td>
+											name="onersname" id="onersname" readonly tabindex=-1
+											value="${getData.getOnersname() }" style="width: 360px"
+											class="readonly"></td>
 									</tr>
 
 									<tr>
@@ -334,9 +371,10 @@
 									<tr>
 										<td><b>Bank Remark </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="bankRemark" readonly value="${getData.getBankRemarks() }"
-											name="bankRemarks" onDrag="return false"
-											onDrop="return false" autocomplete="off" class="readonly"></td>
+											style="width: 360px" id="bankRemark" readonly
+											value="${getData.getBankRemarks() }" name="bankRemarks"
+											onDrag="return false" onDrop="return false"
+											autocomplete="off" class="readonly"></td>
 									</tr>
 
 								</table>
@@ -344,12 +382,13 @@
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
 									<tr>
-										<td><b>Re1 Customer Name </b></td>
+										<td><b>Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="onersname" readonly tabindex=-1
-											value="${getData.getOnersname() }" style="width: 360px"
-											class="readonly"></td>
+											name="customername" id="customername" tabindex=-1
+											value="${getData.getCustomername() }" class="readonly"
+											style="width: 380px"></td>
 									</tr>
+
 
 									<tr>
 										<td><b>Name matched</b>&nbsp;&nbsp;&nbsp;&nbsp;<input
@@ -385,6 +424,19 @@
 											onDrop="return false" autocomplete="off"></td>
 									</tr>
 
+									<tr id="hideBankProof">
+										<td><b>Bank Proof <span class="starmark">*</span></b></td>
+										<td style="padding-left: 10px;"><select name="bankproof"
+											id="bankproof" style="width: 185px" tabindex=1>
+												<option value="select">---- Select ----</option>
+												<option value="Cheque Copy" id="cheqcopy">Cheque
+													Copy</option>
+												<option value="Passbook" id="passbook">Passbook</option>
+												<option value="Bank Statement" id="bankstatement">Bank
+													Statement</option>
+										</select></td>
+									</tr>
+
 								</table>
 							</div>
 						</div>
@@ -401,8 +453,8 @@
 							<div class="col-sm-8 col-md-8">
 								<br> <label id="discrepancyraised"><b>Discrepancy
 										Raised</b></label> <select id="selectchoice">
-									<option value="yes">Yes</option>
-									<option value="no" selected>No</option>
+									<option value="yes" id="yes">Yes</option>
+									<option value="no" id="no" selected>No</option>
 								</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
 										Reason</b></label> <select name="discripancytag" id="discripancytag"
 									id="discripancytag">

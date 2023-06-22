@@ -31,7 +31,8 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_srufile> srufile(String startdate, String enddate) {
 
-		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status from [payout].[dbo].[sru_masterfile]";
+		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status,reason from [payout].[dbo].[sru_masterfile] where convert(date,[upl_date],105) between '"
+				+ startdate + "' and '" + enddate + "' ";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_srufile>>() {
 			@Override
@@ -42,7 +43,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), rs.getString(20));
 					studentList.add(student);
 				}
 				return studentList;
@@ -225,7 +226,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -247,7 +248,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -269,7 +270,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -291,7 +292,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -313,7 +314,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -335,7 +336,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -357,7 +358,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -379,7 +380,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -401,7 +402,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -423,7 +424,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19), null);
 					studentList.add(student);
 				}
 				return studentList;

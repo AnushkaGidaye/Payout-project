@@ -2,30 +2,34 @@ package com.prodata.Payoutprocess.model;
 
 public class Export_SamplingFile {
 
-	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, micrCode, bankName, branchName, custFullName,
-			clientNumber, finalRemarks, processByName, processByDate;
+	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
+			clientNumber, remarks, finalRemarks, processByName, processByDate, deuDate, bankproof;
 
 	public Export_SamplingFile() {
 
 	}
 
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
-			String ifscCode, String micrCode, String bankName, String branchName, String custFullName,
-			String clientNumber, String finalRemarks, String processByName, String processByDate) {
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
+			String clientNumber, String remarks, String finalRemarks, String processByName, String processByDate,
+			String deuDate, String bankproof) {
 		super();
 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
 		this.paymentMode = paymentMode;
 		this.bankAccNo = bankAccNo;
 		this.ifscCode = ifscCode;
-		this.micrCode = micrCode;
+		this.nmCode = nmCode;
 		this.bankName = bankName;
 		this.branchName = branchName;
 		this.custFullName = custFullName;
 		this.clientNumber = clientNumber;
+		this.remarks = remarks;
 		this.finalRemarks = finalRemarks;
 		this.processByName = processByName;
 		this.processByDate = processByDate;
+		this.deuDate = deuDate;
+		this.bankproof = bankproof;
 	}
 
 	public String getContractNo() {
@@ -68,12 +72,12 @@ public class Export_SamplingFile {
 		this.ifscCode = ifscCode;
 	}
 
-	public String getMicrCode() {
-		return micrCode;
+	public String getNmCode() {
+		return nmCode;
 	}
 
-	public void setMicrCode(String micrCode) {
-		this.micrCode = micrCode;
+	public void setNmCode(String nmCode) {
+		this.nmCode = nmCode;
 	}
 
 	public String getBankName() {
@@ -108,6 +112,14 @@ public class Export_SamplingFile {
 		this.clientNumber = clientNumber;
 	}
 
+	public String getRemarks() {
+		return remarks;
+	}
+
+	public void setRemarks(String remarks) {
+		this.remarks = remarks;
+	}
+
 	public String getFinalRemarks() {
 		return finalRemarks;
 	}
@@ -132,13 +144,30 @@ public class Export_SamplingFile {
 		this.processByDate = processByDate;
 	}
 
+	public String getDeuDate() {
+		return deuDate;
+	}
+
+	public void setDeuDate(String deuDate) {
+		this.deuDate = deuDate;
+	}
+
+	public String getBankproof() {
+		return bankproof;
+	}
+
+	public void setBankproof(String bankproof) {
+		this.bankproof = bankproof;
+	}
+
 	@Override
 	public String toString() {
 		return "Export_SamplingFile [contractNo=" + contractNo + ", applicationNo=" + applicationNo + ", paymentMode="
-				+ paymentMode + ", bankAccNo=" + bankAccNo + ", ifscCode=" + ifscCode + ", micrCode=" + micrCode
+				+ paymentMode + ", bankAccNo=" + bankAccNo + ", ifscCode=" + ifscCode + ", nmCode=" + nmCode
 				+ ", bankName=" + bankName + ", branchName=" + branchName + ", custFullName=" + custFullName
-				+ ", clientNumber=" + clientNumber + ", finalRemarks=" + finalRemarks + ", processByName="
-				+ processByName + ", processByDate=" + processByDate + "]";
+				+ ", clientNumber=" + clientNumber + ", remarks=" + remarks + ", finalRemarks=" + finalRemarks
+				+ ", processByName=" + processByName + ", processByDate=" + processByDate + ", deuDate=" + deuDate
+				+ ", bankproof=" + bankproof + "]";
 	}
 
 }

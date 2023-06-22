@@ -74,6 +74,14 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(SamplingCansoExport.class);
 
+			} else if ("Co-initiated Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(Co_Initiated_Export.class);
+
+			} else if ("Co-initiated Epm Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(Co_InitiatedEpmFile_Export.class);
+
 			}
 			response = export.fileexport(startdate, enddate, s);
 

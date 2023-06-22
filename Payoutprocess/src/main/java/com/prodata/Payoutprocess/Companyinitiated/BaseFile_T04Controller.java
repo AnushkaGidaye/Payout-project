@@ -49,6 +49,7 @@ public class BaseFile_T04Controller {
 					String.class);
 
 			BaseFile getData = null;
+
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
@@ -59,11 +60,13 @@ public class BaseFile_T04Controller {
 
 			basefileservices.updateUserPartial(empId);
 			getData = basefileservices.getappDetailsPartial(u.getEmpid());
+
 			List<String> displaydata = baseFileServices.discripancytag();
 
 			m.addAttribute("getData", getData);
-			m.addAttribute("countOfUser", countOfuser);
+			m.addAttribute("countOfUser1", countOfuser);
 			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
 			m.addAttribute("currentdate", currentdate);
 			s.setAttribute("status", status);
 			m.addAttribute("status", status);
@@ -104,8 +107,9 @@ public class BaseFile_T04Controller {
 			List<String> displaydata = baseFileServices.discripancytag();
 
 			m.addAttribute("getData", getData);
-			m.addAttribute("countOfUser", countOfuser);
+			m.addAttribute("countOfUser1", countOfuser);
 			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
 			m.addAttribute("currentdate", currentdate);
 			s.setAttribute("status", status);
 			m.addAttribute("status", status);
@@ -165,7 +169,17 @@ public class BaseFile_T04Controller {
 
 			if ("partialOk".equalsIgnoreCase(status)) {
 
-				basefileservices.insertpartialok(coinitiated, policyno);
+				// if(!coinitiated.getVaccountnumber().equals(db) || coinitiated.
+
+				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+
+				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
+
+					basefileservices.insertpartialok(coinitiated, policyno, true);
+				} else {
+					basefileservices.insertpartialok(coinitiated, policyno, false);
+				}
 
 				return "redirect:/baseFileT_04/partialOk?status=" + status;
 

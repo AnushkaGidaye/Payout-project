@@ -64,6 +64,7 @@ public class SRUMaterFile_Export implements ExportProcessor {
 		XSSFCell headerCell17 = rowHeader.createCell(16);
 		XSSFCell headerCell18 = rowHeader.createCell(17);
 		XSSFCell headerCell19 = rowHeader.createCell(18);
+		XSSFCell headerCell20 = rowHeader.createCell(19);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -153,6 +154,9 @@ public class SRUMaterFile_Export implements ExportProcessor {
 		headerCell19.setCellValue("Status");
 		headerCell19.setCellStyle(style);
 
+		headerCell20.setCellValue("Reason");
+		headerCell20.setCellStyle(style);
+
 		List<Export_srufile> transactionList = assignmentbasedservice.srufile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
@@ -176,6 +180,7 @@ public class SRUMaterFile_Export implements ExportProcessor {
 			XSSFCell remark = empDataRow.createCell(16);
 			XSSFCell prn = empDataRow.createCell(17);
 			XSSFCell status = empDataRow.createCell(18);
+			XSSFCell reason = empDataRow.createCell(19);
 
 			mailreceiveddate.setCellValue(transactionList.get(row - 1).getMailreceiveddate());
 			assignby.setCellValue(transactionList.get(row - 1).getAssignby());
@@ -196,6 +201,7 @@ public class SRUMaterFile_Export implements ExportProcessor {
 			remark.setCellValue(transactionList.get(row - 1).getRemark());
 			prn.setCellValue(transactionList.get(row - 1).getPrn());
 			status.setCellValue(transactionList.get(row - 1).getStatus());
+			reason.setCellValue(transactionList.get(row - 1).getReason());
 
 			mailreceiveddate.setCellStyle(style1);
 			assignby.setCellStyle(style1);
@@ -216,6 +222,7 @@ public class SRUMaterFile_Export implements ExportProcessor {
 			remark.setCellStyle(style1);
 			prn.setCellStyle(style1);
 			status.setCellStyle(style1);
+			reason.setCellStyle(style1);
 
 		}
 

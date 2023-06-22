@@ -155,7 +155,7 @@ $(document).ready(function() {
 								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
 								$("#Vaccountnumber").val(data.accountnumber);
-								$("#ifsccode").val(data.ifsccode);
+								$("#ifscCode").val(data.ifsccode);
 								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
@@ -374,6 +374,9 @@ $(document).ready(function() {
 											$("#discripancytag").show();
 											$("#othersreason").show();
 											$("#others").show();
+											$("#hideBankProof").hide();
+
+											
 											document.getElementById("remarks").value = "Discrepancy";
 
 										} else if ($('#selectchoice').val() == 'no') {
@@ -383,6 +386,8 @@ $(document).ready(function() {
 											$("#othersreason").hide();
 											$("#others").hide();
 											$("#adddiscr").hide();
+											$("#hideBankProof").show();
+
 											document.getElementById("remarks").value = "Process";
 
 										}
@@ -519,8 +524,17 @@ $(document).ready(function() {
 										
 										
 											}
-												
-												if  ($("#bankproof").val() == 'select' && $("#status").val() != 'partialOk') {
+//												else if($("#discrepancyraised").change(function() {
+//													if($("#discrepancyraised").val()=="yes"){
+//														$("#bankproof").hide();
+//													}
+//													else{
+//														$("#bankproof").show();
+//														
+//													}
+//													
+//												}));
+												if  ($("#bankproof").val() == 'select' && $("#status").val() != 'partialOk' && $("#newadddiscr").val() != 'Discripancy Case') {
 													
 													$.confirm({
 														title: 'Error!',
@@ -535,6 +549,7 @@ $(document).ready(function() {
 											
 											
 												}
+												
 												
 									});
 	 

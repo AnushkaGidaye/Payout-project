@@ -88,7 +88,7 @@ public class BaseFileStatus_Export {
 		headerCell5.setCellValue("Ifsc Code");
 		headerCell5.setCellStyle(style1);
 
-		headerCell6.setCellValue("Micr Code");
+		headerCell6.setCellValue("Nm Code");
 		headerCell6.setCellStyle(style1);
 
 		headerCell7.setCellValue("Bank Name");
@@ -135,7 +135,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -277,7 +277,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -396,7 +396,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList1.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList1.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList1.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList1.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList1.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList1.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList1.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());
@@ -538,7 +538,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -680,7 +680,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -822,7 +822,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -964,7 +964,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -1106,7 +1106,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -1248,7 +1248,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -1343,7 +1343,7 @@ public class BaseFileStatus_Export {
 		headerCell5.setCellValue("Ifsc Code");
 		headerCell5.setCellStyle(style1);
 
-		headerCell6.setCellValue("Micr Code");
+		headerCell6.setCellValue("Nm Code");
 		headerCell6.setCellStyle(style1);
 
 		headerCell7.setCellValue("Bank Name");
@@ -1390,7 +1390,7 @@ public class BaseFileStatus_Export {
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
@@ -1438,7 +1438,7 @@ public class BaseFileStatus_Export {
 	public ResponseEntity<InputStreamResource> ConsoReport() throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
-		XSSFSheet sheet = workbook.createSheet("No Mandate");
+		XSSFSheet sheet = workbook.createSheet("Conso Report");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
 		XSSFCell headerCell2 = rowHeader.createCell(1);
@@ -1453,6 +1453,7 @@ public class BaseFileStatus_Export {
 		XSSFCell headerCell11 = rowHeader.createCell(10);
 		XSSFCell headerCell12 = rowHeader.createCell(11);
 		XSSFCell headerCell13 = rowHeader.createCell(12);
+		XSSFCell headerCell14 = rowHeader.createCell(13);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -1485,7 +1486,7 @@ public class BaseFileStatus_Export {
 		headerCell5.setCellValue("Ifsc Code");
 		headerCell5.setCellStyle(style1);
 
-		headerCell6.setCellValue("Micr Code");
+		headerCell6.setCellValue("Nm Code");
 		headerCell6.setCellStyle(style1);
 
 		headerCell7.setCellValue("Bank Name");
@@ -1503,11 +1504,14 @@ public class BaseFileStatus_Export {
 		headerCell11.setCellValue("Remarks");
 		headerCell11.setCellStyle(style1);
 
-		headerCell12.setCellValue("Sampler Name");
+		headerCell12.setCellValue("Final_Remarks");
 		headerCell12.setCellStyle(style1);
 
-		headerCell13.setCellValue("Sampling Date");
+		headerCell13.setCellValue("Sampler Name");
 		headerCell13.setCellStyle(style1);
+
+		headerCell14.setCellValue("Sampling Date");
+		headerCell14.setCellStyle(style1);
 
 		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.SamplingConsoReport();
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -1523,20 +1527,22 @@ public class BaseFileStatus_Export {
 			XSSFCell branchName = empDataRow.createCell(7);
 			XSSFCell custFullName = empDataRow.createCell(8);
 			XSSFCell clientNumber = empDataRow.createCell(9);
-			XSSFCell finalRemarks = empDataRow.createCell(10);
-			XSSFCell processByName = empDataRow.createCell(11);
-			XSSFCell processByDate = empDataRow.createCell(12);
+			XSSFCell remarks = empDataRow.createCell(10);
+			XSSFCell finalRemarks = empDataRow.createCell(11);
+			XSSFCell processByName = empDataRow.createCell(12);
+			XSSFCell processByDate = empDataRow.createCell(13);
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
 			applicationNo.setCellValue(transactionList.get(row - 1).getApplicationNo());
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
 			bankAccNo.setCellValue(transactionList.get(row - 1).getBankAccNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList.get(row - 1).getMicrCode());
+			micrCode.setCellValue(transactionList.get(row - 1).getNmCode());
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
 			clientNumber.setCellValue(transactionList.get(row - 1).getClientNumber());
+			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
 			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
@@ -1551,6 +1557,7 @@ public class BaseFileStatus_Export {
 			branchName.setCellStyle(style1);
 			custFullName.setCellStyle(style1);
 			clientNumber.setCellStyle(style1);
+			remarks.setCellStyle(style1);
 			finalRemarks.setCellStyle(style1);
 			processByName.setCellStyle(style1);
 			processByDate.setCellStyle(style1);

@@ -14,10 +14,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.CncFileUploadService;
-import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.FileProcessor;
 
 @Service
-public class AssignToFinops_Upload implements UploadProcessor {
+public class AssignToFinops_Upload implements FileProcessor {
 
 	@Autowired
 	CncFileUploadService cncbaseduplservice;

@@ -3,16 +3,17 @@ package com.prodata.Payoutprocess.model;
 public class Export_srufile {
 
 	String mailreceiveddate, assignby, callid, policyno, clientid, name, onersname, productcode, paymentreason,
-			paymenttype, finalamount, bankaccountno, ifsc, nmcode, paymentmode, onersstatus, remark, prn, status;
+			paymenttype, finalamount, bankaccountno, ifsc, nmcode, paymentmode, onersstatus, remark, prn, status,
+			reason;
 
 	public Export_srufile() {
-		
+
 	}
 
 	public Export_srufile(String mailreceiveddate, String assignby, String callid, String policyno, String clientid,
 			String name, String onersname, String productcode, String paymentreason, String paymenttype,
 			String finalamount, String bankaccountno, String ifsc, String nmcode, String paymentmode,
-			String onersstatus, String remark, String prn, String status) {
+			String onersstatus, String remark, String prn, String status, String reason) {
 		super();
 		this.mailreceiveddate = mailreceiveddate;
 		this.assignby = assignby;
@@ -33,6 +34,7 @@ public class Export_srufile {
 		this.remark = remark;
 		this.prn = prn;
 		this.status = status;
+		this.reason = reason;
 	}
 
 	public String getMailreceiveddate() {
@@ -187,14 +189,22 @@ public class Export_srufile {
 		this.status = status;
 	}
 
+	public String getReason() {
+		return reason;
+	}
+
+	public void setReason(String reason) {
+		this.reason = reason;
+	}
+
 	@Override
 	public String toString() {
-		return "Srufile [mailreceiveddate=" + mailreceiveddate + ", assignby=" + assignby + ", callid=" + callid
+		return "Export_srufile [mailreceiveddate=" + mailreceiveddate + ", assignby=" + assignby + ", callid=" + callid
 				+ ", policyno=" + policyno + ", clientid=" + clientid + ", name=" + name + ", onersname=" + onersname
 				+ ", productcode=" + productcode + ", paymentreason=" + paymentreason + ", paymenttype=" + paymenttype
 				+ ", finalamount=" + finalamount + ", bankaccountno=" + bankaccountno + ", ifsc=" + ifsc + ", nmcode="
 				+ nmcode + ", paymentmode=" + paymentmode + ", onersstatus=" + onersstatus + ", remark=" + remark
-				+ ", prn=" + prn + ", status=" + status + "]";
+				+ ", prn=" + prn + ", status=" + status + ", reason=" + reason + "]";
 	}
 
 }

@@ -27,6 +27,7 @@ import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
 import com.prodata.Payoutprocess.model.ExportMandateVerification;
+import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
@@ -532,5 +533,35 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	public List<Export_SamplingFile> SamplingConsoReport() {
 		return companyinitiatedexportrepo.SamplingConsoReport();
 	}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportOKCase(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportDiscrepancyCase(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportOkCase(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportDiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportDiscrepancyCase(startdate, enddate);
+	}
+
+	@Override
+	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllData(startdate, enddate);
+	}
+
+	@Override
+	public List<ExportOneRsData> co_initiatedAllOneRsData(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedOneRsData(startdate, enddate);
+		}
 
 }
