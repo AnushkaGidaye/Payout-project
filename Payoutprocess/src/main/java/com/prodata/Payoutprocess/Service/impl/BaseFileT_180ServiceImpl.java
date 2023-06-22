@@ -158,6 +158,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',flag='D' where ifsccode like 'PMC%' and [accno remark] != 'No Mandate'");
 
 		} else if (T_04Flag.equals("N")) {
+			
+			System.out.println("flag-----n");
 
 //			jdbctemplate.update(
 //					"update [payout].[dbo].[payoutfile] set maturitydate = FORMAT(cast(maturitydate as date),'dd-MM-yyyy') where type is null");
@@ -168,8 +170,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 			jdbctemplate.update(
 					"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where b.flag='Y' and a.contractno=b.policyno");
-//			jdbctemplate.update(
-//					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
 
 			jdbctemplate.update(
 					"UPDATE pf SET pf.[epmac] = CASE WHEN CHARINDEX('Account NO:', acc.calldesc) > 0 THEN REVERSE(LEFT(REVERSE(acc.calldesc), CHARINDEX(':', REVERSE(acc.calldesc)) - 1)) ELSE 'NA' END FROM [payout].[dbo].[payoutfile] pf INNER JOIN [payout].[dbo].[payoutfile] acc ON pf.contractno = acc.contractno WHERE pf.epmac IS NULL");
