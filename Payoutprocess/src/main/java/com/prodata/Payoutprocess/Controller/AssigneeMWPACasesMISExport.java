@@ -16,6 +16,7 @@ import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.DataFormat;
 import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
 import org.apache.poi.xssf.usermodel.XSSFFont;
@@ -26,6 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISBOAssigneeModel;
@@ -42,6 +44,9 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 
 	@Autowired
 	ExceptionRepo exceptionRepo;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s,
@@ -241,8 +246,455 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 
 		}
 
-		XSSFSheet sheet1 = workbook.createSheet("Main Data-Assigneee");
-		XSSFRow rowHeader1 = sheet1.createRow(0);
+		
+		
+		
+		
+		String vol1=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+				+ "WHERE Checkingstatus='Checking Pending' and DataEntrystatus='Data Entry Pending'",String.class);
+		
+		String vol2=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment Creation Pending to Owner'",String.class); 
+
+		String vol3=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment process to Owner'",String.class); 
+
+		
+		String vol4=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+				+ "where Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee & Owner both are same in Life Asia hence payment process to owner'",String.class); 
+
+		
+		String vol5=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'",String.class); 
+
+		
+		String vol6=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee has been detached hence payment process to owner'",String.class); 
+
+		
+		String vol7=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment process to assignee'",String.class); 
+
+		
+		String vol8=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment Creation Pending to Assignee'",String.class); 
+
+		
+		String vol9=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='Assignee cases allocated in CAMS Team'",String.class); 
+
+		
+		
+		String vol10=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Not Available' and DataEntrystatus='Data Entry Pending'",String.class); 
+
+		String vol11=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to MWPA'",String.class); 
+
+		String vol12=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to Owner-OCR Cases'",String.class); 
+
+		String vol13=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner'",String.class); 
+		String vol14=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Data entry done in Favour of Owner'",String.class); 
+
+		String vol15=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='MWPA cases allocated in CAMS Team'",String.class); 
+
+		String total1=jdbctemplate.queryForObject("SELECT SUM(counts) AS total_count\r\n"
+				+ "FROM (\r\n"
+				+ "    SELECT COUNT(*) AS counts\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Checking Pending' AND DataEntrystatus = 'Data Entry Pending'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment Creation Pending to Owner'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment process to Owner'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee & Owner both are same in Life Asia hence payment process to owner'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee has been detached hence payment process to owner'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment process to assignee'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment Creation Pending to Assignee'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+				+ "    WHERE Checkingstatus = 'Not Pertain to prodata' AND DataEntrystatus = 'Assignee cases allocated in CAMS Team'\r\n"
+				+ ") AS counts_table;\r\n"
+				+ "",String.class );
+		
+		String total2=jdbctemplate.queryForObject("\r\n"
+				+ "SELECT SUM(counts) AS total_count\r\n"
+				+ "FROM (\r\n"
+				+ "    SELECT COUNT(*) AS counts\r\n"
+				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Not Available' AND DataEntryMWPA = 'Data Entry Pending'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to MWPA'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to Owner-OCR Cases'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Data entry done in Favour of Owner'\r\n"
+				+ "    UNION ALL\r\n"
+				+ "    SELECT COUNT(*)\r\n"
+				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'Not Pertain to prodata' AND DataEntryMWPA = 'MWPA cases allocated in CAMS Team'\r\n"
+				+ ") AS counts_table;\r\n"
+				+ "", String.class);
+		
+		
+		
+		XSSFSheet sheet1 = workbook.createSheet("Table");
+		XSSFRow rowHeader01 = sheet1.createRow(1);
+		XSSFCell headerCell01 = rowHeader01.createCell(1);
+
+		XSSFRow rowHeader7 = sheet1.createRow(2);
+		XSSFCell headerCell93 = rowHeader7.createCell(1);
+		XSSFCell headerCell94 = rowHeader7.createCell(2);
+		XSSFCell headerCell95 = rowHeader7.createCell(3);
+
+		XSSFRow rowHeader8 = sheet1.createRow(3);
+		XSSFCell headerCell96 = rowHeader8.createCell(1);
+		XSSFCell headerCell97 = rowHeader8.createCell(2);
+		XSSFCell headerCellv1 = rowHeader8.createCell(3);
+
+		
+		XSSFRow rowHeader9 = sheet1.createRow(4);
+		XSSFCell headerCell98 = rowHeader9.createCell(1);
+		XSSFCell headerCell99 = rowHeader9.createCell(2);
+		XSSFCell headerCellv2 = rowHeader9.createCell(3);
+
+
+		XSSFRow rowHeader10 = sheet1.createRow(5);
+		XSSFCell headerCell100 = rowHeader10.createCell(2);
+		XSSFCell headerCellv3 = rowHeader10.createCell(3);
+
+
+		XSSFRow rowHeader11 = sheet1.createRow(6);
+		XSSFCell headerCell101 = rowHeader11.createCell(1);
+		XSSFCell headerCell102 = rowHeader11.createCell(2);
+		XSSFCell headerCellv4 = rowHeader11.createCell(3);
+
+
+		XSSFRow rowHeader12 = sheet1.createRow(7);
+		XSSFCell headerCell103 = rowHeader12.createCell(2);
+		XSSFCell headerCellv5 = rowHeader12.createCell(3);
+
+
+		XSSFRow rowHeader13 = sheet1.createRow(8);
+		XSSFCell headerCell104 = rowHeader13.createCell(2);
+		XSSFCell headerCellv6 = rowHeader13.createCell(3);
+
+
+		XSSFRow rowHeader14 = sheet1.createRow(9);
+		XSSFCell headerCell105 = rowHeader14.createCell(2);
+		XSSFCell headerCellv7 = rowHeader14.createCell(3);
+
+
+		XSSFRow rowHeader15 = sheet1.createRow(10);
+		XSSFCell headerCell106 = rowHeader15.createCell(2);
+		XSSFCell headerCellv8 = rowHeader15.createCell(3);
+
+
+		XSSFRow rowHeader16 = sheet1.createRow(11);
+		XSSFCell headerCell107 = rowHeader16.createCell(1);
+		XSSFCell headerCell108 = rowHeader16.createCell(2);
+		XSSFCell headerCellv9 = rowHeader16.createCell(3);
+
+
+		XSSFRow rowHeader17 = sheet1.createRow(12);
+		XSSFCell headerCell109 = rowHeader17.createCell(1);
+		XSSFCell headerCelltotal1 = rowHeader17.createCell(3);
+
+
+		XSSFRow rowHeader19 = sheet1.createRow(14);
+		XSSFCell headerCell111 = rowHeader19.createCell(1);
+
+		XSSFRow rowHeader20 = sheet1.createRow(15);
+		XSSFCell headerCell112 = rowHeader20.createCell(1);
+		XSSFCell headerCell113 = rowHeader20.createCell(2);
+		XSSFCell headerCell114 = rowHeader20.createCell(3);
+
+//		-------------------
+
+		XSSFRow rowHeader21 = sheet1.createRow(16);
+		XSSFCell headerCell115 = rowHeader21.createCell(1);
+		XSSFCell headerCell116 = rowHeader21.createCell(2);
+		XSSFCell headerCellv10 = rowHeader21.createCell(3);
+
+		
+		XSSFRow rowHeader22 = sheet1.createRow(17);
+		XSSFCell headerCell117 = rowHeader22.createCell(1);
+		XSSFCell headerCell118 = rowHeader22.createCell(2);
+		XSSFCell headerCellv11 = rowHeader22.createCell(3);
+
+
+		XSSFRow rowHeader23 = sheet1.createRow(18);
+		XSSFCell headerCell119 = rowHeader23.createCell(2);
+		XSSFCell headerCellv12 = rowHeader23.createCell(3);
+
+
+		XSSFRow rowHeader24 = sheet1.createRow(19);
+		XSSFCell headerCell120 = rowHeader24.createCell(2);
+		XSSFCell headerCellv13 = rowHeader24.createCell(3);
+
+
+		XSSFRow rowHeader25 = sheet1.createRow(20);
+		XSSFCell headerCell121 = rowHeader25.createCell(2);
+		XSSFCell headerCellv14 = rowHeader25.createCell(3);
+
+
+//		XSSFRow rowHeader26 = sheet6.createRow(21);
+//		XSSFCell headerCell122 = rowHeader26.createCell(1);
+//		XSSFCell headerCell123 = rowHeader26.createCell(2);
+
+		XSSFRow rowHeader26 = sheet1.createRow(21);
+		XSSFCell headerCell124 = rowHeader26.createCell(1);
+		XSSFCell headerCell125 = rowHeader26.createCell(2);
+		XSSFCell headerCellv15 = rowHeader26.createCell(3);
+
+
+		XSSFRow rowHeader27 = sheet1.createRow(22);
+		XSSFCell headerCell126 = rowHeader27.createCell(1);
+		XSSFCell headerCelltotal2 = rowHeader27.createCell(3);
+
+
+		XSSFFont font30 = workbook.createFont();
+		font30.setFontName("Calibri");
+		font30.setFontHeightInPoints((short) 11);
+		font30.setBold(true);
+
+		XSSFFont font31 = workbook.createFont();
+		font31.setFontName("Calibri");
+		font31.setColor(IndexedColors.WHITE.getIndex());
+		font31.setBold(true);
+		font31.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt6 = workbook.createDataFormat();
+		CellStyle cellStyle31 = workbook.createCellStyle();
+		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+		XSSFCellStyle style30 = workbook.createCellStyle();
+		style30.setFont(font31);
+		style30.setDataFormat(fmt6.getFormat("@"));
+		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style30.setBorderTop(BorderStyle.THIN);
+		style30.setBorderBottom(BorderStyle.THIN);
+		style30.setBorderRight(BorderStyle.THIN);
+		style30.setBorderLeft(BorderStyle.THIN);
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B2:D2"));
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B13:C13"));
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B15:D15"));
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B23:C23"));
+
+		XSSFCellStyle style31 = workbook.createCellStyle();
+		style31.setFont(font30);
+		style31.setDataFormat(fmt6.getFormat("@"));
+		style31.setBorderTop(BorderStyle.THIN);
+		style31.setBorderBottom(BorderStyle.THIN);
+		style31.setBorderRight(BorderStyle.THIN);
+		style31.setBorderLeft(BorderStyle.THIN);
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B5:B6"));
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B7:B11"));
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B18:B21"));
+
+		headerCell01.setCellValue("Assignee cases received in Today CNC 21.03.2023 to 30.05.2023");
+		headerCell01.setCellStyle(style30);
+
+		headerCell93.setCellValue("Checking status");
+		headerCell93.setCellStyle(style30);
+
+		headerCell94.setCellValue("Data Entry status");
+		headerCell94.setCellStyle(style30);
+
+		headerCell95.setCellValue("Volume");
+		headerCell95.setCellStyle(style30);
+
+		headerCell96.setCellValue("Checking Pending");
+		headerCell96.setCellStyle(style31);
+
+		headerCell97.setCellValue("Data Entry Pending");
+		headerCell97.setCellStyle(style31);
+
+		headerCellv1.setCellValue(vol1);
+		headerCellv1.setCellStyle(style31);
+		
+		headerCell98.setCellValue("Noc Letter Available");
+		headerCell98.setCellStyle(style31);
+
+		headerCell99.setCellValue("Payment Creation Pending to Owner");
+		headerCell99.setCellStyle(style31);
+		
+
+		headerCellv2.setCellValue(vol2);
+		headerCellv2.setCellStyle(style31);
+
+		headerCell100.setCellValue("Payment process to Owner");
+		headerCell100.setCellStyle(style31);
+		
+
+		headerCellv3.setCellValue(vol3);
+		headerCellv3.setCellStyle(style31);
+
+		headerCell101.setCellValue("Noc Letter Not Available");
+		headerCell101.setCellStyle(style31);
+
+		headerCell102.setCellValue("Assignee & Owner both are same in Life Asia hence payment process to owner");
+		headerCell102.setCellStyle(style31);
+
+
+		headerCellv4.setCellValue(vol4);
+		headerCellv4.setCellStyle(style31);
+		
+		headerCell103.setCellValue("Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner");
+		headerCell103.setCellStyle(style31);
+
+
+		headerCellv5.setCellValue(vol5);
+		headerCellv5.setCellStyle(style31);
+		
+		headerCell104.setCellValue("Assignee has been detached hence payment process to owner");
+		headerCell104.setCellStyle(style31);
+		
+
+		headerCellv6.setCellValue(vol6);
+		headerCellv6.setCellStyle(style31);
+
+		headerCell105.setCellValue("Payment process to assignee");
+		headerCell105.setCellStyle(style31);
+
+
+		headerCellv7.setCellValue(vol7);
+		headerCellv7.setCellStyle(style31);
+		
+		headerCell106.setCellValue("Payment Creation Pending to Assignee");
+		headerCell106.setCellStyle(style31);
+		
+
+		headerCellv8.setCellValue(vol8);
+		headerCellv8.setCellStyle(style31);
+
+		headerCell107.setCellValue("Not Pertain to prodata");
+		headerCell107.setCellStyle(style31);
+
+		headerCell108.setCellValue("Assignee cases allocated in CAMS Team");
+		headerCell108.setCellStyle(style31);
+
+
+		headerCellv9.setCellValue(vol9);
+		headerCellv9.setCellStyle(style31);
+		
+		headerCell109.setCellValue("Total");
+		headerCell109.setCellStyle(style30);
+
+		
+		headerCelltotal1.setCellValue(total1);
+		headerCelltotal1.setCellStyle(style30);
+		
+		
+		headerCell111.setCellValue("MWPA cases received in Today CNC 21.03.2023 to 30.05.2023");
+		headerCell111.setCellStyle(style30);
+
+		headerCell112.setCellValue("Checking status");
+		headerCell112.setCellStyle(style30);
+
+		headerCell113.setCellValue("Data Entry status");
+		headerCell113.setCellStyle(style30);
+
+		headerCell114.setCellValue("Volume");
+		headerCell114.setCellStyle(style30);
+
+		headerCell115.setCellValue("MWPA Form Not Available");
+		headerCell115.setCellStyle(style31);
+
+		headerCell116.setCellValue("Data Entry Pending");
+		headerCell116.setCellStyle(style31);
+		
+		headerCellv10.setCellValue(vol10);
+		headerCellv10.setCellStyle(style31);
+		
+
+		headerCell117.setCellValue("MWPA Form Available");
+		headerCell117.setCellStyle(style31);
+
+		headerCell118.setCellValue("Payment process to MWPA");
+		headerCell118.setCellStyle(style31);
+		
+		headerCellv11.setCellValue(vol11);
+		headerCellv11.setCellStyle(style31);
+		
+
+		headerCell119.setCellValue("Payment process to Owner-OCR Cases");
+		headerCell119.setCellStyle(style31);
+		
+		headerCellv12.setCellValue(vol12);
+		headerCellv12.setCellStyle(style31);
+		
+
+		headerCell120.setCellValue("As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner");
+		headerCell120.setCellStyle(style31);
+		
+		headerCellv13.setCellValue(vol13);
+		headerCellv13.setCellStyle(style31);
+		
+
+		headerCell121.setCellValue("Data entry done in Favour of Owner");
+		headerCell121.setCellStyle(style31);
+		
+		headerCellv14.setCellValue(vol14);
+		headerCellv14.setCellStyle(style31);
+		
+
+		headerCell124.setCellValue("Not Pertain to prodata");
+		headerCell124.setCellStyle(style31);
+
+		headerCell125.setCellValue("MWPA cases allocated in CAMS Team");
+		headerCell125.setCellStyle(style31);
+		
+		headerCellv15.setCellValue(vol15);
+		headerCellv15.setCellStyle(style31);
+		
+
+		headerCell126.setCellValue("Total");
+		headerCell126.setCellStyle(style30);
+		
+		headerCelltotal2.setCellValue(total2);
+		headerCelltotal2.setCellStyle(style30);
+	
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		XSSFSheet sheet3 = workbook.createSheet("Main Data-Assigneee");
+		XSSFRow rowHeader1 = sheet3.createRow(0);
 		XSSFCell headerCell22 = rowHeader1.createCell(0);
 		XSSFCell headerCell23 = rowHeader1.createCell(1);
 		XSSFCell headerCell24 = rowHeader1.createCell(2);
@@ -376,7 +828,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		List<AssigneeMWPACasesMISMainDataAssigneeeModel> transactionList1 = exceptionRepo
 				.AssigneeMWPACasesMISMainDataAssigneeefile(startdate, enddate, splname, vendname);
 		for (int row = 1; row <= transactionList1.size(); row++) {
-			XSSFRow empDataRow = sheet1.createRow(row);
+			XSSFRow empDataRow = sheet3.createRow(row);
 
 			XSSFCell contractNo = empDataRow.createCell(0);
 			XSSFCell assigneeNumber = empDataRow.createCell(1);
@@ -455,9 +907,9 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 
 		}
 
-		XSSFSheet sheet2 = workbook.createSheet("Main data MWPA");
-		XSSFRow rowHeader2 = sheet2.createRow(0);
-	
+		XSSFSheet sheet5 = workbook.createSheet("Main data MWPA");
+		XSSFRow rowHeader2 = sheet5.createRow(0);
+
 		XSSFCell headerCell46 = rowHeader2.createCell(0);
 		XSSFCell headerCell47 = rowHeader2.createCell(1);
 		XSSFCell headerCell48 = rowHeader2.createCell(2);
@@ -595,7 +1047,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		List<MaindataMWPAModel> transactionList2 = exceptionRepo.AssigneeMWPACasesMISMaindataMWPAfile(startdate,
 				enddate, splname, vendname);
 		for (int row = 1; row <= transactionList2.size(); row++) {
-			XSSFRow empDataRow = sheet2.createRow(row);
+			XSSFRow empDataRow = sheet5.createRow(row);
 
 			XSSFCell contractNo = empDataRow.createCell(0);
 			XSSFCell assigneeId = empDataRow.createCell(1);
@@ -676,10 +1128,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 			remarks.setCellStyle(style4);
 
 		}
-		
-		
-		
-		
+
 		XSSFSheet sheet4 = workbook.createSheet("BO-Assignee");
 		XSSFRow rowHeader3 = sheet4.createRow(0);
 		XSSFCell headerCell71 = rowHeader3.createCell(0);
@@ -693,7 +1142,6 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		XSSFCell headerCell79 = rowHeader3.createCell(8);
 		XSSFCell headerCell80 = rowHeader3.createCell(9);
 		XSSFCell headerCell81 = rowHeader3.createCell(10);
-		
 
 		XSSFFont font20 = workbook.createFont();
 		font20.setFontName("Calibri");
@@ -708,7 +1156,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 
 		DataFormat fmt21 = workbook.createDataFormat();
 		CellStyle cellStyle21 = workbook.createCellStyle();
-		cellStyle21 .setDataFormat(fmt21.getFormat("@"));
+		cellStyle21.setDataFormat(fmt21.getFormat("@"));
 
 		XSSFCellStyle style21 = workbook.createCellStyle();
 		style21.setFont(font21);
@@ -761,10 +1209,10 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		headerCell81.setCellValue("Status");
 		headerCell81.setCellStyle(style21);
 
-	
-		List<AssigneeMWPACasesMISBOAssigneeModel> transactionList5 = exceptionRepo.AssigneeMWPACasesMISBOAssigneefile(startdate, enddate, vendname, splname);
+		List<AssigneeMWPACasesMISBOAssigneeModel> transactionList5 = exceptionRepo
+				.AssigneeMWPACasesMISBOAssigneefile(startdate, enddate, vendname, splname);
 		for (int row = 1; row <= transactionList5.size(); row++) {
-			XSSFRow empDataRow = sheet.createRow(row);
+			XSSFRow empDataRow = sheet4.createRow(row);
 
 			XSSFCell contractNo = empDataRow.createCell(0);
 			XSSFCell assigneeId = empDataRow.createCell(1);
@@ -777,7 +1225,6 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 			XSSFCell dateOfDeath = empDataRow.createCell(8);
 			XSSFCell date = empDataRow.createCell(9);
 			XSSFCell status = empDataRow.createCell(10);
-		
 
 			contractNo.setCellValue(transactionList5.get(row - 1).getContractNo());
 			assigneeId.setCellValue(transactionList5.get(row - 1).getAssigneeId());
@@ -790,7 +1237,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 			dateOfDeath.setCellValue(transactionList5.get(row - 1).getDateOfDeath());
 			date.setCellValue(transactionList5.get(row - 1).getDate());
 			status.setCellValue(transactionList5.get(row - 1).getStatus());
-			
+
 			contractNo.setCellStyle(style20);
 			assigneeId.setCellStyle(style20);
 			assigneeName.setCellStyle(style20);
@@ -802,16 +1249,11 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 			dateOfDeath.setCellStyle(style20);
 			date.setCellStyle(style20);
 			status.setCellStyle(style20);
-		
 
 		}
 
-
-		
-		
-		
-		XSSFSheet sheet5 = workbook.createSheet("BO-MW");
-		XSSFRow rowHeader6 = sheet5.createRow(0);
+		XSSFSheet sheet6 = workbook.createSheet("BO-MW");
+		XSSFRow rowHeader6 = sheet6.createRow(0);
 		XSSFCell headerCell82 = rowHeader6.createCell(0);
 		XSSFCell headerCell83 = rowHeader6.createCell(1);
 		XSSFCell headerCell84 = rowHeader6.createCell(2);
@@ -819,8 +1261,6 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		XSSFCell headerCell86 = rowHeader6.createCell(4);
 		XSSFCell headerCell87 = rowHeader6.createCell(5);
 		XSSFCell headerCell88 = rowHeader6.createCell(6);
-		XSSFCell headerCell89= rowHeader6.createCell(7);
-		
 
 		XSSFFont font10 = workbook.createFont();
 		font10.setFontName("Calibri");
@@ -835,7 +1275,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 
 		DataFormat fmt5 = workbook.createDataFormat();
 		CellStyle cellStyle11 = workbook.createCellStyle();
-		cellStyle.setDataFormat(fmt5.getFormat("@"));
+		cellStyle11.setDataFormat(fmt5.getFormat("@"));
 
 		XSSFCellStyle style10 = workbook.createCellStyle();
 		style10.setFont(font11);
@@ -876,11 +1316,10 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		headerCell88.setCellValue("Date");
 		headerCell88.setCellStyle(style10);
 
-
-		
-		List<AssigneeMWPACasesMISBOMWModel> transactionList7 = exceptionRepo.AssigneeMWPACasesMISBOMWfile(startdate, enddate, vendname, splname);
+		List<AssigneeMWPACasesMISBOMWModel> transactionList7 = exceptionRepo.AssigneeMWPACasesMISBOMWfile(startdate,
+				enddate, vendname, splname);
 		for (int row = 1; row <= transactionList7.size(); row++) {
-			XSSFRow empDataRow = sheet.createRow(row);
+			XSSFRow empDataRow = sheet6.createRow(row);
 
 			XSSFCell contract = empDataRow.createCell(0);
 			XSSFCell productCode = empDataRow.createCell(1);
@@ -889,7 +1328,6 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 			XSSFCell deathDate = empDataRow.createCell(4);
 			XSSFCell srcebus = empDataRow.createCell(5);
 			XSSFCell date = empDataRow.createCell(6);
-		
 
 			contract.setCellValue(transactionList7.get(row - 1).getContract());
 			productCode.setCellValue(transactionList7.get(row - 1).getProductCode());
@@ -898,7 +1336,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 			deathDate.setCellValue(transactionList7.get(row - 1).getDeathDate());
 			srcebus.setCellValue(transactionList7.get(row - 1).getSrcebus());
 			date.setCellValue(transactionList7.get(row - 1).getDate());
-			
+
 			contract.setCellStyle(style11);
 			productCode.setCellStyle(style11);
 			statcode.setCellStyle(style11);
@@ -906,175 +1344,462 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 			deathDate.setCellStyle(style11);
 			srcebus.setCellStyle(style11);
 			date.setCellStyle(style11);
-		
 
 		}
-		
-		
+
 		// ---------------------------table---------------------------
+		
+//	
+//		String vol1=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+//				+ "WHERE Checkingstatus='Checking Pending' and DataEntrystatus='Data Entry Pending'",String.class);
+//		
+//		String vol2=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+//				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment Creation Pending to Owner'",String.class); 
+//
+//		String vol3=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+//				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment process to Owner'",String.class); 
+//
+//		
+//		String vol4=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+//				+ "where Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee & Owner both are same in Life Asia hence payment process to owner'",String.class); 
+//
+//		
+//		String vol5=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+//				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'",String.class); 
+//
+//		
+//		String vol6=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+//				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee has been detached hence payment process to owner'",String.class); 
+//
+//		
+//		String vol7=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment process to assignee'",String.class); 
+//
+//		
+//		String vol8=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment Creation Pending to Assignee'",String.class); 
+//
+//		
+//		String vol9=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='Assignee cases allocated in CAMS Team'",String.class); 
+//
+//		
+//		
+//		String vol10=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Not Available' and DataEntrystatus='Data Entry Pending'",String.class); 
+//
+//		String vol11=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to MWPA'",String.class); 
+//
+//		String vol12=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to Owner-OCR Cases'",String.class); 
+//
+//		String vol13=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner'",String.class); 
+//		String vol14=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Data entry done in Favour of Owner'",String.class); 
+//
+//		String vol15=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='MWPA cases allocated in CAMS Team'",String.class); 
+//
+//		String total1=jdbctemplate.queryForObject("SELECT SUM(counts) AS total_count\r\n"
+//				+ "FROM (\r\n"
+//				+ "    SELECT COUNT(*) AS counts\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Checking Pending' AND DataEntrystatus = 'Data Entry Pending'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment Creation Pending to Owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment process to Owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee & Owner both are same in Life Asia hence payment process to owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee has been detached hence payment process to owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment process to assignee'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment Creation Pending to Assignee'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Not Pertain to prodata' AND DataEntrystatus = 'Assignee cases allocated in CAMS Team'\r\n"
+//				+ ") AS counts_table;\r\n"
+//				+ "",String.class );
+//		
+//		String total2=jdbctemplate.queryForObject("\r\n"
+//				+ "SELECT SUM(counts) AS total_count\r\n"
+//				+ "FROM (\r\n"
+//				+ "    SELECT COUNT(*) AS counts\r\n"
+//				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+//				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Not Available' AND DataEntryMWPA = 'Data Entry Pending'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+//				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to MWPA'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+//				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to Owner-OCR Cases'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+//				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+//				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Data entry done in Favour of Owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
+//				+ "    WHERE CheckingStatusMWPA = 'Not Pertain to prodata' AND DataEntryMWPA = 'MWPA cases allocated in CAMS Team'\r\n"
+//				+ ") AS counts_table;\r\n"
+//				+ "", String.class);
+//		
+//		
+//		
+//		XSSFSheet sheet1 = workbook.createSheet("Table");
+//		XSSFRow rowHeader01 = sheet1.createRow(1);
+//		XSSFCell headerCell01 = rowHeader01.createCell(1);
+//
+//		XSSFRow rowHeader7 = sheet1.createRow(2);
+//		XSSFCell headerCell93 = rowHeader7.createCell(1);
+//		XSSFCell headerCell94 = rowHeader7.createCell(2);
+//		XSSFCell headerCell95 = rowHeader7.createCell(3);
+//
+//		XSSFRow rowHeader8 = sheet1.createRow(3);
+//		XSSFCell headerCell96 = rowHeader8.createCell(1);
+//		XSSFCell headerCell97 = rowHeader8.createCell(2);
+//		XSSFCell headerCellv1 = rowHeader8.createCell(3);
+//
+//		
+//		XSSFRow rowHeader9 = sheet1.createRow(4);
+//		XSSFCell headerCell98 = rowHeader9.createCell(1);
+//		XSSFCell headerCell99 = rowHeader9.createCell(2);
+//		XSSFCell headerCellv2 = rowHeader9.createCell(3);
+//
+//
+//		XSSFRow rowHeader10 = sheet1.createRow(5);
+//		XSSFCell headerCell100 = rowHeader10.createCell(2);
+//		XSSFCell headerCellv3 = rowHeader10.createCell(3);
+//
+//
+//		XSSFRow rowHeader11 = sheet1.createRow(6);
+//		XSSFCell headerCell101 = rowHeader11.createCell(1);
+//		XSSFCell headerCell102 = rowHeader11.createCell(2);
+//		XSSFCell headerCellv4 = rowHeader11.createCell(3);
+//
+//
+//		XSSFRow rowHeader12 = sheet1.createRow(7);
+//		XSSFCell headerCell103 = rowHeader12.createCell(2);
+//		XSSFCell headerCellv5 = rowHeader12.createCell(3);
+//
+//
+//		XSSFRow rowHeader13 = sheet1.createRow(8);
+//		XSSFCell headerCell104 = rowHeader13.createCell(2);
+//		XSSFCell headerCellv6 = rowHeader13.createCell(3);
+//
+//
+//		XSSFRow rowHeader14 = sheet1.createRow(9);
+//		XSSFCell headerCell105 = rowHeader14.createCell(2);
+//		XSSFCell headerCellv7 = rowHeader14.createCell(3);
+//
+//
+//		XSSFRow rowHeader15 = sheet1.createRow(10);
+//		XSSFCell headerCell106 = rowHeader15.createCell(2);
+//		XSSFCell headerCellv8 = rowHeader15.createCell(3);
+//
+//
+//		XSSFRow rowHeader16 = sheet1.createRow(11);
+//		XSSFCell headerCell107 = rowHeader16.createCell(1);
+//		XSSFCell headerCell108 = rowHeader16.createCell(2);
+//		XSSFCell headerCellv9 = rowHeader16.createCell(3);
+//
+//
+//		XSSFRow rowHeader17 = sheet1.createRow(12);
+//		XSSFCell headerCell109 = rowHeader17.createCell(1);
+//		XSSFCell headerCelltotal1 = rowHeader17.createCell(3);
+//
+//
+//		XSSFRow rowHeader19 = sheet1.createRow(14);
+//		XSSFCell headerCell111 = rowHeader19.createCell(1);
+//
+//		XSSFRow rowHeader20 = sheet1.createRow(15);
+//		XSSFCell headerCell112 = rowHeader20.createCell(1);
+//		XSSFCell headerCell113 = rowHeader20.createCell(2);
+//		XSSFCell headerCell114 = rowHeader20.createCell(3);
+//
+////		-------------------
+//
+//		XSSFRow rowHeader21 = sheet1.createRow(16);
+//		XSSFCell headerCell115 = rowHeader21.createCell(1);
+//		XSSFCell headerCell116 = rowHeader21.createCell(2);
+//		XSSFCell headerCellv10 = rowHeader21.createCell(3);
+//
+//		
+//		XSSFRow rowHeader22 = sheet1.createRow(17);
+//		XSSFCell headerCell117 = rowHeader22.createCell(1);
+//		XSSFCell headerCell118 = rowHeader22.createCell(2);
+//		XSSFCell headerCellv11 = rowHeader22.createCell(3);
+//
+//
+//		XSSFRow rowHeader23 = sheet1.createRow(18);
+//		XSSFCell headerCell119 = rowHeader23.createCell(2);
+//		XSSFCell headerCellv12 = rowHeader23.createCell(3);
+//
+//
+//		XSSFRow rowHeader24 = sheet1.createRow(19);
+//		XSSFCell headerCell120 = rowHeader24.createCell(2);
+//		XSSFCell headerCellv13 = rowHeader24.createCell(3);
+//
+//
+//		XSSFRow rowHeader25 = sheet1.createRow(20);
+//		XSSFCell headerCell121 = rowHeader25.createCell(2);
+//		XSSFCell headerCellv14 = rowHeader25.createCell(3);
+//
+//
+////		XSSFRow rowHeader26 = sheet6.createRow(21);
+////		XSSFCell headerCell122 = rowHeader26.createCell(1);
+////		XSSFCell headerCell123 = rowHeader26.createCell(2);
+//
+//		XSSFRow rowHeader26 = sheet1.createRow(21);
+//		XSSFCell headerCell124 = rowHeader26.createCell(1);
+//		XSSFCell headerCell125 = rowHeader26.createCell(2);
+//		XSSFCell headerCellv15 = rowHeader26.createCell(3);
+//
+//
+//		XSSFRow rowHeader27 = sheet1.createRow(22);
+//		XSSFCell headerCell126 = rowHeader27.createCell(1);
+//		XSSFCell headerCelltotal2 = rowHeader27.createCell(3);
+//
+//
+//		XSSFFont font30 = workbook.createFont();
+//		font30.setFontName("Calibri");
+//		font30.setFontHeightInPoints((short) 11);
+//		font30.setBold(true);
+//
+//		XSSFFont font31 = workbook.createFont();
+//		font31.setFontName("Calibri");
+//		font31.setColor(IndexedColors.WHITE.getIndex());
+//		font31.setBold(true);
+//		font31.setFontHeightInPoints((short) 11);
+//
+//		DataFormat fmt6 = workbook.createDataFormat();
+//		CellStyle cellStyle31 = workbook.createCellStyle();
+//		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+//
+//		XSSFCellStyle style30 = workbook.createCellStyle();
+//		style30.setFont(font31);
+//		style30.setDataFormat(fmt6.getFormat("@"));
+//		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+//		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+//		style30.setBorderTop(BorderStyle.THIN);
+//		style30.setBorderBottom(BorderStyle.THIN);
+//		style30.setBorderRight(BorderStyle.THIN);
+//		style30.setBorderLeft(BorderStyle.THIN);
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B2:D2"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B13:C13"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B15:D15"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B23:C23"));
+//
+//		XSSFCellStyle style31 = workbook.createCellStyle();
+//		style31.setFont(font30);
+//		style31.setDataFormat(fmt6.getFormat("@"));
+//		style31.setBorderTop(BorderStyle.THIN);
+//		style31.setBorderBottom(BorderStyle.THIN);
+//		style31.setBorderRight(BorderStyle.THIN);
+//		style31.setBorderLeft(BorderStyle.THIN);
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B5:B6"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B7:B11"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B18:B21"));
+//
+//		headerCell01.setCellValue("Assignee cases received in Today CNC 21.03.2023 to 30.05.2023");
+//		headerCell01.setCellStyle(style30);
+//
+//		headerCell93.setCellValue("Checking status");
+//		headerCell93.setCellStyle(style30);
+//
+//		headerCell94.setCellValue("Data Entry status");
+//		headerCell94.setCellStyle(style30);
+//
+//		headerCell95.setCellValue("Volume");
+//		headerCell95.setCellStyle(style30);
+//
+//		headerCell96.setCellValue("Checking Pending");
+//		headerCell96.setCellStyle(style31);
+//
+//		headerCell97.setCellValue("Data Entry Pending");
+//		headerCell97.setCellStyle(style31);
+//
+//		headerCellv1.setCellValue(vol1);
+//		headerCellv1.setCellStyle(style31);
+//		
+//		headerCell98.setCellValue("Noc Letter Available");
+//		headerCell98.setCellStyle(style31);
+//
+//		headerCell99.setCellValue("Payment Creation Pending to Owner");
+//		headerCell99.setCellStyle(style31);
+//		
+//
+//		headerCellv2.setCellValue(vol2);
+//		headerCellv2.setCellStyle(style31);
+//
+//		headerCell100.setCellValue("Payment process to Owner");
+//		headerCell100.setCellStyle(style31);
+//		
+//
+//		headerCellv3.setCellValue(vol3);
+//		headerCellv3.setCellStyle(style31);
+//
+//		headerCell101.setCellValue("Noc Letter Not Available");
+//		headerCell101.setCellStyle(style31);
+//
+//		headerCell102.setCellValue("Assignee & Owner both are same in Life Asia hence payment process to owner");
+//		headerCell102.setCellStyle(style31);
+//
+//
+//		headerCellv4.setCellValue(vol4);
+//		headerCellv4.setCellStyle(style31);
+//		
+//		headerCell103.setCellValue("Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner");
+//		headerCell103.setCellStyle(style31);
+//
+//
+//		headerCellv5.setCellValue(vol5);
+//		headerCellv5.setCellStyle(style31);
+//		
+//		headerCell104.setCellValue("Assignee has been detached hence payment process to owner");
+//		headerCell104.setCellStyle(style31);
+//		
+//
+//		headerCellv6.setCellValue(vol6);
+//		headerCellv6.setCellStyle(style31);
+//
+//		headerCell105.setCellValue("Payment process to assignee");
+//		headerCell105.setCellStyle(style31);
+//
+//
+//		headerCellv7.setCellValue(vol7);
+//		headerCellv7.setCellStyle(style31);
+//		
+//		headerCell106.setCellValue("Payment Creation Pending to Assignee");
+//		headerCell106.setCellStyle(style31);
+//		
+//
+//		headerCellv8.setCellValue(vol8);
+//		headerCellv8.setCellStyle(style31);
+//
+//		headerCell107.setCellValue("Not Pertain to prodata");
+//		headerCell107.setCellStyle(style31);
+//
+//		headerCell108.setCellValue("Assignee cases allocated in CAMS Team");
+//		headerCell108.setCellStyle(style31);
+//
+//
+//		headerCellv9.setCellValue(vol9);
+//		headerCellv9.setCellStyle(style31);
+//		
+//		headerCell109.setCellValue("Total");
+//		headerCell109.setCellStyle(style30);
+//
+//		
+//		headerCelltotal1.setCellValue(total1);
+//		headerCelltotal1.setCellStyle(style30);
+//		
+//		
+//		headerCell111.setCellValue("MWPA cases received in Today CNC 21.03.2023 to 30.05.2023");
+//		headerCell111.setCellStyle(style30);
+//
+//		headerCell112.setCellValue("Checking status");
+//		headerCell112.setCellStyle(style30);
+//
+//		headerCell113.setCellValue("Data Entry status");
+//		headerCell113.setCellStyle(style30);
+//
+//		headerCell114.setCellValue("Volume");
+//		headerCell114.setCellStyle(style30);
+//
+//		headerCell115.setCellValue("MWPA Form Not Available");
+//		headerCell115.setCellStyle(style31);
+//
+//		headerCell116.setCellValue("Data Entry Pending");
+//		headerCell116.setCellStyle(style31);
+//		
+//		headerCellv10.setCellValue(vol10);
+//		headerCellv10.setCellStyle(style31);
+//		
+//
+//		headerCell117.setCellValue("MWPA Form Available");
+//		headerCell117.setCellStyle(style31);
+//
+//		headerCell118.setCellValue("Payment process to MWPA");
+//		headerCell118.setCellStyle(style31);
+//		
+//		headerCellv11.setCellValue(vol11);
+//		headerCellv11.setCellStyle(style31);
+//		
+//
+//		headerCell119.setCellValue("Payment process to Owner-OCR Cases");
+//		headerCell119.setCellStyle(style31);
+//		
+//		headerCellv12.setCellValue(vol12);
+//		headerCellv12.setCellStyle(style31);
+//		
+//
+//		headerCell120.setCellValue("As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner");
+//		headerCell120.setCellStyle(style31);
+//		
+//		headerCellv13.setCellValue(vol13);
+//		headerCellv13.setCellStyle(style31);
+//		
+//
+//		headerCell121.setCellValue("Data entry done in Favour of Owner");
+//		headerCell121.setCellStyle(style31);
+//		
+//		headerCellv14.setCellValue(vol14);
+//		headerCellv14.setCellStyle(style31);
+//		
+//
+//		headerCell124.setCellValue("Not Pertain to prodata");
+//		headerCell124.setCellStyle(style31);
+//
+//		headerCell125.setCellValue("MWPA cases allocated in CAMS Team");
+//		headerCell125.setCellStyle(style31);
+//		
+//		headerCellv15.setCellValue(vol15);
+//		headerCellv15.setCellStyle(style31);
+//		
+//
+//		headerCell126.setCellValue("Total");
+//		headerCell126.setCellStyle(style30);
+//		
+//		headerCelltotal2.setCellValue(total2);
+//		headerCelltotal2.setCellStyle(style30);
+//		
+		
+		
 
-
-		XSSFSheet sheet6= workbook.createSheet("Table");
-		XSSFRow rowHeader7 = sheet6.createRow(0);
-		XSSFCell headerCell90= rowHeader7.createCell(1);
-		XSSFCell headerCell91 = rowHeader7.createCell(2);
-		XSSFCell headerCell92 = rowHeader7.createCell(3);
-		
-		XSSFCell headerCell93= rowHeader7.createCell(15);
-		XSSFCell headerCell94 = rowHeader7.createCell(16);
-		XSSFCell headerCell95 = rowHeader7.createCell(17);
-		
-		
-
-
-		XSSFFont font30 = workbook.createFont();
-		font30.setFontName("Calibri");
-		font30.setFontHeightInPoints((short) 11);
-		font30.setBold(true);
-
-		XSSFFont font31 = workbook.createFont();
-		font31.setFontName("Calibri");
-		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
-		font31.setFontHeightInPoints((short) 11);
-
-		DataFormat fmt6 = workbook.createDataFormat();
-		CellStyle cellStyle31 = workbook.createCellStyle();
-		cellStyle31.setDataFormat(fmt6.getFormat("@"));
-
-		XSSFCellStyle style30 = workbook.createCellStyle();
-		style30.setFont(font31);
-		style30.setDataFormat(fmt6.getFormat("@"));
-		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
-		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
-		style30.setBorderTop(BorderStyle.THIN);
-		style30.setBorderBottom(BorderStyle.THIN);
-		style30.setBorderRight(BorderStyle.THIN);
-		style30.setBorderLeft(BorderStyle.THIN);
-
-		XSSFCellStyle style31 = workbook.createCellStyle();
-		style31.setFont(font30);
-		style31.setDataFormat(fmt6.getFormat("@"));
-		style31.setBorderTop(BorderStyle.THIN);
-		style31.setBorderBottom(BorderStyle.THIN);
-		style31.setBorderRight(BorderStyle.THIN);
-		style31.setBorderLeft(BorderStyle.THIN);
-
-		headerCell90.setCellValue("Checking status");
-		headerCell90.setCellStyle(style30);
-
-		headerCell91.setCellValue("Data Entry status");
-		headerCell91.setCellStyle(style30);
-
-		headerCell92.setCellValue("Volume");
-		headerCell92.setCellStyle(style30);
-		
-		
-		headerCell93.setCellValue("Checking status");
-		headerCell93.setCellStyle(style30);
-
-		headerCell94.setCellValue("Data Entry status");
-		headerCell94.setCellStyle(style30);
-
-		headerCell95.setCellValue("Volume");
-		headerCell95.setCellStyle(style30);
-
-	
-		
-		List<AssigneeMWPAMisTableModel> transactionList8 = exceptionRepo.AssigneeMWPAMisTablefile(startdate, enddate, vendname, splname);
-		for (int row = 1; row <= transactionList8.size(); row++) {
-			XSSFRow empDataRow = sheet6.createRow(row);
-
-			XSSFCell checkingstatus = empDataRow.createCell(1);
-			XSSFCell dataEntrystatus = empDataRow.createCell(2);
-			XSSFCell volume = empDataRow.createCell(3);
-		
-
-			XSSFCell checkingStatusMWPA = empDataRow.createCell(15);
-			XSSFCell dataEntryMWPA = empDataRow.createCell(16);
-			XSSFCell volumeMwpa = empDataRow.createCell(17);
-		
-		
-
-			checkingstatus.setCellValue(transactionList8.get(row - 1).getCheckingstatus());
-			dataEntrystatus.setCellValue(transactionList8.get(row - 1).getDataEntrystatus());
-			volume.setCellValue(transactionList8.get(row - 1).getVolume());
-			checkingStatusMWPA.setCellValue(transactionList8.get(row - 1).getCheckingstatus());
-			dataEntryMWPA.setCellValue(transactionList8.get(row - 1).getDataEntrystatus());
-			volumeMwpa.setCellValue(transactionList8.get(row - 1).getVolume());
-			
-			checkingstatus.setCellStyle(style31);
-			dataEntrystatus.setCellStyle(style31);
-			volume.setCellStyle(style31);
-			checkingStatusMWPA.setCellStyle(style31);
-			dataEntryMWPA.setCellStyle(style31);
-			volumeMwpa.setCellStyle(style31);
-			
-
-		}
-
-
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-
-
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+//		List<AssigneeMWPAMisTableModel> transactionList8 = exceptionRepo.AssigneeMWPAMisTablefile(startdate, enddate,
+//				vendname, splname);
+//		
+//		for (int row = 3; row <= transactionList8.size(); row++) {
+//			XSSFRow empDataRow = sheet6.createRow(row);
+//
+//			XSSFCell volume = rowHeader8.createCell(3);
+//
+//			volume.setCellValue(transactionList8.get(row - 3).getVolume());
+//
+//      		volume.setCellStyle(style31);
+//
+//		}
 
 		// ==============End==================
-		
-		
-		
-		
-		
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");

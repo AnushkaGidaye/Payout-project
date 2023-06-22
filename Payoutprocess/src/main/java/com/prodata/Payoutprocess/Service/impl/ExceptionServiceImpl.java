@@ -155,7 +155,7 @@ public class ExceptionServiceImpl {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
-		File directory = new File("//192.168.6.211/Upload/Exception automation file/input");
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/input/");
 
 		String[] n = directory.list();
 		File file = null;
@@ -192,9 +192,11 @@ public class ExceptionServiceImpl {
 						e.printStackTrace();
 					}
 				}
+				break;
 			} else if (string.contains("Exception Query") && string.contains("Uploaded")) {
 				str = "wrong";
 			}
+			continue;
 		}
 		return str;
 	}

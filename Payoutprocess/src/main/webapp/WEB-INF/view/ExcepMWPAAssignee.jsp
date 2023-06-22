@@ -66,7 +66,7 @@
 <body>
 	<table>
 
-		<div class="row ">
+		<div class="row p-5	">
 			<div class="col-md-6 col-sm-6">
 				<h2 class="successmsg">${validationMessageass }</h2>
 				<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
@@ -74,7 +74,8 @@
 				<form action="" name="excel" method="get"
 					enctype="multipart/form-data">
 
-					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
+					<b>Select File:</b> 
+					<select name="dropdownfiles" id="dropdownfiles"
 						style="width: 200px; height: 30px"
 						class="selectpicker show-menu-arrow">
 
@@ -89,7 +90,9 @@
 						
 						
 
-					</select> <br> <br> <br> <br>
+					</select>
+					 <br>
+					 <br> 
 					<button formaction="../Exfileupload/mwpaAssupload" formmethod="get"
 						class="exebtn">Upload Files</button>
                       <button formaction="../Exfileupload/exceuteMwpaQuery"
@@ -102,22 +105,26 @@
 				<form action="../exportExcepFile/exportfile" method="post">
 					<div align="center">
 						<b>Select File:</b> <select name="ExceptionElcDropdown"
-						id="selectchoice"	style="width: 250px; height: 30px"
-							class="selectpicker show-menu-arrow">
+						id="selectchoice"	style="width: 250px; height: 30px; margin-right: 140px;" 
+							class="selectpicker show-menu-arrow" >
 
 							<option>Need To Be check Lifeasia</option>
 							<option>Need to check DE Assignee</option>
 							<option>Need to check DE MWPA</option>
 							<option>AssigneeMWPACasesMIS</option>
+<!-- 							<option>Need To Check DE</option> -->
 
 						</select>
 					</div>
-					<br> <b>Start Date : </b><input type="text"
-						class="datepicker1" name="startdate" autocomplete="off"> <b>End
-						Date : </b><input type="text" class="datepicker1" name="enddate"
+					<br>
+					 <b>Start Date : </b><input type="text"
+						class="datepicker1" name="startdate" autocomplete="off" style="padding-right: 3px">
+						
+						 <b>End
+						Date : </b><input type="text" class="datepicker1" name="enddate" style="padding-left: 3px"
 						autocomplete="off"> <br> <br>
 					<div align="center">
-						<input type="submit" class="mybutton2" style="margin-left: 160px"
+						<input type="submit" class="mybutton2" style="margin-right: 50px;"
 							formmethod="post" value="Download Report">
 					</div>
 				</form>
