@@ -50,6 +50,7 @@ public class NeedcheckDeMWPAExport implements ExcepExport{
 		XSSFCell headerCell2 = rowHeader.createCell(1);
 		XSSFCell headerCell3 = rowHeader.createCell(2);
 		XSSFCell headerCell4 = rowHeader.createCell(3);
+		XSSFCell headerCell5 = rowHeader.createCell(4);
 
 
 		XSSFFont font = workbook.createFont();
@@ -98,6 +99,10 @@ public class NeedcheckDeMWPAExport implements ExcepExport{
 		headerCell4.setCellStyle(style);
 
 		
+		headerCell5.setCellValue("Mwpa Name");
+		headerCell5.setCellStyle(style);
+
+		
 
 		
 		List<NeedCheckDeMWPAModel> transactionList = exceptionRepo.NeedCheckDeMWPAfile(startdate, enddate, vendname, splname);
@@ -108,17 +113,23 @@ public class NeedcheckDeMWPAExport implements ExcepExport{
 			XSSFCell clientId = empDataRow.createCell(1);
 			XSSFCell assigneeName = empDataRow.createCell(2);
 			XSSFCell deMwpaStatusLa = empDataRow.createCell(3);
+			XSSFCell  mwpaName = empDataRow.createCell(4);
+
 
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContrctNo());
 			clientId.setCellValue(transactionList.get(row - 1).getClientId());
 			assigneeName.setCellValue(transactionList.get(row - 1).getAssigneeName());
 			deMwpaStatusLa.setCellValue(transactionList.get(row - 1).getDeMwpaStatusLa());
+			mwpaName.setCellValue(transactionList.get(row - 1).getMwpaName());
 
+			
 			contractNo.setCellStyle(style1);
 			clientId.setCellStyle(style1);
 			assigneeName.setCellStyle(style1);
 			deMwpaStatusLa.setCellStyle(style1);
+			mwpaName.setCellStyle(style1);
+
 
 
 		}

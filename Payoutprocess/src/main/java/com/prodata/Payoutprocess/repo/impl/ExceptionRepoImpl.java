@@ -108,7 +108,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"INSERT INTO [payout].[dbo].[Mwpstotbasefile] (PRN,DisbursalFinalStatus,Mode,policyno,custname,clientId) SELECT PRNNo,StandardRemarks,PaymentType,contractNo,CustomerName,ClientNo FROM [payout].[dbo].[tbl_totcheque] where DispatchDate !='Reversed'");
 
 		jdbctemplate.update(
-				"INSERT INTO [payout].[dbo].[Mwpstotbasefile] (PRN,DisbursalFinalStatus,Mode,policyno,custname,clientId) SELECT PRN,StatusDecision,ReqnType,contractNo,CustomerName,ClientID FROM [payout].[dbo].[tbl_TotElectronic] where DisbursalDate !='Reversed'");
+				"INSERT INTO [payout].[dbo].[Mwpstotbasefile] (PRN,DisbursalFinalStatus,Mode,policyno,custname,clientId) SELECT PRN,FinalRemark,ReqnType,contractNo,CustomerName,ClientID FROM [payout].[dbo].[tbl_TotElectronic] where DisbursalDate !='Reversed'");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set PRN = tot.prn,DisbursalFinalStatus = tot.DisbursalFinalStatus,mode = tot.Mode,CustFullName = tot.custname,TOT_clientId = tot.clientId from ( select max(prn) prn, policyno, DisbursalFinalStatus, Mode,custname,clientId from [Mwpstotbasefile] group by policyno,DisbursalFinalStatus, Mode,custname,clientId ) tot where [payout].[dbo].[tbl_AssigneeMWPABASEFILE].Policyno = tot.policyno");
@@ -136,7 +136,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set truFal='false', DataEntrystatus='Payment Creation Pending to Owner', Checkingstatus='Noc Letter Available' where TOT_clientId !=ClientNumberAssigneeBO and DE_Status='Noc Letter Available'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true', DataEntrystatus='Payment process to Owner' , Checkingstatus='Noc Letter Available'  where TOT_clientId=ClientNumberAssigneeBO and  DE_Status='Noc Letter Available'");
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true', DataEntrystatus='Payment process to Owner' ,  PaymentStatus='Payment process to Owner',Checkingstatus='Noc Letter Available'  where TOT_clientId=ClientNumberAssigneeBO and  DE_Status='Noc Letter Available'");
+		//add one column 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true',DataEntrystatus='Payment process to assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId=ClientNumberAssigneeBO and DE_Status='Noc Letter Not Available'");
 		jdbctemplate.update(
@@ -146,19 +147,22 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='false',DataEntrystatus='Payment Creation Pending to Assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId!=ClientNumberAssigneeBO and DE_Status='SPS'");
 		jdbctemplate.update(
-				"update a set a.DE_MWPA_Status=b.DE_MWPA_Status  from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[NeedCheckDEMwpa] b where a.Policyno=b.ContractNO");
-		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and PolicyStatus in ('DC','CN','NB','EX','WD','FL')");
+				"update a set a.DE_MWPA_Status=b.DE_MWPA_Status,  a.MwpaName=b.MwpaName from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[NeedCheckDEMwpa] b where a.Policyno=b.ContractNO");
+		//add one column lookup
+		jdbctemplate.update(  
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and Statcode in ('DC','CN','NB','EX','WD','FL')");
+		//change column policystatus to state code 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and PolicyStatus in ('DC','CN','NB','EX','WD','FL')");
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and Statcode in ('DC','CN','NB','EX','WD','FL')");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='OCR' and vendor='OCR'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' , paymentStatusMWPA='Payment process to MWPA',DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
+		//add one new column 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available',DataEntryMWPA='Data entry done in Favour of Owner' where DE_MWPA_Status='MWPA Form Available' and PRN is not null and TOT_clientId!=ClientNumberAssigneeBO");
 		
@@ -2260,7 +2264,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select Policyno,ClientNumberAssigneeBO,AssigneeName,DE_MWPA_Status from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where DE_MWPA_Status='Data Entry Pending'";
+			query = "select Policyno,ClientNumberAssigneeBO,AssigneeName,DE_MWPA_Status,MwpaName from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where DE_MWPA_Status='Data Entry Pending'";
 		}
 
 		System.out.println("query " + query);
@@ -2271,7 +2275,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				List<NeedCheckDeMWPAModel> studentList = new ArrayList<NeedCheckDeMWPAModel>();
 				while (rs.next()) {
 					NeedCheckDeMWPAModel student = new NeedCheckDeMWPAModel(rs.getString(1), rs.getString(2),
-							rs.getString(3), rs.getString(4));
+							rs.getString(3), rs.getString(4), rs.getString(5));
 					studentList.add(student);
 				}
 				return studentList;
@@ -2321,7 +2325,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select Callid,RecvdDate,Calltype,Subtype,Callcategory,Policyno,Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,hold,HOLDReason,ChannelDescription9 from  [payout].[dbo].[tbl_FinopsPayoutClosureMIS] where convert(date,RecvdDate,105) between '"
+			query = "select Callid,RecvdDateDateFormat,Calltype,Subtype,Callcategory,Policyno,Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,hold,HOLDReason,ChannelDescription9 from  [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 
 		}
@@ -2388,7 +2392,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select ContractNo,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,'',DataEntrystatus,Checkingstatus,PRN,'','',Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
+			query = "select Policyno,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DeathDate,RecvdDateDateFormat,DataEntrystatus,Checkingstatus,PRN,PaymentStatus,CustFullName,Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where  Assigneeid is not null  and convert(date,RecvdDateDateFormat,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
 
@@ -2455,7 +2459,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select ContractNo,Assigneeid,AssigneeName,'',PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,'','','',prn,'','',Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
+			query = "select Policyno,Assigneeid,AssigneeName,TOT_clientId,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,DataEntryMWPA,MwpaName,TOT_clientId,prn,paymentStatusMWPA,CustFullName,Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where  flag='MWPA' and convert(date,RecvdDateDateFormat,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 
 		}
@@ -2522,7 +2526,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select ContractNo,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
+			query = "select Policyno,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,status from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
 

@@ -251,114 +251,156 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		
 		
 		String vol1=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
-				+ "WHERE Checkingstatus='Checking Pending' and DataEntrystatus='Data Entry Pending'",String.class);
+				+ "WHERE Checkingstatus='Checking Pending' and DataEntrystatus='Data Entry Pending' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class);
 		
 		String vol2=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
-				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment Creation Pending to Owner'",String.class); 
+				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment Creation Pending to Owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		String vol3=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
-				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment process to Owner'",String.class); 
+				+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment process to Owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		
 		String vol4=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
-				+ "where Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee & Owner both are same in Life Asia hence payment process to owner'",String.class); 
+				+ "where Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee & Owner both are same in Life Asia hence payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		
 		String vol5=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
-				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'",String.class); 
+				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		
 		String vol6=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
-				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee has been detached hence payment process to owner'",String.class); 
+				+ "WHERE  Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee has been detached hence payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		
-		String vol7=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment process to assignee'",String.class); 
+		String vol7=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment process to assignee' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		
-		String vol8=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment Creation Pending to Assignee'",String.class); 
+		String vol8=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment Creation Pending to Assignee' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		
-		String vol9=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='Assignee cases allocated in CAMS Team'",String.class); 
+		String vol9=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='Assignee cases allocated in CAMS Team' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
 		
 		
-		String vol10=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Not Available' and DataEntrystatus='Data Entry Pending'",String.class); 
+		String vol10=jdbctemplate.queryForObject("SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Not Available' and DataEntrystatus='Data Entry Pending' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
-		String vol11=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to MWPA'",String.class); 
+		String vol11=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to MWPA' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
-		String vol12=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to Owner-OCR Cases'",String.class); 
+		String vol12=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Payment process to Owner-OCR Cases' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
-		String vol13=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner'",String.class); 
-		String vol14=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Data entry done in Favour of Owner'",String.class); 
+		String vol13=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
+		String vol14=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='MWPA Form Available' and DataEntrystatus='Data entry done in Favour of Owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
-		String vol15=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='MWPA cases allocated in CAMS Team'",String.class); 
+		String vol15=jdbctemplate.queryForObject("SELECT COUNT(*) AS volume FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='MWPA cases allocated in CAMS Team'  and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'",String.class); 
 
+//		String total1=jdbctemplate.queryForObject("SELECT SUM(counts) AS total_count\r\n"
+//				+ "FROM (\r\n"
+//				+ "    SELECT COUNT(*) AS counts\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Checking Pending' AND DataEntrystatus = 'Data Entry Pending'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment Creation Pending to Owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment process to Owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee & Owner both are same in Life Asia hence payment process to owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee has been detached hence payment process to owner'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment process to assignee'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment Creation Pending to Assignee'\r\n"
+//				+ "    UNION ALL\r\n"
+//				+ "    SELECT COUNT(*)\r\n"
+//				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
+//				+ "    WHERE Checkingstatus = 'Not Pertain to prodata' AND DataEntrystatus = 'Assignee cases allocated in CAMS Team'\r\n"
+//				+ ") AS counts_table;\r\n"
+//				+ "",String.class );
+//		
+		
 		String total1=jdbctemplate.queryForObject("SELECT SUM(counts) AS total_count\r\n"
 				+ "FROM (\r\n"
 				+ "    SELECT COUNT(*) AS counts\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Checking Pending' AND DataEntrystatus = 'Data Entry Pending'\r\n"
+				+ "    WHERE Checkingstatus = 'Checking Pending' AND DataEntrystatus = 'Data Entry Pending' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "' \r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment Creation Pending to Owner'\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment Creation Pending to Owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment process to Owner'\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Available' AND DataEntrystatus = 'Payment process to Owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee & Owner both are same in Life Asia hence payment process to owner'\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee & Owner both are same in Life Asia hence payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee has been detached hence payment process to owner'\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Assignee has been detached hence payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment process to assignee'\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment process to assignee' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment Creation Pending to Assignee'\r\n"
+				+ "    WHERE Checkingstatus = 'Noc Letter Not Available' AND DataEntrystatus = 'Payment Creation Pending to Assignee' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]\r\n"
-				+ "    WHERE Checkingstatus = 'Not Pertain to prodata' AND DataEntrystatus = 'Assignee cases allocated in CAMS Team'\r\n"
+				+ "    WHERE Checkingstatus = 'Not Pertain to prodata' AND DataEntrystatus = 'Assignee cases allocated in CAMS Team' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ ") AS counts_table;\r\n"
 				+ "",String.class );
 		
+	
 		String total2=jdbctemplate.queryForObject("\r\n"
 				+ "SELECT SUM(counts) AS total_count\r\n"
 				+ "FROM (\r\n"
 				+ "    SELECT COUNT(*) AS counts\r\n"
 				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
-				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Not Available' AND DataEntryMWPA = 'Data Entry Pending'\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Not Available' AND DataEntryMWPA = 'Data Entry Pending' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "' \r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
-				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to MWPA'\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to MWPA' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
-				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to Owner-OCR Cases'\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Payment process to Owner-OCR Cases' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
-				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner'\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
-				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Data entry done in Favour of Owner'\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'MWPA Form Available' AND DataEntryMWPA = 'Data entry done in Favour of Owner' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ "    UNION ALL\r\n"
 				+ "    SELECT COUNT(*)\r\n"
 				+ "    FROM tbl_AssigneeMWPABASEFILE\r\n"
-				+ "    WHERE CheckingStatusMWPA = 'Not Pertain to prodata' AND DataEntryMWPA = 'MWPA cases allocated in CAMS Team'\r\n"
+				+ "    WHERE CheckingStatusMWPA = 'Not Pertain to prodata' AND DataEntryMWPA = 'MWPA cases allocated in CAMS Team' and convert(date,RecvdDateDateFormat,105) between '" + startdate + "' and '" + enddate + "'\r\n"
 				+ ") AS counts_table;\r\n"
 				+ "", String.class);
 		
@@ -519,7 +561,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		sheet1.addMergedRegion(CellRangeAddress.valueOf("B7:B11"));
 		sheet1.addMergedRegion(CellRangeAddress.valueOf("B18:B21"));
 
-		headerCell01.setCellValue("Assignee cases received in Today CNC 21.03.2023 to 30.05.2023");
+		headerCell01.setCellValue("Assignee cases received in Today CNC "+ startdate + " and " + enddate + "");
 		headerCell01.setCellStyle(style30);
 
 		headerCell93.setCellValue("Checking status");
@@ -613,7 +655,7 @@ public class AssigneeMWPACasesMISExport implements ExcepExport {
 		headerCelltotal1.setCellStyle(style30);
 		
 		
-		headerCell111.setCellValue("MWPA cases received in Today CNC 21.03.2023 to 30.05.2023");
+		headerCell111.setCellValue("MWPA cases received in Today CNC "+ startdate + " and " + enddate + "");
 		headerCell111.setCellStyle(style30);
 
 		headerCell112.setCellValue("Checking status");
