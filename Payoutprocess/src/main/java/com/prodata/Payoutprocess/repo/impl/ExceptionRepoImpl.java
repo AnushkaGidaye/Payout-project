@@ -78,55 +78,94 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
-		jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_AssigneeMWPABASEFILE] (RecvdDateDateFormat, Calltype, Subtype, Callcategory,Callid, Policyno, Owner, Callsource, State, Calldesc, Custid, Applicationno, Callstatus, ProductCode, PDOWNERSHIP,OWNERSHIP, STANDARDREMARK, FinalREMARK, HOLD, HOLDReason, ChannelDescription9) SELECT RecvdDate, CallType, Subtype, Callcategory, Callid, Policyno, Owner, Callsource, State, Calldesc, Custid, Applicationno, Callstatus, Prodcode, PDOWNERSHIP, OWNERSHIP, STANDARDREMARK, FinalREMARK, HOLD, HOLDReason,ChannelDescription9 FROM [payout].[dbo].[tbl_FinopsPayoutClosureMIS] where CallType in ('Payouts','Payouts-Other requests') and Callcategory='Request' and OWNERSHIP='PRODATA'and Subtype not in ('Surrender Reinstatement','Payout not received-Others')");
-		jdbctemplate.update("update a set a.vendor=b.vendor from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[CordysVendor] b where a.Policyno=b.Chdrnum");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set vendor=OWNERSHIP where vendor is null");
-		jdbctemplate.update("WITH p AS ( SELECT ROW_NUMBER() OVER (PARTITION BY Policyno ORDER BY Policyno) AS seq,policyCount FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] ) UPDATE p SET policyCount = seq");
-		jdbctemplate.update("WITH cte AS ( SELECT *,ROW_NUMBER() OVER (PARTITION BY Policyno ORDER BY policyCount DESC) AS row_num FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]) DELETE FROM cte WHERE row_num > 1");
-		jdbctemplate.update("WITH p AS ( SELECT ROW_NUMBER() OVER (PARTITION BY Policyno ORDER BY Policyno) AS seq,policyCount FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] ) UPDATE p SET policyCount = seq;");
-		jdbctemplate.update("update a set  a.Assigneeid=b.Assigneeid,a.AssigneeName=b.AssigneeName,a.PolicyStatus=b.PolicyStatus,a.ClientNumberAssigneeBO=b.ClientNumber,a.SuspenseAmount=b.SuspenseAmount,a.CustFullName=b.CustFullName,a.CustIndicator=b.Custindicator,a.DateOfDeath=b.DateofDeath from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a ,[payout].[dbo].[tbl_BoAssignee] b where a.Policyno=b.ContractNo");
-		jdbctemplate.update("update a set a.Statcode=b.Statcode,a.DeathDate=b.DeathDate,a.Srcebus=b.Srcebus,a.CustIndicatorMWPABo=b.CustIndicator, a.ProductMWPABo=b.ProductCode from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[TBL_MWPOBORE2] b where a.Policyno=b.[Contract]");
-		jdbctemplate.update("update a set a.[Role]=b.Role,a.Clntnum=b.Clntnum from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[TBL_MWPOBORE5] b where a.Policyno=b.Chdrnum");
-		jdbctemplate.update("update  [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set flag='Assignee Attached' where Assigneeid is not null");
+		jdbctemplate.update(
+				"INSERT INTO [payout].[dbo].[tbl_AssigneeMWPABASEFILE] (RecvdDateDateFormat, Calltype, Subtype, Callcategory,Callid, Policyno, Owner, Callsource, State, Calldesc, Custid, Applicationno, Callstatus, ProductCode, PDOWNERSHIP,OWNERSHIP, STANDARDREMARK, FinalREMARK, HOLD, HOLDReason, ChannelDescription9) SELECT RecvdDate, CallType, Subtype, Callcategory, Callid, Policyno, Owner, Callsource, State, Calldesc, Custid, Applicationno, Callstatus, Prodcode, PDOWNERSHIP, OWNERSHIP, STANDARDREMARK, FinalREMARK, HOLD, HOLDReason,ChannelDescription9 FROM [payout].[dbo].[tbl_FinopsPayoutClosureMIS] where CallType in ('Payouts','Payouts-Other requests') and Callcategory='Request' and OWNERSHIP='PRODATA'and Subtype not in ('Surrender Reinstatement','Payout not received-Others')");
+		jdbctemplate.update(
+				"update a set a.vendor=b.vendor from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[CordysVendor] b where a.Policyno=b.Chdrnum");
+		jdbctemplate
+				.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set vendor=OWNERSHIP where vendor is null");
+		jdbctemplate.update(
+				"WITH p AS ( SELECT ROW_NUMBER() OVER (PARTITION BY Policyno ORDER BY Policyno) AS seq,policyCount FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] ) UPDATE p SET policyCount = seq");
+		jdbctemplate.update(
+				"WITH cte AS ( SELECT *,ROW_NUMBER() OVER (PARTITION BY Policyno ORDER BY policyCount DESC) AS row_num FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE]) DELETE FROM cte WHERE row_num > 1");
+		jdbctemplate.update(
+				"WITH p AS ( SELECT ROW_NUMBER() OVER (PARTITION BY Policyno ORDER BY Policyno) AS seq,policyCount FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] ) UPDATE p SET policyCount = seq;");
+		jdbctemplate.update(
+				"update a set  a.Assigneeid=b.Assigneeid,a.AssigneeName=b.AssigneeName,a.PolicyStatus=b.PolicyStatus,a.ClientNumberAssigneeBO=b.ClientNumber,a.SuspenseAmount=b.SuspenseAmount,a.CustFullName=b.CustFullName,a.CustIndicator=b.Custindicator,a.DateOfDeath=b.DateofDeath from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a ,[payout].[dbo].[tbl_BoAssignee] b where a.Policyno=b.ContractNo");
+		jdbctemplate.update(
+				"update a set a.Statcode=b.Statcode,a.DeathDate=b.DeathDate,a.Srcebus=b.Srcebus,a.CustIndicatorMWPABo=b.CustIndicator, a.ProductMWPABo=b.ProductCode from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[TBL_MWPOBORE2] b where a.Policyno=b.[Contract]");
+		jdbctemplate.update(
+				"update a set a.[Role]=b.Role,a.Clntnum=b.Clntnum from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[TBL_MWPOBORE5] b where a.Policyno=b.Chdrnum");
+		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set flag='Assignee Attached' where Assigneeid is not null");
 		jdbctemplate.update("update  [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set flag='MWPA' where Srcebus='MW'");
-		jdbctemplate.update("update  [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set flag='Assignee and MWPA Case' where Assigneeid is not null and Srcebus='MW'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set DataEntrystatus='Assignee cases allocated in CAMS Team' ,Checkingstatus='Not Pertain to prodata' where vendor not  in ('OCR','PRODATA','PRO DATA') and Assigneeid is not null");
-		jdbctemplate.update("update a set a.PRN=b.PRN,a.DisbursalFinalStatus=b.DisbursalFinalStatus ,a.Mode=b.Mode,a.CustFullName=b.custname,a.TOT_clientID=b.clientId from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[Mwpstotbasefile] b where a.Policyno=b.policyno");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set  DataEntrystatus='Assignee Not Found' ,Checkingstatus='No Action' where  Assigneeid is null");
-		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  SET truFal = 'true' ,DataEntrystatus='Assignee & Owner both are same in Life Asia hence payment process to owner' ,Checkingstatus='Noc Letter Not Available' WHERE ClientNumberAssigneeBO = Assigneeid");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set DataEntrystatus='Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner' ,Checkingstatus='Noc Letter Not Available' where Assigneeid='00161187'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set DataEntrystatus='Need To Check LA', Checkingstatus='LA Checking Pending' where Assigneeid is not null and Checkingstatus is null");
-		jdbctemplate.update("update a set a.LASTATUS=b.StatusLa from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[ExcepNeedCheckLifeasia] b where a.Policyno=b.ContractNO");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set DataEntrystatus='Assignee has been detached hence payment process to owner' ,Checkingstatus='Noc Letter Not Available' where LASTATUS='Assignee Detached'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set DataEntrystatus='Data Entry Pending' ,Checkingstatus='Checking Pending' where LASTATUS='Data Entry Pending'");
-		jdbctemplate.update("update a set a.DE_Status=b.DEStatus ,a.NocNo=b.NOCNo from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[TBL_NeedCheckDE] b where a.Policyno=b.ContractNo");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set truFal='false', DataEntrystatus='Payment Creation Pending to Owner', Checkingstatus='Noc Letter Available' where TOT_clientId !=ClientNumberAssigneeBO and DE_Status='Noc Letter Available'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true', DataEntrystatus='Payment process to Owner' , Checkingstatus='Noc Letter Available'  where TOT_clientId=ClientNumberAssigneeBO and  DE_Status='Noc Letter Available'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true',DataEntrystatus='Payment process to assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId=ClientNumberAssigneeBO and DE_Status='Noc Letter Not Available'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='false',DataEntrystatus='Payment Creation Pending to Assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId!=ClientNumberAssigneeBO and DE_Status='Noc Letter Not Available'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true',DataEntrystatus='Payment process to assignee',Checkingstatus='Noc Letter Available' where TOT_clientId=ClientNumberAssigneeBO and DE_Status='SPS'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='false',DataEntrystatus='Payment Creation Pending to Assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId!=ClientNumberAssigneeBO and DE_Status='SPS'");
-		jdbctemplate.update("update a set a.DE_MWPA_Status=b.DE_MWPA_Status  from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[NeedCheckDEMwpa] b where a.Policyno=b.ContractNO");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and PolicyStatus in ('DC','CN','NB','EX','WD','FL')");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and PolicyStatus in ('DC','CN','NB','EX','WD','FL')");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='OCR' and vendor='OCR'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
-		jdbctemplate.update("update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available',DataEntryMWPA='Data entry done in Favour of Owner' where DE_MWPA_Status='MWPA Form Available' and PRN is not null and TOT_clientId!=ClientNumberAssigneeBO");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
-		jdbctemplate.update(" ");
+		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set flag='Assignee and MWPA Case' where Assigneeid is not null and Srcebus='MW'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set DataEntrystatus='Assignee cases allocated in CAMS Team' ,Checkingstatus='Not Pertain to prodata' where vendor not  in ('OCR','PRODATA','PRO DATA') and Assigneeid is not null");
 
+		jdbctemplate.update(
+				"INSERT INTO [payout].[dbo].[Mwpstotbasefile] (PRN,DisbursalFinalStatus,Mode,policyno,custname,clientId) SELECT PRNNo,StandardRemarks,PaymentType,contractNo,CustomerName,ClientNo FROM [payout].[dbo].[tbl_totcheque] where DispatchDate !='Reversed'");
+
+		jdbctemplate.update(
+				"INSERT INTO [payout].[dbo].[Mwpstotbasefile] (PRN,DisbursalFinalStatus,Mode,policyno,custname,clientId) SELECT PRN,FinalRemark,ReqnType,contractNo,CustomerName,ClientID FROM [payout].[dbo].[tbl_TotElectronic] where DisbursalDate !='Reversed'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set PRN = tot.prn,DisbursalFinalStatus = tot.DisbursalFinalStatus,mode = tot.Mode,CustFullName = tot.custname,TOT_clientId = tot.clientId from ( select max(prn) prn, policyno, DisbursalFinalStatus, Mode,custname,clientId from [Mwpstotbasefile] group by policyno,DisbursalFinalStatus, Mode,custname,clientId ) tot where [payout].[dbo].[tbl_AssigneeMWPABASEFILE].Policyno = tot.policyno");
+
+//		jdbctemplate.update(
+//				"update a set a.PRN=b.PRN,a.DisbursalFinalStatus=b.DisbursalFinalStatus ,a.Mode=b.Mode,a.CustFullName=b.custname,a.TOT_clientID=b.clientId from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[Mwpstotbasefile] b where a.Policyno=b.policyno");
+//		
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set  DataEntrystatus='Assignee Not Found' ,Checkingstatus='No Action' where  Assigneeid is null");
+		jdbctemplate.update(
+				"UPDATE [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  SET truFal = 'true' ,DataEntrystatus='Assignee & Owner both are same in Life Asia hence payment process to owner' ,Checkingstatus='Noc Letter Not Available' WHERE ClientNumberAssigneeBO = Assigneeid");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set DataEntrystatus='Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner' ,Checkingstatus='Noc Letter Not Available' where Assigneeid='00161187'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set DataEntrystatus='Need To Check LA', Checkingstatus='LA Checking Pending' where Assigneeid is not null and Checkingstatus is null");
+		jdbctemplate.update(
+				"update a set a.LASTATUS=b.StatusLa from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[ExcepNeedCheckLifeasia] b where a.Policyno=b.ContractNO");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set DataEntrystatus='Assignee has been detached hence payment process to owner' ,Checkingstatus='Noc Letter Not Available' where LASTATUS='Assignee Detached'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set DataEntrystatus='Data Entry Pending' ,Checkingstatus='Checking Pending' where LASTATUS='Data Entry Pending'");
+		jdbctemplate.update(
+				"update a set a.DE_Status=b.DEStatus ,a.NocNo=b.NOCNo from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[TBL_NeedCheckDE] b where a.Policyno=b.ContractNo");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set truFal='false', DataEntrystatus='Payment Creation Pending to Owner', Checkingstatus='Noc Letter Available' where TOT_clientId !=ClientNumberAssigneeBO and DE_Status='Noc Letter Available'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true', DataEntrystatus='Payment process to Owner' ,  PaymentStatus='Payment process to Owner',Checkingstatus='Noc Letter Available'  where TOT_clientId=ClientNumberAssigneeBO and  DE_Status='Noc Letter Available'");
+		//add one column 
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true',DataEntrystatus='Payment process to assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId=ClientNumberAssigneeBO and DE_Status='Noc Letter Not Available'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='false',DataEntrystatus='Payment Creation Pending to Assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId!=ClientNumberAssigneeBO and DE_Status='Noc Letter Not Available'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true',DataEntrystatus='Payment process to assignee',Checkingstatus='Noc Letter Available' where TOT_clientId=ClientNumberAssigneeBO and DE_Status='SPS'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='false',DataEntrystatus='Payment Creation Pending to Assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId!=ClientNumberAssigneeBO and DE_Status='SPS'");
+		jdbctemplate.update(
+				"update a set a.DE_MWPA_Status=b.DE_MWPA_Status,  a.MwpaName=b.MwpaName from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[NeedCheckDEMwpa] b where a.Policyno=b.ContractNO");
+		//add one column lookup
+		jdbctemplate.update(  
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and Statcode in ('DC','CN','NB','EX','WD','FL')");
+		//change column policystatus to state code 
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and Statcode in ('DC','CN','NB','EX','WD','FL')");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='OCR' and vendor='OCR'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' , paymentStatusMWPA='Payment process to MWPA',DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
+		//add one new column 
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available',DataEntryMWPA='Data entry done in Favour of Owner' where DE_MWPA_Status='MWPA Form Available' and PRN is not null and TOT_clientId!=ClientNumberAssigneeBO");
+		
 		return false;
 	}
 
@@ -2225,7 +2264,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select Policyno,ClientNumberAssigneeBO,AssigneeName,DE_MWPA_Status from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where DE_MWPA_Status='Data Entry Pending'";
+			query = "select Policyno,ClientNumberAssigneeBO,AssigneeName,DE_MWPA_Status,MwpaName from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where DE_MWPA_Status='Data Entry Pending'";
 		}
 
 		System.out.println("query " + query);
@@ -2236,7 +2275,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				List<NeedCheckDeMWPAModel> studentList = new ArrayList<NeedCheckDeMWPAModel>();
 				while (rs.next()) {
 					NeedCheckDeMWPAModel student = new NeedCheckDeMWPAModel(rs.getString(1), rs.getString(2),
-							rs.getString(3), rs.getString(4));
+							rs.getString(3), rs.getString(4), rs.getString(5));
 					studentList.add(student);
 				}
 				return studentList;
@@ -2286,9 +2325,9 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select Callid,RecvdDate,Calltype,Subtype,Callcategory,Policyno,Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,hold,HOLDReason,ChannelDescription9 from  [payout].[dbo].[tbl_FinopsPayoutClosureMIS] where convert(date,RecvdDate,105) between '"
-			+ startdate + "' and '" + enddate + "'";
-		
+			query = "select Callid,RecvdDateDateFormat,Calltype,Subtype,Callcategory,Policyno,Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,hold,HOLDReason,ChannelDescription9 from  [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
+					+ startdate + "' and '" + enddate + "'";
+
 		}
 
 		System.out.println("query " + query);
@@ -2353,8 +2392,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select ContractNo,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,'',DataEntrystatus,Checkingstatus,PRN,'','',Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
-					+ startdate + "' and '" + enddate+ "'";
+			query = "select Policyno,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DeathDate,RecvdDateDateFormat,DataEntrystatus,Checkingstatus,PRN,PaymentStatus,CustFullName,Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where  Assigneeid is not null  and convert(date,RecvdDateDateFormat,105) between '"
+					+ startdate + "' and '" + enddate + "'";
 		}
 
 		System.out.println("query " + query);
@@ -2378,9 +2417,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		});
 
 	}
-	
-	
-	
+
 	@Override
 	public List<MaindataMWPAModel> AssigneeMWPACasesMISMaindataMWPAfile(String startdate, String enddate,
 			String vendname, String splname) {
@@ -2422,36 +2459,32 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select ContractNo,Assigneeid,AssigneeName,'',PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,'','','',prn,'','',Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
-			+ startdate + "' and '" + enddate + "'";
-		
+			query = "select Policyno,Assigneeid,AssigneeName,TOT_clientId,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,DataEntryMWPA,MwpaName,TOT_clientId,prn,paymentStatusMWPA,CustFullName,Mode,PDOWNERSHIP,OWNERSHIP,STANDARDREMARK,FinalREMARK,HOLD,HOLDReason,ChannelDescription9,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where  flag='MWPA' and convert(date,RecvdDateDateFormat,105) between '"
+					+ startdate + "' and '" + enddate + "'";
+
 		}
 
 		System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<MaindataMWPAModel>>() {
 			@Override
-			public List<MaindataMWPAModel> extractData(ResultSet rs)
-					throws SQLException, DataAccessException {
+			public List<MaindataMWPAModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<MaindataMWPAModel> studentList = new ArrayList<MaindataMWPAModel>();
 				while (rs.next()) {
-					MaindataMWPAModel student = new MaindataMWPAModel(
-							rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
-							rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9), rs.getString(10),
-							rs.getString(11), rs.getString(12), rs.getString(13), rs.getString(14), rs.getString(15),
-							rs.getString(16), rs.getString(17), rs.getString(18), rs.getString(19), rs.getString(20),
-							rs.getString(21), rs.getString(22), rs.getString(23), rs.getString(24),rs.getString(25));
+					MaindataMWPAModel student = new MaindataMWPAModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
+							rs.getString(24), rs.getString(25));
 					studentList.add(student);
 				}
 				return studentList;
 			}
 		});
 
-		
 	}
-	
-	
-	
+
 	@Override
 	public List<AssigneeMWPACasesMISBOAssigneeModel> AssigneeMWPACasesMISBOAssigneefile(String startdate,
 			String enddate, String vendname, String splname) {
@@ -2493,8 +2526,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select ContractNo,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
-			+ startdate + "' and '" + enddate + "'";
+			query = "select Policyno,Assigneeid,AssigneeName,ClientNumberAssigneeBO,PolicyStatus,SuspenseAmount,CustFullName,CustIndicator,DateOfDeath,RecvdDateDateFormat,status from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where convert(date,RecvdDateDateFormat,105) between '"
+					+ startdate + "' and '" + enddate + "'";
 		}
 
 		System.out.println("query " + query);
@@ -2515,7 +2548,6 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			}
 		});
 
-		
 	}
 
 	@Override
@@ -2560,8 +2592,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //					+ startdate + "' and '" + enddate + "'";
 
 			query = "select Policyno,ProductCode,Statcode,CustIndicator,DeathDate,Srcebus,RecvdDateDateFormat from [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  where convert(date,RecvdDateDateFormat,105) between '"
-			+ startdate + "' and '" + enddate + "'";
-		
+					+ startdate + "' and '" + enddate + "'";
+
 		}
 
 		System.out.println("query " + query);
@@ -2572,19 +2604,17 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					throws SQLException, DataAccessException {
 				List<AssigneeMWPACasesMISBOMWModel> studentList = new ArrayList<AssigneeMWPACasesMISBOMWModel>();
 				while (rs.next()) {
-					AssigneeMWPACasesMISBOMWModel student = new AssigneeMWPACasesMISBOMWModel(
-							rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
-							rs.getString(6), rs.getString(7));
+					AssigneeMWPACasesMISBOMWModel student = new AssigneeMWPACasesMISBOMWModel(rs.getString(1),
+							rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6),
+							rs.getString(7));
 					studentList.add(student);
 				}
 				return studentList;
 			}
 		});
 
-		
 	}
-	
-	
+
 	@Override
 	public List<AssigneeMWPAMisTableModel> AssigneeMWPAMisTablefile(String startdate, String enddate, String vendname,
 			String splname) {
@@ -2626,40 +2656,45 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 //			query = "select PRN_NO,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			//query = "SELECT Checkingstatus, DataEntrystatus, COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus != 'No Action' and  Checkingstatus !='LA Checking Pending' GROUP BY Checkingstatus, DataEntrystatus";
-			query = "select * FROM [payout].[dbo].[ABC]";
-		
+//			query = "SELECT Checkingstatus, DataEntrystatus, COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus != 'No Action' and  Checkingstatus !='LA Checking Pending' GROUP BY Checkingstatus, DataEntrystatus";
+			query = "SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+					+ "WHERE Checkingstatus='Checking Pending' and DataEntrystatus='Data Entry Pending'\r\n"
+					+ "union all\r\n" + "SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+					+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment Creation Pending to Owner'\r\n"
+					+ "Union all\r\n" + "SELECT COUNT(*)  FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] \r\n"
+					+ "WHERE Checkingstatus='Noc Letter Available' and DataEntrystatus='Payment process to Owner'\r\n"
+					+ "Union all\r\n"
+					+ "SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee & Owner both are same in Life Asia hence payment process to owner'\r\n"
+					+ "Union all\r\n"
+					+ "SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee (ICICI PRUDENTIAL LIFE INSURANCE CO.LTD) hence payment process to owner'\r\n"
+					+ "Union all\r\n"
+					+ "SELECT COUNT(*)  FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Assignee has been detached hence payment process to owner'\r\n"
+					+ "Union all\r\n"
+					+ "SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment process to assignee'\r\n"
+					+ "union all\r\n"
+					+ "SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Noc Letter Not Available' and DataEntrystatus='Payment Creation Pending to Assignee'\r\n"
+					+ "union all\r\n"
+					+ "SELECT COUNT(*) FROM [payout].[dbo].[tbl_AssigneeMWPABASEFILE] WHERE Checkingstatus='Not Pertain to prodata' and DataEntrystatus='Assignee cases allocated in CAMS Team'\r\n"
+					+ "\r\n" + "\r\n" + "\r\n" + "";
+
 		}
-		
-        jdbctemplate.update("truncate table [payout].[dbo].[ABC]");
-        jdbctemplate.update("INSERT INTO [payout].[dbo].[ABC] (Checkingstatus, DataEntrystatus, Count)SELECT Checkingstatus, DataEntrystatus, COUNT(*) FROM tbl_AssigneeMWPABASEFILE WHERE Checkingstatus != 'No Action' AND Checkingstatus != 'LA Checking Pending' GROUP BY Checkingstatus, DataEntrystatus ORDER BY Checkingstatus ASC");
-        jdbctemplate.update("insert into  [payout].[dbo].[ABC] values('Total','','')");
-        jdbctemplate.update("update ABC set [Count]=(SELECT  COUNT(*) FROM tbl_AssigneeMWPABASEFILE WHERE Checkingstatus != 'No Action' AND Checkingstatus != 'LA Checking Pending' and Checkingstatus!='Total') where Checkingstatus='Total'");
-		//
+
 		System.out.println("query " + query);
-		
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeMWPAMisTableModel>>() {
 			@Override
-			public List<AssigneeMWPAMisTableModel> extractData(ResultSet rs)
-					throws SQLException, DataAccessException {
+			public List<AssigneeMWPAMisTableModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<AssigneeMWPAMisTableModel> studentList = new ArrayList<AssigneeMWPAMisTableModel>();
 				while (rs.next()) {
-					AssigneeMWPAMisTableModel student = new AssigneeMWPAMisTableModel(
-							rs.getString(1), rs.getString(2), rs.getString(3));
+					AssigneeMWPAMisTableModel student = new AssigneeMWPAMisTableModel(rs.getString(1));
 					studentList.add(student);
 				}
 				return studentList;
 			}
 		});
 
-		
 	}
 
-	
-
-	
-	
 	@Override
 	public boolean setlUsername(String uname) {
 
@@ -2907,10 +2942,6 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		return rowcountbulkfile;
 	}
-
-
-
-
 
 //	@Override
 //	public void exportfc24(String startdate, String enddate, String vendname, String splname) {

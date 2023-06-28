@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.prodata.Payoutprocess.model.NeedCheckDeMWPAModel;
 import com.prodata.Payoutprocess.model.SpoolModel;
 import com.prodata.Payoutprocess.model.VendorModel;
 import com.prodata.Payoutprocess.repo.ExcepExport;
@@ -191,7 +190,7 @@ public class ExceptionControllerExport {
 
 				export = context.getBean(ExceptionNeedCheckLifeasiaExport.class);
 				response = export.fileexport(startdate, enddate,s,vendname, splname);
-			} else if ("Need to check Assignee".equalsIgnoreCase(ExceptionElcDropdown)) {
+			} else if ("Need to check DE Assignee".equalsIgnoreCase(ExceptionElcDropdown)) {
 
 				export = context.getBean(NeedCheckAssigneeExport.class);
 				response = export.fileexport(startdate, enddate,s,vendname, splname);

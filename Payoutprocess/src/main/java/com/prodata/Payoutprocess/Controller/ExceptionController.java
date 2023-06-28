@@ -92,15 +92,12 @@ public class ExceptionController {
 		List<String> FileNameList = exceptionRepo.exceptionFileName();
 		m.addAttribute("FileNameList", FileNameList);
 
-		if ("DisbursalSpoolCases".equalsIgnoreCase(dropdownfiles)) { // database madhe jo name ahe file cha to samme
-																		// name
-			String i = ""; // lihycha ani tyla match karycha
-
-			i = ExceptionService.UploadDisbursalSpool();// file upload karan ek service ahe mhnun service cha obj banun
-			// method call kelA AHE
+		if ("DisbursalSpoolCases".equalsIgnoreCase(dropdownfiles)) { 
+			String i = ""; 
+			i = ExceptionService.UploadDisbursalSpool();
 
 			System.out.println("===" + i);
-			if (i == "sucess_disbursalspool") { // service madhe return madhun yeto
+			if (i == "sucess_disbursalspool") { 
 				m.addAttribute("validationMessageass", "Disbursal Spool File Uploaded Sucessfully ...");
 			} else if (i == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
@@ -412,26 +409,27 @@ public class ExceptionController {
 
 
 	//	--------------------java through code------------------------------------
-           else if ("TOT Electronic".equalsIgnoreCase(dropdownfiles)) {
-			// name
-			String i = "";
-			System.out.println("filein");
-			// String filePath = "//192.168.6.211/upload/Web
-			// Reversal/ElectronicDisbursal/Input/";
-			ExceptionAssigneeMWPARepo fileupload = null;
-			filePath = filePath + "TOT Electronic.xlsx";
-			fileupload = context.getBean(AssigneeMWPAController.class);
-			String response = fileupload.fileUpload(new File(filePath), s);
-
-			// i = ExceptionService.UploadExceptionDiscrepancyReport(userName);
-
-			if (i == "TOTElectronicsucess") {
-				m.addAttribute("validationMessageass", "TOT Electronic File Uploaded Sucessfully ...");
-			} else if (i == "wrong") {
-				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
-			}
-
-		} else if ("TOT Cheque".equalsIgnoreCase(dropdownfiles)) {
+//           else if ("TOT Electronic".equalsIgnoreCase(dropdownfiles)) {
+//			// name
+//			String i = "";
+//			System.out.println("filein");
+//			// String filePath = "//192.168.6.211/upload/Web
+//			// Reversal/ElectronicDisbursal/Input/";
+//			ExceptionAssigneeMWPARepo fileupload = null;
+//			filePath = filePath + "TOT Electronic.xlsx";
+//			fileupload = context.getBean(AssigneeMWPAController.class);
+//			String response = fileupload.fileUpload(new File(filePath), s);
+//
+//			// i = ExceptionService.UploadExceptionDiscrepancyReport(userName);
+//
+//			if (i == "TOTElectronicsucess") {
+//				m.addAttribute("validationMessageass", "TOT Electronic File Uploaded Sucessfully ...");
+//			} else if (i == "wrong") {
+//				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+//			}
+//
+//		}
+	else if ("TOT Cheque".equalsIgnoreCase(dropdownfiles)) {
 			String j = "";
 
 //			j = ExceptionService.ExceptionMailAction(userName);
