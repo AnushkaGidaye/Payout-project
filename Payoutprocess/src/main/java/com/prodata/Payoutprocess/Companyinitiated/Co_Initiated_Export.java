@@ -243,7 +243,7 @@ public class Co_Initiated_Export implements ExportProcessor {
 		headerCell26.setCellValue("Sampling Date");
 		headerCell26.setCellStyle(style11);
 
-		headerCell41.setCellValue("Deu Date");
+		headerCell41.setCellValue("Due Date");
 		headerCell41.setCellStyle(style11);
 
 		List<Export_SamplingFile> transactionList1 = companyinitiateexportservice
@@ -276,10 +276,10 @@ public class Co_Initiated_Export implements ExportProcessor {
 			branchName.setCellValue(transactionList1.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());
 			clientNumber.setCellValue(transactionList1.get(row - 1).getClientNumber());
-			finalRemarks.setCellValue(transactionList1.get(row - 1).getFinalRemarks());
-			processByName.setCellValue(transactionList1.get(row - 1).getProcessByName());
-			processByDate.setCellValue(transactionList1.get(row - 1).getProcessByDate());
-			deuDate.setCellValue(transactionList1.get(row - 1).getDeuDate());
+			finalRemarks.setCellValue(transactionList1.get(row - 1).getRemarks());
+			processByName.setCellValue(transactionList1.get(row - 1).getFinalRemarks());
+			processByDate.setCellValue(transactionList1.get(row - 1).getProcessByName());
+			deuDate.setCellValue(transactionList1.get(row - 1).getProcessByDate());
 
 			contractNo.setCellStyle(style11);
 			applicationNo.setCellStyle(style11);
