@@ -680,8 +680,20 @@
 								<div class="mega-content px-md-4">
 									<div class="border container-fluid">
 										<div class="row">
+										
+										
+										   <div class="col-sm-3 col-md-3">
 
-											<div class="col-sm-4 col-md-4">
+												<a class="custom"
+													href="../disFileUpload/upldisbursalfile"
+													data-bs-auto-close="outside">Electronic Disbursal</a>
+													
+<!-- 												<a href="/disbursalsk/disFileUpload/seachData">PRN -->
+<!-- 							                     Life Cycle</a> -->
+
+											</div>
+
+											<div class="col-sm-3 col-md-3">
 
 												<a class="custom"
 													href="../Exfileupload/uplexcepfile"
@@ -690,7 +702,7 @@
 											</div>
 
 
-											<div class="col-sm-4 col-md-4">
+											<div class="col-sm-3 col-md-3">
 
 												<a class="custom"
 													href="../reOneAuthentication/RsOneAuthentication"
@@ -699,7 +711,7 @@
 											</div>
 
 
-											<div class="col-sm-4 col-md-4">
+											<div class="col-sm-3 col-md-3">
 
 												<a class="custom"
 													href="../reOneAuthentication/RsOneAuthentication"

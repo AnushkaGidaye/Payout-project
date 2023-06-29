@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public interface ExportProcess {
-	
+
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException;
 
