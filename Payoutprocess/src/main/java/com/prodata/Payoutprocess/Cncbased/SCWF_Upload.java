@@ -22,7 +22,7 @@ public class SCWF_Upload implements UploadProcessor {
 	@Autowired
 	BoUploadService Bouplservice;
 
-	String fileHeaders[] = { "Chdrnum", "Batctrcde", "Tranno", "Transaction Date", "Ptrneff" };
+//	String fileHeaders[] = { "Status", "Run Date", "Start Time", "End Time", "Messages" };
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -36,23 +36,26 @@ public class SCWF_Upload implements UploadProcessor {
 				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 			}
 
-			if (!validateHeader(excelColums)) {
-				return "failed";
-			}
+//			if (!validateHeader(excelColums)) {
+//				return "failed";
+//			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
-				if (row.getCell(0) == null)
-					break;
-				String chdrnum = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
-				String batctrcde = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
-				Double tranno = row.getCell(2).getNumericCellValue();
-				Double transactiondate = row.getCell(3).getNumericCellValue();
-				Double ptrneff = row.getCell(4).getNumericCellValue();
-				
-				Bouplservice.insertscwf(chdrnum, batctrcde, tranno, transactiondate, ptrneff, paramList);
+//				if (row.getCell(0) == null)
+//					break;
+				String status = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+				String runDate = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+				String startTime = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+				String endTime =  row.getCell(3) == null ? "": row.getCell(3).getStringCellValue();
+				String messages =  row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
+				String messageData = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+				String contract = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
+				String trnNo = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+
+				Bouplservice.insertscwf(status,runDate, startTime, endTime, messages, messageData,contract,trnNo,paramList);
 			}
 
 			Bouplservice.insertscwf(paramList, s);
@@ -64,13 +67,13 @@ public class SCWF_Upload implements UploadProcessor {
 		return "scwf sucess";
 	}
 
-	public boolean validateHeader(List<String> allHeader) {
-		for (String header : fileHeaders) {
-			if (!allHeader.contains(header)) {
-				return false;
-			}
-		}
-		return true;
-	}
+//	public boolean validateHeader(List<String> allHeader) {
+//		for (String header : fileHeaders) {
+//			if (!allHeader.contains(header)) {
+//				return false;
+//			}
+//		}
+//		return true;
+//	}
 
 }

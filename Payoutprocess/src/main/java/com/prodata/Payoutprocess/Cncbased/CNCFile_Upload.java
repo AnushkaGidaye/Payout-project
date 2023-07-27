@@ -52,7 +52,7 @@ public class CNCFile_Upload implements FileProcessor {
 				if (row.getCell(0) == null)
 					break;
 				String callid = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
-				Date recvddatedateformat = row.getCell(1).getDateCellValue();
+				String recvddatedateformat = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
 				String calltype = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
 				String subtype = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
 				String callcategory = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
@@ -66,12 +66,12 @@ public class CNCFile_Upload implements FileProcessor {
 				String applicationno = row.getCell(12).getStringCellValue().equals("null") ? "" : row.getCell(12).getStringCellValue();
 				String callstatus = row.getCell(13).getStringCellValue().equals("null") ? "" : row.getCell(13).getStringCellValue();
 				String tatdate = row.getCell(14).getStringCellValue().equals("null") ? "" : row.getCell(14).getStringCellValue();
-				Date expectedclosuredatetime = row.getCell(15).getDateCellValue();
-				Date todaydate = row.getCell(16).getDateCellValue();
-				Double committat = row.getCell(17).getNumericCellValue();
-				Double days = row.getCell(18).getNumericCellValue();
+				String expectedclosuredatetime = row.getCell(15).getStringCellValue().equals("null") ? "" : row.getCell(15).getStringCellValue();
+				String todaydate = row.getCell(16).getStringCellValue().equals("null") ? "" : row.getCell(16).getStringCellValue();
+				String committat = row.getCell(17).getStringCellValue().equals("null") ? "" : row.getCell(17).getStringCellValue();
+				String days = row.getCell(18).getStringCellValue().equals("null") ? "" : row.getCell(18).getStringCellValue();
 				String ageing = row.getCell(19).getStringCellValue().equals("null") ? "" : row.getCell(19).getStringCellValue();
-				Double escage = row.getCell(20).getNumericCellValue();
+				String escage = row.getCell(20).getStringCellValue().equals("null") ? "" : row.getCell(20).getStringCellValue();
 				String tatstatus = row.getCell(21).getStringCellValue().equals("null") ? "" : row.getCell(21).getStringCellValue();
 				String recvdby = row.getCell(22).getStringCellValue().equals("null") ? "" : row.getCell(22).getStringCellValue();
 				String callsourceref = row.getCell(23).getStringCellValue().equals("null") ? "" : row.getCell(23).getStringCellValue();

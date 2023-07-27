@@ -17,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.prodata.Payoutprocess.Service.Cncbased_services;
 import com.prodata.Payoutprocess.Service.Cncbasedupl_service;
 import com.prodata.Payoutprocess.Service.FileProcessor;
+import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
 public class ChequeTOTUpl implements FileProcessor{
@@ -50,9 +51,9 @@ public class ChequeTOTUpl implements FileProcessor{
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
-				if (row.getCell(0) == null)
-					break;
-				Date date = row.getCell(0).getDateCellValue();
+//				if (row.getCell(0) == null)
+//					break;
+				String date = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
 				String customername = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
 				String prn = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
 				String contractno = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();

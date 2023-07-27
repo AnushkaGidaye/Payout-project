@@ -34,16 +34,13 @@
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
 
-<spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
-<script src="${ companyinitiatedjs }"></script>
-
-<spring:url value="../js/Exception.js" var="Exceptionjs" />
-<script src="${ Exceptionjs }"></script>
+<spring:url value="../js/disbursal.js" var="disbursaljs" />
+<script src="${ disbursaljs }"></script>
 
 <spring:url value="../js/datePicker.js" var="datepickerjs" />
 <script src="${ datepickerjs }"></script>
 
-<!-- <link href="../css/style.css" rel='stylesheet' type='text/css' /> -->
+<link href="../css/style.css" rel='stylesheet' type='text/css' />
 
 <style>
 .exebtn {
@@ -66,7 +63,7 @@
 }
 </style>
 </head>
-</head>
+
 <body>
 	<table>
 
@@ -89,7 +86,7 @@
 					</select>
 				</div>
 					 <br>
-					 <br> 
+				
 					<button formaction="../disFileUpload/DisUpload" formmethod="get"
 						class="exebtn">Upload Files</button>
                       <button formaction="../disFileUpload/exeQuery"
@@ -116,7 +113,6 @@
 							<option value="EXSampling">Exception & sampling Reversal
 								Reprocess</option>
 				
-<!-- 							<option>Need To Check DE</option> -->
 
 						</select>
 					</div>
@@ -127,20 +123,24 @@
 						 <b>End
 						Date : </b><input type="text" class="datepicker1" name="enddate" style="padding-left: 3px"
 						autocomplete="off"> <br> <br>
+					
+					<div id="datediv" >
+					<b>DIS Date :</b><input type="text" name="disdate" id="trdate" style="padding-right: 3px
+						class="datepicker1">
+				</div>
+
+				<div id="daterev">
+					<b>REV Date :</b><input type="text" name="revdate" id="trdate"
+						class="datepicker1">
+				</div>
+					
+					<br>
 					<div align="center">
 						<input type="submit" class="mybutton2" style="margin-right: 50px;"
 							formmethod="post" value="Download Report">
 					</div>
 					
-					<div id="datediv" class="col-md-2 col-sm-2">
-					<b>DIS Date :</b><input type="date" name="disdate" id="trdate"
-						class="datepicker">
-				</div>
-
-				<div id="daterev" class="col-md-2 col-sm-2">
-					<b>REV Date :</b><input type="date" name="revdate" id="trdate"
-						class="datepicker">
-				</div>
+					
 				</form>
 			</div>
 		</div>

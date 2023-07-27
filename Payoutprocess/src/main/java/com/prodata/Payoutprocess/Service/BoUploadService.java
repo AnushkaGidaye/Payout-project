@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service;
 
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -28,8 +29,8 @@ public interface BoUploadService {
 
 	public String insertscwf(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertscwf(String chdrnum, String batctrcde, Double tranno, Double transactiondate, Double ptrneff,
-			List<MapSqlParameterSource> list);
+	public void insertscwf(String status, String runDate, String startTime, String endTime, String messages,String messageData, String contract,String trnNo,
+			List<MapSqlParameterSource> paramList);
 
 	// ========================================================================================================================
 
@@ -39,6 +40,83 @@ public interface BoUploadService {
 			String policystatus, String customerindicator, Double origamtrevised, String sacstyp, String sacscode,
 			Double currentvalue, String nriindicator, String category, Double effectivedated,
 			List<MapSqlParameterSource> list);
+	// ========================================================================================================================
+
+	
+	public String insertmwpaqueryOne(List<MapSqlParameterSource> paramList1,HttpSession s);
+    public void insertmwpaqueryOne(String col1,List<MapSqlParameterSource> list);
+   
+
+	public String insertmwpaquery(List<MapSqlParameterSource> paramList, HttpSession s);
+	public void insertmwpaquery(String contract,String productCode,String statCode,String custIndicator,String deathDate,String srcebus,
+     List<MapSqlParameterSource> list);
+
+	
+	public String insertmwpaReport4query(List<MapSqlParameterSource> paramList3, HttpSession s);
+	public void insertmwpaReport4query(String clientNumber,String custFullName,
+     List<MapSqlParameterSource> list);
+
+	
+    
+	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList4, HttpSession s);
+	public void insertmwpaReport5query(String chdrnum,String role,String clntnum,
+     List<MapSqlParameterSource> list);
+    
+	// ========================================================================================================================
+
+    public String insertstale(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertstale(String status, String runDate, String startTime, String endTime, String messages,String messageData, String contract,String trnNo,
+			List<MapSqlParameterSource> paramList);
+	// ========================================================================================================================
 
 
-}
+	  public String insertsparcdetails(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	  public void insertsparcdetails(String interactionID,String policyNo,String paymentMethod,String amount,String bankAccountNo,String accountType,String bankName,String branchName,String micrCode,String ifsc,String payoutHoldTillDate,String payoutReason,String surrenderValue,String prnNo,String mReprocessing,String loanAccountNo,
+	        List<MapSqlParameterSource> paramList);
+		// ========================================================================================================================
+	  public String insertNameValidation(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	  public void insertNameValidation(String payDate,String authDate,String clntNum,String reqnNo,String cheqNo,String payAmt,String reqnType,String chdrNum,String ttmprcNo,String salutl,String lgivName,
+	  String lSurname,String cltAddr01,String cltAddr02,String cltAddr03,String cltAddr04,String cltAddr05,String landmark,String cltPcode,String rmblPhone,String stdHome01,
+	  String stdHome02,String homePh01,String homePh02,String description,String cntType,String cTypeDes,String agntNum,String agGivName,String agSurname,String agntAd01,
+	  String agntAd02,String agntAd03,String agntAd04,String agntAd05,String agntLandmark,String agntPcode,String grossPrem,String pMiscChg,
+	  String sduty,String tASGNIND ,String tCPDATE,String tSINSTAMT ,String tPTDATE,String tSPLINDIC ,String tMBNKREF ,String tRSTAFLAG ,String tRINTERNET,
+	  String tEMAILOFF ,String tAGSTDHOM01, String tAGSTDHOM02, String tAGHOMEPH01, String tAGHOMEPH02 ,String tAGEMAILOFF,String tPYMTSURC,String tADSC01,
+	  String tADSC02 ,String tADSC03 ,String tADSC04 ,String tADSC05 ,String tADSC06 ,String tADSC07 ,String tADSC08 ,String tADSC09 ,String tADSC10,
+	  String tFOR_ATT_OF,String tNETAMT ,String tBANKACCKEY ,String tIFSC ,String tBANKKEY ,String tBANKDESC ,String tBRANCHDESC ,String tBANKACCDSC,
+	  String tREMITTYPE ,String tRECDATE ,String tAUTHCODE ,String tCOLLAMT ,String tSTATCODE ,String tCOWNNUM ,String ASGNNUM ,String tBNYCLT,
+	  String tPRMDETAILS,String tMLRESIND,String tCHDRSTCD_E ,String NOTELINE01,String NOTELINE02,String NOTELINE03,String NOTELINE04,String NOTELINE05,String ZISOLNAME,String DESCR,String TDSTOT,String GROSS,String discrepancyReason,
+	  String samplerName,String discrepancyReason1,String fileName,String vendorName,String accNo,String mailLot,String ipruRemark,String status,String output,
+	  String shift,String time,String audit,String auditReason,String finalRemark,String crossRefPolicyNo,String remark,String reason,String customerName,String spoolName,
+	  String accountNo,String IFSC_Code,String RS1_Name,String oStatus,String remarkOners,String odate,String TF_acno,String TF_ifsccode,String trueFalse,String finalRemarkOners,String originalNameRS1,String remarks,String checkerName,
+
+
+        List<MapSqlParameterSource> paramList);
+		// ========================================================================================================================
+	  public String insertStaleReversal(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	  public void insertStaleReversal(String callId,String policyNo,String tranNo,
+	        List<MapSqlParameterSource> paramList);
+	  // ========================================================================================================================
+	  public String insertunclaimReversal(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	  public void insertunclaimReversal(String status,String runDate,String startTime,String endTime,String t,String messageData,String policyNo,String tranNo,List<MapSqlParameterSource> paramList);
+	  // ========================================================================================================================
+	  public String insertunclaim(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	  public void insertunclaim(String status,String runDate,String startTime,String endTime,String messages,String messageData,String contract,String tranNo,List<MapSqlParameterSource> paramList);
+	  // ========================================================================================================================
+	  public String insertStopPaymentConfirmation(List<MapSqlParameterSource> paramList, HttpSession s);
+	  public void insertStopPaymentConfirmation(String date,String caseNumber,String prnNo,String chqAmt,String chqDate,String chequeNumber,String customerName,String policyNo,String typed,String callId,String clarifications,String name,String remarks,String remarksII,String formula,List<MapSqlParameterSource> paramList);
+
+	  // ========================================================================================================================
+	  public String insertSCWFConfirmation(List<MapSqlParameterSource> paramList, HttpSession s);
+	  public void insertSCWFConfirmation(String callId,String policyNo,String tranNo,String remark,
+		        List<MapSqlParameterSource> paramList);
+	  // ========================================================================================================================
+	  public String insertIPRUNameConfirmation(List<MapSqlParameterSource> paramList, HttpSession s);
+	  public void insertIPRUNameConfirmation(String date,String policyNo,String applicationNo,String prn,String processName,String payoutValueRs,String ownerOrLAAsPerLifeAsia,String asPerBankProofName,String rs1Name,String fullNameAsKYC,String reason,String finalRemark,
+		        List<MapSqlParameterSource> paramList);
+		}

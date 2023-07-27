@@ -25,7 +25,8 @@ public interface DisbursalRepo {
 
 	boolean uploadDisbursalSpool(String string);
 
-	boolean upldisbursaltotfile(String string);
+	boolean upldisbursaltotfile(String string, String username);
+
 
 	boolean uplBankRejectionFile(String string);
 
@@ -67,5 +68,6 @@ public interface DisbursalRepo {
 	boolean exeQuery();
 
 	List<BaseFileModel> fetchData(String policyNo, String reqno, String utrNo);
+
 
 }

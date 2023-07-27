@@ -27,7 +27,6 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.Exportprocess;
 import com.prodata.Payoutprocess.Service.TOFExportService;
-import com.prodata.Payoutprocess.model.TofRecieptingExport;
 import com.prodata.Payoutprocess.model.TofStopPayment;
 @Service
 public class TofStopPaymentExport implements Exportprocess{

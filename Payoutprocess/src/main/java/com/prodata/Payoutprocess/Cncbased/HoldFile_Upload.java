@@ -43,35 +43,38 @@ public class HoldFile_Upload implements FileProcessor {
 			if (!validateHeader(excelColums)) {
 				return "failed";
 			}
+			System.out.println(sheet.getPhysicalNumberOfRows()+"sheet.getPhysicalNumberOfRows()");
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
-				if (row.getCell(0) == null)
-					break;
-				String callid = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
-				String holddate = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
-				String tilldate = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
-				String ageing = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
-				String contractno = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
-				String source = row.getCell(5).getStringCellValue().equals("null") ? "" : row.getCell(5).getStringCellValue();
-				String calltype = row.getCell(6).getStringCellValue().equals("null") ? "" : row.getCell(6).getStringCellValue();
-				String subtype = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
-				String recvdby = row.getCell(8).getStringCellValue().equals("null") ? "" : row.getCell(8).getStringCellValue();
-				String calldesc = row.getCell(9).getStringCellValue().equals("null") ? "" : row.getCell(9).getStringCellValue();
-				String ownership = row.getCell(10).getStringCellValue().equals("null") ? "" : row.getCell(10).getStringCellValue();
-				String department = row.getCell(11).getStringCellValue().equals("null") ? "" : row.getCell(11).getStringCellValue();
+			//	if (row.getCell(0) == null)
+				//	break;
+				String callid = row.getCell(0).getStringCellValue().equals(null) ? "" : row.getCell(0).getStringCellValue();
+				String holddate = row.getCell(1).getStringCellValue().equals(null) ? "" : row.getCell(1).getStringCellValue();
+				String tilldate = row.getCell(2).getStringCellValue().equals(null) ? "" : row.getCell(2).getStringCellValue();
+				String ageing = row.getCell(3).getStringCellValue().equals(null) ? "" : row.getCell(3).getStringCellValue();
+				String contractno = row.getCell(4).getStringCellValue().equals(null) ? "" : row.getCell(4).getStringCellValue();
+				String source = row.getCell(5).getStringCellValue().equals(null) ? "" : row.getCell(5).getStringCellValue();
+				String calltype = row.getCell(6).getStringCellValue().equals(null) ? "" : row.getCell(6).getStringCellValue();
+				String subtype = row.getCell(7).getStringCellValue().equals(null) ? "" : row.getCell(7).getStringCellValue();
+				String recvdby = row.getCell(8).getStringCellValue().equals(null) ? "" : row.getCell(8).getStringCellValue();
+				String calldesc = row.getCell(9).getStringCellValue().equals(null) ? "" : row.getCell(9).getStringCellValue();
+				String ownership = row.getCell(10).getStringCellValue().equals(null) ? "" : row.getCell(10).getStringCellValue();
+				String department = row.getCell(11).getStringCellValue().equals(null) ? "" : row.getCell(11).getStringCellValue();
 
+				
 				cncbaseduplservice.insertholdfile(callid, holddate, tilldate, ageing, contractno, source, calltype,
 						subtype, recvdby, calldesc, ownership, department, paramList);
 			}
 			cncbaseduplservice.insertholdfile(paramList, s);
 			cncbasedservice.mapquery();
-
+           System.out.println("complete");
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
+		System.out.println("hold sucess");
 		return "hold sucess";
 	}
 

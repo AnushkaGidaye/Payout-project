@@ -13,7 +13,36 @@ public interface BoUploadRepo {
 	public String insertprnreqiure(String query, List<MapSqlParameterSource> params);
 
 	public String insertscwf(String query, List<MapSqlParameterSource> params);
+	
+	public String insertstale(String query, List<MapSqlParameterSource> params);
+
 
 	public String insertunclaimboscreencapture(String query, List<MapSqlParameterSource> params);
 
+	public String insertmwpaqueryOne(String query, List<MapSqlParameterSource> params);
+
+	public String insertmwpaquery(String query, List<MapSqlParameterSource> params);
+	
+	public String insertmwpaReport4query(String query, List<MapSqlParameterSource> params);
+
+	public String insertmwpaReport5query(String query, List<MapSqlParameterSource> params);
+
+
+	public String insertsparcdetails(String query, List<MapSqlParameterSource> params);
+	public String insertNameValidation(String query, List<MapSqlParameterSource> params);
+
+	public String insertStaleReversal(String query, List<MapSqlParameterSource> params);
+
+	public String insertunclaimReversal(String query, List<MapSqlParameterSource> params);
+
+	public String insertunclaim(String query, List<MapSqlParameterSource> params);
+
+	public String insertStopPaymentConfirmation(String query, List<MapSqlParameterSource> params);
+
+	public String insertSCWFConfirmation(String query, List<MapSqlParameterSource> params);
+	
+	public String insertIPRUNameConfirmation(String query, List<MapSqlParameterSource> params);
+
+
 }
+

@@ -37,14 +37,14 @@ public class DisbursalServicesImpl {
 			if (string.contains("DisbursalSpoolCases") && string.contains(today)) { // file name thevycha jo file
 																					// manager
 
-			//	jdbcTemplate.update("truncate table [Disbursal].[dbo].[disbursalspoolcases]");
+			//	jdbcTemplate.update("truncate table  [payout].[dbo]..[disbursalspoolcases]");
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
 
 						disbursalRepo.uploadDisbursalSpool(string);
 						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
-								"select count(*) from [Disbursal].[dbo].[disbursalspoolcases]", Integer.class);
+								"select count(*) from  [payout].[dbo].[tbl_disbursalspoolcases]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
 							file.renameTo(fileRename);
@@ -67,7 +67,7 @@ public class DisbursalServicesImpl {
 		return str;
 	}
 
-	public String uploaddisbursaltotfile() {
+	public String uploaddisbursaltotfile(String username) {
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
@@ -79,18 +79,18 @@ public class DisbursalServicesImpl {
 		String str = "";
 
 		for (String string : n) {
-			if (string.contains("Disbursal Cordys TOT") && string.contains(today)) {
+			if (string.contains("Disbursal Cordys Tot") && string.contains(today)) {
 
-				// jdbcTemplate.update("truncate table [Disbursal].[dbo].[Disbursal_TOTFile]");
+				// jdbcTemplate.update("truncate table  [payout].[dbo].[Disbursal_TOTFile]");
 
 				file = new File(directory, string);
 
 				if (file.exists()) {
 					try {
 
-						disbursalRepo.upldisbursaltotfile(string);
+						disbursalRepo.upldisbursaltotfile(string, username);
 						int count = jdbcTemplate.queryForObject(
-								"select count(*) from [Disbursal].[dbo].[Disbursal_TOTFile]", Integer.class);
+								"select count(*) from  [payout].[dbo].[tbl_Disbursal_TOTFile]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "Uploaded"));
 							file.renameTo(fileRename);
@@ -122,7 +122,7 @@ public class DisbursalServicesImpl {
 
 		for (String string : n) {
 			if (string.contains("Bank Rejection Cases-Recon") && string.contains(today)) {
-				jdbcTemplate.update("truncate table [Disbursal].[dbo].[Bank_Rejection]");
+				jdbcTemplate.update("truncate table  [payout].[dbo].[tbl_Bank_Rejection]");
 
 				file = new File(directory, string);
 
@@ -131,7 +131,7 @@ public class DisbursalServicesImpl {
 
 						disbursalRepo.uplBankRejectionFile(string);
 						int count = jdbcTemplate.queryForObject(
-								"select count(*) from [Disbursal].[dbo].[Bank_Rejection]", Integer.class);
+								"select count(*) from [payout].[dbo].[tbl_Bank_Rejection]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "Uploaded"));
 							file.renameTo(fileRename);
@@ -165,7 +165,7 @@ public class DisbursalServicesImpl {
 
 		for (String string : n) {
 			if (string.contains("Cancellation Download") && string.contains(today)) {
-				jdbcTemplate.update("truncate table [Disbursal].[dbo].[Cancellation]");
+				jdbcTemplate.update("truncate table  [payout].[dbo].[tbl_Cancellation]");
 
 				file = new File(directory, string);
 				System.out.println("cancellation file");
@@ -173,7 +173,7 @@ public class DisbursalServicesImpl {
 					try {
 
 						disbursalRepo.uplCancellationFile(string);
-						int count = jdbcTemplate.queryForObject("select count(*) from [Disbursal].[dbo].[Cancellation]",
+						int count = jdbcTemplate.queryForObject("select count(*) from  [payout].[dbo].[tbl_Cancellation]",
 								Integer.class);
 						System.out.println("cancellation in");
 						if (count > 0) {
@@ -211,7 +211,7 @@ public class DisbursalServicesImpl {
 
 		for (String string : n) {
 			if (string.contains("Instrument Issued Report") && string.contains(today)) {
-				jdbcTemplate.update("truncate table [Disbursal].[dbo].[Instrument_Report]");
+				jdbcTemplate.update("truncate table [payout].[dbo].[tbl_Instrument_Report]");
 
 				file = new File(directory, string);
 
@@ -220,7 +220,7 @@ public class DisbursalServicesImpl {
 
 						disbursalRepo.uplInstrumentalIssuedReportFile(string);
 						int count = jdbcTemplate.queryForObject(
-								"select count(*) from [Disbursal].[dbo].[Instrument_Report]", Integer.class);
+								"select count(*) from [payout].[dbo].[tbl_Instrument_Report]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
 							file.renameTo(fileRename);
@@ -252,7 +252,7 @@ public class DisbursalServicesImpl {
 
 		for (String string : n) {
 			if (string.contains("Excel Notepad") && string.contains(today)) {
-				jdbcTemplate.update("truncate table [Disbursal].[dbo].[NOTEPAD]");
+				jdbcTemplate.update("truncate table [payout].[dbo].[tbl_NOTEPAD]");
 
 				file = new File(directory, string);
 
@@ -260,7 +260,7 @@ public class DisbursalServicesImpl {
 					try {
 
 						disbursalRepo.uplExcelNotepadFile(string);
-						int count = jdbcTemplate.queryForObject("select count(*) from [Disbursal].[dbo].[NOTEPAD]",
+						int count = jdbcTemplate.queryForObject("select count(*) from [payout].[dbo].[tbl_NOTEPAD]",
 								Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
@@ -295,7 +295,7 @@ public class DisbursalServicesImpl {
 
 		for (String string : n) {
 			if (string.contains("Web Reversal Master") && string.contains(today)) {
-				jdbcTemplate.update("truncate table [Disbursal].[dbo].[Web_Reversal_Master]");
+				jdbcTemplate.update("truncate table [payout].[dbo].[tbl_Web_Reversal_Master]");
 
 				file = new File(directory, string);
 
@@ -304,7 +304,7 @@ public class DisbursalServicesImpl {
 
 						disbursalRepo.uploadWebReversalMaster(string);
 						int count = jdbcTemplate.queryForObject(
-								"select count(*) from [Disbursal].[dbo].[Web_Reversal_Master]", Integer.class);
+								"select count(*) from [payout].[dbo].[tbl_Web_Reversal_Master]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
 							file.renameTo(fileRename);
@@ -338,7 +338,7 @@ public class DisbursalServicesImpl {
 
 		for (String string : n) {
 			if (string.contains("Nature of Refund") && string.contains(today)) {
-				jdbcTemplate.update("truncate table [Disbursal].[dbo].[Nature_OF_Refund]");
+				jdbcTemplate.update("truncate table [payout].[dbo].[tbl_Nature_OF_Refund]");
 
 				file = new File(directory, string);
 
@@ -347,7 +347,7 @@ public class DisbursalServicesImpl {
 
 						disbursalRepo.uploadNatureofRefund(string);
 						int count = jdbcTemplate.queryForObject(
-								"select count(*) from [Disbursal].[dbo].[Nature_OF_Refund]", Integer.class);
+								"select count(*) from [payout].[dbo].[tbl_Nature_OF_Refund]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
 							file.renameTo(fileRename);

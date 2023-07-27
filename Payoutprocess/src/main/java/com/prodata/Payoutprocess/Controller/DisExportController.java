@@ -144,17 +144,17 @@ public class DisExportController {
 			if (policyNo != "") {
 
 				jdbctemplate
-						.update("update [Disbursal].[dbo].[working_Base_file] set exportflag = 'Y' where CHDRNUM = '"
+						.update("update [payout].[dbo].[working_Base_file] set exportflag = 'Y' where CHDRNUM = '"
 								+ policyNo + "'");
 
 			} else if (reqno != "") {
 
-				jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set exportflag = 'Y' where REQNNO = '"
+				jdbctemplate.update("update [payout].[dbo].[working_Base_file] set exportflag = 'Y' where REQNNO = '"
 						+ reqno + "'");
 
 			} else if (utrNo != "") {
 
-				jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set exportflag = 'Y' where UTR_No = '"
+				jdbctemplate.update("update [payout].[dbo].[working_Base_file] set exportflag = 'Y' where UTR_No = '"
 						+ utrNo + "'");
 
 			}
@@ -318,7 +318,7 @@ public class DisExportController {
 			}
 
 			jdbctemplate.update(
-					"update [Disbursal].[dbo].[working_Base_file] set exportflag = NULL where exportflag = 'Y'");
+					"update [payout].[dbo].[working_Base_file] set exportflag = NULL where exportflag = 'Y'");
 
 			Date date = Calendar.getInstance().getTime();
 			DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");

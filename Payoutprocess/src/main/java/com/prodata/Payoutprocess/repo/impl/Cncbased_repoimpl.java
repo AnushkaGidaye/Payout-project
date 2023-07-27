@@ -31,7 +31,7 @@ public class Cncbased_repoimpl implements Cncbased_repo{
 		
 		
 		
-		jdbctemplate.update("delete from [payout].[dbo].[cncfile] where callsource in ('Finops','SRU')");
+//		jdbctemplate.update("delete from [payout].[dbo].[cncfile] where callsource in ('Finops','SRU')");
 		
 		
 		
@@ -80,9 +80,23 @@ public class Cncbased_repoimpl implements Cncbased_repo{
 	
 	@Override
 	public String mapquery() {
-		jdbctemplate.update("update a set a.commanflag = 'Y' from [payout].[dbo].[holdfile] a , [payout].[dbo].[cncfile]  b where a.[contract no] = b.policyno");
-		jdbctemplate.update("delete from [payout].[dbo].[holdfile] where commanflag is NULL");
+		//jdbctemplate.update("update a set a.commanflag = 'Y' from [payout].[dbo].[holdfile] a , [payout].[dbo].[cncfile]  b where a.[contract no] = b.policyno");
+		//jdbctemplate.update("delete from [payout].[dbo].[holdfile] where commanflag is NULL");
 		return null;
 	}
 
+	// ------------------------------------------------------------------------------------------- Freelook refund-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+//	jdbctemplate.update("insert into [payout].[dbo].[tbl_freelook]  ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno]\n"
+//    		+ " ,[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime]\n"
+//    		+ " ,[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime]\n"
+//    		+ ",[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name]\n"
+//    		+ ",[customer fullname],[assign id],[assign name],[Mapp_Flag]) select [callid],[recvddatedateformat],[calltype]\n"
+//    		+ ",[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus]\n"
+//    		+ ",[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref]\n"
+//    		+ ",[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity]\n"
+//    		+ ",[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag] from [payout].[dbo].[cncfile]\n"
+//    		+ "where subtype in ('Freelook Refund','Freelook Misselling Refund','Refund of premiums','NPS-Freelook Refund',\n"
+//    		+ "'Fraud Refund') and callsource!='Legal'");
+//	
+	
 }

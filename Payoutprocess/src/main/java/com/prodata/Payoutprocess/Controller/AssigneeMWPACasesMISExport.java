@@ -34,7 +34,6 @@ import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISBOAssigneeModel;
 import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISBOMWModel;
 import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISCncDataModel;
 import com.prodata.Payoutprocess.model.AssigneeMWPACasesMISMainDataAssigneeeModel;
-import com.prodata.Payoutprocess.model.AssigneeMWPAMisTableModel;
 import com.prodata.Payoutprocess.model.MaindataMWPAModel;
 import com.prodata.Payoutprocess.repo.ExcepExport;
 import com.prodata.Payoutprocess.repo.ExceptionRepo;

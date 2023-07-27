@@ -158,7 +158,7 @@
 												<div class="col-sm-3 col-md-3">
 
 													<a class="custom" href="../Cheque/chequePage"
-														data-bs-auto-close="outside">Cheque</a>
+														data-bs-auto-close="outside">Cheque Reprocessing</a>
 
 												</div>
 
@@ -268,65 +268,70 @@
 
 
 
-													<div class="col-sm-3 col-md-3">
+												<div class="col-sm-3 col-md-3">
 
 													<a class="custom" href="../tofprocess/tofpage"
 														data-bs-auto-close="outside">TOF</a>
 
 												</div>
-												
-												
 
-												<div class="col-sm-3 col-md-3">
-													<a class="nav-link dropdown-toggle" href="#"
-														data-bs-toggle="dropdown" data-bs-auto-close="outside">FL-CFI</a>
-													<div class="dropdown-menu shadow">
-														<div class="mega-content px-md-4">
-															<div class="container-fluid">
-																<div class="border">
-																	<div class="row">
-																		<div class="col-lg-6 col-sm-6 py-4 px-xl-5 px-4">
-																			<div class="list-group">
-																				<a class="list-group-item" href="#"> <b>Refund
-																						of premiums</b></a> <a class="list-group-item" href="#">
-																					<b>Freelook Refund</b>
-																				</a> <a class="list-group-item" href="#"> <b>Freelook
-																						Misselling Refund</b></a> <a class="list-group-item"
-																					href="#"> <b>Fraud Refund</b></a> <a
-																					class="list-group-item" href="#"> <b>NPS
-																						Freelook Refund</b></a>
-																			</div>
-																		</div>
-																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4">
+	                                               <div class="col-sm-3 col-md-3">
 
-																			<div class="list-gro'up">
-																				<form action="../Upload/uploadfile" name="excel"
-																					enctype="multipart/form-data">
-																					<table>
-																						<tr>
-																							<td><b><input type="file" name="file"
-																									class="subfile" /></b></td>
-																							<td class="mytest"><b> <input
-																									type="submit" class="subupload"
-																									formmethod="post" value="Upload File"></b></td>
-																						</tr>
-																					</table>
-																				</form>
-																				<br> <br>
-																				<div class="mycenter">
-																					<a href="../Flcfi/Cncflcfi">
-																						<button class="mybutton2">Download Report</button>
-																					</a>
-																				</div>
-																			</div>
+													<a class="custom" href="../Cheque/chequePage"
+														data-bs-auto-close="outside">FL-CFI</a>
 
-																		</div>
-																	</div>
-																</div>
-															</div>
-														</div>
-													</div>
 												</div>
+
+<!-- 												<div class="col-sm-3 col-md-3"> -->
+<!-- 													<a class="nav-link dropdown-toggle" href="#" -->
+<!-- 														data-bs-toggle="dropdown" data-bs-auto-close="outside">FL-CFI</a> -->
+<!-- 													<div class="dropdown-menu shadow"> -->
+<!-- 														<div class="mega-content px-md-4"> -->
+<!-- 															<div class="container-fluid"> -->
+<!-- 																<div class="border"> -->
+<!-- 																	<div class="row"> -->
+<!-- 																		<div class="col-lg-6 col-sm-6 py-4 px-xl-5 px-4"> -->
+<!-- 																			<div class="list-group"> -->
+<!-- 																				<a class="list-group-item" href="#"> <b>Refund -->
+<!-- 																						of premiums</b></a> <a class="list-group-item" href="#"> -->
+<!-- 																					<b>Freelook Refund</b> -->
+<!-- 																				</a> <a class="list-group-item" href="#"> <b>Freelook -->
+<!-- 																						Misselling Refund</b></a> <a class="list-group-item" -->
+<!-- 																					href="#"> <b>Fraud Refund</b></a> <a -->
+<!-- 																					class="list-group-item" href="#"> <b>NPS -->
+<!-- 																						Freelook Refund</b></a> -->
+<!-- 																			</div> -->
+<!-- 																		</div> -->
+<!-- 																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4"> -->
+
+<!-- 																			<div class="list-gro'up"> -->
+<%-- 																				<form action="../Upload/uploadfile" name="excel" --%>
+<%-- 																					enctype="multipart/form-data"> --%>
+<!-- 																					<table> -->
+<!-- 																						<tr> -->
+<!-- 																							<td><b><input type="file" name="file" -->
+<!-- 																									class="subfile" /></b></td> -->
+<!-- 																							<td class="mytest"><b> <input -->
+<!-- 																									type="submit" class="subupload" -->
+<!-- 																									formmethod="post" value="Upload File"></b></td> -->
+<!-- 																						</tr> -->
+<!-- 																					</table> -->
+<%-- 																				</form> --%>
+<!-- 																				<br> <br> -->
+<!-- 																				<div class="mycenter"> -->
+<!-- 																					<a href="../Flcfi/Cncflcfi"> -->
+<!-- 																						<button class="mybutton2">Download Report</button> -->
+<!-- 																					</a> -->
+<!-- 																				</div> -->
+<!-- 																			</div> -->
+
+<!-- 																		</div> -->
+<!-- 																	</div> -->
+<!-- 																</div> -->
+<!-- 															</div> -->
+<!-- 														</div> -->
+<!-- 													</div> -->
+<!-- 												</div> -->
 
 												<div class="col-sm-3 col-md-3">
 													<a class="nav-link dropdown-toggle" href="#"
@@ -617,6 +622,7 @@
 																<option>Assign to me</option>
 																<option>Hold File</option>
 																<option>Assign to Finops</option>
+																<option>Cheque Tot</option>
 															</select>
 															<table>
 																<tr>
@@ -671,6 +677,7 @@
 						</li>
 
 
+
 						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
@@ -678,52 +685,75 @@
 						</a>
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
-									<div class="border container-fluid">
-										<div class="row">
-										
-										
-										   <div class="col-sm-3 col-md-3">
+									<div class="container-fluid">
+										<div class="border">
+											<div class="row">
 
-												<a class="custom"
-													href="../disFileUpload/upldisbursalfile"
-													data-bs-auto-close="outside">Electronic Disbursal</a>
-													
-<!-- 												<a href="/disbursalsk/disFileUpload/seachData">PRN -->
-<!-- 							                     Life Cycle</a> -->
 
+
+												<div class="col-sm-3 col-md-3">
+													<a class="nav-link dropdown-toggle" href="#"
+														data-bs-toggle="dropdown" data-bs-auto-close="outside">Electronic
+														Disbursal</a>
+													<div class="dropdown-menu shadow">
+														<div class="mega-content px-md-4">
+															<div class="container-fluid">
+																<div class="border">
+																	<div class="row">
+																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4">
+
+
+																			<div class="list-group">
+																				<a class="list-group-item"
+																					href="../disFileUpload/upldisbursalfile"><b>
+																						Disbursal </b></a> <a class="list-group-item"
+																					href="../disFileUpload/seachData"><b>PRN
+																						Life Cycle</b></a>
+																			</div>
+
+																		</div>
+
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="col-sm-3 col-md-3">
+
+													<a class="custom" href="../Exfileupload/uplexcepfile"
+														data-bs-auto-close="outside">Exception</a>
+
+												</div>
+
+
+												<div class="col-sm-3 col-md-3">
+
+													<a class="custom" href="#" data-bs-auto-close="outside">Hold</a>
+
+												</div>
+
+
+
+												<div class="col-sm-3 col-md-3">
+
+													<a class="custom" href="#" data-bs-auto-close="outside">Web
+														Refund</a>
+
+												</div>
 											</div>
-
-											<div class="col-sm-3 col-md-3">
-
-												<a class="custom"
-													href="../Exfileupload/uplexcepfile"
-													data-bs-auto-close="outside">Exception</a>
-
-											</div>
-
-
-											<div class="col-sm-3 col-md-3">
-
-												<a class="custom"
-													href="../reOneAuthentication/RsOneAuthentication"
-													data-bs-auto-close="outside">Hold</a>
-
-											</div>
-
-
-											<div class="col-sm-3 col-md-3">
-
-												<a class="custom"
-													href="../reOneAuthentication/RsOneAuthentication"
-													data-bs-auto-close="outside">Web Refund</a>
-
-											</div>
-
 										</div>
 									</div>
 								</div>
 							</div>
 						</li>
+
+
 					</ul>
 				</div>
 			</div>

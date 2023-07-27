@@ -13,10 +13,10 @@ public interface Cncbasedupl_service {
 
 	public String insertcncfile(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertcncfile(String callid, Date recvddatedateformat, String calltype, String subtype,
+	public void insertcncfile(String callid, String recvddatedateformat, String calltype, String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
 			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
-			Date expectedclosuredatetime, Date todaydate, Double committat, Double days, String ageing, Double escage,
+			String expectedclosuredatetime, String todaydate, String committat, String days, String ageing, String escage,
 			String tatstatus, String recvdby, String callsourceref, String prodcode, String nri, String recvdtime,
 			String callalerts, String modeofdispatch, String expresspayout, String agentid, String advisorname,
 			String affinitynonaffinity, List<MapSqlParameterSource> list);
@@ -90,7 +90,7 @@ public interface Cncbasedupl_service {
 			String finalremark, String descr, String spoolname, String mbnkref, String agntnum,
 			List<MapSqlParameterSource> paramList);
 
-	public void insertchequetot(Date date, String customername, String prn, String contractno, String productcode,
+	public void insertchequetot(String date, String customername, String prn, String contractno, String productcode,
 			String paymentamt, String netamount, String tdsamount, String clientid, String paymenttype,
 			String paymentreason, String natureofrefund, Date paydate, Date authdate, String lan, String agentid,
 			String printingdate, String chequeno, String wastagechequeno, String dispatchdate, String branchname,
