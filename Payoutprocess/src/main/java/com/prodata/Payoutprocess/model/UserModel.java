@@ -6,8 +6,8 @@ public class UserModel {
 
 	public String getEmpid() {
 		return empid;
+	
 	}
-
 	public void setEmpid(String empid) {
 		this.empid = empid;
 	}
@@ -57,5 +57,9 @@ public class UserModel {
 		return "User [empid=" + empid + ", password=" + password + ", activestatus=" + activestatus + ", username="
 				+ username + ", role=" + role + ", date=" + date + "]";
 	}
+
+	
+	
+	
 
 }

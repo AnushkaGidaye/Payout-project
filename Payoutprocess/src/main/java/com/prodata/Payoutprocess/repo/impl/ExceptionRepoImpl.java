@@ -360,8 +360,13 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update a set a.[Action]=b.[ACTION],a.Remark=b.REMARK,a.Reason=b.REASON,a.uploadId=b.uploadId  from [payout].[dbo].[Bulk_Single_EXCP_Cases] a,[payout].[dbo].[Exception_Mail_Action_File] b where a.ExceptionPoint=b.[EXCEPTION_POINT]");
 		jdbctemplate.update(
 				"update a set  a.Remark=b.ACTION,a.Action=b.ACTION,a.Reason=b.REASON,a.uploadId=b.uploadId  from [payout].[dbo].[Exception_Base_File] a, [payout].[dbo].[Mail_Request_Reversal_PRN] b where a.PRN_NO=b.PRN_NO");
+//		jdbctemplate.update(
+//				"update a set a.Action=b.Action,a.Remark=b.Remark,a.Reason=b.Reason,a.UploadId=b.uploadId FROM [payout].[dbo].[Exception_Base_File] a ,[payout].[dbo].[Bulk_Single_EXCP_Cases] b where a.REQNNO=b.PRN_NO");
+		
+		
 		jdbctemplate.update(
-				"update a set a.Action=b.Action,a.Remark=b.Remark,a.Reason=b.Reason,a.UploadId=b.uploadId FROM [payout].[dbo].[Exception_Base_File] a ,[payout].[dbo].[Bulk_Single_EXCP_Cases] b where a.REQNNO=b.PRN_NO");
+				"update a set a.Action=b.Action,a.Remark=b.Remark,a.Reason=b.Reason,a.UploadId=b.uploadId FROM [payout].[dbo].[Exception_Base_File] a ,[payout].[dbo].[Bulk_Single_EXCP_Cases] b where a.EXCEPTION_POINT=b.ExceptionPoint");
+		
 		jdbctemplate.update(
 				"update a set a.uploadname=b.username  from  [payout].[dbo].[Exception_Base_File] a, [payout].[dbo].[tbl_user] b where a.UploadId=b.[emp id]");
 		jdbctemplate.update("UPDATE [payout].[dbo].[Exception_Base_File] SET [Remark] = upper ([Remark]);");
@@ -371,8 +376,10 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[Exception_Base_File] set [Action]='REVERSAL'   where Remark='REVERSAL' ");
 		jdbctemplate.update(
 				"update [payout].[dbo].[Exception_Base_File] set Reason = Reversal_Remark  where Remark='REVERSAL'");
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[Exception_Base_File] set Reason=CONCAT('Confirmation mail recd from',' ',uploadname) where Remark='PROCESS' ");
 		jdbctemplate.update(
-				"update [payout].[dbo].[Exception_Base_File] set Reason=CONCAT('Confirmation mail recd from',' ',uploadname) where Remark='PROCESS' ");
+				"update [payout].[dbo].[Exception_Base_File] set Reason=CONCAT('Confirmation mail recd from',' ',uploadname) where Remark='PROCESS' and Reason is null");
 		jdbctemplate.update(
 				"update[payout].[dbo].[Exception_Base_File] set EXCEPTION_STATUS='OK',flag='Done' where EXCEPTION_STATUS in ('CONFIRMATION','CONFIRMATION_OK') and Remark='Process' and flag is null");
 		jdbctemplate.update(

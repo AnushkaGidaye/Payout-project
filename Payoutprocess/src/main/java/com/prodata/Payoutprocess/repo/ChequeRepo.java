@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Component;
 
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Component
@@ -23,7 +24,21 @@ public interface ChequeRepo {
 	List<Cheque> searchCase(HttpSession s, String policyno);
 
 	int chequeCount(HttpSession s);
-	
+
 	List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId);
+
+	List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> rsAuthenticationfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> paymentAuthorizationfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> paymentCreationfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> staleReversalfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> sCWFReversalfile(String startdate, String enddate);
+	
+	List<ChequeReprocessingModel> unclaimReinstatementfile(String startdate, String enddate);
 
 }

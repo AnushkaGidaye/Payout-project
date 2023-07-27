@@ -75,8 +75,8 @@
 							name="search">Search</button>
 						<br> <br>
 						<div align="center">
-							<button type="submit" formaction="../Cheque/chequePage" name="back"
-								style="margin-right: 45px;" formmethod="get">Back</button>
+							<button type="submit" formaction="../Cheque/chequePage"
+								name="back" style="margin-right: 45px;" formmethod="get">Back</button>
 							<button type="submit" formaction="../Cheque/ChequeCases"
 								name="reset" style="margin-right: 20px;" formmethod="get">Reset</button>
 						</div>
@@ -106,7 +106,8 @@
 									<c:forEach var="list" items="${ list }">
 										<tr align="center" id="myUL">
 											<td>${list.getSrno() }</td>
-											<td><b>Policy No :</b> <a href="#">${list.getPolicyno() }</a>
+											<td><b>Policy No :</b> <a
+												href="/Payoutprocess/Cheque/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
 											<td>${list.getCallsource() }</td>

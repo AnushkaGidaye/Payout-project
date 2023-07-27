@@ -297,6 +297,7 @@ public class SRU_Controller {
 
 			}
 
+			//cheque
 			String currentdate = jdbctemplate.queryForObject(
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);

@@ -66,11 +66,20 @@
 			</div>
 			<br> <br>
 			<div class="col-md-6 col-sm-6">
-				<form action="../exportcoinitiated/exportfile" method="post">
+				<form action="../exportcheque/exportfile" method="post">
 					<div style="margin-left: 71px">
-						<b>Select File:</b> <select name="coinitiateddropdown"
+						<b>Select File:</b> <select name="chequeddropdown"
 							class="selectpicker show-menu-arrow">
 							<option>---- Select File ----</option>
+							<option>Unclaim Reinstatement</option>
+							<option>Stale Reversal</option>
+							<option>1Rs Authentication</option>
+							<option>5k SCWF</option>
+							<option>Stop_payment_01072023_New ac</option>
+							<option>Stop_payment_01072023_New ac</option>
+							<option>Payment Authourization</option>
+							<option>Payment Creation</option>
+							
 						</select>
 					</div>
 					<br> <b>Start Date :</b> <input type="date" name="startdate">

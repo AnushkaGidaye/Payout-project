@@ -31,12 +31,16 @@
 <spring:url value="../js/validation.js" var="validationjs" />
 <script src="${ validationjs }"></script>
 
+<spring:url value="../js/cheque.js" var="chequejs" />
+<script src="${ chequejs }"></script>
+
+
 <link rel="stylesheet" href="../css/dataentry.css">
 <jsp:include page="onlyheader.jsp"></jsp:include>
 </head>
 <body>
 
-	<c:set var="user" scope="session" value="${ user }" />
+<%-- 	<c:set var="user" scope="session" value="${ user }" /> --%>
 	<c:forEach var="policylist" items="${ policylist }">
 		<div class="panel panel-primary">
 			<div class="panel-mainheading" id="refont" align="center">
@@ -61,7 +65,7 @@
 							<tr>
 								<td><b>Client Id</b></td>
 								<td><input type="text" name="clientId" readonly tabindex=-1
-									value="${policylist.getCustid() }" onDrag="return false"
+									value="${policylist.getCallid() }" onDrag="return false"
 									onDrop="return false" class="readonly"></td>
 							</tr>
 
@@ -319,14 +323,106 @@
 				</div>
 			</div>
 		</div>
+		
+		
+		
+		
+		
+				<div class="panel panel-primary" id="box">
+					<div class="panel-body" id="border">
+						<div class="panel-heading" align="center">
+							<b>Discrepancy Details</b>
+						</div>
+						<div class="row scriteria" id="content">
+							<div class="col-sm-8 col-md-8">
+								<br> <label id="discrepancyraised"><b>Discrepancy
+										Raised</b></label> <select id="selectchoice">
+									<option value="yes">Yes</option>
+									<option value="no" selected>No</option>
+								</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
+										Reason</b></label> <select name="discripancytag" id="discripancytag"
+									id="discripancytag">
+									<option value="">----select Discrepancy----</option>
+									<c:forEach var="displaydata" items="${displaydata }">
+										<option value="${displaydata}">${displaydata}</option>
+									</c:forEach>
+								</select> <br> <br>
+
+								<lable id="othersreason"> <b>Other Reason</b></lable>
+								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
+									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
+									type="text" name="adddiscr" id="adddiscr" autocomplete="off"
+									style="width: 650px;"> <br> <br>
 
 
+							</div>
+							<div class="col-sm-4 col-md-4">
+								<table class="fdetails">
+									<tr id="trlocation">
+										<td><b>Location</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="location" style="width: 308px" id="location"
+											tabindex=-1 onblur="fetchlocation()" autocomplete="off"></td>
+									</tr>
+									<tr id="trgrpname">
+										<td><b>Assignee Group</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="groupname" style="width: 308px" id="groupname" readonly
+											tabindex=-1 class="readonly"></td>
+									</tr>
+									<tr id="trassignee">
+										<td><b>Assignee</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="assignee" style="width: 308px" id="assigne" readonly
+											tabindex=-1 class="readonly"></td>
+									</tr>
+									<tr id="trsubgrp">
+										<td><b>Sub Group</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="subgroup" style="width: 308px" id="subgroup" readonly
+											tabindex=-1 class="readonly"></td>
+									</tr>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				
+
+<%-- 
 		<div class="panel panel-primary" id="box">
 			<div class="panel-body" id="border">
 				<div class="panel-heading" align="center">
 					<b>Discrepancy Details</b>
 				</div>
 				<div class="row scriteria" id="content">
+				
+				
+				<div class="col-sm-8 col-md-8">
+								<br> <label id="discrepancyraised"><b>Discrepancy
+										Raised</b></label> <select id="selectchoice">
+									<option value="yes">Yes</option>
+									<option value="no" selected>No</option>
+								</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
+										Reason</b></label> <select name="discripancytag" id="discripancytag"
+									id="discripancytag">
+									<option value="">----select Discrepancy----</option>
+									<c:forEach var="displaydata" items="${displaydata }">
+										<option value="${displaydata}">${displaydata}</option>
+									</c:forEach>
+								</select> <br> <br>
+
+								<lable id="othersreason"> <b>Other Reason</b></lable>
+								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
+									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
+									type="text" name="adddiscr" id="adddiscr" autocomplete="off"
+									style="width: 650px;"> <br> <br>
+
+
+							</div>
+				
+				
 					<div class="col-sm-8 col-md-8">
 						<br> <label><b>Discrepancy Raised Ind </b></label> <select
 							id="selectchoice">
@@ -371,7 +467,7 @@
 					</div>
 				</div>
 			</div>
-		</div>
+		</div> --%>
 
 
 		<div class="panel panel-primary">
@@ -420,20 +516,21 @@
 		</div>
 	</c:forEach>
 
-<!-- 	<div align="center"> -->
-<!-- 		<button type="submit" class="save" id="save" name="submit" -->
-<!-- 			value="Save and Next">Save</button> -->
-<!-- 		<form action="/Payoutprocess/datapage/backdata" method="post"> -->
-<%-- 			<c:if test="${status == 'validation' }"> --%>
-<!-- 				<button type="submit" class="back backdata" id="allocate" -->
-<!-- 					name="allocate" value="validation">Back</button> -->
-<%-- 			</c:if> --%>
+	<div align="center">
+		<button type="submit" class="save" id="save" name="submit"
+			value="Save and Next">Save</button>
+		<form action="/Payoutprocess/datapage/backdata" method="post">
+<%--  			<c:if test="${status == 'validation' }"> 
+ --%>				<button type="submit" class="back backdata" id="allocate"
+					name="allocate" value="validation">Back</button>
+<%-- 			</c:if>  
+ --%>			</form>
+	</div>
 <%-- 			<c:if test="${status == 'internal' }"> --%>
 <!-- 				<button type="submit" class="back backdata" id="allocate" -->
 <!-- 					name="allocate" value="internal">Back</button> -->
 <%-- 			</c:if> --%>
-<!-- 		</form> -->
-<!-- 	</div> -->
+		
 
 
 

@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
@@ -56,11 +57,62 @@ public class ChequeUpload_Controller {
 
 		UploadProcessor fileProcessor = null;
 
-		if ("Payout_Contract_Level_Bo".equalsIgnoreCase(dropdownfiles)) {
+		// FileProcessor filePr= null;
+		System.out.println("file  " + dropdownfiles);
+
+		if ("Contract Bo".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(ChequePayoutContract_BoUpload.class);
+//
+//		} else if ("Cheque Tot".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
-		} else {
+		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PrnRequire_Upload.class);
+
+		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(MWPAQueryUpload.class);
+
+		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SCWF_Upload.class);
+
+		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(StaleUpload.class);
+
+		} else if ("Sparc Details".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SparcDetailsChequeUpload.class);
+
+		} else if ("Name validation".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(NameValidationChequeUpload.class);
+
+		} else if ("Stale Reversal".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(StaleReversalChequeUpload.class);
+		} else if ("Unclaim Reversal".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(UnclaimReversalChequeUpload.class);
+		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(UnclaimChequeUpload.class);
+		} else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SCWFConfirmationUpload.class);
+		} else if ("Stop Payment Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(StopPaymentConfirmationUpload.class);
+		} else if ("IPRU Name Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(IPRUNameConfirmationChequeUpload.class);
+		}
+
+		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
 
@@ -74,12 +126,60 @@ public class ChequeUpload_Controller {
 
 			model.addAttribute("validationMessage", "BO File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("column")) {
+		} else if (response.equals("prnrequire sucess")) {
+
+			model.addAttribute("validationMessage", "PRN req File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("cheque tot sucess")) {
+
+			model.addAttribute("validationMessage", "Cheque Tot File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("mwpaquery sucess")) {
+
+			model.addAttribute("validationMessage", "MWPA Query File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("scwf sucess")) {
+
+			model.addAttribute("validationMessage", "SCWF File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("stale sucess")) {
+
+			model.addAttribute("validationMessage", "STALE File Sucessfully Uploaded ...!");
+		} else if (response.equals("sparc sucess")) {
+
+			model.addAttribute("validationMessage", "Sparc File Sucessfully Uploaded ...!");
+		} else if (response.equals("Validation sucess")) {
+
+			model.addAttribute("validationMessage", "Name validation File Sucessfully Uploaded ...!");
+		} else if (response.equals("stalereversalsucess")) {
+
+			model.addAttribute("validationMessage", "Stale Reversal File Sucessfully Uploaded ...!");
+		} else if (response.equals("unclaimReversalsucess")) {
+
+			model.addAttribute("validationMessage", "Unclaim Reversal File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("unclaimsucess")) {
+
+			model.addAttribute("validationMessage", "Unclaim  File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("stalereversalsucess")) {
+
+			model.addAttribute("validationMessage", "Stale  Reversal File Sucessfully Uploaded ...!");
+		} else if (response.equals("SCWFConfirmationsucess")) {
+
+			model.addAttribute("validationMessage", "SCWF Confirmation File Sucessfully Uploaded ...!");
+			
+		} 
+		else if (response.equals("IPRUsucess")) {
+
+			model.addAttribute("validationMessage", "IPRU Name Confirmation File Sucessfully Uploaded ...!");
+			
+		
+		}else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
 		return "ChequePage";
 	}
-
 }

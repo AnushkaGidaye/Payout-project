@@ -29,7 +29,7 @@ public class Cncbasedupl_impl implements Cncbasedupl_service{
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 		
-		jdbctemplate.update("truncate table [payout].[dbo].[cncfile]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[cncfile]");
 
 		String sql = "insert into [payout].[dbo].[cncfile]([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name]) values(:callid,:recvddatedateformat,:calltype,:subtype,:callcategory,:policyno,:owner,:callsource,:location1,:state,:calldesc,:custid,:applicationno,:callstatus,:tatdate,:expectedclosuredatetime,:todadate,:namecommittat,:days,:ageing,:escage,:tatstatus,:recvdby,:callsourceref,:prodcode,:nri,:recvdtime,:callalerts,:modeofdispatch,:expresspayout,:agentid,:advisorname,:affinitynonaffinity,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
@@ -37,10 +37,10 @@ public class Cncbasedupl_impl implements Cncbasedupl_service{
 	}
 
 	@Override
-	public void insertcncfile(String callid, Date recvddatedateformat, String calltype, String subtype,
+	public void insertcncfile(String callid, String recvddatedateformat, String calltype, String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
 			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
-			Date expectedclosuredatetime, Date todaydate, Double committat, Double days, String ageing, Double escage,
+			String expectedclosuredatetime, String todaydate, String committat, String days, String ageing, String escage,
 			String tatstatus, String recvdby, String callsourceref, String prodcode, String nri, String recvdtime,
 			String callalerts, String modeofdispatch, String expresspayout, String agentid, String advisorname,
 			String affinitynonaffinity, List<MapSqlParameterSource> paramList) {
@@ -215,7 +215,7 @@ public class Cncbasedupl_impl implements Cncbasedupl_service{
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[holdfile]");
+	//	jdbctemplate.update("truncate table [payout].[dbo].[holdfile]");
 		String sql = "insert into [payout].[dbo].[holdfile] ([call id],[hold date],[till date],[Ageing],[contract no],[source],[calltype],[subtype],[recvdby],[calldesc],[ownership],[department],[upl_date],[upl_name]) values(:callid,:holddate,:tilldate,:ageing,:contractno,:source,:calltype,:subtype,:recvdby,:calldesc,:ownership,:department,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return uplfilerepo.insertassigntome(sql, paramList);
@@ -414,7 +414,7 @@ public class Cncbasedupl_impl implements Cncbasedupl_service{
 	}
 
 	@Override
-	public void insertchequetot(Date date, String customername, String prn, String contractno, String productcode,
+	public void insertchequetot(String date, String customername, String prn, String contractno, String productcode,
 			String paymentamt, String netamount, String tdsamount, String clientid, String paymenttype,
 			String paymentreason, String natureofrefund, Date paydate, Date authdate, String lan, String agentid,
 			String printingdate, String chequeno, String wastagechequeno, String dispatchdate, String branchname,
@@ -465,7 +465,7 @@ public class Cncbasedupl_impl implements Cncbasedupl_service{
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[Cheque_TOT]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[Cheque_TOT]");
 		String sql = "insert into [payout].[dbo].[Cheque_TOT] ([Date],[Customer_Name],[PRN],[Contract_No],[Product_Code],[Payment_Amount],[Net_Amt],[TDS_AMT],[Client_No],[Payment_Type],[Payment_Reason],[Nature_Of_Refund],[Pay_Date],[Auth_Date],[Lan],[Agent_Id],[Printing_Date],[Cheque_No],[Wastage_ChequeNo],[Dispatch_Date],[Branch_Name],[Branch_Code],[Final_Decision],[Final_Destination],[Courier],[REF],[Pickup_Date],[Airway_Bill_Number],[Status],[Standard_Remarks],[upl_date],[upl_name]) values(:date,:customername,:prn,:contractno,:productcode,:paymentamt,:netamount,:tdsamount,:clientid,:paymenttype,:paymentreason,:natureofrefund,:paydate,:authdate,:lan,:agentid,:printingdate,:chequeno,:wastagechequeno,:dispatchdate,:branchname,:branchcode,:finaldecision,:finaldestination,:courier,:ref,:pickupdate,:airwaybillno,:status,:standardremark,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return uplfilerepo.inertchequetot(sql, paramList);

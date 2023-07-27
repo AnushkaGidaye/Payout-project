@@ -5,6 +5,7 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Service.ChequeService;
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
@@ -23,6 +25,12 @@ public class Cheque_Controller {
 
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
+
+	@Autowired
+	ChequeService chequeservice;
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Autowired
 	ChequeService checkReprocessingService;
@@ -39,9 +47,9 @@ public class Cheque_Controller {
 
 	@PostMapping("/back")
 	public String back() {
-		
+
 		return "redirect:/Cheque/chequePage";
-		
+
 	}
 
 	@GetMapping("/ChequeCases")
@@ -76,4 +84,24 @@ public class Cheque_Controller {
 		return "TodoListCheque";
 	}
 
+	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
+	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<Cheque> policylist = checkReprocessingService.fetchSruPolicy(policyNo, s, callID);
+		List<String> displaydata = chequeservice.fetchdiscripancytag();
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "Cheque";
+	}
+
+	
 }
