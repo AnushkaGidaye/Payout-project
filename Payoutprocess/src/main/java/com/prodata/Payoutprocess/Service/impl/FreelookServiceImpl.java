@@ -1,0 +1,43 @@
+package com.prodata.Payoutprocess.Service.impl;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.Service.FreelookService;
+import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.FreelookRepo;
+
+@Service
+public class FreelookServiceImpl  implements FreelookService {
+
+	@Autowired
+	FreelookRepo freelookRepo;
+	
+	@Override
+	public List<UserModel> userlist(UserModel user, HttpSession s) {
+		return freelookRepo.userlist(user, s);
+	}
+
+	@Override
+	public List<UserModel> loginusername(UserModel user, HttpSession s) {
+		return freelookRepo.loginusername(user, s);
+	}
+
+	@Override
+	public int freelookCount(HttpSession s) {
+		return freelookRepo.freelookCount(s);
+
+	}
+
+	@Override
+	public List<FreelookModel> chequeCaseList(HttpSession s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

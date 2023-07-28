@@ -1,0 +1,28 @@
+package com.prodata.Payoutprocess.Service;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.UserModel;
+
+@Service
+public interface FreelookService {
+	
+	List<FreelookModel> chequeCaseList(HttpSession s);
+
+	
+	List<UserModel> userlist(UserModel user, HttpSession s);
+
+	List<UserModel> loginusername(UserModel user, HttpSession s);
+
+	int freelookCount(HttpSession s);
+	
+
+
+
+}

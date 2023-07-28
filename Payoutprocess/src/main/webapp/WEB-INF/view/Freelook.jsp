@@ -1,5 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
+   <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
+    
 <!DOCTYPE html>
 <html>
 <head>
@@ -32,8 +35,10 @@
 <div class="container border">
 		<nav class="navigation">
 			<ul class="menu">
-				<li><a href="../Cheque/ChequeCases">Cheque</a></li>
-				<li><a href="#">Dashboard</a></li>
+				<li><a href="../freelook/FreelookCases">DataEntry</a></li>
+				<li><a href="#">Discrepancy Cases</a></li>
+				<li><a href="#">Assignment Resolve Pool </a></li>
+				<li><a href="#">TPP Cases</a></li>
 			</ul>
 		</nav>
 		<br> <br> <br> <br> <br>
@@ -42,16 +47,37 @@
 				<h2 class="successmsg">${validationMessage }</h2>
 				<h2 class="notsuccessmsg">${notvalidationMessage }</h2>
 
-				<form action="../UploadChequeFile/uploadFile" name="excel"
-					enctype="multipart/form-data">
+<!-- 				<form action="../UploadChequeFile/uploadFile" name="excel" -->
+<!-- 					enctype="multipart/form-data"> -->
+<!-- 					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles" -->
+<!-- 						class="selectpicker show-menu-arrow"> -->
+<!-- 						<option>--------select--------</option> -->
+<%-- 						<c:forEach var="uploadList" items="${uploadList }"> --%>
+<%-- 							<option value="${uploadList}">${uploadList}</option> --%>
+<%-- 						</c:forEach> --%>
+<!-- 					</select> <input type="submit" id="reUpload" class="upload" -->
+<!-- 						formaction="../UploadChequeFile/reUpload" value="Re Upload"> -->
+<!-- 					<table> -->
+<!-- 						<tr> -->
+<!-- 							<td><b><input type="file" name="file" class="file" /></b></td> -->
+<!-- 							<td class="mytest"><b> <input type="submit" id="upload" -->
+<!-- 									class="upload" formmethod="post" value="Upload File"></b></td> -->
+<!-- 						</tr> -->
+
+
+
+
+	               <form action="../UploadfreelookFile/uploadFile" name="excel"
+					enctype="multipart/form-data" method="get">
 					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
 						class="selectpicker show-menu-arrow">
+						
 						<option>--------select--------</option>
-						<c:forEach var="uploadList" items="${uploadList }">
+						<c:forEach var="uploadList" items="${uploadList}">
 							<option value="${uploadList}">${uploadList}</option>
 						</c:forEach>
 					</select> <input type="submit" id="reUpload" class="upload"
-						formaction="../UploadChequeFile/reUpload" value="Re Upload">
+						formaction="../freelook/reUpload" value="Re Upload" >
 					<table>
 						<tr>
 							<td><b><input type="file" name="file" class="file" /></b></td>
@@ -60,6 +86,8 @@
 						</tr>
 					</table>
 				</form>
+			
+				
 			</div>
 			<br> <br>
 			<div class="col-md-6 col-sm-6">
