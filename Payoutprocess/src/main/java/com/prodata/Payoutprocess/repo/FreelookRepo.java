@@ -22,5 +22,8 @@ public interface FreelookRepo {
 	
 	List<FreelookModel> freelookCaseList(HttpSession s);
 
+	List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId);
+
+	List<String> fetchdiscripancytag();
 
 }

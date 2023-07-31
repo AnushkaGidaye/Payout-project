@@ -50,7 +50,7 @@ public class FreelookUploadController {
 		} else if ("Medical Trigger Cases".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(MedicalTriggerCasesUpload.class);
-
+						
 		} else if ("PayoutContractLevelPrompt.".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PayoutContractLevelPrompt.class);
@@ -58,6 +58,7 @@ public class FreelookUploadController {
 		} else if ("PayoutCollectionPrompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(StaleUpload.class);
+
 
 		} else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles.trim())) {
 

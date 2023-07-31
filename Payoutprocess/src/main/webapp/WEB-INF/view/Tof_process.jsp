@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
 <!DOCTYPE html>
 <html>
@@ -46,10 +47,10 @@
 	<div class="mainborder">
 		<form action="/Payoutprocess/tofprocess/saveapp" method="post">
 			
-						<c:forEach var="list" items="${ list }">
 			
-
-				<!-- 				<div class="panel panel-primary"> -->
+ 						
+			<c:forEach var="list" items="${ list }"> 
+					<!-- 				<div class="panel panel-primary"> -->
 				<!-- 					<div class="panel-mainheading" id="refont" align="center"> -->
 				<!-- 						<b>:: Reassign Task ::</b> -->
 				<!-- 					</div> -->

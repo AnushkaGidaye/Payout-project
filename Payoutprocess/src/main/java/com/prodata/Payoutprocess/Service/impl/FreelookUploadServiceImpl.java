@@ -87,10 +87,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Third_Party_Payment_Data_freelook]");
-		String sql = "insert into [payout].[dbo].[Third_Party_Payment_Data_freelook] ([Application_Number],[Contract_number],[Third_party_name],[Genders],[Birthdate],[Nation],[Addrs01],[Addrs02],[Addrs03],[Pin_code],[City_Name],[State],[Rescountry],[Pep],[Recipt_number],[Pancard],[Ckycnumber],[Datime],[upl_date],[upl_name]) values"
-				+ " (:applicationNumber,:contractNumber,:thirdPartyName,:genders,:birthdate,:nation,:addressLine1,:addressLine2,"
-				+ ":addressLine3,:pinCode,:cityName,:state,:resCountry,:pep,:receiptNumber,:panCard,:ckycNumber,:dateTime,(SELECT CAST( GETDATE() AS Date )),('"
-				+ username + "'))";
+		String sql = "insert into [payout].[dbo].[Third_Party_Payment_Data_freelook] ([Application_Number],[Contract_number],[Third_party_name],[Genders],[Birthdate],[Nation],[Addrs01],[Addrs02],[Addrs03],[Pin_code],[City_Name],[State],[Rescountry],[Pep],[Recipt_number],[Pancard],[Ckycnumber],[Datime],[upl_date],[upl_name]) values (:applicationNumber,:contractNumber,:thirdPartyName,:genders,:birthdate,:nation,:addressLine1,:addressLine2,"
+				+ ":addressLine3,:pinCode,:cityName,:state,:resCountry,:pep,:receiptNumber,:panCard,:ckycNumber,:dateTime,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
 	}
 
@@ -101,8 +99,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 			String receiptNumber, String panCard, String ckycNumber, String dateTime,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-
-		param.addValue("applicationNumber", applicationNumber);
+        param.addValue("applicationNumber", applicationNumber);
 		param.addValue("contractNumber", contractNumber);
 		param.addValue("thirdPartyName", thirdPartyName);
 		param.addValue("genders", genders);

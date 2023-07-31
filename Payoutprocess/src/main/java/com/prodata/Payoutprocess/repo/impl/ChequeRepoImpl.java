@@ -74,7 +74,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 			return user;
 		}
 	}
-
+//============================================
 	@Override
 	public int chequeCount(HttpSession s) {
 
@@ -104,7 +104,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 			return cheque;
 		}
 	}
-
+//=============================================================================
 	@Override
 	public List<Cheque> searchCase(HttpSession s, String policyno) {
 

@@ -22,6 +22,13 @@ public interface FreelookService {
 
 	int freelookCount(HttpSession s);
 	
+	List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId);
+
+	List<String> fetchdiscripancytag();
+
+
+	List<FreelookModel> freelookCaseList(HttpSession s);
+
 
 
 

@@ -101,18 +101,20 @@
 										<th><b>Call Source</b></th>
 									</tr>
 								</thead>
-								<tbody id="print">
+								 	 
+								
+								  <tbody id="print">
 									<c:forEach var="list" items="${ list }">
 										<tr align="center" id="myUL">
-											<td>${list.getSrno() }</td>
+											<td>${list.getSrno() }</td> 
 											<td><b>Policy No :</b> <a
-												href="/Payoutprocess/Cheque/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
+												href="/Payoutprocess/freelook/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
 											<td>${list.getCallsource() }</td>
 										</tr>
 									</c:forEach>
-								</tbody>
+								</tbody> 
 							</table>
 						</div>
 					</div>

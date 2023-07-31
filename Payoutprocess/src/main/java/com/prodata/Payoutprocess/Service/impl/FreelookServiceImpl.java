@@ -34,6 +34,23 @@ public class FreelookServiceImpl  implements FreelookService {
 
 	}
 
+	
+
+	@Override
+	public List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId) {
+		return freelookRepo.fetchfreelookPolicy(policyNo, s, callId);
+	}
+
+	@Override
+	public List<FreelookModel> freelookCaseList(HttpSession s) {
+		return freelookRepo.freelookCaseList(s);
+	}
+
+	@Override
+	public List<String> fetchdiscripancytag() {
+		return freelookRepo.fetchdiscripancytag();		
+	}
+
 	@Override
 	public List<FreelookModel> chequeCaseList(HttpSession s) {
 		// TODO Auto-generated method stub

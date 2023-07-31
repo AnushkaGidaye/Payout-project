@@ -69,7 +69,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public int freelookCount(HttpSession s) {
-		int count = jdbctemplate.queryForObject("SELECT * FROM [payout].[dbo].[tbl_freelook] WHERE callsource NOT IN ('legal')",
+		int count = jdbctemplate.queryForObject("SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] WHERE callsource NOT IN ('legal')",
 				Integer.class);
 		return count;
 	}
@@ -89,7 +89,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		@Override
 		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
 			FreelookModel freelook=new FreelookModel();
-//			freelook.setSrno(rs.getString("srno"));
+			freelook.setSrno(rs.getString("srno"));
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setCallid(rs.getString("callid"));
 			freelook.setCallsource(rs.getString("callsource"));
@@ -97,6 +97,56 @@ public class FreelookRepoImpl implements FreelookRepo {
 		}
 	}
 
+	@Override
+	public List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId) {
+		List<FreelookModel> l = jdbctemplate.query(
+				"select policyno,callid  from [payout].[dbo].[tbl_freelook] where policyno=? and callid= ? and countif='1'",
+				new ToDoListintenalRowMapper1(), policyNo, callId);
+		return l;
+	}
+
+	private static class ToDoListintenalRowMapper1 implements RowMapper<FreelookModel> {
+
+		@Override
+		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			FreelookModel freelook=new FreelookModel();
+			freelook.setCallid(rs.getString("callid"));
+			freelook.setPolicyno(rs.getString("policyno"));
+//			assignment.setMailredate(rs.getString("mailrecdate"));
+//			assignment.setAssignby(rs.getString("assignedby"));
+//			assignment.setClientid(rs.getString("clientid"));
+//			assignment.setCustname(rs.getString("clientname"));
+//			assignment.setApplicationno(rs.getString("applicationno"));
+//			assignment.setNotesbyassignor(rs.getString("notesbyassignor"));
+//			assignment.setSubtype(rs.getString("subtype"));
+//			assignment.setPolicystatus(rs.getString("policystatus"));
+//			assignment.setSuspenseamt(rs.getString("suspenseamount"));
+//			assignment.setRemark(rs.getString("remarks"));
+//			assignment.setReason(rs.getString("reason"));
+//			assignment.setAccountnumber(rs.getString("bankaccno"));
+//			assignment.setIfsccode(rs.getString("ifsc"));
+//			assignment.setMicrcode(rs.getString("micrcode"));
+//			assignment.setMergeifsc(rs.getString("mergeifsc"));
+//			assignment.setBankname(rs.getString("bankname"));
+//			assignment.setNmcode(rs.getString("nmcode"));
+//			assignment.setBranchname(rs.getString("branchname"));
+//			assignment.setFinalamt(rs.getString("finalamt"));
+//			assignment.setProductcode(rs.getString("productcode"));
+//			assignment.setPaymentreason(rs.getString("paymentreason"));
+//			assignment.setPaymenttype(rs.getString("paymentype"));
+			
+			return freelook;
+		}
+
+	}
+
+	@Override
+	public List<String> fetchdiscripancytag() {
+
+		return jdbctemplate.queryForList(
+				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
+	
+	}		
 	
 
 }
