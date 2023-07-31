@@ -50,48 +50,40 @@ public class FreelookUploadController {
 		} else if ("Medical Trigger Cases".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(MedicalTriggerCasesUpload.class);
-
-		} else if ("Payout_Contract_Level_Prompt.".equalsIgnoreCase(dropdownfiles.trim())) {
+						
+		} else if ("PayoutContractLevelPrompt.".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PayoutContractLevelPrompt.class);
 
-		} else if ("Payout_Collection_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("PayoutCollectionPrompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(StaleUpload.class);
+
 
 		} else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(AssignmentMasterFileController.class);
 
-		} else if ("Bulk_Assignment_Closure_format".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("BulkAssignmentClosureformat".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(BulkAssignmentClosureformatUpload.class);
 
-		} else if ("Bulk_Assignment_Creation_format".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("BulkAssignmentCreationformat".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(BulkAssignmentCreationformat.class);
-		} else if ("Bulk_Call_Closure_format".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("BulkCallClosureformat".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(BulkCallClosureformatUpload.class);
-		} else if ("New Medical Charges_updatedV2".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("New Medical Charges updatedV2".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(NewMedicalChargesUpload.class);
-		} else if ("Spaarc Assignment Report".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(SpaarcAssignmentReportUpload.class);
-		} else if ("Stop Payment Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(StopPaymentConfirmationUpload.class);
-		} else if ("IPRU Name Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(IPRUNameConfirmationChequeUpload.class);
-		}
+		} 
 
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
 
-			return "ChequePage";
+			return "Freelook";
 
 		}
 
@@ -155,7 +147,7 @@ public class FreelookUploadController {
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
-		return "ChequePage";
+		return "Freelook";
 	}
 }
 

@@ -28,18 +28,17 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
-				+ username + "'))";
+		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Case_Status_Report_freelook]");
+		String sql = "insert into [payout].[dbo].[Cordys_Case_Status_Report_freelook] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[BANK_NAME],[BANK_ACCOUNT_NO],[MICR_CODE],[IFSC_CODE],[SACS_CODE],[SACS_TYPE],[PAYOUT_TYPE],[PAYOUT_AMOUNT],[RECVDDATE],[PROCESSED_DATE],[CLIENT_ID],[CUSTOMER_NAME],[PAY_TYPE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[ASSIGNEE_NAME],[ASSIGNEE_NO],[INSTRUCTIONS],[MEDICAL],[STAMP_DUTY],[upl_date],[upl_name]) values (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:bankName,:bankAccountNo,:micrCode,:ifscCode,:sacsCode,:sacsType,:payoutType,:payoutAmount,:receivedDate,:processedDate,:clientId,:customerName,:payType,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,:assigneeName,:assigneeNo,:instructions,:medical,:stampDuty,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 		return freelookUploadRepo.insertcordysreport(sql, paramList);
 	}
 
 	@Override
 	public void insertcordysreport(String contractNo, String callId, String callType, String subType, String status,
 			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
-			String bankName, String bankAccountNo, String micrCode, String ifscCode, String sacsCode, String sacsType,
+ 			String bankName, String bankAccountNo, String micrCode, String ifscCode, String sacsCode, String sacsType,
 			String payoutType, String payoutAmount, String receivedDate, String processedDate, String clientId,
-			String customerName, String payType, String allocationDate, String modifiedBy, String cntrlMStatus,
+ 			String customerName, String payType, String allocationDate, String modifiedBy, String cntrlMStatus,
 			String cntrlMPrnNo, String cntrlMMandateNo, String assigneeName, String assigneeNo, String instructions,
 			String medical, String stampDuty, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -87,9 +86,9 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
-				+ username + "'))";
+		jdbctemplate.update("truncate table [payout].[dbo].[Third_Party_Payment_Data_freelook]");
+		String sql = "insert into [payout].[dbo].[Third_Party_Payment_Data_freelook] ([Application_Number],[Contract_number],[Third_party_name],[Genders],[Birthdate],[Nation],[Addrs01],[Addrs02],[Addrs03],[Pin_code],[City_Name],[State],[Rescountry],[Pep],[Recipt_number],[Pancard],[Ckycnumber],[Datime],[upl_date],[upl_name]) values (:applicationNumber,:contractNumber,:thirdPartyName,:genders,:birthdate,:nation,:addressLine1,:addressLine2,"
+				+ ":addressLine3,:pinCode,:cityName,:state,:resCountry,:pep,:receiptNumber,:panCard,:ckycNumber,:dateTime,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
 	}
 
@@ -100,8 +99,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 			String receiptNumber, String panCard, String ckycNumber, String dateTime,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-
-		param.addValue("applicationNumber", applicationNumber);
+        param.addValue("applicationNumber", applicationNumber);
 		param.addValue("contractNumber", contractNumber);
 		param.addValue("thirdPartyName", thirdPartyName);
 		param.addValue("genders", genders);
@@ -130,8 +128,10 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook]");
+		String sql = "insert into [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] ([CallID],[CustType],[RecvdDate],[DateAssign],[TimeAssign],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],[ChannelDescription9],[upl_date],[upl_name]) values"
+				+ " (:callID,:custType,:recvdDate,:recvdTime,:dateAssign,:timeAssign,:assignedBy,:callCategory,:masterCallType,"
+				+ ":callType,:subType,:owner,:commitTAT,:escDate,:tracker,:callSourceRef,:state,:aging,:agingHHMM,:hni,:prodCode,:nri,:applicationNo,:policyNo,:channelDescription9,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertsparrcAssignment(sql, paramList);
 	}
@@ -179,8 +179,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Payout_Contract_Level_Prompt_freelook]");
+		String sql = "insert into [payout].[dbo].[Payout_Contract_Level_Prompt_freelook] ([Contract_No],[Assignee_id],[Assignee_name],[Client_Number],[Policy_Status],[Suspense_amount],[Cust_Full_Name],[Cust_indicator],[Date_of_death],[Stat_Code],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertpayoutcontract(sql, paramList);
 	}
@@ -211,8 +211,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Payout_Collection_Prompt_freelook]");
+		String sql = "insert into [payout].[dbo].[payout contract level BO] ([Contract_Number],[Receipt_Number],[Cust_Full_Name],[Pay_Type],[Receipt_Date],[Orig_Amount],[Cheque_Number],[Cheque_Date],[Cheque_Type],[Bank_Code],[Money_Realization_Date],[Reverse_Rept],[upl_date],[upl_name]) values  (:contractNumber,:receiptNumber,:custFullName,:payType,:receiptDate,:origAmount,:chequeNumber,:chequeDate,:chequeType,:bankCode,:moneyRealizationDate,:reverseRept,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertpayoutcollection(sql, paramList);
 	}
@@ -246,8 +246,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Assignment_Master_File_freelook]");
+		String sql = "insert into [payout].[dbo].[Assignment_Master_File_freelook] ([LOCATION],[Groupname],[Subgroup],[Assignee],[upl_date],[upl_name]) values (:location,:groupName,:subGroup,:assignee,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertassignmentmaster(sql, paramList);
 	}
@@ -271,8 +271,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Bulk_Assignment_Closure_format_freelook]");
+		String sql = "insert into [payout].[dbo].[Bulk_Assignment_Closure_format_freelook] ([CallID],[AssigneeGroup],[SubGroup],[Assignee],[NotesByAssignee],[DocumentReceived],[upl_date],[upl_name]) values (:callID,:assigneeGroup,:subGroup,:assignee,:notesByAssignee,:documentReceived,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertassignmentmaster(sql, paramList);
 	}
@@ -287,7 +287,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		param.addValue("assignee", assignee);
 		param.addValue("notesByAssignee", notesByAssignee);
 		param.addValue("documentReceived", documentReceived);
-        paramList.add(param);
+		paramList.add(param);
 
 	}
 	// ===============================================================================================================================================================================================================================================================
@@ -298,8 +298,9 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Bulk_Assignment_Creation_format_freelook]");
+		String sql = "insert into [payout].[dbo].[Bulk_Assignment_Creation_format_freelook] ([CallID],[AssigneeGroup],[SubGroup],[Assignee],[NotesByAssignor],[Decision][upl_date],[upl_name]) values "
+				+ "(:callID,:assigneeGroup,:subGroup,:assignee,:notesByAssignor,:decision,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertassignmentcreation(sql, paramList);
 	}
@@ -314,7 +315,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		param.addValue("assignee", assignee);
 		param.addValue("notesByAssignor", notesByAssignor);
 		param.addValue("decision", decision);
-        paramList.add(param);
+		paramList.add(param);
 
 	}
 	// ================================================================================================================================================================================================
@@ -325,8 +326,9 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[New_Medical_Charges_updatedV2_freelook]");
+		String sql = "insert into [payout].[dbo].[New_Medical_Charges_updatedV2_freelook] ([Medical_Descrepancies_Code_in_LA],[Medical_Code_Description],[UHC_Alinea],[HA],[HI],[Gowelnext],[CML],[Visit_Health],[Dummy_Code],[upl_date],[upl_name]) values"
+				+ " (:medicalDescrepanciescode,:MedicalCodeDescription,:UHC,:HA,:HI,:Gowelnext,:CML,:visitHealth,:dummyCode,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertassignmentcreation(sql, paramList);
 	}
@@ -348,23 +350,20 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		paramList.add(param);
 	}
 
-	
-	
 	// ================================================================================================================================================================================================
 
-	
-	
 	@Override
 	public String insertBulkcallclosureformat(List<MapSqlParameterSource> paramList, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Bulk_Call_Closure_format_freelook]");
+		String sql = "insert into [payout].[dbo].[Bulk_Call_Closure_format_freelook] ([CallID],[CloseDesc],[Closuretype],[DefectReason],[upl_date],[upl_name]) values "
+				+ "(:callID,:closeDesc,:closureType,:defectReason,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertassignmentcreation(sql, paramList);
-		}
+	}
 
 	@Override
 	public void insertBulkcallclosureformat(String callID, String closeDesc, String closureType, String defectReason,
@@ -374,7 +373,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		param.addValue("closeDesc", closeDesc);
 		param.addValue("closureType", closureType);
 		param.addValue("defectReason", defectReason);
- 		paramList.add(param);
+		paramList.add(param);
 	}
 	// ================================================================================================================================================================================================
 
@@ -384,20 +383,22 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Sum_Assured_freelook]");
+		String sql = "insert into [payout].[dbo].[Sum_Assured_freelook] ([ContractNumber],[TotalSumInsured],[upl_date],[upl_name]) values "
+				+ "(:contractNumber,:totalSumInsured,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertSumAssured(sql, paramList);
-		}
+	}
 
 	@Override
 	public void insertSumAssured(String contractNumber, String totalSumInsured, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-        param.addValue("totalSumInsured", totalSumInsured);
+		param.addValue("contractNumber", contractNumber);
 		param.addValue("totalSumInsured", totalSumInsured);
- 		paramList.add(param);
+		paramList.add(param);
 
 	}
+
 //------------------------------------------------------------------------------------------------------------------------------------
 	@Override
 	public String insertMedicalTrigger(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -405,23 +406,24 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		jdbctemplate.update("truncate table [payout].[dbo].[Medical_Trigger_Cases_freelook]");
+		String sql = "insert into [payout].[dbo].[Medical_Trigger_Cases_freelook] ([ContractNumber],[TransactionCode],[MedRecdAtBranchDt],[ZdoctorCode],[TotalSumInsured],[Call_ID],[upl_date],[upl_name]) values "
+				+ "(:contractNumber,:transactionCode,:medRecdBranch,:zdoctorCode,:totalSumInsured,:callID,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertMedicalTriggerCase(sql, paramList);
-		}
+	}
 
 	@Override
 	public void insertMedicalTrigger(String contractNumber, String transactionCode, String medRecdBranch,
 			String zdoctorCode, String totalSumInsured, String callID, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-        param.addValue("contractNumber", contractNumber);
+		param.addValue("contractNumber", contractNumber);
 		param.addValue("transactionCode", transactionCode);
 		param.addValue("medRecdBranch", medRecdBranch);
 		param.addValue("zdoctorCode", zdoctorCode);
 		param.addValue("totalSumInsured", totalSumInsured);
 		param.addValue("callID", callID);
- 		paramList.add(param);
+		paramList.add(param);
 
 	}
 

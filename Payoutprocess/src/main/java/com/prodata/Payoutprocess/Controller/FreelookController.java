@@ -1,10 +1,89 @@
 package com.prodata.Payoutprocess.Controller;
 
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.prodata.Payoutprocess.Service.FreelookService;
+import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.FreelookRepo;
 
 @Controller
-@RequestMapping
+@RequestMapping("/freelook")
 public class FreelookController {
+	
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
+	
+	@Autowired
+	FreelookRepo freelookRepo;
+	
+	@Autowired
+	FreelookService freelookService;
+
+	@GetMapping("/freelookpage")
+	public String freelook(Model m) {
+		return "Freelook";
+ 	}
+
+	@GetMapping("/reUpload")
+	public String reUpload(Model m) {
+
+		jdbctemplate.batchUpdate("update [payout].[dbo].[freelook_FileName] set flag='Y'");
+		List<String> uploadList = freelookRepo.fetchFileName();
+		m.addAttribute("uploadList", uploadList);
+
+		return "Freelook";
+
+	}
+	
+	
+	@GetMapping("/FreelookCases")   // count 
+	public String Cheque(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = freelookService.userlist(user, s);
+		List<UserModel> loginuser = freelookService.loginusername(user, s);
+		int count = freelookService.freelookCount(s);
+		List<FreelookModel> list = freelookService.freelookCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistFreelook";
+
+	}
+	
+	
+	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
+	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<FreelookModel> policylist = freelookService.fetchfreelookPolicy(policyNo, s, callID);
+		List<String> displaydata = freelookService.fetchdiscripancytag();
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "FreelookDataEntry";
+	}
+	
 
 }

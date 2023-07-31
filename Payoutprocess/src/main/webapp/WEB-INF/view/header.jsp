@@ -277,7 +277,7 @@
 
 	                                               <div class="col-sm-3 col-md-3">
 
-													<a class="custom" href="../Cheque/chequePage"
+													<a class="custom" href="../freelook/freelookpage"
 														data-bs-auto-close="outside">FL-CFI</a>
 
 												</div>

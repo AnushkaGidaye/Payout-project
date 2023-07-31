@@ -1,0 +1,29 @@
+package com.prodata.Payoutprocess.repo;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.stereotype.Component;
+
+import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.UserModel;
+
+@Component
+public interface FreelookRepo {
+	
+	List<String> fetchFileName();
+	
+	List<UserModel> userlist(UserModel user, HttpSession s);
+	
+	List<UserModel> loginusername(UserModel user, HttpSession s);
+   
+	int freelookCount(HttpSession s);
+	
+	List<FreelookModel> freelookCaseList(HttpSession s);
+
+	List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId);
+
+	List<String> fetchdiscripancytag();
+
+}
