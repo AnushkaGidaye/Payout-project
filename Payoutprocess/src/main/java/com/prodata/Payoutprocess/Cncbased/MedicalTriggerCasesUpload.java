@@ -44,10 +44,10 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 
 				for (int rowIndx = 1; rowIndx < report1Sheet.getPhysicalNumberOfRows(); rowIndx++) {
 					XSSFRow row = report1Sheet.getRow(rowIndx);
-					String contractNumber = row.getCell(0).getStringCellValue().equals(null) ? ""
+					String contractNumber = row.getCell(0)== null ? ""
 							: row.getCell(0).getStringCellValue();
-					String totalSumInsured = row.getCell(0).getStringCellValue().equals(null) ? ""
-							: row.getCell(0).getStringCellValue();
+					String totalSumInsured = row.getCell(1) == null ? ""
+							: row.getCell(1).getStringCellValue();
 
 
 					freelookUploadService.insertSumAssured(contractNumber, totalSumInsured, paramList1);
@@ -72,17 +72,17 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 
 				for (int rowIndex = 1; rowIndex < report2Sheet.getPhysicalNumberOfRows(); rowIndex++) {
 					XSSFRow row = report2Sheet.getRow(rowIndex);
-					String contractNumber = row.getCell(0).getStringCellValue().equals(null) ? ""
+					String contractNumber = row.getCell(0) == null ? ""
 							: row.getCell(0).getStringCellValue();
-					String transactionCode = row.getCell(1).getStringCellValue().equals(null) ? ""
+					String transactionCode = row.getCell(1)== null ? ""
 							: row.getCell(1).getStringCellValue();
-					String medRecdBranch = row.getCell(2).getStringCellValue().equals(null) ? ""
+					String medRecdBranch = row.getCell(2)== null ? ""
 							: row.getCell(2).getStringCellValue();
-					String zdoctorCode = row.getCell(3).getStringCellValue().equals(null) ? ""
+					String zdoctorCode = row.getCell(3)== null ? ""
 							: row.getCell(3).getStringCellValue();
-					String totalSumInsured= row.getCell(4).getStringCellValue().equals(null) ? ""
+					String totalSumInsured= row.getCell(4)== null ? ""
 							: row.getCell(4).getStringCellValue();
-					String callID = row.getCell(5).getStringCellValue().equals(null) ? ""
+					String callID = row.getCell(5)== null ? ""
 							: row.getCell(5).getStringCellValue();
 
 					freelookUploadService.insertMedicalTrigger(contractNumber, transactionCode, medRecdBranch, zdoctorCode, totalSumInsured, callID, paramList2);

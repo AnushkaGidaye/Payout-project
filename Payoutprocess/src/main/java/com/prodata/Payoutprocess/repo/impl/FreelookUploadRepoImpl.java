@@ -72,14 +72,14 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 
 	@Override
 	public String insertSumAssured(String query, List<MapSqlParameterSource> params) {
-		// TODO Auto-generated method stub
-		return null;
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
 	}
 
 	@Override
 	public String insertMedicalTriggerCase(String query, List<MapSqlParameterSource> params) {
-		// TODO Auto-generated method stub
-		return null;
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
 	}
 
 }

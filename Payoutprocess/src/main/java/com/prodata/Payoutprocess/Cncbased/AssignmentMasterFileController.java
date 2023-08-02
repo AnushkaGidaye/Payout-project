@@ -10,11 +10,13 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.FreelookUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
+@Service
 public class AssignmentMasterFileController implements UploadProcessor{
 
 	@Autowired

@@ -95,6 +95,14 @@ public interface FreelookUploadService {
 	public void insertMedicalTrigger(String contractNumber, String transactionCode, String medRecdBranch,
 			String zdoctorCode, String totalSumInsured, String callID, List<MapSqlParameterSource> list);
 
+	 
+
+	void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName, String genders,
+			String birthdate, String nation, String addressLine1, String addressLine2, String addressLine3,
+			String pinCode, String cityName, String state, String resCountry, String pep, String receiptNumber,
+			String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
+			List<MapSqlParameterSource> paramList);
+
 	// ========================================================================================================================
 
 }

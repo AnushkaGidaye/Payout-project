@@ -6,8 +6,18 @@
 <!DOCTYPE html>
 <html>
 <head>
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+ <%-- <jsp:include page="onlyheader.jsp"></jsp:include> --%>
+<link href="../css/leftnav.css" rel='stylesheet' type='text/css' />
+
+
 <meta charset="ISO-8859-1">
 <title>Freelook Refund</title>
+
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 
@@ -29,18 +39,125 @@
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
-<jsp:include page="onlyheader.jsp"></jsp:include>
+
+<spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
+<script src="${ companyinitiatedjs }"></script>
+
+ <jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
+ 
 </head>
-<div class="container border">
-		<nav class="navigation">
-			<ul class="menu">
-				<li><a href="../freelook/FreelookCases">DataEntry</a></li>
-				<li><a href="#">Discrepancy Cases</a></li>
-				<li><a href="#">Assignment Resolve Pool </a></li>
-				<li><a href="#">TPP Cases</a></li>
-			</ul>
-		</nav>
+<body> 
+
+
+<div class="navigation">
+    <ul>
+      <li>
+        <a href="../freelook/FreelookCases">
+          <span class="icon"><i class="fa-solid fa-desktop"></i></span>
+          <span class="title" id = "lef">Data Entry</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <span class="icon"><i class="fa-solid fa-rupee-sign"></i></span>
+          <span class="title"id = "lef" >1rs Authentication</span>
+        </a >
+      </li>
+      <li>
+        <a href="../freelook/FreelookDiscCases">
+          <span class="icon"><i class="fa-solid fa-window-close "></i></span>
+          <span class="title" id = "lef">Discrepancy Cases</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="icon"><i class="fa-solid fa-handshake-o"></i></span>
+          <span class="title" id = "lef">Assignment Resolved</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="icon"><i class="fa-solid fa-globe"></i></span>
+          <span class="title" id = "lef">WEB-EFT</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="icon"><i class="fa-solid fa-external-link"></i></span>
+          <span class="title"id = "lef" >TPP Cases</span>
+        </a>
+      </li>
+     <!--  <li>
+        <a href="#">
+          <span class="icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+          <span class="title" id = "lef">SignOut</span>
+        </a>
+      </li> -->
+    </ul>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="container border" style="width: 1000px">
+ 		
+		
+	<!-- 	<ul class="menu">
+		
+		<li><a href="../freelook/FreelookCases">DataEntry
+		<ul class="sub-menu">
+						<li style="height: 60px" ><a href="#">1rs Authentication</a></li>
+						<li style="height: 60px" ><a href="../freelook/FreelookDiscCases">Discrepancy Cases</a></li>
+					    <li style="height: 60px" ><a href="#">Assignment Resolved</a></li>
+						<li style="height: 60px" ><a href="#">WEB-EFT</a></li>
+						</ul>
+		</a></li> -->
+<!-- 		<li><a href="#">1rs Authentication</a></li> -->
+<!-- 		<li><a href="../freelook/FreelookDiscCases">Discrepancy Cases</a></li> -->
+<!-- 		<li><a href="#">Assignment Resolve</a></li> -->
+		
+<!-- 				<li ><a href="#">TPP Cases -->
+<!-- 					<ul class="sub-menu"> -->
+<!-- 						<li style="height: 90px" ><a href="#">TPP Assignment Resolved</a></li> -->
+						 
+<!-- 					</ul> -->
+<!-- 				</li> -->
+<!-- 				<li><a href="#">WEB-EFT -->
+<!-- 					<ul class="sub-menu"> -->
+<!-- 						<li style="height: 90px"><a href="#">EFT Assignment Resolved</a></li> -->
+						 
+<!-- 					</ul> -->
+<!-- 				</li> -->
+ 
+<!-- 			</ul> -->
+		
+<!-- 			<ul class="menu"> -->
+<!-- 				<li><a href="../freelook/FreelookCases">DataEntry</a></li> -->
+<!-- 				<li><a href="#">1rs Authentication</a></li> -->
+<!-- 				<li><a href="../freelook/FreelookDiscCases">Discrepancy Cases</a></li> -->
+<!-- 				<li><a href="#">Assignment Resolve</a></li> -->
+<!-- 				<li><a href="#">TPP Cases</a></li> -->
+<!-- 				<ul class="sub-menu"> -->
+<!-- 				<li><a href="#">TPP Assignment Resolved</a></li> -->
+<!-- 				</ul> -->
+<!-- 				<li><a href="#">WEB-EFT</a></li> -->
+<!-- 				<ul class="sub-menu"> -->
+<!-- 				<li><a href="#">EFT Assignment Resolved</a></li> -->
+<!-- 				</ul> -->
+<!-- 			</ul> -->
+		
+		
 		<br> <br> <br> <br> <br>
 		<div class="row ">
 			<div class="col-md-6 col-sm-6">
@@ -108,6 +225,8 @@
 						</select>
 					</div>
 					<br> <b>Start Date :</b> <input type="date" name="startdate">
+					<br>
+					<br>
 					<b>End Date :</b> <input type="date" name="enddate"> <br>
 					<br> <input type="submit" class="mybutton2"
 						style="margin-left: 160px" formmethod="post"
