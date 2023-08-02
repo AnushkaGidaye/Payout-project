@@ -34,6 +34,11 @@ public class FreelookServiceImpl  implements FreelookService {
 
 	}
 
+	@Override
+	public int freelookDiscrpancyCount(HttpSession s) {
+		return freelookRepo.freelookDiscrpancyCount(s);		
+	}
+
 	
 
 	@Override
@@ -47,6 +52,18 @@ public class FreelookServiceImpl  implements FreelookService {
 	}
 
 	@Override
+	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
+		return freelookRepo.freelookDiscrpancyCaseList(s);
+
+	}
+
+	
+
+
+	
+
+	
+	@Override
 	public List<String> fetchdiscripancytag() {
 		return freelookRepo.fetchdiscripancytag();		
 	}
@@ -56,5 +73,6 @@ public class FreelookServiceImpl  implements FreelookService {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 
 }

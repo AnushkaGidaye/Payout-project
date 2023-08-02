@@ -41,6 +41,7 @@
 <body>
 
 <%-- 	<c:set var="user" scope="session" value="${ user }" /> --%>
+
 	<c:forEach var="policylist" items="${ policylist }">
  	<div class="panel panel-primary">
 			<div class="panel-mainheading" id="refont" align="center">
@@ -96,8 +97,8 @@
 
 							<tr>
 								<td><b>Cross Application No.</b></td>
-								<td><input type="text" name="capplicationNo" value=""
-									readonly tabindex=-1 onDrag="return false"
+								<td><input type="text" name="capplicationNo" value="${policylist.getApplicationno() }"
+									readonly tabindex=-1   onDrag="return false"
 									onDrop="return false" class="readonly"></td>
 							</tr>
 

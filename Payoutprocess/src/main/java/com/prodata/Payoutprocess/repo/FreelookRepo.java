@@ -20,7 +20,11 @@ public interface FreelookRepo {
    
 	int freelookCount(HttpSession s);
 	
+	int freelookDiscrpancyCount(HttpSession s);
+	
 	List<FreelookModel> freelookCaseList(HttpSession s);
+
+	List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s);
 
 	List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId);
 

@@ -98,7 +98,9 @@
 										<th><b>Serial No.</b></th>
 										<th><b>Policy no</b></th>
 										<th><b>Call id</b></th>
-										<th><b>Call Source</b></th>
+										<th><b>SubType</b></th>
+										<th><b>Aging</b></th>
+										
 									</tr>
 								</thead>
 								 	 
@@ -111,7 +113,10 @@
 												href="/Payoutprocess/freelook/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
-											<td>${list.getCallsource() }</td>
+											<td>${list.getSubtype()}</td>
+<%-- 											<td>${list.getSubtype()}</td> --%>
+											<td>${list.getAgeing()}</td>
+											
 										</tr>
 									</c:forEach>
 								</tbody> 

@@ -23,7 +23,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public List<String> fetchFileName() {
-		return jdbctemplate.queryForList("select [FileName] from [payout].[dbo].[freelook_FileName] where flag = 'Y' ",
+		return jdbctemplate.queryForList("select [FileName] from [payout].[dbo].[freelook_FileName] where flag = 'Y'",
 				String.class);
 	}
 
@@ -76,9 +76,18 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	
 	@Override
+	public int freelookDiscrpancyCount(HttpSession s) {
+		int count=jdbctemplate.queryForObject("SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] WHERE callsource is null", Integer.class);
+		return count;
+	}		
+	
+	
+	
+	
+	@Override
 	public List<FreelookModel> freelookCaseList(HttpSession s) {//UI policy list show click on dataentry 
 		List<FreelookModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[tbl_freelook]  where callsource not in  ('legal')",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where callsource not in  ('legal')",
 				new freelookCaseRowMapper());
 		return l;
 	}
@@ -92,16 +101,51 @@ public class FreelookRepoImpl implements FreelookRepo {
 			freelook.setSrno(rs.getString("srno"));
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setCallid(rs.getString("callid"));
-			freelook.setCallsource(rs.getString("callsource"));
+//			freelook.setCallsource(rs.getString("callsource"));
+			freelook.setSubtype(rs.getString("subtype"));
+			freelook.setAgeing(rs.getString("ageing"));
 			return freelook;
 		}
 	}
 
 	@Override
+	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
+		List<FreelookModel> p = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid from [payout].[dbo].[tbl_freelook]  where callsource is null",
+				new  freelookDiscrpancyCaseRowMapper());
+		return p;
+	}
+
+	public static class freelookDiscrpancyCaseRowMapper implements RowMapper<FreelookModel>{
+
+		@Override
+		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			FreelookModel freelook=new FreelookModel();
+			freelook.setSrno(rs.getString("srno"));
+			freelook.setPolicyno(rs.getString("policyno"));
+			freelook.setCallid(rs.getString("callid"));
+			return freelook;
+		}
+		
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	@Override
 	public List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId) {
 		List<FreelookModel> l = jdbctemplate.query(
-				"select policyno,callid  from [payout].[dbo].[tbl_freelook] where policyno=? and callid= ? and countif='1'",
-				new ToDoListintenalRowMapper1(), policyNo, callId);
+				"select  * from [payout].[dbo].[tbl_freelook] where policyno=? and callid= ?  and countif='1'",
+				new ToDoListintenalRowMapper1(), policyNo, callId );
 		return l;
 	}
 
@@ -112,11 +156,11 @@ public class FreelookRepoImpl implements FreelookRepo {
 			FreelookModel freelook=new FreelookModel();
 			freelook.setCallid(rs.getString("callid"));
 			freelook.setPolicyno(rs.getString("policyno"));
+			freelook.setApplicationno(rs.getString("applicationno"));
 //			assignment.setMailredate(rs.getString("mailrecdate"));
 //			assignment.setAssignby(rs.getString("assignedby"));
 //			assignment.setClientid(rs.getString("clientid"));
 //			assignment.setCustname(rs.getString("clientname"));
-//			assignment.setApplicationno(rs.getString("applicationno"));
 //			assignment.setNotesbyassignor(rs.getString("notesbyassignor"));
 //			assignment.setSubtype(rs.getString("subtype"));
 //			assignment.setPolicystatus(rs.getString("policystatus"));
@@ -146,7 +190,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 		return jdbctemplate.queryForList(
 				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
 	
-	}		
-	
+	}
+
+
 
 }

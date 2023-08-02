@@ -96,7 +96,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
 			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
 			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+			String receiptNumber, String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
         param.addValue("applicationNumber", applicationNumber);
@@ -117,6 +117,9 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		param.addValue("panCard", panCard);
 		param.addValue("ckycNumber", ckycNumber);
 		param.addValue("dateTime", dateTime);
+		param.addValue("upl_date", upl_date);
+		param.addValue("uname", uname);
+
 		paramList.add(param);
 
 	}
@@ -129,7 +132,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook]");
-		String sql = "insert into [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] ([CallID],[CustType],[RecvdDate],[DateAssign],[TimeAssign],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],[ChannelDescription9],[upl_date],[upl_name]) values"
+		String sql = "insert into [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] ([CallID],[CustType],[RecvdDate],[RecvdTime],[DateAssign],[TimeAssign],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],[ChannelDescription9],[upl_date],[upl_name]) values"
 				+ " (:callID,:custType,:recvdDate,:recvdTime,:dateAssign,:timeAssign,:assignedBy,:callCategory,:masterCallType,"
 				+ ":callType,:subType,:owner,:commitTAT,:escDate,:tracker,:callSourceRef,:state,:aging,:agingHHMM,:hni,:prodCode,:nri,:applicationNo,:policyNo,:channelDescription9,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
@@ -212,7 +215,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Payout_Collection_Prompt_freelook]");
-		String sql = "insert into [payout].[dbo].[payout contract level BO] ([Contract_Number],[Receipt_Number],[Cust_Full_Name],[Pay_Type],[Receipt_Date],[Orig_Amount],[Cheque_Number],[Cheque_Date],[Cheque_Type],[Bank_Code],[Money_Realization_Date],[Reverse_Rept],[upl_date],[upl_name]) values  (:contractNumber,:receiptNumber,:custFullName,:payType,:receiptDate,:origAmount,:chequeNumber,:chequeDate,:chequeType,:bankCode,:moneyRealizationDate,:reverseRept,(SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "insert into [payout].[dbo].[Payout_Collection_Prompt_freelook] ([Contract_Number],[Receipt_Number],[Cust_Full_Name],[Pay_Type],[Receipt_Date],[Orig_Amount],[Cheque_Number],[Cheque_Date],[Cheque_Type],[Bank_Code],[Money_Realization_Date],[Reverse_Rept],[upl_date],[upl_name]) values  (:contractNumber,:receiptNumber,:custFullName,:payType,:receiptDate,:origAmount,:chequeNumber,:chequeDate,:chequeType,:bankCode,:moneyRealizationDate,:reverseRept,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertpayoutcollection(sql, paramList);
 	}
@@ -299,7 +302,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Bulk_Assignment_Creation_format_freelook]");
-		String sql = "insert into [payout].[dbo].[Bulk_Assignment_Creation_format_freelook] ([CallID],[AssigneeGroup],[SubGroup],[Assignee],[NotesByAssignor],[Decision][upl_date],[upl_name]) values "
+		String sql = "insert into [payout].[dbo].[Bulk_Assignment_Creation_format_freelook] ([CallID],[AssigneeGroup],[SubGroup],[Assignee],[NotesByAssignor],[Decision],[upl_date],[upl_name]) values "
 				+ "(:callID,:assigneeGroup,:subGroup,:assignee,:notesByAssignor,:decision,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertassignmentcreation(sql, paramList);
@@ -426,6 +429,18 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		paramList.add(param);
 
 	}
+
+	@Override
+	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+			List<MapSqlParameterSource> list) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	 
 
 	// ================================================================================================================================================================================================
 	// ================================================================================================================================================================================================

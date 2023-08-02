@@ -6,7 +6,6 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
@@ -22,6 +21,9 @@ public interface FreelookService {
 
 	int freelookCount(HttpSession s);
 	
+	int freelookDiscrpancyCount(HttpSession s);
+
+	
 	List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId);
 
 	List<String> fetchdiscripancytag();
@@ -29,7 +31,9 @@ public interface FreelookService {
 
 	List<FreelookModel> freelookCaseList(HttpSession s);
 
+	List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s);
 
+	
 
 
 }

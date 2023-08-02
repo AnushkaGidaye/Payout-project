@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.UploadProcessor;
-import com.prodata.Payoutprocess.model.BulkCallClosure;
 
 @Controller
 @RequestMapping("/UploadfreelookFile")
@@ -57,7 +56,7 @@ public class FreelookUploadController {
 
 		} else if ("PayoutCollectionPrompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
-			fileProcessor = context.getBean(StaleUpload.class);
+			fileProcessor = context.getBean(PayoutCollectionPromptUpload.class);
 
 
 		} else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -77,6 +76,11 @@ public class FreelookUploadController {
 		} else if ("New Medical Charges updatedV2".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(NewMedicalChargesUpload.class);
+		} 
+		
+		else if ("Spaarc Assignment Report".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SpaarcAssignmentReportUpload.class);
 		} 
 
 		else {
@@ -137,9 +141,9 @@ public class FreelookUploadController {
 			model.addAttribute("validationMessage", "SCWF Confirmation File Sucessfully Uploaded ...!");
 			
 		} 
-		else if (response.equals("IPRUsucess")) {
+		else if (response.equals("Sparrcsucess")) {
 
-			model.addAttribute("validationMessage", "IPRU Name Confirmation File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Spaarc Assignment Report File Sucessfully Uploaded ...!");
 			
 		
 		}else if (response.equals("column")) {
@@ -147,6 +151,11 @@ public class FreelookUploadController {
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
+		
+		
+		
+		
+		
 		return "Freelook";
 	}
 }

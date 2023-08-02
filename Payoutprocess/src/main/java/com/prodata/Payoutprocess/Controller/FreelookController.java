@@ -66,6 +66,24 @@ public class FreelookController {
 	}
 	
 	
+	@GetMapping("/FreelookDiscCases")   //Discrpancy count 
+	public String freelookDisc(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = freelookService.userlist(user, s);
+		List<UserModel> loginuser = freelookService.loginusername(user, s);
+		int count = freelookService.freelookDiscrpancyCount(s);
+		List<FreelookModel> list = freelookService.freelookDiscrpancyCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "FreelookDiscrplist";
+
+	}
+	
+	
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
 	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
@@ -75,12 +93,16 @@ public class FreelookController {
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
 
+
 		List<FreelookModel> policylist = freelookService.fetchfreelookPolicy(policyNo, s, callID);
 		List<String> displaydata = freelookService.fetchdiscripancytag();
+		
+		System.out.println(policylist );
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
 		s.setAttribute("currentdate", currentdate);
+
 
 		return "FreelookDataEntry";
 	}
