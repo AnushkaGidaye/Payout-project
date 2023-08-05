@@ -33,9 +33,11 @@ public class CncFileRepoImpl implements CncFileRepo {
 //		// ------------------------------------------------------------------------------------------- cheque reprocessing -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 //
 		jdbctemplate.update("insert into [payout].[dbo].[cheque_reprocessing_revalidation] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_name],[upl_date]) select [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_name],[upl_date] from [payout].[dbo].[cncfile] where [subtype] ='Cheque Reprocessing/Revalidation'");
-		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set tagging = 'Yes' where callsource not in ('Finops','Legal') and tagging is null");
-		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set tagging = 'No' where callsource in ('Finops','Legal') and tagging is null");
 		
+		
+//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set tagging = 'Yes' where callsource not in ('Finops','Legal') and tagging is null");
+//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set tagging = 'No' where callsource in ('Finops','Legal') and tagging is null");
+//		
 //		jdbctemplate.update("WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY [policyno] ORDER BY  [policyno]) AS seq,[countif] FROM [payout].[dbo].[cheque reprocessing revalidation]) UPDATE t SET  [countif] = CASE WHEN seq = 1 THEN '1' WHEN seq = 2 THEN '2'  else '3' END");
 //		jdbctemplate.update("update [payout].[dbo].[cheque reprocessing revalidation] set [policystatus] = 'Duplicate Policy' where [countif] <> '1'");
 //

@@ -3,7 +3,9 @@ package com.prodata.Payoutprocess.model;
 public class ChequeReprocessingModel {
 	
 //	String  callId,policyNo,callSource,location1,state,days;
-	String callId, policyNo, callSource, location1, state, days, callLogDate, reinstReqstDate, transactionNo, unclaimedAmt, owner, basAmount, incAmount, basePrn, incPrn, remarks;
+	String callId, policyNo, callSource, location1, state, days, callLogDate, reinstReqstDate, transactionNo, unclaimedAmt, owner, basAmount, incAmount, basePrn, incPrn, remarks,
+	assigneeId,assigneeName,clientNumber,policyStatus,custFullName,status,
+	dateDeath, prn,origAmount,procind,paymentReason,paymentDate,ageing,status2,reason,ownershhip;
 
 	public String getCallId() {
 		return callId;
@@ -133,8 +135,154 @@ public class ChequeReprocessingModel {
 		this.remarks = remarks;
 	}
 
+	public String getAssigneeId() {
+		return assigneeId;
+	}
+
+	public void setAssigneeId(String assigneeId) {
+		this.assigneeId = assigneeId;
+	}
+
+	public String getAssigneeName() {
+		return assigneeName;
+	}
+
+	public void setAssigneeName(String assigneeName) {
+		this.assigneeName = assigneeName;
+	}
+
+	public String getClientNumber() {
+		return clientNumber;
+	}
+
+	public void setClientNumber(String clientNumber) {
+		this.clientNumber = clientNumber;
+	}
+
+	public String getPolicyStatus() {
+		return policyStatus;
+	}
+
+	public void setPolicyStatus(String policyStatus) {
+		this.policyStatus = policyStatus;
+	}
+
+	public String getCustFullName() {
+		return custFullName;
+	}
+
+	public void setCustFullName(String custFullName) {
+		this.custFullName = custFullName;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getDateDeath() {
+		return dateDeath;
+	}
+
+	public void setDateDeath(String dateDeath) {
+		this.dateDeath = dateDeath;
+	}
+
+	public String getPrn() {
+		return prn;
+	}
+
+	public void setPrn(String prn) {
+		this.prn = prn;
+	}
+
+	public String getOrigAmount() {
+		return origAmount;
+	}
+
+	public void setOrigAmount(String origAmount) {
+		this.origAmount = origAmount;
+	}
+
+	public String getProcind() {
+		return procind;
+	}
+
+	public void setProcind(String procind) {
+		this.procind = procind;
+	}
+
+	public String getPaymentReason() {
+		return paymentReason;
+	}
+
+	public void setPaymentReason(String paymentReason) {
+		this.paymentReason = paymentReason;
+	}
+
+	public String getPaymentDate() {
+		return paymentDate;
+	}
+
+	public void setPaymentDate(String paymentDate) {
+		this.paymentDate = paymentDate;
+	}
+
+	public String getAgeing() {
+		return ageing;
+	}
+
+	public void setAgeing(String ageing) {
+		this.ageing = ageing;
+	}
+
+	public String getStatus2() {
+		return status2;
+	}
+
+	public void setStatus2(String status2) {
+		this.status2 = status2;
+	}
+
+	public String getReason() {
+		return reason;
+	}
+
+	public void setReason(String reason) {
+		this.reason = reason;
+	}
+
+	public String getOwnershhip() {
+		return ownershhip;
+	}
+
+	public void setOwnershhip(String ownershhip) {
+		this.ownershhip = ownershhip;
+	}
+
+	@Override
+	public String toString() {
+		return "ChequeReprocessingModel [callId=" + callId + ", policyNo=" + policyNo + ", callSource=" + callSource
+				+ ", location1=" + location1 + ", state=" + state + ", days=" + days + ", callLogDate=" + callLogDate
+				+ ", reinstReqstDate=" + reinstReqstDate + ", transactionNo=" + transactionNo + ", unclaimedAmt="
+				+ unclaimedAmt + ", owner=" + owner + ", basAmount=" + basAmount + ", incAmount=" + incAmount
+				+ ", basePrn=" + basePrn + ", incPrn=" + incPrn + ", remarks=" + remarks + ", assigneeId=" + assigneeId
+				+ ", assigneeName=" + assigneeName + ", clientNumber=" + clientNumber + ", policyStatus=" + policyStatus
+				+ ", custFullName=" + custFullName + ", status=" + status + ", dateDeath=" + dateDeath + ", prn=" + prn
+				+ ", origAmount=" + origAmount + ", procind=" + procind + ", paymentReason=" + paymentReason
+				+ ", paymentDate=" + paymentDate + ", ageing=" + ageing + ", status2=" + status2 + ", reason=" + reason
+				+ ", ownershhip=" + ownershhip + "]";
+	}
+
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
-			String days) {
+			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
+			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
+			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
+			String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
+			String paymentDate, String ageing, String status2, String reason, String ownershhip) {
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -151,24 +299,60 @@ public class ChequeReprocessingModel {
 		this.incAmount = incAmount;
 		this.basePrn = basePrn;
 		this.incPrn = incPrn;
-		this.remarks = remarks;	
+		this.remarks = remarks;
+		this.assigneeId = assigneeId;
+		this.assigneeName = assigneeName;
+		this.clientNumber = clientNumber;
+		this.policyStatus = policyStatus;
+		this.custFullName = custFullName;
+		this.status = status;
+		this.dateDeath = dateDeath;
+		this.prn = prn;
+		this.origAmount = origAmount;
+		this.procind = procind;
+		this.paymentReason = paymentReason;
+		this.paymentDate = paymentDate;
+		this.ageing = ageing;
+		this.status2 = status2;
+		this.reason = reason;
+		this.ownershhip = ownershhip;
 	}
 
-	@Override
-	public String toString() {
-		return "ChequeReprocessingModel [callId=" + callId + ", policyNo=" + policyNo + ", callSource=" + callSource
-				+ ", location1=" + location1 + ", state=" + state + ", days=" + days + ", callLogDate=" + callLogDate
-				+ ", reinstReqstDate=" + reinstReqstDate + ", transactionNo=" + transactionNo + ", unclaimedAmt="
-				+ unclaimedAmt + ", owner=" + owner + ", basAmount=" + basAmount + ", incAmount=" + incAmount
-				+ ", basePrn=" + basePrn + ", incPrn=" + incPrn + ", remarks=" + remarks + "]";
+
+	public ChequeReprocessingModel(String policyNo, String clientNumber, String custFullName, String dateDeath) {
+		super();
+		this.policyNo = policyNo;
+		this.clientNumber = clientNumber;
+		this.custFullName = custFullName;
+		this.dateDeath = dateDeath;
 	}
 
 	
-	public ChequeReprocessingModel(String string, String string2, String string3, String string4, String string5,
-			String string6, String string7, String string8, String string9, String string10, String string11,
-			String string12) {
-		
+	
+	public ChequeReprocessingModel(String policyNo, String assigneeId, String assigneeName) {
+		super();
+		this.policyNo = policyNo;
+		this.assigneeId = assigneeId;
+		this.assigneeName = assigneeName;
 	}
 
 
+	public ChequeReprocessingModel(String callId, String policyNo, String ageing, String status2, String reason,
+			String ownershhip, String status ) {
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.ageing = ageing;
+		this.status2 = status2;
+		this.reason = reason;
+		this.ownershhip = ownershhip;
+		this.status=status;
+	}
+
+	public ChequeReprocessingModel() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	
+	
 }

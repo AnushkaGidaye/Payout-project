@@ -38,8 +38,8 @@ public class ChequePayoutContract_BoUpload implements UploadProcessor {
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
-				if (row.getCell(0) == null)
-					break;
+//				if (row.getCell(0) == null)
+//					break;
 				String contractno = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
 				String assigneId = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 				String assigneName = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";

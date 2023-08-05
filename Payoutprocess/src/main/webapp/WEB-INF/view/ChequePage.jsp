@@ -79,6 +79,12 @@
 							<option>Stop_payment_01072023_New ac</option>
 							<option>Payment Authourization</option>
 							<option>Payment Creation</option>
+							<option>Death Case</option>
+							<option>Assignee Attached</option>
+							<option>Hold Release</option>
+							
+							
+							
 							
 						</select>
 					</div>
