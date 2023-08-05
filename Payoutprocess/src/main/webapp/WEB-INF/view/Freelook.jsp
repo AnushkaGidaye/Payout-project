@@ -220,10 +220,10 @@
 						<b>Select File:</b> <select name="chequeddropdown"
 							class="selectpicker show-menu-arrow">
 							<option>---- Select File ----</option>
-							<option>Unclaim Reinstatement</option>
-							<option>Stale Reversal</option>
-							<option>1Rs Authentication</option>
-							<option>5k SCWF</option>
+							<option></option>
+							<option></option>
+							<option></option>
+							<option></option>
 							<option>Stop_payment_01072023_New ac</option>
 							<option>Stop_payment_01072023_New ac</option>
 							<option>Payment Authourization</option>

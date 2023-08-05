@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Service.ChequeService;
 import com.prodata.Payoutprocess.model.Cheque;
-import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 

@@ -41,4 +41,10 @@ public interface ChequeRepo {
 	
 	List<ChequeReprocessingModel> unclaimReinstatementfile(String startdate, String enddate);
 
+	List<ChequeReprocessingModel>  deathCasefile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel>  assigneeAttachedfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel>  holdReleasefile(String startdate, String enddate);
+
 }

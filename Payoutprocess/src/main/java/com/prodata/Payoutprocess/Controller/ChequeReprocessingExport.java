@@ -13,6 +13,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.prodata.Payoutprocess.Cncbased.AssigneeAttachedChequeExport;
+import com.prodata.Payoutprocess.Cncbased.DeathCaseExportChequeExport;
+import com.prodata.Payoutprocess.Cncbased.HoldReasonChequeExport;
 import com.prodata.Payoutprocess.Companyinitiated.BulkCallCreation_Export;
 import com.prodata.Payoutprocess.Companyinitiated.HoldBifurcation_Export;
 import com.prodata.Payoutprocess.Companyinitiated.IBankManual_Export;
@@ -71,6 +75,15 @@ public class ChequeReprocessingExport {
 			} else if ("Payment Creation".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(IBankManual_Export.class);
+			}else if ("Hold Release".equalsIgnoreCase(chequeddropdown)) { // done
+
+				export = context.getBean(HoldReasonChequeExport.class);
+			}else if ("Death Case".equalsIgnoreCase(chequeddropdown)) { //done
+
+				export = context.getBean(DeathCaseExportChequeExport.class);  // done
+			}else if ("Assignee Attached".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(AssigneeAttachedChequeExport.class);
 			}
 			response = export.fileexport(startdate, enddate, s);
 

@@ -13,7 +13,7 @@ public interface Cncbasedupl_service {
 
 	public String insertcncfile(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertcncfile(String callid, String recvddatedateformat, String calltype, String subtype,
+	public void insertcncfile(String callid, String recvddatedateformat, String calltype, String contactedBy,String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
 			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
 			String expectedclosuredatetime, String todaydate, String committat, String days, String ageing, String escage,

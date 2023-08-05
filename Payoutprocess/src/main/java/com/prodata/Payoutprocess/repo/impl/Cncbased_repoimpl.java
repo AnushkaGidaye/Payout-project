@@ -16,11 +16,11 @@ public class Cncbased_repoimpl implements Cncbased_repo{
 
 		// ------------------------------------------------------------------------------------------- CNC File Query -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-		jdbctemplate.update("update [payout].[dbo].[cncfile] set [recvddatedateformat] = FORMAT(cast([recvddatedateformat] as date),'yyyy-MM-dd')");
-		jdbctemplate.update("update [payout].[dbo].[cncfile] set [expectedclosuredatetime] = FORMAT(cast([expectedclosuredatetime] as date),'yyyy-MM-dd')");
-		jdbctemplate.update("update [payout].[dbo].[cncfile] set [todadate] = FORMAT(cast([todadate] as date),'yyyy-MM-dd')");
-		jdbctemplate.update("update a set a.[customer fullname]=b.custfullname,a.[assign id]=b.assigneeid,a.[assign name]=b.assigneename FROM [payout].[dbo].[cncfile] a,[payout].[dbo].[payout contract level BO] b where a.policyno=b.contractno");
-		
+//		jdbctemplate.update("update [payout].[dbo].[cncfile] set [recvddatedateformat] = FORMAT(cast([recvddatedateformat] as date),'yyyy-MM-dd')");
+//		jdbctemplate.update("update [payout].[dbo].[cncfile] set [expectedclosuredatetime] = FORMAT(cast([expectedclosuredatetime] as date),'yyyy-MM-dd')");
+//		jdbctemplate.update("update [payout].[dbo].[cncfile] set [todadate] = FORMAT(cast([todadate] as date),'yyyy-MM-dd')");
+//		jdbctemplate.update("update a set a.[customer fullname]=b.custfullname,a.[assign id]=b.assigneeid,a.[assign name]=b.assigneename FROM [payout].[dbo].[cncfile] a,[payout].[dbo].[payout contract level BO] b where a.policyno=b.contractno");
+//		
 		// ------------------------------------------------------------------------------------------- Tof Process -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 		
 //		jdbctemplate.update("insert into [payout].[dbo].[tansfer of funds towards re-investment] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity]) select [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity] from [payout].[dbo].[cncfile] where [subtype] ='Transfer Of Funds Towards Re-Investment'");
