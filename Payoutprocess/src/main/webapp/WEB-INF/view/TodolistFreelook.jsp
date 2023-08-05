@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+	pageEncoding="ISO-8859-1"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
 <!DOCTYPE html>
@@ -32,7 +32,7 @@
 </head>
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <body>
-<div class="mainborder">
+	<div class="mainborder">
 		<div class="nidiv1">
 			<div class="panel-heading" id="refont" align="center"
 				style="margin-top: -2rem !important;">
@@ -100,26 +100,27 @@
 										<th><b>Call id</b></th>
 										<th><b>SubType</b></th>
 										<th><b>Aging</b></th>
-										
+
 									</tr>
 								</thead>
-								 	 
-								
-								  <tbody id="print">
+
+
+								<tbody id="print">
 									<c:forEach var="list" items="${ list }">
 										<tr align="center" id="myUL">
-											<td>${list.getSrno() }</td> 
+											<td>${list.getSrno() }</td>
 											<td><b>Policy No :</b> <a
 												href="/Payoutprocess/freelook/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
-											<td>${list.getSubtype()}</td>
-<%-- 											<td>${list.getSubtype()}</td> --%>
+											<td id="subtype"
+												style="text-align: left; padding-left: 13px; width: 300px;">${list.getSubtype()}</td>
+											<%-- 											<td>${list.getSubtype()}</td> --%>
 											<td>${list.getAgeing()}</td>
-											
+
 										</tr>
 									</c:forEach>
-								</tbody> 
+								</tbody>
 							</table>
 						</div>
 					</div>

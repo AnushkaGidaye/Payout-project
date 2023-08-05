@@ -25,10 +25,16 @@
 	padding: 2%;
 }
 
+#subtype {
+ 	text-align: left;
+	padding-left: 13px;
+	width: 300px;
+}
+
+
 .search {
 	background-color: #808080;
-	Green border: thin;
-	color: white;
+ 	color: white;
 	padding: 8px;
 	text-align: center;
 	text-decoration: none;
@@ -44,8 +50,7 @@
 
 .reset {
 	background-color: #00b300;
-	Green border: thin;
-	color: white;
+ 	color: white;
 	padding: 8px;
 	text-align: center;
 	text-decoration: none;
@@ -61,8 +66,7 @@
 
 .back {
 	background-color: #ff0000;
-	Green border: thin;
-	color: white;
+ 	color: white;
 	padding: 8px;
 	text-align: center;
 	text-decoration: none;

@@ -50,7 +50,7 @@
 
 			<div class="panel-body" id="border">
 				<div class="panel-heading" align="center">
-					<b>Data Entry</b>
+					<b>CNC</b>
 				</div>
 				<div class="row scriteria" id="content">
 					<div class="col-sm-6 col-md-6">

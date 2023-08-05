@@ -42,15 +42,14 @@
 
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
-
- <jsp:include page="onlyheader.jsp"></jsp:include>
+  <jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
- 
+  
 </head>
 <body> 
 
 
-<div class="navigation">
+<div class="navigationn" id="left">
     <ul>
       <li>
         <a href="../freelook/FreelookCases">
@@ -89,6 +88,14 @@
           <span class="title"id = "lef" >TPP Cases</span>
         </a>
       </li>
+      
+       <li>
+        <a href="../freelook/FreelookMedicalTab">
+          <span class="icon"><i class="fa-solid fa-external-link"></i></span>
+          <span class="title"id = "lef" >Medical TAB</span>
+        </a>
+      </li>
+      
      <!--  <li>
         <a href="#">
           <span class="icon"><i class="fa-solid fa-right-from-bracket"></i></span>
