@@ -33,6 +33,12 @@ public interface FreelookService {
 
 	List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s);
 
+
+	int freelookPayoutContractCount(HttpSession s);
+
+
+	List<FreelookModel> freelookPayoutContractList(HttpSession s);
+
 	
 
 

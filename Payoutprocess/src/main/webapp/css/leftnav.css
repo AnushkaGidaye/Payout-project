@@ -2,10 +2,10 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
  
-/* 
-.navigation {
+
+#left {
   position: fixed;
-  width: 75px;
+  width: 85px;
   height: 100%;
   background: #ffffff;
   overflow: hidden;
@@ -13,32 +13,32 @@
 }
 
  
- .navigation:hover,
+ #left:hover,
  
-.navigation.active {
-  width: 200px;
+#left.active {
+  width: 305px;
 }
-*/
 
-.navigation ul {
+
+#left ul {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
 }
 
-.navigation ul li {
+#left ul li {
   position: relative;
   width: 100%;
   list-style: none;
   transition: 1s;
 }
 
-.navigation ul li:hover {
+#left ul li:hover {
   background: #3e3e3e;
 }
 
-.navigation ul li a {
+#left ul li a {
   position: relative;
   display: block;
   width: 100%;
@@ -47,7 +47,7 @@
   color: #000000;
 }
 
-.navigation ul li a .icon {
+#left ul li a .icon {
   position: relative;
   display: block;
   min-width: 60px;
@@ -56,11 +56,11 @@
   text-align: center;
 }
 
-.navigation ul li a .icon .fa {
+#left ul li a .icon .fa {
   font-size: 24px;
 }
 
-.navigation ul li a .title {
+#left ul li a .title {
   position: relative;
   display: block;
   padding: 0 10px;

@@ -55,7 +55,7 @@ public class FreelookController {
 		List<UserModel> loginuser = freelookService.loginusername(user, s);
 		int count = freelookService.freelookCount(s);
 		List<FreelookModel> list = freelookService.freelookCaseList(s);
-
+  
 		m.addAttribute("list", list);
 		m.addAttribute("count", count);
 		m.addAttribute("userlist", userlist);
@@ -84,11 +84,47 @@ public class FreelookController {
 	}
 	
 	
+	/*
+	 * @GetMapping("/FreelookMedicalTab") public String freelookMedicalTab(Model m,
+	 * HttpSession s, UserModel user) {
+	 * 
+	 * List<UserModel> userlist = freelookService.userlist(user, s); List<UserModel>
+	 * loginuser = freelookService.loginusername(user, s); int count =
+	 * freelookService.freelookDiscrpancyCount(s); List<FreelookModel> list =
+	 * freelookService.freelookDiscrpancyCaseList(s);
+	 * 
+	 * m.addAttribute("list", list); m.addAttribute("count", count);
+	 * m.addAttribute("userlist", userlist); m.addAttribute("loginuser", loginuser);
+	 * 
+	 * return "FreelookDiscrplist";
+	 * 
+	 * }
+	 */
+	
+	
+	
+	/*
+	 * @GetMapping("/FreelookPayoutContract") public String
+	 * freelookPaayoutContract(Model m , HttpSession s , UserModel user) {
+	 * 
+	 * List<UserModel> userlist = freelookService.userlist(user, s); List<UserModel>
+	 * loginuser = freelookService.loginusername(user, s); int count =
+	 * freelookService.freelookPayoutContractCount(s);
+	 * 
+	 * 
+	 * 
+	 * return "FreelookPayoutContract";
+	 * 
+	 * }
+	 */
+	
+	
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
 	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 
 		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);

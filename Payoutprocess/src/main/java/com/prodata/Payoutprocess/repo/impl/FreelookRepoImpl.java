@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.repo.impl;
 
+import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
@@ -69,35 +70,44 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public int freelookCount(HttpSession s) {
-		int count = jdbctemplate.queryForObject("SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] WHERE callsource NOT IN ('legal')",
+		int count = jdbctemplate.queryForObject(
+				"select count(*) FROM [payout].[dbo].[tbl_freelook] WHERE (callsource NOT IN ('legal') or callsource is null) and ContractPolicy_status not in('FL','CFi') and PAY_TYPE in('3','7','6','B','C') ",
 				Integer.class);
 		return count;
 	}
 
-	
 	@Override
 	public int freelookDiscrpancyCount(HttpSession s) {
-		int count=jdbctemplate.queryForObject("SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] WHERE callsource is null", Integer.class);
+		int count = jdbctemplate.queryForObject(
+				"SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] WHERE ContractPolicy_status  in( 'FL','CFL')", Integer.class);
 		return count;
-	}		
-	
-	
-	
-	
+	}
+
 	@Override
-	public List<FreelookModel> freelookCaseList(HttpSession s) {//UI policy list show click on dataentry 
+	public int freelookPayoutContractCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				"SELECT count(*)  FROM [payout].[dbo].[Payout_Contract_Level_Prompt_freelook]", Integer.class);
+
+		return count;
+	}
+	
+	
+	
+	
+	//=====================================================================
+
+	@Override
+	public List<FreelookModel> freelookCaseList(HttpSession s) {// UI policy list show click on dataentry
 		List<FreelookModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where callsource not in  ('legal')",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where ContractPolicy_status  in( 'FL','CFL') and PAY_TYPE in('3','7','6','B','C') ORDER BY subtype ASC",
 				new freelookCaseRowMapper());
 		return l;
 	}
 
-	
-	
 	private static class freelookCaseRowMapper implements RowMapper<FreelookModel> {
 		@Override
 		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-			FreelookModel freelook=new FreelookModel();
+			FreelookModel freelook = new FreelookModel();
 			freelook.setSrno(rs.getString("srno"));
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setCallid(rs.getString("callid"));
@@ -107,45 +117,64 @@ public class FreelookRepoImpl implements FreelookRepo {
 			return freelook;
 		}
 	}
+	
+//	====================================================================
 
+	
 	@Override
-	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
-		List<FreelookModel> p = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid from [payout].[dbo].[tbl_freelook]  where callsource is null",
-				new  freelookDiscrpancyCaseRowMapper());
-		return p;
+	public List<FreelookModel> freelookPayoutContractList(HttpSession s) {
+		
+		List<FreelookModel> l = jdbctemplate.query(
+				"SELECT ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing FROM tbl_freelook where ContractPolicy_status NOT IN('FL','CFI')",
+				new freelookPayoutContractRowMapper());
+		return l;
 	}
 
-	public static class freelookDiscrpancyCaseRowMapper implements RowMapper<FreelookModel>{
-
+	private static class freelookPayoutContractRowMapper implements RowMapper<FreelookModel> {
 		@Override
 		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-			FreelookModel freelook=new FreelookModel();
+			FreelookModel freelook = new FreelookModel();
 			freelook.setSrno(rs.getString("srno"));
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setCallid(rs.getString("callid"));
+ 			freelook.setSubtype(rs.getString("subtype"));
+			freelook.setAgeing(rs.getString("ageing"));
 			return freelook;
 		}
-		
-		
+	}
+	 	
+	@Override
+	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
+		List<FreelookModel> p = jdbctemplate.query(
+				 
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where ContractPolicy_status  in( 'FL','CFL')",
+				new freelookDiscrpancyCaseRowMapper());
+		return p;
+	}
+
+	public static class freelookDiscrpancyCaseRowMapper implements RowMapper<FreelookModel> {
+
+		@Override
+		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			FreelookModel freelook = new FreelookModel();
+			freelook.setSrno(rs.getString("srno"));
+			freelook.setPolicyno(rs.getString("policyno"));
+			freelook.setCallid(rs.getString("callid"));
+			freelook.setSubtype(rs.getString("subtype"));
+			freelook.setAgeing(rs.getString("ageing"));
+
+			return freelook;
+		}
+
 	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+//==================================================================================================	
+
 	@Override
 	public List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId) {
 		List<FreelookModel> l = jdbctemplate.query(
 				"select  * from [payout].[dbo].[tbl_freelook] where policyno=? and callid= ?  and countif='1'",
-				new ToDoListintenalRowMapper1(), policyNo, callId );
+				new ToDoListintenalRowMapper1(), policyNo, callId);
 		return l;
 	}
 
@@ -153,7 +182,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		@Override
 		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-			FreelookModel freelook=new FreelookModel();
+			FreelookModel freelook = new FreelookModel();
 			freelook.setCallid(rs.getString("callid"));
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setApplicationno(rs.getString("applicationno"));
@@ -178,20 +207,34 @@ public class FreelookRepoImpl implements FreelookRepo {
 //			assignment.setProductcode(rs.getString("productcode"));
 //			assignment.setPaymentreason(rs.getString("paymentreason"));
 //			assignment.setPaymenttype(rs.getString("paymentype"));
-			
+
 			return freelook;
 		}
 
 	}
+	
+//==============================================================================
+	
+	
+	
+	
+	
+	
+	
 
 	@Override
 	public List<String> fetchdiscripancytag() {
 
 		return jdbctemplate.queryForList(
 				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
-	
+
 	}
 
-
+	
+	@Override
+	public List<FreelookModel> fetchfreelookPolicy(HttpSession s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

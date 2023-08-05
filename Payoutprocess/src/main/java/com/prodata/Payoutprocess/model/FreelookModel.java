@@ -5,11 +5,68 @@ public class FreelookModel {
 	String callid, recvddatedateformat, calltype, subtype, callcategory, policyno, owner, callsource, location1, state,
 	calldesc, custid, applicationno, callstatus, tatdate, expectedclosuredatetime, todaydate, committat, days,
 	ageing, escage, tatstatus, recvdby, callsourceref, prodcode, nri, recvdtime, callalerts, modeofdispatch,
-	expresspayout, agentid, advisorname, affinitynonaffinity,srno;
+	expresspayout, agentid, advisorname, affinitynonaffinity,srno,Contract_No,contractClient_Number,ContractPolicy_status,ContractSuspence_amount,ContractCust_indicator,ContractDate_of_death,ContractStat_Code;
+	
 
 	
 	
 	
+	public String getContract_No() {
+		return Contract_No;
+	}
+
+	public void setContract_No(String contract_No) {
+		Contract_No = contract_No;
+	}
+
+	public String getContractClient_Number() {
+		return contractClient_Number;
+	}
+
+	public void setContractClient_Number(String contractClient_Number) {
+		this.contractClient_Number = contractClient_Number;
+	}
+
+	public String getContractPolicy_status() {
+		return ContractPolicy_status;
+	}
+
+	public void setContractPolicy_status(String contractPolicy_status) {
+		ContractPolicy_status = contractPolicy_status;
+	}
+
+	public String getContractSuspence_amount() {
+		return ContractSuspence_amount;
+	}
+
+	public void setContractSuspence_amount(String contractSuspence_amount) {
+		ContractSuspence_amount = contractSuspence_amount;
+	}
+
+	public String getContractCust_indicator() {
+		return ContractCust_indicator;
+	}
+
+	public void setContractCust_indicator(String contractCust_indicator) {
+		ContractCust_indicator = contractCust_indicator;
+	}
+
+	public String getContractDate_of_death() {
+		return ContractDate_of_death;
+	}
+
+	public void setContractDate_of_death(String contractDate_of_death) {
+		ContractDate_of_death = contractDate_of_death;
+	}
+
+	public String getContractStat_Code() {
+		return ContractStat_Code;
+	}
+
+	public void setContractStat_Code(String contractStat_Code) {
+		ContractStat_Code = contractStat_Code;
+	}
+
 	public String getSrno() {
 		return srno;
 	}
@@ -284,6 +341,10 @@ public class FreelookModel {
 
 	 
 
+	 
+
+	 
+
 	@Override
 	public String toString() {
 		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -296,18 +357,23 @@ public class FreelookModel {
 				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", recvdtime=" + recvdtime
 				+ ", callalerts=" + callalerts + ", modeofdispatch=" + modeofdispatch + ", expresspayout="
 				+ expresspayout + ", agentid=" + agentid + ", advisorname=" + advisorname + ", affinitynonaffinity="
-				+ affinitynonaffinity + ", srno=" + srno + "]";
+				+ affinitynonaffinity + ", srno=" + srno + ", Contract_No=" + Contract_No + ", contractClient_Number="
+				+ contractClient_Number + ", ContractPolicy_status=" + ContractPolicy_status
+				+ ", ContractSuspence_amount=" + ContractSuspence_amount + ", ContractCust_indicator="
+				+ ContractCust_indicator + ", ContractDate_of_death=" + ContractDate_of_death + ", ContractStat_Code="
+				+ ContractStat_Code + "]";
 	}
 
 	 
-
 	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
 			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
 			String expectedclosuredatetime, String todaydate, String committat, String days, String ageing,
 			String escage, String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,
 			String recvdtime, String callalerts, String modeofdispatch, String expresspayout, String agentid,
-			String advisorname, String affinitynonaffinity, String srno) {
+			String advisorname, String affinitynonaffinity, String srno, String contract_No,
+			String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
+			String contractCust_indicator, String contractDate_of_death, String contractStat_Code) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -343,6 +409,13 @@ public class FreelookModel {
 		this.advisorname = advisorname;
 		this.affinitynonaffinity = affinitynonaffinity;
 		this.srno = srno;
+		Contract_No = contract_No;
+		this.contractClient_Number = contractClient_Number;
+		ContractPolicy_status = contractPolicy_status;
+		ContractSuspence_amount = contractSuspence_amount;
+		ContractCust_indicator = contractCust_indicator;
+		ContractDate_of_death = contractDate_of_death;
+		ContractStat_Code = contractStat_Code;
 	}
 
 	public FreelookModel() {

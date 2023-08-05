@@ -174,6 +174,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		paramList.add(param);
 
 	}
+	
 	// ================================================================================================================================================================================================
 
 	@Override
@@ -183,7 +184,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Payout_Contract_Level_Prompt_freelook]");
-		String sql = "insert into [payout].[dbo].[Payout_Contract_Level_Prompt_freelook] ([Contract_No],[Assignee_id],[Assignee_name],[Client_Number],[Policy_Status],[Suspense_amount],[Cust_Full_Name],[Cust_indicator],[Date_of_death],[Stat_Code],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "insert into [payout].[dbo].[Payout_Contract_Level_Prompt_freelook] ([Contract_No],[Assignee_id],[Assignee_name],[Client_Number],[Policy_Status],[Suspense_amount],[Cust_Full_Name],[Cust_indicator],[Date_of_death],[Product_Code],[Stat_Code],[upl_date],[upl_name]) values (:contractNo,:assigneeId,:assigneeName,:clientNumber,:policyStatus,:suspenseAmount,:custFullName,:custIndicator,:dateOfDeath,:productCode,:statCode,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertpayoutcontract(sql, paramList);
 	}

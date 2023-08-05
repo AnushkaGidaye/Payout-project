@@ -30,4 +30,10 @@ public interface FreelookRepo {
 
 	List<String> fetchdiscripancytag();
 
+	int freelookPayoutContractCount(HttpSession s);
+
+	List<FreelookModel> freelookPayoutContractList(HttpSession s);
+
+	List<FreelookModel> fetchfreelookPolicy(HttpSession s);
+
 }
