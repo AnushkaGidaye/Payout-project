@@ -6,6 +6,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
@@ -38,6 +39,9 @@ public interface FreelookService {
 
 
 	List<FreelookModel> freelookPayoutContractList(HttpSession s);
+
+
+	List<DiscrepancyModel> DiscrepancyList(HttpSession s);
 
 	
 

@@ -91,7 +91,7 @@
       
        <li>
         <a href="../freelook/FreelookMedicalTab">
-          <span class="icon"><i class="fa-solid fa-external-link"></i></span>
+          <span class="icon"><i class="fa-solid fa-medkit"></i></span>
           <span class="title"id = "lef" >Medical TAB</span>
         </a>
       </li>

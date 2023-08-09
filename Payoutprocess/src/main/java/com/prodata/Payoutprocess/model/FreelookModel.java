@@ -5,12 +5,20 @@ public class FreelookModel {
 	String callid, recvddatedateformat, calltype, subtype, callcategory, policyno, owner, callsource, location1, state,
 	calldesc, custid, applicationno, callstatus, tatdate, expectedclosuredatetime, todaydate, committat, days,
 	ageing, escage, tatstatus, recvdby, callsourceref, prodcode, nri, recvdtime, callalerts, modeofdispatch,
-	expresspayout, agentid, advisorname, affinitynonaffinity,srno,Contract_No,contractClient_Number,ContractPolicy_status,ContractSuspence_amount,ContractCust_indicator,ContractDate_of_death,ContractStat_Code;
+	expresspayout, agentid, advisorname, affinitynonaffinity,srno,Contract_No,contractClient_Number,ContractPolicy_status,ContractSuspence_amount,ContractCust_indicator,ContractDate_of_death,ContractStat_Code, CustomerFullName;
 	
 
 	
 	
-	
+ 
+	public String getCustomerFullName() {
+		return CustomerFullName;
+	}
+
+	public void setCustomerFullName(String customerFullName) {
+		CustomerFullName = customerFullName;
+	}
+
 	public String getContract_No() {
 		return Contract_No;
 	}
@@ -344,7 +352,7 @@ public class FreelookModel {
 	 
 
 	 
-
+	 
 	@Override
 	public String toString() {
 		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -361,10 +369,11 @@ public class FreelookModel {
 				+ contractClient_Number + ", ContractPolicy_status=" + ContractPolicy_status
 				+ ", ContractSuspence_amount=" + ContractSuspence_amount + ", ContractCust_indicator="
 				+ ContractCust_indicator + ", ContractDate_of_death=" + ContractDate_of_death + ", ContractStat_Code="
-				+ ContractStat_Code + "]";
+				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + "]";
 	}
 
 	 
+
 	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
 			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
@@ -373,7 +382,8 @@ public class FreelookModel {
 			String recvdtime, String callalerts, String modeofdispatch, String expresspayout, String agentid,
 			String advisorname, String affinitynonaffinity, String srno, String contract_No,
 			String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
-			String contractCust_indicator, String contractDate_of_death, String contractStat_Code) {
+			String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
+			String customerFullName) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -416,6 +426,7 @@ public class FreelookModel {
 		ContractCust_indicator = contractCust_indicator;
 		ContractDate_of_death = contractDate_of_death;
 		ContractStat_Code = contractStat_Code;
+		CustomerFullName = customerFullName;
 	}
 
 	public FreelookModel() {

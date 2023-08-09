@@ -6,6 +6,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Component;
 
+import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
@@ -35,5 +36,15 @@ public interface FreelookRepo {
 	List<FreelookModel> freelookPayoutContractList(HttpSession s);
 
 	List<FreelookModel> fetchfreelookPolicy(HttpSession s);
+
+	/*
+	 * boolean insertDiscrCases(FreelookModel freelook);
+	 */
+	boolean insertDiscrCases(DiscrepancyModel discrepancy);
+
+	List<DiscrepancyModel> DiscrepancyList(HttpSession s);
+
+ 
+	String updateOneRupee(String policyNo);
 
 }

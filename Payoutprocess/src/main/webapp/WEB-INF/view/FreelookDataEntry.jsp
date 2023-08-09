@@ -7,6 +7,7 @@
 <head>
 <meta charset="ISO-8859-1">
 <title> Freelook Refund Data Entry Page</title>
+
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 
@@ -160,7 +161,7 @@
 		</div>
 
 
-		<div class="panel panel-primary">
+<div class="panel panel-primary">
 			<div class="panel-body" id="border">
 				<div class="panel-heading" align="center">
 					<b>Validation to EPM details</b>
@@ -344,7 +345,8 @@
 						</div>
 						<div class="row scriteria" id="content">
 							<div class="col-sm-8 col-md-8">
-								<br> <label id="discrepancyraised"><b>Discrepancy
+								<br>
+								 <label id="discrepancyraised"><b>Discrepancy
 										Raised</b></label> <select id="selectchoice">
 									<option value="yes">Yes</option>
 									<option value="no" selected>No</option>
