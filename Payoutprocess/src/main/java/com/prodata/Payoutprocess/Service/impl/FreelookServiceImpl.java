@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.FreelookService;
+import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
@@ -60,6 +61,12 @@ public class FreelookServiceImpl  implements FreelookService {
 	@Override
 	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
 		return freelookRepo.freelookDiscrpancyCaseList(s);
+
+	}
+	
+	@Override
+	public List<DiscrepancyModel> DiscrepancyList(HttpSession s) {
+		return freelookRepo.DiscrepancyList(s);
 
 	}
 	

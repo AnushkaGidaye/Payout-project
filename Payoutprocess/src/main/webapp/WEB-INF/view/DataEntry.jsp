@@ -1,0 +1,530 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	pageEncoding="ISO-8859-1"%>
+
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>DataEntry</title>
+
+
+
+
+<spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
+<link rel="stylesheet" href="${ bootstrapmincss }">
+
+<spring:url value="../js/bootstrap.min.js" var="bootstrapminjs" />
+<script src="${ bootstrapminjs }"></script>
+
+<spring:url value="../js/jquery.min.js" var="jqueryminjs" />
+<script src="${ jqueryminjs }"></script>
+
+<spring:url value="../js/jquery-confirm.min.js" var="jqueryconfirmmin" />
+<script src="${ jqueryconfirmmin }"></script>
+
+<spring:url value="../js/jquery-ui.min.js" var="jqueryuimin" />
+<script src="${ jqueryuimin }"></script>
+
+<spring:url value="../css/jquery-confirm.min.css" var="jqueryconfirmcss" />
+<link rel="stylesheet" href="${ jqueryconfirmcss }">
+
+<spring:url value="../css/font-awesome.min.css" var="fontawesome" />
+<link rel="stylesheet" href="${ fontawesome }">
+
+<spring:url value="../js/validation.js" var="validationjs" />
+<script src="${ validationjs }"></script>
+
+<spring:url value="../js/cheque.js" var="chequejs" />
+<script src="${ chequejs }"></script>
+
+
+
+<link rel="stylesheet" href="../css/DE.css">
+<script>
+	
+
+</script>
+
+
+
+</head>
+<body id="mainbody">
+
+
+	<div class="rightsidediv">
+
+		<div class="panel-group cheprocess">
+			<div class="panel mainheading" style="padding: 20px;" >
+				<div class="panel-heading" id="refont" align="center">::
+					Reassign Task ::</div>
+				<div class="panel-body" id="rstask">
+					<h3 id="err_msg">${ error1 }</h3>
+					
+					
+	<%-- 				  <spring:url value="/customerinit/save" var="chequeSaveUrl"/>
+		<form:form action="${ chequeSaveUrl }" method="post" modelAttribute="cheque" id="form1">
+	 --%>
+					
+<%-- 							<spring:url value="../freelook/save" var="FreelookSaveUrl" />
+ --%>					<form action="../freelook/save" method="post">
+ 					
+ 					<div>
+						<table id="POITable1" border="1">
+							<tr>
+								<td></td>
+							</tr>
+						</table>
+					</div>
+
+
+
+
+					<c:forEach var="policylist" items="${ policylist }">
+
+						<div class="panel-group nidiv2">
+							<div class="panel panel-primary">
+								<div class="panel-heading" align="center"
+									style="color: white; background-color: #337ab7; padding: 13px;">Data
+									Entry</div>
+								<div class="panel-body">
+									<div class="row readonlydata">
+										<div class="col-sm-6 col-md-6 p-5">
+											<table class="cncd">
+												<tr>
+													<td>Customer Name :</td>
+													<td><input type="text" style="width: 308px"
+														name="CustomerName" readonly tabindex=-1 value="${policylist.getCustomerFullName() }"
+														onCopy="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<!-- clientId in cheque reprocessing UI===custid in CNC file -->
+													<td>Client Id :</td>
+													<td><input type="text" name="ClientID" readonly
+														tabindex=-1 value="${policylist.getCallid() }"
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Policy No :</td>
+													<td><input type="text" name="PolicyNO" id="rpolicyno"
+														onDrag="return false" onDrop="return false" readonly
+														tabindex=-1 value="${policylist.getPolicyno()}"></td>
+												</tr>
+												<tr>
+													<td>Cross Ref. Policy :</td>
+													<td><input type="text" name="crossRefPolicy" readonly
+														tabindex=-1 value="" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Cross Application No. :</td>
+													<td><input type="text" name="capplicationNo"
+														value="${policylist.getApplicationno() }" readonly
+														tabindex=-1 onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Date :</td>
+													<td><input type="text" name="date" readonly
+														tabindex=-1 value="" onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+											</table>
+										</div>
+										<div class="col-sm-6 col-md-6 p-5 ">
+											<table class="cncd">
+												<tr>
+													<td>GMID :</td>
+													<td><input type="text" name="gmId" readonly
+														tabindex=-1 value=" " onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+
+												<tr>
+													<td>PRN No :</td>
+													<td><input type="text" name="prnNo" readonly
+														tabindex=-1 onCopy="return false" onDrag="return false"
+														onCopy="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Payment mode :</td>
+													<td><input type="text" readonly tabindex=-1
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Payment reason :</td>
+													<td><input type="text" name="paymentReason" readonly
+														tabindex=-1 onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Bank name :</td>
+													<td><input type="text" name="bankName1" value=" "
+														readonly tabindex=-1 onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Bank code :</td>
+													<td><input type="text" name="bankCode" readonly
+														tabindex=-1 onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Funding By :</td>
+													<td><input type="text" name="fundingBy" readonly
+														tabindex=-1 value="" onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="panel panel-primary">
+								<div class="panel-heading" align="center"
+									style="color: white; background-color: #337ab7; padding: 13px;">Validation
+									to EPM details</div>
+								<div class="panel-body">
+									<div class="row readonlydata">
+										<div class="col-sm-6 col-md-6 p-5 ">
+											<table class="fdetails">
+												<tr>
+													<td>Client Type :</td>
+													<td><input type="text" name="clientType" value=" "
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>V Policy No. :</td>
+													<%-- <td><form:input path="policyno"/> </td> --%>
+													<td><input type="text" name="vPolicyNo" id="vPolicyNo"
+														onDrag="return false" onDrop="return false"
+														autocomplete="off" /></td>
+												</tr>
+												<tr>
+													<td>NRE/NRO Indication :</td>
+													<td><select name="nrenroind" id="nrenroind">
+															<option value="select">---Select---</option>
+															<option value="NRE">NRE</option>
+															<option value="NRO">NRO</option>
+
+													</select></td>
+												</tr>
+												<tr>
+													<td>Payment Mode :</td>
+													<td><select>
+															<option value="select">---Select---</option>
+															<option value="NEFT" id="neft">NEFT</option>
+															<option value="Direct Credit" id="directcredit">Direct
+																Credit</option>
+															<select></td>
+												</tr>
+												<tr>
+													<td>M-account No. :</td>
+													<td><input type="password" id="mAccountNumber"
+														onblur="getmaccountno(this)"
+														onkeypress="return IsAlphaNumeric(event)" value=""
+														name="mAccountNumber" onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false" autocomplete="off"></td>
+												</tr>
+												<tr>
+													<td>V-Account No. :</td>
+													<td><input type="text" id="vAccountNumber"
+														name="vAccountNumber"
+														onkeypress="return IsAlphaNumeric(event)" value=""
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"
+														autocomplete="off"></td>
+												</tr>
+												<tr>
+													<td>M-IFSC code :</td>
+													<td><input type="text" name="mifscCode" id="mifscCode"
+														value="" onblur="getIfscDetails(this)"
+														onkeypress="getIfscDetails(this)" onDrag="return false"
+														onDrop="return false" autocomplete="off"></td>
+												</tr>
+
+
+												<tr>
+													<td>Dispatched By :</td>
+													<td><input type="text" name="dispatchedBy" readonly
+														tabindex=-1 value=" " onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Instructions :</td>
+													<td colspan=2><input type="text" name="instructions"
+														id="instructions" onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+											</table>
+										</div>
+										<div class="col-sm-6 col-md-6 p-5 ">
+											<table class="fdetails">
+												<tr>
+													<td>Assignee Id :</td>
+													<td><input type="text" name="assigneeId"
+														id="assigneeId" onblur="getAssigneeId(this)"
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false" value=" "
+														readonly></td>
+												</tr>
+
+
+												<!-- &nbsp;&nbsp;  -->
+												<tr>
+													<td>Assignee Name :</td>
+													<td><input type="text" name="assigneename"
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false" value=" "
+														readonly></td>
+												</tr>
+
+
+												<tr>
+													<td>Cust Name :</td>
+													<td><input type="text" style="width: 308px"
+														name="custName" readonly tabindex=-1 value=" "
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Client Id :</td>
+													<td><input type="text" name="clientId1" readonly
+														tabindex=-1 value=" " onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>M-MICR Code :</td>
+													<td><input type="text" name="mmicrCode" id="mmicrCode"
+														value=" " onblur="getMicrDetails(this)"
+														onkeypress="getMicrDetails(this)" readonly value=""
+														onCopy="return false" onDrag="return false"
+														autocomplete="off" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Merge-IFSC code :</td>
+													<td><input type="text" name="mergeifsc" id="mergeifsc"
+														value="" onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"
+														autocomplete="off" readonly></td>
+												</tr>
+												<tr>
+													<td>Bank Name :</td>
+													<td><input type="text" name="bankName" id="bankName"
+														readonly tabindex=-1 value="" onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>M-NM Code :</td>
+													<td><input type="text" name="mnmCode" id="mnmCode"
+														value=" " readonly tabindex=-1 value=""
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Branch Name :</td>
+													<td><input type="text" name="branchname"
+														style="width: 308px" id="branchname" readonly tabindex=-1
+														value="" onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+
+
+
+							<div class="panel panel-primary">
+								<div class="panel-heading" align="center"
+									style="color: white; background-color: #337ab7; padding: 13px;">Discrepancy
+									Details</div>
+								<div class="panel-body">
+									<div class="row">
+										<div class="col-sm-8 col-md-8 p-5 ">
+											<table class="discdetails">
+												<tr>
+													<td width="18%">Discrepancy Raised Ind <span
+														style="color: red;">*</span> :
+													</td>
+													<td><select id="selectchoice">
+
+															<option value="yes">Yes</option>
+															<option value="no" selected>No</option>
+													</select></td>
+												</tr> 
+												<tr>
+												
+												<tr>
+						      			
+ 						      		
+						      		<td>Discrepancy Tag : </td>
+						      			<td>
+						      			<div class="disctag">
+						      				 
+						      				<form:checkboxes var="displaydata" name="DiscrepancyTag" items="${ displaydata }" path="displaydata"/> <!-- </br>  -->
+				      						<input type="checkbox" name="DiscrepancyTag" value="${ displaydata }" id="othercheck">
+				      						<span id="otherchk">OTHER</span>
+						      				<input type="text" name="otherdis" id="adddiscr" autocomplete="off">
+						      				
+						      			</div>
+						      			</td>
+						      			
+						      			<%-- 
+										 			<td>Discrepancy Tag :</td>
+													<td>
+														<div>
+														 <select name="discripancytag" id="discripancytag">
+									<option value="">----select Discrepancy----</option>
+									<c:forEach var="displaydata" items="${displaydata }">
+										<option value="${displaydata}">${displaydata}</option>
+									</c:forEach> 
+									</select><br> <br>
+									
+									<lable id="othersreason"> <b>Other Reason</b></lable>
+								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
+									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
+									type="text" name="adddiscr" id="adddiscr" autocomplete="off"
+									style="width: 650px;"> <br> <br>
+									
+									
+									
+									
+									</div>
+													</td>  --%>
+
+
+
+												</tr>
+												
+												
+												
+											</table>
+										</div>
+										<div class="col-sm-4 col-md-4 p-5 ">
+											<table class="table righttable">
+												<tr>
+													<td>Cheque Copy :<span class="starmark"></span></td>
+													<td><input type="radio" id="Cheque" name="Cheque"
+														value="Yes">Yes <br> <input type="radio"
+														id="Cheque" name="Cheque" value="Yes Discripant">Yes
+														Discripant</td>
+												</tr>
+												<tr>
+													<td>Passbook :<span class="starmark"></span></td>
+													<td><input type="radio" id="Passbook" name="Passbook"
+														value="Yes">Yes <br> <input type="radio"
+														id="Passbook" name="Passbook" value="Yes Discripant">Yes
+														Discripant</td>
+												</tr>
+												<tr>
+													<td>Bank Statement :<span class="starmark"></span></td>
+													<td><input type="radio" id="Bank" name="Bank"
+														value="Yes">Yes <br> <input type="radio"
+														id="Bank" name="Bank" value="Yes Discripant">Yes
+														Discripant</td>
+												</tr>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="panel panel-primary">
+								<div class="panel-heading" align="center"
+									style="color: white; background-color: #337ab7; padding: 13px;">Other
+									Remarks</div>
+								<div class="panel-body">
+									<div class="row readonlydata">
+										<div class="col-sm-6 col-md-6 p-5 ">
+											<table class="cncd">
+												<tr>
+													<td>Remarks By :</td>
+													<td class="oremark"><input type="text" readonly
+														tabindex=-1 value="${user.username }" name="remarksBy"
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Remarks :</td>
+													<!-- <td class="oremark"><textarea cols="40" rows="3" name="remarks"></textarea></td> -->
+													<td class="oremark"><input type="text" readonly
+														tabindex=-1 name="remarks" id="remarks" value="Process"
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<!-- <tr>
+						      				<td>Maker Submitted On : </td>
+						      				<td class="oremark"><input type="text" name="makerSubmittedOn"></td>
+						      			</tr> -->
+											</table>
+										</div>
+										<div class="col-sm-6 col-md-6 p-5 ">
+											<table class="cncd">
+												<tr>
+													<td>Remark Date :</td>
+													<td class="oremark"><input type="text" readonly
+														name="remarkDate" id="remarkDate" onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Reference :</td>
+													<td class="oremark"><input type="text"
+														name="reference" autocomplete="off" onCopy="return false"
+														onDrag="return false" onDrop="return false"></td>
+												</tr>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</c:forEach>
+
+
+					<div class="chequebtndiv" align="center">
+						<input type="submit" name="submit" value="Save" class="save"
+							id="sav">
+						<!-- <button>Save and Home</button> -->
+						<input type="submit" name="submit" value="Save and Next"
+							class="save" id="sav1">
+						<button type="reset">Reset</button>
+						<button type="button">
+							<a href="/mainapp/${controller}/show">Back</a>
+						</button>
+					</div>
+
+</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+</body>
+</html>

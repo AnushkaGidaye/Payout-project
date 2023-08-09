@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -9,11 +10,16 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.FreelookService;
 import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.DiscrepancyModel;
+
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -73,7 +79,7 @@ public class FreelookController {
 		List<UserModel> loginuser = freelookService.loginusername(user, s);
 		int count = freelookService.freelookDiscrpancyCount(s);
 		List<FreelookModel> list = freelookService.freelookDiscrpancyCaseList(s);
-
+ 
 		m.addAttribute("list", list);
 		m.addAttribute("count", count);
 		m.addAttribute("userlist", userlist);
@@ -140,8 +146,28 @@ public class FreelookController {
 		s.setAttribute("currentdate", currentdate);
 
 
-		return "FreelookDataEntry";
+		return "DataEntry";
 	}
 	
+	
+
+	@PostMapping("/save")
+	public String save(@ModelAttribute DiscrepancyModel discrepancy,@RequestParam("policyNo") String policyNo, Model m, HttpSession s, RedirectAttributes attributes) {
+ 
+		
+		if(discrepancy.getDiscrepancyTag() == null) {
+			
+			String updateOneRupee = freelookRepo.updateOneRupee(policyNo);
+			
+		}
+		
+ 		boolean insertdiscr = freelookRepo.insertDiscrCases(discrepancy);
+ 			if(insertdiscr  == true) {
+ 					return "redirect:/freelook/freelookpage";
+ 				}
+				
+		return "redirect:/freelook/fetchData";
+ 
+	}
 
 }
