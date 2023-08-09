@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Cncbased.AssigneeAttachedChequeExport;
+import com.prodata.Payoutprocess.Cncbased.CallCloseChequeExport;
 import com.prodata.Payoutprocess.Cncbased.DeathCaseExportChequeExport;
 import com.prodata.Payoutprocess.Cncbased.HoldReasonChequeExport;
 import com.prodata.Payoutprocess.Companyinitiated.BulkCallCreation_Export;
@@ -56,7 +57,7 @@ public class ChequeReprocessingExport {
 
 				export = context.getBean(ReOneUploadCordy_Export.class);
 
-			} else if ("5k SCWF".equalsIgnoreCase(chequeddropdown)) {
+			} else if ("5k SCWF".equalsIgnoreCase(chequeddropdown)) {  // done 
 
 				export = context.getBean(SCWF5kChequeExport.class);
 
@@ -84,6 +85,9 @@ public class ChequeReprocessingExport {
 			}else if ("Assignee Attached".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(AssigneeAttachedChequeExport.class);
+			}else if ("Call close".equalsIgnoreCase(chequeddropdown)) { //Query Reamining
+
+				export = context.getBean(CallCloseChequeExport.class);
 			}
 			response = export.fileexport(startdate, enddate, s);
 

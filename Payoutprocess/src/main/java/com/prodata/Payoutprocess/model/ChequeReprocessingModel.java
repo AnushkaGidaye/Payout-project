@@ -7,6 +7,7 @@ public class ChequeReprocessingModel {
 	assigneeId,assigneeName,clientNumber,policyStatus,custFullName,status,
 	dateDeath, prn,origAmount,procind,paymentReason,paymentDate,ageing,status2,reason,ownershhip;
 
+    
 	public String getCallId() {
 		return callId;
 	}
@@ -347,6 +348,35 @@ public class ChequeReprocessingModel {
 		this.reason = reason;
 		this.ownershhip = ownershhip;
 		this.status=status;
+	}
+
+	
+	
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String days, String basePrn,
+			String status, String ageing, String reason, String ownershhip) {
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.days = days;
+		this.basePrn = basePrn;
+		this.status = status;
+		this.ageing = ageing;
+		this.reason = reason;
+		this.ownershhip = ownershhip;
+	}
+
+	
+	
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
+			String days) {
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.days = days;
 	}
 
 	public ChequeReprocessingModel() {

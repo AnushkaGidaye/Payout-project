@@ -46,7 +46,7 @@
 				<h2 class="notsuccessmsg">${notvalidationMessage }</h2>
 
 				<form action="../UploadChequeFile/uploadFile" name="excel"
-					enctype="multipart/form-data">
+				  enctype="multipart/form-data">
 					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
 						class="selectpicker show-menu-arrow">
 						<option>--------select--------</option>
@@ -82,6 +82,7 @@
 							<option>Death Case</option>
 							<option>Assignee Attached</option>
 							<option>Hold Release</option>
+							<option>Call Close</option>
 							
 							
 							

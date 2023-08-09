@@ -91,16 +91,18 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_scwf]");
-		String sql = "insert into [payout].[dbo].[tbl_scwf]([Status],[Run_Date],[Start_Time],[End_Time],[Messages],[Message_Data],[Contract],[Trn_No],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo,(SELECT CAST( GETDATE() AS Date )),('"
-				+ username + "'))";
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_scwf]");
+		String sql = "insert into [payout].[dbo].[tbl_scwf]([Status],[Run_Date],[Start_Time],[End_Time],[Messages],[Message_Data],[Contract],[trnvalue1],[trn_no1],[amt1],[trnvalue2],[trn_no2],[amt2],[trnvalue3],[trn_no3],[amt3],[trnvalue4],[trn_no4],[amt4],[trnvalue5],[trn_no5],[amt5],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo1,:trnNum1, :trnAmt1,:trnNo2,:trnNum2,:trnAmt2,:trnNo3,:trnNum3,:trnAmt3,:trnNo4,:trnNum4,:trnAmt4,:trnNo5,:trnNum5,:trnAmt5,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		return Bouplrepo.insertscwf(sql, paramList);
 	}
+	
 
-	@Override
 	public void insertscwf(String status, String runDate, String startTime, String endTime, String messages,
-			String messageData, String contract, String trnNo, List<MapSqlParameterSource> paramList) {
-		MapSqlParameterSource param = new MapSqlParameterSource();
+			String messageData, String contract, String trnNo1, String trnNum1, String trnAmt1, String trnNo2,
+			String trnNum2, String trnAmt2, String trnNo3, String trnNum3, String trnAmt3, String trnNo4,
+			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5,
+			List<MapSqlParameterSource> paramList) {
+        MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("status", status);
 		param.addValue("runDate", runDate);
 		param.addValue("startTime", startTime);
@@ -108,8 +110,22 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("messages", messages);
 		param.addValue("messageData", messageData);
 		param.addValue("contract", contract);
-		param.addValue("trnNo", trnNo);
-		paramList.add(param);
+		param.addValue("trnNo1", trnNo1);
+	    param.addValue("trnNum1", trnNum1);
+	    param.addValue("trnAmt1", trnAmt1);
+		param.addValue("trnNo2", trnNo2);
+		param.addValue("trnNum2", trnNum2);
+		param.addValue("trnAmt2", trnAmt2);
+		param.addValue("trnNo3", trnNo3);
+        param.addValue("trnNum3", trnNum3);
+		param.addValue("trnAmt3", trnAmt3);
+		param.addValue("trnNo4", trnNo4);
+        param.addValue("trnNum4", trnNum4);
+		param.addValue("trnAmt4", trnAmt4);
+		param.addValue("trnNo5", trnNo5);
+        param.addValue("trnNum5", trnNum5);
+		param.addValue("trnAmt5", trnAmt5);
+        paramList.add(param);
 	}
 
 	// ================================================================================================================================================================================================
@@ -175,8 +191,8 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery_one]");
-		String sql = " insert into [payout].[dbo].[tbl_MwpaQuery_one]([Contract],[ProductCode],[Statcode],[CustIndicator],[DeathDate],[Srcebus],[upl_date],[upl_name]) values (:contract,:productCode,:statCode,:custIndicator,:deathDate,:srcebus,(SELECT CAST( GETDATE() AS Date )),('"
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery2]");
+		String sql = " insert into [payout].[dbo].[tbl_MwpaQuery2]([Contract],[ProductCode],[Statcode],[CustIndicator],[DeathDate],[Srcebus],[upl_date],[upl_name]) values (:contract,:productCode,:statCode,:custIndicator,:deathDate,:srcebus,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaquery(sql, paramList2);
 	}
@@ -198,27 +214,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 	//-----------------------------------------------------------------------------------------------------------------------------------------
 	
 	@Override
-	public String insertmwpaReport4query(List<MapSqlParameterSource> paramList3, HttpSession s) {
-
-		UserModel user = (UserModel) s.getAttribute("user");
-		String username = user.getEmpid();
-
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport4]");
-		String sql = " insert into [payout].[dbo].[tbl_MWPAReport4]( [ClientNumber],[CustFullName],[upl_date],[upl_name]) values (:clientNumber,:custFullName,(SELECT CAST( GETDATE() AS Date )),('"
-				+ username + "'))";
-		return Bouplrepo.insertmwpaReport4query(sql, paramList3);
-	}
-
-	@Override
-	public void insertmwpaReport4query(String clientNumber, String custFullName, List<MapSqlParameterSource> paramList3) {
-		MapSqlParameterSource param = new MapSqlParameterSource();
-		param.addValue("clientNumber", clientNumber);
-		param.addValue("custFullName", custFullName);
-		paramList3.add(param);
-	}
-//-----------------------------------------------------------------------------------------------------------------------------------------
-	@Override
-	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList4, HttpSession s) {
+	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList3, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
@@ -226,16 +222,36 @@ public class BoUploadServiceImpl implements BoUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport5]");
 		String sql = " insert into [payout].[dbo].[tbl_MWPAReport5]([Chdrnum],[Role],[Clntnum],[upl_date],[upl_name]) values (:chdrnum,:role,:clntnum,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		return Bouplrepo.insertmwpaReport5query(sql, paramList4);
+		return Bouplrepo.insertmwpaReport5query(sql, paramList3);
 	}
 
 	@Override
-	public void insertmwpaReport5query(String chdrnum, String role, String clntnum, List<MapSqlParameterSource> paramList4) {
+	public void insertmwpaReport5query(String chdrnum, String role,String clntnum,List<MapSqlParameterSource> paramList3) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("chdrnum", chdrnum);
 		param.addValue("role", role);
 		param.addValue("clntnum", clntnum);
-		paramList4.add(param);
+		paramList3.add(param);
+	}
+//-----------------------------------------------------------------------------------------------------------------------------------------
+	@Override
+	public String insertmwpaReport6query(List<MapSqlParameterSource> paramList4, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport6]");
+		String sql = " insert into [payout].[dbo].[tbl_MWPAReport6]([ClientNumber],[CustFullName],[upl_date],[upl_name]) values (:clientNumber,:custFullName,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		return Bouplrepo.insertmwpaReport6query(sql, paramList4);
+	}
+
+	@Override
+	public void insertmwpaReport6query(String clientNumber, String custFullName, List<MapSqlParameterSource> paramList4) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("clientNumber", clientNumber);
+		param.addValue("custFullName", custFullName);
+	    paramList4.add(param);
 	}
 
 	// ================================================================================================================================================================================================
@@ -645,6 +661,7 @@ public class BoUploadServiceImpl implements BoUploadService {
        paramList.add(param);
 	}
 
+	
 	// ================================================================================================================================================================================================
 	
 }

@@ -45,8 +45,7 @@ public class MWPAQueryUpload implements UploadProcessor {
 
 				for (int rowIndx = 1; rowIndx < report1Sheet.getPhysicalNumberOfRows(); rowIndx++) {
 					XSSFRow row = report1Sheet.getRow(rowIndx);
-					String col1 = row.getCell(0).getStringCellValue().equals(null) ? ""
-							: row.getCell(0).getStringCellValue();
+					String col1 = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 
 					Bouplservice.insertmwpaqueryOne(col1, paramList1);
 				}
@@ -70,17 +69,17 @@ public class MWPAQueryUpload implements UploadProcessor {
 
 				for (int rowIndex = 1; rowIndex < report2Sheet.getPhysicalNumberOfRows(); rowIndex++) {
 					XSSFRow row = report2Sheet.getRow(rowIndex);
-					String contract = row.getCell(0).getStringCellValue().equals(null) ? ""
+					String contract = row.getCell(0) == null ? ""
 							: row.getCell(0).getStringCellValue();
-					String productCode = row.getCell(1).getStringCellValue().equals(null) ? ""
+					String productCode = row.getCell(1)==null ? ""
 							: row.getCell(1).getStringCellValue();
-					String statCode = row.getCell(2).getStringCellValue().equals(null) ? ""
+					String statCode = row.getCell(2)==null ? ""
 							: row.getCell(2).getStringCellValue();
-					String custIndicator = row.getCell(3).getStringCellValue().equals(null) ? ""
+					String custIndicator = row.getCell(3) == null ? ""
 							: row.getCell(3).getStringCellValue();
-					String deathDate = row.getCell(4).getStringCellValue().equals(null) ? ""
+					String deathDate = row.getCell(4) == null ? ""
 							: row.getCell(4).getStringCellValue();
-					String srcebus = row.getCell(5).getStringCellValue().equals(null) ? ""
+					String srcebus = row.getCell(5) == null ? ""
 							: row.getCell(5).getStringCellValue();
 
 					Bouplservice.insertmwpaquery(contract, productCode, statCode, custIndicator, deathDate, srcebus,
@@ -91,9 +90,7 @@ public class MWPAQueryUpload implements UploadProcessor {
 			}
 
 			// Access Report 3 sheet
-			XSSFSheet report3Sheet = workbook.getSheet("Report 4"); // Replace "Report 3" with the actual name of your
-																	// sheet
-
+			XSSFSheet report3Sheet = workbook.getSheet("Report 5"); 
 			if (report3Sheet != null) {
 				List<String> excelColumns3 = new ArrayList<String>();
 				XSSFRow headerRow3 = report3Sheet.getRow(0);
@@ -107,22 +104,22 @@ public class MWPAQueryUpload implements UploadProcessor {
 				for (int rowIndex = 1; rowIndex < report3Sheet.getPhysicalNumberOfRows(); rowIndex++) {
 					XSSFRow row = report3Sheet.getRow(rowIndex);
 					// Extract data from cells of Report 3 sheet
-					String clientNumber = row.getCell(0).getStringCellValue().equals(null) ? ""
+					String chdrnum = row.getCell(0) == null ? ""
 							: row.getCell(0).getStringCellValue();
-					String custFullName = row.getCell(1).getStringCellValue().equals(null) ? ""
+					String role = row.getCell(1) == null ? ""
 							: row.getCell(1).getStringCellValue();
+					String clntnum = row.getCell(2) ==null ? ""
+							: row.getCell(2).getStringCellValue();
 
-					// Call the insert method for Report 3 sheet
-					Bouplservice.insertmwpaReport4query(clientNumber, custFullName, paramList3);
+					Bouplservice.insertmwpaReport5query(chdrnum, role, clntnum,paramList3);
 				}
 
-				// Call the insert method for Report 3 sheet
-				Bouplservice.insertmwpaReport4query(paramList3, s);
+				Bouplservice.insertmwpaReport5query(paramList3, s);
 			}
 
 			// Access Report 4 sheet
 
-			XSSFSheet report4Sheet = workbook.getSheet("Report 4"); // Replace "Report 4" with the actual name of your
+			XSSFSheet report4Sheet = workbook.getSheet("Report 6"); // Replace "Report 4" with the actual name of your
 																	// sheet
 
 			if (report4Sheet != null) {
@@ -138,17 +135,15 @@ public class MWPAQueryUpload implements UploadProcessor {
 				for (int rowIndex = 1; rowIndex < report4Sheet.getPhysicalNumberOfRows(); rowIndex++) {
 					XSSFRow row = report4Sheet.getRow(rowIndex);
 
-					String chdrnum = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-					String role = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
-					String clntnum = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
-					// ... add more columns as needed
+					String clientNumber = row.getCell(0) == null ? "":row.getCell(0).getStringCellValue(); 
+					String custFullName = row.getCell(1) == null ? "":row.getCell(1).getStringCellValue();
 
 					// Call the insert method for Report 4 sheet
-					Bouplservice.insertmwpaReport5query(chdrnum, role, clntnum, paramList4);
+					Bouplservice.insertmwpaReport6query(clientNumber, custFullName,paramList4);
 				}
 
 				// Call the insert method for Report 4 sheet
-				Bouplservice.insertmwpaReport5query(paramList4, s);
+				Bouplservice.insertmwpaReport6query(paramList4, s);
 			}
 
 		} catch (Exception e) {

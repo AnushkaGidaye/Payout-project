@@ -274,8 +274,27 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	@Override
 	public List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate) {
-		// TODO Auto-generated method stub
-		return null;
+
+
+//		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  CONVERT (date ,upl_date,105) between '"+ startdate + "' and '" + enddate + "'";
+
+		final String query = "select callid, policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation]  where Amount>5000 and currentdate between '"+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" "+query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6));
+					
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	
 	}
 
 	@Override
@@ -312,6 +331,24 @@ public class ChequeRepoImpl implements ChequeRepo {
 				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
 				while (rs.next()) {
 					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2), rs.getString(3),rs.getString(4), rs.getString(5),rs.getString(6),rs.getString(7));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});	}
+
+	@Override
+	public List<ChequeReprocessingModel> callClosefile(String startdate, String enddate) {
+		final String query = "select callid,policyno,callsource,days,ageing,Ownershhip,status,Reason,prn from [payout].[dbo].[cheque_reprocessing_revalidation] where currentdate between '"+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" "+query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2), rs.getString(3),rs.getString(4), rs.getString(5),rs.getString(6),rs.getString(7)
+							,rs.getString(8),rs.getString(9));
 					studentList.add(student);
 				}
 				return studentList;
