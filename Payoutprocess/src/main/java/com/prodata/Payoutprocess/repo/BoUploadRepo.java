@@ -23,9 +23,9 @@ public interface BoUploadRepo {
 
 	public String insertmwpaquery(String query, List<MapSqlParameterSource> params);
 	
-	public String insertmwpaReport4query(String query, List<MapSqlParameterSource> params);
-
 	public String insertmwpaReport5query(String query, List<MapSqlParameterSource> params);
+
+	public String insertmwpaReport6query(String query, List<MapSqlParameterSource> params);
 
 
 	public String insertsparcdetails(String query, List<MapSqlParameterSource> params);

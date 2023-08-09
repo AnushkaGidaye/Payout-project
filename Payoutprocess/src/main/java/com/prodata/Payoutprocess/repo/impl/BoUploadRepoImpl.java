@@ -101,13 +101,13 @@ public class BoUploadRepoImpl implements BoUploadRepo {
 	}
 
 	@Override
-	public String insertmwpaReport4query(String query, List<MapSqlParameterSource> params) {
+	public String insertmwpaReport5query(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return null;
 	}
 
 	@Override
-	public String insertmwpaReport5query(String query, List<MapSqlParameterSource> params) {
+	public String insertmwpaReport6query(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return null;
 	}

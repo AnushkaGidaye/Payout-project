@@ -29,8 +29,9 @@ public interface BoUploadService {
 
 	public String insertscwf(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertscwf(String status, String runDate, String startTime, String endTime, String messages,String messageData, String contract,String trnNo,
-			List<MapSqlParameterSource> paramList);
+	public void insertscwf(String status, String runDate, String startTime, String endTime, String messages,String messageData, String contract,
+			 String trnNo1,String trnNum1, String trnAmt1 ,String trnNo2,String trnNum2,String trnAmt2, String trnNo3,String trnNum3,String trnAmt3,
+			 String trnNo4,String trnNum4,String trnAmt4, String trnNo5,String trnNum5,String trnAmt5,List<MapSqlParameterSource> paramList);
 
 	// ========================================================================================================================
 
@@ -52,14 +53,14 @@ public interface BoUploadService {
      List<MapSqlParameterSource> list);
 
 	
-	public String insertmwpaReport4query(List<MapSqlParameterSource> paramList3, HttpSession s);
-	public void insertmwpaReport4query(String clientNumber,String custFullName,
+	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList3, HttpSession s);
+	public void insertmwpaReport5query(String chdrnum, String role,String clntnum,
      List<MapSqlParameterSource> list);
 
 	
     
-	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList4, HttpSession s);
-	public void insertmwpaReport5query(String chdrnum,String role,String clntnum,
+	public String insertmwpaReport6query(List<MapSqlParameterSource> paramList4, HttpSession s);
+	public void insertmwpaReport6query(String clientNumber,String custFullName,
      List<MapSqlParameterSource> list);
     
 	// ========================================================================================================================
