@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.sql.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -96,7 +97,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
 			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
 			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-			String receiptNumber, String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
+			String receiptNumber, String panCard, String ckycNumber, String dateTime,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
         param.addValue("applicationNumber", applicationNumber);
@@ -117,8 +118,6 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		param.addValue("panCard", panCard);
 		param.addValue("ckycNumber", ckycNumber);
 		param.addValue("dateTime", dateTime);
-		param.addValue("upl_date", upl_date);
-		param.addValue("uname", uname);
 
 		paramList.add(param);
 
@@ -431,15 +430,23 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 
 	}
 
-	@Override
-	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
-			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
-			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-			String receiptNumber, String panCard, String ckycNumber, String dateTime,
-			List<MapSqlParameterSource> list) {
+	 
+
+//	@Override
+//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+//			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+//			List<MapSqlParameterSource> list) {
 		// TODO Auto-generated method stub
 		
-	}
+//	}
+	
+//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+//			String receiptNumber, String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
+//			List<MapSqlParameterSource> paramList) {
 
 	 
 

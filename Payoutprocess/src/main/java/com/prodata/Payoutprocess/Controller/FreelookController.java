@@ -126,7 +126,7 @@ public class FreelookController {
 	
 	
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
-	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+	public String fetchData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
 		System.out.println("policy " + policyNo);
@@ -152,22 +152,26 @@ public class FreelookController {
 	
 
 	@PostMapping("/save")
-	public String save(@ModelAttribute DiscrepancyModel discrepancy,@RequestParam("policyNo") String policyNo, Model m, HttpSession s, RedirectAttributes attributes) {
+	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute FreelookModel freelook, @RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
  
-		
+ 		
 		if(discrepancy.getDiscrepancyTag() == null) {
 			
-			String updateOneRupee = freelookRepo.updateOneRupee(policyNo);
+			String updateOneRupee = freelookRepo.updateOneRupee(policyno);
+ 			return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
+			}
+					
 			
-		}
+ 		else {
 		
  		boolean insertdiscr = freelookRepo.insertDiscrCases(discrepancy);
- 			if(insertdiscr  == true) {
- 					return "redirect:/freelook/freelookpage";
- 				}
+ 			/*if(insertdiscr  == true) {*/
+ 					return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
+					/* } */
 				
-		return "redirect:/freelook/fetchData";
- 
+	//	return "redirect:/freelook/fetchData?policyno="+policyno+"&callid="+callID;
+		}
+  
 	}
 
 }

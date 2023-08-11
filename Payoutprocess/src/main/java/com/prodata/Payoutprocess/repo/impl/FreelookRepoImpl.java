@@ -70,7 +70,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public int freelookCount(HttpSession s) {
-	    String sql = "select count(*) FROM [payout].[dbo].[tbl_freelook] WHERE (callsource NOT IN ('legal') or callsource is null) and ContractPolicy_status not in('FL','CFi') and PAY_TYPE in('3','7','6','B','C') and callid is Not NULL";
+	    String sql = "select count(*) FROM [payout].[dbo].[tbl_freelook] WHERE (callsource NOT IN ('legal') or callsource is null) and ContractPolicy_status in('FL','CFi') and PAY_TYPE in('3','7','6','B','C') and callid is Not NULL";
 
 	    int count = jdbctemplate.queryForObject(sql, Integer.class);
 	    return count;
@@ -92,8 +92,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		return count;
 	}
 	
-	
-	
+ 	
 	
 	//=====================================================================
 
@@ -143,10 +142,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 			return freelook;
 		}
 	}
-	 	
-	
-	
-	
+ 	
 	
 
 	@Override
@@ -167,10 +163,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	}
 
-	
-	
-	
-	
+ 	
 	@Override
 	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
 		List<FreelookModel> p = jdbctemplate.query(
@@ -215,6 +208,17 @@ public class FreelookRepoImpl implements FreelookRepo {
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setApplicationno(rs.getString("applicationno"));
 			freelook.setCustomerFullName(rs.getString("customer fullname"));
+			freelook.setCustid(rs.getString("custid"));
+			freelook.setRecvddatedateformat(rs.getString("recvddatedateformat"));
+			freelook.setHoldcallid(rs.getString("holdcallid"));
+			freelook.setHoldDate(rs.getString("holdDate"));
+			freelook.setHoldsubtype(rs.getString("holdsubtype"));
+			freelook.setHoldowner(rs.getString("holdowner"));
+
+			
+			
+
+
 //			assignment.setMailredate(rs.getString("mailrecdate"));
 //			assignment.setAssignby(rs.getString("assignedby"));
 //			assignment.setClientid(rs.getString("clientid"));
@@ -244,13 +248,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	
 //==============================================================================
 	
-	
-	
-	
-	
-	
-	
-
+ 
 	@Override
 	public List<String> fetchdiscripancytag() {
 
@@ -271,7 +269,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 			System.out.println(discrepancy.getDiscrepancyTag()+"Disc Reason");
 		jdbctemplate.update(
-				"insert into [payout].[dbo].[tbl_discrepancyCases]([PolicyNo],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)"
+				"insert into [payout].[dbo].[tbl_discrepancyCases]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)"
 				,discrepancy.getPolicyNO(), discrepancy.getCustomerName(), discrepancy.getClientID(), discrepancy.getDiscrepancyTag()
 				
 				);
@@ -279,9 +277,9 @@ public class FreelookRepoImpl implements FreelookRepo {
  	}
 	
 	@Override
-	public String updateOneRupee(String policyNo) {
+	public String updateOneRupee(String policyno) {
 
-		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set OneRupeeFlag='Y' where policyno=?");
+		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set OneRupeeFlag='Y' where policyno=?",policyno);
 		
 		return null;
 	}
