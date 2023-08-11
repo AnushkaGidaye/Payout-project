@@ -88,7 +88,12 @@ public class ChequeReprocessingExport {
 			}else if ("Call close".equalsIgnoreCase(chequeddropdown)) { //Query Reamining
 
 				export = context.getBean(CallCloseChequeExport.class);
+			}else if ("Recon Team".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(ReconTeamChequeExport.class);
 			}
+
+		
 			response = export.fileexport(startdate, enddate, s);
 
 		} catch (Exception e) {

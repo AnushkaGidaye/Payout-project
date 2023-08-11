@@ -47,7 +47,9 @@ public interface ChequeRepo {
 
 	List<ChequeReprocessingModel>  holdReleasefile(String startdate, String enddate);
 
-	
 	List<ChequeReprocessingModel>  callClosefile(String startdate, String enddate);
+
+	
+	List<ChequeReprocessingModel>  reconTeamfile(String startdate, String enddate);
 
 }

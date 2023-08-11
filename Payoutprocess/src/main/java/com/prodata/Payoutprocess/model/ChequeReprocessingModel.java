@@ -5,9 +5,13 @@ public class ChequeReprocessingModel {
 //	String  callId,policyNo,callSource,location1,state,days;
 	String callId, policyNo, callSource, location1, state, days, callLogDate, reinstReqstDate, transactionNo, unclaimedAmt, owner, basAmount, incAmount, basePrn, incPrn, remarks,
 	assigneeId,assigneeName,clientNumber,policyStatus,custFullName,status,
-	dateDeath, prn,origAmount,procind,paymentReason,paymentDate,ageing,status2,reason,ownershhip;
-
-    
+	dateDeath, prn,origAmount,procind,paymentReason,paymentDate,ageing,status2,reason,ownershhip,currentDate,paymentRequestNo,chequeDate,chequeNo,amt,reconStatus;
+   
+	
+	
+	
+	
+	
 	public String getCallId() {
 		return callId;
 	}
@@ -264,6 +268,56 @@ public class ChequeReprocessingModel {
 		this.ownershhip = ownershhip;
 	}
 
+	public String getCurrentDate() {
+		return currentDate;
+	}
+
+	public void setCurrentDate(String currentDate) {
+		this.currentDate = currentDate;
+	}
+
+	public String getPaymentRequestNo() {
+		return paymentRequestNo;
+	}
+
+	public void setPaymentRequestNo(String paymentRequestNo) {
+		this.paymentRequestNo = paymentRequestNo;
+	}
+
+	public String getChequeDate() {
+		return chequeDate;
+	}
+
+	public void setChequeDate(String chequeDate) {
+		this.chequeDate = chequeDate;
+	}
+
+	public String getChequeNo() {
+		return chequeNo;
+	}
+
+	public void setChequeNo(String chequeNo) {
+		this.chequeNo = chequeNo;
+	}
+
+	public String getAmt() {
+		return amt;
+	}
+
+	public void setAmt(String amt) {
+		this.amt = amt;
+	}
+
+	public String getReconStatus() {
+		return reconStatus;
+	}
+
+	public void setReconStatus(String reconStatus) {
+		this.reconStatus = reconStatus;
+	}
+
+	
+
 	@Override
 	public String toString() {
 		return "ChequeReprocessingModel [callId=" + callId + ", policyNo=" + policyNo + ", callSource=" + callSource
@@ -275,15 +329,19 @@ public class ChequeReprocessingModel {
 				+ ", custFullName=" + custFullName + ", status=" + status + ", dateDeath=" + dateDeath + ", prn=" + prn
 				+ ", origAmount=" + origAmount + ", procind=" + procind + ", paymentReason=" + paymentReason
 				+ ", paymentDate=" + paymentDate + ", ageing=" + ageing + ", status2=" + status2 + ", reason=" + reason
-				+ ", ownershhip=" + ownershhip + "]";
+				+ ", ownershhip=" + ownershhip + ", currentDate=" + currentDate + ", paymentRequestNo="
+				+ paymentRequestNo + ", chequeDate=" + chequeDate + ", chequeNo=" + chequeNo + ", amt=" + amt
+				+ ", reconStatus=" + reconStatus + "]";
 	}
 
+	
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
 			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
 			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
 			String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
-			String paymentDate, String ageing, String status2, String reason, String ownershhip) {
+			String paymentDate, String ageing, String status2, String reason, String ownershhip, String currentDate,
+			String paymentRequestNo, String chequeDate, String chequeNo, String amt, String reconStatus) {
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -317,8 +375,13 @@ public class ChequeReprocessingModel {
 		this.status2 = status2;
 		this.reason = reason;
 		this.ownershhip = ownershhip;
+		this.currentDate = currentDate;
+		this.paymentRequestNo = paymentRequestNo;
+		this.chequeDate = chequeDate;
+		this.chequeNo = chequeNo;
+		this.amt = amt;
+		this.reconStatus = reconStatus;
 	}
-
 
 	public ChequeReprocessingModel(String policyNo, String clientNumber, String custFullName, String dateDeath) {
 		super();
@@ -383,6 +446,21 @@ public class ChequeReprocessingModel {
 		super();
 		// TODO Auto-generated constructor stub
 	}
+
+	public void ChequeReprocessingModel1(String callId, String clientNumber, String custFullName, String prn,
+			String currentDate, String chequeDate, String chequeNo, String amt, String reconStatus) {
+	
+		this.callId = callId;
+		this.clientNumber = clientNumber;
+		this.custFullName = custFullName;
+		this.prn = prn;
+		this.currentDate = currentDate;
+		this.chequeDate = chequeDate;
+		this.chequeNo = chequeNo;
+		this.amt = amt;
+		this.reconStatus = reconStatus;
+	}
+	
 	
 	
 }

@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Cncbased;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -61,7 +62,7 @@ public class ThirdPartyPaymentDataUpload implements UploadProcessor {
 				String panCard = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
 				String ckycNumber = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
 				String dateTime = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
-
+		
 				freelookUploadService.insertthirdpartypayment(applicationNumber, contractNumber, thirdPartyName,
 						genders, birthdate, nation, addressLine1, addressLine2, addressLine3, pinCode, cityName, state,
 						resCountry, pep, receiptNumber, panCard, ckycNumber, dateTime, paramList);
