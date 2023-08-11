@@ -1,16 +1,48 @@
 package com.prodata.Payoutprocess.model;
 
 public class FreelookModel {
-	
+
 	String callid, recvddatedateformat, calltype, subtype, callcategory, policyno, owner, callsource, location1, state,
-	calldesc, custid, applicationno, callstatus, tatdate, expectedclosuredatetime, todaydate, committat, days,
-	ageing, escage, tatstatus, recvdby, callsourceref, prodcode, nri, recvdtime, callalerts, modeofdispatch,
-	expresspayout, agentid, advisorname, affinitynonaffinity,srno,Contract_No,contractClient_Number,ContractPolicy_status,ContractSuspence_amount,ContractCust_indicator,ContractDate_of_death,ContractStat_Code, CustomerFullName;
+			calldesc, custid, applicationno, callstatus, tatdate, expectedclosuredatetime, todaydate, committat, days,
+			ageing, escage, tatstatus, recvdby, callsourceref, prodcode, nri, recvdtime, callalerts, modeofdispatch,
+			expresspayout, agentid, advisorname, affinitynonaffinity, srno, Contract_No, contractClient_Number,
+			ContractPolicy_status, ContractSuspence_amount, ContractCust_indicator, ContractDate_of_death,
+			ContractStat_Code, CustomerFullName,holdcallid,holdDate,holdsubtype,holdowner;
+	
 	
 
-	
-	
- 
+	public String getHoldcallid() {
+		return holdcallid;
+	}
+
+	public void setHoldcallid(String holdcallid) {
+		this.holdcallid = holdcallid;
+	}
+
+	public String getHoldDate() {
+		return holdDate;
+	}
+
+	public void setHoldDate(String holdDate) {
+		this.holdDate = holdDate;
+	}
+
+	public String getHoldsubtype() {
+		return holdsubtype;
+	}
+
+	public void setHoldsubtype(String holdsubtype) {
+		this.holdsubtype = holdsubtype;
+	}
+
+	public String getHoldowner() {
+		return holdowner;
+	}
+
+	public void setHoldowner(String holdowner) {
+		this.holdowner = holdowner;
+	}
+
 	public String getCustomerFullName() {
 		return CustomerFullName;
 	}
@@ -348,11 +380,10 @@ public class FreelookModel {
 	}
 
 	 
-
-	 
-
-	 
-	 
+	
+	
+	
+	
 	@Override
 	public String toString() {
 		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -369,10 +400,14 @@ public class FreelookModel {
 				+ contractClient_Number + ", ContractPolicy_status=" + ContractPolicy_status
 				+ ", ContractSuspence_amount=" + ContractSuspence_amount + ", ContractCust_indicator="
 				+ ContractCust_indicator + ", ContractDate_of_death=" + ContractDate_of_death + ", ContractStat_Code="
-				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + "]";
+				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + ", holdcallid=" + holdcallid
+				+ ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner + "]";
 	}
+	
 
 	 
+	
+	
 
 	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
@@ -383,7 +418,7 @@ public class FreelookModel {
 			String advisorname, String affinitynonaffinity, String srno, String contract_No,
 			String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
 			String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
-			String customerFullName) {
+			String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -427,13 +462,16 @@ public class FreelookModel {
 		ContractDate_of_death = contractDate_of_death;
 		ContractStat_Code = contractStat_Code;
 		CustomerFullName = customerFullName;
+		this.holdcallid = holdcallid;
+		this.holdDate = holdDate;
+		this.holdsubtype = holdsubtype;
+		this.holdowner = holdowner;
 	}
+	
+	
 
 	public FreelookModel() {
-		 
+
 	}
 
-
-	
-	
 }

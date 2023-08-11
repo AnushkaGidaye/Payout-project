@@ -45,6 +45,6 @@ public interface FreelookRepo {
 	List<DiscrepancyModel> DiscrepancyList(HttpSession s);
 
  
-	String updateOneRupee(String policyNo);
+	String updateOneRupee(String policyno);
 
 }

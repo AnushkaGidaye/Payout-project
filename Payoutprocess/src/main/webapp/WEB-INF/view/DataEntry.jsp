@@ -11,10 +11,9 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>DataEntry</title>
-
-
-
-
+ 
+ 	
+	
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 
@@ -42,14 +41,35 @@
 <spring:url value="../js/cheque.js" var="chequejs" />
 <script src="${ chequejs }"></script>
 
+<spring:url value="../js/DE.js" var="dejs" />
+<script src="${ dejs }"></script>
+
+
 
 
 <link rel="stylesheet" href="../css/DE.css">
-<script>
+<!-- <script>
 	
+	
+function myFunction() {
+	  var x = document.getElementById("show");
+	  if (x.style.display === "none") {
+	    x.style.display = "block";
+	  } else {
+	    x.style.display = "none";
+	  }
+	}
 
-</script>
 
+</script> -->
+
+
+<style type="text/css">
+	#hideshow{
+	float: right;
+	}
+
+</style>
 
 
 </head>
@@ -81,7 +101,7 @@
 						</table>
 					</div>
 
-
+ 																<!-- CNC File FIelds -->
 
 
 					<c:forEach var="policylist" items="${ policylist }">
@@ -89,36 +109,44 @@
 						<div class="panel-group nidiv2">
 							<div class="panel panel-primary">
 								<div class="panel-heading" align="center"
-									style="color: white; background-color: #337ab7; padding: 13px;">Data
-									Entry</div>
-								<div class="panel-body">
+									style="color: white; background-color: #337ab7; padding: 13px;">CNC<button id="hideshow" type="button" class="btn btn-info btn-sm" onclick="myFunctioncnc()">show & hide</button> </div>
+								<div class="panel-body"   id="showcnc" >
+								
+								<div class="hideshow">
 									<div class="row readonlydata">
+									
 										<div class="col-sm-6 col-md-6 p-5">
 											<table class="cncd">
-												<tr>
-													<td>Customer Name :</td>
-													<td><input type="text" style="width: 308px"
-														name="CustomerName" readonly tabindex=-1 value="${policylist.getCustomerFullName() }"
-														onCopy="return false" onPaste="return false"></td>
-												</tr>
-												<tr>
+											<tr>
 													<!-- clientId in cheque reprocessing UI===custid in CNC file -->
-													<td>Client Id :</td>
-													<td><input type="text" name="ClientID" readonly
+													<td>Call Id :</td>
+													<td><input type="text" name="callid" readonly
 														tabindex=-1 value="${policylist.getCallid() }"
 														onCopy="return false" onDrag="return false"
 														onDrop="return false" onPaste="return false"></td>
 												</tr>
-												<tr>
+												
+												
+													<tr>
 													<td>Policy No :</td>
-													<td><input type="text" name="PolicyNO" id="rpolicyno"
+													<td><input type="text" name="policyno" id="rpolicyno"
 														onDrag="return false" onDrop="return false" readonly
 														tabindex=-1 value="${policylist.getPolicyno()}"></td>
 												</tr>
+												
 												<tr>
 													<td>Cross Ref. Policy :</td>
 													<td><input type="text" name="crossRefPolicy" readonly
 														tabindex=-1 value="" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												
+												<tr>
+													<!-- clientId in cheque reprocessing UI===custid in CNC file -->
+													<td>Client Id :</td>
+													<td><input type="text" name="callid" readonly
+														tabindex=-1 value="${policylist.getCustid() }"
+														onCopy="return false" onDrag="return false"
 														onDrop="return false" onPaste="return false"></td>
 												</tr>
 												<tr>
@@ -128,60 +156,83 @@
 														tabindex=-1 onDrag="return false" onDrop="return false"
 														onPaste="return false"></td>
 												</tr>
+												
 												<tr>
-													<td>Date :</td>
-													<td><input type="text" name="date" readonly
-														tabindex=-1 value="" onCopy="return false"
-														onDrag="return false" onDrop="return false"
+													<td>Call Received Date. :</td>
+													<td><input type="text" name="recvddatedateformat"
+														value="${policylist.getRecvddatedateformat() }" readonly
+														tabindex=-1 onDrag="return false" onDrop="return false"
 														onPaste="return false"></td>
 												</tr>
+												
+											 
 											</table>
 										</div>
-										<div class="col-sm-6 col-md-6 p-5 ">
+										<div class="col-sm-6 col-md-6 p-5 "  >
 											<table class="cncd">
+											 
+											<tr>
+													<td>Customer Name :</td>
+													<td><input type="text" style="width: 308px"
+														name="CustomerName" readonly tabindex=-1 value="${policylist.getCustomerFullName() }"
+														onCopy="return false" onPaste="return false"></td>
+												</tr>
+												
+												 
 												<tr>
-													<td>GMID :</td>
-													<td><input type="text" name="gmId" readonly
+													<td>Hold Reason :</td>
+													<td><input type="text" name="holdreason" readonly
 														tabindex=-1 value=" " onCopy="return false"
 														onDrag="return false" onDrop="return false"
 														onPaste="return false"></td>
 												</tr>
 
 												<tr>
-													<td>PRN No :</td>
-													<td><input type="text" name="prnNo" readonly
+													<td>Hold Call Id :</td>
+													<td><input type="text" name="holdcallid" readonly
 														tabindex=-1 onCopy="return false" onDrag="return false"
 														onCopy="return false" onDrop="return false"
 														onPaste="return false"></td>
 												</tr>
 												<tr>
-													<td>Payment mode :</td>
-													<td><input type="text" readonly tabindex=-1
+													<td>Owner :</td>
+													<td><input type="text" name="holdowner" readonly tabindex=-1
 														onCopy="return false" onDrag="return false"
 														onDrop="return false" onPaste="return false"></td>
 												</tr>
 												<tr>
-													<td>Payment reason :</td>
-													<td><input type="text" name="paymentReason" readonly
-														tabindex=-1 onCopy="return false" onDrag="return false"
-														onDrop="return false" onPaste="return false"></td>
+													<td>Hold :</td>
+													<td><select name="hold" id="nrenroind">
+															<option value="select">---Select---</option>
+															<option value="NRE">Yes</option>
+															<option value="NRO">NO</option>
+
+													</select></td>
 												</tr>
 												<tr>
-													<td>Bank name :</td>
-													<td><input type="text" name="bankName1" value=" "
+													<td>Subtype :</td>
+													<td><input type="text" name="holdsubtype" value=" "
 														readonly tabindex=-1 onCopy="return false"
 														onDrag="return false" onDrop="return false"
 														onPaste="return false"></td>
 												</tr>
 												<tr>
-													<td>Bank code :</td>
-													<td><input type="text" name="bankCode" readonly
+													<td>Call Source :</td>
+													<td><input type="text" name="callsource" readonly
 														tabindex=-1 onCopy="return false" onDrag="return false"
 														onDrop="return false" onPaste="return false"></td>
 												</tr>
 												<tr>
-													<td>Funding By :</td>
-													<td><input type="text" name="fundingBy" readonly
+													<td>Location :</td>
+													<td><input type="text" name="location" readonly
+														tabindex=-1 value="" onCopy="return false"
+														onDrag="return false" onDrop="return false"
+														onPaste="return false"></td>
+												</tr>
+												
+												<tr>
+													<td>TAT :</td>
+													<td><input type="text" name="tat" readonly
 														tabindex=-1 value="" onCopy="return false"
 														onDrag="return false" onDrop="return false"
 														onPaste="return false"></td>
@@ -190,14 +241,67 @@
 											</table>
 										</div>
 									</div>
+									</div>
 								</div>
 							</div>
+							
+																	
+											<!-- Calculation of StampDuty And Medical Charges -->
+							
+							
+							
+							<div class="panel panel-primary">
+								<div class="panel-heading" align="center" 
+									style="color: white; margin-top: 10px; background-color: #337ab7; padding: 13px;">Calculation of StampDuty And Medical Charges<button id="hideshow" type="button" class="btn btn-info btn-sm" onclick="myFunctionmed()">show & hide</button></div>
+								<div class="panel-body"  id="showshowmedical" >
+									<div class="row readonlydata">
+										<div class="col-sm-6 col-md-6 p-5 ">
+											<table class="fdetails">
+												<tr>
+													<td>Suspense Amount :</td>
+													<td><input type="text" name="clientType" value=" "
+														onCopy="return false" onDrag="return false"
+														onDrop="return false" onPaste="return false"></td>
+												</tr>
+												<tr>
+													<td>Sum Assured :</td>
+													<%-- <td><form:input path="policyno"/> </td> --%>
+													<td><input type="text" name="vPolicyNo" id="vPolicyNo"
+														onDrag="return false" onDrop="return false"
+														autocomplete="off" /></td>
+												</tr>
+												<tr>
+													<td>StampDuty :</td>
+													<td><input type="text" name="vPolicyNo" id="vPolicyNo"
+														onDrag="return false" onDrop="return false"
+														autocomplete="off" /></td>
+												</tr>
+												<tr>
+													<td>Medical charges :</td>
+														<td><input type="text" name="vPolicyNo" id="vPolicyNo"
+														onDrag="return false" onDrop="return false"
+														autocomplete="off" /></td>
+												</tr>
+											 
+											</table>
+										</div>
+										 
+									</div>
+								</div>
+							</div>
+							
+							
+							
+									<!-- Validation to EPM details -->
+							
+						 
+							
+							
 
 							<div class="panel panel-primary">
-								<div class="panel-heading" align="center"
-									style="color: white; background-color: #337ab7; padding: 13px;">Validation
-									to EPM details</div>
-								<div class="panel-body">
+								<div class="panel-heading" align="center" 
+									style="color: white; margin-top: 10px; background-color: #337ab7; padding: 13px;">Validation to EPM details<button id="hideshow" type="button" class="btn btn-info btn-sm" onclick="myFunctionemp()">show & hide</button></div>
+								<div class="panel-body" id="showemp">
 									<div class="row readonlydata">
 										<div class="col-sm-6 col-md-6 p-5 ">
 											<table class="fdetails">
@@ -359,9 +463,8 @@
 
 							<div class="panel panel-primary">
 								<div class="panel-heading" align="center"
-									style="color: white; background-color: #337ab7; padding: 13px;">Discrepancy
-									Details</div>
-								<div class="panel-body">
+									style="color: white; margin-top: 10px; margin-bottom: 10px; background-color: #337ab7; padding: 13px;">Discrepancy Details <button id="hideshow" type="button" class="btn btn-info btn-sm" onclick="myFunctiondis()">show & hide</button></div>
+								<div class="panel-body" id="showdis">
 									<div class="row">
 										<div class="col-sm-8 col-md-8 p-5 ">
 											<table class="discdetails">
