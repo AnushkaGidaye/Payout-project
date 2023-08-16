@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Cncbased.AssigneeAttachedChequeExport;
 import com.prodata.Payoutprocess.Cncbased.CallCloseChequeExport;
+import com.prodata.Payoutprocess.Cncbased.ChequeMisExport;
 import com.prodata.Payoutprocess.Cncbased.DeathCaseExportChequeExport;
 import com.prodata.Payoutprocess.Cncbased.HoldReasonChequeExport;
 import com.prodata.Payoutprocess.Companyinitiated.BulkCallCreation_Export;
@@ -91,6 +92,9 @@ public class ChequeReprocessingExport {
 			}else if ("Recon Team".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(ReconTeamChequeExport.class);
+			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
+
+				export = context.getBean(ChequeMisExport.class);
 			}
 
 		

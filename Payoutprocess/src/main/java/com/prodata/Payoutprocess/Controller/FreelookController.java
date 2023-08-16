@@ -1,6 +1,5 @@
 package com.prodata.Payoutprocess.Controller;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -17,9 +16,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.FreelookService;
-import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
-
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -126,7 +124,7 @@ public class FreelookController {
 	
 	
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
-	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+	public String fetchData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
 		System.out.println("policy " + policyNo);
@@ -152,22 +150,27 @@ public class FreelookController {
 	
 
 	@PostMapping("/save")
-	public String save(@ModelAttribute DiscrepancyModel discrepancy,@RequestParam("policyNo") String policyNo, Model m, HttpSession s, RedirectAttributes attributes) {
+	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute FreelookModel freelook, @RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
  
-		
+ 		
 		if(discrepancy.getDiscrepancyTag() == null) {
 			
-			String updateOneRupee = freelookRepo.updateOneRupee(policyNo);
+			String updateOneRupee = freelookRepo.updateOneRupee(policyno);
+ 			return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
+			}
+					
 			
-		}
-		
- 		boolean insertdiscr = freelookRepo.insertDiscrCases(discrepancy);
- 			if(insertdiscr  == true) {
- 					return "redirect:/freelook/freelookpage";
- 				}
-				
-		return "redirect:/freelook/fetchData";
- 
+		else {
+			
+	 		String insertdiscr = freelookRepo.saveDis(discrepancy);
+	 			/*if(insertdiscr  == true) {*/
+	 					//return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
+	 		return "redirect:/freelook/FreelookCases";
+						/* } */
+					
+		//	return "redirect:/freelook/fetchData?policyno="+policyno+"&callid="+callID;
+			}
+  
 	}
 
 }

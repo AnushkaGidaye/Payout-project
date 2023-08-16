@@ -12,7 +12,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
  <%-- <jsp:include page="onlyheader.jsp"></jsp:include> --%>
-<link href="../css/leftnav.css" rel='stylesheet' type='text/css' />
 
 
 <meta charset="ISO-8859-1">
@@ -43,8 +42,14 @@
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
   <jsp:include page="onlyheader.jsp"></jsp:include>
-<link href="../css/style.css" rel='stylesheet' type='text/css' />
-  
+
+<!-- <link href="../css/style.css" rel='stylesheet' type='text/css' />
+ -->  
+ 
+ <link href="../css/leftnav.css" rel='stylesheet' type='text/css' />
+ 
+ 
+ 
 </head>
 <body> 
 
@@ -95,100 +100,158 @@
           <span class="title"id = "lef" >Medical TAB</span>
         </a>
       </li>
-      
-     <!--  <li>
-        <a href="#">
-          <span class="icon"><i class="fa-solid fa-right-from-bracket"></i></span>
-          <span class="title" id = "lef">SignOut</span>
-        </a>
-      </li> -->
+    
     </ul>
   </div>
 
 
+<section>
+  <div class="container h-80">
+    <div class="row d-flex justify-content-center align-items-center h-80">
+      <div class="col col-xl-10">
+        <div class="card" style="border-radius: 1rem;">
+          <div class="row g-0">
+            <div class="col-md-6 col-lg-6 d-flex align-items-center">
+              
+
+ 			 <div class="card-body p-4 p-lg-5 text-black">
+
+                 <form action="../UploadfreelookFile/uploadFile" name="excel"
+					enctype="multipart/form-data" method="get">
+
+                  <div class="d-flex align-items-center mb-3 pb-1">
+                    <i class="fas fa-upload fa-2x me-3" style="color: #ff6219;"></i>
+                    <span class="h1 fw-bold mb-0">Upload</span>
+                  </div>
+
+                  <h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Upload Your Excel Files</h5>
+
+                  <div class="form-outline mb-4">
+                  
+                   <select name="dropdownfiles" id="dropdownfiles"
+						class="selectpicker show-menu-arrow form-control form-control-md ">
+						
+						<option>--------select--------</option>
+						<c:forEach var="uploadList" items="${uploadList}">
+							<option value="${uploadList}">${uploadList}</option>
+						</c:forEach>
+					</select> 
+					
+					 <input type="submit" id="reUpload" class="upload"
+						formaction="../freelook/reUpload" value="Get Files"  style="fli">
+<!--                     <input type="email" id="form2Example17" class="form-control form-control-md" />
+ -->
+                  </div>
+                   
+                  <div class="form-outline ">
+                  
+                  <input type="file" name="file" class="file form-control form-control-md " />
+<!-- 				 <input type="submit" id="upload" class="upload" formmethod="post" value="Upload File">
+ -->				 
+				 <input type="submit" class="mybutton2"
+						style="margin-left: 100px; margin-top:45px; " formmethod="post"
+						formmethod="post" value="Upload Report">
+                   </div>
+                   
+                   
+                   <h4 class="successmsg">${validationMessage }</h4>
+				<h4 class="notsuccessmsg">${notvalidationMessage }</h4>
+ 
+ 
+ 
+                 </form>
+
+              </div>
 
 
 
 
 
+            </div>
+            <div class="col-md-6 col-lg-6 d-flex align-items-center">
+              <div class="card-body p-4 p-lg-5 text-black">
 
+                 <form action="../UploadfreelookFile/uploadFile" name="excel"
+					enctype="multipart/form-data" method="get">
 
+                  <div class="d-flex align-items-center mb-3 pb-1">
+                    <i class="fas fa-download fa-2x me-3" style="color: #ff6219;"></i>
+                    <span class="h1 fw-bold mb-0">Download</span>
+                  </div>
 
+                  <h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Download Your Excel </h5>
 
+                  <div class="form-outline" style="margin-bottom:20px;">
+                  
+                   <select name="dropdownfiles" id="dropdownfiles"
+						class="selectpicker show-menu-arrow form-control form-control-md ">
+						
+						<option>--------select--------</option>
+						<c:forEach var="uploadList" items="${uploadList}">
+							<option value="${uploadList}">${uploadList}</option>
+						</c:forEach>
+					</select> 
+					
+					 <input type="submit" id="reUpload" class="upload"
+						formaction="../freelook/reUpload" value="Get Files"  style="fli">
+<!--                     <input type="email" id="form2Example17" class="form-control form-control-md" />
+ -->
+                  </div>
+                   
+                  
+                   <div class="row">
+              <div class="col-md-6 mb-4">
+                <div class="form-outline">
+                  <input  type="date" name="startdate" id="form3Example1" class="form-control" />
+                  <label class="form-label" for="form3Example1">Start Date</label>
+                </div>
+              </div>
+              <div class="col-md-6 mb-4">
+                <div class="form-outline">
+                  <input type="date" name="enddate" class="form-control" />
+                  <label class="form-label" for="form3Example2">End Date </label>
+                </div>
+              </div>
+            </div>
+                <!--   <div class="form-outline mb-2">
+                 Start Date : <input type="date" name="startdate" class="form-control form-control-sm " />
+                
+                 End Date : <input type="date" name="enddate" class="form-control form-control-sm " />
+                 
+                 </div>  -->
+                 
+                 <input type="submit" class="mybutton2"
+						style="margin-left: 160px" formmethod="post"
+						value="Download Report">
+                    
+                 </form>
+
+              </div>
+              
+            </div>
+            
+          </div>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+ <%-- 
 
 
 <div class="container border" style="width: 1000px">
  		
-		
-	<!-- 	<ul class="menu">
-		
-		<li><a href="../freelook/FreelookCases">DataEntry
-		<ul class="sub-menu">
-						<li style="height: 60px" ><a href="#">1rs Authentication</a></li>
-						<li style="height: 60px" ><a href="../freelook/FreelookDiscCases">Discrepancy Cases</a></li>
-					    <li style="height: 60px" ><a href="#">Assignment Resolved</a></li>
-						<li style="height: 60px" ><a href="#">WEB-EFT</a></li>
-						</ul>
-		</a></li> -->
-<!-- 		<li><a href="#">1rs Authentication</a></li> -->
-<!-- 		<li><a href="../freelook/FreelookDiscCases">Discrepancy Cases</a></li> -->
-<!-- 		<li><a href="#">Assignment Resolve</a></li> -->
-		
-<!-- 				<li ><a href="#">TPP Cases -->
-<!-- 					<ul class="sub-menu"> -->
-<!-- 						<li style="height: 90px" ><a href="#">TPP Assignment Resolved</a></li> -->
-						 
-<!-- 					</ul> -->
-<!-- 				</li> -->
-<!-- 				<li><a href="#">WEB-EFT -->
-<!-- 					<ul class="sub-menu"> -->
-<!-- 						<li style="height: 90px"><a href="#">EFT Assignment Resolved</a></li> -->
-						 
-<!-- 					</ul> -->
-<!-- 				</li> -->
- 
-<!-- 			</ul> -->
-		
-<!-- 			<ul class="menu"> -->
-<!-- 				<li><a href="../freelook/FreelookCases">DataEntry</a></li> -->
-<!-- 				<li><a href="#">1rs Authentication</a></li> -->
-<!-- 				<li><a href="../freelook/FreelookDiscCases">Discrepancy Cases</a></li> -->
-<!-- 				<li><a href="#">Assignment Resolve</a></li> -->
-<!-- 				<li><a href="#">TPP Cases</a></li> -->
-<!-- 				<ul class="sub-menu"> -->
-<!-- 				<li><a href="#">TPP Assignment Resolved</a></li> -->
-<!-- 				</ul> -->
-<!-- 				<li><a href="#">WEB-EFT</a></li> -->
-<!-- 				<ul class="sub-menu"> -->
-<!-- 				<li><a href="#">EFT Assignment Resolved</a></li> -->
-<!-- 				</ul> -->
-<!-- 			</ul> -->
-		
-		
+	 
 		<br> <br> <br> <br> <br>
 		<div class="row ">
 			<div class="col-md-6 col-sm-6">
 				<h2 class="successmsg">${validationMessage }</h2>
 				<h2 class="notsuccessmsg">${notvalidationMessage }</h2>
-
-<!-- 				<form action="../UploadChequeFile/uploadFile" name="excel" -->
-<!-- 					enctype="multipart/form-data"> -->
-<!-- 					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles" -->
-<!-- 						class="selectpicker show-menu-arrow"> -->
-<!-- 						<option>--------select--------</option> -->
-<%-- 						<c:forEach var="uploadList" items="${uploadList }"> --%>
-<%-- 							<option value="${uploadList}">${uploadList}</option> --%>
-<%-- 						</c:forEach> --%>
-<!-- 					</select> <input type="submit" id="reUpload" class="upload" -->
-<!-- 						formaction="../UploadChequeFile/reUpload" value="Re Upload"> -->
-<!-- 					<table> -->
-<!-- 						<tr> -->
-<!-- 							<td><b><input type="file" name="file" class="file" /></b></td> -->
-<!-- 							<td class="mytest"><b> <input type="submit" id="upload" -->
-<!-- 									class="upload" formmethod="post" value="Upload File"></b></td> -->
-<!-- 						</tr> -->
-
-
+ 
 
 
 	               <form action="../UploadfreelookFile/uploadFile" name="excel"
@@ -211,7 +274,6 @@
 					</table>
 				</form>
 			
-				
 			</div>
 			<br> <br>
 			<div class="col-md-6 col-sm-6">
@@ -220,11 +282,7 @@
 						<b>Select File:</b> <select name="chequeddropdown"
 							class="selectpicker show-menu-arrow">
 							<option>---- Select File ----</option>
-							<option></option>
-							<option></option>
-							<option></option>
-							<option></option>
-							<option>Stop_payment_01072023_New ac</option>
+						 	<option>Stop_payment_01072023_New ac</option>
 							<option>Stop_payment_01072023_New ac</option>
 							<option>Payment Authourization</option>
 							<option>Payment Creation</option>
@@ -241,6 +299,9 @@
 				</form>
 			</div>
 		</div>
-	</div>
+	</div> --%>
+	
+	
+	
 </body>
 </html>

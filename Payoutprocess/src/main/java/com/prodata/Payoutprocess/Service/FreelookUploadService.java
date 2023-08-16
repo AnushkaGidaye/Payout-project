@@ -1,7 +1,6 @@
 package com.prodata.Payoutprocess.Service;
 
-import java.sql.Date;
-import java.util.List;
+ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
@@ -105,8 +104,10 @@ public interface FreelookUploadService {
 
 	
 	 
-
-	
-	// ========================================================================================================================
-
 }
+	
+  
+
+ 	// ========================================================================================================================
+
+

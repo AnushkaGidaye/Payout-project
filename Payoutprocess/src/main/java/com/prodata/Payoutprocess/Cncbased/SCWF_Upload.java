@@ -52,7 +52,7 @@ public class SCWF_Upload implements UploadProcessor {
 				String endTime =  row.getCell(3) == null ? "": row.getCell(3).getStringCellValue();
 				String messages =  row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
 				String messageData = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
-				String contract = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
+				String contract = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue(); 
 				String trn1 = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 				String trnNum1 = null, trnAmt1 = null;
 				if(trn1 != null) {

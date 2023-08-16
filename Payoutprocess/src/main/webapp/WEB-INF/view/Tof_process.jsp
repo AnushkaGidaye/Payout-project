@@ -49,7 +49,7 @@
 			
 			
  						
-			<c:forEach var="list" items="${ list }"> 
+			<%-- <c:forEach var="list" items="${ list }">  --%>
 					<!-- 				<div class="panel panel-primary"> -->
 				<!-- 					<div class="panel-mainheading" id="refont" align="center"> -->
 				<!-- 						<b>:: Reassign Task ::</b> -->

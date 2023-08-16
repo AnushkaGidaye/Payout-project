@@ -110,7 +110,7 @@
 										<tr align="center" id="myUL">
 											<td>${list.getSrno() }</td>
 											<td><b>Policy No :</b> <a
-												href="/Payoutprocess/freelook/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
+												href="/Payoutprocess/freelook/fetchData?policyno=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
 											<td id="subtype"

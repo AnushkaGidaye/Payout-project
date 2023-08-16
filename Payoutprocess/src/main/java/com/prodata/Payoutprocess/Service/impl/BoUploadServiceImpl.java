@@ -262,14 +262,16 @@ public class BoUploadServiceImpl implements BoUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_stale]");
-		String sql = "insert into [payout].[dbo].[tbl_stale]([Status],[RunDate],[StartTime],[EndTime],[Messages],[MessageData],[contract],[TrnNo],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo,(SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "insert into [payout].[dbo].[tbl_stale]([Status],[RunDate],[StartTime],[EndTime],[Messages],[MessageData],[contract],[trnvalue1],[trn_no1],[amt1],[trnvalue2],[trn_no2],[amt2],[trnvalue3],[trn_no3],[amt3],[trnvalue4],[trn_no4],[amt4],[trnvalue5],[trn_no5],[amt5],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,::trnNo1,:trnNum1, :trnAmt1,:trnNo2,:trnNum2,:trnAmt2,:trnNo3,:trnNum3,:trnAmt3,:trnNo4,:trnNum4,:trnAmt4,:trnNo5,:trnNum5,:trnAmt5,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertstale(sql, paramList);
 	}
 
 	@Override
 	public void insertstale(String status, String runDate, String startTime, String endTime, String messages,
-			String messageData, String contract, String trnNo, List<MapSqlParameterSource> paramList) {
+			String messageData, String contract,String trnNo1, String trnNum1, String trnAmt1, String trnNo2,
+			String trnNum2, String trnAmt2, String trnNo3, String trnNum3, String trnAmt3, String trnNo4,
+			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("status", status);
 		param.addValue("runDate", runDate);
@@ -278,7 +280,22 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("messages", messages);
 		param.addValue("messageData", messageData);
 		param.addValue("contract", contract);
-		param.addValue("trnNo", trnNo);
+		param.addValue("trnNo1", trnNo1);
+	    param.addValue("trnNum1", trnNum1);
+	    param.addValue("trnAmt1", trnAmt1);
+		param.addValue("trnNo2", trnNo2);
+		param.addValue("trnNum2", trnNum2);
+		param.addValue("trnAmt2", trnAmt2);
+		param.addValue("trnNo3", trnNo3);
+        param.addValue("trnNum3", trnNum3);
+		param.addValue("trnAmt3", trnAmt3);
+		param.addValue("trnNo4", trnNo4);
+        param.addValue("trnNum4", trnNum4);
+		param.addValue("trnAmt4", trnAmt4);
+		param.addValue("trnNo5", trnNo5);
+        param.addValue("trnNum5", trnNum5);
+		param.addValue("trnAmt5", trnAmt5);
+
 		paramList.add(param);
 	}
 // ================================================================================================================================================================================================
@@ -546,14 +563,16 @@ public class BoUploadServiceImpl implements BoUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_UmclaimCheque]");
-		String sql = "insert into [payout].[dbo].[tbl_UmclaimCheque]([Status],[RunDate],[StartTime],[EndTime],[Messages],[MessageData],[contract],[tranNo],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:tranNo, (SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "insert into [payout].[dbo].[tbl_UmclaimCheque]([Status],[RunDate],[StartTime],[EndTime],[Messages],[MessageData],[contract],[trnvalue1],[trn_no1],[amt1],[trnvalue2],[trn_no2],[amt2],[trnvalue3],[trn_no3],[amt3],[trnvalue4],[trn_no4],[amt4],[trnvalue5],[trn_no5],[amt5],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo1,:trnNum1, :trnAmt1,:trnNo2,:trnNum2,:trnAmt2,:trnNo3,:trnNum3,:trnAmt3,:trnNo4,:trnNum4,:trnAmt4,:trnNo5,:trnNum5,:trnAmt5, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertunclaim(sql, paramList);
 	}
 
 	@Override
 	public void insertunclaim(String status, String runDate, String startTime, String endTime, String messages,
-			String messageData, String contract, String tranNo, List<MapSqlParameterSource> paramList) {
+			String messageData, String contract, String trnNo1, String trnNum1, String trnAmt1, String trnNo2,
+			String trnNum2, String trnAmt2, String trnNo3, String trnNum3, String trnAmt3, String trnNo4,
+			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("status", status);
 		param.addValue("runDate", runDate);
@@ -562,7 +581,22 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("messages", messages);
 		param.addValue("messageData", messageData);
 		param.addValue("contract", contract);
-		param.addValue("tranNo", tranNo);
+		param.addValue("trnNo1", trnNo1);
+	    param.addValue("trnNum1", trnNum1);
+	    param.addValue("trnAmt1", trnAmt1);
+		param.addValue("trnNo2", trnNo2);
+		param.addValue("trnNum2", trnNum2);
+		param.addValue("trnAmt2", trnAmt2);
+		param.addValue("trnNo3", trnNo3);
+        param.addValue("trnNum3", trnNum3);
+		param.addValue("trnAmt3", trnAmt3);
+		param.addValue("trnNo4", trnNo4);
+        param.addValue("trnNum4", trnNum4);
+		param.addValue("trnAmt4", trnAmt4);
+		param.addValue("trnNo5", trnNo5);
+        param.addValue("trnNum5", trnNum5);
+		param.addValue("trnAmt5", trnAmt5);
+
 		paramList.add(param);
 
 	}

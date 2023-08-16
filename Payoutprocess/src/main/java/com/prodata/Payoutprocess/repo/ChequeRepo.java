@@ -52,4 +52,6 @@ public interface ChequeRepo {
 	
 	List<ChequeReprocessingModel>  reconTeamfile(String startdate, String enddate);
 
+	List<ChequeReprocessingModel>  chequeMisfile(String startdate, String enddate);
+
 }

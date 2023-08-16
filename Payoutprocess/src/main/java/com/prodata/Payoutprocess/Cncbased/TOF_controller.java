@@ -111,22 +111,20 @@ public class TOF_controller {
 	@GetMapping("/tofdiscrepancycases")
 	public String tofdiscrepancycases(Model m) {
 
-		try {
-
-			int count = tofservices.tofdisccasecount();
-			List<Tof_model> listofdisccase = tofservices.tofdisccaselist();
-			List<String> subtypelist = tofservices.tofsubtypelist();
-
-			m.addAttribute("count", count);
-			m.addAttribute("listofdisccase", listofdisccase);
-			m.addAttribute("subtypelist", subtypelist);
-
-		}
-
-		catch (Exception e) {
-			e.printStackTrace();
-		}
-
+		/*
+		 * try {
+		 * 
+		 * int count = tofservices.tofdisccasecount(); List<Tof_model> listofdisccase =
+		 * tofservices.tofdisccaselist(); List<String> subtypelist =
+		 * tofservices.tofsubtypelist();
+		 * 
+		 * m.addAttribute("count", count); m.addAttribute("listofdisccase",
+		 * listofdisccase); m.addAttribute("subtypelist", subtypelist);
+		 * 
+		 * }
+		 * 
+		 * catch (Exception e) { e.printStackTrace(); }
+		 */
 		return "Tof_Dicrepancycases";
 
 	}

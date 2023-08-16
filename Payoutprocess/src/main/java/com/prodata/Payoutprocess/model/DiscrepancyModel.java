@@ -2,14 +2,16 @@ package com.prodata.Payoutprocess.model;
 
 public class DiscrepancyModel {
 	
-	String PolicyNO,CustomerName,ClientID,DiscrepancyTag ;
+	String policyno,CustomerName,ClientID,DiscrepancyTag ;
 
-	public String getPolicyNO() {
-		return PolicyNO;
+	
+	
+	public String getPolicyno() {
+		return policyno;
 	}
 
-	public void setPolicyNO(String policyNO) {
-		PolicyNO = policyNO;
+	public void setPolicyno(String policyno) {
+		this.policyno = policyno;
 	}
 
 	public String getCustomerName() {
@@ -38,7 +40,7 @@ public class DiscrepancyModel {
 
 	public DiscrepancyModel(String policyNO, String customerName, String clientID, String discrepancyTag) {
 		super();
-		PolicyNO = policyNO;
+		policyno = policyNO;
 		CustomerName = customerName;
 		ClientID = clientID;
 		DiscrepancyTag = discrepancyTag;
@@ -52,13 +54,11 @@ public class DiscrepancyModel {
 
 	@Override
 	public String toString() {
-		return "DiscrepancyModel [PolicyNO=" + PolicyNO + ", CustomerName=" + CustomerName + ", ClientID=" + ClientID
-				+ ", DiscrepancyTag=" + DiscrepancyTag + ", getPolicyNO()=" + getPolicyNO() + ", getCustomerName()="
-				+ getCustomerName() + ", getClientID()=" + getClientID() + ", getDiscrepancyTag()="
-				+ getDiscrepancyTag() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode() + ", toString()="
-				+ super.toString() + "]";
+		return "DiscrepancyModel [policyno=" + policyno + ", CustomerName=" + CustomerName + ", ClientID=" + ClientID
+				+ ", DiscrepancyTag=" + DiscrepancyTag + "]";
 	}
-	
+
+	 
 	
 	
 	

@@ -372,4 +372,10 @@ public class ChequeRepoImpl implements ChequeRepo {
 				return studentList;
 			}
 		});	}
+
+	@Override
+	public List<ChequeReprocessingModel> chequeMisfile(String startdate, String enddate) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
