@@ -112,6 +112,47 @@ public class BaseFile_T01Controller {
 		return "CompanyInitiatedT_01";
 	}
 
+	// ==============================DATA ENTRY===========================
+	@GetMapping("dataEntryT1")
+	public String dataEntry(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
+
+			BaseFile getData = null;
+			UserModel u = (UserModel) s.getAttribute("user");
+			String empId = u.getEmpid();
+
+			int countOfuser = basefileservices.getLatestDataEntryCount(empId, currentdate);
+
+			basefileservices.updateDataEntry(empId);
+			getData = basefileservices.getappDetailsDataEntry(u.getEmpid());
+			List<String> displaydata = baseFileServices.discripancytag();
+
+			m.addAttribute("getData", getData);
+			m.addAttribute("countOfUser", countOfuser);
+			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("currentdate", currentdate);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "CompanyInitiatedT_01";
+	}
+	//=====================================END==================================//
+
 	@ResponseBody
 	@GetMapping("/Search")
 	public BaseFile search(@RequestParam("policyNo") String policyData, Model m, @RequestParam("status") String status,

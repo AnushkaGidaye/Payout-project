@@ -74,6 +74,28 @@
 											value="${getData.getClientid() }" onDrag="return false"
 											onDrop="return false" class="readonly"></td>
 									</tr>
+									
+									<tr>
+										<td><b>Due Date</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="dueDate" id="dueDate" readonly tabindex=-1
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getDeuDate() }"></td>
+									</tr>
+									
+									<tr>
+										<td><b>Payment mode</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="" readonly class="readonly"></td>
+									</tr>
+									
+									<tr>
+										<td><b>Application No</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="applicationno" id="applicationno" readonly
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getApplicationno() }"></td>
+									</tr>	
 
 									<tr>
 										<td><b>Customer Name</b></td>
@@ -82,23 +104,50 @@
 											tabindex=-1 value="${getData.getCustomername() }"></td>
 									</tr>
 
-									<tr>
-										<td><b>Due Date</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="dueDate" id="dueDate" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"
-											value="${getData.getDeuDate() }"></td>
-									</tr>
-
-
+									
+<!-- 									<tr> -->
+<!-- 										<td><b>Payment mode</b></td> -->
+<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+<!-- 											name="" readonly class="readonly"></td> -->
+<!-- 									</tr> -->
+									
+<!-- 									<tr> -->
+<!-- 										<td><b>Application No</b></td> -->
+<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+<!-- 											name="applicationno" id="applicationno" readonly -->
+<!-- 											onDrag="return false" onDrop="return false" class="readonly" -->
+<%-- 											value="${getData.getApplicationno() }"></td> --%>
+<!-- 									</tr>									 -->
 								</table>
 							</div>
 							<div class="col-sm-6 col-md-6">
 								<table class="">
 									<tr>
-										<td><b>Payment mode</b></td>
+										<td><b>Death Date</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="" readonly class="readonly"></td>
+									</tr>
+									
+									<tr>
+										<td><b>Type</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="type" id="type" readonly tabindex=-1
+											onDrag="return false" onDrop="return false" class="readonly"
+											value="${getData.getType() }"></td>
+									</tr>
+									
+									<tr>
+										<td><b>EPM Received Date</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="" readonly class="readonly"></td>
+									</tr>
+									
+									<tr>
+										<td><b>EPM Call Desc</b></td>
+										<td style="padding-left: 10px;"><textarea
+												name="epmCallDesc" id="epmCallDesc" readonly cols="30"
+												rows="2" onDrag="return false" onDrop="return false"
+												class="readonly">${getData.getEpmCallDesc() }</textarea></td>
 									</tr>
 
 									<tr>
@@ -108,16 +157,16 @@
 											onDrop="return false" class="readonly"
 											value="${getData.getApplicationno() }"></td>
 									</tr>
-
+									
 									<tr>
-										<td><b>Type</b></td>
+										<td><b>EPM Account Number</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="type" id="type" readonly tabindex=-1
+											name="epmAccNumber" id="epmAccNumber" readonly
 											onDrag="return false" onDrop="return false" class="readonly"
-											value="${getData.getType() }"></td>
+											value="${getData.getEpmAccNumber() }"></td>
 									</tr>
 
-
+								
 
 								</table>
 							</div>

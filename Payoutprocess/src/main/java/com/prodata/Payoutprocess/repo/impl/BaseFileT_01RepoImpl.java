@@ -347,4 +347,55 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 		}
 	}
 
+	@Override
+	public int getLatestCountDataEntry() {
+
+		//return jdbctemplate.queryForObject("select count(*) from  [payout].[dbo].[payoutfile] where [T01_assignto]=? and [T01_ProcessDate]=? and T01_Remarks = 'Partial OK'",Integer.class, empId, currentdate);
+		return jdbctemplate.queryForObject("select count(*) from  [payout].[dbo].[payoutfile] where dateflag='Y'",Integer.class);
+	}
+
+	@Override
+	public int updateDataEntry(String empId) {
+
+		int i = 0;
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set [T01_assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where  [T01_assignto] = ? and [T01_flag] = 'Y' and T01_Remarks = 'Data Entry')",empId);
+
+		return i;
+	}
+
+	@Override
+	public BaseFile getappDetailsDataEntry(String empId) {
+
+		BaseFile getData = null;
+
+		try {
+			int count = jdbctemplate.queryForObject(
+					"select count(*) from [payout].[dbo].[payoutfile] where T01_flag='Y' and [T01_Remarks] = 'Data Entry'",
+					Integer.class);
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set appLockedDate=null,[T01_assignto]=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T01_flag='Y'select count(*) from [payout].[dbo].[payoutfile] where T01_flag='Y' and [T01_Remarks] = 'Data Entry'");
+
+			if (count > 0) {
+				getData = jdbctemplate.queryForObject(
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T01_assignto is null or T01_assignto = '') and T01_flag = 'Y' and [T01_Remarks] = 'Data Entry' order by maturitydate asc",
+						new BaseFileRowMapper());
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where ([T01_assignto] is null or [T01_assignto] = '') and T01_flag='Y' and [T01_Remarks] = 'Data Entry')",
+						empId);
+
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set appLockedDate=null,[T01_assignto]=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T01_flag='Y' and [T01_Remarks] = 'Data Entry'");
+			}
+
+		} catch (Exception e) {
+			getData = null;
+			e.printStackTrace();
+		}
+
+		return getData;
+	}
+
+	
+
 }

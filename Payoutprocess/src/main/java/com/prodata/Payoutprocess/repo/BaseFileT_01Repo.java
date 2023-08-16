@@ -14,12 +14,20 @@ public interface BaseFileT_01Repo {
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
 
 	int getLatestCountPartial(String empId, String currentdate);
+	
+	//================For T01 data entry============
+	int getLatestCountDataEntry();
+	//==========================================
 
 	BaseFile getappDetailsPartial(String empId);
+	
+	BaseFile getappDetailsDataEntry(String empId);
 
 	int updateUserPartial(String empId);
 
 	int getLatestCountNtbc(String empId, String currentdate);
+	
+	int updateDataEntry(String empId);
 
 	BaseFile getappDetailsNtbc(String empId);
 

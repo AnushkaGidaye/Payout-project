@@ -562,6 +562,17 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	@Override
 	public List<ExportOneRsData> co_initiatedAllOneRsData(String startdate, String enddate) {
 		return companyinitiatedexportrepo.co_initiatedOneRsData(startdate, enddate);
-		}
+	}
+
+	@Override
+	public List<ExportPayoutFile> co_Initiated_EpmExportConsoT01(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportConsoT01(startdate, enddate);
+
+	}
+
+	@Override
+	public List<ExportOneRsData> co_initiatedAllOneRsDataT01(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedOneRsDataT01(startdate, enddate);
+	}
 
 }

@@ -29,6 +29,8 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.model.ExportOneRsData;
+import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 
 @Service
@@ -113,7 +115,7 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 		headerCell13.setCellValue("Sampling Date");
 		headerCell13.setCellStyle(style1);
 
-		List<Export_SamplingFile> transactionList = companyinitiateexportservice.co_InitiatedExportOKCase(startdate,
+		List<Export_SamplingFile> transactionList = companyinitiateexportservice.co_Initiated_EpmExportOkCase(startdate,
 				enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
@@ -234,7 +236,7 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 		headerCell26.setCellStyle(style11);
 
 		List<Export_SamplingFile> transactionList1 = companyinitiateexportservice
-				.co_InitiatedExportDiscrepancyCase(startdate, enddate);
+				.co_Initiated_EpmExportDiscrepancyCase(startdate, enddate);
 		for (int row = 1; row <= transactionList1.size(); row++) {
 			XSSFRow empDataRow = sheet1.createRow(row);
 
@@ -281,7 +283,318 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 			processByDate.setCellStyle(style11);
 
 		}
+		
+		XSSFSheet sheet11 = workbook.createSheet("Conso Report");
+		XSSFRow rowHeader11 = sheet11.createRow(0);
+		XSSFCell headerCell27 = rowHeader11.createCell(0);
+		XSSFCell headerCell28 = rowHeader11.createCell(1);
+		XSSFCell headerCell29 = rowHeader11.createCell(2);
+		XSSFCell headerCell30 = rowHeader11.createCell(3);
+		XSSFCell headerCell31 = rowHeader11.createCell(4);
+		XSSFCell headerCell32 = rowHeader11.createCell(5);
+		XSSFCell headerCell33 = rowHeader11.createCell(6);
+		XSSFCell headerCell34 = rowHeader11.createCell(7);
+		XSSFCell headerCell35 = rowHeader11.createCell(8);
+		XSSFCell headerCell36 = rowHeader11.createCell(9);
+		XSSFCell headerCell37 = rowHeader11.createCell(10);
+		XSSFCell headerCell38 = rowHeader11.createCell(11);
+		XSSFCell headerCell39 = rowHeader11.createCell(12);
+		XSSFCell headerCell40 = rowHeader11.createCell(13);
+		XSSFCell headerCell41 = rowHeader11.createCell(14);
+		XSSFCell headerCell42 = rowHeader11.createCell(15);
+		XSSFCell headerCell43 = rowHeader11.createCell(16);
+		XSSFCell headerCell44 = rowHeader11.createCell(17);
+		XSSFCell headerCell45 = rowHeader11.createCell(18);
+		XSSFCell headerCell46 = rowHeader11.createCell(19);
+		XSSFCell headerCell47 = rowHeader11.createCell(20);
+		XSSFCell headerCell48 = rowHeader11.createCell(21);
+		XSSFCell headerCell49 = rowHeader11.createCell(22);
+		XSSFCell headerCell50 = rowHeader11.createCell(23);
+		XSSFCell headerCell51 = rowHeader11.createCell(24);
+		XSSFCell headerCell52 = rowHeader11.createCell(25);
+		XSSFCell headerCell53 = rowHeader11.createCell(26);
+		XSSFCell headerCell54 = rowHeader11.createCell(27);
+		XSSFCell headerCell55 = rowHeader11.createCell(28);
+		XSSFCell headerCell56 = rowHeader11.createCell(29);
 
+		XSSFFont font2 = workbook.createFont();
+		font1.setFontName("Calibri");
+		font1.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt22 = workbook.createDataFormat();
+		CellStyle cellStyle2 = workbook.createCellStyle();
+		cellStyle1.setDataFormat(fmt21.getFormat("@"));
+
+		XSSFCellStyle style2 = workbook.createCellStyle();
+		style11.setFont(font1);
+		style11.setDataFormat(fmt21.getFormat("@"));
+		style11.setBorderTop(BorderStyle.THIN);
+		style11.setBorderBottom(BorderStyle.THIN);
+		style11.setBorderRight(BorderStyle.THIN);
+		style11.setBorderLeft(BorderStyle.THIN);
+
+		headerCell27.setCellValue("CONTRACT_NUMBER");
+		headerCell27.setCellStyle(style2);
+
+		headerCell28.setCellValue("MATURITY_DATE");
+		headerCell28.setCellStyle(style2);
+
+		headerCell29.setCellValue("TYPE");
+		headerCell29.setCellStyle(style2);
+
+		headerCell30.setCellValue("APP NO");
+		headerCell30.setCellStyle(style2);
+
+		headerCell31.setCellValue("Calldesc");
+		headerCell31.setCellStyle(style2);
+
+		headerCell32.setCellValue("Recvd(D)");
+		headerCell32.setCellStyle(style2);
+
+		headerCell33.setCellValue("EPM A/c");
+		headerCell33.setCellStyle(style2);
+
+		headerCell34.setCellValue("TRUE/FASLE");
+		headerCell34.setCellStyle(style2);
+
+		headerCell35.setCellValue("Mandate Ref No.");
+		headerCell35.setCellStyle(style2);
+
+		headerCell36.setCellValue("Reqntype");
+		headerCell36.setCellStyle(style2);
+
+		headerCell37.setCellValue("Effective Date");
+		headerCell37.setCellStyle(style2);
+
+		headerCell38.setCellValue("Bank Acc");
+		headerCell38.setCellStyle(style2);
+
+		headerCell39.setCellValue("Bank AccNo/CrdtCardNo/AnnCardNo/DD");
+		headerCell39.setCellStyle(style2);
+
+		headerCell40.setCellValue("Mandate Status");
+		headerCell40.setCellStyle(style2);
+
+		headerCell41.setCellValue("IFSC CODE");
+		headerCell41.setCellStyle(style2);
+
+		headerCell42.setCellValue("New IFSC");
+		headerCell42.setCellStyle(style2);
+
+		headerCell43.setCellValue("Type");
+		headerCell43.setCellStyle(style2);
+
+		headerCell44.setCellValue("Mode");
+		headerCell44.setCellStyle(style2);
+
+		headerCell45.setCellValue("NM CODE");
+		headerCell45.setCellStyle(style2);
+
+		headerCell46.setCellValue("Death Date");
+		headerCell46.setCellStyle(style2);
+
+		headerCell47.setCellValue("Srcebus");
+		headerCell47.setCellStyle(style2);
+
+		headerCell48.setCellValue("Trustee client id");
+		headerCell48.setCellStyle(style2);
+
+		headerCell49.setCellValue("Trustee Name");
+		headerCell49.setCellStyle(style2);
+
+		headerCell50.setCellValue("Assignee id");
+		headerCell50.setCellStyle(style2);
+
+		headerCell51.setCellValue("Assignee name");
+		headerCell51.setCellStyle(style2);
+
+		headerCell52.setCellValue("Client Number");
+		headerCell52.setCellStyle(style2);
+
+		headerCell53.setCellValue("Cust Full Name");
+		headerCell53.setCellStyle(style2);
+
+		headerCell54.setCellValue("RS1 name");
+		headerCell54.setCellStyle(style2);
+
+		headerCell55.setCellValue("RS1 STATUS");
+		headerCell55.setCellStyle(style2);
+
+		headerCell56.setCellValue("Remark");
+		headerCell56.setCellStyle(style2);
+
+		
+		List<ExportPayoutFile> transactionList2 = companyinitiateexportservice
+				.co_Initiated_EpmExportConsoT01(startdate, enddate);
+		
+		for (int row = 1; row <= transactionList2.size(); row++) {
+			XSSFRow empDataRow = sheet1.createRow(row);
+
+			XSSFCell contractnumber = empDataRow.createCell(0);
+			XSSFCell maturitydate = empDataRow.createCell(1);
+			XSSFCell type = empDataRow.createCell(2);
+			XSSFCell appno = empDataRow.createCell(3);
+			XSSFCell calldesc = empDataRow.createCell(4);
+			XSSFCell recvd = empDataRow.createCell(5);
+			XSSFCell epmac = empDataRow.createCell(6);
+			XSSFCell truefasle = empDataRow.createCell(7);
+			XSSFCell mandaterefno = empDataRow.createCell(8);
+			XSSFCell reqntype = empDataRow.createCell(9);
+			XSSFCell effectivedate = empDataRow.createCell(10);
+			XSSFCell bankacc = empDataRow.createCell(11);
+			XSSFCell bankaccno = empDataRow.createCell(12);
+			XSSFCell mandatestatus = empDataRow.createCell(13);
+			XSSFCell ifsccode = empDataRow.createCell(14);
+			XSSFCell newifsc = empDataRow.createCell(15);
+			XSSFCell type1 = empDataRow.createCell(16);
+			XSSFCell mode = empDataRow.createCell(17);
+			XSSFCell nmcode = empDataRow.createCell(18);
+			XSSFCell deathdate = empDataRow.createCell(19);
+			XSSFCell srcebus = empDataRow.createCell(20);
+			XSSFCell trusteeclientid = empDataRow.createCell(21);
+			XSSFCell trusteename = empDataRow.createCell(22);
+			XSSFCell assigneeid = empDataRow.createCell(23);
+			XSSFCell assigneename = empDataRow.createCell(24);
+			XSSFCell clientnumber = empDataRow.createCell(25);
+			XSSFCell custfullname = empDataRow.createCell(26);
+			XSSFCell rs1name = empDataRow.createCell(27);
+			XSSFCell rs1status = empDataRow.createCell(28);
+			XSSFCell remark = empDataRow.createCell(29);
+
+			contractnumber.setCellValue(transactionList2.get(row - 1).getContractnumber());
+			maturitydate.setCellValue(transactionList2.get(row - 1).getMaturitydate());
+			type.setCellValue(transactionList2.get(row - 1).getType());
+			appno.setCellValue(transactionList2.get(row - 1).getAppno());
+			calldesc.setCellValue(transactionList2.get(row - 1).getCalldesc());
+			recvd.setCellValue(transactionList2.get(row - 1).getRecvd());
+			epmac.setCellValue(transactionList2.get(row - 1).getEpmac());
+			truefasle.setCellValue(transactionList2.get(row - 1).getTruefasle());
+			mandaterefno.setCellValue(transactionList2.get(row - 1).getMandaterefno());
+			reqntype.setCellValue(transactionList2.get(row - 1).getReqntype());
+			effectivedate.setCellValue(transactionList2.get(row - 1).getEffectivedate());
+			bankacc.setCellValue(transactionList2.get(row - 1).getBankacc());
+			bankaccno.setCellValue(transactionList2.get(row - 1).getBankaccno());
+			mandatestatus.setCellValue(transactionList2.get(row - 1).getMandatestatus());
+			ifsccode.setCellValue(transactionList2.get(row - 1).getIfsccode());
+			newifsc.setCellValue(transactionList2.get(row - 1).getNewifsc());
+			type1.setCellValue(transactionList2.get(row - 1).getType1());
+			mode.setCellValue(transactionList2.get(row - 1).getMode());
+			nmcode.setCellValue(transactionList2.get(row - 1).getNmcode());
+			deathdate.setCellValue(transactionList2.get(row - 1).getDeathdate());
+			srcebus.setCellValue(transactionList2.get(row - 1).getSrcebus());
+			trusteeclientid.setCellValue(transactionList2.get(row - 1).getTrusteeclientid());
+			trusteename.setCellValue(transactionList2.get(row - 1).getTrusteename());
+			assigneeid.setCellValue(transactionList2.get(row - 1).getAssigneeid());
+			assigneename.setCellValue(transactionList2.get(row - 1).getAssigneename());
+			clientnumber.setCellValue(transactionList2.get(row - 1).getClientnumber());
+			custfullname.setCellValue(transactionList2.get(row - 1).getCustfullname());
+			rs1name.setCellValue(transactionList2.get(row - 1).getRs1name());
+			rs1status.setCellValue(transactionList2.get(row - 1).getRs1status());
+			remark.setCellValue(transactionList2.get(row - 1).getRemark());
+
+			contractnumber.setCellStyle(style1);
+			maturitydate.setCellStyle(style2);
+			type.setCellStyle(style1);
+			appno.setCellStyle(style1);
+			calldesc.setCellStyle(style1);
+			recvd.setCellStyle(style1);
+			epmac.setCellStyle(style1);
+			truefasle.setCellStyle(style1);
+			mandaterefno.setCellStyle(style1);
+			reqntype.setCellStyle(style1);
+			effectivedate.setCellStyle(style1);
+			bankacc.setCellStyle(style1);
+			bankaccno.setCellStyle(style1);
+			mandatestatus.setCellStyle(style1);
+			ifsccode.setCellStyle(style1);
+			newifsc.setCellStyle(style1);
+			type1.setCellStyle(style1);
+			mode.setCellStyle(style1);
+			nmcode.setCellStyle(style1);
+			deathdate.setCellStyle(style1);
+			srcebus.setCellStyle(style1);
+			trusteeclientid.setCellStyle(style1);
+			trusteename.setCellStyle(style1);
+			assigneeid.setCellStyle(style1);
+			assigneename.setCellStyle(style1);
+			clientnumber.setCellStyle(style1);
+			custfullname.setCellStyle(style1);
+			rs1name.setCellStyle(style1);
+			rs1status.setCellStyle(style1);
+			remark.setCellStyle(style1);
+
+		}
+		
+		XSSFSheet sheet12 = workbook.createSheet("ONE RS NOT DONE");
+		XSSFRow rowHeader12 = sheet12.createRow(0);
+		XSSFCell headerCell59 = rowHeader12.createCell(0);
+		XSSFCell headerCell60 = rowHeader12.createCell(1);
+		XSSFCell headerCell61 = rowHeader12.createCell(2);
+		XSSFCell headerCell62 = rowHeader12.createCell(3);
+		XSSFCell headerCell63 = rowHeader12.createCell(4);
+		XSSFCell headerCell64 = rowHeader12.createCell(5);
+
+		XSSFFont font13 = workbook.createFont();
+		font13.setFontName("Calibri");
+		font13.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt212 = workbook.createDataFormat();
+		CellStyle cellStyle12 = workbook.createCellStyle();
+		cellStyle12.setDataFormat(fmt212.getFormat("@"));
+
+		XSSFCellStyle style3 = workbook.createCellStyle();
+		style3.setFont(font13);
+		style3.setDataFormat(fmt212.getFormat("@"));
+		style3.setBorderTop(BorderStyle.THIN);
+		style3.setBorderBottom(BorderStyle.THIN);
+		style3.setBorderRight(BorderStyle.THIN);
+		style3.setBorderLeft(BorderStyle.THIN);
+
+		headerCell59.setCellValue("POLICY_NO");
+		headerCell59.setCellStyle(style3);
+
+		headerCell60.setCellValue("BENEFICIARY_NAME");
+		headerCell60.setCellStyle(style3);
+
+		headerCell61.setCellValue("BENE_ACCOUNT_NO");
+		headerCell61.setCellStyle(style3);
+
+		headerCell62.setCellValue("IFSC_CODE");
+		headerCell62.setCellStyle(style3);
+
+		headerCell63.setCellValue("ADDITIONAL_REF_NO");
+		headerCell63.setCellStyle(style3);
+
+		headerCell64.setCellValue("PAYMENT_REASON");
+		headerCell64.setCellStyle(style3);
+
+		List<ExportOneRsData> transactionList4 = companyinitiateexportservice.co_initiatedAllOneRsDataT01(startdate,enddate);
+		for (int row = 1; row <= transactionList4.size(); row++) {
+			XSSFRow empDataRow = sheet12.createRow(row);
+
+			XSSFCell policyNo = empDataRow.createCell(0);
+			XSSFCell beneficiaryName = empDataRow.createCell(1);
+			XSSFCell beneAccountNo = empDataRow.createCell(2);
+			XSSFCell ifscCode = empDataRow.createCell(3);
+			XSSFCell additionalRefNo = empDataRow.createCell(4);
+			XSSFCell paymentReason = empDataRow.createCell(5);
+
+			policyNo.setCellValue(transactionList4.get(row - 1).getPolicyNo());
+			beneficiaryName.setCellValue(transactionList4.get(row - 1).getBeneficiaryName());
+			beneAccountNo.setCellValue(transactionList4.get(row - 1).getBeneAccountNo());
+			ifscCode.setCellValue(transactionList4.get(row - 1).getIfscCode());
+			additionalRefNo.setCellValue(transactionList4.get(row - 1).getAdditionalRefNo());
+			paymentReason.setCellValue(transactionList4.get(row - 1).getPaymentReason());
+			
+			policyNo.setCellStyle(style2);
+			beneficiaryName.setCellStyle(style2);
+			beneAccountNo.setCellStyle(style2);
+			ifscCode.setCellStyle(style2);
+			additionalRefNo.setCellStyle(style2);
+			paymentReason.setCellStyle(style2);
+
+		}
+		
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
@@ -300,5 +613,7 @@ public class Co_InitiatedEpmFile_Export implements ExportProcessor {
 					.contentLength(file.length()).body(resource);
 		}
 	}
+	
+	
 
 }
