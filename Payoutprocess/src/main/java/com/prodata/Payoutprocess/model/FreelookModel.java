@@ -7,9 +7,44 @@ public class FreelookModel {
 			ageing, escage, tatstatus, recvdby, callsourceref, prodcode, nri, recvdtime, callalerts, modeofdispatch,
 			expresspayout, agentid, advisorname, affinitynonaffinity, srno, Contract_No, contractClient_Number,
 			ContractPolicy_status, ContractSuspence_amount, ContractCust_indicator, ContractDate_of_death,
-			ContractStat_Code, CustomerFullName,holdcallid,holdDate,holdsubtype,holdowner;
+			ContractStat_Code, CustomerFullName,holdcallid,holdDate,holdsubtype,holdowner,holdReason,sumAssured,stampDuty,
+			medicalCharges;
 	
 	
+
+	public String getStampDuty() {
+		return stampDuty;
+	}
+
+	public void setStampDuty(String stampDuty) {
+		this.stampDuty = stampDuty;
+	}
+
+	
+
+	public String getMedicalCharges() {
+		return medicalCharges;
+	}
+
+	public void setMedicalCharges(String medicalCharges) {
+		this.medicalCharges = medicalCharges;
+	}
+
+	public String getSumAssured() {
+		return sumAssured;
+	}
+
+	public void setSumAssured(String sumAssured) {
+		this.sumAssured = sumAssured;
+	}
+
+	public String getHoldReason() {
+		return holdReason;
+	}
+
+	public void setHoldReason(String holdReason) {
+		this.holdReason = holdReason;
+	}
 
 	public String getHoldcallid() {
 		return holdcallid;
@@ -401,12 +436,17 @@ public class FreelookModel {
 				+ ", ContractSuspence_amount=" + ContractSuspence_amount + ", ContractCust_indicator="
 				+ ContractCust_indicator + ", ContractDate_of_death=" + ContractDate_of_death + ", ContractStat_Code="
 				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + ", holdcallid=" + holdcallid
-				+ ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner + "]";
+				+ ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner
+				+ ", holdReason=" + holdReason + ", sumAssured=" + sumAssured + ", stampDuty=" + stampDuty
+				+ ",  medicalCharges=" + medicalCharges + "]";
 	}
 	
 
 	 
 	
+	
+
+		
 	
 
 	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -418,7 +458,8 @@ public class FreelookModel {
 			String advisorname, String affinitynonaffinity, String srno, String contract_No,
 			String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
 			String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
-			String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner) {
+			String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
+			String holdReason, String sumAssured, String stampDuty, String suspenceAmt, String medicalCharges) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -466,9 +507,11 @@ public class FreelookModel {
 		this.holdDate = holdDate;
 		this.holdsubtype = holdsubtype;
 		this.holdowner = holdowner;
+		this.holdReason = holdReason;
+		this.sumAssured = sumAssured;
+		this.stampDuty = stampDuty;
+		this.medicalCharges = medicalCharges;
 	}
-	
-	
 
 	public FreelookModel() {
 

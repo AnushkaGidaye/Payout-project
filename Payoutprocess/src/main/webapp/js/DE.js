@@ -2,7 +2,18 @@
  * 
  */
 
- 
+$(document).ready(function () {
+    $('#checkbox').change(function () {
+        if (!this.checked) 
+            $('#showtablehold').fadeOut('slow');
+        else 
+            $('#showtablehold').fadeIn('slow');
+    });
+});
+	 
+
+
+
 function myFunctioncnc() {
   var cnc = document.getElementById("showcnc");
   

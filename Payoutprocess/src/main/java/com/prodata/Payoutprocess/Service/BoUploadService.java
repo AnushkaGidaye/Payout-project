@@ -67,7 +67,9 @@ public interface BoUploadService {
 
     public String insertstale(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertstale(String status, String runDate, String startTime, String endTime, String messages,String messageData, String contract,String trnNo,
+	public void insertstale(String status, String runDate, String startTime, String endTime, String messages,String messageData, String contract,
+			String trnNo1,String trnNum1, String trnAmt1 ,String trnNo2,String trnNum2,String trnAmt2, String trnNo3,String trnNum3,String trnAmt3,
+			 String trnNo4,String trnNum4,String trnAmt4, String trnNo5,String trnNum5,String trnAmt5,
 			List<MapSqlParameterSource> paramList);
 	// ========================================================================================================================
 
@@ -107,7 +109,8 @@ public interface BoUploadService {
 	  // ========================================================================================================================
 	  public String insertunclaim(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	  public void insertunclaim(String status,String runDate,String startTime,String endTime,String messages,String messageData,String contract,String tranNo,List<MapSqlParameterSource> paramList);
+	  public void insertunclaim(String status,String runDate,String startTime,String endTime,String messages,String messageData,String contract,String trnNo1,String trnNum1, String trnAmt1 ,String trnNo2,String trnNum2,String trnAmt2, String trnNo3,String trnNum3,String trnAmt3,
+				 String trnNo4,String trnNum4,String trnAmt4, String trnNo5,String trnNum5,String trnAmt5,List<MapSqlParameterSource> paramList);
 	  // ========================================================================================================================
 	  public String insertStopPaymentConfirmation(List<MapSqlParameterSource> paramList, HttpSession s);
 	  public void insertStopPaymentConfirmation(String date,String caseNumber,String prnNo,String chqAmt,String chqDate,String chequeNumber,String customerName,String policyNo,String typed,String callId,String clarifications,String name,String remarks,String remarksII,String formula,List<MapSqlParameterSource> paramList);

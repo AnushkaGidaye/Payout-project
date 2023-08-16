@@ -1,6 +1,5 @@
 package com.prodata.Payoutprocess.Controller;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -17,9 +16,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.FreelookService;
-import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
-
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -162,15 +160,16 @@ public class FreelookController {
 			}
 					
 			
- 		else {
-		
- 		boolean insertdiscr = freelookRepo.insertDiscrCases(discrepancy);
- 			/*if(insertdiscr  == true) {*/
- 					return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
-					/* } */
-				
-	//	return "redirect:/freelook/fetchData?policyno="+policyno+"&callid="+callID;
-		}
+		else {
+			
+	 		String insertdiscr = freelookRepo.saveDis(discrepancy);
+	 			/*if(insertdiscr  == true) {*/
+	 					//return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
+	 		return "redirect:/freelook/FreelookCases";
+						/* } */
+					
+		//	return "redirect:/freelook/fetchData?policyno="+policyno+"&callid="+callID;
+			}
   
 	}
 

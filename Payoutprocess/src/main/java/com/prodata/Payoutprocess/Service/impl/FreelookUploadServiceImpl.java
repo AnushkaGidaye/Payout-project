@@ -87,41 +87,60 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[Third_Party_Payment_Data_freelook]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[Third_Party_Payment_Data_freelook]");
 		String sql = "insert into [payout].[dbo].[Third_Party_Payment_Data_freelook] ([Application_Number],[Contract_number],[Third_party_name],[Genders],[Birthdate],[Nation],[Addrs01],[Addrs02],[Addrs03],[Pin_code],[City_Name],[State],[Rescountry],[Pep],[Recipt_number],[Pancard],[Ckycnumber],[Datime],[upl_date],[upl_name]) values (:applicationNumber,:contractNumber,:thirdPartyName,:genders,:birthdate,:nation,:addressLine1,:addressLine2,"
 				+ ":addressLine3,:pinCode,:cityName,:state,:resCountry,:pep,:receiptNumber,:panCard,:ckycNumber,:dateTime,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
 	}
 
-	@Override
-	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
-			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
-			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-			String receiptNumber, String panCard, String ckycNumber, String dateTime,
-			List<MapSqlParameterSource> paramList) {
-		MapSqlParameterSource param = new MapSqlParameterSource();
-        param.addValue("applicationNumber", applicationNumber);
-		param.addValue("contractNumber", contractNumber);
-		param.addValue("thirdPartyName", thirdPartyName);
-		param.addValue("genders", genders);
-		param.addValue("birthdate", birthdate);
-		param.addValue("nation", nation);
-		param.addValue("addressLine1", addressLine1);
-		param.addValue("addressLine2", addressLine2);
-		param.addValue("addressLine3", addressLine3);
-		param.addValue("pinCode", pinCode);
-		param.addValue("cityName", cityName);
-		param.addValue("state", state);
-		param.addValue("resCountry", resCountry);
-		param.addValue("pep", pep);
-		param.addValue("receiptNumber", receiptNumber);
-		param.addValue("panCard", panCard);
-		param.addValue("ckycNumber", ckycNumber);
-		param.addValue("dateTime", dateTime);
-
-		paramList.add(param);
-
-	}
+	
+//	@Override
+//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+//			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+//			List<MapSqlParameterSource> list) {
+//		// TODO Auto-generated method stub
+//		
+//	}
+//	
+//	
+//	@Override
+//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+//<<<<<<< HEAD
+//			String receiptNumber, String panCard, String ckycNumber, String dateTime, 
+//=======
+//			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+//>>>>>>> refs/heads/develop
+//			List<MapSqlParameterSource> paramList) {
+//		MapSqlParameterSource param = new MapSqlParameterSource();
+//        param.addValue("applicationNumber", applicationNumber);
+//		param.addValue("contractNumber", contractNumber);
+//		param.addValue("thirdPartyName", thirdPartyName);
+//		param.addValue("genders", genders);
+//		param.addValue("birthdate", birthdate);
+//		param.addValue("nation", nation);
+//		param.addValue("addressLine1", addressLine1);
+//		param.addValue("addressLine2", addressLine2);
+//		param.addValue("addressLine3", addressLine3);
+//		param.addValue("pinCode", pinCode);
+//		param.addValue("cityName", cityName);
+//		param.addValue("state", state);
+//		param.addValue("resCountry", resCountry);
+//		param.addValue("pep", pep);
+//		param.addValue("receiptNumber", receiptNumber);
+//		param.addValue("panCard", panCard);
+//		param.addValue("ckycNumber", ckycNumber);
+//		param.addValue("dateTime", dateTime);
+//<<<<<<< HEAD
+//=======
+//
+//>>>>>>> refs/heads/develop
+//		paramList.add(param);
+//
+//	}
 	// ================================================================================================================================================================================================
 
 	@Override
@@ -182,8 +201,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[Payout_Contract_Level_Prompt_freelook]");
-		String sql = "insert into [payout].[dbo].[Payout_Contract_Level_Prompt_freelook] ([Contract_No],[Assignee_id],[Assignee_name],[Client_Number],[Policy_Status],[Suspense_amount],[Cust_Full_Name],[Cust_indicator],[Date_of_death],[Product_Code],[Stat_Code],[upl_date],[upl_name]) values (:contractNo,:assigneeId,:assigneeName,:clientNumber,:policyStatus,:suspenseAmount,:custFullName,:custIndicator,:dateOfDeath,:productCode,:statCode,(SELECT CAST( GETDATE() AS Date )),('"
+//		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
+		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],ProductCode,StatCod,[upl_date],[upl_name]) values (:contractNo,:assigneeId,:assigneeName,:clientNumber,:policyStatus,:suspenseAmount,:custFullName,:custIndicator,:dateOfDeath,:productCode,:statCode,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return freelookUploadRepo.insertpayoutcontract(sql, paramList);
 	}
@@ -430,6 +449,19 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 
 	}
 
+	@Override
+	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+			List<MapSqlParameterSource> list) {
+		// TODO Auto-generated method stub
+		
+	}
+//
+//<<<<<<< HEAD
+//	
+//=======
 	 
 
 //	@Override
@@ -447,7 +479,9 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 //			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
 //			String receiptNumber, String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
 //			List<MapSqlParameterSource> paramList) {
+//>>>>>>> refs/heads/develop
 
+	
 	 
 
 	// ================================================================================================================================================================================================

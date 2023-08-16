@@ -40,11 +40,18 @@ public interface FreelookRepo {
 	/*
 	 * boolean insertDiscrCases(FreelookModel freelook);
 	 */
-	boolean insertDiscrCases(DiscrepancyModel discrepancy);
-
+	/*
+	 * String insertDiscrCases(DiscrepancyModel policyno);
+	 */
 	List<DiscrepancyModel> DiscrepancyList(HttpSession s);
 
+	String saveDis(DiscrepancyModel discrepancy);
  
 	String updateOneRupee(String policyno);
+
+	/*
+	 * String insertDiscrCases(String policyno);
+	 */
+	/* String insertDiscrCases(DiscrepancyModel discrepancy); */
 
 }

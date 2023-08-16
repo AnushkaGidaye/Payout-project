@@ -4,12 +4,14 @@ public class DiscrepancyModel {
 	
 	String policyno,CustomerName,ClientID,DiscrepancyTag ;
 
-	public String getPolicyNO() {
+	
+	
+	public String getPolicyno() {
 		return policyno;
 	}
 
-	public void setPolicyNO(String policyNO) {
-		policyno = policyNO;
+	public void setPolicyno(String policyno) {
+		this.policyno = policyno;
 	}
 
 	public String getCustomerName() {
@@ -53,12 +55,10 @@ public class DiscrepancyModel {
 	@Override
 	public String toString() {
 		return "DiscrepancyModel [policyno=" + policyno + ", CustomerName=" + CustomerName + ", ClientID=" + ClientID
-				+ ", DiscrepancyTag=" + DiscrepancyTag + ", getPolicyNO()=" + getPolicyNO() + ", getCustomerName()="
-				+ getCustomerName() + ", getClientID()=" + getClientID() + ", getDiscrepancyTag()="
-				+ getDiscrepancyTag() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode() + ", toString()="
-				+ super.toString() + "]";
+				+ ", DiscrepancyTag=" + DiscrepancyTag + "]";
 	}
-	
+
+	 
 	
 	
 	
