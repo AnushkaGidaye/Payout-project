@@ -81,4 +81,21 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 		return basefilerepo.countOfT01();
 	}
 
+	@Override
+	public int getLatestDataEntryCount(String empId, String currentdate) {
+		return basefilerepo.getLatestCountDataEntry();
+	}
+
+	@Override
+	public int updateDataEntry(String empId) {
+		
+		return basefilerepo.updateDataEntry(empId);
+	}
+
+	@Override
+	public BaseFile getappDetailsDataEntry(String empId) {
+
+		return basefilerepo.getappDetailsDataEntry(empId);
+	}
+
 }

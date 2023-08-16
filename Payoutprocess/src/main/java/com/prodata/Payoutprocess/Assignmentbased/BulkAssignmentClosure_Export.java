@@ -31,6 +31,7 @@ import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.Service.SruExportService;
 import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
 
+
 @Service
 public class BulkAssignmentClosure_Export implements ExportProcessor {
 
