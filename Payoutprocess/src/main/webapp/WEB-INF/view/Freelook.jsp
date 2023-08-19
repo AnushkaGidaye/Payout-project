@@ -88,7 +88,7 @@
         </a>
       </li>
       <li>
-        <a href="#">
+        <a href="../freelook/TppCases">
           <span class="icon"><i class="fa-solid fa-external-link"></i></span>
           <span class="title"id = "lef" >TPP Cases</span>
         </a>
@@ -171,7 +171,7 @@
             <div class="col-md-6 col-lg-6 d-flex align-items-center">
               <div class="card-body p-4 p-lg-5 text-black">
 
-                 <form action="../UploadfreelookFile/uploadFile" name="excel"
+                 <form action="../exportfreelook/exportfile" name="excel"
 					enctype="multipart/form-data" method="get">
 
                   <div class="d-flex align-items-center mb-3 pb-1">
@@ -183,17 +183,17 @@
 
                   <div class="form-outline" style="margin-bottom:20px;">
                   
-                   <select name="dropdownfiles" id="dropdownfiles"
+                   <select name="freelookdropdown" id="dropdownfiles"
 						class="selectpicker show-menu-arrow form-control form-control-md ">
 						
 						<option>--------select--------</option>
-						<c:forEach var="uploadList" items="${uploadList}">
-							<option value="${uploadList}">${uploadList}</option>
+						<c:forEach var="downloadlist" items="${downloadlist}">
+							<option value="${downloadlist}">${downloadlist}</option>
 						</c:forEach>
 					</select> 
 					
 					 <input type="submit" id="reUpload" class="upload"
-						formaction="../freelook/reUpload" value="Get Files"  style="fli">
+						formaction="../freelook/getFile" value="Get Files"  style="fli">
 <!--                     <input type="email" id="form2Example17" class="form-control form-control-md" />
  -->
                   </div>
@@ -219,6 +219,17 @@
                  End Date : <input type="date" name="enddate" class="form-control form-control-sm " />
                  
                  </div>  -->
+<!--                  	<div class="col-md-6 col-sm-6"> -->
+<!-- 				    <form action="../exportcheque/exportfreelook" method="post"> -->
+<!-- 					<div style="margin-left: 71px"> -->
+<!-- 						<b>Select File:</b> <select name="freelookdropdown" -->
+<!-- 							class="selectpicker show-menu-arrow"> -->
+<!-- 							<option>---- Select File ----</option> -->
+<!-- 						 	<option>BulkAssignmentCreationformat</option> -->
+<!-- 							<option>BulkAssignmentClosureformat</option> -->
+							
+<!-- 						</select> -->
+<!-- 					</div> -->
                  
                  <input type="submit" class="mybutton2"
 						style="margin-left: 160px" formmethod="post"
@@ -227,16 +238,17 @@
                  </form>
 
               </div>
+          
               
             </div>
-            
           </div>
-          
+       
         </div>
-        
+          
       </div>
       
     </div>
+  </div>
   </div>
 </section>
 
@@ -279,7 +291,7 @@
 			<div class="col-md-6 col-sm-6">
 				<form action="../exportcheque/exportfile" method="post">
 					<div style="margin-left: 71px">
-						<b>Select File:</b> <select name="chequeddropdown"
+						<b>Select File:</b> <select name="freelookdropdown"
 							class="selectpicker show-menu-arrow">
 							<option>---- Select File ----</option>
 						 	<option>Stop_payment_01072023_New ac</option>

@@ -8,9 +8,56 @@ public class FreelookModel {
 			expresspayout, agentid, advisorname, affinitynonaffinity, srno, Contract_No, contractClient_Number,
 			ContractPolicy_status, ContractSuspence_amount, ContractCust_indicator, ContractDate_of_death,
 			ContractStat_Code, CustomerFullName,holdcallid,holdDate,holdsubtype,holdowner,holdReason,sumAssured,stampDuty,
-			medicalCharges;
+			medicalCharges,notesByAssignee,documentReceived,Assignee,assigneeGroup,subGroup,decision;
 	
-	
+
+	public String getDecision() {
+		return decision;
+	}
+
+	public void setDecision(String decision) {
+		this.decision = decision;
+	}
+
+	public String getNotesByAssignee() {
+		return notesByAssignee;
+	}
+
+	public void setNotesByAssignee(String notesByAssignee) {
+		this.notesByAssignee = notesByAssignee;
+	}
+
+	public String getDocumentReceived() {
+		return documentReceived;
+	}
+
+	public void setDocumentReceived(String documentReceived) {
+		this.documentReceived = documentReceived;
+	}
+
+	public String getAssignee() {
+		return Assignee;
+	}
+
+	public void setAssignee(String assignee) {
+		Assignee = assignee;
+	}
+
+	public String getAssigneeGroup() {
+		return assigneeGroup;
+	}
+
+	public void setAssigneeGroup(String assigneeGroup) {
+		this.assigneeGroup = assigneeGroup;
+	}
+
+	public String getSubGroup() {
+		return subGroup;
+	}
+
+	public void setSubGroup(String subGroup) {
+		this.subGroup = subGroup;
+	}
 
 	public String getStampDuty() {
 		return stampDuty;
@@ -438,7 +485,9 @@ public class FreelookModel {
 				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + ", holdcallid=" + holdcallid
 				+ ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner
 				+ ", holdReason=" + holdReason + ", sumAssured=" + sumAssured + ", stampDuty=" + stampDuty
-				+ ",  medicalCharges=" + medicalCharges + "]";
+				+ ", medicalCharges=" + medicalCharges + ", notesByAssignee=" + notesByAssignee + ", documentReceived="
+				+ documentReceived + ", Assignee=" + Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup="
+				+ subGroup + ", decision=" + decision + "]";
 	}
 	
 
@@ -449,6 +498,10 @@ public class FreelookModel {
 		
 	
 
+
+	
+	
+	
 	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
 			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
@@ -459,7 +512,8 @@ public class FreelookModel {
 			String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
 			String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
 			String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
-			String holdReason, String sumAssured, String stampDuty, String suspenceAmt, String medicalCharges) {
+			String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
+			String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -511,7 +565,28 @@ public class FreelookModel {
 		this.sumAssured = sumAssured;
 		this.stampDuty = stampDuty;
 		this.medicalCharges = medicalCharges;
+		this.notesByAssignee = notesByAssignee;
+		this.documentReceived = documentReceived;
+		Assignee = assignee;
+		this.assigneeGroup = assigneeGroup;
+		this.subGroup = subGroup;
+		this.decision = decision;
 	}
+
+	public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
+			String assigneeGroup, String subGroup) {
+		super();
+		this.callid = callid;
+		this.notesByAssignee = notesByAssignee;
+		this.documentReceived = documentReceived;
+		Assignee = assignee;
+		this.assigneeGroup = assigneeGroup;
+		this.subGroup = subGroup;
+	}
+	
+	
+	
+
 
 	public FreelookModel() {
 

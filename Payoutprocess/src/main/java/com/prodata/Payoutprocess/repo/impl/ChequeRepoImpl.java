@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
+import com.prodata.Payoutprocess.model.ElectronicPaymentDataModel;
 import com.prodata.Payoutprocess.model.ExportCncFile;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
@@ -375,7 +376,37 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	@Override
 	public List<ChequeReprocessingModel> chequeMisfile(String startdate, String enddate) {
-		// TODO Auto-generated method stub
-		return null;
+
+		
+		
+		
+		final String query = "select currentdate,recvddatedateformat,subtype,callcategory,callid,policyno,callsource,policystatusBO,location1,state,calldesc,days,ageing,tatstatus,\r\n"
+				+ "recvdby,callsourceref,prodcode,Ownershhip,status,Reason,BasePrn,AccountNo,IFSCCode,NMCode,Mode,clientNumber,[customer fullname],[assign name],\r\n"
+				+ "[assign id],prn,chequeNo,chequeDate,Amount,Status2,paymentreason,RepatAlert,OneRsCreditRemark,OneRsCheckingName,Indicator,holdReason,\r\n"
+				+ "HoldCallId,calldesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]  where currentdate between '"+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" "+query);
+		
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1),
+							rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6),
+							rs.getString(7), rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11),
+							rs.getString(12), rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),
+							rs.getString(17), rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21),
+							rs.getString(22), rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26),
+							rs.getString(27), rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31),
+							rs.getString(32), rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36),
+							rs.getString(37), rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41),
+							rs.getString(42), rs.getString(43));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
 	}
 }

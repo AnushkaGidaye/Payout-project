@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.Service.FreelookService;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -91,6 +92,17 @@ public class FreelookServiceImpl  implements FreelookService {
 	public List<FreelookModel> chequeCaseList(HttpSession s) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public int TppCasesCount(HttpSession s) {
+		
+		return freelookRepo.TppCasesCount(s);
+	}
+
+	@Override
+	public List<TppCaseModel> tppCaseList(HttpSession s) {
+		return freelookRepo.tppCaseList(s);
 	}
 
 

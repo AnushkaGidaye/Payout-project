@@ -1,6 +1,5 @@
 package com.prodata.Payoutprocess.Service.impl;
 
-import java.sql.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -93,6 +92,19 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
 	}
 
+//	
+//	@Override
+//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+//			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+//			List<MapSqlParameterSource> list) {
+//		// TODO Auto-generated method stub
+//		
+//	}
+
+	
+	 
 	
 //	@Override
 //	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
@@ -105,42 +117,36 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 //	}
 //	
 //	
-//	@Override
-//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
-//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
-//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-//<<<<<<< HEAD
-//			String receiptNumber, String panCard, String ckycNumber, String dateTime, 
-//=======
-//			String receiptNumber, String panCard, String ckycNumber, String dateTime,
-//>>>>>>> refs/heads/develop
-//			List<MapSqlParameterSource> paramList) {
-//		MapSqlParameterSource param = new MapSqlParameterSource();
-//        param.addValue("applicationNumber", applicationNumber);
-//		param.addValue("contractNumber", contractNumber);
-//		param.addValue("thirdPartyName", thirdPartyName);
-//		param.addValue("genders", genders);
-//		param.addValue("birthdate", birthdate);
-//		param.addValue("nation", nation);
-//		param.addValue("addressLine1", addressLine1);
-//		param.addValue("addressLine2", addressLine2);
-//		param.addValue("addressLine3", addressLine3);
-//		param.addValue("pinCode", pinCode);
-//		param.addValue("cityName", cityName);
-//		param.addValue("state", state);
-//		param.addValue("resCountry", resCountry);
-//		param.addValue("pep", pep);
-//		param.addValue("receiptNumber", receiptNumber);
-//		param.addValue("panCard", panCard);
-//		param.addValue("ckycNumber", ckycNumber);
-//		param.addValue("dateTime", dateTime);
-//<<<<<<< HEAD
-//=======
-//
-//>>>>>>> refs/heads/develop
-//		paramList.add(param);
-//
-//	}
+	@Override
+	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
+			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+         String receiptNumber, String panCard, String ckycNumber, String dateTime, 
+			
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+        param.addValue("applicationNumber", applicationNumber);
+		param.addValue("contractNumber", contractNumber);
+		param.addValue("thirdPartyName", thirdPartyName);
+		param.addValue("genders", genders);
+		param.addValue("birthdate", birthdate);
+		param.addValue("nation", nation);
+		param.addValue("addressLine1", addressLine1);
+		param.addValue("addressLine2", addressLine2);
+		param.addValue("addressLine3", addressLine3);
+		param.addValue("pinCode", pinCode);
+		param.addValue("cityName", cityName);
+		param.addValue("state", state);
+		param.addValue("resCountry", resCountry);
+		param.addValue("pep", pep);
+		param.addValue("receiptNumber", receiptNumber);
+		param.addValue("panCard", panCard);
+		param.addValue("ckycNumber", ckycNumber);
+		param.addValue("dateTime", dateTime);
+		paramList.add(param);
+
+		}
+
 	// ================================================================================================================================================================================================
 
 	@Override
@@ -449,37 +455,6 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 
 	}
 
-	@Override
-	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
-			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
-			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-			String receiptNumber, String panCard, String ckycNumber, String dateTime,
-			List<MapSqlParameterSource> list) {
-		// TODO Auto-generated method stub
-		
-	}
-//
-//<<<<<<< HEAD
-//	
-//=======
-	 
-
-//	@Override
-//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
-//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
-//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-//			String receiptNumber, String panCard, String ckycNumber, String dateTime,
-//			List<MapSqlParameterSource> list) {
-		// TODO Auto-generated method stub
-		
-//	}
-	
-//	public void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName,
-//			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
-//			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
-//			String receiptNumber, String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
-//			List<MapSqlParameterSource> paramList) {
-//>>>>>>> refs/heads/develop
 
 	
 	 
