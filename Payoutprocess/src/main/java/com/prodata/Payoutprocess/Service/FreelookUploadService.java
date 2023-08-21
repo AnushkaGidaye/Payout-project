@@ -102,8 +102,11 @@ public interface FreelookUploadService {
 	public void insertMedicalTrigger(String contractNumber, String transactionCode, String medRecdBranch,
 			String zdoctorCode, String totalSumInsured, String callID, List<MapSqlParameterSource> list);
 
-	
-	 
+ 	// ========================================================================================================================
+
+      public String insertMedicalFixFile(List<MapSqlParameterSource>  paramList, HttpSession s);
+      
+      public void insertMedicalFixFile(String doctorcode,String test,String charges, List<MapSqlParameterSource> list);
 }
 	
   
