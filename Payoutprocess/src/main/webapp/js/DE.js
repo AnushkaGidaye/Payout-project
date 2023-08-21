@@ -10,7 +10,16 @@ $(document).ready(function () {
             $('#showtablehold').fadeIn('slow');
     });
 });
-	 
+$(document).ready(function () {
+    $('#selectchoice').change(function () {
+        if ($(this).val() == "yes") {
+            $('#reasonsdis').fadeIn('slow');
+        } else if ($(this).val() == "no") {
+            $('#reasonsdis').fadeOut('slow');
+        }
+    });
+});
+
 
 
 
@@ -55,7 +64,34 @@ function myFunctiondis() {
     dis.style.display = "none";
   }
 }
+ 
 
+/*
+$("#selectchoice").change(function() {
+		if ($("#selectchoice").val()=='yes') {
+			
+			alert("yes");
+			$("#adddiscr").show();
+			$("#discripancytag").show();
+			$("#othersreason").show();
+			$("#others").show();
+			 
+		
+		} 
+		else if ($('#selectchoice').val() == 'no') {
+			
+			alert("no");
+			
+			
+			$("#discripancytag").hide();
+			$("#adddiscr").hide();
+			$("#othersreason").hide();
+			$("#others").hide();
+			 
+			
+		}
 
+	});
+*/
 
  

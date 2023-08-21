@@ -70,7 +70,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public int freelookCount(HttpSession s) {
-	    String sql = "select count(*) FROM [payout].[dbo].[tbl_freelook] WHERE (callsource NOT IN ('legal') or callsource is null) and ContractPolicy_status in('FL','CFi') and PAY_TYPE in('3','7','6','B','C') and callid is Not NULL";
+	    String sql = "select count(*) FROM [payout].[dbo].[tbl_freelook] WHERE (callsource NOT IN ('legal') or callsource is null) and ContractPolicy_status in('FL','CFi') and PAY_TYPE in('3','7','6','B','C') and OneRupeeFlag !='Y' and callid is Not NULL";
 
 	    int count = jdbctemplate.queryForObject(sql, Integer.class);
 	    return count;
@@ -99,7 +99,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<FreelookModel> freelookCaseList(HttpSession s) {// UI policy list show click on dataentry
 		List<FreelookModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where ContractPolicy_status  in( 'FL','CFL') and PAY_TYPE in('3','7','6','B','C') and callid is Not NULL ORDER BY subtype ASC",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where ContractPolicy_status  in( 'FL','CFL') and PAY_TYPE in('3','7','6','B','C') and OneRupeeFlag !='Y' and callid is Not NULL  ORDER BY subtype ASC",
 				new freelookCaseRowMapper());
 		return l;
 	}
@@ -196,7 +196,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId) {
 		List<FreelookModel> l = jdbctemplate.query(
-				"select  * from [payout].[dbo].[tbl_freelook] where policyno=? and callid= ?  and countif='1'",
+				"select  * from [payout].[dbo].[tbl_freelook] where policyno=? and callid= ? and countif='1' ",
 				new ToDoListintenalRowMapper1(), policyNo, callId);
 		return l;
 	}
@@ -209,6 +209,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 			freelook.setCallid(rs.getString("callid"));
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setApplicationno(rs.getString("applicationno"));
+			freelook.setSubtype(rs.getString("subtype"));
 			freelook.setCustomerFullName(rs.getString("customer fullname"));
 			freelook.setCustid(rs.getString("custid"));
 			freelook.setRecvddatedateformat(rs.getString("recvddatedateformat"));

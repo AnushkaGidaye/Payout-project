@@ -45,9 +45,7 @@
 
 <spring:url value="../js/DE.js" var="dejs" />
 <script src="${ dejs }"></script>
-
-
-
+ 
 
 <link rel="stylesheet" href="../css/DE.css">
 
@@ -167,7 +165,7 @@
 
 														<tr>
 															<td>Customer Name :</td>
-															<td><input type="text" style="width: 308px"
+															<td><input type="text" 
 																name="CustomerName" readonly tabindex=-1
 																value="${policylist.getCustomerFullName() }"
 																onCopy="return false" onPaste="return false"></td>
@@ -177,7 +175,7 @@
 														<tr>
 															<td>Subtype :</td>
 															<td><input type="text" name="holdsubtype"
-																value="${policylist.getHoldsubtype()}" readonly
+																value="${policylist.getSubtype()}" readonly
 																tabindex=-1 onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
@@ -205,21 +203,14 @@
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
-
 														<tr>
-															<td>Hold Call Id :</td>
-															<td><input type="text" name="holdcallid" readonly value=" ${policylist.getHoldcallid() }"
-																tabindex=-1 onCopy="return false" onDrag="return false"
-																onCopy="return false" onDrop="return false"
-																onPaste="return false"></td>
-														</tr>
-														<tr> 
-															<td>Owner :</td>
-															<td><input type="text" name="holdowner" readonly value=" ${policylist.getHoldowner() }"
-																tabindex=-1 onCopy="return false" onDrag="return false"
+															<td>Hold Flag :</td>
+															<td><input type="text" name="holdreason" readonly
+																tabindex=-1 value=" ${policylist.getHoldReason()}"
+																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
-														<tr> 
+ 														<tr> 
 															<td>Click To View Hold Table :
        <!--  <select name="hold" id="holdSelect">
             <option value="select">---Select---</option>
@@ -282,26 +273,29 @@
 														<td>Suspense Amount :</td>
 														<td><input type="text" name="clientType" value="${policylist.getContractSuspence_amount()}"
 															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false"></td>
+															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
+													
 													<tr>
 														<td>Sum Assured :</td>
-														<%-- <td><form:input path="policyno"/> </td> --%>
-														<td><input type="text" name="vPolicyNo"  value="${policylist.getSumAssured()}
-															id="vPolicyNo" onDrag="return false"
-															onDrop="return false" autocomplete="off" /></td>
+														<td><input type="text" name="vPolicyNo" id="vPolicyNo" value="${policylist.getSumAssured()}"
+															onCopy="return false" onDrag="return false"
+															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
-													<tr>
+  													<tr>
 														<td>StampDuty :</td>
-														<td><input type="text" name="vPolicyNo" value="${policylist.getStampDuty()}
+														<td><input type="text" name="vPolicyNo" value="${policylist.getStampDuty()}"
 															id="vPolicyNo" onDrag="return false"
-															onDrop="return false" autocomplete="off" /></td>
+															onDrop="return false" autocomplete="off" readonly></td>
 													</tr>
 													<tr>
 														<td>Medical charges :</td>
-														<td><input type="text" name="vPolicyNo"
+														<td>
+  														 <input type="text" name="vPolicyNo"
 															id="vPolicyNo" onDrag="return false"
-															onDrop="return false" autocomplete="off" /></td>
+															onDrop="return false" autocomplete="off">
+ 															<button type="button" class="btn btn-outline-secondary">Charges</button>
+														</td>
 													</tr>
 
 												</table>
@@ -340,7 +334,7 @@
 													<tr>
 														<td>V Policy No. :</td>
  														<td><input type="text" name="vPolicyNo"
-															id="vPolicyNo" onDrag="return false"
+															id="vPolicyNo" style="text-align: right;" onDrag="return false"
 															onDrop="return false" autocomplete="off" /></td>
 													</tr>
 													<tr>
@@ -412,7 +406,12 @@
 															id="assigneeId" onblur="getAssigneeId(this)"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false" value=" "
-															readonly></td>
+															readonly>
+														</td>
+														<td id="tdnoc">NOC <input type="radio" id="nocyes"
+															name="noc" value="Yesnoc">&nbsp;Yes <br> NOC
+															<input type="radio" id="nocno" name="noc" value="nonoc">&nbsp;No
+														</td>
 													</tr>
 
 
@@ -428,7 +427,7 @@
 
 													<tr>
 														<td>Cust Name :</td>
-														<td><input type="text" style="width: 308px"
+														<td><input type="text" 
 															name="custName" readonly tabindex=-1 value=" "
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
@@ -473,7 +472,7 @@
 													<tr>
 														<td>Branch Name :</td>
 														<td><input type="text" name="branchname"
-															style="width: 308px" id="branchname" readonly tabindex=-1
+															id="branchname" readonly tabindex=-1
 															value="" onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -514,14 +513,14 @@
 
 														<td>Discrepancy Tag :</td>
 														<td>
-															<div class="disctag">
+															<div class="disctag" id="reasonsdis" style="display: none;" >
 
-																<form:checkboxes var="displaydata" name="DiscrepancyTag"
+																<form:checkboxes var="displaydata" id="discripancytag" name="DiscrepancyTag"
 																	items="${ displaydata }" path="displaydata" />
 																<!-- </br>  -->
 																<input type="checkbox" name="DiscrepancyTag"
-																	value="${ displaydata }" id="othercheck"> <span
-																	id="otherchk">OTHER</span> <input type="text"
+																	value="${ displaydata }" id="othersreason"> <span
+																	id="others">OTHER</span> <input type="text"
 																	name="otherdis" id="adddiscr" autocomplete="off">
 
 															</div>
