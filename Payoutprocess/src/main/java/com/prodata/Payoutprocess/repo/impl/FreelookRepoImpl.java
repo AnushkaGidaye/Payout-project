@@ -2,17 +2,22 @@ package com.prodata.Payoutprocess.repo.impl;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -23,9 +28,15 @@ public class FreelookRepoImpl implements FreelookRepo {
 	JdbcTemplate jdbctemplate;
 
 	@Override
-	public List<String> fetchFileName() {
+	public List<String> fetchFileName() {            //upload file
 		return jdbctemplate.queryForList("select [FileName] from [payout].[dbo].[freelook_FileName] where flag = 'Y'",
 				String.class);
+	}
+
+	@Override
+	public List<String> exportFetchFileName() {
+		return jdbctemplate.queryForList(        //export file
+				"select [filename] from [payout].[dbo].[tbl_FreelookExportFile] where flag = 'Y'", String.class);
 	}
 
 	@Override
@@ -70,17 +81,23 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public int freelookCount(HttpSession s) {
-	    String sql = "select count(*) FROM [payout].[dbo].[tbl_freelook] WHERE (callsource NOT IN ('legal') or callsource is null) and ContractPolicy_status in('FL','CFi') and PAY_TYPE in('3','7','6','B','C') and OneRupeeFlag !='Y' and callid is Not NULL";
-
-	    int count = jdbctemplate.queryForObject(sql, Integer.class);
-	    return count;
+	  String sql = "select count(*) FROM [payout].[dbo].[tbl_freelook] WHERE (callsource NOT IN ('legal') or callsource is null) and ContractPolicy_status in('FL','CFi') and PAY_TYPE in('3','7','6','B','C') and OneRupeeFlag !='Y' and callid is Not NULL";
+		int count = jdbctemplate.queryForObject(sql, Integer.class);
+		return count;
 	}
-	
-	
+
+	@Override
+	public int TppCasesCount(HttpSession s) {
+		String sql = "select count(*) from [payout].[dbo].[FreelookTpp]";
+		int count = jdbctemplate.queryForObject(sql, Integer.class);
+		return count;
+	}
+
 	@Override
 	public int freelookDiscrpancyCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-				"SELECT count(*) FROM [payout].[dbo].[tbl_freelook] WHERE ContractPolicy_status  in( 'FL','CFL')", Integer.class);
+				"SELECT count(*) FROM [payout].[dbo].[tbl_freelook] WHERE ContractPolicy_status  in( 'FL','CFL')",
+				Integer.class);
 		return count;
 	}
 
@@ -91,10 +108,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		return count;
 	}
-	
- 	
-	
-	//=====================================================================
+
+	// =====================================================================
 
 	@Override
 	public List<FreelookModel> freelookCaseList(HttpSession s) {// UI policy list show click on dataentry
@@ -114,18 +129,18 @@ public class FreelookRepoImpl implements FreelookRepo {
 //			freelook.setCallsource(rs.getString("callsource"));
 			freelook.setSubtype(rs.getString("subtype"));
 			freelook.setAgeing(rs.getString("ageing"));
-			
+
 			return freelook;
 		}
 	}
-	
+
 //	====================================================================
 
-	//discrepancy cases
-	
+	// discrepancy cases
+
 	@Override
 	public List<FreelookModel> freelookPayoutContractList(HttpSession s) {
-		
+
 		List<FreelookModel> l = jdbctemplate.query(
 				"SELECT ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing FROM tbl_freelook where ContractPolicy_status NOT IN('FL','CFI')",
 				new freelookPayoutContractRowMapper());
@@ -139,18 +154,17 @@ public class FreelookRepoImpl implements FreelookRepo {
 			freelook.setSrno(rs.getString("srno"));
 			freelook.setPolicyno(rs.getString("policyno"));
 			freelook.setCallid(rs.getString("callid"));
- 			freelook.setSubtype(rs.getString("subtype"));
+			freelook.setSubtype(rs.getString("subtype"));
 			freelook.setAgeing(rs.getString("ageing"));
 			return freelook;
 		}
 	}
- 	
-	
 
 	@Override
 	public List<DiscrepancyModel> DiscrepancyList(HttpSession s) {
- List<DiscrepancyModel> d = jdbctemplate.query("Select PolicyNo from [payout].[dbo].[tbl_discrepancyCases] ", new DiscrpancyCaseRowMapper());
-  		return d ;
+		List<DiscrepancyModel> d = jdbctemplate.query("Select PolicyNo from [payout].[dbo].[tbl_discrepancyCases] ",
+				new DiscrpancyCaseRowMapper());
+		return d;
 	}
 
 	public static class DiscrpancyCaseRowMapper implements RowMapper<DiscrepancyModel> {
@@ -159,17 +173,16 @@ public class FreelookRepoImpl implements FreelookRepo {
 		public DiscrepancyModel mapRow(ResultSet rs, int rowNum) throws SQLException {
 			DiscrepancyModel discrepancy = new DiscrepancyModel();
 			discrepancy.setPolicyno(rs.getString("PolicyNo"));
- 
+
 			return discrepancy;
 		}
 
 	}
 
- 	
 	@Override
 	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
 		List<FreelookModel> p = jdbctemplate.query(
-				 
+
 				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where ContractPolicy_status  in( 'FL','CFL') union select ROW_NUMBER() over(order by [callsource] asc) as srno,PolicyNo,callid,subtype,ageing from tbl_discrepancyCases",
 				new freelookDiscrpancyCaseRowMapper());
 		return p;
@@ -190,7 +203,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		}
 
 	}
-	
+
 //==================================================================================================	
 
 	@Override
@@ -220,11 +233,9 @@ public class FreelookRepoImpl implements FreelookRepo {
 			freelook.setLocation1(rs.getString("location1"));
 			freelook.setHoldReason(rs.getString("holdReason"));
 			freelook.setCallsource(rs.getString("callsource"));
-            freelook.setSumAssured(rs.getString("sumAssured"));
-            freelook.setStampDuty(rs.getString("stampDuty"));
+			freelook.setSumAssured(rs.getString("sumAssured"));
+			freelook.setStampDuty(rs.getString("stampDuty"));
 			freelook.setContractSuspence_amount(rs.getString("ContractSuspence_amount"));
-			
-
 
 //			assignment.setMailredate(rs.getString("mailrecdate"));
 //			assignment.setAssignby(rs.getString("assignedby"));
@@ -252,10 +263,9 @@ public class FreelookRepoImpl implements FreelookRepo {
 		}
 
 	}
-	
+
 //==============================================================================
-	
- 
+
 	@Override
 	public List<String> fetchdiscripancytag() {
 
@@ -264,7 +274,6 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	}
 
-	
 	@Override
 	public List<FreelookModel> fetchfreelookPolicy(HttpSession s) {
 		// TODO Auto-generated method stub
@@ -281,21 +290,91 @@ public class FreelookRepoImpl implements FreelookRepo {
 	 * 
 	 * ); return null ; }
 	 */
-	
+
 	@Override
 	public String updateOneRupee(String policyno) {
 
-		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set OneRupeeFlag='Y' where policyno=?",policyno);
-		
+		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set OneRupeeFlag='Y' where policyno=?", policyno);
+
 		return null;
 	}
 
 	@Override
 	public String saveDis(DiscrepancyModel discrepancy) {
-		
-		 String sql ="insert into [payout].[dbo].[tbl_discrepancyCases]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)";
-		 jdbctemplate.update(sql ,discrepancy.getPolicyno(),discrepancy.getCustomerName(),discrepancy.getClientID(),discrepancy.getDiscrepancyTag());
+
+		String sql = "insert into [payout].[dbo].[tbl_discrepancyCases]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)";
+		jdbctemplate.update(sql, discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientID(),
+				discrepancy.getDiscrepancyTag());
 		return null;
+	}
+
+	@Override
+	public List<TppCaseModel> tppCaseList(HttpSession s) { // UI policy list show click on dataentry
+		List<TppCaseModel> l = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid from [payout].[dbo].[FreelookTpp]",
+				new tppCaseRowMapper());
+		return l;
+	}
+
+	private static class tppCaseRowMapper implements RowMapper<TppCaseModel> {
+		@Override
+		public TppCaseModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			TppCaseModel tppcase = new TppCaseModel();
+			tppcase.setSrNO(rs.getString("srNO"));
+			tppcase.setPolicyno(rs.getString("policyno"));
+			tppcase.setCallid(rs.getString("callid"));
+//			freelook.setCallsource(rs.getString("callsource"));
+
+			return tppcase;
+		}
+	}
+
+//	--------------------------------------------Export------------------------------------------------
+
+	@Override
+	public List<FreelookModel> bulkAssClosurefile(String startdate, String enddate) {
+
+		final String query = "select callid from [payout].[dbo].[tbl_freelook] where  todadate between '" + startdate
+				+ "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
+			@Override
+			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<FreelookModel> studentList = new ArrayList<FreelookModel>();
+				while (rs.next()) {
+					FreelookModel student = new FreelookModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+	@Override
+	public List<FreelookModel> bulkAssCreationfile(String startdate, String enddate) {
+
+		final String query = "select callid from [payout].[dbo].[tbl_freelook] where  todadate between '" + startdate
+				+ "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
+			@Override
+			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<FreelookModel> studentList = new ArrayList<FreelookModel>();
+				while (rs.next()) {
+					FreelookModel student = new FreelookModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
 	}
 
 }

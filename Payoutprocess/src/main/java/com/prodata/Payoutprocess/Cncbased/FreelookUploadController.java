@@ -81,6 +81,9 @@ public class FreelookUploadController {
 		else if ("Spaarc Assignment Report".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(SpaarcAssignmentReportUpload.class);
+		} else if ("Medical File".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(MedicalFileUpload.class);
 		} 
 
 		else {

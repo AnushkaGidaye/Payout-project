@@ -266,10 +266,7 @@ public class ChequeMisExport implements ExportProcessor {
 		List<ChequeReprocessingModel> transactionList = chequeRepo.chequeMisfile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 
-			System.out.println("out =========");
 			XSSFRow empDataRow = sheet.createRow(row);
-			
-			
 			XSSFCell currentDate = empDataRow.createCell(0);
 			XSSFCell recvdDate = empDataRow.createCell(1);
 			XSSFCell subType = empDataRow.createCell(2);

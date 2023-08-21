@@ -19,10 +19,10 @@ import com.prodata.Payoutprocess.Cncbased.CallCloseChequeExport;
 import com.prodata.Payoutprocess.Cncbased.ChequeMisExport;
 import com.prodata.Payoutprocess.Cncbased.DeathCaseExportChequeExport;
 import com.prodata.Payoutprocess.Cncbased.HoldReasonChequeExport;
+import com.prodata.Payoutprocess.Cncbased.StaleReversalChequeUpload;
 import com.prodata.Payoutprocess.Companyinitiated.BulkCallCreation_Export;
 import com.prodata.Payoutprocess.Companyinitiated.HoldBifurcation_Export;
 import com.prodata.Payoutprocess.Companyinitiated.IBankManual_Export;
-import com.prodata.Payoutprocess.Companyinitiated.MandateVerification_Export;
 import com.prodata.Payoutprocess.Companyinitiated.PaymentCreation_Export;
 import com.prodata.Payoutprocess.Companyinitiated.ReOneUploadCordy_Export;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
@@ -76,7 +76,7 @@ public class ChequeReprocessingExport {
 
 			} else if ("Payment Creation".equalsIgnoreCase(chequeddropdown)) {
 
-				export = context.getBean(IBankManual_Export.class);
+				export = context.getBean(PaymentCreation_Export.class);
 			}else if ("Hold Release".equalsIgnoreCase(chequeddropdown)) { // done
 
 				export = context.getBean(HoldReasonChequeExport.class);

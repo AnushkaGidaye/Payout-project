@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.xmlbeans.impl.xb.xsdschema.Public;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
@@ -18,6 +19,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.prodata.Payoutprocess.Service.FreelookService;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -52,6 +54,14 @@ public class FreelookController {
 	}
 	
 	
+	@GetMapping("/getFile")
+	public String  getFile(Model m) {
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_FreelookExportFile] set flag='Y'");
+		List<String> downloadlist = freelookRepo.exportFetchFileName();
+		m.addAttribute("downloadlist", downloadlist);
+		return "Freelook";
+	}
+	
 	@GetMapping("/FreelookCases")   // count 
 	public String Cheque(Model m, HttpSession s, UserModel user) {
 
@@ -68,6 +78,54 @@ public class FreelookController {
 		return "TodolistFreelook";
 
 	}
+	
+	
+	@GetMapping("/TppCases")   //  tpp count 
+	public String TppCases(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = freelookService.userlist(user, s);
+		List<UserModel> loginuser = freelookService.loginusername(user, s);
+		int count = freelookService.TppCasesCount(s);
+		List<TppCaseModel> list = freelookService.tppCaseList(s);
+  
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TppCasePage";
+
+	}
+	
+//	@GetMapping("/fetchTppData") // database through fetch data UI with policy and call id
+//	public String fetchTppData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+//			HttpSession s) {
+//
+//		System.out.println("policy " + policyNo);
+//		System.out.println("callId" + callID);
+//		String currentdate = jdbctemplate.queryForObject(
+//				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+//				String.class);
+//
+//
+//		List<TppCaseModel> policylist = freelookService.fetchfreelookPolicy(policyNo, s, callID);
+//		List<String> displaydata = freelookService.fetchdiscripancytag();
+//		
+//		System.out.println(policylist );
+//
+//		m.addAttribute("policylist", policylist);
+//		m.addAttribute("displaydata", displaydata);
+//		s.setAttribute("currentdate", currentdate);
+//
+//
+//		return "DataEntry";
+//	}
+	
+	
+	
+	
+	
+	
 	
 	
 	@GetMapping("/FreelookDiscCases")   //Discrpancy count 

@@ -32,6 +32,7 @@ public interface FreelookUploadRepo {
 	
 	public String insertMedicalTriggerCase(String query, List<MapSqlParameterSource> params);
 
+	public String insertMedicalFixFile(String query, List<MapSqlParameterSource> params);
 
 
 }

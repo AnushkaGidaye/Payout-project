@@ -63,6 +63,8 @@ public class BoUploadServiceImpl implements BoUploadService {
 //		jdbctemplate.update("truncate table [payout].[dbo].[prn_reqiure]");
 		String sql = "insert into [payout].[dbo].[prn_reqiure] ([contractnumber],[sacscode],[sacstype],[paytype],[prn],[paymentdate],[origamount],[procind],[paymentreason],[upl_date],[upl_name]) values (:contractnumber,:sacscode,:sacstype,:paytype,:prn,:paymentdate,:origamount,:procind,:paymentreason,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
+		
+		jdbctemplate.update("Delete from [payout].[dbo].[prn_reqiure] where paytype in ('R','')");
 		return Bouplrepo.insertpayoutcontract(sql, paramList);
 	}
 

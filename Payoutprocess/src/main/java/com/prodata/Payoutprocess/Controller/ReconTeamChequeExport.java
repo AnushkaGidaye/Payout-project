@@ -120,7 +120,7 @@ public class ReconTeamChequeExport implements ExportProcessor {
 		headerCell10.setCellStyle(style);
 		
 		
-		List<ChequeReprocessingModel> transactionList = chequeRepo.callClosefile(startdate, enddate);
+		List<ChequeReprocessingModel> transactionList = chequeRepo.reconTeamfile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -170,9 +170,9 @@ public class ReconTeamChequeExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Call Close" + today + ".xlsx")) {
+				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Recon Status" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Call Close" + today
+			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Recon Status" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

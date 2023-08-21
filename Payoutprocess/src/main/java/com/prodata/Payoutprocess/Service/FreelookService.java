@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
@@ -21,6 +22,10 @@ public interface FreelookService {
 	List<UserModel> loginusername(UserModel user, HttpSession s);
 
 	int freelookCount(HttpSession s);
+	
+
+	int TppCasesCount(HttpSession s);
+
 	
 	int freelookDiscrpancyCount(HttpSession s);
 
@@ -42,6 +47,14 @@ public interface FreelookService {
 
 
 	List<DiscrepancyModel> DiscrepancyList(HttpSession s);
+
+
+	/*
+	 * List<TppCaseModel> TppCaseList(HttpSession s);
+	 */
+
+	List<TppCaseModel> tppCaseList(HttpSession s);
+
 
 	
 

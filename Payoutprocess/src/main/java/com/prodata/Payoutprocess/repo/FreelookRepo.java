@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Component
@@ -15,15 +16,21 @@ public interface FreelookRepo {
 	
 	List<String> fetchFileName();
 	
+	List<String> exportFetchFileName();
+	
 	List<UserModel> userlist(UserModel user, HttpSession s);
 	
 	List<UserModel> loginusername(UserModel user, HttpSession s);
    
 	int freelookCount(HttpSession s);
 	
+	int TppCasesCount(HttpSession s);
+	
 	int freelookDiscrpancyCount(HttpSession s);
 	
 	List<FreelookModel> freelookCaseList(HttpSession s);
+	
+	List<TppCaseModel> tppCaseList(HttpSession s);
 
 	List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s);
 
@@ -53,5 +60,10 @@ public interface FreelookRepo {
 	 * String insertDiscrCases(String policyno);
 	 */
 	/* String insertDiscrCases(DiscrepancyModel discrepancy); */
+	
+//	---------------------------------- export list--------------------------
+	List<FreelookModel> bulkAssClosurefile(String startdate,String enddate);
+
+	List<FreelookModel> bulkAssCreationfile(String startdate,String enddate);
 
 }

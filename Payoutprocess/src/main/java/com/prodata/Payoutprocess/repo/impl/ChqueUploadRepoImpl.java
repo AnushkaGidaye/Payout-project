@@ -32,4 +32,11 @@ public class ChqueUploadRepoImpl implements ChqueUploadRepo {
 				String.class);
 	}
 
+	@Override
+	public List<String> exportFetchFile() {
+
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[tbl_ChequeExportFile] where flag='Y'",
+				String.class);
+	}
+
 }

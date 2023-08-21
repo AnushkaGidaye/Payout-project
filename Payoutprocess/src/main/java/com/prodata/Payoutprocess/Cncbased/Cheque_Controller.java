@@ -44,6 +44,13 @@ public class Cheque_Controller {
 
 	}
 
+	@GetMapping("/exportfile")
+	public String exportfile(Model m) {
+		List<String> downloadfile = chequeUploadRepo.exportFetchFile();
+		m.addAttribute("downloadfile", downloadfile);
+		return "ChequePage";
+	}
+
 	@PostMapping("/back")
 	public String back() {
 
@@ -102,5 +109,4 @@ public class Cheque_Controller {
 		return "Cheque";
 	}
 
-	
 }
