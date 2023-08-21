@@ -81,17 +81,20 @@
 .readonlydata td input[readonly]{
 	background: #80808038;
     border: 1px solid #8080808c;
-   /*  width:100%; */
+    text-align: right;
+
+     width:auto; 
 }
 /* .readonlydata td input[type=text] {
 	width: 100%;
 } */
+ 
 .cncd1 tr td {
 	padding: 2px;
 }
 .cncd tr td, .fdetails tr td {
 	padding: 1px;
-	text-align: right;
+	text-align: left;
 }
 .cncd #fundingBy
 {
@@ -182,7 +185,7 @@
 }
 div.disctag {
 	
-	height: 300px;
+	height: 120px;
     overflow: auto;
     width: 80%;
     border: 1px solid gray;
@@ -424,9 +427,7 @@ li.dropdown-submenu ul.dropdown-menu li {
     color: red;
     text-align: center;
 }
-.nidiv2 input[type=text] {
-	    float: left;
-}
+ 
 /* #discremark {
 	    height: 70px;
     width: 25%;
@@ -484,7 +485,7 @@ li.dropdown-submenu ul.dropdown-menu li {
     padding: 5px;
 }
 .fdetails input[type="text"] {
-	float: left;
+  
 }
  
 .show_hide {
