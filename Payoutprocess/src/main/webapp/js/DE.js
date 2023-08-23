@@ -25,7 +25,42 @@ $(document).ready(function () {
     });
 });
 
- 
+
+
+
+/* 
+$(document).ready(function () {
+    $('#checkboxnocno').change(function () {
+        if (!this.checked) {
+            $('#nrenroind').val('NRO');
+        } else {
+            $('#nrenroind').val('SRU');
+        }
+    });
+});*/
+
+$(document).ready(function(){
+	$('#checkboxnocno').change(function(){
+		if (this.checked) {
+  			$("select").val("NRO");
+  }
+  if (!this.checked) {
+  			$("select").val("NRE");
+  }
+   });
+  
+});
+
+
+$(document).ready(function () {
+    $('#checkboxnoc').change(function () {
+        if (!this.checked) 
+            $('#showtablenoc').fadeOut('slow');
+        else 
+            $('#showtablenoc').fadeIn('slow');
+    });
+});
+
 $(document).ready(function () {
     $('#selectchoice').change(function () {
         if ($(this).val() == "yes") {
@@ -35,17 +70,6 @@ $(document).ready(function () {
         }
     });
 });
-
-function updateDropdownValue() {
-  var nocRadio = document.getElementById("nocno");
-  var nroDropdown = document.getElementById("nrenroind");
-  
-  if (nocRadio.checked) {
-    nroDropdown.value = "NRO";
-  } else {
-    nroDropdown.value = "NRE";
-  }
-}
 
 function myFunctioncharge() {
   var charge = document.getElementById("showcharge");

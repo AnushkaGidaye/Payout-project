@@ -42,6 +42,11 @@ public class FreelookServiceImpl  implements FreelookService {
 	}
 	
 	@Override
+	public int freelookWebEftCount(HttpSession s) {
+		return freelookRepo.freelookWebEftCount(s);		
+	}
+	
+	@Override
 	public int freelookPayoutContractCount(HttpSession s) {
 		return freelookRepo.freelookPayoutContractCount(s);		
 	}
@@ -65,6 +70,12 @@ public class FreelookServiceImpl  implements FreelookService {
 
 	}
 	
+	@Override
+	public List<FreelookModel> freelookWebEftCaseList(HttpSession s) {
+		return freelookRepo.freelookWebEftCaseList(s);
+	}
+	
+ 	
 	@Override
 	public List<DiscrepancyModel> DiscrepancyList(HttpSession s) {
 		return freelookRepo.DiscrepancyList(s);

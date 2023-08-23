@@ -9,7 +9,8 @@ public class FreelookModel {
 			ContractPolicy_status, ContractSuspence_amount, ContractCust_indicator, ContractDate_of_death,
 			ContractStat_Code, CustomerFullName, holdcallid, holdDate, holdsubtype, holdowner, holdReason, sumAssured,
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
-			closeDesc, closureType, defectReason, test, charges,drcode,ifsc,accountNumber;
+			closeDesc, closureType, defectReason, Collection_Ageing, test, charges,drcode,ifsc,accountNumber;
+ 
 
 	
 	
@@ -50,7 +51,16 @@ public class FreelookModel {
 	}
 
 	public void setCharges(String charges) {
-		this.charges = charges;
+		this.charges = charges;	
+
+	
+	
+	public String getCollection_Ageing() {
+		return Collection_Ageing;
+	}
+
+	public void setCollection_Ageing(String collection_Ageing) {
+		Collection_Ageing = collection_Ageing;
 	}
 
 	public String getCloseDesc() {
@@ -524,10 +534,7 @@ public class FreelookModel {
 	public void setAffinitynonaffinity(String affinitynonaffinity) {
 		this.affinitynonaffinity = affinitynonaffinity;
 	}
-
-
-		
-
+    
 		@Override
 	public String toString() {
 		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -551,7 +558,7 @@ public class FreelookModel {
 				+ documentReceived + ", Assignee=" + Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup="
 				+ subGroup + ", decision=" + decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType
 				+ ", defectReason=" + defectReason + ", test=" + test + ", charges=" + charges + ", drcode=" + drcode
-				+ ", ifsc=" + ifsc + ", accountNumber=" + accountNumber + "]";
+				+ ", ifsc=" + ifsc + ", accountNumber=" + accountNumber + ",Collection_Ageing =" +Collection_Ageing +"]";
 	}
 
 		
@@ -569,7 +576,7 @@ public class FreelookModel {
 				String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
 				String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision,
 				String closeDesc, String closureType, String defectReason, String test, String charges, String drcode,
-				String ifsc, String accountNumber) {
+				String ifsc, String accountNumber,String collection_Ageing) {
 			super();
 			this.callid = callid;
 			this.recvddatedateformat = recvddatedateformat;
@@ -635,9 +642,12 @@ public class FreelookModel {
 			this.drcode = drcode;
 			this.ifsc = ifsc;
 			this.accountNumber = accountNumber;
+      Collection_Ageing = collection_Ageing;
+
 		}
 
-		public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
+
+	public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
 			String assigneeGroup, String subGroup) {
 		super();
 		this.callid = callid;

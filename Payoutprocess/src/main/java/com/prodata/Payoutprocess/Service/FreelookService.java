@@ -56,6 +56,12 @@ public interface FreelookService {
 	List<TppCaseModel> tppCaseList(HttpSession s);
 
 
+	int freelookWebEftCount(HttpSession s);
+
+
+	List<FreelookModel> freelookWebEftCaseList(HttpSession s);
+
+
 	
 
 

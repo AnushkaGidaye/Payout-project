@@ -108,6 +108,14 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		return count;
 	}
+	@Override
+	public int freelookWebEftCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				" SELECT count(*)  FROM [payout].[dbo].tbl_freelook where  Collection_Ageing < 120 and Pay_Type in ('3','7','6','B','C')", Integer.class);
+
+		return count;
+	}
+	
 
 	// =====================================================================
 
@@ -204,6 +212,33 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	}
 
+	
+	@Override
+	public List<FreelookModel> freelookWebEftCaseList(HttpSession s) {
+		List<FreelookModel> l = jdbctemplate.query(
+				"SELECT ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,Collection_Ageing FROM tbl_freelook where Collection_Ageing < 120 and Pay_Type in ('3','7','6','B','C')",
+				new freelookWebEftCaseRowMapper());
+		return l;
+ 	}
+	
+	public static class freelookWebEftCaseRowMapper implements RowMapper<FreelookModel> {
+
+		@Override
+		public FreelookModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			FreelookModel freelook = new FreelookModel();
+			freelook.setSrno(rs.getString("srno"));
+			freelook.setPolicyno(rs.getString("policyno"));
+			freelook.setCallid(rs.getString("callid"));
+			freelook.setSubtype(rs.getString("subtype"));
+			freelook.setCollection_Ageing(rs.getString("Collection_Ageing"));
+
+			return freelook;
+		}
+
+	}
+	
+	
+	
 //==================================================================================================	
 
 	@Override
@@ -380,5 +415,9 @@ public class FreelookRepoImpl implements FreelookRepo {
 		});
 
 	}
+
+	
+
+	
 
 }

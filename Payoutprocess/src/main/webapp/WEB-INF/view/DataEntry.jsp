@@ -272,26 +272,26 @@
 													<tr>
 														<td>Suspense Amount :</td>
 														<td><input type="text" name="clientType" value="${policylist.getContractSuspence_amount()}"
-															onCopy="return false" onDrag="return false"
+															onCopy="return false" onDrag="return false" style="text-align: right;"
 															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
 													
 													<tr>
 														<td>Sum Assured :</td>
-														<td><input type="text" name="vPolicyNo" id="vPolicyNo" value="${policylist.getSumAssured()}"
+														<td><input type="text" name="vPolicyNo" id="vPolicyNo" style="text-align: right;" value="${policylist.getSumAssured()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
   													<tr>
 														<td>StampDuty :</td>
-														<td><input type="text" name="vPolicyNo" value="${policylist.getStampDuty()}"
+														<td><input type="text" name="vPolicyNo" style="text-align: right;" value="${policylist.getStampDuty()}"
 															id="vPolicyNo" onDrag="return false"
 															onDrop="return false" autocomplete="off" readonly></td>
 													</tr>
 													<tr>
 														<td>Medical charges :</td>
 														<td>
-  														 <input type="text" name="vPolicyNo"
+  														 <input type="text" name="vPolicyNo" style="text-align: right;"
 															id="vPolicyNo" onDrag="return false"
 															onDrop="return false" autocomplete="off">
  															<button type="button" class="btn btn-outline-secondary" onclick="myFunctioncharge()" >Charges</button>
@@ -360,15 +360,16 @@
 															id="vPolicyNo" style="text-align: right;" onDrag="return false"
 															onDrop="return false" autocomplete="off" /></td>
 													</tr>
-													<tr>
-														<td>NRE/NRO Indication :</td>
-														<td><select name="nrenroind" id="nrenroind">
-																<option value="select">---Select---</option>
-																<option value="NRE">NRE</option>
-																<option value="NRO">NRO</option>
-
-														</select></td>
-													</tr>
+													 <tr>
+        <td>NRE/NRO Indication :</td>
+        <td>
+            <select name="nrenroind" id="nrenroind">
+                <option value="select">---Select---</option>
+                <option value="NRE">NRE</option>
+                <option value="NRO">NRO</option>
+            </select>
+        </td>
+    </tr>
 													<tr>
 														<td>Payment Mode :</td>
 														<td><select>
@@ -432,11 +433,50 @@
 															onDrop="return false" onPaste="return false" value=" "
 															readonly>
 														</td>
-														<td id="tdnoc">NOC <input type="radio" id="nocyes"
-															name="noc" value="Yesnoc">Yes 
-<!-- 															<br> NOC -->
-															<input type="radio" id="nocno" name="noc" value="nonoc" onclick="updateDropdownValue();">No
+													
+														
+														
+														<td id="tdnoc">NOC  <input type="checkbox" id="checkboxnoc">&nbsp;Yes <br> NOC 
+								<input type="checkbox" id="checkboxnocno">&nbsp;No
+								</td>
+				 
+                 
+                 <td><table class="table table-bordered border-primary" id="showtablenoc" style="display: none;">
+                <tbody>
+                    <tr>
+                        <td style="text-align: left;"> <label>Lan No.</label><input type="text" name="lanno"
+															onCopy="return false" onDrag="return false"
+															onDrop="return false" onPaste="return false"></td>
+                         </tr>
+                         <tr>
+                         <td style="text-align: left;"><label>NOC Date.</label><input type="date" id="nocDate" name="nocDate"></td>
+                     </tr>
+                </tbody>
+            </table></td>
+            
+           
+        
+            
+             
+ 														<!-- <td id="tdnoc">NOC <input type="radio" id="nocyes"
+															name="noc" value="Yesnoc">&nbsp;Yes <br> NOC
+															<input type="radio" id="nocno" name="noc" value="nonoc">&nbsp;No
+
 														</td>
+														
+														
+														
+														
+														
+<td><table class="table table-bordered border-primary" id="showNOC" style="display: none;">
+                <tbody>
+                    <tr>
+                        <td style="text-align: left;"><input type="text" id="lanno"/> <span>Lan No.</span></td>
+                        <td style="text-align: left;"><input type="date" id="nocDate" name="nocDate"><span>Noc Date</span></td>
+                     </tr>
+                </tbody>
+            </table></td> -->
+														
 													</tr>
 
 
