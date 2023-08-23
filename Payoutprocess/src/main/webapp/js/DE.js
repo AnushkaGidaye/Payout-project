@@ -10,6 +10,42 @@ $(document).ready(function () {
             $('#showtablehold').fadeIn('slow');
     });
 });
+
+
+
+/* 
+$(document).ready(function () {
+    $('#checkboxnocno').change(function () {
+        if (!this.checked) {
+            $('#nrenroind').val('NRO');
+        } else {
+            $('#nrenroind').val('SRU');
+        }
+    });
+});*/
+
+$(document).ready(function(){
+	$('#checkboxnocno').change(function(){
+		if (this.checked) {
+  			$("select").val("NRO");
+  }
+  if (!this.checked) {
+  			$("select").val("NRE");
+  }
+   });
+  
+});
+
+
+$(document).ready(function () {
+    $('#checkboxnoc').change(function () {
+        if (!this.checked) 
+            $('#showtablenoc').fadeOut('slow');
+        else 
+            $('#showtablenoc').fadeIn('slow');
+    });
+});
+
 $(document).ready(function () {
     $('#selectchoice').change(function () {
         if ($(this).val() == "yes") {
@@ -20,6 +56,8 @@ $(document).ready(function () {
     });
 });
 
+ 
+ 
 
 
 

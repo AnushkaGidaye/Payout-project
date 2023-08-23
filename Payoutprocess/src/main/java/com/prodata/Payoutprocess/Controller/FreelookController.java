@@ -124,11 +124,25 @@ public class FreelookController {
 	
 	
 	
+ 	
+	@GetMapping("/FreelookWebEftCases")   //Web Eft count 
+	public String FreelookWebEftCases(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = freelookService.userlist(user, s);
+		List<UserModel> loginuser = freelookService.loginusername(user, s);
+		int count = freelookService.freelookWebEftCount(s);
+		List<FreelookModel> list = freelookService.freelookWebEftCaseList(s);
+ 
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "Web-EftCases";
+
+	}
 	
-	
-	
-	
-	@GetMapping("/FreelookDiscCases")   //Discrpancy count 
+ 	@GetMapping("/FreelookDiscCases")   //Discrpancy count 
 	public String freelookDisc(Model m, HttpSession s, UserModel user) {
 
 		List<UserModel> userlist = freelookService.userlist(user, s);
