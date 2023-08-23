@@ -52,7 +52,7 @@ public class PrnRequire_Upload implements UploadProcessor {
 				Double origamount = row.getCell(3).getNumericCellValue();
 				String paymentdate = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
 				String prn = row.getCell(5).getStringCellValue().equals("null") ? "" : row.getCell(5).getStringCellValue();
-                String paytype = row.getCell(6).getStringCellValue().equals(null) ? "" : row.getCell(6).getStringCellValue();
+                String paytype = row.getCell(6).getStringCellValue().equals("null") ? "" : row.getCell(6).getStringCellValue();
                 String paymentreason = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
 				String procind = row.getCell(8).getStringCellValue().equals("null") ? "" : row.getCell(8).getStringCellValue();
 				

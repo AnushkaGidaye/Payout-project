@@ -82,8 +82,8 @@ public class ChequeReprocessingExport {
 				export = context.getBean(HoldReasonChequeExport.class);
 			}else if ("Death Case".equalsIgnoreCase(chequeddropdown)) { //done
 
-				export = context.getBean(DeathCaseExportChequeExport.class);  // done
-			}else if ("Assignee Attached".equalsIgnoreCase(chequeddropdown)) {
+				export = context.getBean(DeathCaseExportChequeExport.class);  
+			}else if ("Assignee Attached".equalsIgnoreCase(chequeddropdown)) {   //done
 
 				export = context.getBean(AssigneeAttachedChequeExport.class);
 			}else if ("Call close".equalsIgnoreCase(chequeddropdown)) { //Query Reamining

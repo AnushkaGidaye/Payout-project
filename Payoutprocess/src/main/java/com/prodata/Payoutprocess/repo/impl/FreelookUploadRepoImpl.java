@@ -88,4 +88,10 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 		return rowAff.toString();
 	}
 
+	@Override
+	public String insertMasterchequelist(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
 }

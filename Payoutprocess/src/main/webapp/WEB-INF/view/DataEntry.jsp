@@ -188,13 +188,13 @@
 																tabindex=-1 onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
-														<tr>
-															<td>Location :</td>
-															<td><input type="text" name="location" readonly
-																tabindex=-1 value="${policylist.getLocation1()}"
-																onCopy="return false" onDrag="return false"
-																onDrop="return false" onPaste="return false"></td>
-														</tr>
+<!-- 														<tr> -->
+<!-- 															<td>Location :</td> -->
+<!-- 															<td><input type="text" name="location" readonly -->
+<%-- 																tabindex=-1 value="${policylist.getLocation1()}" --%>
+<!-- 																onCopy="return false" onDrag="return false" -->
+<!-- 																onDrop="return false" onPaste="return false"></td> -->
+<!-- 														</tr> -->
 
 														<tr>
 															<td>Hold Reason :</td>
@@ -294,10 +294,33 @@
   														 <input type="text" name="vPolicyNo"
 															id="vPolicyNo" onDrag="return false"
 															onDrop="return false" autocomplete="off">
- 															<button type="button" class="btn btn-outline-secondary">Charges</button>
+ 															<button type="button" class="btn btn-outline-secondary" onclick="myFunctioncharge()" >Charges</button>
 														</td>
 													</tr>
 
+
+<!-- 	<tr>  -->
+<!-- 															<td>Click To View Medical charges : -->
+     
+<!--         <input type="" id="showcharge"></td> -->
+                 
+              <td><table class="table table-bordered border-primary" id="showcharge" style="display: none;">
+                <thead>
+                    <tr>
+                        <th style="text-align: center;">Dr.Code</th>
+                        <th style="text-align: center;">Test</th>
+                        <th style="text-align: center;">Charges</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: left;">${policylist.getDrcode()}</td>
+                        <td style="text-align: left;">${policylist.getTest()}</td>
+                        <td style="text-align: left;">${policylist.getCharges()}</td>
+                    </tr>
+                </tbody>
+            </table></td>
+ </tr>
 												</table>
 											</div>
 
@@ -359,7 +382,8 @@
 														<td>M-account No. :</td>
 														<td><input type="text" id="mAccountNumber"
 															onblur="getmaccountno(this)"
-															onkeypress="return IsAlphaNumeric(event)" value=""
+															onkeypress="return IsAlphaNumeric(event)" value="#"
+<%-- 															value="${policylist.getAgetAccountNumber()}" --%>
 															name="mAccountNumber" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false" autocomplete="off"></td>
@@ -375,7 +399,7 @@
 													</tr>
 													<tr>
 														<td>M-IFSC code :</td>
-														<td><input type="text" name="mifscCode"
+														<td><input type="text" name="mifscCode" value="${policylist.getIfsc()}"
 															id="mifscCode" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
 															onDrop="return false" autocomplete="off"></td>
@@ -409,18 +433,31 @@
 															readonly>
 														</td>
 														<td id="tdnoc">NOC <input type="radio" id="nocyes"
-															name="noc" value="Yesnoc">&nbsp;Yes <br> NOC
-															<input type="radio" id="nocno" name="noc" value="nonoc">&nbsp;No
+															name="noc" value="Yesnoc">Yes 
+<!-- 															<br> NOC -->
+															<input type="radio" id="nocno" name="noc" value="nonoc" onclick="updateDropdownValue();">No
 														</td>
 													</tr>
 
+
+
+<td><table class="table table-bordered border-primary" id="showNOC" style="display: none;">
+                <tbody>
+                    <tr>
+                        <td style="text-align: left;"><input type="text" id="lanno"/> <span>Lan No.</span></td>
+                        <td style="text-align: left;"><input type="date" id="nocDate" name="nocDate"><span>Noc Date</span></td>
+                     </tr>
+                </tbody>
+            </table></td>
+            
+            
 
 													<!-- &nbsp;&nbsp;  -->
 													<tr>
 														<td>Assignee Name :</td>
 														<td><input type="text" name="assigneename"
 															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false" value=" "
+															onDrop="return false" onPaste="return false" value=""
 															readonly></td>
 													</tr>
 

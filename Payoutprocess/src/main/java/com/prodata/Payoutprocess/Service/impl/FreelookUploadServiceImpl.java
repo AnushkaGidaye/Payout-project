@@ -465,7 +465,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	}
 
 	@Override
-	public void insertMedicalFixFile(String doctorcode, String test, String charges, List<MapSqlParameterSource> paramList) {
+	public void insertMedicalFixFile(String doctorcode, String test, String charges,
+			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("doctorcode", doctorcode);
 		param.addValue("test", test);
@@ -474,6 +475,52 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	}
 
 	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertMasterchequelist(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[AssignmentMasterChequeList]");
+		String sql = "insert into [payout].[dbo].[AssignmentMasterChequeList]([master_code],[product_code],[application_no],[master_policy_no],[source_code],[assignee_code],[master_name],[bank_account_no],[bank_name],[nm_code],[ifsc_code],[call_log_policy_status],[Call_log_RefundPremiums],[call_log_new_business_refund],[Freelook_RefundPremium_LoanCancellation],[new_business_refund],[excess_refund],[Surrender],[noc_given_by_master],[upl_date],[upl_name]) values "
+				+ "(:masterCode,:productCode,:applicationNo,:masterPolicyNo,:sourceCode,:assigneeCode,:masterName,"
+				+ ":bankAccNo,:bankName,:nMCode,:ifscCode,:callLogPolicyStatusFreelook,:underRefundPremiums,:underNewBusinessRefund,"
+				+ ":loanCancellation,:newBusinessRefund,:excessRefund,:surrender,:nocGivenByMaster,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		return freelookUploadRepo.insertMasterchequelist(sql, paramList);
+	}
+
+	@Override
+	public void insertMasterchequelist(String masterCode, String productCode, String applicationNo,
+			String masterPolicyNo, String sourceCode, String assigneeCode, String masterName, String bankAccNo,
+			String bankName, String nMCode, String ifscCode, String callLogPolicyStatusFreelook,
+			String underRefundPremiums, String underNewBusinessRefund, String loanCancellation,
+			String newBusinessRefund, String excessRefund, String surrender, String nocGivenByMaster,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("masterCode", masterCode);
+		param.addValue("productCode", productCode);
+		param.addValue("applicationNo", applicationNo);
+		param.addValue("masterPolicyNo", masterPolicyNo);
+		param.addValue("sourceCode", sourceCode);
+		param.addValue("assigneeCode", assigneeCode);
+		param.addValue("masterName", masterName);
+		param.addValue("bankAccNo", bankAccNo);
+		param.addValue("bankName", bankName);
+		param.addValue("nMCode", nMCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("callLogPolicyStatusFreelook", callLogPolicyStatusFreelook);
+		param.addValue("underRefundPremiums", underRefundPremiums);
+		param.addValue("underNewBusinessRefund", underNewBusinessRefund);
+		param.addValue("loanCancellation", loanCancellation);
+		param.addValue("newBusinessRefund", newBusinessRefund);
+		param.addValue("excessRefund", excessRefund);
+		param.addValue("surrender", surrender);
+		param.addValue("nocGivenByMaster", nocGivenByMaster);
+		paramList.add(param);
+
+	}
+
 	// ================================================================================================================================================================================================
 	// ================================================================================================================================================================================================
 	// ================================================================================================================================================================================================

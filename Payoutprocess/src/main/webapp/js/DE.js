@@ -2,6 +2,20 @@
  * 
  */
 
+
+$(function () {
+        $("#chkPassport").click(function () {
+            if ($(this).is(":checked")) {
+                $("#dvPassport").show();
+                $("#AddPassport").hide();
+            } else {
+                $("#dvPassport").hide();
+                $("#AddPassport").show();
+            }
+        });
+    });
+    
+
 $(document).ready(function () {
     $('#checkbox').change(function () {
         if (!this.checked) 
@@ -10,6 +24,8 @@ $(document).ready(function () {
             $('#showtablehold').fadeIn('slow');
     });
 });
+
+ 
 $(document).ready(function () {
     $('#selectchoice').change(function () {
         if ($(this).val() == "yes") {
@@ -20,8 +36,26 @@ $(document).ready(function () {
     });
 });
 
+function updateDropdownValue() {
+  var nocRadio = document.getElementById("nocno");
+  var nroDropdown = document.getElementById("nrenroind");
+  
+  if (nocRadio.checked) {
+    nroDropdown.value = "NRO";
+  } else {
+    nroDropdown.value = "NRE";
+  }
+}
 
-
+function myFunctioncharge() {
+  var charge = document.getElementById("showcharge");
+  
+  if (charge.style.display === "none") {
+    charge.style.display = "block";
+  } else {
+    charge.style.display = "none";
+  }
+}
 
 function myFunctioncnc() {
   var cnc = document.getElementById("showcnc");

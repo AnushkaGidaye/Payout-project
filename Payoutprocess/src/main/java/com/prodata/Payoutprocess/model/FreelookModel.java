@@ -9,10 +9,50 @@ public class FreelookModel {
 			ContractPolicy_status, ContractSuspence_amount, ContractCust_indicator, ContractDate_of_death,
 			ContractStat_Code, CustomerFullName, holdcallid, holdDate, holdsubtype, holdowner, holdReason, sumAssured,
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
-	closeDesc,closureType,defectReason;
+			closeDesc, closureType, defectReason, test, charges,drcode,ifsc,accountNumber;
 
 	
 	
+	public String getIfsc() {
+		return ifsc;
+	}
+
+	public void setIfsc(String ifsc) {
+		this.ifsc = ifsc;
+	}
+
+	public String getAccountNumber() {
+		return accountNumber;
+	}
+
+	public void setAccountNumber(String accountNumber) {
+		this.accountNumber = accountNumber;
+	}
+
+	public String getDrcode() {
+		return drcode;
+	}
+
+	public void setDrcode(String drcode) {
+		this.drcode = drcode;
+	}
+
+	public String getTest() {
+		return test;
+	}
+
+	public void setTest(String test) {
+		this.test = test;
+	}
+
+	public String getCharges() {
+		return charges;
+	}
+
+	public void setCharges(String charges) {
+		this.charges = charges;
+	}
+
 	public String getCloseDesc() {
 		return closeDesc;
 	}
@@ -485,7 +525,10 @@ public class FreelookModel {
 		this.affinitynonaffinity = affinitynonaffinity;
 	}
 
-	@Override
+
+		
+
+		@Override
 	public String toString() {
 		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
 				+ calltype + ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno
@@ -507,86 +550,94 @@ public class FreelookModel {
 				+ ", medicalCharges=" + medicalCharges + ", notesByAssignee=" + notesByAssignee + ", documentReceived="
 				+ documentReceived + ", Assignee=" + Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup="
 				+ subGroup + ", decision=" + decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType
-				+ ", defectReason=" + defectReason + "]";
+				+ ", defectReason=" + defectReason + ", test=" + test + ", charges=" + charges + ", drcode=" + drcode
+				+ ", ifsc=" + ifsc + ", accountNumber=" + accountNumber + "]";
 	}
 
-	
-	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
-			String callcategory, String policyno, String owner, String callsource, String location1, String state,
-			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
-			String expectedclosuredatetime, String todaydate, String committat, String days, String ageing,
-			String escage, String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,
-			String recvdtime, String callalerts, String modeofdispatch, String expresspayout, String agentid,
-			String advisorname, String affinitynonaffinity, String srno, String contract_No,
-			String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
-			String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
-			String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
-			String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
-			String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision,
-			String closeDesc, String closureType, String defectReason) {
-		super();
-		this.callid = callid;
-		this.recvddatedateformat = recvddatedateformat;
-		this.calltype = calltype;
-		this.subtype = subtype;
-		this.callcategory = callcategory;
-		this.policyno = policyno;
-		this.owner = owner;
-		this.callsource = callsource;
-		this.location1 = location1;
-		this.state = state;
-		this.calldesc = calldesc;
-		this.custid = custid;
-		this.applicationno = applicationno;
-		this.callstatus = callstatus;
-		this.tatdate = tatdate;
-		this.expectedclosuredatetime = expectedclosuredatetime;
-		this.todaydate = todaydate;
-		this.committat = committat;
-		this.days = days;
-		this.ageing = ageing;
-		this.escage = escage;
-		this.tatstatus = tatstatus;
-		this.recvdby = recvdby;
-		this.callsourceref = callsourceref;
-		this.prodcode = prodcode;
-		this.nri = nri;
-		this.recvdtime = recvdtime;
-		this.callalerts = callalerts;
-		this.modeofdispatch = modeofdispatch;
-		this.expresspayout = expresspayout;
-		this.agentid = agentid;
-		this.advisorname = advisorname;
-		this.affinitynonaffinity = affinitynonaffinity;
-		this.srno = srno;
-		Contract_No = contract_No;
-		this.contractClient_Number = contractClient_Number;
-		ContractPolicy_status = contractPolicy_status;
-		ContractSuspence_amount = contractSuspence_amount;
-		ContractCust_indicator = contractCust_indicator;
-		ContractDate_of_death = contractDate_of_death;
-		ContractStat_Code = contractStat_Code;
-		CustomerFullName = customerFullName;
-		this.holdcallid = holdcallid;
-		this.holdDate = holdDate;
-		this.holdsubtype = holdsubtype;
-		this.holdowner = holdowner;
-		this.holdReason = holdReason;
-		this.sumAssured = sumAssured;
-		this.stampDuty = stampDuty;
-		this.medicalCharges = medicalCharges;
-		this.notesByAssignee = notesByAssignee;
-		this.documentReceived = documentReceived;
-		Assignee = assignee;
-		this.assigneeGroup = assigneeGroup;
-		this.subGroup = subGroup;
-		this.decision = decision;
-		this.closeDesc = closeDesc;
-		this.closureType = closureType;
-		this.defectReason = defectReason;
-	}
+		
+		
+		public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
+				String callcategory, String policyno, String owner, String callsource, String location1, String state,
+				String calldesc, String custid, String applicationno, String callstatus, String tatdate,
+				String expectedclosuredatetime, String todaydate, String committat, String days, String ageing,
+				String escage, String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,
+				String recvdtime, String callalerts, String modeofdispatch, String expresspayout, String agentid,
+				String advisorname, String affinitynonaffinity, String srno, String contract_No,
+				String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
+				String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
+				String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
+				String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
+				String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision,
+				String closeDesc, String closureType, String defectReason, String test, String charges, String drcode,
+				String ifsc, String accountNumber) {
+			super();
+			this.callid = callid;
+			this.recvddatedateformat = recvddatedateformat;
+			this.calltype = calltype;
+			this.subtype = subtype;
+			this.callcategory = callcategory;
+			this.policyno = policyno;
+			this.owner = owner;
+			this.callsource = callsource;
+			this.location1 = location1;
+			this.state = state;
+			this.calldesc = calldesc;
+			this.custid = custid;
+			this.applicationno = applicationno;
+			this.callstatus = callstatus;
+			this.tatdate = tatdate;
+			this.expectedclosuredatetime = expectedclosuredatetime;
+			this.todaydate = todaydate;
+			this.committat = committat;
+			this.days = days;
+			this.ageing = ageing;
+			this.escage = escage;
+			this.tatstatus = tatstatus;
+			this.recvdby = recvdby;
+			this.callsourceref = callsourceref;
+			this.prodcode = prodcode;
+			this.nri = nri;
+			this.recvdtime = recvdtime;
+			this.callalerts = callalerts;
+			this.modeofdispatch = modeofdispatch;
+			this.expresspayout = expresspayout;
+			this.agentid = agentid;
+			this.advisorname = advisorname;
+			this.affinitynonaffinity = affinitynonaffinity;
+			this.srno = srno;
+			Contract_No = contract_No;
+			this.contractClient_Number = contractClient_Number;
+			ContractPolicy_status = contractPolicy_status;
+			ContractSuspence_amount = contractSuspence_amount;
+			ContractCust_indicator = contractCust_indicator;
+			ContractDate_of_death = contractDate_of_death;
+			ContractStat_Code = contractStat_Code;
+			CustomerFullName = customerFullName;
+			this.holdcallid = holdcallid;
+			this.holdDate = holdDate;
+			this.holdsubtype = holdsubtype;
+			this.holdowner = holdowner;
+			this.holdReason = holdReason;
+			this.sumAssured = sumAssured;
+			this.stampDuty = stampDuty;
+			this.medicalCharges = medicalCharges;
+			this.notesByAssignee = notesByAssignee;
+			this.documentReceived = documentReceived;
+			Assignee = assignee;
+			this.assigneeGroup = assigneeGroup;
+			this.subGroup = subGroup;
+			this.decision = decision;
+			this.closeDesc = closeDesc;
+			this.closureType = closureType;
+			this.defectReason = defectReason;
+			this.test = test;
+			this.charges = charges;
+			this.drcode = drcode;
+			this.ifsc = ifsc;
+			this.accountNumber = accountNumber;
+		}
 
-	public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
+		public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
 			String assigneeGroup, String subGroup) {
 		super();
 		this.callid = callid;
