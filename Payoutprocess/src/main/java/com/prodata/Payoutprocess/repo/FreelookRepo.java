@@ -66,4 +66,8 @@ public interface FreelookRepo {
 
 	List<FreelookModel> bulkAssCreationfile(String startdate,String enddate);
 
+	int freelookWebEftCount(HttpSession s);
+
+	List<FreelookModel> freelookWebEftCaseList(HttpSession s);
+
 }

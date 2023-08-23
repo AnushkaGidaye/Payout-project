@@ -81,8 +81,7 @@
 .readonlydata td input[readonly]{
 	background: #80808038;
     border: 1px solid #8080808c;
-    text-align: right;
-
+ 
      width:auto; 
 }
 /* .readonlydata td input[type=text] {

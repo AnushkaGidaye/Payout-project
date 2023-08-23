@@ -9,10 +9,18 @@ public class FreelookModel {
 			ContractPolicy_status, ContractSuspence_amount, ContractCust_indicator, ContractDate_of_death,
 			ContractStat_Code, CustomerFullName, holdcallid, holdDate, holdsubtype, holdowner, holdReason, sumAssured,
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
-	closeDesc,closureType,defectReason;
+	closeDesc,closureType,defectReason,Collection_Ageing;
 
 	
 	
+	public String getCollection_Ageing() {
+		return Collection_Ageing;
+	}
+
+	public void setCollection_Ageing(String collection_Ageing) {
+		Collection_Ageing = collection_Ageing;
+	}
+
 	public String getCloseDesc() {
 		return closeDesc;
 	}
@@ -485,32 +493,139 @@ public class FreelookModel {
 		this.affinitynonaffinity = affinitynonaffinity;
 	}
 
+	 
+	
+ 
+
+	 
+
 	@Override
 	public String toString() {
-		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
-				+ calltype + ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno
-				+ ", owner=" + owner + ", callsource=" + callsource + ", location1=" + location1 + ", state=" + state
-				+ ", calldesc=" + calldesc + ", custid=" + custid + ", applicationno=" + applicationno + ", callstatus="
-				+ callstatus + ", tatdate=" + tatdate + ", expectedclosuredatetime=" + expectedclosuredatetime
-				+ ", todaydate=" + todaydate + ", committat=" + committat + ", days=" + days + ", ageing=" + ageing
-				+ ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby=" + recvdby + ", callsourceref="
-				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", recvdtime=" + recvdtime
-				+ ", callalerts=" + callalerts + ", modeofdispatch=" + modeofdispatch + ", expresspayout="
-				+ expresspayout + ", agentid=" + agentid + ", advisorname=" + advisorname + ", affinitynonaffinity="
-				+ affinitynonaffinity + ", srno=" + srno + ", Contract_No=" + Contract_No + ", contractClient_Number="
-				+ contractClient_Number + ", ContractPolicy_status=" + ContractPolicy_status
-				+ ", ContractSuspence_amount=" + ContractSuspence_amount + ", ContractCust_indicator="
-				+ ContractCust_indicator + ", ContractDate_of_death=" + ContractDate_of_death + ", ContractStat_Code="
-				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + ", holdcallid=" + holdcallid
-				+ ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner
-				+ ", holdReason=" + holdReason + ", sumAssured=" + sumAssured + ", stampDuty=" + stampDuty
-				+ ", medicalCharges=" + medicalCharges + ", notesByAssignee=" + notesByAssignee + ", documentReceived="
-				+ documentReceived + ", Assignee=" + Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup="
-				+ subGroup + ", decision=" + decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType
-				+ ", defectReason=" + defectReason + "]";
+		StringBuilder builder = new StringBuilder();
+		builder.append("FreelookModel [callid=");
+		builder.append(callid);
+		builder.append(", recvddatedateformat=");
+		builder.append(recvddatedateformat);
+		builder.append(", calltype=");
+		builder.append(calltype);
+		builder.append(", subtype=");
+		builder.append(subtype);
+		builder.append(", callcategory=");
+		builder.append(callcategory);
+		builder.append(", policyno=");
+		builder.append(policyno);
+		builder.append(", owner=");
+		builder.append(owner);
+		builder.append(", callsource=");
+		builder.append(callsource);
+		builder.append(", location1=");
+		builder.append(location1);
+		builder.append(", state=");
+		builder.append(state);
+		builder.append(", calldesc=");
+		builder.append(calldesc);
+		builder.append(", custid=");
+		builder.append(custid);
+		builder.append(", applicationno=");
+		builder.append(applicationno);
+		builder.append(", callstatus=");
+		builder.append(callstatus);
+		builder.append(", tatdate=");
+		builder.append(tatdate);
+		builder.append(", expectedclosuredatetime=");
+		builder.append(expectedclosuredatetime);
+		builder.append(", todaydate=");
+		builder.append(todaydate);
+		builder.append(", committat=");
+		builder.append(committat);
+		builder.append(", days=");
+		builder.append(days);
+		builder.append(", ageing=");
+		builder.append(ageing);
+		builder.append(", escage=");
+		builder.append(escage);
+		builder.append(", tatstatus=");
+		builder.append(tatstatus);
+		builder.append(", recvdby=");
+		builder.append(recvdby);
+		builder.append(", callsourceref=");
+		builder.append(callsourceref);
+		builder.append(", prodcode=");
+		builder.append(prodcode);
+		builder.append(", nri=");
+		builder.append(nri);
+		builder.append(", recvdtime=");
+		builder.append(recvdtime);
+		builder.append(", callalerts=");
+		builder.append(callalerts);
+		builder.append(", modeofdispatch=");
+		builder.append(modeofdispatch);
+		builder.append(", expresspayout=");
+		builder.append(expresspayout);
+		builder.append(", agentid=");
+		builder.append(agentid);
+		builder.append(", advisorname=");
+		builder.append(advisorname);
+		builder.append(", affinitynonaffinity=");
+		builder.append(affinitynonaffinity);
+		builder.append(", srno=");
+		builder.append(srno);
+		builder.append(", Contract_No=");
+		builder.append(Contract_No);
+		builder.append(", contractClient_Number=");
+		builder.append(contractClient_Number);
+		builder.append(", ContractPolicy_status=");
+		builder.append(ContractPolicy_status);
+		builder.append(", ContractSuspence_amount=");
+		builder.append(ContractSuspence_amount);
+		builder.append(", ContractCust_indicator=");
+		builder.append(ContractCust_indicator);
+		builder.append(", ContractDate_of_death=");
+		builder.append(ContractDate_of_death);
+		builder.append(", ContractStat_Code=");
+		builder.append(ContractStat_Code);
+		builder.append(", CustomerFullName=");
+		builder.append(CustomerFullName);
+		builder.append(", holdcallid=");
+		builder.append(holdcallid);
+		builder.append(", holdDate=");
+		builder.append(holdDate);
+		builder.append(", holdsubtype=");
+		builder.append(holdsubtype);
+		builder.append(", holdowner=");
+		builder.append(holdowner);
+		builder.append(", holdReason=");
+		builder.append(holdReason);
+		builder.append(", sumAssured=");
+		builder.append(sumAssured);
+		builder.append(", stampDuty=");
+		builder.append(stampDuty);
+		builder.append(", medicalCharges=");
+		builder.append(medicalCharges);
+		builder.append(", notesByAssignee=");
+		builder.append(notesByAssignee);
+		builder.append(", documentReceived=");
+		builder.append(documentReceived);
+		builder.append(", Assignee=");
+		builder.append(Assignee);
+		builder.append(", assigneeGroup=");
+		builder.append(assigneeGroup);
+		builder.append(", subGroup=");
+		builder.append(subGroup);
+		builder.append(", decision=");
+		builder.append(decision);
+		builder.append(", closeDesc=");
+		builder.append(closeDesc);
+		builder.append(", closureType=");
+		builder.append(closureType);
+		builder.append(", defectReason=");
+		builder.append(defectReason);
+		builder.append(", Collection_Ageing=");
+		builder.append(Collection_Ageing);
+		builder.append("]");
+		return builder.toString();
 	}
 
-	
 	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
 			String callcategory, String policyno, String owner, String callsource, String location1, String state,
 			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
@@ -523,7 +638,7 @@ public class FreelookModel {
 			String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
 			String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
 			String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision,
-			String closeDesc, String closureType, String defectReason) {
+			String closeDesc, String closureType, String defectReason, String collection_Ageing) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -584,6 +699,7 @@ public class FreelookModel {
 		this.closeDesc = closeDesc;
 		this.closureType = closureType;
 		this.defectReason = defectReason;
+		Collection_Ageing = collection_Ageing;
 	}
 
 	public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
