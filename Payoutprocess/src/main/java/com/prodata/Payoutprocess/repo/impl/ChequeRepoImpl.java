@@ -304,7 +304,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 //		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  CONVERT (date ,upl_date,105) between '"+ startdate + "' and '" + enddate + "'";
 
-		final String query = "select policyno,[assign id],[assign name] from [payout].[dbo].[cheque_reprocessing_revalidation] where  [assign id] is not null and [assign id]!='' and currentdate between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select policyno,[assign id],[assign name] from [payout].[dbo].[cheque_reprocessing_revalidation] where  [assign id] is not null and [assign id]!='' and [assign id]!='00161187' and currentdate between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" "+query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {

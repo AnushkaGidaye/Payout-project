@@ -3,6 +3,7 @@ package com.prodata.Payoutprocess.repo.impl;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
@@ -14,6 +15,9 @@ import com.prodata.Payoutprocess.repo.BoUploadRepo;
 public class BoUploadRepoImpl implements BoUploadRepo {
 
 	@Autowired
+	JdbcTemplate jdbctemplate;
+	
+	@Autowired
 	NamedParameterJdbcTemplate jdbcTemplate;
 
 	@Override
@@ -24,7 +28,10 @@ public class BoUploadRepoImpl implements BoUploadRepo {
 
 	@Override
 	public String insertprnreqiure(String query, List<MapSqlParameterSource> params) {
+
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		jdbctemplate.update("Delete from [payout].[dbo].[prn_reqiure] where paytype in ('R','')");
+
 		return rowAff.toString();
 	}
 

@@ -107,6 +107,16 @@ public interface FreelookUploadService {
       public String insertMedicalFixFile(List<MapSqlParameterSource>  paramList, HttpSession s);
       
       public void insertMedicalFixFile(String doctorcode,String test,String charges, List<MapSqlParameterSource> list);
+   	// ========================================================================================================================
+
+ public String insertMasterchequelist(List<MapSqlParameterSource>  paramList, HttpSession s);
+      
+      public void insertMasterchequelist(String masterCode,String productCode,String applicationNo,String masterPolicyNo,String sourceCode,String assigneeCode,
+    		  String masterName,String bankAccNo,String bankName,String nMCode,String ifscCode,String callLogPolicyStatusFreelook,
+    		  String underRefundPremiums,String underNewBusinessRefund,String loanCancellation,
+    		  String newBusinessRefund,String excessRefund,String surrender,
+    		  String nocGivenByMaster,List<MapSqlParameterSource> list);
+
 }
 	
   

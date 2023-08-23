@@ -2,6 +2,20 @@
  * 
  */
 
+
+$(function () {
+        $("#chkPassport").click(function () {
+            if ($(this).is(":checked")) {
+                $("#dvPassport").show();
+                $("#AddPassport").hide();
+            } else {
+                $("#dvPassport").hide();
+                $("#AddPassport").show();
+            }
+        });
+    });
+    
+
 $(document).ready(function () {
     $('#checkbox').change(function () {
         if (!this.checked) 
@@ -10,6 +24,7 @@ $(document).ready(function () {
             $('#showtablehold').fadeIn('slow');
     });
 });
+
 
 
 
@@ -56,10 +71,15 @@ $(document).ready(function () {
     });
 });
 
- 
- 
-
-
+function myFunctioncharge() {
+  var charge = document.getElementById("showcharge");
+  
+  if (charge.style.display === "none") {
+    charge.style.display = "block";
+  } else {
+    charge.style.display = "none";
+  }
+}
 
 function myFunctioncnc() {
   var cnc = document.getElementById("showcnc");

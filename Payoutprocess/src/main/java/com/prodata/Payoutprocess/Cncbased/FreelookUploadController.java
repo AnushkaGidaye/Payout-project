@@ -84,6 +84,9 @@ public class FreelookUploadController {
 		} else if ("Medical File".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(MedicalFileUpload.class);
+		} else if ("Assignment Master Checklist".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(AssignmentMasterChecklistCheque.class);
 		} 
 
 		else {
@@ -149,6 +152,11 @@ public class FreelookUploadController {
 			model.addAttribute("validationMessage", "Spaarc Assignment Report File Sucessfully Uploaded ...!");
 			
 		
+		}
+		else if (response.equals("mastersucess")) {
+
+			model.addAttribute("validationMessage", "Assignment Master chaecklist  File Sucessfully Uploaded ...!");
+			
 		}else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");

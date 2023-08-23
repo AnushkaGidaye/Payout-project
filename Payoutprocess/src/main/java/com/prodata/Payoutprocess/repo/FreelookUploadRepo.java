@@ -34,5 +34,7 @@ public interface FreelookUploadRepo {
 
 	public String insertMedicalFixFile(String query, List<MapSqlParameterSource> params);
 
+	public String insertMasterchequelist(String query, List<MapSqlParameterSource> params);
+
 
 }

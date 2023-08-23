@@ -271,7 +271,11 @@ public class FreelookRepoImpl implements FreelookRepo {
 			freelook.setSumAssured(rs.getString("sumAssured"));
 			freelook.setStampDuty(rs.getString("stampDuty"));
 			freelook.setContractSuspence_amount(rs.getString("ContractSuspence_amount"));
-
+			freelook.setTest(rs.getString("test"));
+			freelook.setCharges(rs.getString("charges"));
+            freelook.setDrcode(rs.getString("drcode"));
+//			freelook.setIfsc(rs.getString("ifsc"));
+//			freelook.setAccountNumber(rs.getString("BANK_ACCOUNT_NO"));
 //			assignment.setMailredate(rs.getString("mailrecdate"));
 //			assignment.setAssignby(rs.getString("assignedby"));
 //			assignment.setClientid(rs.getString("clientid"));
