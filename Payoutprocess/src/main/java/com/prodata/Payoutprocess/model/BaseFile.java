@@ -6,7 +6,7 @@ public class BaseFile {
 			remarks, applicationno, accountnumber, Vaccountnumber, micrcode, mergeifsc, bankname, nmcode, branchname,
 			onersaccno, onersifsc, reason, discripancytag, adddiscr, remarkby, remarkdate, bankStatus, bankRemarks,
 			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username,
-			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof, finalRemarks;
+			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof, finalRemarks,custName;
 
 	public BaseFile() {
 
@@ -59,30 +59,6 @@ public class BaseFile {
 		this.epmRecevDate = epmRecevDate;
 		this.epmCallDesc = epmCallDesc;
 		this.epmAccNumber = epmAccNumber;
-	}
-
-	public String getFinalRemarks() {
-		return finalRemarks;
-	}
-
-	public void setFinalRemarks(String finalRemarks) {
-		this.finalRemarks = finalRemarks;
-	}
-
-	public String getBankproof() {
-		return bankproof;
-	}
-
-	public void setBankproof(String bankproof) {
-		this.bankproof = bankproof;
-	}
-
-	public String getDiscrepancyReason() {
-		return discrepancyReason;
-	}
-
-	public void setDiscrepancyReason(String discrepancyReason) {
-		this.discrepancyReason = discrepancyReason;
 	}
 
 	public String getCustomername() {
@@ -397,6 +373,38 @@ public class BaseFile {
 		this.epmAccNumber = epmAccNumber;
 	}
 
+	public String getDiscrepancyReason() {
+		return discrepancyReason;
+	}
+
+	public void setDiscrepancyReason(String discrepancyReason) {
+		this.discrepancyReason = discrepancyReason;
+	}
+
+	public String getBankproof() {
+		return bankproof;
+	}
+
+	public void setBankproof(String bankproof) {
+		this.bankproof = bankproof;
+	}
+
+	public String getFinalRemarks() {
+		return finalRemarks;
+	}
+
+	public void setFinalRemarks(String finalRemarks) {
+		this.finalRemarks = finalRemarks;
+	}
+
+	public String getCustName() {
+		return custName;
+	}
+
+	public void setCustName(String custName) {
+		this.custName = custName;
+	}
+
 	@Override
 	public String toString() {
 		return "BaseFile [customername=" + customername + ", clientid=" + clientid + ", policyno=" + policyno
@@ -412,7 +420,8 @@ public class BaseFile {
 				+ mainPaymentMode + ", srcebus=" + srcebus + ", deathDate=" + deathDate + ", Username=" + Username
 				+ ", epmRecevDate=" + epmRecevDate + ", epmCallDesc=" + epmCallDesc + ", epmAccNumber=" + epmAccNumber
 				+ ", discrepancyReason=" + discrepancyReason + ", bankproof=" + bankproof + ", finalRemarks="
-				+ finalRemarks + "]";
+				+ finalRemarks + ", custName=" + custName + "]";
 	}
 
+	
 }

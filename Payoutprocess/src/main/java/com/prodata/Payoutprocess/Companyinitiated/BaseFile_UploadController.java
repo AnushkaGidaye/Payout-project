@@ -97,7 +97,13 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(NMCodeFile_Upload.class);
 
-		} else {
+		} else if ("Basic D T-1".equalsIgnoreCase(dropdownfiles)) {
+			
+			fileProcessor = context.getBean(basicDuploadT1.class);
+			
+		}
+		
+		else {
 
 			model.addAttribute("notvalidationMessageass", "Plase Select Dropdown");
 
@@ -137,7 +143,12 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "NM Code File Sucessfully Uploaded");
 
-		} else if (response.equals("column")) {
+		} else if(response.equals("BasicDEpm")) {
+			
+			model.addAttribute("validationMessageass", "Basic D Epm File Sucessfully Uploaded");
+			
+		}
+		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 

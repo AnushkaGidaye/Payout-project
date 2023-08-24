@@ -108,7 +108,7 @@
 				</li>
 				<li>T - 01
 					<ul class="sub-menu">
-						<li><a href="../baseFileT_01/dataEntryT1?status=partialOk">Data
+						<li><a href="../baseFileT_01/dataEntryT1?status=dataEntryT1">Data
 								Entry</a></li>
 
 						<li><a href="../baseFileT_01/partialOk?status=partialOk">Partial

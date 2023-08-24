@@ -46,8 +46,31 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("applicationno", applicationno);
 		paramList.add(param);
 	}
-
+	
 	// -------------------------------------------------------------------------------------------------------------------------------------------
+	
+	@Override
+	public String insertbasicdepmfile(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_BasicDepm]");
+
+		String sql = "insert into [payout].[dbo].[tbl_BasicDepm](contractNo,CustomerClientNo,CustFullName,policyStatus,applicationNo) values (:contractno,:customerclientno,:custfullname,:policystatus,:applicationno)";
+		return companyinitiateduplrepo.insertbasicdepmfile(sql, paramList);
+	}
+	
+	@Override
+	public void insertBasicDepm(String contractno, String customerclientno, String custfullname, String policystatus,
+			String applicationno, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("customerclientno", customerclientno);
+		param.addValue("custfullname", custfullname);
+		param.addValue("policystatus", policystatus);
+		param.addValue("applicationno", applicationno);
+		paramList.add(param);
+	}
+	
+	//--------------------------------------------------------------------------------------------------------------------------------------------
 
 	@Override
 	public String insertemp_file(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -373,5 +396,9 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("NM_Code", NM_Code);
 		paramList.add(param);
 	}
+
+	
+
+	
 
 }

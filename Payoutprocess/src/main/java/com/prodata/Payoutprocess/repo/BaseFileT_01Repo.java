@@ -12,6 +12,8 @@ public interface BaseFileT_01Repo {
 	boolean insertpartialok(BaseFile coinitiated, String policyno);
 
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
+	
+	boolean insertDataEntry(BaseFile coinitiated, String policyno);
 
 	int getLatestCountPartial(String empId, String currentdate);
 	
@@ -34,6 +36,8 @@ public interface BaseFileT_01Repo {
 	int updateUserNtbc(String empId);
 
 	public BaseFile searchpolicyPartialOk(String policyData);
+	
+	public BaseFile searchpolicyDataEntry(String policyData);
 
 	public BaseFile searchpolicyNeedToBeCheck(String policyData);
 

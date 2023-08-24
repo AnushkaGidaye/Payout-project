@@ -174,6 +174,12 @@ public class BaseFile_T01Controller {
 				s.setAttribute("status", status);
 				m.addAttribute("status", status);
 
+			} else if ("dataEntryT1".equalsIgnoreCase(status)) {
+				
+				getData = basefileservices.searchpolicyDataEntry(policyData);
+				s.setAttribute("status", status);
+				m.addAttribute("status",status);
+				
 			}
 
 			return getData;
@@ -215,6 +221,10 @@ public class BaseFile_T01Controller {
 
 				return "redirect:/baseFileT_01/NeedToBeCheck?status=" + status;
 
+			} else if ("dataEntryT1".equalsIgnoreCase(status)) {
+				basefileservices.insertDataEntry(coinitiated, policyno);
+				
+				return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
 			}
 
 		} catch (Exception e) {
