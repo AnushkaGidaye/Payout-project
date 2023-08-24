@@ -30,6 +30,11 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 	public boolean insertneedtobecheck(BaseFile coinitiated, String policyno) {
 		return basefilerepo.insertneedtobecheck(coinitiated, policyno);
 	}
+	
+	@Override
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertDataEntry(coinitiated, policyno);
+	}
 
 	@Override
 	public int getLatestCountPartial(String empId, String currentdate) {
@@ -64,6 +69,11 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 	@Override
 	public BaseFile searchpolicyPartialOk(String policyData) {
 		return basefilerepo.searchpolicyPartialOk(policyData);
+	}
+	
+	@Override
+	public BaseFile searchpolicyDataEntry(String policyData) {
+		return basefilerepo.searchpolicyDataEntry(policyData);
 	}
 
 	@Override

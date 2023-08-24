@@ -1,0 +1,233 @@
+function getmaccountno(x) {
+	x.type = "password";
+}
+
+//----------------------------------------------------------- Payment Validation --------------------------------------------------------------
+$(document).ready(function(){
+	
+$("#Vpolicyno").attr('maxlength', '8');
+$('#ifscCode').prop('readonly', true);
+$('#paymentmode').change(
+				function() {
+					if ($('#paymentmode').val() == '5') {
+						var dc = $('#paymentmode').val();
+						$.get("/Payoutprocess/validation/getpaymentmode",
+										{
+											"dc" : dc
+										},
+										function(data) {
+											if (!data) {
+												$.confirm({
+													title : 'Error !',
+													content : 'Invalid Dc Mode',
+													buttons : {
+														OK : function() {
+															$("#bankname").val('');
+															$("#branchname").val('');
+															$("#nmcode").val('');
+															$("#ifscCode").val('');
+															$("#mmicrCode").val('');
+														}
+													}
+												});
+												return false;
+											} else {
+											
+												$("#bankname").val(data.bankname);
+												$("#branchname").val(data.branchname);
+												$("#nmcode").val(data.nmcode);
+												$("#ifscCode").val(data.ifsccode);
+												$("#mmicrCode").val(data.micrcode);
+												$('#ifscCode').prop('readonly',true);
+												$('#ifscCode').css('background',"#d9f6f6");
+											}
+										});
+					} else {
+						$("#accountnumber").attr('maxlength', '50');
+						$("#Vaccountnumber").attr('maxlength', '50');
+						$("#accountnumber").val('');
+						$("#Vaccountnumber").val('');
+						$("#bankname").val('');
+						$("#nmcode").val('');
+						$("#mmicrCode").val('');
+						$("#ifscCode").val('');
+					}
+					
+//------------------------------------------------------------------------------------------------------------------------------------------------------
+					
+					if ($('#paymentmode').val() == 'F') {
+						var dc = $('#paymentmode').val();
+						$.get("/Payoutprocess/validation/getpaymentmode",
+										{
+											"dc" : dc
+										},
+										function(data) {											
+											if (!data) {
+												$.confirm({
+													title : 'Error !',
+													content : 'Invalid Dc Mode',
+													buttons : {
+														OK : function() {
+															$("#bankname").val('');
+															$("#nmcode").val('');
+															$("#branchname").val('');
+														}
+													}
+												});
+												return false;
+											} else {
+												document.getElementById("bankname").value = data.bankName;
+												document.getElementById("nmcode").value = data.mnmCode;
+												document.getElementById("branchname").value = data.branchname;
+											}
+										});
+					} else {
+						$("#accountnumber").attr('maxlength', '50');
+						$("#Vaccountnumber").attr('maxlength', '50');
+						document.getElementById("accountnumber").value = "";
+						document.getElementById("Vaccountnumber").value = "";
+						document.getElementById("bankname").value = "";
+						document.getElementById("nmcode").value = "";
+						document.getElementById("mmicrCode").value = "";
+						document.getElementById("ifscCode").value = "";
+					}
+					
+//------------------------------------------------------------------------------------------------------------------------------------------------------
+				
+					if ($('#paymentmode').val() == 'B' || $('#paymentmode').val() == 'G' ||$('#paymentmode').val() == 'A') {
+						$("#ifscCode").attr('maxlength','11');
+						$('#ifscCode').prop('readonly',false);
+					} else {
+						$("#ifscCode").attr('maxlength','50');
+						$('#ifscCode').prop('readonly',true);
+					}
+					
+					if ($('#paymentmode').val() == '9') {
+						$('#mmicrCode').prop('readonly',false);
+						$("#mmicrCode").attr('maxlength','9');
+					} else {
+						$('#mmicrCode').prop('readonly',true);
+						document.getElementById("accountnumber").value = "";
+						document.getElementById("Vaccountnumber").value = "";
+						document.getElementById("bankname").value = "";
+						document.getElementById("nmcode").value = "";
+						document.getElementById("mmicrCode").value = "";
+						document.getElementById("ifscCode").value = "";
+					}
+				
+					if ($('#paymentmode').val() == '1') {
+						$('#accountnumber').prop('readonly', true);
+						$('#Vaccountnumber').prop('readonly', true);
+					} else {
+						$('#accountnumber').prop('readonly', false);
+						$('#Vaccountnumber').prop('readonly', false);
+					}
+				});
+});
+//-------------------------------------------------------------- Fetch Ifsc Data -------------------------------------------------------------
+
+function getIfscDetails(x) {
+	var ifsc = x.value;
+	if (ifsc.length == 11) {
+		if ($('#paymentmode').val() == 'B' || $('#paymentmode').val() == 'G') {
+			$.get("/Payoutprocess/validation/getIfscDetails",
+							{
+								"ifsc" : ifsc
+							},   
+							function(data) {
+								if (!data) {
+									$.confirm({
+										title : 'Error !',
+										content : 'Invalid Dc Mode',
+										buttons : {
+											OK : function() {
+												$("#ifscCode").val('');
+												$("#mmicrCode").val('');
+												$("#bankname").val('');
+												$("#nmcode").val('');
+												$("#mergeifsc").val('');
+												$("#branchname").val('');
+											}
+										}
+									});
+									return false;
+								} else {
+									$('#mmicrCode').prop('readonly', true);
+									document.getElementById("mmicrCode").value = data.micrcode;
+									document.getElementById("bankname").value = data.bankname;
+									document.getElementById("nmcode").value = data.nmcode;
+									document.getElementById("mergeifsc").value = data.mergeifsc;
+									document.getElementById("branchname").value = data.branchname;
+								}
+							});
+	      }
+	}
+}
+
+//-------------------------------------------------------------- Fetch Micr Data -------------------------------------------------------------
+
+function getMicrDetails(x) {
+	var micr = x.value;
+
+	if (micr.length == 9) {
+		if ($('#paymentmode').val() == '9') {
+			$.get("/Payoutprocess/validation/getIfscDetails", {
+				"micr" : micr
+			}, function(data) {
+				if (!data) {
+					$.confirm({
+						title : 'Error !',
+						content : 'invalid MICR code',
+						buttons : {
+							OK : function() {
+								$("#mmicrCode").val('');
+								$("#bankname").val('');
+								$("#nmcode").val('');
+								$("#branchname").val('');
+							}
+						}
+					});
+					return false;
+				} else {
+					$("#bankname").val(data.bankName);
+					$("#nmcode").val(data.mnmCode);
+					$("#branchname").val(data.branchname);
+				}
+
+			});
+		}
+	}
+}
+
+
+
+//-------------------------------------------------------------- Account Number Validation -------------------------------------------------------------
+
+var specialKeys = new Array();
+specialKeys.push(8); // Backspace
+specialKeys.push(9); // Tab
+specialKeys.push(46); // Delete
+specialKeys.push(36); // Home
+specialKeys.push(35); // End
+specialKeys.push(37); // Left
+specialKeys.push(39); // Right
+
+function IsAlphaNumeric(e) {
+	var keyCode = e.keyCode == 0 ? e.charCode : e.keyCode;
+	var ret = ((keyCode >= 48 && keyCode <= 57)
+			|| (keyCode >= 65 && keyCode <= 90)
+			|| (keyCode >= 97 && keyCode <= 122) || (specialKeys
+			.indexOf(e.keyCode) != -1 && e.charCode != e.keyCode));
+	if (ret == false) {
+		$.confirm({
+			title : 'Error !',
+			content : 'Special Characters Not Allowed',
+			buttons : {
+				OK : function() {					
+					return true;
+				}
+			}
+		});
+		return false;
+	}
+}

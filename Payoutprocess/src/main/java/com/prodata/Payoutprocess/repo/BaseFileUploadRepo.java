@@ -12,6 +12,8 @@ import com.prodata.Payoutprocess.model.UserModel;
 public interface BaseFileUploadRepo {
 
 	public String insertbasicd_file(String query, List<MapSqlParameterSource> params);
+	
+	public String insertbasicdepmfile(String query, List<MapSqlParameterSource> params);
 
 	public String insertemp_file(String query, List<MapSqlParameterSource> params);
 

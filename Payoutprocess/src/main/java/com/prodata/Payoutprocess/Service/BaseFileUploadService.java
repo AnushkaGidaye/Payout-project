@@ -13,6 +13,12 @@ public interface BaseFileUploadService {
 
 	public void insertbasicd_file(String contractno, String customerclientno, String custfullname, String policystatus,
 			String applicationno, List<MapSqlParameterSource> list);
+	//--------------------------------------------------------------------------------------------------------------------------------------------
+	
+	public String insertbasicdepmfile(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	public void insertBasicDepm(String contractno, String customerclientno, String custfullname, String policystatus,
+			String applicationno, List<MapSqlParameterSource> list);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
