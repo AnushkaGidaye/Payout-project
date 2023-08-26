@@ -380,30 +380,38 @@
 																<select></td>
 													</tr>
 													<tr>
+													<input type="hidden" value="${policylist.getMasterBankAccount()}" >
+													
 														<td>M-account No. :</td>
-														<td><input type="text" id="mAccountNumber"
-															onblur="getmaccountno(this)"
-															onkeypress="return IsAlphaNumeric(event)" value="#"
-<%-- 															value="${policylist.getAgetAccountNumber()}" --%>
-															name="mAccountNumber" onCopy="return false"
+														<td><input type="hidden" id="mAccount" value="${policylist.getMasterBankAccount()}" ><input type="text" id="mAccountNumber"
+														value="${policylist.getMasterBankAccount()}"
+ 															name="mAccountNumber" onCopy="return false"
 															onDrag="return false" onDrop="return false"
-															onPaste="return false" autocomplete="off"></td>
+															onPaste="return false" autocomplete="off">
+															
+															</td>
 													</tr>
 													<tr>
+													
+													
 														<td>V-Account No. :</td>
 														<td><input type="text" id="vAccountNumber"
 															name="vAccountNumber"
-															onkeypress="return IsAlphaNumeric(event)" value=""
+															onkeypress="return IsAlphaNumeric(event)" value="${policylist.getMasterBankAccount()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"
-															autocomplete="off"></td>
+															autocomplete="off"><input type="hidden" id="vAccount" value="${policylist.getMasterBankAccount()}" >
+															</td>
 													</tr>
 													<tr>
+													
+													
 														<td>M-IFSC code :</td>
-														<td><input type="text" name="mifscCode" value="${policylist.getIfsc()}"
+														<td><input type="text" name="mifscCode" value="${policylist.getMasterIFSC()}"
 															id="mifscCode" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
-															onDrop="return false" autocomplete="off"></td>
+															onDrop="return false" autocomplete="off"><input type="hidden" id="mifsc"  value="${policylist.getMasterIFSC()}" >
+														   </td>
 													</tr>
 
 
@@ -542,7 +550,7 @@
 													<tr>
 														<td>M-NM Code :</td>
 														<td><input type="text" name="mnmCode" id="mnmCode"
-															value=" " readonly tabindex=-1 value=""
+															value=" " readonly tabindex=-1 value="${policylist.getMasterNmCode()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>

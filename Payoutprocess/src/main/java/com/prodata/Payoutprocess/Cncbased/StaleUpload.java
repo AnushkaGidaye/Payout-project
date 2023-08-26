@@ -11,6 +11,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.BoUploadService;
@@ -49,9 +50,9 @@ public class StaleUpload implements UploadProcessor {
 				String messages =  row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
 				String messageData = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
 				String contract = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String trn1 = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+				String trn1 = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue().trim();
 				String trnNum1 = null, trnAmt1 = null;
-				if(trn1 != null) {
+				if(trn1 != null && !StringUtils.isEmpty(trn1)) {
 					String[] trnArr1 = trn1.split(" ");
 					trnNum1 = trnArr1[0];
 					trnAmt1= trnArr1[trnArr1.length -1 ];

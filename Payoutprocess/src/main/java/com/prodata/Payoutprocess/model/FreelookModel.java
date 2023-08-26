@@ -9,11 +9,38 @@ public class FreelookModel {
 			ContractPolicy_status, ContractSuspence_amount, ContractCust_indicator, ContractDate_of_death,
 			ContractStat_Code, CustomerFullName, holdcallid, holdDate, holdsubtype, holdowner, holdReason, sumAssured,
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
-			closeDesc, closureType, defectReason, Collection_Ageing, test, charges,drcode,ifsc,accountNumber;
+			closeDesc, closureType, defectReason, Collection_Ageing, test, charges,drcode,ifsc,accountNumber,
+			MasterBankAccount,MasterIFSC,MasterNmCode;
  
 
 	
 	
+	 
+
+	public String getMasterBankAccount() {
+		return MasterBankAccount;
+	}
+
+	public void setMasterBankAccount(String masterBankAccount) {
+		MasterBankAccount = masterBankAccount;
+	}
+
+	public String getMasterIFSC() {
+		return MasterIFSC;
+	}
+
+	public void setMasterIFSC(String masterIFSC) {
+		MasterIFSC = masterIFSC;
+	}
+
+	public String getMasterNmCode() {
+		return MasterNmCode;
+	}
+
+	public void setMasterNmCode(String masterNmCode) {
+		MasterNmCode = masterNmCode;
+	}
+
 	public String getIfsc() {
 		return ifsc;
 	}
@@ -52,8 +79,7 @@ public class FreelookModel {
 
 	public void setCharges(String charges) {
 		this.charges = charges;	
-
-	
+	}
 	
 	public String getCollection_Ageing() {
 		return Collection_Ageing;
@@ -535,6 +561,12 @@ public class FreelookModel {
 		this.affinitynonaffinity = affinitynonaffinity;
 	}
     
+
+		
+		
+		 
+		
+		
 		@Override
 	public String toString() {
 		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -557,12 +589,12 @@ public class FreelookModel {
 				+ ", medicalCharges=" + medicalCharges + ", notesByAssignee=" + notesByAssignee + ", documentReceived="
 				+ documentReceived + ", Assignee=" + Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup="
 				+ subGroup + ", decision=" + decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType
-				+ ", defectReason=" + defectReason + ", test=" + test + ", charges=" + charges + ", drcode=" + drcode
-				+ ", ifsc=" + ifsc + ", accountNumber=" + accountNumber + ",Collection_Ageing =" +Collection_Ageing +"]";
+				+ ", defectReason=" + defectReason + ", Collection_Ageing=" + Collection_Ageing + ", test=" + test
+				+ ", charges=" + charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
+				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
+				+ MasterNmCode + "]";
 	}
-
-		
-		
+ 
 		public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
 				String callcategory, String policyno, String owner, String callsource, String location1, String state,
 				String calldesc, String custid, String applicationno, String callstatus, String tatdate,
@@ -575,8 +607,9 @@ public class FreelookModel {
 				String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
 				String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
 				String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision,
-				String closeDesc, String closureType, String defectReason, String test, String charges, String drcode,
-				String ifsc, String accountNumber,String collection_Ageing) {
+				String closeDesc, String closureType, String defectReason, String collection_Ageing, String test,
+				String charges, String drcode, String ifsc, String accountNumber, String masterBankAccount,
+				String masterIFSC, String masterNmCode) {
 			super();
 			this.callid = callid;
 			this.recvddatedateformat = recvddatedateformat;
@@ -637,17 +670,18 @@ public class FreelookModel {
 			this.closeDesc = closeDesc;
 			this.closureType = closureType;
 			this.defectReason = defectReason;
+			Collection_Ageing = collection_Ageing;
 			this.test = test;
 			this.charges = charges;
 			this.drcode = drcode;
 			this.ifsc = ifsc;
 			this.accountNumber = accountNumber;
-      Collection_Ageing = collection_Ageing;
-
+			MasterBankAccount = masterBankAccount;
+			MasterIFSC = masterIFSC;
+			MasterNmCode = masterNmCode;
 		}
 
-
-	public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
+		public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
 			String assigneeGroup, String subGroup) {
 		super();
 		this.callid = callid;

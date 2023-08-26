@@ -110,6 +110,9 @@ public class ChequeUpload_Controller {
 		} else if ("IPRU Name Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(IPRUNameConfirmationChequeUpload.class);
+		}else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ReconReplyChequeController.class);
 		}
 
 		else {
@@ -174,6 +177,9 @@ public class ChequeUpload_Controller {
 
 			model.addAttribute("validationMessage", "IPRU Name Confirmation File Sucessfully Uploaded ...!");
 			
+		}	else if (response.equals("reconsucess")) {
+
+				model.addAttribute("validationMessage", "Recon Team File Sucessfully Uploaded ...!");
 		
 		}else if (response.equals("column")) {
 

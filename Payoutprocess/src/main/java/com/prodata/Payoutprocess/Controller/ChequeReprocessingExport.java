@@ -91,7 +91,7 @@ public class ChequeReprocessingExport {
 				export = context.getBean(CallCloseChequeExport.class);
 			}else if ("Recon Team".equalsIgnoreCase(chequeddropdown)) {
 
-				export = context.getBean(ReconTeamChequeExport.class);
+				export = context.getBean(ReconTeamChequeExport.class);   //query is ready  but one feild chequedate feild in which data? 
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);

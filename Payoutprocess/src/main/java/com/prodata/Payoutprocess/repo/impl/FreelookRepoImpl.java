@@ -2,7 +2,11 @@ package com.prodata.Payoutprocess.repo.impl;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -111,7 +115,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public int freelookWebEftCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-				" SELECT count(*)  FROM [payout].[dbo].tbl_freelook where  Collection_Ageing < 120 and Pay_Type in ('3','7','6','B','C')", Integer.class);
+				" SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] where  Collection_Ageing < 120 and Pay_Type in ('3','7','6','B','C')", Integer.class);
 
 		return count;
 	}
@@ -274,6 +278,10 @@ public class FreelookRepoImpl implements FreelookRepo {
 			freelook.setTest(rs.getString("test"));
 			freelook.setCharges(rs.getString("charges"));
             freelook.setDrcode(rs.getString("drcode"));
+            freelook.setMasterBankAccount(rs.getString("masterBankAccount"));
+            freelook.setMasterIFSC(rs.getString("masterIFSC"));
+            freelook.setMasterNmCode(rs.getString("masterNmCode"));
+     
 //			freelook.setIfsc(rs.getString("ifsc"));
 //			freelook.setAccountNumber(rs.getString("BANK_ACCOUNT_NO"));
 //			assignment.setMailredate(rs.getString("mailrecdate"));
@@ -414,6 +422,76 @@ public class FreelookRepoImpl implements FreelookRepo {
 			}
 		});
 
+	}
+
+	@Override
+	public boolean exeQuery() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+		
+		jdbctemplate.update("insert into [payout].[dbo].[tbl_freelook] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno]\r\n"
+				+ " ,[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime]\r\n"
+				+ " ,[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime]\r\n"
+				+ ",[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name]\r\n"
+				+ ",[customer fullname],[assign id],[assign name],[Mapp_Flag]) select [callid],[recvddatedateformat],[calltype]\r\n"
+				+ ",[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus]\r\n"
+				+ ",[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref]\r\n"
+				+ ",[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity]\r\n"
+				+ ",[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag] from [payout].[dbo].[cncfile]\r\n"
+				+ "where subtype in ('Freelook Refund','Freelook Misselling Refund','Refund of premiums','NPS-Freelook Refund',\r\n"
+				+ "'Fraud Refund') and callsource!='Legal'");
+		jdbctemplate.update("\r\n"
+				+ " INSERT INTO [payout].[dbo].[tbl_freelook] (\r\n"
+				+ "    [callid], [recvddatedateformat], [calltype], [subtype], [policyno], [CordysStatus], [CordysVendor],\r\n"
+				+ "    [MANDATENUMBER], [PRN_NUMBER], [SPAARCSTATUS], [SPAARCREMARKS], [BankName], [BANK_ACCOUNT_NO], [MICRCode], [IFSC_CODE],\r\n"
+				+ "    [SACSCode], [SacsType], [PayoutType], [PAYOUTAMOUNT], [PROCESSEDDATE], [clientID], [customer fullname], [PAY_TYPE],\r\n"
+				+ "    [ALLOCATION_DATE], [MODIFIED_BY], [CNTRL_M_STATUS], [CNTRL_M_PRN_NO], [CNTRL_M_MANDATE_NO], [ASSIGNEE_NAME], [ASSIGNEE_NO], [INSTRUCTIONS],\r\n"
+				+ "    [MEDICAL], [STAMP_DUTY], [upl_date], [upl_name]\r\n"
+				+ ")\r\n"
+				+ "SELECT\r\n"
+				+ "    [CALL_ID], [RECVDDATE], [CALL_TYPE], [SUB_TYPE], [CONTRACT_NO], [STATUS], [VENDOR],\r\n"
+				+ "    [MANDATE_NUMBER], [PRN_NUMBER], [SPAARC_STATUS], [SPAARC_REMARKS], [BANK_NAME], [BANK_ACCOUNT_NO], [MICR_CODE], [IFSC_CODE],\r\n"
+				+ "    [SACS_CODE], [SACS_TYPE], [PAYOUT_TYPE], [PAYOUT_AMOUNT], [PROCESSED_DATE], [CLIENT_ID], [CUSTOMER_NAME],\r\n"
+				+ "    [PAY_TYPE], [ALLOCATION_DATE], [MODIFIED_BY], [CNTRL_M_STATUS], [CNTRL_M_PRN_NO], [CNTRL_M_MANDATE_NO], [ASSIGNEE_NAME],\r\n"
+				+ "    [ASSIGNEE_NO], [INSTRUCTIONS], [MEDICAL], [STAMP_DUTY], [upl_date], [upl_name]\r\n"
+				+ "FROM [payout].[dbo].[Cordys_Case_Status_Report_freelook] AS ccsr\r\n"
+				+ "WHERE NOT EXISTS (\r\n"
+				+ "    SELECT 1\r\n"
+				+ "    FROM [payout].[dbo].[tbl_freelook] AS tf\r\n"
+				+ "    WHERE tf.[policyno] = ccsr.[CONTRACT_NO]\r\n"
+				+ ")");
+		jdbctemplate.update("update a set a.holdcallid=b.[call id],a.holdsubtype=b.subtype,a.holdowner=b.ownership,a.holdReason=b.source  from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[holdfile] b where a.policyno=b.[contract no]");
+		jdbctemplate.update("update  a set a.SumAssured=b.TotalSumInsured from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[Sum_Assured_freelook] b where a.policyno=b.ContractNumber");
+		jdbctemplate.update("update  a set Flag='Y'  from  [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[cncfile] b where a.Contract_number=b.policyno");
+		jdbctemplate.update("insert into [payout].[dbo].[FreelookTpp] ( Application_Number,policyno,Third_party_name,Birthdate,Nation,Addrs01,Addrs02,Addrs03,Pin_code,City_Name,\r\n"
+				+ "state,Rescountry,Pep,Recipt_number,Pancard,Ckycnumber,Datime)\r\n"
+				+ "select [Application_Number],[Contract_number],[Third_party_name],[Birthdate],[Nation],[Addrs01],[Addrs02],[Addrs03],[Pin_code],[City_Name],\r\n"
+				+ "[State],[Rescountry],[Pep],[Recipt_number],[Pancard],[Ckycnumber],[Datime] from \r\n"
+				+ "[payout].[dbo].[Third_Party_Payment_Data_freelook] where flag='Y' ");
+		jdbctemplate.update("update a set a.callid=b.callid  from [payout].[dbo].[FreelookTpp] a, cncfile b where a.policyno=b.policyno");
+		jdbctemplate.update("update a set  a.Drcode=b.ZdoctorCode from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[Medical_Trigger_Cases_freelook] b where a.policyno=b.ContractNumber");
+		jdbctemplate.update("update a set  a.charges=b.charges,a.test=b.test from [payout].[dbo].[tbl_freelook] a ,[payout].[dbo].[DrcodeFreelookCharges] b where a.Drcode=b.DoctorCode");
+		jdbctemplate.update("update a set  a.policyno=b.Contract_No,a.[assign id]=b.Assignee_id,a.[assign name]=b.Assignee_name,a.contractClient_Number=b.Client_Number, \r\n"
+				+ "a.ContractPolicy_status=b.Policy_Status,a.ContractSuspence_amount=b.Suspense_amount,a.[customer fullname]=b.Cust_Full_Name,\r\n"
+				+ "a.ContractCust_indicator=b.Cust_indicator, a.ContractDate_of_death=b.Date_of_death,a.prodcode=b.Product_Code,b.flag='Y',\r\n"
+				+ "a.ContractStat_Code=b.Stat_Code ,a.upl_date=b.upl_date,a.upl_name=b.upl_name from [payout].[dbo].[tbl_freelook] a ,[Payout_Contract_Level_Prompt_freelook] b\r\n"
+				+ "where a.policyno=b.Contract_No");
+		jdbctemplate.update("update b set b.flag= 'Y' from tbl_freelook a ,[Payout_Contract_Level_Prompt_freelook] b   where a.policyno = b.Contract_No and a.[assign id] is null");
+		jdbctemplate.update("insert into [payout].[dbo].[tbl_freelook] a (a.policyno,a.ContractPolicy_status)  select b.Contract_No,b.Policy_status \r\n"
+				+ "from [payout].[dbo].[Payout_Contract_Level_Prompt_freelook] b\r\n"
+				+ "where a.policyno!=b.Contract_No");
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_freelook] (policyno, ContractPolicy_status)\r\n"
+				+ "SELECT b.Contract_No, b.Policy_status\r\n"
+				+ "FROM [payout].[dbo].[Payout_Contract_Level_Prompt_freelook] b\r\n"
+				+ "WHERE b.Contract_No NOT IN (SELECT policyno FROM [payout].[dbo].[tbl_freelook]);");
+		jdbctemplate.update("");
+		jdbctemplate.update("");
+		jdbctemplate.update("");
+		jdbctemplate.update("");
+		jdbctemplate.update("");
+
+		return false;
 	}
 
 	

@@ -42,6 +42,18 @@ public class ChequeServiceImpl implements ChequeService {
 	public int chequeCount(HttpSession s) {
 		return cheqReprocessingRepo.chequeCount(s);
 	}
+	
+	@Override
+	public int chequeReconcileCount(HttpSession s) {
+		return cheqReprocessingRepo.chequeReconcileCount(s);
+	}
+
+	
+	@Override
+	public int chequePrnPullcount(HttpSession s) {
+		return cheqReprocessingRepo.chequePrnPullcount(s);
+	}
+
 
 	@Override
 	public List<Cheque> chequeCaseList(HttpSession s) {
@@ -49,8 +61,36 @@ public class ChequeServiceImpl implements ChequeService {
 	}
 
 	@Override
+	public List<Cheque> chequeReconcileCases(HttpSession s) {
+		
+		return cheqReprocessingRepo.chequeReconcileCases(s);
+	}
+
+	
+	@Override
+	public List<Cheque> chequePrnPullCases(HttpSession s) {
+		
+		return cheqReprocessingRepo.chequePrnPullCases(s);
+	}
+
+	
+	@Override
 	public List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId) {
 		return cheqReprocessingRepo.fetchSruPolicy(policyNo, s, callId);
 	}
 
+	@Override
+	public int chequeMwpaPullcount(HttpSession s) {
+		
+		return cheqReprocessingRepo.chequeMwpaPullcount(s);
+	}
+
+	@Override
+	public List<Cheque> chequeMWPAPullCases(HttpSession s) {
+		return cheqReprocessingRepo.chequeMwpaPullCases(s);
+	}
+
+
+	
+	
 }

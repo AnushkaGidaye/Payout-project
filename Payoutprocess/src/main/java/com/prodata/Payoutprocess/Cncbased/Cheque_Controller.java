@@ -74,6 +74,54 @@ public class Cheque_Controller {
 		return "TodoListCheque";
 
 	}
+	
+	@GetMapping("/ChequeReconcile")
+	public String ChequeReconcile(Model m, HttpSession s, UserModel user) {
+		
+		List<UserModel> userlist=checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.chequeReconcileCount(s);
+		List<Cheque> list=checkReprocessingService.chequeReconcileCases(s);
+
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+
+		
+		return "ChequeReconciled";
+	}
+	
+	@GetMapping("/chequePrnPull")
+	public String chequePrnPull(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist=checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count=checkReprocessingService.chequePrnPullcount(s);
+		List<Cheque>list=checkReprocessingService.chequePrnPullCases(s);
+		
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count",count);
+		m.addAttribute("list",list);
+		return "ChequePrnPull";
+	}
+	
+	@GetMapping("/chequeMWPAPull")
+	public String chequeMWPAPull(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist=checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser=checkReprocessingService.loginusername(user, s);
+		int count=checkReprocessingService.chequeMwpaPullcount(s);
+		List<Cheque>list=checkReprocessingService.chequeMWPAPullCases(s);
+		
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count",count);
+		m.addAttribute("list",list);
+		return "ChequeMWPAPull";
+
+	}
+	
 
 	@PostMapping("/searchCase")
 	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
