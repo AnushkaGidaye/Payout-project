@@ -3,18 +3,7 @@
  */
 
 
-$(function () {
-        $("#chkPassport").click(function () {
-            if ($(this).is(":checked")) {
-                $("#dvPassport").show();
-                $("#AddPassport").hide();
-            } else {
-                $("#dvPassport").hide();
-                $("#AddPassport").show();
-            }
-        });
-    });
-    
+ 
 
 $(document).ready(function () {
     $('#checkbox').change(function () {
@@ -24,8 +13,6 @@ $(document).ready(function () {
             $('#showtablehold').fadeIn('slow');
     });
 });
-
-
 
 
 /* 
@@ -40,16 +27,28 @@ $(document).ready(function () {
 });*/
 
 $(document).ready(function(){
-	$('#checkboxnocno').change(function(){
-		if (this.checked) {
-  			$("select").val("NRO");
-  }
-  if (!this.checked) {
-  			$("select").val("NRE");
-  }
-   });
-  
-});
+	 $("#mAccountNumber").val('');
+         $("#vAccountNumber").val('');
+        $("#mifscCode").val('');
+  $('#checkboxnocno').change(function(){
+    if (this.checked) {
+      $("select").val("NRO");
+         $("#mAccountNumber").val($("#mAccount").val());
+         $("#vAccountNumber").val($("#vAccount").val());
+         $("#mifscCode").val($("#mifsc").val());
+        $("#vAccountNumber").show();
+        $("#mifscCode").show();
+    } else {
+      $("select").val("");
+        $("#mAccountNumber").val('');
+         $("#vAccountNumber").val('');
+        $("#mifscCode").val('');
+       
+         
+        
+    }
+  });
+}); 
 
 
 $(document).ready(function () {

@@ -43,6 +43,9 @@ public interface FreelookRepo {
 	List<FreelookModel> freelookPayoutContractList(HttpSession s);
 
 	List<FreelookModel> fetchfreelookPolicy(HttpSession s);
+	
+	boolean exeQuery();
+
 
 	/*
 	 * boolean insertDiscrCases(FreelookModel freelook);

@@ -17,11 +17,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.prodata.Payoutprocess.Assignmentbased.BulkAssignmentCreation_Export;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.repo.FreelookRepo;
 
 @Controller
 @RequestMapping("/exportfreelook")
 public class FreelookExportController {
 
+	@Autowired
+	FreelookRepo freelookRepo;
+	
 	@Autowired
 	ApplicationContext context;
 	
@@ -36,8 +40,11 @@ public class FreelookExportController {
 		
 		try {
 			ExportProcessor export=null;
+			freelookRepo.exeQuery();
 			
 			if ("BulkAssignmentClosureformat".equalsIgnoreCase(freelookdropdown)) {
+				
+			
 				export=context.getBean(FreelookBulkAssignmentClosureExport.class);
 			}
 			else if ("BulkAssignmentCreationformat".equalsIgnoreCase(freelookdropdown)){

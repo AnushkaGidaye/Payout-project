@@ -73,11 +73,24 @@
         </a>
       </li>
       <li>
-        <a href="#">
+        <a href="../Cheque/chequePrnPull">
           <span class="icon"><i class="fa-solid fa-window-close "></i></span>
           <span class="title" id = "lef">PRN Pullout</span>
         </a>
       </li>
+       <li>
+        <a href="../Cheque/ChequeReconcile">
+          <span class="icon"><i class="fa-solid fa-window-close "></i></span>
+          <span class="title" id = "lef">Cheque Reconciled</span>
+        </a>
+      </li>
+       <li>
+        <a href="../Cheque/chequeMWPAPull">
+          <span class="icon"><i class="fa-solid fa-window-close "></i></span>
+          <span class="title" id = "lef">MWPA Checking</span>
+        </a>
+      </li>
+      
       </ul>
   </div>
 

@@ -42,6 +42,9 @@ public interface BoUploadRepo {
 	public String insertSCWFConfirmation(String query, List<MapSqlParameterSource> params);
 	
 	public String insertIPRUNameConfirmation(String query, List<MapSqlParameterSource> params);
+	
+	public String insertReconTeamReply(String query, List<MapSqlParameterSource> params);
+
 
 
 }

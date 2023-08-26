@@ -41,6 +41,18 @@ public class FreelookController {
 	public String freelook(Model m) {
 		return "Freelook";
  	}
+	
+//	
+//	@GetMapping("/exeQuery")
+//	public String exeQuery() {
+//
+//		freelookRepo.exeQuery();
+//
+//		return "Freelook";
+//
+//	}
+
+
 
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
