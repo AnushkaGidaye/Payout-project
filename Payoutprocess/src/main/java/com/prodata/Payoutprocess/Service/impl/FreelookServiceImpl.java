@@ -63,6 +63,11 @@ public class FreelookServiceImpl  implements FreelookService {
 	public List<FreelookModel> freelookCaseList(HttpSession s) {
 		return freelookRepo.freelookCaseList(s);
 	}
+	
+	@Override
+	public List<FreelookModel> freelookOneRupeeList(HttpSession s) {
+		return freelookRepo.freelookOneRupeeList(s);
+	}
 
 	@Override
 	public List<FreelookModel> freelookDiscrpancyCaseList(HttpSession s) {
@@ -114,6 +119,12 @@ public class FreelookServiceImpl  implements FreelookService {
 	@Override
 	public List<TppCaseModel> tppCaseList(HttpSession s) {
 		return freelookRepo.tppCaseList(s);
+	}
+
+	@Override
+	public int freelookOneRupeeCount(HttpSession s) {
+		// TODO Auto-generated method stub
+		return freelookRepo.freelookOneRupeeCount(s);
 	}
 
 
