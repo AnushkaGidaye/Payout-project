@@ -7,6 +7,7 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>Freelook Refund</title>
+
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 

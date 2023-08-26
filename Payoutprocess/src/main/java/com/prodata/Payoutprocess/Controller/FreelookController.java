@@ -90,6 +90,22 @@ public class FreelookController {
 		return "TodolistFreelook";
 
 	}
+	@GetMapping("/OneRupeeCases")   // count 
+	public String OneRupee(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = freelookService.userlist(user, s);
+		List<UserModel> loginuser = freelookService.loginusername(user, s);
+		int count = freelookService.freelookOneRupeeCount(s);
+		List<FreelookModel> list = freelookService.freelookOneRupeeList(s);
+  
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "OneRupeeCaseList";
+
+	}
 	
 	
 	@GetMapping("/TppCases")   //  tpp count 

@@ -64,7 +64,7 @@
       </li>
 
       <li>
-        <a href="#">
+        <a  href="../freelook/OneRupeeCases">
           <span class="icon"><i class="fa-solid fa-rupee-sign"></i></span>
           <span class="title"id = "lef" >1rs Authentication</span>
         </a >

@@ -62,6 +62,12 @@ public interface FreelookService {
 	List<FreelookModel> freelookWebEftCaseList(HttpSession s);
 
 
+	List<FreelookModel> freelookOneRupeeList(HttpSession s);
+
+
+	int freelookOneRupeeCount(HttpSession s);
+
+
 	
 
 

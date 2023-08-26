@@ -18,7 +18,6 @@ import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.TppCaseModel;
@@ -106,6 +105,13 @@ public class FreelookRepoImpl implements FreelookRepo {
 	}
 
 	@Override
+	public int freelookOneRupeeCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				"SELECT count(*) FROM [payout].[dbo].[tbl_freelook] WHERE OneRupeeFlag='Y'",
+				Integer.class);
+		return count;
+	}
+	@Override
 	public int freelookPayoutContractCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
 				"SELECT count(*)  FROM [payout].[dbo].[Payout_Contract_Level_Prompt_freelook]", Integer.class);
@@ -144,6 +150,14 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 			return freelook;
 		}
+	}
+	
+	@Override
+	public List<FreelookModel> freelookOneRupeeList(HttpSession s) {
+		List<FreelookModel> l = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook] where OneRupeeFlag='Y'",
+				new freelookCaseRowMapper());
+		return l;
 	}
 
 //	====================================================================
@@ -362,6 +376,9 @@ public class FreelookRepoImpl implements FreelookRepo {
 				new tppCaseRowMapper());
 		return l;
 	}
+	
+	
+	
 
 	private static class tppCaseRowMapper implements RowMapper<TppCaseModel> {
 		@Override
@@ -493,6 +510,10 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		return false;
 	}
+
+	
+
+	
 
 	
 
