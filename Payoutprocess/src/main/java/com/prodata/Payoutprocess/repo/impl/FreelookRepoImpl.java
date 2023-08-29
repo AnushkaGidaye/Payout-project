@@ -480,7 +480,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ ")");
 		jdbctemplate.update("update a set a.holdcallid=b.[call id],a.holdsubtype=b.subtype,a.holdowner=b.ownership,a.holdReason=b.source  from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[holdfile] b where a.policyno=b.[contract no]");
 		jdbctemplate.update("update  a set a.SumAssured=b.TotalSumInsured from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[Sum_Assured_freelook] b where a.policyno=b.ContractNumber");
-		jdbctemplate.update("update  a set Flag='Y'  from  [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[cncfile] b where a.Contract_number=b.policyno");
+//		jdbctemplate.update("update  a set Flag='Y'  from  [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[cncfile] b where a.Contract_number=b.policyno");
 		jdbctemplate.update("insert into [payout].[dbo].[FreelookTpp] ( Application_Number,policyno,Third_party_name,Birthdate,Nation,Addrs01,Addrs02,Addrs03,Pin_code,City_Name,\r\n"
 				+ "state,Rescountry,Pep,Recipt_number,Pancard,Ckycnumber,Datime)\r\n"
 				+ "select [Application_Number],[Contract_number],[Third_party_name],[Birthdate],[Nation],[Addrs01],[Addrs02],[Addrs03],[Pin_code],[City_Name],\r\n"

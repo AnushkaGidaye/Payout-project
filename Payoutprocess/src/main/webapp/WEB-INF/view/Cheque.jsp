@@ -481,7 +481,7 @@
 							<tr>
 								<td><b>Remarks By</b></td>
 								<td class="oremark"><input type="text" readonly tabindex=-1
-									value="${user.username }" name="remarksBy"
+									value="${user.getEmpid() }" name="remarksBy"
 									onDrag="return false" onDrop="return false" class="readonly"></td>
 							</tr>
 
@@ -499,7 +499,7 @@
 							<tr>
 								<td><b>Remark Date</b></td>
 								<td class="oremark"><input type="text" readonly
-									value="${policylist. getTodaydate()}" name="remarkDate"
+									value="${currentdate}" name="remarkDate"
 									id="remarkDate" onDrag="return false" onDrop="return false"
 									class="readonly"></td>
 							</tr>

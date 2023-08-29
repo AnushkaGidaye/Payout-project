@@ -16,11 +16,11 @@ public interface ChequeRepo {
 	List<String> fetchdiscripancytag();
 
 	List<Cheque> chequeCaseList(HttpSession s);
-	
+
 	List<Cheque> chequeReconcileCases(HttpSession s);
-	
+
 	List<Cheque> chequePrnPullCases(HttpSession s);
-	
+
 	List<Cheque> chequeMwpaPullCases(HttpSession s);
 
 	List<UserModel> userlist(UserModel user, HttpSession s);
@@ -29,15 +29,16 @@ public interface ChequeRepo {
 
 	List<Cheque> searchCase(HttpSession s, String policyno);
 
-	
+	boolean executquery();
+
 	int chequeCount(HttpSession s);
 
 	int chequeReconcileCount(HttpSession s);
-	
+
 	int chequePrnPullcount(HttpSession s);
-    
+
 	int chequeMwpaPullcount(HttpSession s);
-	
+
 	List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId);
 
 	List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate);
@@ -51,20 +52,19 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> staleReversalfile(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> sCWFReversalfile(String startdate, String enddate);
-	
+
 	List<ChequeReprocessingModel> unclaimReinstatementfile(String startdate, String enddate);
 
-	List<ChequeReprocessingModel>  deathCasefile(String startdate, String enddate);
+	List<ChequeReprocessingModel> deathCasefile(String startdate, String enddate);
 
-	List<ChequeReprocessingModel>  assigneeAttachedfile(String startdate, String enddate);
+	List<ChequeReprocessingModel> assigneeAttachedfile(String startdate, String enddate);
 
-	List<ChequeReprocessingModel>  holdReleasefile(String startdate, String enddate);
+	List<ChequeReprocessingModel> holdReleasefile(String startdate, String enddate);
 
-	List<ChequeReprocessingModel>  callClosefile(String startdate, String enddate);
+	List<ChequeReprocessingModel> callClosefile(String startdate, String enddate);
 
-	
-	List<ChequeReprocessingModel>  reconTeamfile(String startdate, String enddate);
+	List<ChequeReprocessingModel> reconTeamfile(String startdate, String enddate);
 
-	List<ChequeReprocessingModel>  chequeMisfile(String startdate, String enddate);
+	List<ChequeReprocessingModel> chequeMisfile(String startdate, String enddate);
 
 }

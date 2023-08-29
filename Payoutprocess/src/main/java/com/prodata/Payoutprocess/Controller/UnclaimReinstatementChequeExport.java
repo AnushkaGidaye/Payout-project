@@ -129,7 +129,7 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 		headerCell12.setCellValue("Remarks");
 		headerCell12.setCellStyle(style);
 	
-		List<ChequeReprocessingModel> transactionList = chequeRepo.Scwf5kfile(startdate, enddate);
+		List<ChequeReprocessingModel> transactionList = chequeRepo.unclaimReinstatementfile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

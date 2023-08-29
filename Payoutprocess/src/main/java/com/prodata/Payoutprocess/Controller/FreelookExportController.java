@@ -40,7 +40,6 @@ public class FreelookExportController {
 		
 		try {
 			ExportProcessor export=null;
-			freelookRepo.exeQuery();
 			
 			if ("BulkAssignmentClosureformat".equalsIgnoreCase(freelookdropdown)) {
 				
