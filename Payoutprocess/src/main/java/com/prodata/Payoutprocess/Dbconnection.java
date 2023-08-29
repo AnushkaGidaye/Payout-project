@@ -19,13 +19,13 @@ public class Dbconnection {
 	public DataSource getDataSource() {
 		DriverManagerDataSource ds = new DriverManagerDataSource();
 		ds.setDriverClassName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-		//	ds.setUrl("jdbc:sqlserver://192.168.6.211\\MSSQLSERVER;databaseName=payout;portNumber=1433");
-		  ds.setUrl("jdbc:sqlserver://DESKTOP-8R9JLUI\\MSSQLSERVER;databaseName=payout;portNumber=1433");
-		 //   ds.setUrl("jdbc:sqlserver://LAPTOP-IOPRUF4U\\MSSQLSERVER;databaseName=payout;portNumber=1433");
+			ds.setUrl("jdbc:sqlserver://192.168.6.211\\MSSQLSERVER;databaseName=payout;portNumber=1433");
+		//  ds.setUrl("jdbc:sqlserver://DESKTOP-8R9JLUI\\MSSQLSERVER;databaseName=payout;portNumber=1433");
+		 // ds.setUrl("jdbc:sqlserver://LAPTOP-IOPRUF4U\\MSSQLSERVER;databaseName=payout;portNumber=1433");
 
 		ds.setUsername("sa");
-	//	ds.setPassword("pd@1234A");
-	 	 ds.setPassword("root");
+		ds.setPassword("pd@1234A");
+	 	//ds.setPassword("root");
 		return ds;
 	}
 	

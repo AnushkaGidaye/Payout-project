@@ -353,48 +353,59 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 	public boolean insertDataEntry(BaseFile coinitiated, String policyno) {
 
 		try {
-
-			if (coinitiated.getDiscripancytag() != "") {
-
-				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ? , [T01_namediscripancy] = ? , [T01_discripancyreason] = ? , [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks]=?,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
-						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
-						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
-
-				if (coinitiated.getDiscripancytag().equals("NRE BANK ACCOUNT HOLDER")) {
-					jdbctemplate.update(
-							"update [payout].[dbo].[payoutfile] set RepatFlag = 'Repat Case' where contractno=?",
-							policyno);
-
-				}
-
-			} else if (coinitiated.getAdddiscr() != "") {
-
-				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ? , [T01_namediscripancy] = ? , [T01_discripancyreason] = ? , [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks]=?,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
-						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
-						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
-
-			} else if (coinitiated.getReason().equals("Refer To Ipru")) {
-
-				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ? , [T01_namediscripancy] = ? ,  [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks]='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
-						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
-						coinitiated.getBankproof(), coinitiated.getPolicyno());
-
-			} else {
-
-				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ?  , [T01_namediscripancy] = ? , [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks] = 'OK TO PROCESS' ,  [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
-						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
-						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
-						coinitiated.getBankproof(), coinitiated.getPolicyno());
-
+			
+			if(coinitiated.getAccountnumber() == coinitiated.getOnersaccno() && coinitiated.getCustomername() == coinitiated.getOnersname()) {
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set [T01_Remarks] = 'Ok To Process' , [current_Status] = 'REONE DONE' ,[T01_finalRemarks] = 'OK TO PROCESS ONE RS' , T01_Flag='Z' , [T01_assignto] = 'System Done' where contractno=?",policyno);
 			}
-
+			
+			else if(coinitiated.getOnersname()=="NA" || coinitiated.getCustName() != coinitiated.getOnersname()){
+				
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING' , T01_Flag='Z' where contractno=?",policyno);
+				
+			}else {
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T01_Flag='Z' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark='Data Entry' and contractno=?",policyno);
+			}
+//
+//			if (coinitiated.getDiscripancytag() != "") {
+//
+//				jdbctemplate.update(
+//						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ? , [T01_namediscripancy] = ? , [T01_discripancyreason] = ? , [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks]=?,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
+//						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+//						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+//						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
+//
+//				if (coinitiated.getDiscripancytag().equals("NRE BANK ACCOUNT HOLDER")) {
+//					jdbctemplate.update(
+//							"update [payout].[dbo].[payoutfile] set RepatFlag = 'Repat Case' where contractno=?",
+//							policyno);
+//
+//				}
+//
+//			} else if (coinitiated.getAdddiscr() != "") {
+//
+//				jdbctemplate.update(
+//						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ? , [T01_namediscripancy] = ? , [T01_discripancyreason] = ? , [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks]=?,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
+//						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+//						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+//						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
+//
+//			} else if (coinitiated.getReason().equals("Refer To Ipru")) {
+//
+//				jdbctemplate.update(
+//						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ? , [T01_namediscripancy] = ? ,  [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks]='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
+//						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+//						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+//						coinitiated.getBankproof(), coinitiated.getPolicyno());
+//
+//			} else {
+//
+//				jdbctemplate.update(
+//						"Update [payout].[dbo].[payoutfile] set [T01_KYCName] = ? , [T01_bankProof_Name] = ?  , [T01_namediscripancy] = ? , [T01_assignto] = ? , [T01_ProcessDate] = ? ,  [T01_Flag] = 'N' , status = ? , [T01_finalRemarks] = 'OK TO PROCESS' ,  [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and [T01_Remarks]='Data Entry'",
+//						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
+//						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+//						coinitiated.getBankproof(), coinitiated.getPolicyno());
+//
+//			}
 		} catch (Exception e) {
 
 			e.printStackTrace();
