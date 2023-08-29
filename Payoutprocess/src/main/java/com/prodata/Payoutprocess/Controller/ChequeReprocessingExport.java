@@ -26,6 +26,7 @@ import com.prodata.Payoutprocess.Companyinitiated.IBankManual_Export;
 import com.prodata.Payoutprocess.Companyinitiated.PaymentCreation_Export;
 import com.prodata.Payoutprocess.Companyinitiated.ReOneUploadCordy_Export;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.repo.ChequeRepo;
 
 @Controller
 @RequestMapping("/exportcheque")
@@ -33,6 +34,9 @@ public class ChequeReprocessingExport {
 
 	@Autowired
 	ApplicationContext context;
+	
+	@Autowired
+	ChequeRepo chequeRepo;
 	
 	
 	@PostMapping("/exportfile")
@@ -44,8 +48,9 @@ public class ChequeReprocessingExport {
 		ResponseEntity<InputStreamResource> response = null;
 		try {
 
+			
 			ExportProcessor export = null;
-
+		
 			if ("Unclaim Reinstatement".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(UnclaimReinstatementChequeExport.class);

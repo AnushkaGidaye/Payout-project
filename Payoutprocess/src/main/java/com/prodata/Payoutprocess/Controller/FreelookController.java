@@ -42,15 +42,15 @@ public class FreelookController {
 		return "Freelook";
  	}
 	
-//	
-//	@GetMapping("/exeQuery")
-//	public String exeQuery() {
-//
-//		freelookRepo.exeQuery();
-//
-//		return "Freelook";
-//
-//	}
+	
+	@GetMapping("/exeQuery")
+	public String exeQuery() {
+
+		freelookRepo.exeQuery();
+
+		return "Freelook";
+
+	}
 
 
 
@@ -73,6 +73,15 @@ public class FreelookController {
 		m.addAttribute("downloadlist", downloadlist);
 		return "Freelook";
 	}
+	
+	
+	@GetMapping("/excuteQuery")
+	public String excuteQuery() {
+		freelookRepo.exeQuery();
+		
+		return "ChequePage";
+	}
+
 	
 	@GetMapping("/FreelookCases")   // count 
 	public String Cheque(Model m, HttpSession s, UserModel user) {

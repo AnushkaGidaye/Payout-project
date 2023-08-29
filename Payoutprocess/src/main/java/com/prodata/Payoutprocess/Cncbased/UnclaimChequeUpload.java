@@ -49,7 +49,7 @@ public class UnclaimChequeUpload implements UploadProcessor{
 				String messages =  row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
 				String messageData = row.getCell(5) == null ? "": row.getCell(5).getStringCellValue();
 				String contract = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String trn1 = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+				String trn1 = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue().trim();
 				String trnNum1 = null, trnAmt1 = null;
 				if(trn1 != null) {
 					String[] trnArr1 = trn1.split(" ");
