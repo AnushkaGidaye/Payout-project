@@ -219,8 +219,8 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId) {
 
-//		UserModel user = (UserModel) s.getAttribute("user");
-//		String username = user.getEmpid();
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		List<Cheque> l = jdbctemplate.query(
 				"select callid,policyno from [payout].[dbo].[cheque_reprocessing_revalidation] where policyno = ? and callid = ? and countif='1' ",
