@@ -650,7 +650,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate) {
 
 //		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where T01_Flag='N' and T01_namediscripancy = 'Name matched' and T04_finalRemarks='OK TO PROCESS' and convert(date,maturitydate,105) between '" + startdate + "' and '" + enddate + "'";
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS' and  convert(date,maturitydate,105) between '" + startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where T01_Remarks='OK TO PROCESS' and T01_flag = 'Z'and convert(date,maturitydate,105) between '" + startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -672,7 +672,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<Export_SamplingFile> co_Initiated_EpmExportDiscrepancyCase(String startdate, String enddate) {
 
 		//final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where T01_Flag='N' and status='Discrepancy' and T01_namediscripancy = 'Discripancy Case' and convert(date,maturitydate,105) between '" + startdate + "' and '" + enddate + "'";
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where  finalRemark='No Mandate' and convert(date,maturitydate,105) between '" + startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_assignto,T01_ProcessDate from [payout].[dbo].[payoutfile] where T01_discripancyreason is not null and convert(date,maturitydate,105) between '" + startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -693,7 +693,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<ExportPayoutFile> co_Initiated_EpmExportConsoT01(String startdate, String enddate) {
 
-		final String query = "select [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T04_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],bank_remark,T04_Remarks from [payout].[dbo].[payoutfile] where convert(date,maturitydate,105) between '"
+		final String query = "select [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T04_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],bank_remark,T01_Remarks from [payout].[dbo].[payoutfile] where T01_Flag is not null and convert(date,maturitydate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query3 " + query);

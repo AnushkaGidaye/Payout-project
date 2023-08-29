@@ -45,7 +45,7 @@
 					id="searchT01">Search</button>
 				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button>
 			</div>
-			<form action="/Payoutprocess/baseFileT_04/save" method="post">
+			<form action="/Payoutprocess/baseFileT_01/save" method="post">
 
 				<input type="hidden" name="status" id="status" value="${ status }">
 
@@ -223,7 +223,7 @@
 										<td><b>V Account No </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											id="Vaccountnumber" name="Vaccountnumber" readonly
-											class="readonly" value="${getData.getAccountnumber() }"
+											class="readonly" value="${getData.getOnersaccno() }"
 											onkeypress="return IsAlphaNumeric(event)"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=13><input type="radio"
