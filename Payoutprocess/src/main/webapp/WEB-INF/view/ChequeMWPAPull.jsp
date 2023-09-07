@@ -108,7 +108,7 @@
 										<tr align="center" id="myUL">
 											<td>${list.getSrno() }</td>
 											<td><b>Policy No :</b> <a
-												href="/Payoutprocess/Cheque/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
+												href="/Payoutprocess/Cheque/mwpaDE?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
 <%-- 											<td>${list.getOldPrnRecon()}</td> --%>

@@ -26,11 +26,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 
+@Service
 public class ReconTeamChequeExport implements ExportProcessor {
 
 	@Autowired
@@ -126,8 +128,8 @@ public class ReconTeamChequeExport implements ExportProcessor {
 
 			XSSFCell currentDate = empDataRow.createCell(0);
 			XSSFCell callId = empDataRow.createCell(1);
-			XSSFCell paymentRequestNo = empDataRow.createCell(2);
-			XSSFCell chequeDate = empDataRow.createCell(3);
+			XSSFCell prn = empDataRow.createCell(2);
+			XSSFCell paymentDate = empDataRow.createCell(3);
             XSSFCell chequeNo = empDataRow.createCell(4);
 			XSSFCell ChequeDate = empDataRow.createCell(5);
 			XSSFCell custFullName = empDataRow.createCell(6);
@@ -139,8 +141,8 @@ public class ReconTeamChequeExport implements ExportProcessor {
 						
             currentDate.setCellValue(transactionList.get(row - 1).getCurrentDate());
             callId.setCellValue(transactionList.get(row - 1).getCallId());
-            paymentRequestNo.setCellValue(transactionList.get(row - 1).getPaymentRequestNo());
-            chequeDate.setCellValue(transactionList.get(row - 1).getChequeDate());
+            prn.setCellValue(transactionList.get(row - 1).getPrn());
+            paymentDate.setCellValue(transactionList.get(row - 1).getPaymentDate());
             chequeNo.setCellValue(transactionList.get(row - 1).getChequeNo());
             ChequeDate.setCellValue(transactionList.get(row - 1).getChequeDate());
             custFullName.setCellValue(transactionList.get(row - 1).getReason());
@@ -151,8 +153,8 @@ public class ReconTeamChequeExport implements ExportProcessor {
 
             currentDate.setCellStyle(style1);
             callId.setCellStyle(style1);
-            paymentRequestNo.setCellStyle(style1);
-            chequeDate.setCellStyle(style1);
+            prn.setCellStyle(style1);
+            paymentDate.setCellStyle(style1);
             chequeNo.setCellStyle(style1);
             ChequeDate.setCellStyle(style1);
             custFullName.setCellStyle(style1);

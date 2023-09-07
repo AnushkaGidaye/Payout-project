@@ -22,6 +22,9 @@ public interface FreelookRepo {
 	
 	List<UserModel> loginusername(UserModel user, HttpSession s);
    
+	
+	boolean upldholdfile(String string);
+	
 	int freelookCount(HttpSession s);
 	
 	int TppCasesCount(HttpSession s);
@@ -57,7 +60,7 @@ public interface FreelookRepo {
 
 	String saveDis(DiscrepancyModel discrepancy);
  
-	String updateOneRupee(String policyno);
+	String updateOneRupee(FreelookModel freelook);
 
 	/*
 	 * String insertDiscrCases(String policyno);

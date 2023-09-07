@@ -7,12 +7,15 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
 public interface ChequeService {
 
 	List<String> fetchdiscripancytag();
+	
+	List<String> fetchReconsiletag();
 
 	List<Cheque> chequeCaseList(HttpSession s);
 	
@@ -37,6 +40,13 @@ public interface ChequeService {
 	int chequeMwpaPullcount(HttpSession s);
 
 	
-	List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId);
+	List<ChequeReprocessingModel> fetchChequePolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeReprocessingModel> fetchChequeReconcileDEPolicy(String policyNo, HttpSession s, String callId);
+	List<ChequeReprocessingModel> fetchChequeMwpaDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
+
+
 
 }

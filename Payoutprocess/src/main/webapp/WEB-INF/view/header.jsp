@@ -268,12 +268,12 @@
 
 
 
-												<div class="col-sm-3 col-md-3">
+<!-- 												<div class="col-sm-3 col-md-3"> -->
 
-													<a class="custom" href="../tofprocess/tofpage"
-														data-bs-auto-close="outside">TOF</a>
+<!-- 													<a class="custom" href="../tofprocess/tofpage" -->
+<!-- 														data-bs-auto-close="outside">TOF</a> -->
 
-												</div>
+<!-- 												</div> -->
 
 	                                               <div class="col-sm-3 col-md-3">
 
@@ -381,64 +381,64 @@
 
 
 
-												<div class="col-sm-3 col-md-3">
-													<a class="nav-link dropdown-toggle" href="#"
-														data-bs-toggle="dropdown" data-bs-auto-close="outside">
-														Group and I-Bank</a>
-													<div class="dropdown-menu shadow">
-														<div class="mega-content px-md-4">
-															<div class="container-fluid">
-																<div class="border">
-																	<div class="row">
-																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4">
-																			<div class="list-group">
-																				<a class="list-group-item" href="#"> <b>I-Bank
-																						Refund of Premiums</b></a> <a class="list-group-item"
-																					href="#"> <b>Surrender</b></a> <a
-																					class="list-group-item" href="#"> <b>Excess
-																						Refunds Pre Issuance</b></a> <a class="list-group-item"
-																					href="#"> <b>New Business Refund</b></a>
-																			</div>
-																		</div>
-																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4">
-																			<div class="list-group">
-																				<a class="list-group-item" href="#"> <b>Excess
-																						Refunds post Issuance</b></a> <a class="list-group-item"
-																					href="#"> <b>Freelook Refund</b></a> <a
-																					class="list-group-item" href="#"> <b>Group
-																						New Business Refund</b></a> <a class="list-group-item"
-																					href="#"> <b>Refund of premiums</b></a>
-																			</div>
-																		</div>
-																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4">
-																			<div class="list-gro'up">
-																				<form action="../Upload/uploadfile" name="excel"
-																					enctype="multipart/form-data">
-																					<table>
-																						<tr>
-																							<td><b><input type="file" name="file"
-																									class="subfile" /></b></td>
-																							<td class="mytest"><b> <input
-																									type="submit" class="subupload"
-																									formmethod="post" value="Upload File"></b></td>
-																						</tr>
-																					</table>
-																				</form>
-																				<br> <br>
-																				<div class="mycenter">
-																					<a href="../Group_Ibank/CncGroup_Ibank">
-																						<button class="mybutton2">Download Report</button>
-																					</a>
-																				</div>
-																			</div>
+<!-- 												<div class="col-sm-3 col-md-3"> -->
+<!-- 													<a class="nav-link dropdown-toggle" href="#" -->
+<!-- 														data-bs-toggle="dropdown" data-bs-auto-close="outside"> -->
+<!-- 														Group and I-Bank</a> -->
+<!-- 													<div class="dropdown-menu shadow"> -->
+<!-- 														<div class="mega-content px-md-4"> -->
+<!-- 															<div class="container-fluid"> -->
+<!-- 																<div class="border"> -->
+<!-- 																	<div class="row"> -->
+<!-- 																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4"> -->
+<!-- 																			<div class="list-group"> -->
+<!-- 																				<a class="list-group-item" href="#"> <b>I-Bank -->
+<!-- 																						Refund of Premiums</b></a> <a class="list-group-item" -->
+<!-- 																					href="#"> <b>Surrender</b></a> <a -->
+<!-- 																					class="list-group-item" href="#"> <b>Excess -->
+<!-- 																						Refunds Pre Issuance</b></a> <a class="list-group-item" -->
+<!-- 																					href="#"> <b>New Business Refund</b></a> -->
+<!-- 																			</div> -->
+<!-- 																		</div> -->
+<!-- 																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4"> -->
+<!-- 																			<div class="list-group"> -->
+<!-- 																				<a class="list-group-item" href="#"> <b>Excess -->
+<!-- 																						Refunds post Issuance</b></a> <a class="list-group-item" -->
+<!-- 																					href="#"> <b>Freelook Refund</b></a> <a -->
+<!-- 																					class="list-group-item" href="#"> <b>Group -->
+<!-- 																						New Business Refund</b></a> <a class="list-group-item" -->
+<!-- 																					href="#"> <b>Refund of premiums</b></a> -->
+<!-- 																			</div> -->
+<!-- 																		</div> -->
+<!-- 																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4"> -->
+<!-- 																			<div class="list-gro'up"> -->
+<%-- 																				<form action="../Upload/uploadfile" name="excel" --%>
+<%-- 																					enctype="multipart/form-data"> --%>
+<!-- 																					<table> -->
+<!-- 																						<tr> -->
+<!-- 																							<td><b><input type="file" name="file" -->
+<!-- 																									class="subfile" /></b></td> -->
+<!-- 																							<td class="mytest"><b> <input -->
+<!-- 																									type="submit" class="subupload" -->
+<!-- 																									formmethod="post" value="Upload File"></b></td> -->
+<!-- 																						</tr> -->
+<!-- 																					</table> -->
+<%-- 																				</form> --%>
+<!-- 																				<br> <br> -->
+<!-- 																				<div class="mycenter"> -->
+<!-- 																					<a href="../Group_Ibank/CncGroup_Ibank"> -->
+<!-- 																						<button class="mybutton2">Download Report</button> -->
+<!-- 																					</a> -->
+<!-- 																				</div> -->
+<!-- 																			</div> -->
 
-																		</div>
-																	</div>
-																</div>
-															</div>
-														</div>
-													</div>
-												</div>
+<!-- 																		</div> -->
+<!-- 																	</div> -->
+<!-- 																</div> -->
+<!-- 															</div> -->
+<!-- 														</div> -->
+<!-- 													</div> -->
+<!-- 												</div> -->
 
 
 
@@ -619,7 +619,7 @@
 																<option>CNC</option>
 																<option>Vendor Bifurcation</option>
 																<option>LPPS File</option>
-																<option>Assign to me</option>
+																<option>Assign By me</option>
 																<option>Hold File</option>
 																<option>Assign to Finops</option>
 																<option>Cheque Tot</option>

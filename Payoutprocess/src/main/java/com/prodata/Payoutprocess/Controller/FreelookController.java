@@ -264,7 +264,7 @@ public class FreelookController {
  		
 		if(discrepancy.getDiscrepancyTag() == null) {
 			
-			String updateOneRupee = freelookRepo.updateOneRupee(policyno);
+			String updateOneRupee = freelookRepo.updateOneRupee(freelook);
  			return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
 			}
 					
@@ -281,5 +281,4 @@ public class FreelookController {
 			}
   
 	}
-
 }

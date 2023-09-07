@@ -15,6 +15,8 @@ public interface ChequeRepo {
 
 	List<String> fetchdiscripancytag();
 
+	List<String> fetchReconsiletag();
+
 	List<Cheque> chequeCaseList(HttpSession s);
 
 	List<Cheque> chequeReconcileCases(HttpSession s);
@@ -31,6 +33,8 @@ public interface ChequeRepo {
 
 	boolean executquery();
 
+	String saveChequeReconsile(ChequeReprocessingModel chequerepro);
+	
 	int chequeCount(HttpSession s);
 
 	int chequeReconcileCount(HttpSession s);
@@ -39,7 +43,13 @@ public interface ChequeRepo {
 
 	int chequeMwpaPullcount(HttpSession s);
 
-	List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId);
+	List<ChequeReprocessingModel> fetchChequePolicy(String policyNo, HttpSession s, String callId);
+
+	List<ChequeReprocessingModel> fetchChequeReconcileDEPolicy(String policyNo, HttpSession s, String callId);
+
+	List<ChequeReprocessingModel> fetchChequeMwpaDEPolicy(String policyNo, HttpSession s, String callId);
+
+	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
 
 	List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate);
 
@@ -67,4 +77,12 @@ public interface ChequeRepo {
 
 	List<ChequeReprocessingModel> chequeMisfile(String startdate, String enddate);
 
+	List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> stopPayment01072023JCRfile(String startdate, String enddate);
+	
+
+
+	
+	
 }

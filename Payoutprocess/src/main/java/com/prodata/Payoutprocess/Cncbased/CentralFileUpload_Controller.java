@@ -6,6 +6,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -15,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.FileProcessor;
+import com.prodata.Payoutprocess.Service.impl.FreelookServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 
 @Controller
 @RequestMapping("/Upload")
@@ -23,27 +26,46 @@ public class CentralFileUpload_Controller {
 	@Autowired
 	ApplicationContext context;
 
+	@Autowired
+	JdbcTemplate Jdbctemplate;
+	
+	@Autowired
+	FreelookServiceImpl  freelookServiceImpl;
+	
 	@PostMapping("/uploadfilecncbased")
 	public String cncupload1(@RequestParam("file") MultipartFile file,
 			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
 			throws IOException, IndexOutOfBoundsException {
 
+		
 		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
 			model.addAttribute("notvalidationMessage", "Please Select File...!");
 			return "column";
 		}
 
 		FileProcessor fileProcessor = null;
-
+		
 		if ("CNC".equalsIgnoreCase(dropdownfiles)) {
+			
 
 			fileProcessor = context.getBean(CNCFile_Upload.class);
 
-		}  else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(HoldFile_Upload.class);
+			String j = "";
+
+			UserModel user = (UserModel) s.getAttribute("user");
+			String userName = user.getEmpid();
+			System.out.println("userName" + userName);
+
+			j = freelookServiceImpl.uploadholdfile(userName);
+
+			Jdbctemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
+			Jdbctemplate.update(
+					"update [payout].[dbo].[holdfile] set  upl_date  =(SELECT ( GETDATE() )) where upl_date is null");
 
 		} else if ("Vendor Bifurcation".equalsIgnoreCase(dropdownfiles)) {
+			
 
 			fileProcessor = context.getBean(VendorBifurcation_Upload.class);
 
@@ -51,19 +73,24 @@ public class CentralFileUpload_Controller {
 
 			fileProcessor = context.getBean(AssignToFinops_Upload.class);
 
-		} else if ("Assign to me".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AssignToMe_Upload.class);
 
-		} else if ("Electronic TOT".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Electronic TOT".equalsIgnoreCase(dropdownfiles)) {  // store procedure
 
 			fileProcessor = context.getBean(ElectronicTOTUpl.class);
 
 		} else if ("Cheque TOT".equalsIgnoreCase(dropdownfiles)) {
+			
 
 			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
 		}
+//			else if("Hold File".equalsIgnoreCase(dropdownfiles)) {
+//			fileProcessor = context.getBean(uploadholdfile.class);
+//			
+//		}
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -110,7 +137,10 @@ public class CentralFileUpload_Controller {
 
 			model.addAttribute("validationMessage", "Cheque TOT Sucessfully Uploaded ...!");
 
-
+		}	else if (response.equals("sucessHoldFile")) {
+				model.addAttribute("validationMessageass", "Hold  File Uploaded Sucessfully ...");
+			
+			
 		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");

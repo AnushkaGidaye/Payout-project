@@ -67,6 +67,8 @@
 			<div class="panel mainheading" style="padding: 20px;">
 				<div class="panel-heading" id="refont" align="center">::
 					Reassign Task ::</div>
+					
+				
 				<div class="panel-body" id="rstask">
 					<h3 id="err_msg">${ error1 }</h3>
 
@@ -205,8 +207,8 @@
 														</tr>
 														<tr>
 															<td>Hold Flag :</td>
-															<td><input type="text" name="holdreason" readonly
-																tabindex=-1 value=" ${policylist.getHoldReason()}"
+															<td><input type="text" name="holdflag" readonly
+																tabindex=-1 value=" ${policylist.getHoldflag()}"
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
@@ -344,6 +346,17 @@
 											class="btn btn-info btn-sm" onclick="myFunctionemp()">show
 											& hide</button>
 									</div>
+									
+					<div class="example-button container wrap"
+					style="text-align: center;margin-top: 14px;">
+					
+ 					 <a class="btn btn-rounded btn-primary" id="ICICIBank" >ICICI Bank</a> <a
+						 class="btn btn-rounded btn-primary" id="ICICIBankNRE" >ICICI Bank - NRE</a> <a class="btn btn-rounded btn-primary" id="OtherBank"
+											style="margin-left: 50px;">Other Bank</a> <a class="btn btn-rounded btn-primary" id="OtherBankNRE" >Other Bank - NRE</a>
+											<a class="btn btn-rounded btn-primary" id="refresh" >Refresh</a>
+
+				</div>
+				
 									<div class="panel-body" id="showemp">
 										<div class="row readonlydata">
 											<div class="col-sm-6 col-md-6 p-5 ">
@@ -357,7 +370,7 @@
 													<tr>
 														<td>V Policy No. :</td>
  														<td><input type="text" name="vPolicyNo"
-															id="vPolicyNo" style="text-align: right;" onDrag="return false"
+															id="vPolicyNo" style="text-align: left;" onPaste="return false" onDrag="return false"
 															onDrop="return false" autocomplete="off" /></td>
 													</tr>
 													 <tr>
@@ -372,11 +385,13 @@
     </tr>
 													<tr>
 														<td>Payment Mode :</td>
-														<td><select>
+														<td><select name="paymentMode" id="paymentMode">
 																<option value="select">---Select---</option>
 																<option value="NEFT" id="neft">NEFT</option>
-																<option value="Direct Credit" id="directcredit">Direct
-																	Credit</option>
+																<option value="Direct Credit" id="directcredit">Direct Credit</option>
+																<option value="Direct-NRE" id="fmode">Direct Credit-NRE</option>
+																<option value="NEFT-NRE" id="gmode">NEFT-NRE</option>
+																<option value="Cheque" id="cheque">cheque</option>
 																<select></td>
 													</tr>
 													<tr>
@@ -385,7 +400,7 @@
 														<td>M-account No. :</td>
 														<td><input type="hidden" id="mAccount" value="${policylist.getMasterBankAccount()}" ><input type="text" id="mAccountNumber"
 														value="${policylist.getMasterBankAccount()}"
- 															name="mAccountNumber" onCopy="return false"
+ 															name="accountNumber" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false" autocomplete="off">
 															
@@ -396,18 +411,27 @@
 													
 														<td>V-Account No. :</td>
 														<td><input type="text" id="vAccountNumber"
-															name="vAccountNumber"
+															name="Vaccount"
 															onkeypress="return IsAlphaNumeric(event)" value="${policylist.getMasterBankAccount()}"
-															onCopy="return false" onDrag="return false"
+															 oninput="validatePassword()" onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"
 															autocomplete="off"><input type="hidden" id="vAccount" value="${policylist.getMasterBankAccount()}" >
 															</td>
 													</tr>
+													
+													<tr>
+													
+													
+														 
+														<td>    <small id="passwordMsg" class="text-danger" ></small> <small id="success" style="color: green;" ></small> 
+														   </td>
+													</tr>
+													
 													<tr>
 													
 													
 														<td>M-IFSC code :</td>
-														<td><input type="text" name="mifscCode" value="${policylist.getMasterIFSC()}"
+														<td><input type="text" name="ifsc" value="${policylist.getMasterIFSC()}"
 															id="mifscCode" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
 															onDrop="return false" autocomplete="off"><input type="hidden" id="mifsc"  value="${policylist.getMasterIFSC()}" >
@@ -457,7 +481,7 @@
 															onDrop="return false" onPaste="return false"></td>
                          </tr>
                          <tr>
-                         <td style="text-align: left;"><label>NOC Date.</label><input type="date" id="nocDate" name="nocDate"></td>
+                         <td style="text-align: left;"><label>NOC Date.</label><input type="date" id="nocDate"  placeholder="Date" name="nocDate"></td>
                      </tr>
                 </tbody>
             </table></td>
@@ -549,7 +573,7 @@
 													</tr>
 													<tr>
 														<td>M-NM Code :</td>
-														<td><input type="text" name="mnmCode" id="mnmCode"
+														<td><input type="text" name="nmcode" id="mnmCode"
 															value=" " readonly tabindex=-1 value="${policylist.getMasterNmCode()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>

@@ -131,49 +131,192 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 	
 		List<ChequeReprocessingModel> transactionList = chequeRepo.unclaimReinstatementfile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
-			XSSFRow empDataRow = sheet.createRow(row);
-
-			XSSFCell callLogDate = empDataRow.createCell(0);
-			XSSFCell reinstReqstDate = empDataRow.createCell(1);
-			XSSFCell callId = empDataRow.createCell(2);
-			XSSFCell policyNumber = empDataRow.createCell(3);
-			XSSFCell transactionNo = empDataRow.createCell(4);
-			XSSFCell unclaimedAmt = empDataRow.createCell(5);
-			XSSFCell owner = empDataRow.createCell(6);
-			XSSFCell baseAmount = empDataRow.createCell(7);
-			XSSFCell incAmount = empDataRow.createCell(8);
-			XSSFCell basePrn = empDataRow.createCell(9);
-			XSSFCell incPrn = empDataRow.createCell(10);
-			XSSFCell remarks = empDataRow.createCell(11);
 			
-			callLogDate.setCellValue(transactionList.get(row - 1).getCallLogDate());
-		    reinstReqstDate.setCellValue(transactionList.get(row - 1).getReinstReqstDate());
-		    callId.setCellValue(transactionList.get(row - 1).getCallId());
-		    policyNumber.setCellValue(transactionList.get(row - 1).getPolicyNo());
-		    transactionNo.setCellValue(transactionList.get(row - 1).getTransactionNo());
-		    unclaimedAmt.setCellValue(transactionList.get(row - 1).getUnclaimedAmt());
-		    owner.setCellValue(transactionList.get(row - 1).getOwner());
-		    baseAmount.setCellValue(transactionList.get(row - 1).getBasAmount());
-		    incAmount.setCellValue(transactionList.get(row - 1).getIncAmount());
-		    basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
-		    incPrn.setCellValue(transactionList.get(row - 1).getIncPrn());
-		    remarks.setCellValue(transactionList.get(row - 1).getRemarks());
-		   
+			String amt1 = transactionList.get(row - 1).getAmt1();
+			String amt2 = transactionList.get(row - 1).getAmt2();
+			String amt3 = transactionList.get(row - 1).getAmt3();
+			String amt4 = transactionList.get(row - 1).getAmt4();
+			String amt5 = transactionList.get(row - 1).getAmt5();
 
 			
-		    callLogDate.setCellStyle(style1);
-		    reinstReqstDate.setCellStyle(style1);
-		    callId.setCellStyle(style1);
-		    policyNumber.setCellStyle(style1);
-		    transactionNo.setCellStyle(style1);
-		    unclaimedAmt.setCellStyle(style1);
-		    owner.setCellStyle(style1);
-		    baseAmount.setCellStyle(style1);
-		    incAmount.setCellStyle(style1);
-		    basePrn.setCellStyle(style1);
-		    incPrn.setCellStyle(style1);
-		    remarks.setCellStyle(style1);
-		  	}
+			if(amt1 != null) {
+				XSSFRow empDataRow = sheet.createRow(row);
+	
+				XSSFCell callLogDate = empDataRow.createCell(0);
+				XSSFCell reinstReqstDate = empDataRow.createCell(1);
+				XSSFCell callId = empDataRow.createCell(2);
+				XSSFCell policyNumber = empDataRow.createCell(3);
+				XSSFCell transactionNo = empDataRow.createCell(4);
+				XSSFCell unclaimedAmt = empDataRow.createCell(5);
+				XSSFCell owner = empDataRow.createCell(6);
+				XSSFCell baseAmount = empDataRow.createCell(7);
+				XSSFCell incAmount = empDataRow.createCell(8);
+				XSSFCell basePrn = empDataRow.createCell(9);
+				XSSFCell incPrn = empDataRow.createCell(10);
+				XSSFCell remarks = empDataRow.createCell(11);
+				
+				callLogDate.setCellValue(transactionList.get(row - 1).getRecvdDate());
+			    reinstReqstDate.setCellValue(transactionList.get(row - 1).getCurrentDate());
+			    callId.setCellValue(transactionList.get(row - 1).getCallId());
+			    policyNumber.setCellValue(transactionList.get(row - 1).getPolicyNo());
+			    transactionNo.setCellValue(transactionList.get(row - 1).getTrnNo1());
+			    unclaimedAmt.setCellValue(transactionList.get(row - 1).getAmt1());
+			    owner.setCellValue(transactionList.get(row - 1).getRemarksBy());
+			    baseAmount.setCellValue(transactionList.get(row - 1).getBasAmount());
+			    incAmount.setCellValue(transactionList.get(row - 1).getIncAmount());
+			    basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
+			    incPrn.setCellValue(transactionList.get(row - 1).getIncPrn());
+			    remarks.setCellValue(transactionList.get(row - 1).getRemarks());
+			   
+	
+				
+			    callLogDate.setCellStyle(style1);
+			    reinstReqstDate.setCellStyle(style1);
+			    callId.setCellStyle(style1);
+			    policyNumber.setCellStyle(style1);
+			    transactionNo.setCellStyle(style1);
+			    unclaimedAmt.setCellStyle(style1);
+			    owner.setCellStyle(style1);
+			    baseAmount.setCellStyle(style1);
+			    incAmount.setCellStyle(style1);
+			    basePrn.setCellStyle(style1);
+			    incPrn.setCellStyle(style1);
+			    remarks.setCellStyle(style1);
+			} 
+			
+			if(amt2 != null) {
+				XSSFRow empDataRow = sheet.createRow(row);
+				
+				XSSFCell callLogDate = empDataRow.createCell(0);
+				XSSFCell reinstReqstDate = empDataRow.createCell(1);
+				XSSFCell callId = empDataRow.createCell(2);
+				XSSFCell policyNumber = empDataRow.createCell(3);
+				XSSFCell transactionNo = empDataRow.createCell(4);
+				XSSFCell unclaimedAmt = empDataRow.createCell(5);
+				XSSFCell owner = empDataRow.createCell(6);
+				XSSFCell baseAmount = empDataRow.createCell(7);
+				XSSFCell incAmount = empDataRow.createCell(8);
+				XSSFCell basePrn = empDataRow.createCell(9);
+				XSSFCell incPrn = empDataRow.createCell(10);
+				XSSFCell remarks = empDataRow.createCell(11);
+				
+				callLogDate.setCellValue(transactionList.get(row - 1).getRecvdDate());
+			    reinstReqstDate.setCellValue(transactionList.get(row - 1).getCurrentDate());
+			    callId.setCellValue(transactionList.get(row - 1).getCallId());
+			    policyNumber.setCellValue(transactionList.get(row - 1).getPolicyNo());
+			    transactionNo.setCellValue(transactionList.get(row - 1).getTrnNo2());
+			    unclaimedAmt.setCellValue(transactionList.get(row - 1).getAmt2());
+			    owner.setCellValue(transactionList.get(row - 1).getRemarksBy());
+			    baseAmount.setCellValue(transactionList.get(row - 1).getBasAmount());
+			    incAmount.setCellValue(transactionList.get(row - 1).getIncAmount());
+			    basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
+			    incPrn.setCellValue(transactionList.get(row - 1).getIncPrn());
+			    remarks.setCellValue(transactionList.get(row - 1).getRemarks());
+	
+				
+			    callLogDate.setCellStyle(style1);
+			    reinstReqstDate.setCellStyle(style1);
+			    callId.setCellStyle(style1);
+			    policyNumber.setCellStyle(style1);
+			    transactionNo.setCellStyle(style1);
+			    unclaimedAmt.setCellStyle(style1);
+			    owner.setCellStyle(style1);
+			    baseAmount.setCellStyle(style1);
+			    incAmount.setCellStyle(style1);
+			    basePrn.setCellStyle(style1);
+			    incPrn.setCellStyle(style1);
+			    remarks.setCellStyle(style1);
+			}
+			if(amt3 != null) {
+				XSSFRow empDataRow = sheet.createRow(row);
+				
+				XSSFCell callLogDate = empDataRow.createCell(0);
+				XSSFCell reinstReqstDate = empDataRow.createCell(1);
+				XSSFCell callId = empDataRow.createCell(2);
+				XSSFCell policyNumber = empDataRow.createCell(3);
+				XSSFCell transactionNo = empDataRow.createCell(4);
+				XSSFCell unclaimedAmt = empDataRow.createCell(5);
+				XSSFCell owner = empDataRow.createCell(6);
+				XSSFCell baseAmount = empDataRow.createCell(7);
+				XSSFCell incAmount = empDataRow.createCell(8);
+				XSSFCell basePrn = empDataRow.createCell(9);
+				XSSFCell incPrn = empDataRow.createCell(10);
+				XSSFCell remarks = empDataRow.createCell(11);
+				
+				callLogDate.setCellValue(transactionList.get(row - 1).getRecvdDate());
+			    reinstReqstDate.setCellValue(transactionList.get(row - 1).getCurrentDate());
+			    callId.setCellValue(transactionList.get(row - 1).getCallId());
+			    policyNumber.setCellValue(transactionList.get(row - 1).getPolicyNo());
+			    transactionNo.setCellValue(transactionList.get(row - 1).getTrnNo3());
+			    unclaimedAmt.setCellValue(transactionList.get(row - 1).getAmt3());
+			    owner.setCellValue(transactionList.get(row - 1).getRemarksBy());
+			    baseAmount.setCellValue(transactionList.get(row - 1).getBasAmount());
+			    incAmount.setCellValue(transactionList.get(row - 1).getIncAmount());
+			    basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
+			    incPrn.setCellValue(transactionList.get(row - 1).getIncPrn());
+			    remarks.setCellValue(transactionList.get(row - 1).getRemarks());
+	
+				
+			    callLogDate.setCellStyle(style1);
+			    reinstReqstDate.setCellStyle(style1);
+			    callId.setCellStyle(style1);
+			    policyNumber.setCellStyle(style1);
+			    transactionNo.setCellStyle(style1);
+			    unclaimedAmt.setCellStyle(style1);
+			    owner.setCellStyle(style1);
+			    baseAmount.setCellStyle(style1);
+			    incAmount.setCellStyle(style1);
+			    basePrn.setCellStyle(style1);
+			    incPrn.setCellStyle(style1);
+			    remarks.setCellStyle(style1);
+			}
+			if(amt4 != null) {
+				XSSFRow empDataRow = sheet.createRow(row);
+				
+				XSSFCell callLogDate = empDataRow.createCell(0);
+				XSSFCell reinstReqstDate = empDataRow.createCell(1);
+				XSSFCell callId = empDataRow.createCell(2);
+				XSSFCell policyNumber = empDataRow.createCell(3);
+				XSSFCell transactionNo = empDataRow.createCell(4);
+				XSSFCell unclaimedAmt = empDataRow.createCell(5);
+				XSSFCell owner = empDataRow.createCell(6);
+				XSSFCell baseAmount = empDataRow.createCell(7);
+				XSSFCell incAmount = empDataRow.createCell(8);
+				XSSFCell basePrn = empDataRow.createCell(9);
+				XSSFCell incPrn = empDataRow.createCell(10);
+				XSSFCell remarks = empDataRow.createCell(11);
+				
+				callLogDate.setCellValue(transactionList.get(row - 1).getRecvdDate());
+			    reinstReqstDate.setCellValue(transactionList.get(row - 1).getCurrentDate());
+			    callId.setCellValue(transactionList.get(row - 1).getCallId());
+			    policyNumber.setCellValue(transactionList.get(row - 1).getPolicyNo());
+			    transactionNo.setCellValue(transactionList.get(row - 1).getTrnNo4());
+			    unclaimedAmt.setCellValue(transactionList.get(row - 1).getAmt4());
+			    owner.setCellValue(transactionList.get(row - 1).getRemarksBy());
+			    baseAmount.setCellValue(transactionList.get(row - 1).getBasAmount());
+			    incAmount.setCellValue(transactionList.get(row - 1).getIncAmount());
+			    basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
+			    incPrn.setCellValue(transactionList.get(row - 1).getIncPrn());
+			    remarks.setCellValue(transactionList.get(row - 1).getRemarks());
+	
+				
+			    callLogDate.setCellStyle(style1);
+			    reinstReqstDate.setCellStyle(style1);
+			    callId.setCellStyle(style1);
+			    policyNumber.setCellStyle(style1);
+			    transactionNo.setCellStyle(style1);
+			    unclaimedAmt.setCellStyle(style1);
+			    owner.setCellStyle(style1);
+			    baseAmount.setCellStyle(style1);
+			    incAmount.setCellStyle(style1);
+			    basePrn.setCellStyle(style1);
+			    incPrn.setCellStyle(style1);
+			    remarks.setCellStyle(style1);
+			}
+			
+
+
+		  }
 		
 
 		Date date = Calendar.getInstance().getTime();
