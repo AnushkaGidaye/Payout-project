@@ -614,7 +614,7 @@
 													<div align="center">
 														<form action="../Upload/uploadfilecncbased" name="excel"
 															enctype="multipart/form-data">
-															Select File: <select name="dropdownfiles">
+															Select File: <select name="dropdownfiles" id="centralChoice">
 																<option>select</option>
 																<option>CNC</option>
 																<option>Vendor Bifurcation</option>
@@ -624,16 +624,25 @@
 																<option>Assign to Finops</option>
 																<option>Cheque Tot</option>
 															</select>
+															
+															
+															 
 															<table>
 																<tr>
-																	<td><b><input type="file" name="file"
-																			class="file" /></b></td>
+<!-- 																	<td><b><input type="file" name="file" -->
+<!-- 																			class="file" /></b></td> -->
+                                                                      
+                                                                     <td><b><input type="submit"  name="file" 
+        																class="file" /></b></td> 
 																	<td class="mytest"><b> <input type="submit"
 																			id="upload" class="upload" formmethod="post"
 																			value="Upload File"></b></td>
 																</tr>
 															</table>
 														</form>
+														<form action="../Upload/uplHdlFile" method="post">
+														 <button name="btnVal" value="btnVal">UpldHold button</button>
+														 </form>
 													</div>
 												</div>
 

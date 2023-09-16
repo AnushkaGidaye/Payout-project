@@ -17,7 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.impl.FreelookServiceImpl;
-import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.UploadSP.UplServiceImpl;
 
 @Controller
 @RequestMapping("/Upload")
@@ -30,42 +30,45 @@ public class CentralFileUpload_Controller {
 	JdbcTemplate Jdbctemplate;
 	
 	@Autowired
-	FreelookServiceImpl  freelookServiceImpl;
-	
+	UplServiceImpl uplserviceimpl;
+
+	@Autowired
+	FreelookServiceImpl freelookServiceImpl;
+
 	@PostMapping("/uploadfilecncbased")
 	public String cncupload1(@RequestParam("file") MultipartFile file,
 			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
 			throws IOException, IndexOutOfBoundsException {
 
-		
 		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
 			model.addAttribute("notvalidationMessage", "Please Select File...!");
 			return "column";
 		}
 
 		FileProcessor fileProcessor = null;
-		
-		if ("CNC".equalsIgnoreCase(dropdownfiles)) {
-			
 
-			fileProcessor = context.getBean(CNCFile_Upload.class);
+		if ("CNC".equalsIgnoreCase(dropdownfiles)) {
+
+//			fileProcessor = context.getBean(CNCFile_Upload.class);
+
+			fileProcessor = context.getBean(CentrallyCncUploadController.class);
 
 		} else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
 
-			String j = "";
+//			String j = "";
+//
+//			UserModel user = (UserModel) s.getAttribute("user");
+//			String userName = user.getEmpid();
+//			System.out.println("userName" + userName);
 
-			UserModel user = (UserModel) s.getAttribute("user");
-			String userName = user.getEmpid();
-			System.out.println("userName" + userName);
+			fileProcessor = context.getBean(CentralHoldFileUpload.class);
+//			j = freelookServiceImpl.uploadholdfile(userName);
 
-			j = freelookServiceImpl.uploadholdfile(userName);
-
-			Jdbctemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
-			Jdbctemplate.update(
-					"update [payout].[dbo].[holdfile] set  upl_date  =(SELECT ( GETDATE() )) where upl_date is null");
+//			Jdbctemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
+//			Jdbctemplate.update(
+//					"update [payout].[dbo].[holdfile] set  upl_date  =(SELECT ( GETDATE() )) where upl_date is null");
 
 		} else if ("Vendor Bifurcation".equalsIgnoreCase(dropdownfiles)) {
-			
 
 			fileProcessor = context.getBean(VendorBifurcation_Upload.class);
 
@@ -77,12 +80,11 @@ public class CentralFileUpload_Controller {
 
 			fileProcessor = context.getBean(AssignToMe_Upload.class);
 
-		} else if ("Electronic TOT".equalsIgnoreCase(dropdownfiles)) {  // store procedure
+		} else if ("Electronic TOT".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(ElectronicTOTUpl.class);
 
 		} else if ("Cheque TOT".equalsIgnoreCase(dropdownfiles)) {
-			
 
 			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
@@ -128,24 +130,45 @@ public class CentralFileUpload_Controller {
 		} else if (response.equals("assign to me sucess")) {
 
 			model.addAttribute("validationMessage", "Assign to me File Sucessfully Uploaded ...!");
-			
+
 		} else if (response.equals("electronic tot sucess")) {
 
 			model.addAttribute("validationMessage", "Electronic TOT Sucessfully Uploaded ...!");
 
-		}else if (response.equals("cheque tot sucess")) {
+		} else if (response.equals("cheque tot sucess")) {
 
 			model.addAttribute("validationMessage", "Cheque TOT Sucessfully Uploaded ...!");
 
-		}	else if (response.equals("sucessHoldFile")) {
-				model.addAttribute("validationMessageass", "Hold  File Uploaded Sucessfully ...");
-			
-			
+		} else if (response.equals("sucessHoldFile")) {
+			model.addAttribute("validationMessageass", "Hold  File Uploaded Sucessfully ...");
+
 		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
+		return "header";
+	}
+	
+	@PostMapping("/uplHdlFile")
+	public String uplhldfile(Model m,@RequestParam("btnVal") String btnVal) {
+		
+		System.out.println(btnVal+"btnVal");
+		
+		if(btnVal.contains("btnVal")) {
+			
+			int i;
+			i=uplserviceimpl.uplhld();
+			
+			if(i==1) {
+				m.addAttribute("validationMessage","File uploaded sucessfully");
+			}
+			else {
+				m.addAttribute("validationMessage","File not uploaded sucessfully");
+			}
+			
+		}
+		
 		return "header";
 	}
 

@@ -23,8 +23,10 @@ public interface FreelookRepo {
 	List<UserModel> loginusername(UserModel user, HttpSession s);
    
 	
-	boolean upldholdfile(String string);
+	boolean upldholdfile(String file);
 	
+	boolean uplcncfile(String string);
+
 	int freelookCount(HttpSession s);
 	
 	int TppCasesCount(HttpSession s);

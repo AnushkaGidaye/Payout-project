@@ -2,7 +2,7 @@ package com.prodata.Payoutprocess.model;
 
 public class DiscrepancyModel {
 	
-	String policyno,CustomerName,ClientID,DiscrepancyTag ;
+	String policyno,CustomerName,ClientID,DiscrepancyTag,callid ;
 
 	
 	
@@ -12,6 +12,14 @@ public class DiscrepancyModel {
 
 	public void setPolicyno(String policyno) {
 		this.policyno = policyno;
+	}
+
+	public String getCallid() {
+		return callid;
+	}
+
+	public void setCallid(String callid) {
+		this.callid = callid;
 	}
 
 	public String getCustomerName() {

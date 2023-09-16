@@ -70,7 +70,7 @@
 									<tr>
 										<td><b>Policy No</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="policyno" id="policyno" onDrag="return false"
+											name="policyNo" id="policyNo" onDrag="return false"
 											onDrop="return false" readonly
 											value="${mwpalist.getPolicyNo() }" class="readonly"></td>
 									</tr>
@@ -86,46 +86,44 @@
 
 
 									<tr>
-										<td><b>PRN</b></td>
+										<td><b>MWPA Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="dueDate" id="dueDate" readonly onDrag="return false"
+											name="mWPAClientId" id="mWPAClientId" readonly onDrag="return false"
 											onDrop="return false" class="readonly"
-											value=""></td>
+											value="${mwpalist.getClntnumMWPA()}"></td>
 									</tr>
 
 									<tr>
-										<td><b>Recon Status</b></td>
+										<td><b>MWPA Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											value=""
-											id="mainPaymentMode" name="mainPaymentMode" readonly
+											value="${mwpalist.getMWPAName()}"
+											id="mWPAName" name="mWPAName" readonly
 											class="readonly"></td>
 									</tr>
 
 									<tr>
-										<td><b>Status</b></td>
-										<td style="padding-left: 10px;"><select
-											name="applicationno" id="applicationno" onDrag="return false"
-											onDrop="return false" class="readonly">
-												<option value="">----select Status----</option>
-												<c:forEach var="displayReconsile"
-													items="${displayReconsile }">
-													<option value="${displayReconsile}">${displayReconsile}</option>
-												</c:forEach>
-										</select></td>
-									</tr>
-									<tr>
-										<td><b>Other Status</b> </td>
-										<td style="padding-left: 10px;"><input
-											type="checkbox" id="others" name="others"
-											class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
-											type="text" name="adddiscr" id="adddiscr" autocomplete="off" 
-											style="width: 650px;"></td>
-									</tr>
-									<tr>
-										<td><b>Old PRN</b></td>
+										<td><b>Customer Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											style="width: 308px" name="name" id="name" class="readonly"
-											 value=""></td>
+											value="${mwpalist.getCustFullName()}"
+											id="customerName" name="customerName" readonly
+											class="readonly"></td>
+										
+									</tr>
+									
+									<tr>
+										<td><b>Client Id</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											value="${mwpalist.getClientNumber()}"
+											id="ClientId" name="clientId" readonly
+											class="readonly"></td>
+										
+									</tr>
+									<tr>
+										<td><b>Account Number</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="masterBankAccount" id="accountNumber"  tabindex=-1
+											onDrag="return false" onDrop="return false" class=""
+											value=""></td>
 									</tr>
 
 
@@ -136,28 +134,65 @@
 								<table class="">
 
 									<tr>
-										<td><b>Cheque Date</b></td>
+										<td><b>IFSC Code</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="deathDate" id="deathDate"  tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"
+											name="masterIFSC" id="iFSCCode"  tabindex=-1
+											onDrag="return false" onDrop="return false" class=""
 											value=""></td>
 									</tr>
 
 									<tr>
-										<td><b>Amount</b></td>
+										<td><b>NM Code</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="type" id="type"  tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"
+											name="masterNmCode" id="nMCode"  tabindex=-1
+											onDrag="return false" onDrop="return false" class=""
 											value=""></td>
 									</tr>
 
 									<tr>
-										<td><b>Base PRN</b></td>
+										<td><b>Mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="epmRecevDate" id="epmRecevDate" 
-											onDrag="return false" onDrop="return false" class="readonly"
+											name="mode" id="mode" 
+											onDrag="return false" onDrop="return false" class=""
 											value=""></td>
 									</tr>
+									<tr>
+										<td><b>Status</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="status" id="status" 
+											onDrag="return false" onDrop="return false" class=""
+											value=""></td>
+									</tr>
+									<tr>
+										<td><b>Reason</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="reason" id="reason" 
+											onDrag="return false" onDrop="return false" class=""
+											value=""></td>
+									</tr>
+									<tr>
+										<td><b>Ownership</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="ownershhip" id="ownership" 
+											onDrag="return false" onDrop="return false" class=""
+											value=""></td>
+									</tr>
+									<tr>
+										<td><b>Remarks By</b></td>
+										<td style="padding-left: 10px;" class="oremark"><input type="text" name="remarksBy"
+										 readonly
+											tabindex=-1 value="${user.getEmpid() }" 
+											 class="readonly"></td>
+									</tr>
+
+						
+									<tr>
+										<td><b>Remark Date</b></td>
+										<td style="padding-left: 10px;" class="oremark"><input type="text" readonly
+											value="${currentdate}" name="remarkDate" id="remarkDate"
+											onDrag="return false" onDrop="return false" class="readonly"></td>
+									</tr>
+									
 
 								</table>
 							</div>
@@ -172,7 +207,7 @@
 
 			<div align="center">
 				<button type="submit" class="save savedata" id="save" name="submit"
-					value="Save and Next">Save and Next</button>
+					value="Save and Next"  formaction="../Cheque/saveMwpaPull" formmethod="post">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
 					formaction="../Cheque/back" formmethod="post">Back</button>

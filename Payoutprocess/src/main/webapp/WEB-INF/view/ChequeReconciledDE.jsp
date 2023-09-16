@@ -55,7 +55,7 @@
 		</div>
 
 		<form action="/Payoutprocess/Cheque/reconsileDE" method="get">
-			<input type="hidden" name="status" id="status" value="${ status }">
+<%-- 			<input type="hidden" name="status" id="status" value="${ status }"> --%>
 			<c:forEach var="reconsilelist" items="${ reconsilelist }">
 				<div class="panel panel-primary">
 

@@ -397,7 +397,7 @@
 													<tr>
 													<input type="hidden" value="${policylist.getMasterBankAccount()}" >
 													
-														<td>M-account No. :</td>
+														<td>M-account No. :<span class="starmark"></span></td>
 														<td><input type="hidden" id="mAccount" value="${policylist.getMasterBankAccount()}" ><input type="text" id="mAccountNumber"
 														value="${policylist.getMasterBankAccount()}"
  															name="accountNumber" onCopy="return false"
@@ -409,7 +409,7 @@
 													<tr>
 													
 													
-														<td>V-Account No. :</td>
+														<td>V-Account No. :<span class="starmark"></span></td>
 														<td><input type="text" id="vAccountNumber"
 															name="Vaccount"
 															onkeypress="return IsAlphaNumeric(event)" value="${policylist.getMasterBankAccount()}"
@@ -430,7 +430,7 @@
 													<tr>
 													
 													
-														<td>M-IFSC code :</td>
+														<td>M-IFSC code :<span class="starmark"></span></td>
 														<td><input type="text" name="ifsc" value="${policylist.getMasterIFSC()}"
 															id="mifscCode" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"

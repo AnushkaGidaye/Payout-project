@@ -3,104 +3,174 @@ package com.prodata.Payoutprocess.model;
 public class ChequeReprocessingModel {
 
 //	String  callId,policyNo,callSource,location1,state,days;
-	String 
-	callId, policyNo, callSource, location1, state, days, callLogDate, reinstReqstDate, transactionNo,
+	String callId, policyNo, callSource, location1, state, days, callLogDate, reinstReqstDate, transactionNo,
 			unclaimedAmt, owner, basAmount, incAmount, basePrn, incPrn, remarks, assigneeId, assigneeName, clientNumber,
 			policyStatus, custFullName, status, dateDeath, prn, origAmount, procind, paymentReason, paymentDate, ageing,
 			status2, reason, ownershhip, currentDate, paymentRequestNo, chequeDate, chequeNo, amt, reconStatus,
 			recvdDate, subType, callCategory, callDesc, tATStatus, recvdBy, callSourceRef, productCode, accountNo,
 			ifscCode, nMCode, mode, clientNo, amount, repatalert, OneRsCreditRemarks, OneRsCheckingName, indicator,
-			holdReason, holdCallid, department, callDescHold, custid,amt1,amt2,amt3,amt4,amt5,trnNo1,trnNo2,trnNo3,
-			trnNo4,trnNo5,oldPrnRecon,remarksBy,remarkDate;
-
+			holdReason, holdCallid, department, callDescHold, custid, amt1, amt2, amt3, amt4, amt5, trnNo1, trnNo2,
+			trnNo3, trnNo4, trnNo5, oldPrnRecon, remarksBy, remarkDate, MWPAName, clntnumMWPA, masterBankAccount,
+			masterIFSC, masterNmCode, sparcPrn, bankName, paymentMode, vaccount,dERemark,discrepancyTag;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
-		String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
-		String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
-		String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
-		String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
-		String paymentDate, String ageing, String status2, String reason, String ownershhip, String currentDate,
-		String paymentRequestNo, String chequeDate, String chequeNo, String amt, String reconStatus, String recvdDate,
-		String subType, String callCategory, String callDesc, String tATStatus, String recvdBy, String callSourceRef,
-		String productCode, String accountNo, String ifscCode, String nMCode, String mode, String clientNo,
-		String amount, String repatalert, String oneRsCreditRemarks, String oneRsCheckingName, String indicator,
-		String holdReason, String holdCallid, String department, String callDescHold, String custid, String amt1,
-		String amt2, String amt3, String amt4, String amt5, String trnNo1, String trnNo2, String trnNo3, String trnNo4,
-		String trnNo5, String oldPrnRecon) {
-	super();
-	this.callId = callId;
-	this.policyNo = policyNo;
-	this.callSource = callSource;
-	this.location1 = location1;
-	this.state = state;
-	this.days = days;
-	this.callLogDate = callLogDate;
-	this.reinstReqstDate = reinstReqstDate;
-	this.transactionNo = transactionNo;
-	this.unclaimedAmt = unclaimedAmt;
-	this.owner = owner;
-	this.basAmount = basAmount;
-	this.incAmount = incAmount;
-	this.basePrn = basePrn;
-	this.incPrn = incPrn;
-	this.remarks = remarks;
-	this.assigneeId = assigneeId;
-	this.assigneeName = assigneeName;
-	this.clientNumber = clientNumber;
-	this.policyStatus = policyStatus;
-	this.custFullName = custFullName;
-	this.status = status;
-	this.dateDeath = dateDeath;
-	this.prn = prn;
-	this.origAmount = origAmount;
-	this.procind = procind;
-	this.paymentReason = paymentReason;
-	this.paymentDate = paymentDate;
-	this.ageing = ageing;
-	this.status2 = status2;
-	this.reason = reason;
-	this.ownershhip = ownershhip;
-	this.currentDate = currentDate;
-	this.paymentRequestNo = paymentRequestNo;
-	this.chequeDate = chequeDate;
-	this.chequeNo = chequeNo;
-	this.amt = amt;
-	this.reconStatus = reconStatus;
-	this.recvdDate = recvdDate;
-	this.subType = subType;
-	this.callCategory = callCategory;
-	this.callDesc = callDesc;
-	this.tATStatus = tATStatus;
-	this.recvdBy = recvdBy;
-	this.callSourceRef = callSourceRef;
-	this.productCode = productCode;
-	this.accountNo = accountNo;
-	this.ifscCode = ifscCode;
-	this.nMCode = nMCode;
-	this.mode = mode;
-	this.clientNo = clientNo;
-	this.amount = amount;
-	this.repatalert = repatalert;
-	OneRsCreditRemarks = oneRsCreditRemarks;
-	OneRsCheckingName = oneRsCheckingName;
-	this.indicator = indicator;
-	this.holdReason = holdReason;
-	this.holdCallid = holdCallid;
-	this.department = department;
-	this.callDescHold = callDescHold;
-	this.custid = custid;
-	this.amt1 = amt1;
-	this.amt2 = amt2;
-	this.amt3 = amt3;
-	this.amt4 = amt4;
-	this.amt5 = amt5;
-	this.trnNo1 = trnNo1;
-	this.trnNo2 = trnNo2;
-	this.trnNo3 = trnNo3;
-	this.trnNo4 = trnNo4;
-	this.trnNo5 = trnNo5;
-	this.oldPrnRecon = oldPrnRecon;
-}
+			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
+			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
+			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
+			String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
+			String paymentDate, String ageing, String status2, String reason, String ownershhip, String currentDate,
+			String paymentRequestNo, String chequeDate, String chequeNo, String amt, String reconStatus,
+			String recvdDate, String subType, String callCategory, String callDesc, String tATStatus, String recvdBy,
+			String callSourceRef, String productCode, String accountNo, String ifscCode, String nMCode, String mode,
+			String clientNo, String amount, String repatalert, String oneRsCreditRemarks, String oneRsCheckingName,
+			String indicator, String holdReason, String holdCallid, String department, String callDescHold,
+			String custid, String amt1, String amt2, String amt3, String amt4, String amt5, String trnNo1,
+			String trnNo2, String trnNo3, String trnNo4, String trnNo5, String oldPrnRecon) {
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.days = days;
+		this.callLogDate = callLogDate;
+		this.reinstReqstDate = reinstReqstDate;
+		this.transactionNo = transactionNo;
+		this.unclaimedAmt = unclaimedAmt;
+		this.owner = owner;
+		this.basAmount = basAmount;
+		this.incAmount = incAmount;
+		this.basePrn = basePrn;
+		this.incPrn = incPrn;
+		this.remarks = remarks;
+		this.assigneeId = assigneeId;
+		this.assigneeName = assigneeName;
+		this.clientNumber = clientNumber;
+		this.policyStatus = policyStatus;
+		this.custFullName = custFullName;
+		this.status = status;
+		this.dateDeath = dateDeath;
+		this.prn = prn;
+		this.origAmount = origAmount;
+		this.procind = procind;
+		this.paymentReason = paymentReason;
+		this.paymentDate = paymentDate;
+		this.ageing = ageing;
+		this.status2 = status2;
+		this.reason = reason;
+		this.ownershhip = ownershhip;
+		this.currentDate = currentDate;
+		this.paymentRequestNo = paymentRequestNo;
+		this.chequeDate = chequeDate;
+		this.chequeNo = chequeNo;
+		this.amt = amt;
+		this.reconStatus = reconStatus;
+		this.recvdDate = recvdDate;
+		this.subType = subType;
+		this.callCategory = callCategory;
+		this.callDesc = callDesc;
+		this.tATStatus = tATStatus;
+		this.recvdBy = recvdBy;
+		this.callSourceRef = callSourceRef;
+		this.productCode = productCode;
+		this.accountNo = accountNo;
+		this.ifscCode = ifscCode;
+		this.nMCode = nMCode;
+		this.mode = mode;
+		this.clientNo = clientNo;
+		this.amount = amount;
+		this.repatalert = repatalert;
+		OneRsCreditRemarks = oneRsCreditRemarks;
+		OneRsCheckingName = oneRsCheckingName;
+		this.indicator = indicator;
+		this.holdReason = holdReason;
+		this.holdCallid = holdCallid;
+		this.department = department;
+		this.callDescHold = callDescHold;
+		this.custid = custid;
+		this.amt1 = amt1;
+		this.amt2 = amt2;
+		this.amt3 = amt3;
+		this.amt4 = amt4;
+		this.amt5 = amt5;
+		this.trnNo1 = trnNo1;
+		this.trnNo2 = trnNo2;
+		this.trnNo3 = trnNo3;
+		this.trnNo4 = trnNo4;
+		this.trnNo5 = trnNo5;
+		this.oldPrnRecon = oldPrnRecon;
+	}
+
+	
+	
+	
+	public String getDiscrepancyTag() {
+		return discrepancyTag;
+	}
+
+
+
+
+	public void setDiscrepancyTag(String discrepancyTag) {
+		this.discrepancyTag = discrepancyTag;
+	}
+
+
+
+
+	public String getdERemark() {
+		return dERemark;
+	}
+
+
+
+
+	public void setdERemark(String dERemark) {
+		this.dERemark = dERemark;
+	}
+
+
+
+
+	public String getBankName() {
+		return bankName;
+	}
+
+	public void setBankName(String bankName) {
+		this.bankName = bankName;
+	}
+
+	public String getPaymentMode() {
+		return paymentMode;
+	}
+
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
+	}
+
+	public String getVaccount() {
+		return vaccount;
+	}
+
+	public void setVaccount(String vaccount) {
+		this.vaccount = vaccount;
+	}
+
+	public String getSparcPrn() {
+		return sparcPrn;
+	}
+
+	public void setSparcPrn(String sparcPrn) {
+		this.sparcPrn = sparcPrn;
+	}
+
+	public String getClntnumMWPA() {
+		return clntnumMWPA;
+	}
+
+	public void setClntnumMWPA(String clntnumMWPA) {
+		this.clntnumMWPA = clntnumMWPA;
+	}
 
 	public String getOldPrnRecon() {
 		return oldPrnRecon;
@@ -598,8 +668,6 @@ public class ChequeReprocessingModel {
 		this.callDescHold = callDescHold;
 	}
 
-	
-	
 	public String getAmt1() {
 		return amt1;
 	}
@@ -680,11 +748,14 @@ public class ChequeReprocessingModel {
 		this.trnNo5 = trnNo5;
 	}
 
+	public String getMWPAName() {
+		return MWPAName;
+	}
 
+	public void setMWPAName(String mWPAName) {
+		MWPAName = mWPAName;
+	}
 
-
-	
-	
 	public void setRemarksBy(String remarksBy) {
 		this.remarksBy = remarksBy;
 	}
@@ -692,8 +763,6 @@ public class ChequeReprocessingModel {
 	public String getRemarksBy() {
 		return remarksBy;
 	}
-
-
 
 	public String getRemarkDate() {
 		return remarkDate;
@@ -703,10 +772,33 @@ public class ChequeReprocessingModel {
 		this.remarkDate = remarkDate;
 	}
 
+	public String getMasterBankAccount() {
+		return masterBankAccount;
+	}
 
+	public void setMasterBankAccount(String masterBankAccount) {
+		this.masterBankAccount = masterBankAccount;
+	}
 
-	// all value constructer
+	public String getMasterIFSC() {
+		return masterIFSC;
+	}
+
+	public void setMasterIFSC(String masterIFSC) {
+		this.masterIFSC = masterIFSC;
+	}
+
+	public String getMasterNmCode() {
+		return masterNmCode;
+	}
+
+	public void setMasterNmCode(String masterNmCode) {
+		this.masterNmCode = masterNmCode;
+	}
+
 	
+
+
 	@Override
 	public String toString() {
 		return "ChequeReprocessingModel [callId=" + callId + ", policyNo=" + policyNo + ", callSource=" + callSource
@@ -730,15 +822,70 @@ public class ChequeReprocessingModel {
 				+ ", department=" + department + ", callDescHold=" + callDescHold + ", custid=" + custid + ", amt1="
 				+ amt1 + ", amt2=" + amt2 + ", amt3=" + amt3 + ", amt4=" + amt4 + ", amt5=" + amt5 + ", trnNo1="
 				+ trnNo1 + ", trnNo2=" + trnNo2 + ", trnNo3=" + trnNo3 + ", trnNo4=" + trnNo4 + ", trnNo5=" + trnNo5
-				+ ", oldPrnRecon=" + oldPrnRecon + ", remarksBy=" + remarksBy + ", remarkDate=" + remarkDate + "]";
+				+ ", oldPrnRecon=" + oldPrnRecon + ", remarksBy=" + remarksBy + ", remarkDate=" + remarkDate
+				+ ", MWPAName=" + MWPAName + ", clntnumMWPA=" + clntnumMWPA + ", masterBankAccount=" + masterBankAccount
+				+ ", masterIFSC=" + masterIFSC + ", masterNmCode=" + masterNmCode + ", sparcPrn=" + sparcPrn
+				+ ", bankName=" + bankName + ", paymentMode=" + paymentMode + ", vaccount=" + vaccount + ", dERemark="
+				+ dERemark + "]";
 	}
 
-	
-	
-	
-	
-	
-		public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
+
+
+
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
+			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
+			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
+			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
+			String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
+			String paymentDate, String ageing, String status2, String reason, String ownershhip, String currentDate,
+			String paymentRequestNo, String chequeDate, String chequeNo, String amt, String reconStatus) {
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.days = days;
+		this.callLogDate = callLogDate;
+		this.reinstReqstDate = reinstReqstDate;
+		this.transactionNo = transactionNo;
+		this.unclaimedAmt = unclaimedAmt;
+		this.owner = owner;
+		this.basAmount = basAmount;
+		this.incAmount = incAmount;
+		this.basePrn = basePrn;
+		this.incPrn = incPrn;
+		this.remarks = remarks;
+		this.assigneeId = assigneeId;
+		this.assigneeName = assigneeName;
+		this.clientNumber = clientNumber;
+		this.policyStatus = policyStatus;
+		this.custFullName = custFullName;
+		this.status = status;
+		this.dateDeath = dateDeath;
+		this.prn = prn;
+		this.origAmount = origAmount;
+		this.procind = procind;
+		this.paymentReason = paymentReason;
+		this.paymentDate = paymentDate;
+		this.ageing = ageing;
+		this.status2 = status2;
+		this.reason = reason;
+		this.ownershhip = ownershhip;
+		this.currentDate = currentDate;
+		this.paymentRequestNo = paymentRequestNo;
+		this.chequeDate = chequeDate;
+		this.chequeNo = chequeNo;
+		this.amt = amt;
+		this.reconStatus = reconStatus;
+	}
+
+
+
+
+
+
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
 			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
 			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
@@ -751,7 +898,9 @@ public class ChequeReprocessingModel {
 			String indicator, String holdReason, String holdCallid, String department, String callDescHold,
 			String custid, String amt1, String amt2, String amt3, String amt4, String amt5, String trnNo1,
 			String trnNo2, String trnNo3, String trnNo4, String trnNo5, String oldPrnRecon, String remarksBy,
-			String remarkDate) {  // all value constructor
+			String remarkDate, String mWPAName, String clntnumMWPA, String masterBankAccount, String masterIFSC,
+			String masterNmCode, String sparcPrn, String bankName, String paymentMode, String vaccount, String dERemark,
+			String discrepancyTag) {
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -827,60 +976,22 @@ public class ChequeReprocessingModel {
 		this.oldPrnRecon = oldPrnRecon;
 		this.remarksBy = remarksBy;
 		this.remarkDate = remarkDate;
+		MWPAName = mWPAName;
+		this.clntnumMWPA = clntnumMWPA;
+		this.masterBankAccount = masterBankAccount;
+		this.masterIFSC = masterIFSC;
+		this.masterNmCode = masterNmCode;
+		this.sparcPrn = sparcPrn;
+		this.bankName = bankName;
+		this.paymentMode = paymentMode;
+		this.vaccount = vaccount;
+		this.dERemark = dERemark;
+		this.discrepancyTag = discrepancyTag;
 	}
 
-		public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
-			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
-			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
-			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
-			String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
-			String paymentDate, String ageing, String status2, String reason, String ownershhip, String currentDate,
-			String paymentRequestNo, String chequeDate, String chequeNo, String amt, String reconStatus) {
-		super();
-		this.callId = callId;
-		this.policyNo = policyNo;
-		this.callSource = callSource;
-		this.location1 = location1;
-		this.state = state;
-		this.days = days;
-		this.callLogDate = callLogDate;
-		this.reinstReqstDate = reinstReqstDate;
-		this.transactionNo = transactionNo;
-		this.unclaimedAmt = unclaimedAmt;
-		this.owner = owner;
-		this.basAmount = basAmount;
-		this.incAmount = incAmount;
-		this.basePrn = basePrn;
-		this.incPrn = incPrn;
-		this.remarks = remarks;
-		this.assigneeId = assigneeId;
-		this.assigneeName = assigneeName;
-		this.clientNumber = clientNumber;
-		this.policyStatus = policyStatus;
-		this.custFullName = custFullName;
-		this.status = status;
-		this.dateDeath = dateDeath;
-		this.prn = prn;
-		this.origAmount = origAmount;
-		this.procind = procind;
-		this.paymentReason = paymentReason;
-		this.paymentDate = paymentDate;
-		this.ageing = ageing;
-		this.status2 = status2;
-		this.reason = reason;
-		this.ownershhip = ownershhip;
-		this.currentDate = currentDate;
-		this.paymentRequestNo = paymentRequestNo;
-		this.chequeDate = chequeDate;
-		this.chequeNo = chequeNo;
-		this.amt = amt;
-		this.reconStatus = reconStatus;
-	}
 
-		
-		
-		
-		
+
+
 	public ChequeReprocessingModel(String policyNo, String clientNumber, String custFullName, String dateDeath) {
 		super();
 		this.policyNo = policyNo;
@@ -896,16 +1007,16 @@ public class ChequeReprocessingModel {
 		this.assigneeName = assigneeName;
 	}
 
-	public ChequeReprocessingModel(String callId, String policyNo, String ageing, String status2, String reason,
-			String ownershhip, String status) {
+	public ChequeReprocessingModel(String policyNo, String callId, String ownershhip, String status, String reason,
+			String status2, String days) { // hold realse file
 		super();
-		this.callId = callId;
 		this.policyNo = policyNo;
-		this.ageing = ageing;
-		this.status2 = status2;
-		this.reason = reason;
+		this.callId = callId;
 		this.ownershhip = ownershhip;
 		this.status = status;
+		this.reason = reason;
+		this.status2 = status2;
+		this.days = days;
 	}
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String days, String basePrn,
@@ -923,7 +1034,7 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
-			String days) {
+			String days) { // scwf 5k
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -939,7 +1050,7 @@ public class ChequeReprocessingModel {
 	}
 
 	public void ChequeReprocessingModel1(String callId, String clientNumber, String custFullName, String prn,
-			String currentDate, String chequeDate, String chequeNo, String amt, String reconStatus) {
+			String currentDate, String chequeDate, String chequeNo, String amt, String reconStatus) { // call close 9
 
 		this.callId = callId;
 		this.clientNumber = clientNumber;
@@ -953,7 +1064,8 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String currentDate, String callId, String prn, String paymentDate, String chequeNo,
-			String chequeDate, String custFullName, String clientNo, String amount, String reconStatus) {
+			String chequeDate, String custFullName, String clientNo, String amount, String reconStatus) { // recon team
+																											// file 10
 		super();
 		this.currentDate = currentDate;
 		this.callId = callId;
@@ -968,8 +1080,9 @@ public class ChequeReprocessingModel {
 
 	}
 
-	public ChequeReprocessingModel(String recvdDate,String currentDate,String callId, String policyNo, String trnNo1, String amt1, String remarksBy, String basAmount, String incAmount, String basePrn,
-			String incPrn, String remarks) {  	// unclaim renistment  12
+	public ChequeReprocessingModel(String recvdDate, String currentDate, String callId, String policyNo, String trnNo1,
+			String amt1, String remarksBy, String basAmount, String incAmount, String basePrn, String incPrn,
+			String remarks) { // unclaim renistment 12
 		super();
 		this.recvdDate = recvdDate;
 		this.currentDate = currentDate;
@@ -983,15 +1096,7 @@ public class ChequeReprocessingModel {
 		this.basePrn = basePrn;
 		this.incPrn = incPrn;
 		this.remarks = remarks;
-	
-}
 
-
-	
-	
-
-	
-	
-	
+	}
 
 }

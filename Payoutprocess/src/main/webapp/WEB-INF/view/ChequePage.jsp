@@ -51,11 +51,11 @@
 						Entry</span>
 			</a></li>
 
-			<li><a href="#"> <span class="icon"><i
-						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs
-						Authentication</span>
-			</a></li>
-			<li><a href="#"> <span class="icon"><i
+<!-- 			<li><a href="#"> <span class="icon"><i -->
+<!-- 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs -->
+<!-- 						Authentication</span> -->
+<!-- 			</a></li> -->
+			<li><a href="../Cheque/ChequeDiscrp"> <span class="icon"><i
 						class="fa-solid fa-window-close "></i></span> <span class="title"
 					id="lef">Discrepancy Cases</span>
 			</a></li>

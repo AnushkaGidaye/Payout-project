@@ -551,12 +551,34 @@ public class FreelookRepoImpl implements FreelookRepo {
 	
 
 	@Override
-	public boolean upldholdfile(String string) {
+	public boolean upldholdfile(String file) {
+		JdbcTemplate jdbcTemplate = new JdbcTemplate(datasource);
+		try {
+			Connection con = datasource.getConnection();
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplHoldFile](?) }");
+
+//			CallableStatement cs = jdbcTemplate.getDataSource().getConnection().prepareCall("{ call [dbo].[uplHoldFile](?) }");
+			//System.out.println("new file name: "+file.getOriginalFilename());
+			cs.setString(1,file);
+			cs.execute();
+			cs.close();
+			//cs.close();
+			con.close();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+	}
+
+	@Override
+	public boolean uplcncfile(String string) {
 
 		try {
 			System.out.println(string+"input of sp");
 			Connection con = datasource.getConnection();
-			CallableStatement cs = con.prepareCall("{ call [dbo].[uplHoldFile](?) }");
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplCNCFile](?) }");
 			cs.setString(1, string);
 			cs.execute();
 			cs.close();

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ChequeService;
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
@@ -31,6 +32,13 @@ public class ChequeServiceImpl implements ChequeService {
 	public List<String> fetchReconsiletag() {
 		return cheqReprocessingRepo.fetchReconsiletag();
 	}
+	
+	@Override
+	public List<String> fetchMWPAtag() {
+		return cheqReprocessingRepo.fetchMWPAtag();
+	
+	}
+
 
 	@Override
 	public List<UserModel> userlist(UserModel user, HttpSession s) {
@@ -84,7 +92,7 @@ public class ChequeServiceImpl implements ChequeService {
 
 	
 	@Override
-	public List<ChequeReprocessingModel> fetchChequePolicy(String policyNo, HttpSession s, String callId) {
+	public List<ChequeDataEntryModel> fetchChequePolicy(String policyNo, HttpSession s, String callId) {
 		return cheqReprocessingRepo.fetchChequePolicy(policyNo, s, callId);
 	}
 
@@ -112,17 +120,24 @@ public class ChequeServiceImpl implements ChequeService {
 	public int chequeMwpaPullcount(HttpSession s) {
 		
 		return cheqReprocessingRepo.chequeMwpaPullcount(s);
+		
+}
+
+	@Override
+	public int chequeDiscrpancyPullcount(HttpSession s) {
+		return cheqReprocessingRepo.chequeDiscrpancyCount(s);
 	}
 
+	
 	@Override
 	public List<Cheque> chequeMWPAPullCases(HttpSession s) {
 		return cheqReprocessingRepo.chequeMwpaPullCases(s);
 	}
 
-
-
-
-
+	@Override
+	public List<Cheque> chequeDiscrpancyCases(HttpSession s) {
+		return cheqReprocessingRepo.chequeDiscrpancyCases(s);
+	}
 
 	
 	

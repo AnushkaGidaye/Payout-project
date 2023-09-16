@@ -127,7 +127,7 @@ public class HoldReasonChequeExport implements ExportProcessor {
 			status.setCellValue(transactionList.get(row - 1).getStatus());
 			reason.setCellValue(transactionList.get(row - 1).getReason());
 			status2.setCellValue(transactionList.get(row - 1).getStatus2());
-			ageing.setCellValue(transactionList.get(row - 1).getAgeing());
+			ageing.setCellValue(transactionList.get(row - 1).getDays());
 		   
 
 			

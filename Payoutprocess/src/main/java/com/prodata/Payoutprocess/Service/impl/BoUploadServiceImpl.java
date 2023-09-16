@@ -29,7 +29,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
 		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],[upl_date],[upl_name]) values (:contractno,:assigneeid,:assigneename,:clientnumber,:policystatus,:suspenseamount,:custfullname,:custindicator,:dateofdeath,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertpayoutcontract(sql, paramList);
@@ -64,7 +64,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		String sql = "insert into [payout].[dbo].[prn_reqiure] ([contractnumber],[sacscode],[sacstype],[paytype],[prn],[paymentdate],[origamount],[procind],[paymentreason],[upl_date],[upl_name]) values (:contractnumber,:sacscode,:sacstype,:paytype,:prn,:paymentdate,:origamount,:procind,:paymentreason,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		
-//		jdbctemplate.update("Delete from [payout].[dbo].[prn_reqiure] where paytype in ('R','')");
+		jdbctemplate.update("Delete from [payout].[dbo].[prn_reqiure] where paytype in ('R','')");
 		return Bouplrepo.insertprnreqiure(sql, paramList);
 	}
 
@@ -138,7 +138,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[unclaimboscreen]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[unclaimboscreen]");
 		String sql = "insert into [payout].[dbo].[unclaimboscreen]([ContractNumber],[TransactionNumber],[ProductCode],[PolicyStatus],[CustomerIndicator],[OrigAmtRevised],[Sacstyp],[Sacscode],[CurrentValue],[NriIndicator],[Category],[EffectiveDateD],[upl_date],[upl_name]) values (:contractnumber,:transactionnumber,:productcode,:policystatus,:customerindicator,:origamtrevised,:sacstyp,:sacscode,:currentvalue,:nriindicator,:category,:effectivedated,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertpayoutcontract(sql, paramList);
@@ -172,7 +172,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery1]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery1]");
 		String sql = " insert into [payout].[dbo].[tbl_MwpaQuery1]([Col1],[upl_date],[upl_name]) values (:col1,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaqueryOne(sql, paramList1);
@@ -221,7 +221,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport5]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport5]");
 		String sql = " insert into [payout].[dbo].[tbl_MWPAReport5]([Chdrnum],[Role],[Clntnum],[upl_date],[upl_name]) values (:chdrnum,:role,:clntnum,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaReport5query(sql, paramList3);
@@ -242,7 +242,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport6]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport6]");
 		String sql = " insert into [payout].[dbo].[tbl_MWPAReport6]([ClientNumber],[CustFullName],[upl_date],[upl_name]) values (:clientNumber,:custFullName,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaReport6query(sql, paramList4);
@@ -345,7 +345,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_NameValidationCheque]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_NameValidationCheque]");
 		String sql = "insert into [payout].[dbo].[tbl_NameValidationCheque]([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],[LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[PTDATE],[SPLINDIC],[MBNKREF],[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE],[AUTHCODE],[COLLAMT],[STATCODE],[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03],[NOTELINE04],[NOTELINE05],[ZISOLNAME],[DESCR],[TDSTOT],[GROSS],[DISCREPANCY_REASON],[SAMPLER_NAME],[DISCREPANCY_REASON1],[FILE_NAME],[VENDOR_NAME],[ACCOUNT_NO],[MAIL_LOT],[IPRU_REMARK],[STATUS],[OUTPUT],[SHIFT],[TIME],[AUDIT],[AUDIT_REASON],[FINAL_REMARK],[CROSS_REF_POLICY_NO],[REMARK],[REASON],[CUSTOMER_NAME],[SPOOL_NAME],[ACCOUNT_NO2],[IFSC_CODE],[RS1_NAME],[OSTATUS],[REMARK_ONERS],[ODATE],[TF_ACNO],[TF_IFSCCODE],[TRUE_FALSE],[FINAL_REMARK_ONERS],[ORIGINAL_NAME_RS1],[REMARKS],[CHECKER_NAME],[upl_name],[upl_date]) values (:payDate, :authDate, :clntNum, :reqnNo, :cheqNo, :payAmt, :reqnType, :chdrNum, :ttmprcNo, :salutl, :lgivName, :lSurname, :cltAddr01, :cltAddr02, :cltAddr03, :cltAddr04, :cltAddr05, :landmark, :cltPcode, :rmblPhone, :stdHome01, :stdHome02, :homePh01, :homePh02, :description, :cntType, :cTypeDes, :agntNum, :agGivName, :agSurname, :agntAd01, :agntAd02, :agntAd03, :agntAd04, :agntAd05, :agntLandmark, :agntPcode, :grossPrem, :pMiscChg, :sduty, :tASGNIND, :tCPDATE, :tSINSTAMT, :tPTDATE, :tSPLINDIC, :tMBNKREF, :tRSTAFLAG, :tRINTERNET, :tEMAILOFF, :tAGSTDHOM01, :tAGSTDHOM02, :tAGHOMEPH01, :tAGHOMEPH02, :tAGEMAILOFF, :tPYMTSURC, :tADSC01, :tADSC02, :tADSC03, :tADSC04, :tADSC05, :tADSC06, :tADSC07, :tADSC08, :tADSC09, :tADSC10, :tFOR_ATT_OF, :tNETAMT, :tBANKACCKEY, :tIFSC, :tBANKKEY, :tBANKDESC, :tBRANCHDESC, :tBANKACCDSC, :tREMITTYPE, :tRECDATE, :tAUTHCODE, :tCOLLAMT, :tSTATCODE, :tCOWNNUM, :ASGNNUM, :tBNYCLT, :tPRMDETAILS, :tMLRESIND, :tCHDRSTCD_E, :NOTELINE01, :NOTELINE02, :NOTELINE03, :NOTELINE04, :NOTELINE05, :ZISOLNAME, :DESCR, :TDSTOT, :GROSS, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :accNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :IFSC_Code, :RS1_Name, :oStatus, :remarkOners, :odate, :TF_acno, :TF_ifsccode, :trueFalse, :finalRemarkOners, :originalNameRS1, :remarks, :checkerName,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertNameValidation(sql, paramList);
@@ -512,7 +512,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_StaleReversalCheque]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_StaleReversalCheque]");
 		String sql = "insert into [payout].[dbo].[tbl_StaleReversalCheque]([CallId],[PolicyNo],[TranNo],[upl_date],[upl_name]) values (:callId,:policyNo,:tranNo, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
@@ -536,7 +536,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_UmclaimReversalCheque]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_UmclaimReversalCheque]");
 		String sql = "insert into [payout].[dbo].[tbl_UmclaimReversalCheque]([Status],[RunDate],[StartTime],[EndTime],[t],[MessageData],[PolicyNo],[tranNo],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:t,:messageData,:policyNo,:tranNo, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertunclaimReversal(sql, paramList);
@@ -564,7 +564,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_UmclaimCheque]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_UmclaimCheque]");
 		String sql = "insert into [payout].[dbo].[tbl_UmclaimCheque]([Status],[RunDate],[StartTime],[EndTime],[Messages],[MessageData],[contract],[trnvalue1],[trn_no1],[amt1],[trnvalue2],[trn_no2],[amt2],[trnvalue3],[trn_no3],[amt3],[trnvalue4],[trn_no4],[amt4],[trnvalue5],[trn_no5],[amt5],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo1,:trnNum1, :trnAmt1,:trnNo2,:trnNum2,:trnAmt2,:trnNo3,:trnNum3,:trnAmt3,:trnNo4,:trnNum4,:trnAmt4,:trnNo5,:trnNum5,:trnAmt5, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertunclaim(sql, paramList);
@@ -609,7 +609,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_StopPaymentConfirmation]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_StopPaymentConfirmation]");
 		String sql = "insert into [payout].[dbo].[tbl_StopPaymentConfirmation]([DATE],[CASE],[PRNNo],[CHQAMT],[CHQDate],[Cheque],[NAMEOFCUSTOMER],[Policyno],[Typed],[Callid],[Clarifications],[Name],[Remarks],[RemarksII],[Formula],[upl_date],[upl_name]) values (:date,:caseNumber,:prnNo,:chqAmt,:chqDate,:chequeNumber,:customerName,:policyNo,:typed,:callId,:clarifications,:name,:remarks,:remarksII,:formula (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertStopPaymentConfirmation(sql, paramList);
@@ -645,7 +645,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_SCWFConfirmation]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_SCWFConfirmation]");
 		String sql = "insert into [payout].[dbo].[tbl_SCWFConfirmation]([CallId],[PolicyNo],[TranNo],[Remark],[upl_date],[upl_name]) values (:callId,:policyNo,:tranNo,:remark, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
@@ -669,7 +669,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[IPRUConfirmationCheque]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[IPRUConfirmationCheque]");
 		String sql = "insert into [payout].[dbo].[IPRUConfirmationCheque]([Date],[PolicyNo],[ApplicationNo],[PRN],[ProcessName],[PayoutValueRs],[OwnerLAAsPerLifeAsia],[AsPerBankProofName],[Rs1Name],[FullNameAsKYC],[REASON],[FinalRemark],[upl_date],[upl_name]) values (:date,:policyNo,:applicationNo,:prn,:processName,:payoutValueRs,:ownerOrLAAsPerLifeAsia,:asPerBankProofName,:rs1Name,:fullNameAsKYC,:reason,:finalRemark, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 

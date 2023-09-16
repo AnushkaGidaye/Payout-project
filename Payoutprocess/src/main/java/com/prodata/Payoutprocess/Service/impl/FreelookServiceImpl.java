@@ -1,10 +1,5 @@
 package com.prodata.Payoutprocess.Service.impl;
 
-import java.io.File;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -136,46 +131,49 @@ public class FreelookServiceImpl  implements FreelookService {
 		return freelookRepo.freelookOneRupeeCount(s);
 	}
 
-	public String uploadholdfile(String userName) {
-		Date date = Calendar.getInstance().getTime();
-		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
-		String today = formatter.format(date);
-
-	File directory = new File("//192.168.6.211/upload/Payout/Freelook Automations Format/Input/");
-
-		String[] n = directory.list();
-		File file = null;
-		String str = "";
-
-		for (String string : n) {
-			if (string.contains("Hold File") && string.contains(today)) {
-
-				// jdbcTemplate.update("truncate table  [payout].[dbo].[Disbursal_TOTFile]");
-
-				file = new File(directory, string);
-
-				if (file.exists()) {
-					try {
-
-						freelookRepo.upldholdfile(string);
-						int count = jdbcTemplate.queryForObject(
-								"select count(*) from  [payout].[dbo].[holdfile]", Integer.class);
-						if (count > 0) {
-							File fileRename = new File(directory, string.replace(today, "Uploaded"));
-							file.renameTo(fileRename);
-							str = "sucessHoldFile";
-						}
-
-					} catch (Exception e) {
-						e.printStackTrace();
-					}
-				}
-			} else if (string.contains("Hold File") && string.contains("Uploaded")) {
-				str = "column";
-			}
-		}
-		return str;
-	}
+	
+	
+	
+//	public String uploadholdfile(String userName) {
+//		Date date = Calendar.getInstance().getTime();
+//		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+//		String today = formatter.format(date);
+//
+//	File directory = new File("C:\\Cheque Automation (1)");
+//
+//		String[] n = directory.list();
+//		File file = null;
+//		String str = "";
+//
+//		for (String string : n) {
+//			if (string.contains("Hold File") && string.contains(today)) {
+//
+//				// jdbcTemplate.update("truncate table  [payout].[dbo].[Disbursal_TOTFile]");
+//
+//				file = new File(directory, string);
+//
+//				if (file.exists()) {
+//					try {
+//
+//						freelookRepo.upldholdfile(string);
+//						int count = jdbcTemplate.queryForObject(
+//								"select count(*) from  [payout].[dbo].[holdfile]", Integer.class);
+//						if (count > 0) {
+//							File fileRename = new File(directory, string.replace(today, "Uploaded"));
+//							file.renameTo(fileRename);
+//							str = "sucessHoldFile";
+//						}
+//
+//					} catch (Exception e) {
+//						e.printStackTrace();
+//					}
+//				}
+//			} else if (string.contains("Hold File") && string.contains("Uploaded")) {
+//				str = "column";
+//			}
+//		}
+//		return str;
+//	}
 
 
 }

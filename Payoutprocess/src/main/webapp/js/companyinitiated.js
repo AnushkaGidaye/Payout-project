@@ -3,7 +3,7 @@ $(document).ready(function() {
 	$("#adddiscr").hide();
 					$("#others").click(function() {
 					
-						if ($("input[name='others']").is(":checked")==true) {
+						if ($("input[id='others']").is(":checked")==true) {
 							
 							$("#adddiscr").show();
 						} else {

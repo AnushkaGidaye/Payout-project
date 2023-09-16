@@ -17,6 +17,23 @@
     });
 });*/
 
+$(document).ready(function () {
+    $('#selectchoice').change(function () {
+        if ($(this).val() == "yes") {
+            $('#reasonsdis').fadeIn('slow');
+        } else if ($(this).val() == "no") {
+            $('#reasonsdis').fadeOut('slow');
+        }
+    });
+     $('#selectchoice').change(function () {
+        if ($(this).val() == "yes") {
+            $('#remarks').val('Discrepancy');
+        } else if ($(this).val() == "no") {
+            $('#remarks').val('Process');
+        }
+    });
+    
+});
 
 
 
@@ -190,15 +207,6 @@ $(document).ready(function () {
     });
 });
 
-$(document).ready(function () {
-    $('#selectchoice').change(function () {
-        if ($(this).val() == "yes") {
-            $('#reasonsdis').fadeIn('slow');
-        } else if ($(this).val() == "no") {
-            $('#reasonsdis').fadeOut('slow');
-        }
-    });
-});
 
 function myFunctioncharge() {
   var charge = document.getElementById("showcharge");
