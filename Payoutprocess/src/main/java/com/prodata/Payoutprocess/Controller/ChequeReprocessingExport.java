@@ -14,9 +14,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.prodata.Payoutprocess.Assignmentbased.PaymentAuthorization_Export;
 import com.prodata.Payoutprocess.Cncbased.AssigneeAttachedChequeExport;
 import com.prodata.Payoutprocess.Cncbased.CallCloseChequeExport;
 import com.prodata.Payoutprocess.Cncbased.ChequeMisExport;
+import com.prodata.Payoutprocess.Cncbased.ChequePaymentAuthorizationExport;
+import com.prodata.Payoutprocess.Cncbased.ChequePaymentCreationExport;
+import com.prodata.Payoutprocess.Cncbased.ChequeScwfReversalExport;
+import com.prodata.Payoutprocess.Cncbased.ChequeStaleReversalExport;
+import com.prodata.Payoutprocess.Cncbased.ChequeStopPayment01072023JCR;
+import com.prodata.Payoutprocess.Cncbased.ChequeStoppayment01072023Export;
 import com.prodata.Payoutprocess.Cncbased.DeathCaseExportChequeExport;
 import com.prodata.Payoutprocess.Cncbased.HoldReasonChequeExport;
 import com.prodata.Payoutprocess.Cncbased.StaleReversalChequeUpload;
@@ -51,37 +58,42 @@ public class ChequeReprocessingExport {
 			
 			ExportProcessor export = null;
 		
-			if ("Unclaim Reinstatement".equalsIgnoreCase(chequeddropdown)) {
+			if ("Unclaim Reinstatement".equalsIgnoreCase(chequeddropdown)) {   //alomost done
 
 				export = context.getBean(UnclaimReinstatementChequeExport.class);
 
-			} else if ("Stale Reversal".equalsIgnoreCase(chequeddropdown)) {
+			} else if ("Stale Reversal".equalsIgnoreCase(chequeddropdown)) { // remaining const and query
 
-				export = context.getBean(PaymentCreation_Export.class);
+				export = context.getBean(ChequeStaleReversalExport.class);
 
-			} else if ("1Rs Authentication".equalsIgnoreCase(chequeddropdown)) {
+			} else if ("SCWF Reversal".equalsIgnoreCase(chequeddropdown)) { // remaining const and query
 
-				export = context.getBean(ReOneUploadCordy_Export.class);
+				export = context.getBean(ChequeScwfReversalExport.class);
+
+			}
+			else if ("1Rs Authentication".equalsIgnoreCase(chequeddropdown)) {  // remaining const and query
+
+				export = context.getBean(RsAuthenticatiionChequeExport.class);
 
 			} else if ("5k SCWF".equalsIgnoreCase(chequeddropdown)) {  // done 
 
 				export = context.getBean(SCWF5kChequeExport.class);
 
-			} else if ("Stop_payment_01072023_New ac".equalsIgnoreCase(chequeddropdown)) {
+			} else if ("Stop_payment_01072023_New ac".equalsIgnoreCase(chequeddropdown)) { // remaining const and query
 
-				export = context.getBean(BulkCallCreation_Export.class);
+				export = context.getBean(ChequeStoppayment01072023Export.class);
 
-			} else if ("Stop_payment_01072023_New ac".equalsIgnoreCase(chequeddropdown)) {
+			} else if ("Stop_payment_01072023JCR_New ac".equalsIgnoreCase(chequeddropdown)) { // remaining const and query
 
-				export = context.getBean(HoldBifurcation_Export.class);
+				export = context.getBean(ChequeStopPayment01072023JCR.class);
 
-			}else if ("Payment Authourization".equalsIgnoreCase(chequeddropdown)) {
+			}else if ("Payment Authourization".equalsIgnoreCase(chequeddropdown)) { // remaining const and query and repoimpl
 
-				export = context.getBean(ReOneUploadCordy_Export.class);
+				export = context.getBean(ChequePaymentAuthorizationExport.class);
 
-			} else if ("Payment Creation".equalsIgnoreCase(chequeddropdown)) {
+			} else if ("Payment Creation".equalsIgnoreCase(chequeddropdown)) { // remaining const and query and repoimpl
 
-				export = context.getBean(PaymentCreation_Export.class);
+				export = context.getBean(ChequePaymentCreationExport.class);
 			}else if ("Hold Release".equalsIgnoreCase(chequeddropdown)) { // done
 
 				export = context.getBean(HoldReasonChequeExport.class);
@@ -96,7 +108,7 @@ public class ChequeReprocessingExport {
 				export = context.getBean(CallCloseChequeExport.class);
 			}else if ("Recon Team".equalsIgnoreCase(chequeddropdown)) {
 
-				export = context.getBean(ReconTeamChequeExport.class);   //query is ready  but one feild chequedate feild in which data? 
+				export = context.getBean(ReconTeamChequeExport.class);   //done 
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);

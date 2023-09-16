@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Prn PullOut</title>
+<title>MWPA PullOut</title>
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 
@@ -108,7 +108,7 @@
 										<tr align="center" id="myUL">
 											<td>${list.getSrno() }</td>
 											<td><b>Policy No :</b> <a
-												href="/Payoutprocess/Cheque/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
+												href="/Payoutprocess/Cheque/mwpaDE?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
 <%-- 											<td>${list.getOldPrnRecon()}</td> --%>

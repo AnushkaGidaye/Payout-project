@@ -8,8 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ChequeService;
-import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 
 @Service
@@ -18,10 +20,25 @@ public class ChequeServiceImpl implements ChequeService {
 	@Autowired
 	ChequeRepo cheqReprocessingRepo;
 
+	
+	
+	
 	@Override
 	public List<String> fetchdiscripancytag() {
 		return cheqReprocessingRepo.fetchdiscripancytag();
 	}
+	
+	@Override
+	public List<String> fetchReconsiletag() {
+		return cheqReprocessingRepo.fetchReconsiletag();
+	}
+	
+	@Override
+	public List<String> fetchMWPAtag() {
+		return cheqReprocessingRepo.fetchMWPAtag();
+	
+	}
+
 
 	@Override
 	public List<UserModel> userlist(UserModel user, HttpSession s) {
@@ -75,21 +92,52 @@ public class ChequeServiceImpl implements ChequeService {
 
 	
 	@Override
-	public List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId) {
-		return cheqReprocessingRepo.fetchSruPolicy(policyNo, s, callId);
+	public List<ChequeDataEntryModel> fetchChequePolicy(String policyNo, HttpSession s, String callId) {
+		return cheqReprocessingRepo.fetchChequePolicy(policyNo, s, callId);
 	}
 
+	
+	@Override
+	public List<ChequeReprocessingModel> fetchChequeReconcileDEPolicy(String policyNo, HttpSession s, String callId) {
+		
+		return cheqReprocessingRepo.fetchChequeReconcileDEPolicy(policyNo, s, callId);
+
+	}
+	
+	@Override
+	public List<ChequeReprocessingModel> fetchChequeMwpaDEPolicy(String policyNo, HttpSession s, String callId) {
+		return cheqReprocessingRepo.fetchChequeMwpaDEPolicy(policyNo, s, callId);
+	}
+
+	@Override
+	public List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId) {
+		return cheqReprocessingRepo.fetchChequePRNDEPolicy(policyNo, s, callId);
+	}
+
+
+	
 	@Override
 	public int chequeMwpaPullcount(HttpSession s) {
 		
 		return cheqReprocessingRepo.chequeMwpaPullcount(s);
+		
+}
+
+	@Override
+	public int chequeDiscrpancyPullcount(HttpSession s) {
+		return cheqReprocessingRepo.chequeDiscrpancyCount(s);
 	}
 
+	
 	@Override
 	public List<Cheque> chequeMWPAPullCases(HttpSession s) {
 		return cheqReprocessingRepo.chequeMwpaPullCases(s);
 	}
 
+	@Override
+	public List<Cheque> chequeDiscrpancyCases(HttpSession s) {
+		return cheqReprocessingRepo.chequeDiscrpancyCases(s);
+	}
 
 	
 	

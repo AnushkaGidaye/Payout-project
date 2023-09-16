@@ -1,0 +1,9 @@
+package com.prodata.Payoutprocess.UploadSP;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public interface UploadRepo {
+
+	boolean uplhldFile(String string);
+}

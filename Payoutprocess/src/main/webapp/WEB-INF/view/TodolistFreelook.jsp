@@ -89,7 +89,7 @@
 			<div class="panel-group">
 				<div class="panel panel-primary">
 					<div class="panel-heading" id="refont" align="center">
-						<b>Reassign Task (${count })</b>
+						<b>Count (${count })</b>
 					</div>
 					<div class="panel-body">
 						<div class="row mainrow">

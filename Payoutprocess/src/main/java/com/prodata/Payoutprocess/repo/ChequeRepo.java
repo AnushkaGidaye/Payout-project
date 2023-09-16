@@ -7,7 +7,9 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Component;
 
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
+import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Component
@@ -15,7 +17,13 @@ public interface ChequeRepo {
 
 	List<String> fetchdiscripancytag();
 
+	List<String> fetchReconsiletag();
+
+	List<String> fetchMWPAtag();
+
 	List<Cheque> chequeCaseList(HttpSession s);
+	
+	List<Cheque> chequeDiscrpancyCases(HttpSession s);
 
 	List<Cheque> chequeReconcileCases(HttpSession s);
 
@@ -31,6 +39,16 @@ public interface ChequeRepo {
 
 	boolean executquery();
 
+	String saveChequeReconsile(ChequeReprocessingModel chequerepro);
+
+	String saveChequeMwpa(ChequeReprocessingModel chequeMwpa);
+
+	String saveChequePrn(ChequeReprocessingModel chequePrn);
+
+	String updateOneRupee(ChequeReprocessingModel chequede);
+
+	String saveDis(ChequeReprocessingModel cheque);
+
 	int chequeCount(HttpSession s);
 
 	int chequeReconcileCount(HttpSession s);
@@ -38,8 +56,16 @@ public interface ChequeRepo {
 	int chequePrnPullcount(HttpSession s);
 
 	int chequeMwpaPullcount(HttpSession s);
+	
+	int chequeDiscrpancyCount(HttpSession s);
 
-	List<Cheque> fetchSruPolicy(String policyNo, HttpSession s, String callId);
+	List<ChequeDataEntryModel> fetchChequePolicy(String policyNo, HttpSession s, String callId);
+
+	List<ChequeReprocessingModel> fetchChequeReconcileDEPolicy(String policyNo, HttpSession s, String callId);
+
+	List<ChequeReprocessingModel> fetchChequeMwpaDEPolicy(String policyNo, HttpSession s, String callId);
+
+	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
 
 	List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate);
 
@@ -66,5 +92,9 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> reconTeamfile(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> chequeMisfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> stopPayment01072023JCRfile(String startdate, String enddate);
 
 }

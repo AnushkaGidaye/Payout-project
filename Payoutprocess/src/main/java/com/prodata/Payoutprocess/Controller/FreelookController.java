@@ -258,13 +258,14 @@ public class FreelookController {
 	
 	
 
+	
 	@PostMapping("/save")
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute FreelookModel freelook, @RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
  
  		
 		if(discrepancy.getDiscrepancyTag() == null) {
 			
-			String updateOneRupee = freelookRepo.updateOneRupee(policyno);
+			String updateOneRupee = freelookRepo.updateOneRupee(freelook);
  			return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
 			}
 					
@@ -281,5 +282,4 @@ public class FreelookController {
 			}
   
 	}
-
 }

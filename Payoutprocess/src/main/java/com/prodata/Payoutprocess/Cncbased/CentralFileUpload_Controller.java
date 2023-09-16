@@ -6,6 +6,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -15,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.FileProcessor;
+import com.prodata.Payoutprocess.Service.impl.FreelookServiceImpl;
+import com.prodata.Payoutprocess.UploadSP.UplServiceImpl;
 
 @Controller
 @RequestMapping("/Upload")
@@ -22,6 +25,15 @@ public class CentralFileUpload_Controller {
 
 	@Autowired
 	ApplicationContext context;
+
+	@Autowired
+	JdbcTemplate Jdbctemplate;
+	
+	@Autowired
+	UplServiceImpl uplserviceimpl;
+
+	@Autowired
+	FreelookServiceImpl freelookServiceImpl;
 
 	@PostMapping("/uploadfilecncbased")
 	public String cncupload1(@RequestParam("file") MultipartFile file,
@@ -37,11 +49,24 @@ public class CentralFileUpload_Controller {
 
 		if ("CNC".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(CNCFile_Upload.class);
+//			fileProcessor = context.getBean(CNCFile_Upload.class);
 
-		}  else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
+			fileProcessor = context.getBean(CentrallyCncUploadController.class);
 
-			fileProcessor = context.getBean(HoldFile_Upload.class);
+		} else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
+
+//			String j = "";
+//
+//			UserModel user = (UserModel) s.getAttribute("user");
+//			String userName = user.getEmpid();
+//			System.out.println("userName" + userName);
+
+			fileProcessor = context.getBean(CentralHoldFileUpload.class);
+//			j = freelookServiceImpl.uploadholdfile(userName);
+
+//			Jdbctemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
+//			Jdbctemplate.update(
+//					"update [payout].[dbo].[holdfile] set  upl_date  =(SELECT ( GETDATE() )) where upl_date is null");
 
 		} else if ("Vendor Bifurcation".equalsIgnoreCase(dropdownfiles)) {
 
@@ -51,7 +76,7 @@ public class CentralFileUpload_Controller {
 
 			fileProcessor = context.getBean(AssignToFinops_Upload.class);
 
-		} else if ("Assign to me".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AssignToMe_Upload.class);
 
@@ -64,6 +89,10 @@ public class CentralFileUpload_Controller {
 			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
 		}
+//			else if("Hold File".equalsIgnoreCase(dropdownfiles)) {
+//			fileProcessor = context.getBean(uploadholdfile.class);
+//			
+//		}
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -101,21 +130,45 @@ public class CentralFileUpload_Controller {
 		} else if (response.equals("assign to me sucess")) {
 
 			model.addAttribute("validationMessage", "Assign to me File Sucessfully Uploaded ...!");
-			
+
 		} else if (response.equals("electronic tot sucess")) {
 
 			model.addAttribute("validationMessage", "Electronic TOT Sucessfully Uploaded ...!");
 
-		}else if (response.equals("cheque tot sucess")) {
+		} else if (response.equals("cheque tot sucess")) {
 
 			model.addAttribute("validationMessage", "Cheque TOT Sucessfully Uploaded ...!");
 
+		} else if (response.equals("sucessHoldFile")) {
+			model.addAttribute("validationMessageass", "Hold  File Uploaded Sucessfully ...");
 
 		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
+		return "header";
+	}
+	
+	@PostMapping("/uplHdlFile")
+	public String uplhldfile(Model m,@RequestParam("btnVal") String btnVal) {
+		
+		System.out.println(btnVal+"btnVal");
+		
+		if(btnVal.contains("btnVal")) {
+			
+			int i;
+			i=uplserviceimpl.uplhld();
+			
+			if(i==1) {
+				m.addAttribute("validationMessage","File uploaded sucessfully");
+			}
+			else {
+				m.addAttribute("validationMessage","File not uploaded sucessfully");
+			}
+			
+		}
+		
 		return "header";
 	}
 

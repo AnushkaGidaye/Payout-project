@@ -88,7 +88,7 @@
 			<div class="panel-group">
 				<div class="panel panel-primary">
 					<div class="panel-heading" id="refont" align="center">
-						<b>Reassign Task (${count })</b>
+						<b>Discrepancy Count (${count })</b>
 					</div>
 					<div class="panel-body">
 						<div class="row mainrow">
@@ -106,7 +106,7 @@
 									<c:forEach var="list" items="${ list }">
 										<tr align="center" id="myUL">
 											<td>${list.getSrno() }</td> 
-											<td><b>Policy No :</b> <a
+											<td> <a
 												href="/Payoutprocess/freelook/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>

@@ -41,8 +41,9 @@ public class ChequePayoutContract_BoUpload implements UploadProcessor {
 //				if (row.getCell(0) == null)
 //					break;
 				String contractno = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
+//				Double assigneId = row.getCell(1).getNumericCellValue();
 				String assigneId = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
-				String assigneName = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+                String assigneName = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 				String clientNumber = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 				String policyStatus = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
 				Double suspensAmt = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;

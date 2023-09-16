@@ -87,12 +87,17 @@
 /* .readonlydata td input[type=text] {
 	width: 100%;
 } */
+
+#tdnoc{
+	padding: 18px;
+	
+}
  
 .cncd1 tr td {
 	padding: 2px;
 }
 .cncd tr td, .fdetails tr td {
-	padding: 1px;
+	
 	text-align: left;
 }
 .cncd #fundingBy
