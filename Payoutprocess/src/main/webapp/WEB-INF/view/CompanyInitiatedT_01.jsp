@@ -99,7 +99,7 @@
 
 									<tr>
 										<td><b>Customer Name</b></td>
-										<td style="padding-left: 10px;"><input type="text"
+										<td style="padding-left: 10px;"><input type="text" id="customername1"
 											style="width: 308px" name="name" class="readonly" readonly
 											tabindex=-1 value="${getData.getCustomername() }"></td>
 									</tr>
@@ -150,13 +150,13 @@
 												class="readonly">${getData.getEpmCallDesc() }</textarea></td>
 									</tr>
 
-									<tr>
-										<td><b>Application No</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="bankCode" readonly tabindex=-1 onDrag="return false"
-											onDrop="return false" class="readonly"
-											value="${getData.getApplicationno() }"></td>
-									</tr>
+<!-- 									<tr> -->
+<!-- 										<td><b>Application No</b></td> -->
+<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+<!-- 											name="bankCode" readonly tabindex=-1 onDrag="return false" -->
+<!-- 											onDrop="return false" class="readonly" -->
+<%-- 											value="${getData.getApplicationno() }"></td> --%>
+<!-- 									</tr> -->
 									
 									<tr>
 										<td><b>EPM Account Number</b></td>
@@ -389,8 +389,8 @@
 								<table class="fdetails">
 									<tr>
 										<td><b>Re1 Customer Name </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="onersname" readonly tabindex=-1
+										<td style="padding-left: 10px;"><input type="text" id="onersname"
+										name="onersname" readonly tabindex=-1
 											value="${getData.getOnersname() }" style="width: 360px"
 											class="readonly"></td>
 									</tr>
