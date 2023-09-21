@@ -17,7 +17,7 @@ import com.prodata.Payoutprocess.Service.CncFileUploadService;
 import com.prodata.Payoutprocess.Service.FileProcessor;
 
 @Service
-public class AssignToFinops_Upload implements FileProcessor {
+public class AssignToFinopsUpload implements FileProcessor {
 
 	@Autowired
 	CncFileUploadService cncbaseduplservice;

@@ -38,8 +38,8 @@ import com.prodata.Payoutprocess.Service.CncFileExportService;
 import com.prodata.Payoutprocess.model.ExportCncFile;
 
 @Controller
-@RequestMapping("/Cnc")
-public class CoInitiated_Export {
+@RequestMapping("/Group_Ibank")
+public class GroupAndIBankExport {
 	
 	@Autowired
 	public JdbcTemplate jdbctemplate;
@@ -47,7 +47,7 @@ public class CoInitiated_Export {
 	@Autowired
 	CncFileExportService cncexportservice;
 	
-	@GetMapping("/cnccompanyinitiated")
+	@GetMapping("/CncGroup_Ibank")
 	public ResponseEntity<InputStreamResource> payoutfileexport(Model m, RedirectAttributes attributes, HttpSession s)
 			throws FileNotFoundException, IOException {
 
@@ -219,7 +219,7 @@ public class CoInitiated_Export {
 		headerCell33.setCellValue("Affinity/Non affinity");
 		headerCell33.setCellStyle(style);
 
-		List<ExportCncFile> transactionList = cncexportservice.Companyinitiated();
+		List<ExportCncFile> transactionList = cncexportservice.GroupandI_Bank();
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -331,12 +331,12 @@ public class CoInitiated_Export {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 		
-		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/payout/Cncbased Export/Co-initiated/Co-initiated" + today + ".xlsx")) 
-		//try (FileOutputStream outputStream = new FileOutputStream("C://Shubham/Payout/export/Co-initiated" + today + ".xlsx"))
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/payout/Cncbased Export/Group and I-Bank/Group & I-Bank" + today + ".xlsx")) 
+		//try (FileOutputStream outputStream = new FileOutputStream("C://Shubham/Payout/export/Group & I-Bank"+today+".xlsx"))
 		{
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Co-initiated/Co-initiated" + today + ".xlsx";
-			//String fileName = "C://Shubham/Payout/export/Co-initiated" + today + ".xlsx";
+			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Group and I-Bank/Group & I-Bank" + today + ".xlsx";
+			//String fileName = "C://Shubham/Payout/export/Group & I-Bank"+today+".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

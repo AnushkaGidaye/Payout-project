@@ -51,4 +51,43 @@ public class UplServiceImpl {
 	}
 		return flag;
 }
+	
+	
+
+
+	public int uplcnc() {
+		
+		int flag=0;
+		File directory = new File("C:\\ChequeAutomation\\");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			System.out.println("Upload=================================");
+			if (string.contains("CNC")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						System.out.println("in try block of 1");
+						boolean f = upldrepo.uplcncFile(string);
+						
+						if (f == true) {
+							
+								flag = 1;
+
+							
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+	}
+		return flag;
+}
 }

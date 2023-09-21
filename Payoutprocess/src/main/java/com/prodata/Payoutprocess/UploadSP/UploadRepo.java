@@ -6,4 +6,7 @@ import org.springframework.stereotype.Service;
 public interface UploadRepo {
 
 	boolean uplhldFile(String string);
+	
+	boolean uplcncFile(String string);
+
 }

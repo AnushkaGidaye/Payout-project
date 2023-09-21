@@ -1,5 +1,4 @@
 package com.prodata.Payoutprocess.Cncbased;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,12 +16,12 @@ import com.prodata.Payoutprocess.Service.BoUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
-public class PrnRequire_Upload implements UploadProcessor {
+public class PayoutContractBoUpload implements UploadProcessor {
 
 	@Autowired
 	BoUploadService Bouplservice;
 
-	String fileHeaders[] = { "Contract Number", "Sacscode", "Sacstype", "Pay Type", "Prn" };
+	String fileHeaders[] = { "Contract No", "Assignee id", "Assignee name", "Client Number", "Policy Status" };
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -46,27 +45,27 @@ public class PrnRequire_Upload implements UploadProcessor {
 				XSSFRow row = sheet.getRow(rowIndx);
 				if (row.getCell(0) == null)
 					break;
-				String contractnumber = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
-				String sacscode = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
-				String sacstype = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
-				Double origamount = row.getCell(3).getNumericCellValue();
-				String paymentdate = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
-				String prn = row.getCell(5).getStringCellValue().equals("null") ? "" : row.getCell(5).getStringCellValue();
-                String paytype = row.getCell(6).getStringCellValue().equals("null") ? "" : row.getCell(6).getStringCellValue();
-                String paymentreason = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
-				String procind = row.getCell(8).getStringCellValue().equals("null") ? "" : row.getCell(8).getStringCellValue();
+				String contractno = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
+				String assigneeid = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
+				String assigneename = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
+				String clientnumber = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
+				String policystatus = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
+				Double suspenseamount = row.getCell(5).getNumericCellValue();
+				String custfullname = row.getCell(6).getStringCellValue().equals("null") ? "" : row.getCell(6).getStringCellValue();
+				String custindicator = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
+				Double dateofdeath = row.getCell(8).getNumericCellValue();
 				
-				Bouplservice.insertprnreqiure(contractnumber, sacscode, sacstype, paytype, prn, paymentdate, origamount,
-						procind, paymentreason, paramList);
+				Bouplservice.insertpayoutcontract(contractno, assigneeid, assigneename, clientnumber, policystatus,
+						suspenseamount, custfullname, custindicator, dateofdeath, paramList);
 			}
 
-			Bouplservice.insertprnreqiure(paramList, s);
+			Bouplservice.insertpayoutcontract(paramList, s);
 
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
-		return "prnrequire sucess";
+		return "payoutcontractbo sucess";
 	}
 
 	public boolean validateHeader(List<String> allHeader) {

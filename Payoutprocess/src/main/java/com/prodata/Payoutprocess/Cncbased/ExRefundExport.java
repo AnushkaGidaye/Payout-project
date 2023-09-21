@@ -38,16 +38,16 @@ import com.prodata.Payoutprocess.Service.CncFileExportService;
 import com.prodata.Payoutprocess.model.ExportCncFile;
 
 @Controller
-@RequestMapping("/Flcfi")
-public class FLCFI_Export {
-	
+@RequestMapping("/ExRefund")
+public class ExRefundExport {
+
 	@Autowired
 	public JdbcTemplate jdbctemplate;
-	
+
 	@Autowired
 	CncFileExportService cncexportservice;
-	
-	@GetMapping("/Cncflcfi")
+
+	@GetMapping("/CncExRefund")
 	public ResponseEntity<InputStreamResource> payoutfileexport(Model m, RedirectAttributes attributes, HttpSession s)
 			throws FileNotFoundException, IOException {
 
@@ -96,7 +96,6 @@ public class FLCFI_Export {
 		XSSFFont font1 = workbook.createFont();
 		font1.setFontName("Calibri");
 		font1.setFontHeightInPoints((short) 11);
-		
 
 		DataFormat fmt2 = workbook.createDataFormat();
 		CellStyle cellStyle = workbook.createCellStyle();
@@ -111,7 +110,7 @@ public class FLCFI_Export {
 		style.setBorderBottom(BorderStyle.THIN);
 		style.setBorderRight(BorderStyle.THIN);
 		style.setBorderLeft(BorderStyle.THIN);
-		
+
 		XSSFCellStyle style1 = workbook.createCellStyle();
 		style1.setFont(font1);
 		style1.setDataFormat(fmt2.getFormat("@"));
@@ -209,7 +208,7 @@ public class FLCFI_Export {
 
 		headerCell30.setCellValue("Express Payout");
 		headerCell30.setCellStyle(style);
-		
+
 		headerCell31.setCellValue("Agentid");
 		headerCell31.setCellStyle(style);
 
@@ -219,7 +218,7 @@ public class FLCFI_Export {
 		headerCell33.setCellValue("Affinity/Non affinity");
 		headerCell33.setCellStyle(style);
 
-		List<ExportCncFile> transactionList = cncexportservice.FLCFI();
+		List<ExportCncFile> transactionList = cncexportservice.Ex_Refund();
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -326,17 +325,17 @@ public class FLCFI_Export {
 			affinitynonaffinity.setCellStyle(style1);
 
 		}
-		
+
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
-		
-		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/FL-CFI" + today + ".xlsx")) 
-		//try (FileOutputStream outputStream = new FileOutputStream("C://Shubham/Payout/export/FL-CFI"+today+".xlsx"))
+
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/payout/Cncbased Export/Ex Refund/Ex-Refund" + today + ".xlsx"))
+		//try (FileOutputStream outputStream = new FileOutputStream("C://Shubham/Payout/export/Ex-Refund" + today + ".xlsx"))
 		{
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/FL-CFI" + today + ".xlsx";
-			//String fileName = "C://Shubham/Payout/export/FL-CFI"+today+".xlsx";
+             String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Ex Refund/Ex-Refund" + today + ".xlsx";
+			//String fileName = "C://Shubham/Payout/export/Ex-Refund" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

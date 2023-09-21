@@ -30,43 +30,26 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.CncFileExportService;
 import com.prodata.Payoutprocess.model.ExportCncFile;
 
 @Controller
-@RequestMapping("/supw")
-public class SUPW_Export {
-
+@RequestMapping("/Cnc")
+public class CoInitiatedExport {
+	
 	@Autowired
 	public JdbcTemplate jdbctemplate;
-
+	
 	@Autowired
 	CncFileExportService cncexportservice;
-
-	@PostMapping("/Cncsupw")
-	public ResponseEntity<InputStreamResource> payoutfileexport(@RequestParam("supw") String supw, Model m,
-			RedirectAttributes attributes, HttpSession s) throws FileNotFoundException, IOException {
-
-		String[] other = supw.split(",");
-		String param = "";
-		boolean first = true;
-		for (String val : other) {
-			if (first) {
-				param = "'" + val + "'";
-				first = false;
-			} else {
-				param = param + ", '" + val + "'";
-			}
-		}
-
-		if ("".equals(param)) {
-			param = "'Partial Withdrawal', 'Surrender,'Surrender Reinstatement','Repat Letter for Payout','SU / PW Reversal'";
-		}
+	
+	@GetMapping("/cnccompanyinitiated")
+	public ResponseEntity<InputStreamResource> payoutfileexport(Model m, RedirectAttributes attributes, HttpSession s)
+			throws FileNotFoundException, IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
@@ -113,6 +96,7 @@ public class SUPW_Export {
 		XSSFFont font1 = workbook.createFont();
 		font1.setFontName("Calibri");
 		font1.setFontHeightInPoints((short) 11);
+		
 
 		DataFormat fmt2 = workbook.createDataFormat();
 		CellStyle cellStyle = workbook.createCellStyle();
@@ -127,7 +111,7 @@ public class SUPW_Export {
 		style.setBorderBottom(BorderStyle.THIN);
 		style.setBorderRight(BorderStyle.THIN);
 		style.setBorderLeft(BorderStyle.THIN);
-
+		
 		XSSFCellStyle style1 = workbook.createCellStyle();
 		style1.setFont(font1);
 		style1.setDataFormat(fmt2.getFormat("@"));
@@ -225,7 +209,7 @@ public class SUPW_Export {
 
 		headerCell30.setCellValue("Express Payout");
 		headerCell30.setCellStyle(style);
-
+		
 		headerCell31.setCellValue("Agentid");
 		headerCell31.setCellStyle(style);
 
@@ -235,7 +219,7 @@ public class SUPW_Export {
 		headerCell33.setCellValue("Affinity/Non affinity");
 		headerCell33.setCellStyle(style);
 
-		List<ExportCncFile> transactionList = cncexportservice.SUPW(param);
+		List<ExportCncFile> transactionList = cncexportservice.Companyinitiated();
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -342,16 +326,17 @@ public class SUPW_Export {
 			affinitynonaffinity.setCellStyle(style1);
 
 		}
+		
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 		
-		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/payout/Cncbased Export/SUPW/SUPW" + today + ".xlsx"))
-		//try (FileOutputStream outputStream = new FileOutputStream("C://Shubham/Payout/export/SUPW"+today+".xlsx")) 
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/payout/Cncbased Export/Co-initiated/Co-initiated" + today + ".xlsx")) 
+		//try (FileOutputStream outputStream = new FileOutputStream("C://Shubham/Payout/export/Co-initiated" + today + ".xlsx"))
 		{
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/SUPW/SUPW" + today + ".xlsx";
-			//String fileName = "C://Shubham/Payout/export/SUPW"+today+".xlsx";
+			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Co-initiated/Co-initiated" + today + ".xlsx";
+			//String fileName = "C://Shubham/Payout/export/Co-initiated" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

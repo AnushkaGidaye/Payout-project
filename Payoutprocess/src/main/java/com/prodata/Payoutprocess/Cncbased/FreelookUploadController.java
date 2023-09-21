@@ -1,6 +1,8 @@
 package com.prodata.Payoutprocess.Cncbased;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
@@ -9,6 +11,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -23,6 +26,18 @@ public class FreelookUploadController {
 	@Autowired
 	ApplicationContext context;
 	
+    List<String> allFiles = new ArrayList<>(); // Initialize with all available files
+
+	
+
+    @GetMapping("/")
+    public String index(Model model) {
+        model.addAttribute("remainingFiles", allFiles);
+        return "freelook";   
+    }
+    
+
+
 	@PostMapping("/uploadFile")
 	public String freelookrefundupload(@RequestParam("file") MultipartFile file,
 			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)

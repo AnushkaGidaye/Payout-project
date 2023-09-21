@@ -22,7 +22,7 @@ import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.Tofupl_service;
 
 @Service
-public class NastiFile_upl implements FileProcessor {
+public class NastiFileupl implements FileProcessor {
 
 	@Autowired
 	Tofupl_service tofuplservices;

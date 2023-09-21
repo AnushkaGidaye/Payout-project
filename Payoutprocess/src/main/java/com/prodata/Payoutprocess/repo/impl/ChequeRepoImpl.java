@@ -359,7 +359,25 @@ public class ChequeRepoImpl implements ChequeRepo {
 		}
 
 	}
+	
+	// ==========================Discrepancy  autofetch list
+	@Override
+	public List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
+		
+		List<ChequeReprocessingModel> p=jdbctemplate.query("", new Discrpancy(), policyNo,callId);
+		return p;
+	}
 
+private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
+
+	@Override
+	public ChequeReprocessingModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+		ChequeReprocessingModel cheque = new ChequeReprocessingModel();
+
+		return cheque;
+	}
+	
+}
 //	@Override
 //	public List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate) {
 //
@@ -826,9 +844,10 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public String updateOneRupee(ChequeReprocessingModel chequede) {
 
-		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set OneRupeeFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,nmcode=?,Vaccount=?,DERemark=?,DiscrepancyTag=? where policyno=?";
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set OneRupeeFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,nmcode=?,Vaccount=?,DERemark=?,DiscrepancyTag=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? where policyno=?";
 		jdbctemplate.update(sql, chequede.getCustFullName(), chequede.getAccountNo(), chequede.getIfscCode(),
 				chequede.getBankName(), chequede.getPaymentMode(), chequede.getnMCode(), chequede.getVaccount(),chequede.getdERemark(),chequede.getDiscrepancyTag(),
+				chequede.getBranchname(),chequede.getNreNroIndication(),chequede.getDiscrepancyRaised(),chequede.getRemarks(),chequede.getRemarksBy(),chequede.getRemarkDate(),chequede.getChequeCopy(),chequede.getPassbook(),chequede.getBankStatement(),
 				chequede.getPolicyNo());
 		return sql;
 	}
@@ -851,6 +870,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		return null;
 	}
 
+	
 
 
 //	@Override

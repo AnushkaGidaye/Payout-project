@@ -66,6 +66,9 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> fetchChequeMwpaDEPolicy(String policyNo, HttpSession s, String callId);
 
 	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
+
 
 	List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate);
 
