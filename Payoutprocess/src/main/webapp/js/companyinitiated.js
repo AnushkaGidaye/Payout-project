@@ -230,6 +230,7 @@ $(document).ready(function() {
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
 								$("#customername").val(data.customername);
+								$("#customername1").val(data.customername);
 
 							}
 
