@@ -25,6 +25,9 @@
 <script src="${ jqueryuiminjs }"></script>
 <spring:url value="../js/validation.js" var="validationjs" />
 <script src="${ validationjs }"></script>
+<%-- <spring:url value="../js/CentralFile.js" var="centralFile" />
+<script src="${ centralFilejs }"></script> --%>
+<script src="../js/CentralFile.js"></script>
 <style type="text/css">
 #msg {
 	font-style: italic;
@@ -629,11 +632,11 @@
 															 
 															<table>
 																<tr>
-<!-- 																	<td><b><input type="file" name="file" -->
-<!-- 																			class="file" /></b></td> -->
+																	<td><b><input type="file" name="file" 
+ 																			class="file" id="choose"/></b></td>
                                                                       
-                                                                     <td><b><input type="submit"  name="file" 
-        																class="file" /></b></td> 
+                                                                     <td><b><!-- <input type="submit"  name="file" 
+        																class="file" /> --></b></td> 
 																	<td class="mytest"><b> <input type="submit"
 																			id="upload" class="upload" formmethod="post"
 																			value="Upload File"></b></td>
@@ -641,9 +644,14 @@
 															</table>
 														</form>
 														<form action="../Upload/uplHdlFile" method="post">
-														 <button name="btnVal" value="btnVal">UpldHold button</button>
+														 <button id="holdbtn" name="btnVal" class="upload"  value="btnVal">Upload File</button>
+														 </form>
+														 
+														 <form action="../Upload/uplcncFile" method="post">
+														 <button id="cncbtn" name="cncVal" class="upload"  value="cncVal">Upload File</button>
 														 </form>
 													</div>
+	
 												</div>
 
 
@@ -770,5 +778,8 @@
 	</div>
 
 	<section class="my-5"></section>
+	
+
+	
 </body>
 </html>

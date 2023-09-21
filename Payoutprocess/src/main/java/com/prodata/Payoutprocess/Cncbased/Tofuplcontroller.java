@@ -24,7 +24,7 @@ import com.prodata.Payoutprocess.model.Tof_model;
 
 @Controller
 @RequestMapping("/uploadtoffile")
-public class Tof_uplcontroller {
+public class Tofuplcontroller {
 
 	@Autowired
 	ApplicationContext context;
@@ -51,23 +51,23 @@ public class Tof_uplcontroller {
 
 		if ("Tio Report".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(ToiReportFile_upl.class);
+			fileProcessor = context.getBean(ToiReportFileupl.class);
 
 		} else if ("Nastie Output".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(NastiFile_upl.class);
+			fileProcessor = context.getBean(NastiFileupl.class);
 
 		} else if ("Source Bo Output".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(SourceBoFile_upl.class);
+			fileProcessor = context.getBean(SourceBoFileupl.class);
 
 		} else if ("Target Bo Output".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(TargetBoFile_upl.class);
+			fileProcessor = context.getBean(TargetBoFileupl.class);
 
 		} else if ("LPPS File".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(Lppsfile_upl.class);
+			fileProcessor = context.getBean(Lppsfileupl.class);
 
 		}
 

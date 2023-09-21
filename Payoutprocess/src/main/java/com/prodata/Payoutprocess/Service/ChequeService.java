@@ -56,6 +56,7 @@ public interface ChequeService {
 	
 	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
 
+	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
 
 
 }

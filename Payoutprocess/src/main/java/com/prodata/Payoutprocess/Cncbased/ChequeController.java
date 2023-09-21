@@ -26,7 +26,7 @@ import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
 @Controller
 @RequestMapping("/Cheque")
-public class Cheque_Controller {
+public class ChequeController {
 
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
@@ -51,6 +51,12 @@ public class Cheque_Controller {
 
 		return "ChequePage";
 
+	}
+	
+	@GetMapping("/todolistcheque")
+	public String todolistcheque(Model m) {
+		
+		return "TodoListCheque";
 	}
 
 	@GetMapping("/excuteQuery")
@@ -254,7 +260,12 @@ public class Cheque_Controller {
 	@GetMapping("/discrpancyDE")
 	public String discrpancyDE(@RequestParam("policyNo") String policyNo,@RequestParam("Callid") String callID,Model m,
 			HttpSession s) {
-		
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeReprocessingModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s, callID);
+
+		s.setAttribute("currentdate", currentdate);
 				return "ChequeDiscrpDE";
 		
 	}
@@ -288,12 +299,12 @@ public class Cheque_Controller {
 
 	@PostMapping("/save")
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute ChequeReprocessingModel cheque,
-			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
+			@RequestParam("policyNo") String policyNo, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 
 		if (discrepancy.getDiscrepancyTag() == null) {
 			String updateOneRupee = chequeRepo.updateOneRupee(cheque);
-			return "redirect:/Cheque/TodoListCheque?policyno=" + policyno + "&callid=" + callID;
+			return "redirect:/Cheque/todolistcheque?policyno=" + policyNo + "&callid=" + callID;
 		}
 		else {
 //			String insertdiscr=chequeRepo.saveDis(discrepancy);

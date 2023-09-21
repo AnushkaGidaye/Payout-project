@@ -123,7 +123,7 @@
 									<tr>
 										<td><b>Old PRN</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											style="width: 308px" name="oldPrnRecon" id="name"
+											style="width: 10px" name="oldPrnRecon" id="name"
 											class="readonly" value=""></td>
 									</tr>
 

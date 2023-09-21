@@ -17,7 +17,7 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.Service.CncFileUploadService;
 
 @Service
-public class MasterCheck_Upload implements UploadProcessor{
+public class MasterCheckUpload implements UploadProcessor{
 	
 	@Autowired
 	CncFileUploadService uplfilesservice;

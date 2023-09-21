@@ -21,7 +21,7 @@ import com.prodata.Payoutprocess.UploadSP.UplServiceImpl;
 
 @Controller
 @RequestMapping("/Upload")
-public class CentralFileUpload_Controller {
+public class CentralFileUploadController {
 
 	@Autowired
 	ApplicationContext context;
@@ -70,15 +70,15 @@ public class CentralFileUpload_Controller {
 
 		} else if ("Vendor Bifurcation".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(VendorBifurcation_Upload.class);
+			fileProcessor = context.getBean(VendorBifurcationUpload.class);
 
 		} else if ("Assign to Finops".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(AssignToFinops_Upload.class);
+			fileProcessor = context.getBean(AssignToFinopsUpload.class);
 
 		} else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(AssignToMe_Upload.class);
+			fileProcessor = context.getBean(AssignToMeUpload.class);
 
 		} else if ("Electronic TOT".equalsIgnoreCase(dropdownfiles)) {
 
@@ -161,13 +161,35 @@ public class CentralFileUpload_Controller {
 			i=uplserviceimpl.uplhld();
 			
 			if(i==1) {
-				m.addAttribute("validationMessage","File uploaded sucessfully");
+				m.addAttribute("validationMessage","HOld File uploaded sucessfully");
 			}
 			else {
-				m.addAttribute("validationMessage","File not uploaded sucessfully");
+				m.addAttribute("validationMessage","HOld File not uploaded sucessfully");
 			}
 			
-		}
+		} 
+		
+		return "header";
+	}
+	
+	@PostMapping("/uplcncFile")
+	public String uplcncFile(Model m,@RequestParam("cncVal") String cncVal) {
+		
+		System.out.println(cncVal+"btnVal");
+		
+		if(cncVal.contains("cncVal")) {
+			
+			int i;
+			i=uplserviceimpl.uplcnc();
+			
+			if(i==1) {
+				m.addAttribute("validationMessage","CNC File uploaded sucessfully");
+			}
+			else {
+				m.addAttribute("validationMessage","CNC File not uploaded sucessfully");
+			}
+			
+		} 
 		
 		return "header";
 	}

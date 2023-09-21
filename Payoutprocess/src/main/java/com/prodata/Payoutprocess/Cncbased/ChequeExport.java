@@ -39,7 +39,7 @@ import com.prodata.Payoutprocess.model.ExportCncFile;
 
 @Controller
 @RequestMapping("/Cheqreprorevali")
-public class Cheque_Export {
+public class ChequeExport {
 	
 	@Autowired
 	public JdbcTemplate jdbctemplate;

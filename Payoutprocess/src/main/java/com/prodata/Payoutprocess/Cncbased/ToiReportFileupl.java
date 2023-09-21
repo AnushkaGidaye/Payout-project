@@ -18,7 +18,7 @@ import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.Tofupl_service;
 
 @Service
-public class ToiReportFile_upl implements FileProcessor {
+public class ToiReportFileupl implements FileProcessor {
 
 	@Autowired
 	Tofupl_service tofuplservices;
