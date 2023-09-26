@@ -12,7 +12,7 @@ public interface ExceptionAssigneeAllFileRepo {
 
 	public String upl_totElectronicFile(List<MapSqlParameterSource> paraList, HttpSession s);
 
-	public String upl_totChequeFile(List<MapSqlParameterSource> paraList, HttpSession s);
+	public String upl_totChequeFile(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public String upl_MwpaBo(List<MapSqlParameterSource> paraList, HttpSession s);
 

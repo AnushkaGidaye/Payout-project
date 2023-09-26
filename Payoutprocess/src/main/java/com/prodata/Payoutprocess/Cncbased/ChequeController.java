@@ -80,6 +80,39 @@ public class ChequeController {
 
 	}
 
+	
+	@PostMapping("/backMwpa")
+	public String backMwpa() {
+		
+		return "redirect:/Cheque/chequeMWPAPull";
+	}
+	
+	
+	@PostMapping("/backReconsile")
+	public String backReconsile() {
+		
+		return "redirect:/Cheque/ChequeReconcile";
+	}
+	
+	@PostMapping("/backprn")
+	public String backprn() {
+		
+		return "redirect:/Cheque/chequePrnPull";
+	}
+	
+	@PostMapping("/backDiscrp")
+	public String backDiscrp() {
+		
+		return "redirect:/Cheque/ChequeDiscrp";
+	}
+	
+
+	@PostMapping("/backDE")
+	public String backDE() {
+		
+		return "redirect:/Cheque/ChequeCases";
+	}
+	
 	@GetMapping("/ChequeCases")
 	public String Cheque(Model m, HttpSession s, UserModel user) {
 
@@ -243,7 +276,7 @@ public class ChequeController {
 	}
 
 	@GetMapping("/prnDE")
- public String prnDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+    public String prnDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
@@ -266,6 +299,7 @@ public class ChequeController {
 		List<ChequeReprocessingModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s, callID);
 
 		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("discrplist", discrplist);
 				return "ChequeDiscrpDE";
 		
 	}
@@ -304,12 +338,12 @@ public class ChequeController {
 
 		if (discrepancy.getDiscrepancyTag() == null) {
 			String updateOneRupee = chequeRepo.updateOneRupee(cheque);
-			return "redirect:/Cheque/todolistcheque?policyno=" + policyNo + "&callid=" + callID;
+			return "redirect:/Cheque/ChequeCases?policyno=" + policyNo + "&callid=" + callID;
 		}
 		else {
 //			String insertdiscr=chequeRepo.saveDis(discrepancy);
 			String insertdiscr=chequeRepo.saveDis(cheque);
-			return "redirect:/Cheque/TodoListCheque";
+			return "redirect:/Cheque/ChequeCases";
 
 		}
 			

@@ -24,12 +24,10 @@ public class UplServiceImpl {
 
 		File file = null;
 		for (String string : n) {
-			System.out.println("Upload=================================");
 			if (string.contains("Hold File")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
-						System.out.println("in try block of 1");
 						boolean f = upldrepo.uplhldFile(string);
 						
 						if (f == true) {
@@ -63,13 +61,46 @@ public class UplServiceImpl {
 
 		File file = null;
 		for (String string : n) {
-			System.out.println("Upload=================================");
 			if (string.contains("CNC")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
-						System.out.println("in try block of 1");
 						boolean f = upldrepo.uplcncFile(string);
+						
+						if (f == true) {
+							
+								flag = 1;
+
+							
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+	}
+		return flag;
+}
+	
+	
+public int upltotElec() {
+		
+		int flag=0;
+		File directory = new File("C:\\ChequeAutomation\\");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("TOT Electronic")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = upldrepo.upltotElecFile(string);
 						
 						if (f == true) {
 							

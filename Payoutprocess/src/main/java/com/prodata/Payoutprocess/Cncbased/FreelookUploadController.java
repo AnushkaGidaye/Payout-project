@@ -65,11 +65,11 @@ public class FreelookUploadController {
 
 			fileProcessor = context.getBean(MedicalTriggerCasesUpload.class);
 						
-		} else if ("PayoutContractLevelPrompt".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PayoutContractLevelPrompt.class);
 
-		} else if ("PayoutCollectionPrompt".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Payout_Collection_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PayoutCollectionPromptUpload.class);
 
@@ -93,7 +93,7 @@ public class FreelookUploadController {
 			fileProcessor = context.getBean(NewMedicalChargesUpload.class);
 		} 
 		
-		else if ("Spaarc Assignment Report".equalsIgnoreCase(dropdownfiles.trim())) {
+		else if ("Spaarc Assignment Report-Daily".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(SpaarcAssignmentReportUpload.class);
 		} else if ("Medical File".equalsIgnoreCase(dropdownfiles.trim())) {

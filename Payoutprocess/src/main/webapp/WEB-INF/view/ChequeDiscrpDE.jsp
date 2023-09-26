@@ -54,7 +54,7 @@
 			<%-- 				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button> --%>
 		</div>
 
-		<form action="/Payoutprocess/Cheque/prnDE" method="get">
+		<form action="/Payoutprocess/Cheque/discrpancyDE" method="get">
 			<input type="hidden" name="status" id="status" value="${ status }">
 			<c:forEach var="discrplist" items="${ discrplist }">
 				<div class="panel panel-primary">
@@ -88,34 +88,47 @@
 									<tr>
 										<td><b>Call Source</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="ownershhip" id="dueDate"  onDrag="return false"
-											onDrop="return false" class=""
-											value=""></td>
+											name="ownershhip" id="dueDate" onDrag="return false"
+											onDrop="return false" class="readonly"
+											value="${discrplist.getCallSource() }"></td>
 									</tr>
 
 									<tr>
 										<td><b>Location</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											value="${discrplist.getStatus() }"
-											id="status" name="status" 
-											class=""></td>
+											value="${discrplist.getLocation1() }" id="status"
+											name="status" class="readonly" class=""></td>
 									</tr>
 
 									<tr>
 										<td><b>Days</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											value="${discrplist.getStatus2() }"
-											id="status2" name="mainPaymentMode" readonly
-											class="readonly"></td>
+											value="${discrplist.getDays() }" id="status2"
+											name="mainPaymentMode" readonly class="readonly"></td>
 									</tr>
-									
+
 									<tr>
 										<td><b>Account No</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-										 name="prn" id="name" class=""
-											 value="${discrplist.getPrn() } "></td>
+											name="prn" id="name" class=""
+											value="${discrplist.getAccountNo() } "></td>
 									</tr>
 
+									<tr>
+										<td><b>IFSC Code</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="chequeDate" id="deathDate" tabindex=-1
+											onDrag="return false" onDrop="return false" class=""
+											value="${discrplist.getIfscCode() }"></td>
+									</tr>
+
+									<tr>
+										<td><b>NM Code</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="amount" id="type" tabindex=-1 onDrag="return false"
+											onDrop="return false" class=""
+											value="${discrplist.getnMCode() }"></td>
+									</tr>
 
 
 								</table>
@@ -123,78 +136,72 @@
 							<div class="col-sm-6 col-md-6">
 								<table class="">
 
-									<tr>
-										<td><b>IFSC Code</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="chequeDate" id="deathDate"  tabindex=-1
-											onDrag="return false" onDrop="return false" class=""
-											value=""></td>
-									</tr>
 
-									<tr>
-										<td><b>NM Code</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="amount" id="type"  tabindex=-1
-											onDrag="return false" onDrop="return false" class=""
-											value=""></td>
-									</tr>
 
 									<tr>
 										<td><b>Mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="paymentReason" id="epmRecevDate" 
-											onDrag="return false" onDrop="return false" class=""
-											value=""></td>
+											name="paymentReason" id="epmRecevDate" onDrag="return false"
+											onDrop="return false" class="" value=""></td>
 									</tr>
 									<tr>
 										<td><b>Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="sparcPrn" id="epmRecevDate"  readonly
-											onDrag="return false" onDrop="return false" class="readonly"
-											value="${discrplist.getSparcPrn() }"></td>
+											name="sparcPrn" id="epmRecevDate" onDrag="return false"
+											onDrop="return false" class=""
+											value="${discrplist.getClientNumber() }"></td>
 									</tr>
 									<tr>
 										<td><b>Customer Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="sparcPrn" id="epmRecevDate"  readonly
+											name="sparcPrn" id="epmRecevDate" readonly
 											onDrag="return false" onDrop="return false" class="readonly"
-											value="${discrplist.getSparcPrn() }"></td>
+											value="${discrplist.getCustFullName() }"></td>
 									</tr>
 									<tr>
 										<td><b>Assignee Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="sparcPrn" id="epmRecevDate"  readonly
+											name="sparcPrn" id="epmRecevDate" readonly
 											onDrag="return false" onDrop="return false" class="readonly"
-											value="${discrplist.getSparcPrn() }"></td>
+											value="${discrplist.getAssigneeName() }"></td>
 									</tr>
 									<tr>
 										<td><b>Indicator</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="sparcPrn" id="epmRecevDate"  readonly
+											name="sparcPrn" id="epmRecevDate" readonly
 											onDrag="return false" onDrop="return false" class="readonly"
-											value="${discrplist.getSparcPrn() }"></td>
+											value="${discrplist.getIndicator() }"></td>
 									</tr>
 									<tr>
 										<td><b>Reason</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="sparcPrn" id="epmRecevDate"  readonly
-											onDrag="return false" onDrop="return false" class="readonly"
-											value="${discrplist.getSparcPrn() }"></td>
-									</tr>
-	                                 <tr>
-										<td><b>Remarks By</b></td>
-										<td style="padding-left: 10px;" class="oremark"><input type="text" name="remarksBy"
-										 readonly	
-											tabindex=-1 value="${user.getEmpid() }" 
-											 class="readonly"></td>
+											style="width: 570px" name="sparcPrn" id="epmRecevDate"
+											readonly onDrag="return false" onDrop="return false"
+											class="readonly" value="${discrplist.getDiscrepancyTag() }"></td>
 									</tr>
 
-						
+									<tr>
+										<td><b>Remarks</b></td>
+										<td style="padding-left: 10px;">
+											<!-- 										<input type="radio" name="remarks"  --> <!-- 											value="ok">OK<br><input type="radio"  name="remarks" value="Not Ok"> -->
+											<!-- 											Not Ok</td> --> 
+											<label><input type="radio" name="remarks" value="ok"> OK</label>
+											 <label><input type="radio" name="remarks" value="Not ok"> Not OK</label>
+									</tr>
+									<tr>
+										<td><b>Remarks By</b></td>
+										<td style="padding-left: 10px;" class="oremark"><input
+											type="text" name="remarksBy" readonly tabindex=-1
+											value="${user.getEmpid() }" class="readonly"></td>
+									</tr>
+
+
 									<tr>
 										<td><b>Remark Date</b></td>
-										<td style="padding-left: 10px;" class="oremark"><input type="text" readonly
-											value="${currentdate}" name="remarkDate" id="remarkDate"
-											onDrag="return false" onDrop="return false" class="readonly"></td>
+										<td style="padding-left: 10px;" class="oremark"><input
+											type="text" readonly value="${currentdate}" name="remarkDate"
+											id="remarkDate" onDrag="return false" onDrop="return false"
+											class="readonly"></td>
 									</tr>
 								</table>
 							</div>
@@ -209,10 +216,11 @@
 
 			<div align="center">
 				<button type="submit" class="save savedata" id="save" name="submit"
-					value="Save and Next" formaction="../Cheque/savePrnPull" formmethod="post">Save and Next</button>
+					value="Save and Next" formaction="../Cheque/savePrnPull"
+					formmethod="post">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
-					formaction="../Cheque/back" formmethod="post">Back</button>
+					formaction="../Cheque/backDiscrp" formmethod="post">Back</button>
 
 			</div>
 

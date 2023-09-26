@@ -18,6 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.impl.FreelookServiceImpl;
 import com.prodata.Payoutprocess.UploadSP.UplServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 
 @Controller
 @RequestMapping("/Upload")
@@ -151,14 +152,21 @@ public class CentralFileUploadController {
 	}
 	
 	@PostMapping("/uplHdlFile")
-	public String uplhldfile(Model m,@RequestParam("btnVal") String btnVal) {
-		
-		System.out.println(btnVal+"btnVal");
+	public String uplhldfile(Model m,@RequestParam("btnVal") String btnVal,HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+		System.out.println("userName" + userName);
+
 		
 		if(btnVal.contains("btnVal")) {
 			
 			int i;
 			i=uplserviceimpl.uplhld();
+			
+			Jdbctemplate.update("update [payout].[dbo].[holdfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");	
+			Jdbctemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
+
 			
 			if(i==1) {
 				m.addAttribute("validationMessage","HOld File uploaded sucessfully");
@@ -173,14 +181,19 @@ public class CentralFileUploadController {
 	}
 	
 	@PostMapping("/uplcncFile")
-	public String uplcncFile(Model m,@RequestParam("cncVal") String cncVal) {
+	public String uplcncFile(Model m,@RequestParam("cncVal") String cncVal,HttpSession s) {
 		
-		System.out.println(cncVal+"btnVal");
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+		
 		
 		if(cncVal.contains("cncVal")) {
 			
 			int i;
 			i=uplserviceimpl.uplcnc();
+			
+			Jdbctemplate.update("update [payout].[dbo].[cncfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");	
+			Jdbctemplate.update("update [payout].[dbo].[cncfile] set upl_name = '" + userName + "'");
 			
 			if(i==1) {
 				m.addAttribute("validationMessage","CNC File uploaded sucessfully");
@@ -193,5 +206,33 @@ public class CentralFileUploadController {
 		
 		return "header";
 	}
+	
+	@PostMapping("/upltotElectrFile")
+	public String upltotElectrFile(Model m,@RequestParam("eleVal") String eleVal,HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+		
+	
+		if(eleVal.contains("eleVal")) {
+			
+			int i;
+			i=uplserviceimpl.upltotElec();
+			
+			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");	
+			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set upl_name = '" + userName + "'");
+			
+			if(i==1) {
+				m.addAttribute("validationMessage","TOT Electronic File uploaded sucessfully");
+			}
+			else {
+				m.addAttribute("validationMessage","TOT Electronic File not uploaded sucessfully");
+			}
+			
+		} 
+		
+		return "header";
+	}
+	
 
 }
