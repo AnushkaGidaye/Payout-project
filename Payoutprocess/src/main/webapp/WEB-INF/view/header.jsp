@@ -25,9 +25,6 @@
 <script src="${ jqueryuiminjs }"></script>
 <spring:url value="../js/validation.js" var="validationjs" />
 <script src="${ validationjs }"></script>
-<%-- <spring:url value="../js/CentralFile.js" var="centralFile" />
-<script src="${ centralFilejs }"></script> --%>
-<script src="../js/CentralFile.js"></script>
 <style type="text/css">
 #msg {
 	font-style: italic;
@@ -625,7 +622,8 @@
 																<option>Assign By me</option>
 																<option>Hold File</option>
 																<option>Assign to Finops</option>
-																<option>Cheque Tot</option>
+																<option>Cheque TOT</option>
+																<option>TOT Electronic</option>
 															</select>
 															
 															
@@ -642,7 +640,7 @@
 																			value="Upload File"></b></td>
 																</tr>
 															</table>
-														</form>
+															</form>
 														<form action="../Upload/uplHdlFile" method="post">
 														 <button id="holdbtn" name="btnVal" class="upload"  value="btnVal">Upload File</button>
 														 </form>
@@ -650,6 +648,11 @@
 														 <form action="../Upload/uplcncFile" method="post">
 														 <button id="cncbtn" name="cncVal" class="upload"  value="cncVal">Upload File</button>
 														 </form>
+														 
+														  <form action="../Upload/upltotElectrFile" method="post">
+														 <button id="totelcbtn" name="eleVal" class="upload"  value="eleVal">Upload File</button>
+														 </form>
+														
 													</div>
 	
 												</div>

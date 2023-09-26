@@ -123,7 +123,7 @@
 									<tr>
 										<td><b>Old PRN</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											style="width: 10px" name="oldPrnRecon" id="name"
+											 name="oldPrnRecon" id="name"
 											class="readonly" value=""></td>
 									</tr>
 
@@ -196,7 +196,7 @@
 					value="Save and Next">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
-					formaction="../Cheque/back" formmethod="post">Back</button>
+					formaction="../Cheque/backReconsile" formmethod="post">Back</button>
 
 			</div>
 

@@ -9,6 +9,7 @@ $(document).ready(function() {
 
 	$("#holdbtn").hide();
 	$("#cncbtn").hide();
+	$("#totelcbtn").hide();
 	$("#centralChoice").change(function() {
 		
 		var selectedValue = $("#centralChoice").val();
@@ -17,15 +18,24 @@ $(document).ready(function() {
         $("#choose, #upload").hide();
         $("#cncbtn").show();
         $("#holdbtn").hide();
+        $("#totelcbtn").hide();
     } 
     else if (selectedValue == 'Hold File') {
         $("#choose, #upload").hide();
         $("#holdbtn").show();
         $("#cncbtn").hide();
+        $("#totelcbtn").hide();
     } 
+    else if (selectedValue == 'TOT Electronic') {
+        $("#choose, #upload").hide();
+        $("#holdbtn").hide();
+        $("#cncbtn").hide();
+        $("#totelcbtn").show();
+    }
     else {
         $("#choose, #upload").show();
         $("#cncbtn, #holdbtn").hide();
+        $("#totelcbtn").hide();
     }
 	});
 
@@ -147,35 +157,6 @@ $(document).ready(function() {
 				$('#Vaccountnumber').prop('readonly', false);
 			}
 		});
-	//$("#holdbtn").hide();
-	//$("#cncbtn").hide();
-	//$("#centralChoice").change(function() {
-	//if ($("#centralChoice").val() == 'Hold File') {
-	//
-	//
-	//			$("#choose").hide();
-	//			$("#upload").hide();
-	//			$("#cncbtn").hide();
-	//            $("#holdbtn").show();
-	//		}
-	//    else if (($("#centralChoice").val() == 'CNC')) {
-	//	        
-	//	        $("#choose").hide();
-	//			$("#upload").hide();
-	//			$("#holdbtn").hide();
-	//			$("#cncbtn").show();
-	//       
-	//	
-	//}
-	//		else   {
-	//
-	//			$("#choose").show();
-	//			$("#upload").show();
-	//			$("#holdbtn").hide();
-	//		    $("#cncbtn").hide();
-	//
-	//		}
-	//	});
 });
 //-------------------------------------------------------------- Fetch Ifsc Data -------------------------------------------------------------
 
