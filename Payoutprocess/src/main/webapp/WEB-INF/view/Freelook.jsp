@@ -66,6 +66,14 @@
 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs
 						Authentication</span>
 			</a></li>
+			<li><a href="../freelook/NeedToCheck"> <span
+					class="icon"><i class="fa-solid fa-check-circle" style="color: red;"></i></span> <span
+					class="title" id="lef">Need To Check Cases</span>
+			</a></li>
+			<li><a href="../freelook/PartialCheck"> <span
+					class="icon"><i class="fa-solid fa-check-circle"></i></span> <span
+					class="title" id="lef">Partial Check Cases</span>
+			</a></li> 
 			<li><a href="../freelook/FreelookDiscCases"> <span
 					class="icon"><i class="fa-solid fa-window-close "></i></span> <span
 					class="title" id="lef">Discrepancy Cases</span>

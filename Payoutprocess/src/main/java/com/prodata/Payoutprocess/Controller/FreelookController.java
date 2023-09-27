@@ -78,8 +78,7 @@ public class FreelookController {
 	@GetMapping("/excuteQuery")
 	public String excuteQuery() {
 		freelookRepo.exeQuery();
-		
-		return "ChequePage";
+ 		return "ChequePage";
 	}
 
 	

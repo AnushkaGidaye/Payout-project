@@ -99,8 +99,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 		
 //		String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where BANK_ACCOUNT_NO is null and Mapp_Flag='CordysY' ";
 		 
-		 String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where BANK_ACCOUNT_NO is null and Mapp_Flag='DataEntryY' ";
-		
+		 String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where Mapp_Flag='CordysY' and BANK_ACCOUNT_NO is null";
+ 		
 		int count = jdbctemplate.queryForObject(sql, Integer.class);
 		return count;
 	}
