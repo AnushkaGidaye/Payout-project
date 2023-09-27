@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,6 +22,9 @@ public class PayoutContractLevelPrompt implements UploadProcessor {
 
 	@Autowired
 	FreelookUploadService freelookUploadService;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -64,6 +68,8 @@ public class PayoutContractLevelPrompt implements UploadProcessor {
 			}
 
 			freelookUploadService.insertpayoutcontract(paramList, s);
+			
+			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='PayoutContractLevelPrompt'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

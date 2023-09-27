@@ -211,7 +211,7 @@
 											id="accountnumber" onblur="getmaccountno(this)"
 											class="readonly" readonly
 											onkeypress="return IsAlphaNumeric(event)"
-											value="${getData.getAccountnumber() }" name="Accountnumber"
+											value="${getData.getEpmAccNumber() }" name="Accountnumber"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=12><input type="radio"
 											id="yesAcc" name="accNo" value="Yes" style="width: 30px">Yes
@@ -223,7 +223,7 @@
 										<td><b>V Account No </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											id="Vaccountnumber" name="Vaccountnumber" readonly
-											class="readonly" value="${getData.getOnersaccno() }"
+											class="readonly" value=""
 											onkeypress="return IsAlphaNumeric(event)"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=13><input type="radio"
