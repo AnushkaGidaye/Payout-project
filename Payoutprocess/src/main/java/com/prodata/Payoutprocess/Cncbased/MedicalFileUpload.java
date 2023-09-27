@@ -12,6 +12,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -27,6 +28,9 @@ public class MedicalFileUpload implements UploadProcessor{
 	
 	@Autowired
 	FreelookUploadService freelookUploadService;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 	
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -62,6 +66,8 @@ public class MedicalFileUpload implements UploadProcessor{
 			}
 
 			freelookUploadService.insertMedicalFixFile(paramList, s);
+			
+			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Medical File'");
 
 		} catch (Exception e) {
 			e.printStackTrace();
