@@ -141,9 +141,9 @@ public class SCWF5kChequeExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/5k SCWF" + today + ".xlsx")) {
+				"//192.168.6.211//upload/ChequeReprocessingAutomation/5k SCWF" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/5k SCWF" + today
+			String fileName = "//192.168.6.211//upload/ChequeReprocessingAutomation/5k SCWF" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

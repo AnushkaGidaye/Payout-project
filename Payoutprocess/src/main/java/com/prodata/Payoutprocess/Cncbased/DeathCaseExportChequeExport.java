@@ -127,12 +127,12 @@ public class DeathCaseExportChequeExport implements ExportProcessor {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-			     "C:\\Users\\DELL\\Desktop\\Cheque Automation (1)\\Output" + today + ".xlsx")) {
+			     "//192.168.6.211//upload/ChequeReprocessingAutomation/Death File" + today + ".xlsx")) {
 //				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today + ".xlsx")) {
 			workbook.write(outputStream);
 //			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today
 //					+ ".xlsx";
-			String fileName="C:\\\\Users\\\\DELL\\\\Desktop\\\\Cheque Automation (1)\\\\Output" + today
+			String fileName="//192.168.6.211//upload/ChequeReprocessingAutomation/Death File" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

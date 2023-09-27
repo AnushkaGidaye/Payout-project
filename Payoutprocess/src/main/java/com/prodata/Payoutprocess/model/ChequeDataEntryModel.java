@@ -2,7 +2,6 @@ package com.prodata.Payoutprocess.model;
 
 public class ChequeDataEntryModel {
 	String callid,policyno,applicationno,subtype,CustomerFullName,custid,
-	
 	recvddatedateformat,Holdcallid,holdflag,holdDate,holdsubtype,holdowner,
 	location1,holdReason,callsource,sumAssured,stampDuty,ContractSuspence_amount,
 	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode;
