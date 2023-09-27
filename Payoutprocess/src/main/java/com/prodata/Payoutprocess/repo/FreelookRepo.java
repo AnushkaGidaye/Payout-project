@@ -63,7 +63,12 @@ public interface FreelookRepo {
 	String saveDis(DiscrepancyModel discrepancy);
  
 	String updateOneRupee(FreelookModel freelook);
+	
+	int freelookAssignmentResolved(HttpSession s);
 
+	List<DiscrepancyModel> freelookAssignmentResolvedCaseList(HttpSession s);
+
+ 
 	/*
 	 * String insertDiscrCases(String policyno);
 	 */

@@ -67,6 +67,10 @@ public interface FreelookService {
 
 	int freelookOneRupeeCount(HttpSession s);
 
+	int freelookAssignmentResolved(HttpSession s);
+
+
+	List<DiscrepancyModel> freelookAssignmentResolvedCaseList(HttpSession s);
 
 	
 

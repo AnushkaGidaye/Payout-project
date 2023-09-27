@@ -99,8 +99,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 		
 //		String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where BANK_ACCOUNT_NO is null and Mapp_Flag='CordysY' ";
 		 
-		 String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where BANK_ACCOUNT_NO is null and Mapp_Flag='DataEntryY' ";
-		
+		 String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where Mapp_Flag='CordysY' and BANK_ACCOUNT_NO is null";
+ 		
 		int count = jdbctemplate.queryForObject(sql, Integer.class);
 		return count;
 	}
@@ -322,6 +322,7 @@ public class FreelookRepoImpl implements FreelookRepo {
             freelook.setMasterBankAccount(rs.getString("masterBankAccount"));
             freelook.setMasterIFSC(rs.getString("masterIFSC"));
             freelook.setMasterNmCode(rs.getString("masterNmCode"));
+            freelook.setHoldflag(rs.getString("holdflag"));
      
 //			freelook.setIfsc(rs.getString("ifsc"));
 //			freelook.setAccountNumber(rs.getString("BANK_ACCOUNT_NO"));
@@ -382,9 +383,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public String updateOneRupee(FreelookModel freelook) {
 
-		String sql ="update [payout].[dbo].[tbl_freelook] set OneRupeeFlag='Y',[customer fullname]=?,BANK_ACCOUNT_NO=?,IFSC_CODE=?,BankName=?,paymentMode=?,nmcode=?,Vaccount=? where policyno=?";
-		  jdbctemplate.update(sql,freelook.getCustomerFullName(),freelook.getAccountNumber(),freelook.getIfsc(),freelook.getBankname(),freelook.getPaymentMode(),freelook.getNmcode(),freelook.getVaccount(), freelook.getPolicyno());
-
+		String sql ="update [payout].[dbo].[tbl_freelook] set OneRupeeFlag='Y',[customer fullname]=?,BANK_ACCOUNT_NO=?,IFSC_CODE=?,BankName=?,paymentMode=?,nmcode=? where policyno=?";
+		  jdbctemplate.update(sql,freelook.getCustomerFullName(),freelook.getAccountNumber(),freelook.getIfsc(),freelook.getBankname(),freelook.getPaymentMode(),freelook.getNmcode(), freelook.getPolicyno());
 		return sql;
 	}
 
@@ -591,6 +591,18 @@ public class FreelookRepoImpl implements FreelookRepo {
 		}
 		return true;
 
+	}
+
+	@Override
+	public int freelookAssignmentResolved(HttpSession s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public List<DiscrepancyModel> freelookAssignmentResolvedCaseList(HttpSession s) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	

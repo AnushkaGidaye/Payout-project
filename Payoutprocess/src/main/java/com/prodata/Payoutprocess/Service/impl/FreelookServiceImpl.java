@@ -130,7 +130,15 @@ public class FreelookServiceImpl  implements FreelookService {
 		// TODO Auto-generated method stub
 		return freelookRepo.freelookOneRupeeCount(s);
 	}
+	@Override
+	public List<DiscrepancyModel> freelookAssignmentResolvedCaseList(HttpSession s) {
+		return freelookRepo.freelookAssignmentResolvedCaseList(s);
+	}
 
+	@Override
+	public int freelookAssignmentResolved(HttpSession s) {
+		return freelookRepo.freelookAssignmentResolved(s);	
+	}
 	
 	
 	

@@ -17,7 +17,39 @@
     });
 });*/
 
+ 
+    	 
+
 $(document).ready(function () {
+	
+	
+	 $("#newadddiscr").hide();
+
+					$("#reverse").click(function() {
+						// $("#othercheckbox").show();
+						if ($("input[name='checkName']").is(":checked")) {
+							$("#newadddiscr").show();
+							$("#adddiscr").hide();
+							$("#Reason").hide();
+						} else {
+							$("#newadddiscr").hide();
+						}
+
+					});
+	 
+	 
+	 
+	 $("#Reason").hide();
+	   $("#Namechecked").click(function() {
+ 						if ($("input[name='checkName']").is(":checked")) {
+							$("#Reason").show();
+							$("#newadddiscr").hide();
+						} else {
+							$("#Reason").hide();
+						}
+
+    });
+    
     $('#selectchoice').change(function () {
         if ($(this).val() == "yes") {
             $('#reasonsdis').fadeIn('slow');
@@ -30,6 +62,26 @@ $(document).ready(function () {
             $('#remarks').val('Discrepancy');
         } else if ($(this).val() == "no") {
             $('#remarks').val('Process');
+        }
+    });
+    
+     $('#paymentMode').change(function () {
+         if ($(this).val() == "Cheque") {
+			  $("#mAccountNumber").attr("readonly", true).val("");
+			  $("#vPolicyNo").attr("readonly", true).val("");
+			  $("#clientType").attr("readonly", true).val("");
+			  $("#vAccountNumber").attr("readonly", true).val("");
+			  $("#mifscCode").attr("readonly", true).val("");
+			  $("#instructions").attr("readonly", true).val("");
+
+         } else if ($(this).val() != "Cheque") {
+             $("#mAccountNumber").attr("readonly", false);
+             $("#vPolicyNo").attr("readonly", false);
+             $("#clientType").attr("readonly", false);
+             $("#vAccountNumber").attr("readonly", false);
+             $("#mifscCode").attr("readonly", false);
+             $("#instructions").attr("readonly", false);
+             
         }
     });
     
@@ -68,6 +120,7 @@ $(document).ready(function() {
     });
     
 });
+
 /* $(document).ready(function() {
     $("#vAccountNumber, #mAccount").on('input', function() {
         let acc = $("#vAccountNumber").val();
@@ -227,6 +280,18 @@ function myFunctioncnc() {
     cnc.style.display = "none";
   }
 }
+
+
+function myFunctionOne() {
+  var cnc = document.getElementById("showOneRupee");
+  
+  if (cnc.style.display === "none") {
+    cnc.style.display = "block";
+  } else {
+    cnc.style.display = "none";
+  }
+}
+
 
 
 function myFunctionmed() {
