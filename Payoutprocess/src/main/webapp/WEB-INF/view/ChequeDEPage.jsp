@@ -670,21 +670,21 @@
 												<table class="table righttable">
 													<tr>
 														<td>Cheque Copy :<span class="starmark"></span></td>
-														<td><input type="radio" id="Cheque" name="Cheque"
+														<td><input type="radio" id="Cheque" name="chequeCopy"
 															value="Yes">Yes <br> <input type="radio"
 															id="Cheque" name="chequeCopy" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 													<tr>
 														<td>Passbook :<span class="starmark"></span></td>
-														<td><input type="radio" id="Passbook" name="Passbook"
+														<td><input type="radio" id="Passbook" name="passbook"
 															value="Yes">Yes <br> <input type="radio"
 															id="Passbook" name="passbook" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 													<tr>
 														<td>Bank Statement :<span class="starmark"></span></td>
-														<td><input type="radio" id="Bank" name="Bank"
+														<td><input type="radio" id="Bank" name="bankStatement"
 															value="Yes">Yes <br> <input type="radio"
 															id="Bank" name="bankStatement" value="Yes Discripant">Yes
 															Discripant</td>
@@ -756,9 +756,12 @@
 							<input type="submit" name="submit" value="Save and Next"
 								class="save" id="sav1">
 							<button type="reset">Reset</button>
-							<button type="button">
-								<a href="/mainapp/${controller}/show">Back</a>
-							</button>
+<!-- 							<button type="button"> -->
+<%-- 								<a href="/mainapp/${controller}/show">Back</a> --%>
+<!-- 							</button> -->
+      <button type="submit" class="back backdata" id="back" name="back"
+					formaction="../Cheque/backDE" formmethod="post">Back</button>
+
 						</div>
 
 					</form>

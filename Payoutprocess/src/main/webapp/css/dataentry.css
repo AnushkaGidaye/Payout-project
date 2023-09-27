@@ -168,6 +168,11 @@ input[type=text] {
 	margin-top: 3px;
 }
 
+ input[type="radio"] {
+        width: 10px; /* Adjust the width as needed */
+        height: 10px; /* Adjust the height as needed */
+    }
+
 select {
 	margin-bottom: 100px;
 }
