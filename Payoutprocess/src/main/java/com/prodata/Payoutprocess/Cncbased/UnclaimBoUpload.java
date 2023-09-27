@@ -17,7 +17,7 @@ import com.prodata.Payoutprocess.Service.BoUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 //cheque
 @Service
-public class Unclaim_BoUpload implements UploadProcessor {
+public class UnclaimBoUpload implements UploadProcessor {
 
 	@Autowired
 	BoUploadService Bouplservice;

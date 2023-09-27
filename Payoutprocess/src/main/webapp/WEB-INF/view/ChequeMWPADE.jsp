@@ -51,6 +51,7 @@
 				id="searchpolicyNo">
 			<button type="submit" class="search searchData" name="search"
 				id="search">Search</button>
+							
 			<%-- 				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button> --%>
 		</div>
 
@@ -210,7 +211,9 @@
 					value="Save and Next"  formaction="../Cheque/saveMwpaPull" formmethod="post">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
-					formaction="../Cheque/back" formmethod="post">Back</button>
+					formaction="../Cheque/backMwpa" formmethod="post">Back</button>
+					
+			
 
 			</div>
 

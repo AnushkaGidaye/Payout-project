@@ -29,7 +29,7 @@ import com.prodata.Payoutprocess.model.UserModel;
 
 @Controller
 @RequestMapping("/tofprocess")
-public class TOF_controller {
+public class TOFcontroller {
 
 	@Autowired
 	TOF_services tofservices;

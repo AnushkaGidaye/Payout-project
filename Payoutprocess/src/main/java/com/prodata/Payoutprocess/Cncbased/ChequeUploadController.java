@@ -22,7 +22,7 @@ import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
 @Controller
 @RequestMapping("/UploadChequeFile")
-public class ChequeUpload_Controller {
+public class ChequeUploadController {
 
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
@@ -61,7 +61,7 @@ public class ChequeUpload_Controller {
 
 		if ("Contract Bo".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(ChequePayoutContract_BoUpload.class);
+			fileProcessor = context.getBean(ChequePayoutContractBoUpload.class);
 //
 //		} else if ("Cheque Tot".equalsIgnoreCase(dropdownfiles.trim())) {
 //
@@ -70,7 +70,7 @@ public class ChequeUpload_Controller {
 		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {
 
 			
-			fileProcessor = context.getBean(PrnRequire_Upload.class);
+			fileProcessor = context.getBean(PrnRequireUpload.class);
 
 		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) {
 
@@ -78,7 +78,7 @@ public class ChequeUpload_Controller {
 
 		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) {
 
-			fileProcessor = context.getBean(SCWF_Upload.class);
+			fileProcessor = context.getBean(SCWFUpload.class);
 
 		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) {
 

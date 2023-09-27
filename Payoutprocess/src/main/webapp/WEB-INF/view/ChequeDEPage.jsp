@@ -122,7 +122,7 @@
 
 														<tr>
 															<td>Policy No :</td>
-															<td><input type="text" name="policyno"
+															<td><input type="text" name="policyNo"
 																id="rpolicyno" onDrag="return false"
 																onDrop="return false" readonly tabindex=-1
 																value="${policylist.getPolicyno()}"></td>
@@ -376,7 +376,7 @@
 													 <tr>
         <td>NRE/NRO Indication :</td>
         <td>
-            <select name="nrenroind" id="nrenroind">
+            <select name="nreNroIndication" id="nrenroind">
                 <option value="select">---Select---</option>
                 <option value="NRE">NRE</option>
                 <option value="NRO">NRO</option>
@@ -398,9 +398,9 @@
 													<input type="hidden" value="${policylist.getMasterBankAccount()}" >
 													
 														<td>M-account No. :<span class="starmark"></span></td>
-														<td><input type="hidden" id="mAccount" value="${policylist.getMasterBankAccount()}" ><input type="text" id="mAccountNumber"
-														value="${policylist.getMasterBankAccount()}"
- 															name="accountNumber" onCopy="return false"
+														<td><input type="text" id="mAccountNumber"
+														value=""
+ 															name="accountNo" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false" autocomplete="off">
 															
@@ -412,10 +412,10 @@
 														<td>V-Account No. :<span class="starmark"></span></td>
 														<td><input type="text" id="vAccountNumber"
 															name="Vaccount"
-															onkeypress="return IsAlphaNumeric(event)" value="${policylist.getMasterBankAccount()}"
+															onkeypress="return IsAlphaNumeric(event)" value=""
 															 oninput="validatePassword()" onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"
-															autocomplete="off"><input type="hidden" id="vAccount" value="${policylist.getMasterBankAccount()}" >
+															autocomplete="off"><input type="hidden" id="vAccount" value="" >
 															</td>
 													</tr>
 													
@@ -431,7 +431,7 @@
 													
 													
 														<td>M-IFSC code :<span class="starmark"></span></td>
-														<td><input type="text" name="ifsc" value="${policylist.getMasterIFSC()}"
+														<td><input type="text" name="ifscCode" value="${policylist.getMasterIFSC()}"
 															id="mifscCode" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
 															onDrop="return false" autocomplete="off"><input type="hidden" id="mifsc"  value="${policylist.getMasterIFSC()}" >
@@ -537,7 +537,7 @@
 													<tr>
 														<td>Cust Name :</td>
 														<td><input type="text" 
-															name="custName" readonly tabindex=-1 value=" "
+															name="custFullName"  tabindex=-1 value=""
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -573,7 +573,7 @@
 													</tr>
 													<tr>
 														<td>M-NM Code :</td>
-														<td><input type="text" name="nmcode" id="mnmCode"
+														<td><input type="text" name="nMCode" id="mnmCode"
 															value=" " readonly tabindex=-1 value="${policylist.getMasterNmCode()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
@@ -610,7 +610,7 @@
 														<td width="18%">Discrepancy Raised Ind <span
 															style="color: red;">*</span> :
 														</td>
-														<td><select id="selectchoice">
+														<td><select id="selectchoice" name="discrepancyRaised">
 
 																<option value="yes" id="Discrepancy">Yes</option>
 																<option value="no" selected>No</option>
@@ -670,23 +670,23 @@
 												<table class="table righttable">
 													<tr>
 														<td>Cheque Copy :<span class="starmark"></span></td>
-														<td><input type="radio" id="Cheque" name="Cheque"
+														<td><input type="radio" id="Cheque" name="chequeCopy"
 															value="Yes">Yes <br> <input type="radio"
-															id="Cheque" name="Cheque" value="Yes Discripant">Yes
+															id="Cheque" name="chequeCopy" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 													<tr>
 														<td>Passbook :<span class="starmark"></span></td>
-														<td><input type="radio" id="Passbook" name="Passbook"
+														<td><input type="radio" id="Passbook" name="passbook"
 															value="Yes">Yes <br> <input type="radio"
-															id="Passbook" name="Passbook" value="Yes Discripant">Yes
+															id="Passbook" name="passbook" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 													<tr>
 														<td>Bank Statement :<span class="starmark"></span></td>
-														<td><input type="radio" id="Bank" name="Bank"
+														<td><input type="radio" id="Bank" name="bankStatement"
 															value="Yes">Yes <br> <input type="radio"
-															id="Bank" name="Bank" value="Yes Discripant">Yes
+															id="Bank" name="bankStatement" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 												</table>
@@ -756,9 +756,12 @@
 							<input type="submit" name="submit" value="Save and Next"
 								class="save" id="sav1">
 							<button type="reset">Reset</button>
-							<button type="button">
-								<a href="/mainapp/${controller}/show">Back</a>
-							</button>
+<!-- 							<button type="button"> -->
+<%-- 								<a href="/mainapp/${controller}/show">Back</a> --%>
+<!-- 							</button> -->
+      <button type="submit" class="back backdata" id="back" name="back"
+					formaction="../Cheque/backDE" formmethod="post">Back</button>
+
 						</div>
 
 					</form>

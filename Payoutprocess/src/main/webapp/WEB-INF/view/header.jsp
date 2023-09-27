@@ -622,28 +622,39 @@
 																<option>Assign By me</option>
 																<option>Hold File</option>
 																<option>Assign to Finops</option>
-																<option>Cheque Tot</option>
+																<option>Cheque TOT</option>
+																<option>TOT Electronic</option>
 															</select>
 															
 															
 															 
 															<table>
 																<tr>
-<!-- 																	<td><b><input type="file" name="file" -->
-<!-- 																			class="file" /></b></td> -->
+																	<td><b><input type="file" name="file" 
+ 																			class="file" id="choose"/></b></td>
                                                                       
-                                                                     <td><b><input type="submit"  name="file" 
-        																class="file" /></b></td> 
+                                                                     <td><b><!-- <input type="submit"  name="file" 
+        																class="file" /> --></b></td> 
 																	<td class="mytest"><b> <input type="submit"
 																			id="upload" class="upload" formmethod="post"
 																			value="Upload File"></b></td>
 																</tr>
 															</table>
-														</form>
+															</form>
 														<form action="../Upload/uplHdlFile" method="post">
-														 <button name="btnVal" value="btnVal">UpldHold button</button>
+														 <button id="holdbtn" name="btnVal" class="upload"  value="btnVal">Upload File</button>
 														 </form>
+														 
+														 <form action="../Upload/uplcncFile" method="post">
+														 <button id="cncbtn" name="cncVal" class="upload"  value="cncVal">Upload File</button>
+														 </form>
+														 
+														  <form action="../Upload/upltotElectrFile" method="post">
+														 <button id="totelcbtn" name="eleVal" class="upload"  value="eleVal">Upload File</button>
+														 </form>
+														
 													</div>
+	
 												</div>
 
 
@@ -770,5 +781,8 @@
 	</div>
 
 	<section class="my-5"></section>
+	
+
+	
 </body>
 </html>

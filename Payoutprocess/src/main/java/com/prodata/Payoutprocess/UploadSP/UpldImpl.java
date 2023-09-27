@@ -37,5 +37,39 @@ public class UpldImpl implements UploadRepo {
 
 	}
 
+	@Override
+	public boolean uplcncFile(String string) {
+		try(Connection con = datasource.getConnection()) {
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplCNCFile](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+
+			con.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+	}
+
+	@Override
+	public boolean upltotElecFile(String string) {
+		try(Connection con = datasource.getConnection()) {
+			CallableStatement cs = con.prepareCall("{ call [dbo].[SP_TOTElectronic](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+
+			con.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+	}
+
 	
 }

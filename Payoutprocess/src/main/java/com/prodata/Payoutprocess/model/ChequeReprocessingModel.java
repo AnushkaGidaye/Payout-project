@@ -11,7 +11,8 @@ public class ChequeReprocessingModel {
 			ifscCode, nMCode, mode, clientNo, amount, repatalert, OneRsCreditRemarks, OneRsCheckingName, indicator,
 			holdReason, holdCallid, department, callDescHold, custid, amt1, amt2, amt3, amt4, amt5, trnNo1, trnNo2,
 			trnNo3, trnNo4, trnNo5, oldPrnRecon, remarksBy, remarkDate, MWPAName, clntnumMWPA, masterBankAccount,
-			masterIFSC, masterNmCode, sparcPrn, bankName, paymentMode, vaccount,dERemark,discrepancyTag;
+			masterIFSC, masterNmCode, sparcPrn, bankName, paymentMode, vaccount, dERemark, discrepancyTag, branchname,
+			nreNroIndication, discrepancyRaised, chequeCopy, passbook, bankStatement;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -101,36 +102,69 @@ public class ChequeReprocessingModel {
 		this.oldPrnRecon = oldPrnRecon;
 	}
 
-	
-	
-	
+	public String getChequeCopy() {
+		return chequeCopy;
+	}
+
+	public void setChequeCopy(String chequeCopy) {
+		this.chequeCopy = chequeCopy;
+	}
+
+	public String getPassbook() {
+		return passbook;
+	}
+
+	public void setPassbook(String passbook) {
+		this.passbook = passbook;
+	}
+
+	public String getBankStatement() {
+		return bankStatement;
+	}
+
+	public void setBankStatement(String bankStatement) {
+		this.bankStatement = bankStatement;
+	}
+
+	public String getDiscrepancyRaised() {
+		return discrepancyRaised;
+	}
+
+	public void setDiscrepancyRaised(String discrepancyRaised) {
+		this.discrepancyRaised = discrepancyRaised;
+	}
+
+	public String getNreNroIndication() {
+		return nreNroIndication;
+	}
+
+	public void setNreNroIndication(String nreNroIndication) {
+		this.nreNroIndication = nreNroIndication;
+	}
+
+	public String getBranchname() {
+		return branchname;
+	}
+
+	public void setBranchname(String branchname) {
+		this.branchname = branchname;
+	}
+
 	public String getDiscrepancyTag() {
 		return discrepancyTag;
 	}
-
-
-
 
 	public void setDiscrepancyTag(String discrepancyTag) {
 		this.discrepancyTag = discrepancyTag;
 	}
 
-
-
-
 	public String getdERemark() {
 		return dERemark;
 	}
 
-
-
-
 	public void setdERemark(String dERemark) {
 		this.dERemark = dERemark;
 	}
-
-
-
 
 	public String getBankName() {
 		return bankName;
@@ -796,9 +830,6 @@ public class ChequeReprocessingModel {
 		this.masterNmCode = masterNmCode;
 	}
 
-	
-
-
 	@Override
 	public String toString() {
 		return "ChequeReprocessingModel [callId=" + callId + ", policyNo=" + policyNo + ", callSource=" + callSource
@@ -826,11 +857,10 @@ public class ChequeReprocessingModel {
 				+ ", MWPAName=" + MWPAName + ", clntnumMWPA=" + clntnumMWPA + ", masterBankAccount=" + masterBankAccount
 				+ ", masterIFSC=" + masterIFSC + ", masterNmCode=" + masterNmCode + ", sparcPrn=" + sparcPrn
 				+ ", bankName=" + bankName + ", paymentMode=" + paymentMode + ", vaccount=" + vaccount + ", dERemark="
-				+ dERemark + "]";
+				+ dERemark + ", discrepancyTag=" + discrepancyTag + ", branchname=" + branchname + ", nreNroIndication="
+				+ nreNroIndication + ", discrepancyRaised=" + discrepancyRaised + ", chequeCopy=" + chequeCopy
+				+ ", passbook=" + passbook + ", bankStatement=" + bankStatement + "]";
 	}
-
-
-
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -881,10 +911,6 @@ public class ChequeReprocessingModel {
 	}
 
 
-
-
-
-
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
 			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
@@ -900,7 +926,8 @@ public class ChequeReprocessingModel {
 			String trnNo2, String trnNo3, String trnNo4, String trnNo5, String oldPrnRecon, String remarksBy,
 			String remarkDate, String mWPAName, String clntnumMWPA, String masterBankAccount, String masterIFSC,
 			String masterNmCode, String sparcPrn, String bankName, String paymentMode, String vaccount, String dERemark,
-			String discrepancyTag) {
+			String discrepancyTag, String branchname, String nreNroIndication, String discrepancyRaised,
+			String chequeCopy, String passbook, String bankStatement) {
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -987,10 +1014,13 @@ public class ChequeReprocessingModel {
 		this.vaccount = vaccount;
 		this.dERemark = dERemark;
 		this.discrepancyTag = discrepancyTag;
+		this.branchname = branchname;
+		this.nreNroIndication = nreNroIndication;
+		this.discrepancyRaised = discrepancyRaised;
+		this.chequeCopy = chequeCopy;
+		this.passbook = passbook;
+		this.bankStatement = bankStatement;
 	}
-
-
-
 
 	public ChequeReprocessingModel(String policyNo, String clientNumber, String custFullName, String dateDeath) {
 		super();

@@ -26,7 +26,7 @@ import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
 @Controller
 @RequestMapping("/Cheque")
-public class Cheque_Controller {
+public class ChequeController {
 
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
@@ -52,6 +52,12 @@ public class Cheque_Controller {
 		return "ChequePage";
 
 	}
+	
+	@GetMapping("/todolistcheque")
+	public String todolistcheque(Model m) {
+		
+		return "TodoListCheque";
+	}
 
 	@GetMapping("/excuteQuery")
 	public String excuteQuery() {
@@ -74,6 +80,39 @@ public class Cheque_Controller {
 
 	}
 
+	
+	@PostMapping("/backMwpa")
+	public String backMwpa() {
+		
+		return "redirect:/Cheque/chequeMWPAPull";
+	}
+	
+	
+	@PostMapping("/backReconsile")
+	public String backReconsile() {
+		
+		return "redirect:/Cheque/ChequeReconcile";
+	}
+	
+	@PostMapping("/backprn")
+	public String backprn() {
+		
+		return "redirect:/Cheque/chequePrnPull";
+	}
+	
+	@PostMapping("/backDiscrp")
+	public String backDiscrp() {
+		
+		return "redirect:/Cheque/ChequeDiscrp";
+	}
+	
+
+	@PostMapping("/backDE")
+	public String backDE() {
+		
+		return "redirect:/Cheque/ChequeCases";
+	}
+	
 	@GetMapping("/ChequeCases")
 	public String Cheque(Model m, HttpSession s, UserModel user) {
 
@@ -237,7 +276,7 @@ public class Cheque_Controller {
 	}
 
 	@GetMapping("/prnDE")
- public String prnDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+    public String prnDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
@@ -254,7 +293,13 @@ public class Cheque_Controller {
 	@GetMapping("/discrpancyDE")
 	public String discrpancyDE(@RequestParam("policyNo") String policyNo,@RequestParam("Callid") String callID,Model m,
 			HttpSession s) {
-		
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeReprocessingModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s, callID);
+
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("discrplist", discrplist);
 				return "ChequeDiscrpDE";
 		
 	}
@@ -288,17 +333,17 @@ public class Cheque_Controller {
 
 	@PostMapping("/save")
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute ChequeReprocessingModel cheque,
-			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
+			@RequestParam("policyNo") String policyNo, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 
 		if (discrepancy.getDiscrepancyTag() == null) {
 			String updateOneRupee = chequeRepo.updateOneRupee(cheque);
-			return "redirect:/Cheque/TodoListCheque?policyno=" + policyno + "&callid=" + callID;
+			return "redirect:/Cheque/ChequeCases?policyno=" + policyNo + "&callid=" + callID;
 		}
 		else {
 //			String insertdiscr=chequeRepo.saveDis(discrepancy);
 			String insertdiscr=chequeRepo.saveDis(cheque);
-			return "redirect:/Cheque/TodoListCheque";
+			return "redirect:/Cheque/ChequeCases";
 
 		}
 			

@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -22,6 +23,9 @@ public class BulkAssignmentClosureformatUpload implements UploadProcessor {
 	
 	@Autowired
 	FreelookUploadService freelookUploadService;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	
 	@Override
@@ -57,6 +61,8 @@ public class BulkAssignmentClosureformatUpload implements UploadProcessor {
 			}
 
 			freelookUploadService.insertBulkAssignmentClosure(paramList, s);
+			
+			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='BulkAssignmentClosureformat'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

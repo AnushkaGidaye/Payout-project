@@ -19,7 +19,7 @@ import com.prodata.Payoutprocess.Service.Cncbasedupl_service;
 import com.prodata.Payoutprocess.Service.FileProcessor;
 
 @Service
-public class CNCFile_Upload implements FileProcessor {
+public class CNCFileUpload implements FileProcessor {
 
 	@Autowired
 	Cncbasedupl_service cncbaseduplservice;

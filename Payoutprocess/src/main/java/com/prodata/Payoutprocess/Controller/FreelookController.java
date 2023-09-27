@@ -53,9 +53,12 @@ public class FreelookController {
 	}
 
 
+  
 
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
+		
+		
 
 		jdbctemplate.batchUpdate("update [payout].[dbo].[freelook_FileName] set flag='Y'");
 		List<String> uploadList = freelookRepo.fetchFileName();

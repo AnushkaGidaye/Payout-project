@@ -17,7 +17,7 @@ import com.prodata.Payoutprocess.Service.BoUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
-public class SCWF_Upload implements UploadProcessor {
+public class SCWFUpload implements UploadProcessor {
 
 	@Autowired
 	BoUploadService Bouplservice;

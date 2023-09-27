@@ -18,7 +18,7 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Controller
 @RequestMapping("/Upload")
-public class BoUpload_Controller {
+public class BoUploadController {
 
 	@Autowired
 	ApplicationContext context;
@@ -37,19 +37,19 @@ public class BoUpload_Controller {
 
 		if ("Payout Contrat level".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(PayoutContract_BoUpload.class);
+			fileProcessor = context.getBean(PayoutContractBoUpload.class);
 
 		} else if ("Prn require".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(PrnRequire_Upload.class);
+			fileProcessor = context.getBean(PrnRequireUpload.class);
 
 		} else if ("SCWF".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(SCWF_Upload.class);
+			fileProcessor = context.getBean(SCWFUpload.class);
 
 		} else if ("Unclaim BO Screen".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(Unclaim_BoUpload.class);
+			fileProcessor = context.getBean(UnclaimBoUpload.class);
 
 		} else {
 

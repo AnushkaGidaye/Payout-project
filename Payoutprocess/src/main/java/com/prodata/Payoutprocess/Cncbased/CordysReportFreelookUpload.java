@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,6 +22,9 @@ public class CordysReportFreelookUpload implements UploadProcessor {
 
 	@Autowired
 	FreelookUploadService freelookUploadService;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -87,6 +91,8 @@ public class CordysReportFreelookUpload implements UploadProcessor {
 			}
 
 			freelookUploadService.insertcordysreport(paramList, s);
+			
+			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Cordys Case Status Report'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

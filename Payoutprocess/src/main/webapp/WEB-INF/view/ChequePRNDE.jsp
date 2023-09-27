@@ -47,7 +47,7 @@
 		<%-- 		<c:if test="${getData != null}"> --%>
 
 		<div align="center" style="margin: 12px;">
-			<b>Policy No : </b><input type="text" name="searchpolicyNo"
+			<b>Policy No : </b><input type="text" name="searchpolicyNo" 
 				id="searchpolicyNo">
 			<button type="submit" class="search searchData" name="search"
 				id="search">Search</button>
@@ -184,7 +184,7 @@
 					value="Save and Next" formaction="../Cheque/savePrnPull" formmethod="post">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
-					formaction="../Cheque/back" formmethod="post">Back</button>
+					formaction="../Cheque/backprn" formmethod="post">Back</button>
 
 			</div>
 

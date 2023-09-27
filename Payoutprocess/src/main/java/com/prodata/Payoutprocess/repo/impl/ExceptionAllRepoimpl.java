@@ -15,6 +15,8 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.Cncbasedupl_repo;
 import com.prodata.Payoutprocess.repo.ExceptionAssigneeAllFileRepo;
 
 @Service
@@ -22,6 +24,9 @@ public class ExceptionAllRepoimpl implements ExceptionAssigneeAllFileRepo {
 
 	@Autowired
 	JdbcTemplate Jdbctemplate;
+	
+	@Autowired
+	Cncbasedupl_repo uplfilerepo;
 
 	@Autowired
 	NamedParameterJdbcTemplate namedParameterJdbcTemplate;
@@ -44,13 +49,18 @@ public class ExceptionAllRepoimpl implements ExceptionAssigneeAllFileRepo {
 	}
 
 	@Override
-	public String upl_totChequeFile(List<MapSqlParameterSource> paraList, HttpSession s) {
+	public String upl_totChequeFile(List<MapSqlParameterSource> paramList, HttpSession s) {
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
+	
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
-		String sql = "INSERT INTO [payout].[dbo].[tbl_totcheque]([Date], [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount], [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason], [NatureOfRefund], [PAYDATE], [AuthDate], [LANno], [AgentID], [PrintingDate], [ChequeNo], [WastageChequeNo], [DispatchDate], [Branchname], [BranchCode], [FinalDecision], [FinalDestination], [Courier], [REF], [PickupDate], [AirwayBillNumber], [Status], [StandardRemarks]) VALUES (:date, :customerName, :prnNo, :contractNo, :productCode, :paymentAmount, :netAmt, :tdsAmount, :clientNo, :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo, :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate, :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref, :pickupDate, :airwayBillNumber, :status, :standardRemarks)";
+
+		String sql = "INSERT INTO [payout].[dbo].[tbl_totcheque]([Date], [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount], [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason], [NatureOfRefund], [PAYDATE], [AuthDate], [LANno], [AgentID], [PrintingDate], [ChequeNo], [WastageChequeNo], [DispatchDate], [Branchname], [BranchCode], [FinalDecision], [FinalDestination], [Courier], [REF], [PickupDate], [AirwayBillNumber], [Status], [StandardRemarks],upl_date,upl_name) VALUES (:date, :customerName, :prnNo, :contractNo, :productCode, :paymentAmount, :netAmt, :tdsAmount, :clientNo, :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo, :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate, :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref, :pickupDate, :airwayBillNumber, :status, :standardRemarks,'"
+				+ today + "',('" + username + "'))";
 		// String sql="INSERT INTO [payout].[dbo].[tbl_totcheque] ([Date],
 		// [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount],
 		// [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason],
@@ -62,11 +72,11 @@ public class ExceptionAllRepoimpl implements ExceptionAssigneeAllFileRepo {
 		// CAST(:netAmt AS numeric), CAST(:tdsAmount AS numeric), :clientNo,
 		// :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo,
 		// :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate,
-		// :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref,
-		// :pickupDate, :airwayBillNumber, :status, :standardRemarks)";
+//		 :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref,
+//		 :pickupDate, :airwayBillNumber, :status, :standardRemarks)";
 
 		int[] rowAff = namedParameterJdbcTemplate.batchUpdate(sql,
-				paraList.toArray(new SqlParameterSource[paraList.size()]));
+				paramList.toArray(new SqlParameterSource[paramList.size()]));
 		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set Date=null where Date='';");
 		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set CustomerName=null where CustomerName='';");
 		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PRNNo=null where PRNNo='';");
@@ -92,6 +102,7 @@ public class ExceptionAllRepoimpl implements ExceptionAssigneeAllFileRepo {
 				.update("update [payout].[dbo].[tbl_totcheque]  set StandardRemarks=null where StandardRemarks='';");
 
 		return rowAff.toString();
+
 
 	}
 
