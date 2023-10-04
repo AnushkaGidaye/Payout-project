@@ -207,8 +207,8 @@
 
 									<tr>
 										<td><b>Account No </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											id="accountnumber" onblur="getmaccountno(this)"
+										<td style="padding-left: 10px;"><input type="password"
+											id="epmAccNumber1" onblur="getmaccountno(this)"
 											class="readonly" readonly
 											onkeypress="return IsAlphaNumeric(event)"
 											value="${getData.getEpmAccNumber() }" name="Accountnumber"
@@ -222,8 +222,7 @@
 									<tr>
 										<td><b>V Account No </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="Vaccountnumber" name="Vaccountnumber" readonly
-											class="readonly" value=""
+											id="Vaccountnumber" name="Vaccountnumber" value="${getData.getVaccountnumber() }"
 											onkeypress="return IsAlphaNumeric(event)"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=13><input type="radio"

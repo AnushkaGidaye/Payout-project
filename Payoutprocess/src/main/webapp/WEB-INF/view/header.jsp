@@ -131,6 +131,13 @@
 														data-bs-auto-close="outside">SRU</a>
 
 												</div>
+												
+												<div class="col-sm-3 col-md-3">
+
+													<a class="custom" href="../LoanProcess/LoanPage"
+														data-bs-auto-close="outside">Loan</a>
+
+												</div>
 
 
 
