@@ -214,8 +214,10 @@ $(document).ready(function() {
 								$("#epmRecevDate").val(data.epmRecevDate);
 								$("#epmCallDesc").val(data.epmCallDesc);
 								$("#epmAccNumber").val(data.epmAccNumber);
+								$("#epmAccNumber1").val(data.epmAccNumber);
+
 								$("#accountnumber").val(data.accountnumber);
-								$("#Vaccountnumber").val(data.accountnumber);
+								$("#Vaccountnumber").val(data.vaccountnumber);
 								$("#ifsccode").val(data.ifsccode);
 								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
