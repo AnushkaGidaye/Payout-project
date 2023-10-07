@@ -385,7 +385,7 @@
     </tr>
 													<tr>
 														<td>Payment Mode :</td>
-														<td><select name="paymentMode" id="paymentMode">
+														<td><select name="mode" id="paymentMode">
 																<option value="select">---Select---</option>
 																<option value="NEFT" id="neft">NEFT</option>
 																<option value="Direct Credit" id="directcredit">Direct Credit</option>
@@ -430,11 +430,11 @@
 													<tr>
 													
 													
-														<td>M-IFSC code :<span class="starmark"></span></td>
-														<td><input type="text" name="ifscCode" value="${policylist.getMasterIFSC()}"
-															id="mifscCode" value="" onblur="getIfscDetails(this)"
-															onkeypress="getIfscDetails(this)" onDrag="return false"
-															onDrop="return false" autocomplete="off"><input type="hidden" id="mifsc"  value="${policylist.getMasterIFSC()}" >
+														<td>M-IFSC code :</td>
+														<td><input type="text" name="ifscCode" value=""
+															id="mifscCode"  onkeypress="fn1()" onDrag="return false"
+															onDrop="return false" autocomplete="off">
+<!-- 															<input type="hidden" id="mifsc"  value="" > -->
 														   </td>
 													</tr>
 
@@ -460,9 +460,9 @@
 													<tr>
 														<td>Assignee Id :</td>
 														<td><input type="text" name="assigneeId"
-															id="assigneeId" onblur="getAssigneeId(this)"
+															id="assigneeId" 
 															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false" value=" "
+															onDrop="return false" onPaste="return false" value="${policylist.getAssigneeId() }"
 															readonly>
 														</td>
 													
@@ -527,9 +527,9 @@
 													<!-- &nbsp;&nbsp;  -->
 													<tr>
 														<td>Assignee Name :</td>
-														<td><input type="text" name="assigneename"
+														<td><input type="text" name="assigneeName" id="assigneeName"
 															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false" value=""
+															onDrop="return false" onPaste="return false" value="${policylist.getAssigneeName() }"
 															readonly></td>
 													</tr>
 
@@ -537,14 +537,14 @@
 													<tr>
 														<td>Cust Name :</td>
 														<td><input type="text" 
-															name="custFullName"  tabindex=-1 value=""
-															onCopy="return false" onDrag="return false"
+															name="CustomerFullName"  tabindex=-1 value="${policylist.getCustomerFullName() }"
+															onCopy="return false" onDrag="return false" readonly
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Client Id :</td>
-														<td><input type="text" name="clientId1" readonly
-															tabindex=-1 value=" " onCopy="return false"
+														<td><input type="text" name="clientId1" id="clientId1" readonly
+															tabindex=-1 value="${policylist.getCustid()}" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
@@ -559,8 +559,8 @@
 													</tr>
 													<tr>
 														<td>Merge-IFSC code :</td>
-														<td><input type="text" name="mergeifsc"
-															id="mergeifsc" value="" onCopy="return false"
+														<td><input type="text" name="mergeIfsc"
+															id="mergeifsc" value="${policylist.getMergeIfsc()}" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false" autocomplete="off" readonly></td>
 													</tr>
@@ -573,15 +573,15 @@
 													</tr>
 													<tr>
 														<td>M-NM Code :</td>
-														<td><input type="text" name="nMCode" id="mnmCode"
-															value=" " readonly tabindex=-1 value="${policylist.getMasterNmCode()}"
+														<td><input type="text" name="newNM" id="mnmCode"
+															value=" " readonly tabindex=-1 value="${policylist.getNewNM()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Branch Name :</td>
-														<td><input type="text" name="branchname"
-															id="branchname" readonly tabindex=-1
+														<td><input type="text" name="location1"
+															id="branchname" readonly tabindex=-1 value="${policylist.getLocation1()}"
 															value="" onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>

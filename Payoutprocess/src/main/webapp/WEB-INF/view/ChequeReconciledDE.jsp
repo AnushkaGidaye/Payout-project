@@ -117,14 +117,14 @@
 										<td><b>Other Status</b></td>
 										<td style="padding-left: 10px;"><input type="checkbox"
 											id="others" name="status" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
-											type="text" name="adddiscr" id="adddiscr" autocomplete="off"
+											type="text" name="status" id="adddiscr" autocomplete="off" 
 											style="width: 650px;"></td>
 									</tr>
 									<tr>
 										<td><b>Old PRN</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											 name="oldPrnRecon" id="name"
-											class="readonly" value=""></td>
+											value=""></td>
 									</tr>
 
 
@@ -138,7 +138,7 @@
 										<td><b>Cheque Date</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="chequeDate" id="deathDate" tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"
+											onDrag="return false" onDrop="return false" 
 											value=""></td>
 									</tr>
 
@@ -146,20 +146,20 @@
 										<td><b>Amount</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="amt" id="type" tabindex=-1 onDrag="return false"
-											onDrop="return false" class="readonly" value=""></td>
+											onDrop="return false" value=""></td>
 									</tr>
 
 									<tr>
 										<td><b>Base PRN</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="basePrn" id="epmRecevDate" onDrag="return false"
-											onDrop="return false" class="readonly" value=""></td>
+											onDrop="return false"  value=""></td>
 									</tr>
 
 
 									<tr>
 										<td><b>Remarks By</b></td>
-										<td style="padding-left: 10px;" class="oremark"><input type="text" name="remarksBy"
+										<td style="padding-left: 10px;" class="oremark"><input type="text" name="reconsiledRemarkBy"
 										 readonly
 											tabindex=-1 value="${user.getEmpid() }" 
 											 class="readonly"></td>
@@ -175,7 +175,7 @@
 									<tr>
 										<td><b>Remark Date</b></td>
 										<td style="padding-left: 10px;" class="oremark"><input type="text" readonly
-											value="${currentdate}" name="remarkDate" id="remarkDate"
+											value="${currentdate}" name="reconsiledRemarkDate" id="remarkDate"
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>
 

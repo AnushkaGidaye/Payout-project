@@ -2,8 +2,76 @@ function getmaccountno(x) {
 	x.type = "password";
 }
 
-//----------------------------------------------------------- Payment Validation --------------------------------------------------------------
+
+
+
+
+//function fn1() {
+//	var Str = {};
+//	Str["ifscCode"] = $("#mifscCode").val();
+//
+//	$.ajax({
+//		type: "GET",
+//		dataType: 'json',
+//		url: "/Payoutprocess/Cheque/getfetchifsc",
+//		data: Str,
+//		catche: false,
+//		success: function(data) {
+//			for (var i = 0; i < data.length; i++) {
+//				$("#mergeifsc").val(data[i].mergeifsc),
+//					$("#mnmCode").val(data[i].nmcode)
+//			
+//			}
+//		},
+//		error: function(e) {
+//			e
+//		}
+//		
+//	});
+//}
+
+
+
+	
+
+
+
 $(document).ready(function() {
+
+
+
+
+
+
+
+
+	$("#mifscCode").blur(
+		function() {
+			var ifccode = $("#mifscCode").val();
+			var Str = {"ifscCode": ifccode};   //name madhli value 
+			$.ajax({
+				type: "GET",
+				dataType: 'json',
+				url: "/Payoutprocess/Cheque/getIfscDetails",
+				data: Str,
+				cache: false,
+				success: function(data) {
+						$("#mergeifsc").val(data.mergeIfsc),
+						$("#mnmCode").val(data.newNM)
+
+				
+				},
+				error: function(e) {
+					$("#mergeifsc").val(''),
+						$("#mnmCode").val('')
+					
+					e
+				}
+
+			});
+		});
+
+
 
 
 
@@ -38,6 +106,9 @@ $(document).ready(function() {
         $("#totelcbtn").hide();
     }
 	});
+	
+	//----------------------------------------------------------- Payment Validation --------------------------------------------------------------
+
 
 	$("#Vpolicyno").attr('maxlength', '8');
 	$('#ifscCode').prop('readonly', true);
@@ -265,3 +336,43 @@ function IsAlphaNumeric(e) {
 		return false;
 	}
 }
+
+
+
+
+//function IfscDetails() {
+//	var ifsc = x.value;
+//	
+//	if (ifsc.length == 11) {
+//		
+//			$.get("/Payoutprocess/Cheque/getIfscDetails",
+//							{
+//								"ifscCode" : ifscCode
+//							},   
+//							function(data) {
+//								if (!data) {
+//									$.confirm({
+//										title : 'Error !',
+//										content : 'Invalid Dc Mode',
+//										buttons : {
+//											OK : function() {
+//												$("#mifscCode").val('');
+//												$("#mnmCode").val('');
+//												$("#mergeifsc").val('');
+//												
+//								
+//											}
+//										}
+//									});
+//									return false;
+//								} else {
+//									
+//									document.getElementById("mnmCode").value = data.nmcode;
+//									document.getElementById("mergeifsc").value = data.mergeifsc;
+//									
+//									
+//								}
+//							});
+//	      
+//	}
+//}

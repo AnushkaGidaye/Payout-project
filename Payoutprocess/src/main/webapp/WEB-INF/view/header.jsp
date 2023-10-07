@@ -624,6 +624,8 @@
 																<option>Assign to Finops</option>
 																<option>Cheque TOT</option>
 																<option>TOT Electronic</option>
+																<option>NewBankMergeList</option>
+															
 															</select>
 															
 															

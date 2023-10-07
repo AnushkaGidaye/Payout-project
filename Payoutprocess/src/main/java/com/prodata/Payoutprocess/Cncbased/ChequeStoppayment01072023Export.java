@@ -26,11 +26,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 
+@Service
 public class ChequeStoppayment01072023Export implements ExportProcessor {
 
 
@@ -64,7 +66,7 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 
 		XSSFFont font1 = workbook.createFont();
 		font1.setFontName("Calibri");
-		font1.setColor(IndexedColors.BLACK.getIndex());
+		font1.setColor(IndexedColors.WHITE.getIndex());
 		font1.setFontHeightInPoints((short) 11);
 		font1.setBold(true);
 
@@ -75,7 +77,7 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 		XSSFCellStyle style = workbook.createCellStyle();
 		style.setFont(font1);
 		style.setDataFormat(fmt2.getFormat("@"));
-		style.setFillForegroundColor(IndexedColors.CORNFLOWER_BLUE.getIndex());
+		style.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
 		style.setFillPattern(CellStyle.SOLID_FOREGROUND);
 		style.setBorderTop(BorderStyle.THIN);
 		style.setBorderBottom(BorderStyle.THIN);
@@ -118,13 +120,13 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 			XSSFCell amt = empDataRow.createCell(3);
 			XSSFCell paytRefNo = empDataRow.createCell(4);
 			XSSFCell prnNo = empDataRow.createCell(5);
-			
-//			recordId.setCellValue(transactionList.get(row - 1).getPayDate());
-//			instruNo.setCellValue(transactionList.get(row - 1).getAuthDate());   
-//			accNo.setCellValue(transactionList.get(row - 1).getClntNum());
-//			amt.setCellValue(transactionList.get(row - 1).getReqnNo());
-//			paytRefNo.setCellValue(transactionList.get(row - 1).getCheqNo());
-//			prnNo.setCellValue(transactionList.get(row - 1).getPayAmt());
+		
+			recordId.setCellValue(transactionList.get(row - 1).getRecordId());
+			instruNo.setCellValue(transactionList.get(row - 1).getChequeNo());   
+			accNo.setCellValue(transactionList.get(row - 1).getAccountNo());
+			amt.setCellValue(transactionList.get(row - 1).getAmt());
+			paytRefNo.setCellValue(transactionList.get(row - 1).getPaytRefno());
+			prnNo.setCellValue(transactionList.get(row - 1).getPrn());
 
 			
 			recordId.setCellStyle(style1);
@@ -145,9 +147,9 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/5k SCWF" + today + ".xlsx")) {
+				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Stop_payment_01072023_New ac" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/5k SCWF" + today
+			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Stop_payment_01072023_New ac" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

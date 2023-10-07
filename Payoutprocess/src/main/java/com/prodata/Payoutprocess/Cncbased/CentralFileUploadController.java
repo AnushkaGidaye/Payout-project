@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Controller.NewMergeIFSCController;
 import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.impl.FreelookServiceImpl;
 import com.prodata.Payoutprocess.UploadSP.UplServiceImpl;
@@ -89,6 +90,10 @@ public class CentralFileUploadController {
 
 			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
+		}else if ("NewBankMergeList".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(NewMergeIFSCController.class);
+
 		}
 //			else if("Hold File".equalsIgnoreCase(dropdownfiles)) {
 //			fileProcessor = context.getBean(uploadholdfile.class);
@@ -143,7 +148,11 @@ public class CentralFileUploadController {
 		} else if (response.equals("sucessHoldFile")) {
 			model.addAttribute("validationMessageass", "Hold  File Uploaded Sucessfully ...");
 
-		} else if (response.equals("column")) {
+		} else if (response.equals("MergeFilesucess")) {
+			model.addAttribute("validationMessageass", "New Bank merge File Uploaded Sucessfully ...");
+
+		}
+		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 

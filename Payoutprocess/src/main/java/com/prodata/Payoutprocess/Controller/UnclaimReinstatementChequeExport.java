@@ -130,6 +130,7 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 		headerCell12.setCellStyle(style);
 	
 		List<ChequeReprocessingModel> transactionList = chequeRepo.unclaimReinstatementfile(startdate, enddate);
+		int excelRow = 1;
 		for (int row = 1; row <= transactionList.size(); row++) {
 			
 			String amt1 = transactionList.get(row - 1).getAmt1();
@@ -140,7 +141,7 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 
 			
 			if(amt1 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 	
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);
@@ -185,7 +186,8 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			} 
 			
 			if(amt2 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+				
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 				
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);
@@ -228,7 +230,7 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			    remarks.setCellStyle(style1);
 			}
 			if(amt3 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 				
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);
@@ -271,7 +273,7 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			    remarks.setCellStyle(style1);
 			}
 			if(amt4 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 				
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);

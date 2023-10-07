@@ -167,7 +167,14 @@ $(document).ready(function() {
         $("#mnmCode").val('');
         $("#paymentMode").val('');
         $("#nrenroind").val('');
-        $("#branchname").val('');
+//        $("#branchname").val('');
+//        $("#assigneeId").val('');
+//        $("assigneeName").val('');
+//        $("clientId").val('');
+        $("#mergeifsc").val('');
+//        $("bankName").val('');
+        $("#mnmCode").val('');
+//        $("branchname").val('');
         
         
       

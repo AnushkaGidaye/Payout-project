@@ -110,14 +110,14 @@
 									<tr>
 										<td><b>Account No</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="prn" id="name" class=""
+											name="accountNo" id="name" class=""
 											value="${discrplist.getAccountNo() } "></td>
 									</tr>
 
 									<tr>
 										<td><b>IFSC Code</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="chequeDate" id="deathDate" tabindex=-1
+											name="ifscCode" id="deathDate" tabindex=-1
 											onDrag="return false" onDrop="return false" class=""
 											value="${discrplist.getIfscCode() }"></td>
 									</tr>
@@ -125,7 +125,7 @@
 									<tr>
 										<td><b>NM Code</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="amount" id="type" tabindex=-1 onDrag="return false"
+											name="nMCode" id="type" tabindex=-1 onDrag="return false"
 											onDrop="return false" class=""
 											value="${discrplist.getnMCode() }"></td>
 									</tr>
@@ -141,13 +141,13 @@
 									<tr>
 										<td><b>Mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="paymentReason" id="epmRecevDate" onDrag="return false"
+											name="mode" id="" onDrag="return false"
 											onDrop="return false" class="" value=""></td>
 									</tr>
 									<tr>
 										<td><b>Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="sparcPrn" id="epmRecevDate" onDrag="return false"
+											name="clientNumber" id="epmRecevDate" onDrag="return false"
 											onDrop="return false" class=""
 											value="${discrplist.getClientNumber() }"></td>
 									</tr>
@@ -191,7 +191,7 @@
 									<tr>
 										<td><b>Remarks By</b></td>
 										<td style="padding-left: 10px;" class="oremark"><input
-											type="text" name="remarksBy" readonly tabindex=-1
+											type="text" name="discrpancyRemarkby" readonly tabindex=-1
 											value="${user.getEmpid() }" class="readonly"></td>
 									</tr>
 
@@ -199,7 +199,7 @@
 									<tr>
 										<td><b>Remark Date</b></td>
 										<td style="padding-left: 10px;" class="oremark"><input
-											type="text" readonly value="${currentdate}" name="remarkDate"
+											type="text" readonly value="${currentdate}" name="discrpancyRemarkDate"
 											id="remarkDate" onDrag="return false" onDrop="return false"
 											class="readonly"></td>
 									</tr>
@@ -216,7 +216,7 @@
 
 			<div align="center">
 				<button type="submit" class="save savedata" id="save" name="submit"
-					value="Save and Next" formaction="../Cheque/savePrnPull"
+					value="Save and Next" formaction="../Cheque/saveDiscrpPull"
 					formmethod="post">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"

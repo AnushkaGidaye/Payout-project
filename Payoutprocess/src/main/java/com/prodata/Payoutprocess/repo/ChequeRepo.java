@@ -38,12 +38,18 @@ public interface ChequeRepo {
 	List<Cheque> searchCase(HttpSession s, String policyno);
 
 	boolean executquery();
+	
+	List<ChequeDataEntryModel> fetchvalue(String ifscCode);
+
 
 	String saveChequeReconsile(ChequeReprocessingModel chequerepro);
 
 	String saveChequeMwpa(ChequeReprocessingModel chequeMwpa);
 
 	String saveChequePrn(ChequeReprocessingModel chequePrn);
+	
+	String saveDiscrpencyPage(ChequeReprocessingModel Discrp);
+
 
 	String updateOneRupee(ChequeReprocessingModel chequede);
 
@@ -68,6 +74,8 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
 	
 	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
+
+	ChequeDataEntryModel getifsccode(String ifscCode);
 
 
 	List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate);
@@ -99,5 +107,7 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> stopPayment01072023JCRfile(String startdate, String enddate);
+
+//	Cheque getifsccode(String ifscCode);
 
 }

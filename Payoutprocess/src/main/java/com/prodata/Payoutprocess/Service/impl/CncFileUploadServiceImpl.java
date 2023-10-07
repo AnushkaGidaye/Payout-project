@@ -361,4 +361,24 @@ public class CncFileUploadServiceImpl implements CncFileUploadService {
 		paramList.add(param);
 	}
 
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertMergeList(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[masterchecklist]");
+		String sql = "insert into [payout].[dbo].[NewBankMergeList]([OldIFSC],[NewIFSCCode],[NewNM]) values (:oldIFSC,:newIFSCCode,:newNM)";
+		return uplfilerepo.insertmasterchecklist(sql, paramList);
+	}
+
+	@Override
+	public void insertMergeList(String oldIFSC, String newIFSCCode, String newNM, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("oldIFSC", oldIFSC);
+		param.addValue("newIFSCCode", newIFSCCode);
+		param.addValue("newNM", newNM);
+		paramList.add(param);
+		
+	}
+
 }

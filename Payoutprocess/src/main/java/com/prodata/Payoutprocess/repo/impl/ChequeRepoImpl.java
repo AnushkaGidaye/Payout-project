@@ -17,6 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
@@ -25,6 +26,7 @@ import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 
+@Service
 @Component
 public class ChequeRepoImpl implements ChequeRepo {
 
@@ -124,7 +126,8 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	@Override
 	public int chequeDiscrpancyCount(HttpSession s) { // cheque discrpancy
-		int count = jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where DERemark='Discrepancy'",
+		int count = jdbctemplate.queryForObject(
+				"select COUNT(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where DERemark='Discrepancy' and  OneRupeeFlag is null",
 				Integer.class);
 		return count;
 	}
@@ -134,24 +137,25 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public List<Cheque> chequeDiscrpancyCases(HttpSession s) { // this is list which show in discrpancy pull
 
-		List<Cheque> p=jdbctemplate.query("select ROW_NUMBER() over (order by [policyno] ) as srno, policyno,callid from [payout].[dbo].[cheque_reprocessing_revalidation] where DERemark='Discrepancy'",
+		List<Cheque> p = jdbctemplate.query(
+				"select ROW_NUMBER() over (order by [policyno] ) as srno, policyno,callid from [payout].[dbo].[cheque_reprocessing_revalidation] where DERemark='Discrepancy' and OneRupeeFlag is null",
 				new DiscrepancyPullCaseRowMapper());
 		return p;
 	}
-	
-	private static class DiscrepancyPullCaseRowMapper implements RowMapper<Cheque>{
+
+	private static class DiscrepancyPullCaseRowMapper implements RowMapper<Cheque> {
 
 		@Override
 		public Cheque mapRow(ResultSet rs, int rowNum) throws SQLException {
-			Cheque cheque=new Cheque();
+			Cheque cheque = new Cheque();
 			cheque.setSrno(rs.getString("srno"));
 			cheque.setPolicyno(rs.getString("policyno"));
 			cheque.setCallid(rs.getString("callid"));
 			return cheque;
 		}
-		
+
 	}
-	
+
 	@Override
 	public List<Cheque> chequePrnPullCases(HttpSession s) { // this is list which show in prn pull
 
@@ -161,7 +165,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		return k;
 
 	}
- 
+
 	@Override
 	public List<Cheque> chequeCaseList(HttpSession s) { // list ahe jo destop la data entry la show hote
 
@@ -278,6 +282,8 @@ public class ChequeRepoImpl implements ChequeRepo {
 			cheque.setMasterBankAccount(rs.getString("masterBankAccount"));
 			cheque.setMasterIFSC(rs.getString("masterIFSC"));
 			cheque.setMasterNmCode(rs.getString("masterNmCode"));
+			cheque.setAssigneeId(rs.getString("assign id"));
+			cheque.setAssigneeName(rs.getString("assign name"));
 
 			return cheque;
 		}
@@ -359,37 +365,125 @@ public class ChequeRepoImpl implements ChequeRepo {
 		}
 
 	}
-	
-	// ==========================Discrepancy  autofetch list
+
+	// ==========================IFSC autofetch list
+
+//	@Override
+//	public List<ChequeDataEntryModel> fetchvalue(String ifscCode) {
+//		int i = jdbctemplate.queryForObject(
+//				"select COUNT(*) from NewBankMergeList where [OldIFSC] = ?", Integer.class);
+//		System.out.println("ifsc count " + i);
+//	
+//			List<ChequeDataEntryModel> l = new ArrayList<>();
+//			l = jdbctemplate.query(
+//					"select [NewIFSCCode],[NewNM] from NewBankMergeList where [OldIFSC] = ?",
+//					new ReportRowMapper1(),ifscCode);
+//			return l;
+//		
+//	}
+//
+//	private static class ReportRowMapper1 implements RowMapper<ChequeDataEntryModel> {
+//		@Override
+//		public ChequeDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+//			ChequeDataEntryModel tracker = new ChequeDataEntryModel();
+//			tracker.setNewIFSCCode(rs.getString("NewIFSCCode"));
+//			tracker.setNewNM(rs.getString("NewNM"));
+//			return tracker;
+//		}
+//	}
+//	
+
+//	@Override
+//	public Cheque getifsccode(String ifscCode) {
+//		int i = jdbctemplate.queryForObject(
+//				"select count(*) from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?", Integer.class,
+//				ifscCode);
+//		
+//			Cheque cheque1 = jdbctemplate.queryForObject(
+//					"select newifsc,newnmcode,bankname,branchname from [payout].[dbo].[NewBankMergeList] where [oldifsc] = ?",
+//					new ifsc(), ifscCode);
+//			return cheque1;
+//		
+//		}
+//	private static class ifscRowMapper1 implements RowMapper<Cheque> {
+//		@Override
+//		public Cheque mapRow(ResultSet rs, int rowNum) throws SQLException {
+//			Cheque cnc = new Cheque();
+//			cnc.setMergeifsc(rs.getString("newifsc"));
+//			cnc.setNmcode(rs.getString("newnmcode"));
+//			cnc.setBankname(rs.getString("bankname"));
+//			cnc.setBranchname(rs.getString("branchname"));
+//			return cnc;
+//		}
+
+	@Override
+	public ChequeDataEntryModel getifsccode(String ifscCode) {
+		ChequeDataEntryModel i = jdbctemplate.queryForObject(
+				"select [NewIFSCCode],[NewNM] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?", new ifsc(),
+				ifscCode);
+//		if(i== null)
+//		{
+//			return null;
+//		}
+//		else
+//		{
+//			return i.get(0);
+//		}
+
+		return i;
+	}
+
+	private static class ifsc implements RowMapper<ChequeDataEntryModel> {
+
+		@Override
+		public ChequeDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			ChequeDataEntryModel cnc = new ChequeDataEntryModel();
+			cnc.setMergeIfsc(rs.getString("NewIFSCCode"));
+			cnc.setNewNM(rs.getString("NewNM"));
+			return cnc;
+		}
+
+	}
+
+//	@Override
+//	public ChequeDataEntryModel getifsccode(String ifscCode) {
+//		// TODO Auto-generated method stub
+//		return null;
+//	}
+//
+
+	// ==========================Discrepancy autofetch list
 	@Override
 	public List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
-		
-		List<ChequeReprocessingModel> p=jdbctemplate.query("select policyno,callid,callsource,location1,days,AccountNo,IFSCCode,NMCode,clientNumber,[customer fullname],[assign name],Indicator,DiscrepancyTag from cheque_reprocessing_revalidation where policyno = ? and callid = ? and DERemark='Discrepancy'", new Discrpancy(), policyNo,callId);
+
+		List<ChequeReprocessingModel> p = jdbctemplate.query(
+				"select policyno,callid,callsource,location1,days,AccountNo,IFSCCode,NMCode,clientNumber,[customer fullname],[assign name],Indicator,DiscrepancyTag from [payout].[dbo].[cheque_reprocessing_revalidation] where policyno = ? and callid = ? and DERemark='Discrepancy'",
+				new Discrpancy(), policyNo, callId);
 		return p;
 	}
 
-private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
+	private static class Discrpancy implements RowMapper<ChequeReprocessingModel> {
 
-	@Override
-	public ChequeReprocessingModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-		ChequeReprocessingModel cheque = new ChequeReprocessingModel();
-		cheque.setPolicyNo(rs.getString("policyNo"));
-		cheque.setCallId(rs.getString("callId"));
-		cheque.setCallSource(rs.getString("callSource"));
-		cheque.setLocation1(rs.getString("location1"));
-		cheque.setDays(rs.getString("days"));
-		cheque.setAccountNo(rs.getString("accountNo"));
-		cheque.setIfscCode(rs.getString("ifscCode"));
-		cheque.setnMCode(rs.getString("nMCode"));
-		cheque.setClientNumber(rs.getString("clientNumber"));
-        cheque.setCustFullName(rs.getString("customer fullname"));
-		cheque.setAssigneeName(rs.getString("assign name"));
-		cheque.setIndicator(rs.getString("indicator"));
-		cheque.setDiscrepancyTag(rs.getString("discrepancyTag"));
-        return cheque;
+		@Override
+		public ChequeReprocessingModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			ChequeReprocessingModel cheque = new ChequeReprocessingModel();
+			cheque.setPolicyNo(rs.getString("policyNo"));
+			cheque.setCallId(rs.getString("callId"));
+			cheque.setCallSource(rs.getString("callSource"));
+			cheque.setLocation1(rs.getString("location1"));
+			cheque.setDays(rs.getString("days"));
+			cheque.setAccountNo(rs.getString("accountNo"));
+			cheque.setIfscCode(rs.getString("ifscCode"));
+			cheque.setnMCode(rs.getString("nMCode"));
+			cheque.setClientNumber(rs.getString("clientNumber"));
+			cheque.setCustFullName(rs.getString("customer fullname"));
+			cheque.setAssigneeName(rs.getString("assign name"));
+			cheque.setIndicator(rs.getString("indicator"));
+			cheque.setDiscrepancyTag(rs.getString("discrepancyTag"));
+			return cheque;
+		}
+
 	}
-	
-}
 //	@Override
 //	public List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate) {
 //
@@ -438,8 +532,45 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 
 	@Override
 	public List<ChequeReprocessingModel> rsAuthenticationfile(String startdate, String enddate) {
-		// TODO Auto-generated method stub
-		return null;
+
+		final String query = "select currentdate,recvddatedateformat,clientNumber,'000000000','','0',Mode,policyno,'','',[customer fullname],\r\n"
+				+ "'','','','','','','','000000','','','','','','','','','','','','','','','','','','','','','','','','','','','','',\r\n"
+				+ "'','','','','','','','CHQREP','','','','','','','','','','','','',AccountNo,IFSCCode,NMCode,'',[customer fullname],\r\n"
+				+ "'','','','0.000000000000000','005','',clientNumber,'','','','','','','','','','','','','','','','','' from [payout].[dbo].[cheque_reprocessing_revalidation] where  OneRupeeFlag='Y' and  currentdate between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
+							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32),
+							rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37),
+							rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42),
+							rs.getString(43), rs.getString(44), rs.getString(45), rs.getString(46), rs.getString(47),
+							rs.getString(48), rs.getString(49), rs.getString(50), rs.getString(51), rs.getString(52),
+							rs.getString(53), rs.getString(54), rs.getString(55), rs.getString(56), rs.getString(57),
+							rs.getString(58), rs.getString(59), rs.getString(60), rs.getString(61), rs.getString(62),
+							rs.getString(63), rs.getString(64), rs.getString(65), rs.getString(66), rs.getString(67),
+							rs.getString(68), rs.getString(69), rs.getString(70), rs.getString(71), rs.getString(72),
+							rs.getString(73), rs.getString(74), rs.getString(75), rs.getString(76), rs.getString(77),
+							rs.getString(78), rs.getString(79), rs.getString(80), rs.getString(81), rs.getString(82),
+							rs.getString(83), rs.getString(84), rs.getString(85), rs.getString(86), rs.getString(87),
+							rs.getString(88), rs.getString(89), rs.getString(90), rs.getString(91), rs.getString(92),
+							rs.getString(93), rs.getString(94), rs.getString(95));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
 	}
 
 	@Override
@@ -524,9 +655,16 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 	@Override
 	public List<ChequeReprocessingModel> unclaimReinstatementfile(String startdate, String enddate) {
 
-		final String query = "select recvddatedateformat,currentdate,callid,policyno,trn_No1,Amt1,upl_name,'','','','',Remarks from [payout].[dbo].[cheque_reprocessing_revalidation] where mapflag='Unclaim' and Amount <=25000  and currentdate between '"
+//		final String query = "select recvddatedateformat,currentdate,callid,policyno,trn_No1,Amt1,upl_name,'','','','',Remarks from [payout].[dbo].[cheque_reprocessing_revalidation] where mapflag='Unclaim' and Amount <=25000  and currentdate between '"
+//				+ startdate + "' and '" + enddate + "'";
+		
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set recvddatedateformat = FORMAT(cast(recvddatedateformat as date),'dd-MMM-yy')");
+        jdbctemplate.update("UPDATE [payout].[dbo].[cheque_reprocessing_revalidation] set ReinstReqstdate=currentdate");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set ReinstReqstdate = FORMAT(cast(ReinstReqstdate as date),'dd-MMM-yy')");
+		
+		final String query = "select recvddatedateformat,ReinstReqstdate,callid,policyno,trn_No1,Amt1,trn_No2,Amt2,upl_name,'','','','','Only send for unclaimed Reinstatment' from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE UnclaimFlag = 'Y' AND Amt1 != '' and holdflag='N'and OneRupeeFlag='Y' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000)  and convert(date,currentdate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
-
+		
 		System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
@@ -536,7 +674,7 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 				while (rs.next()) {
 					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
-							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12));
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),rs.getString(13),rs.getString(14));
 					studentList.add(student);
 				}
 				return studentList;
@@ -550,7 +688,7 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 
 //		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  CONVERT (date ,upl_date,105) between '"+ startdate + "' and '" + enddate + "'";
 
-		final String query = "select callid, policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation]  where Amount>5000 and currentdate between '"
+		final String query = "select callid, policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation]  where ScwfFlag='Y'  and Amount<=5000 and Amount!='0' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
@@ -560,7 +698,7 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
 				while (rs.next()) {
 					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
-							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6));
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6),"");
 
 					studentList.add(student);
 				}
@@ -592,25 +730,25 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 
 	}
 
-	@Override
-	public List<ChequeReprocessingModel> holdReleasefile(String startdate, String enddate) {
-		final String query = "select policyno,callid,Ownershhip,status,Reason,Status2,days from [payout].[dbo].[cheque_reprocessing_revalidation] where currentdate between '"
-				+ startdate + "' and '" + enddate + "'";
-
-		System.out.println(" " + query);
-		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
-			@Override
-			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
-				while (rs.next()) {
-					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
-							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7));
-					studentList.add(student);
-				}
-				return studentList;
-			}
-		});
-	}
+//	@Override
+//	public List<ChequeReprocessingModel> holdReleasefile(String startdate, String enddate) {
+//		final String query = "select policyno,callid,Ownershhip,status,Reason,Status2,days from [payout].[dbo].[cheque_reprocessing_revalidation] where currentdate between '"
+//				+ startdate + "' and '" + enddate + "'";
+//
+//		System.out.println(" " + query);
+//		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+//			@Override
+//			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+//				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+//				while (rs.next()) {
+//					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+//							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7));
+//					studentList.add(student);
+//				}
+//				return studentList;
+//			}
+//		});
+//	}
 
 	@Override
 	public List<ChequeReprocessingModel> callClosefile(String startdate, String enddate) {
@@ -653,6 +791,47 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 			}
 		});
 	}
+	
+	@Override
+	public List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate) {
+		final String query = "select 'C',chequeNo,'000405133635',Amount,'',prn from [payout].[dbo].[cheque_reprocessing_revalidation] Where Status2='Open' and holdflag='N' and OneRupeeFlag='Y' and convert(date,currentdate,105) between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<ChequeReprocessingModel> stopPayment01072023JCRfile(String startdate, String enddate) {
+		final String query = "select 'C',chequeNo,'000405133635',Amount,'',prn,'SELF DECLERATION',callid from [payout].[dbo].[cheque_reprocessing_revalidation] Where Status2='Open' and holdflag='N' and OneRupeeFlag='Y' and convert(date,currentdate,105) between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6),rs.getString(7), rs.getString(8));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
 
 	@Override
 	public List<ChequeReprocessingModel> chequeMisfile(String startdate, String enddate) {
@@ -695,6 +874,8 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 		String today = Formatter.format(date);
 
 		jdbctemplate.update(
+				"delete from [cheque_reprocessing_revalidation] where currentdate =convert(varchar, getdate(), 23)");
+		jdbctemplate.update(
 				"insert into [payout].[dbo].[cheque_reprocessing_revalidation] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],\r\n"
 						+ "[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],\r\n"
 						+ "[affinitynonaffinity],[upl_name],[upl_date]) select [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],\r\n"
@@ -705,7 +886,7 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set [policystatus] = 'Duplicate Policy' where [countif] <> '1'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set currentdate=(SELECT CAST( GETDATE() AS Date )) where currentdate is null");
+				"UPDATE [payout].[dbo].[cheque_reprocessing_revalidation] SET currentdate = CONVERT(varchar, GETDATE(), 34) WHERE currentdate IS NULL");
 		jdbctemplate.update(
 				"UPDATE a SET a.[ageingwise] = DATEDIFF(DAY, TRY_CONVERT(DATE, a.recvddatedateformat, 120), TRY_CONVERT(DATE, a.currentdate, 120)) FROM [payout].[dbo].[cheque_reprocessing_revalidation] a;");
 		jdbctemplate.update(
@@ -776,16 +957,16 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 				"update a  set a.[MWPAName]=b.CustFullName from [payout].[dbo].[cheque_reprocessing_revalidation]  a,[payout].[dbo].[tbl_MWPAReport6] b where a.ClntnumMWPA=b.ClientNumber");
 		jdbctemplate.update(
 				"update a set a.trnvalue1=b.trnvalue1,a.[trnvalue2]=b.trnvalue2,a.trnvalue3=b.trnvalue3,a.trnvalue4=b.trnvalue4,a.trnvalue5=b.trnvalue5,a.trn_No1=b.trn_no1,a.trn_No2=b.trn_no2,\r\n"
-						+ "a.trn_No3=b.trn_no3,a.trn_No4=b.trn_no4,a.trn_No5=b.trn_no5,a.Amt1=b.amt1,a.Amt2=b.amt2,a.Amt3=b.amt3,a.Amt4=b.amt4,a.Amt5=b.amt5,a.mapflag='SCWF'\r\n"
+						+ "a.trn_No3=b.trn_no3,a.trn_No4=b.trn_no4,a.trn_No5=b.trn_no5,a.Amt1=b.amt1,a.Amt2=b.amt2,a.Amt3=b.amt3,a.Amt4=b.amt4,a.Amt5=b.amt5,a.ScwfFlag='Y'\r\n"
 						+ "from  [payout].[dbo].[cheque_reprocessing_revalidation]  a,[payout].[dbo].[tbl_scwf] b  where a.policyno=b.Contract");
 		jdbctemplate.update(
 				"update a set a.trnvalue1=b.trnvalue1,a.[trnvalue2]=b.trnvalue2,a.trnvalue3=b.trnvalue3,a.trnvalue4=b.trnvalue4,a.trnvalue5=b.trnvalue5,a.trn_No1=b.trn_no1,a.trn_No2=b.trn_no2,\r\n"
-						+ "a.trn_No3=b.trn_no3,a.trn_No4=b.trn_no4,a.trn_No5=b.trn_no5,a.Amt1=b.amt1,a.Amt2=b.amt2,a.Amt3=b.amt3,a.Amt4=b.amt4,a.Amt5=b.amt5,a.mapflag='Stale',a.Status2='Stale'\r\n"
+						+ "a.trn_No3=b.trn_no3,a.trn_No4=b.trn_no4,a.trn_No5=b.trn_no5,a.Amt1=b.amt1,a.Amt2=b.amt2,a.Amt3=b.amt3,a.Amt4=b.amt4,a.Amt5=b.amt5,a.StaleFlag='Y',a.Status2='Stale'\r\n"
 						+ "from  [payout].[dbo].[cheque_reprocessing_revalidation]  a,[payout].[dbo].[tbl_stale] b  where a.policyno=b.Contract");
 
 		jdbctemplate.update(
 				"update a set a.trnvalue1=b.trnvalue1,a.[trnvalue2]=b.trnvalue2,a.trnvalue3=b.trnvalue3,a.trnvalue4=b.trnvalue4,a.trnvalue5=b.trnvalue5,a.trn_No1=b.trn_no1,a.trn_No2=b.trn_no2,\r\n"
-						+ "a.trn_No3=b.trn_no3,a.trn_No4=b.trn_no4,a.trn_No5=b.trn_no5,a.Amt1=b.amt1,a.Amt2=b.amt2,a.Amt3=b.amt3,a.Amt4=b.amt4,a.Amt5=b.amt5,a.mapflag='Unclaim'\r\n"
+						+ "a.trn_No3=b.trn_no3,a.trn_No4=b.trn_no4,a.trn_No5=b.trn_no5,a.Amt1=b.amt1,a.Amt2=b.amt2,a.Amt3=b.amt3,a.Amt4=b.amt4,a.Amt5=b.amt5,a.UnclaimFlag='Y'\r\n"
 						+ "from  [payout].[dbo].[cheque_reprocessing_revalidation]  a,[payout].[dbo].[tbl_UmclaimCheque] b  where a.policyno=b.Contract");
 
 		jdbctemplate.update(
@@ -798,13 +979,19 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Remarks='Only send for unclaimed Reinstatment' where mapflag='Unclaim' and Amount <=25000");
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Awaiting risk decision', Ownershhip='IPRU' where mapflag='Unclaim' and Amount >25000");
+
+		jdbctemplate.update("update a set a.chequeNo=b.ChequeNo,a.chequeDate=b.PAYDATE,a.Amount=b.PaymentAmount  from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_totcheque]  b where a.prn=b.PRNNo");
+		
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Awaiting drisk decision' where UnclaimFlag='Y'  and trn_No1!='' and Amount >=25000 and days<=4");
+		jdbctemplate.update("UPDATE [payout].[dbo].[cheque_reprocessing_revalidation] SET status = CONCAT('To be sent to unclaimed_',currentdate) WHERE UnclaimFlag = 'Y' AND Amt1 != '' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000)");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation]  set status= CONCAT('To be send Stop Payment_',currentdate) where Status2='Open' and holdflag='N' and OneRupeeFlag='Y'");
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[cheque_reprocessing_revalidation] SET status = REPLACE(status, ',', '') WHERE status LIKE '%,%'");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set Reqntype='5' where Mode='Direct Credit'");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set Reqntype='B' where Mode='NEFT'");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set Reqntype='F' where Mode='Direct Credit NRE'");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set Reqntype='G' where Mode='NEFT NRE'");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set Reqntype='1' where Mode='Cheque'");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
@@ -819,64 +1006,66 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 	@Override
 	public String saveChequeReconsile(ChequeReprocessingModel chequerepro) {
 		System.out.println(" " + chequerepro.getRemarksBy());
-		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set ChequeReconcileflag='Y',status=?,oldPrnRecon=?,chequeDate=?	,Amount=?,BasePrn=?,RemarksBY=?,Remarks=?,RemarkDate=? where policyno=?";
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set ChequeReconcileflag='Y',status=?,oldPrnRecon=?,chequeDate=?,Amount=?,BasePrn=?,ReconsiledRemarkBy=?,Remarks=?,ReconsiledRemarkDate=? where policyno=?";
 		jdbctemplate.update(sql, chequerepro.getStatus(), chequerepro.getOldPrnRecon(), chequerepro.getChequeDate(),
-				chequerepro.getAmt(), chequerepro.getBasePrn(), chequerepro.getRemarksBy(), chequerepro.getRemarks(),
-				chequerepro.getRemarkDate(), chequerepro.getPolicyNo());
+				chequerepro.getAmt(), chequerepro.getBasePrn(), chequerepro.getReconsiledRemarkBy(), chequerepro.getRemarks(),
+				chequerepro.getReconsiledRemarkDate(), chequerepro.getPolicyNo());
 		return sql;
 	}
 
 	@Override
 	public String saveChequeMwpa(ChequeReprocessingModel chequeMwpa) {
-		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set chequeMWPAflag='Y',AccountNo=?,IFSCCode=?,NMCode=?,Mode=?,status=?,Reason=?,Ownershhip=? where policyno=?";
-		jdbctemplate.update(sql, chequeMwpa.getAccountNo(), chequeMwpa.getIfscCode(),
-				chequeMwpa.getnMCode(), chequeMwpa.getMode(), chequeMwpa.getStatus(), chequeMwpa.getReason(),
-				chequeMwpa.getOwnershhip(), chequeMwpa.getPolicyNo());
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set chequeMWPAflag='Y',AccountNo=?,IFSCCode=?,NMCode=?,Mode=?,status=?,Reason=?,Ownershhip=?,MWPARemarkBy=?,MWPARemarkDate=? where policyno=?";
+		jdbctemplate.update(sql, chequeMwpa.getAccountNo(), chequeMwpa.getIfscCode(), chequeMwpa.getnMCode(),
+				chequeMwpa.getMode(), chequeMwpa.getStatus(), chequeMwpa.getReason(), chequeMwpa.getOwnershhip(),chequeMwpa.getmWPARemarkBy(),chequeMwpa.getmWPARemarkDate(),
+				chequeMwpa.getPolicyNo());
 		return sql;
 	}
 
 	@Override
 	public String saveChequePrn(ChequeReprocessingModel chequePrn) {
-		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation]  set ChequePRNflag='Y',Ownershhip=?,status=?,prn=?,chequeDate=?,Amount=?,paymentreason=? where policyno=?";
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation]  set ChequePRNflag='Y',Ownershhip=?,status=?,prn=?,chequeDate=?,Amount=?,paymentreason=?,PrnRemarksBy=?,PrnRemarksDate=? where policyno=?";
 		jdbctemplate.update(sql, chequePrn.getOwnershhip(), chequePrn.getStatus(), chequePrn.getPrn(),
-				chequePrn.getChequeDate(), chequePrn.getAmount(), chequePrn.getPaymentReason(),
+				chequePrn.getChequeDate(), chequePrn.getAmount(), chequePrn.getPaymentReason(),chequePrn.getPrnRemarksBy(),chequePrn.getPrnRemarksDate(),
 				chequePrn.getPolicyNo());
 		return sql;
 	}
+	
+	@Override
+	public String saveDiscrpencyPage(ChequeReprocessingModel Discrp) {
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation]  set OneRupeeFlag='Y',AccountNo=?,IFSCCode=?,NMCode=?,Mode=?,clientNumber=? ,Remarks=?,discrpancyRemarkby=?,discrpancyRemarkDate=? where policyno=?";
+		jdbctemplate.update(sql,  Discrp.getAccountNo(), Discrp.getIfscCode(), Discrp.getnMCode(),Discrp.getMode(),Discrp.getClientNumber(),
+				Discrp.getRemarks(), Discrp.getDiscrpancyRemarkby(), Discrp.getDiscrpancyRemarkDate(),
+				Discrp.getPolicyNo());
+		return sql;
+	}
+
 
 	@Override
 //	public String saveDis(DiscrepancyModel discrepancy)
-	public String saveDis(ChequeReprocessingModel cheque){
+	public String saveDis(ChequeReprocessingModel cheque) {
 		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set [customer fullname]=?,AccountNo=?,IFSCCode=?, BankName=?,paymentMode=?,NMCode=?,Vaccount=?,DERemark=?,DiscrepancyTag=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? where policyno=?";
-		jdbctemplate.update(sql,cheque.getCustFullName(), cheque.getAccountNo(), cheque.getIfscCode(),
-				cheque.getBankName(), cheque.getPaymentMode(), cheque.getnMCode(), cheque.getVaccount(),cheque.getRemarks(),cheque.getDiscrepancyTag(),
-				cheque.getBranchname(),cheque.getNreNroIndication(),cheque.getDiscrepancyRaised(),cheque.getRemarks(),cheque.getRemarksBy(),cheque.getRemarkDate(),cheque.getChequeCopy(),cheque.getPassbook(),cheque.getBankStatement(),
-				cheque.getPolicyNo());
+		jdbctemplate.update(sql, cheque.getCustFullName(), cheque.getAccountNo(), cheque.getIfscCode(),
+				cheque.getBankName(), cheque.getPaymentMode(), cheque.getnMCode(), cheque.getVaccount(),
+				cheque.getRemarks(), cheque.getDiscrepancyTag(), cheque.getBranchname(), cheque.getNreNroIndication(),
+				cheque.getDiscrepancyRaised(), cheque.getRemarks(), cheque.getRemarksBy(), cheque.getRemarkDate(),
+				cheque.getChequeCopy(), cheque.getPassbook(), cheque.getBankStatement(), cheque.getPolicyNo());
 		return sql;
 	}
 
 	@Override
 	public String updateOneRupee(ChequeReprocessingModel chequede) {
 
-		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set OneRupeeFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,NMCode=?,Vaccount=?,DERemark=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? where policyno=?";
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set OneRupeeFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,NMCode=?,Vaccount=?,DERemark=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? ,Mode=? where policyno=?";
 		jdbctemplate.update(sql, chequede.getCustFullName(), chequede.getAccountNo(), chequede.getIfscCode(),
-				chequede.getBankName(), chequede.getPaymentMode(), chequede.getnMCode(), chequede.getVaccount(),chequede.getRemarks(),
-				chequede.getBranchname(),chequede.getNreNroIndication(),chequede.getDiscrepancyRaised(),chequede.getRemarks(),chequede.getRemarksBy(),chequede.getRemarkDate(),chequede.getChequeCopy(),chequede.getPassbook(),chequede.getBankStatement(),
-				chequede.getPolicyNo());
+				chequede.getBankName(), chequede.getPaymentMode(), chequede.getnMCode(), chequede.getVaccount(),
+				chequede.getRemarks(), chequede.getBranchname(), chequede.getNreNroIndication(),
+				chequede.getDiscrepancyRaised(), chequede.getRemarks(), chequede.getRemarksBy(),
+				chequede.getRemarkDate(), chequede.getChequeCopy(), chequede.getPassbook(), chequede.getBankStatement(),
+				chequede.getMode(),chequede.getPolicyNo());
 		return sql;
 	}
 
-	@Override
-	public List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public List<ChequeReprocessingModel> stopPayment01072023JCRfile(String startdate, String enddate) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
 	@Override
 	public List<String> fetchMWPAtag() {
@@ -884,9 +1073,20 @@ private static class Discrpancy implements RowMapper<ChequeReprocessingModel>{
 		return null;
 	}
 
+	@Override
+	public List<ChequeDataEntryModel> fetchvalue(String ifscCode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<ChequeReprocessingModel> holdReleasefile(String startdate, String enddate) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
 	
-
-
 //	@Override
 //	public String updateChequeReconsile(String policyNo) {
 //		

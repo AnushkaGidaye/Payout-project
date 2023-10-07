@@ -37,6 +37,9 @@ public interface ChequeService {
 	List<UserModel> loginusername(UserModel user, HttpSession s);
 
 	List<Cheque> searchCase(HttpSession s, String policyno);
+	
+	ChequeDataEntryModel getifsccode(String ifscCode);
+
 
 	int chequeCount(HttpSession s);
 	
