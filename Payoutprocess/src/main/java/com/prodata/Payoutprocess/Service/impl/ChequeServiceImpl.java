@@ -145,6 +145,17 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.chequeDiscrpancyCases(s);
 	}
 
+	@Override
+	public ChequeDataEntryModel getifsccode(String ifscCode) {
+		return cheqReprocessingRepo.getifsccode(ifscCode);
+	}
+
+//	@Override
+//	public List<ChequeDataEntryModel> getifsccode(String ifscCode) {
+//		return cheqReprocessingRepo.getifsccode(ifscCode);
+//	}
+
+	
 	
 	
 	

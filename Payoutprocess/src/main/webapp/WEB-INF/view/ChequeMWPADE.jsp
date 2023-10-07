@@ -122,7 +122,7 @@
 									<tr>
 										<td><b>Account Number</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="masterBankAccount" id="accountNumber"  tabindex=-1
+											name="accountNo" id="accountNumber"  tabindex=-1
 											onDrag="return false" onDrop="return false" class=""
 											value=""></td>
 									</tr>
@@ -137,7 +137,7 @@
 									<tr>
 										<td><b>IFSC Code</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="masterIFSC" id="iFSCCode"  tabindex=-1
+											name="ifscCode" id="iFSCCode"  tabindex=-1
 											onDrag="return false" onDrop="return false" class=""
 											value=""></td>
 									</tr>
@@ -145,7 +145,7 @@
 									<tr>
 										<td><b>NM Code</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="masterNmCode" id="nMCode"  tabindex=-1
+											name="nMCode" id="nMCode"  tabindex=-1
 											onDrag="return false" onDrop="return false" class=""
 											value=""></td>
 									</tr>
@@ -180,7 +180,7 @@
 									</tr>
 									<tr>
 										<td><b>Remarks By</b></td>
-										<td style="padding-left: 10px;" class="oremark"><input type="text" name="remarksBy"
+										<td style="padding-left: 10px;" class="oremark"><input type="text" name="mWPARemarkBy"
 										 readonly
 											tabindex=-1 value="${user.getEmpid() }" 
 											 class="readonly"></td>
@@ -190,7 +190,7 @@
 									<tr>
 										<td><b>Remark Date</b></td>
 										<td style="padding-left: 10px;" class="oremark"><input type="text" readonly
-											value="${currentdate}" name="remarkDate" id="remarkDate"
+											value="${currentdate}" name="mWPARemarkDate" id="remarkDate"
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>
 									

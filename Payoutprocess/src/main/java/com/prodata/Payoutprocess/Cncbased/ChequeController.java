@@ -5,6 +5,7 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.ChequeService;
@@ -23,6 +25,7 @@ import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
+import com.prodata.Payoutprocess.repo.impl.ChequeRepoImpl;
 
 @Controller
 @RequestMapping("/Cheque")
@@ -42,6 +45,9 @@ public class ChequeController {
 
 	@Autowired
 	ChequeService checkReprocessingService;
+
+	@Autowired
+	ChequeRepoImpl chequeRepoImpl;
 
 	@GetMapping("/chequePage")
 	public String chequePage(Model m) {
@@ -290,6 +296,38 @@ public class ChequeController {
 	}
 
 	
+//	@GetMapping("/getfetchifsc")
+//	public ResponseEntity<List<ChequeDataEntryModel>> getfechdata(@RequestParam("ifscCode") String ifscCode,Model m) {
+//		System.out.println("ifsc old " + ifscCode);
+//		List<ChequeDataEntryModel> l = new ArrayList<ChequeDataEntryModel>();
+//		l = chequeRepoImpl.fetchvalue(ifscCode);
+//		m.addAttribute("report", l);
+//		ResponseEntity<List<ChequeDataEntryModel>> response = new ResponseEntity<List<ChequeDataEntryModel>>(l, HttpStatus.OK);
+//		return response;
+//	}
+	
+	@GetMapping("/getIfscDetails")
+	@ResponseBody
+	public ChequeDataEntryModel getIfscDetails(ChequeDataEntryModel cnc, @RequestParam("ifscCode") String ifscCode) {
+
+		ChequeDataEntryModel ifscdetails;
+		try {
+			ifscdetails = checkReprocessingService.getifsccode(ifscCode);
+			
+			System.out.println("Ifsc ===="+ ifscCode);
+
+			return  ifscdetails;
+
+		} catch (EmptyResultDataAccessException e) {
+
+			e.printStackTrace();
+
+			return null;
+		}
+	}
+
+		
+	
 	@GetMapping("/discrpancyDE")
 	public String discrpancyDE(@RequestParam("policyNo") String policyNo,@RequestParam("Callid") String callID,Model m,
 			HttpSession s) {
@@ -330,6 +368,15 @@ public class ChequeController {
 		return "redirect:/Cheque/chequePrnPull";
 
 	}
+	
+	@PostMapping("/saveDiscrpPull")
+	public String saveDiscrpPull(@RequestParam("policyNo") String policyNo,
+			@ModelAttribute ChequeReprocessingModel Discrp, Model m, RedirectAttributes attribute) {
+		String updateDiscrpPage = chequeRepo.saveDiscrpencyPage(Discrp);
+
+		return "redirect:/Cheque/ChequeDiscrp";
+
+	}
 
 	@PostMapping("/save")
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute ChequeReprocessingModel cheque,
@@ -346,7 +393,9 @@ public class ChequeController {
 			return "redirect:/Cheque/ChequeCases";
 
 		}
-			
+		
+
+	
 	
 	}
 }

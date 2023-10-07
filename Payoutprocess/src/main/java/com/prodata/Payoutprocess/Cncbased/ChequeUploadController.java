@@ -137,7 +137,7 @@ public class ChequeUploadController {
 
 			model.addAttribute("validationMessage", "Cheque Tot File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("mwpaquery sucess")) {
+		} else if (response.equals("mwpaquerysucess")) {
 
 			model.addAttribute("validationMessage", "MWPA Query File Sucessfully Uploaded ...!");
 

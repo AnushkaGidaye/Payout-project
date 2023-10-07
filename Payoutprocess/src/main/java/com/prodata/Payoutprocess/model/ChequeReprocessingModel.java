@@ -12,7 +12,20 @@ public class ChequeReprocessingModel {
 			holdReason, holdCallid, department, callDescHold, custid, amt1, amt2, amt3, amt4, amt5, trnNo1, trnNo2,
 			trnNo3, trnNo4, trnNo5, oldPrnRecon, remarksBy, remarkDate, MWPAName, clntnumMWPA, masterBankAccount,
 			masterIFSC, masterNmCode, sparcPrn, bankName, paymentMode, vaccount, dERemark, discrepancyTag, branchname,
-			nreNroIndication, discrepancyRaised, chequeCopy, passbook, bankStatement;
+			nreNroIndication, discrepancyRaised, chequeCopy, passbook, bankStatement,
+
+			payDate, authDate, clntNum, reqnNo, cheqNo, payAmt, reqnType, chdrNum, ttmprcNo, salutl, lgivName, lsurName,
+			cltAddr01, cltAddr02, cltAddr03, cltAddr04, cltAddr05, landmark, cltpCode, rmblPhone, stdHome01, stdHome02,
+			homePh01, homePh02, description, cntType, ctypeDes, agntNum, aggivName, agsurName, agntAd01, agntAd02,
+			agntAd03, agntAd04, agntAd05, lndmark, pcode, grossPrem, pmiscChg, sduty, asgnInd, cpDate, sinstAmt, ptDate,
+			splIndic, mbnkRef, rstaFlag, rinternet, emailOff, agstdHome01, agstdHome02, aghomePh01, aghomePh02,
+			agemailOff, pymtSurc, adsc01, adsc02, adsc03, adsc04, adsc05, adsc06, adsc07, adsc08, adsc09, adsc10,
+			forAttOf, netAmt, bankAccKey, ifsc, bankKey, bankDesc, branchDesc, bankAccDsc, remitType, recDate, authCode,
+			collAmt, statCode, cownNum, asgnNum, bnyClt, prmDetails, mlResInd, chdrStcdE, noteLine01, noteLine02,
+			noteLine03, noteLine04, noteLine05, zisolName, descr, tdstot, gross, agclntNum, zmastrcd,
+			
+			 mWPARemarkBy,mWPARemarkDate,prnRemarksBy,prnRemarksDate,reconsiledRemarkBy,reconsiledRemarkDate,discrpancyRemarkby,
+			 discrpancyRemarkDate,recordId,paytRefno,clarification;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -100,6 +113,923 @@ public class ChequeReprocessingModel {
 		this.trnNo4 = trnNo4;
 		this.trnNo5 = trnNo5;
 		this.oldPrnRecon = oldPrnRecon;
+	}
+
+	
+	
+	
+	public String getClarification() {
+		return clarification;
+	}
+
+
+
+
+	public void setClarification(String clarification) {
+		this.clarification = clarification;
+	}
+
+
+
+
+	public String getRecordId() {
+		return recordId;
+	}
+
+
+
+
+	public void setRecordId(String recordId) {
+		this.recordId = recordId;
+	}
+
+
+
+
+	public String getPaytRefno() {
+		return paytRefno;
+	}
+
+
+
+
+	public void setPaytRefno(String paytRefno) {
+		this.paytRefno = paytRefno;
+	}
+
+
+
+
+	public String getDiscrpancyRemarkby() {
+		return discrpancyRemarkby;
+	}
+
+
+
+
+	public void setDiscrpancyRemarkby(String discrpancyRemarkby) {
+		this.discrpancyRemarkby = discrpancyRemarkby;
+	}
+
+
+
+
+	public String getDiscrpancyRemarkDate() {
+		return discrpancyRemarkDate;
+	}
+
+
+
+
+	public void setDiscrpancyRemarkDate(String discrpancyRemarkDate) {
+		this.discrpancyRemarkDate = discrpancyRemarkDate;
+	}
+
+
+
+
+	public String getmWPARemarkBy() {
+		return mWPARemarkBy;
+	}
+
+
+
+
+	public void setmWPARemarkBy(String mWPARemarkBy) {
+		this.mWPARemarkBy = mWPARemarkBy;
+	}
+
+
+
+
+	public String getmWPARemarkDate() {
+		return mWPARemarkDate;
+	}
+
+
+
+
+	public void setmWPARemarkDate(String mWPARemarkDate) {
+		this.mWPARemarkDate = mWPARemarkDate;
+	}
+
+
+
+
+	public String getPrnRemarksBy() {
+		return prnRemarksBy;
+	}
+
+
+
+
+	public void setPrnRemarksBy(String prnRemarksBy) {
+		this.prnRemarksBy = prnRemarksBy;
+	}
+
+
+
+
+	public String getPrnRemarksDate() {
+		return prnRemarksDate;
+	}
+
+
+
+
+	public void setPrnRemarksDate(String prnRemarksDate) {
+		this.prnRemarksDate = prnRemarksDate;
+	}
+
+
+
+
+	public String getReconsiledRemarkBy() {
+		return reconsiledRemarkBy;
+	}
+
+
+
+
+	public void setReconsiledRemarkBy(String reconsiledRemarkBy) {
+		this.reconsiledRemarkBy = reconsiledRemarkBy;
+	}
+
+
+
+
+	public String getReconsiledRemarkDate() {
+		return reconsiledRemarkDate;
+	}
+
+
+
+
+	public void setReconsiledRemarkDate(String reconsiledRemarkDate) {
+		this.reconsiledRemarkDate = reconsiledRemarkDate;
+	}
+
+
+
+
+	public String getPayDate() {
+		return payDate;
+	}
+
+	public void setPayDate(String payDate) {
+		this.payDate = payDate;
+	}
+
+	public String getAuthDate() {
+		return authDate;
+	}
+
+	public void setAuthDate(String authDate) {
+		this.authDate = authDate;
+	}
+
+	public String getClntNum() {
+		return clntNum;
+	}
+
+	public void setClntNum(String clntNum) {
+		this.clntNum = clntNum;
+	}
+
+	public String getReqnNo() {
+		return reqnNo;
+	}
+
+	public void setReqnNo(String reqnNo) {
+		this.reqnNo = reqnNo;
+	}
+
+	public String getCheqNo() {
+		return cheqNo;
+	}
+
+	public void setCheqNo(String cheqNo) {
+		this.cheqNo = cheqNo;
+	}
+
+	public String getPayAmt() {
+		return payAmt;
+	}
+
+	public void setPayAmt(String payAmt) {
+		this.payAmt = payAmt;
+	}
+
+	public String getReqnType() {
+		return reqnType;
+	}
+
+	public void setReqnType(String reqnType) {
+		this.reqnType = reqnType;
+	}
+
+	public String getChdrNum() {
+		return chdrNum;
+	}
+
+	public void setChdrNum(String chdrNum) {
+		this.chdrNum = chdrNum;
+	}
+
+	public String getTtmprcNo() {
+		return ttmprcNo;
+	}
+
+	public void setTtmprcNo(String ttmprcNo) {
+		this.ttmprcNo = ttmprcNo;
+	}
+
+	public String getSalutl() {
+		return salutl;
+	}
+
+	public void setSalutl(String salutl) {
+		this.salutl = salutl;
+	}
+
+	public String getLgivName() {
+		return lgivName;
+	}
+
+	public void setLgivName(String lgivName) {
+		this.lgivName = lgivName;
+	}
+
+	public String getLsurName() {
+		return lsurName;
+	}
+
+	public void setLsurName(String lsurName) {
+		this.lsurName = lsurName;
+	}
+
+	public String getCltAddr01() {
+		return cltAddr01;
+	}
+
+	public void setCltAddr01(String cltAddr01) {
+		this.cltAddr01 = cltAddr01;
+	}
+
+	public String getCltAddr02() {
+		return cltAddr02;
+	}
+
+	public void setCltAddr02(String cltAddr02) {
+		this.cltAddr02 = cltAddr02;
+	}
+
+	public String getCltAddr03() {
+		return cltAddr03;
+	}
+
+	public void setCltAddr03(String cltAddr03) {
+		this.cltAddr03 = cltAddr03;
+	}
+
+	public String getCltAddr04() {
+		return cltAddr04;
+	}
+
+	public void setCltAddr04(String cltAddr04) {
+		this.cltAddr04 = cltAddr04;
+	}
+
+	public String getCltAddr05() {
+		return cltAddr05;
+	}
+
+	public void setCltAddr05(String cltAddr05) {
+		this.cltAddr05 = cltAddr05;
+	}
+
+	public String getLandmark() {
+		return landmark;
+	}
+
+	public void setLandmark(String landmark) {
+		this.landmark = landmark;
+	}
+
+	public String getCltpCode() {
+		return cltpCode;
+	}
+
+	public void setCltpCode(String cltpCode) {
+		this.cltpCode = cltpCode;
+	}
+
+	public String getRmblPhone() {
+		return rmblPhone;
+	}
+
+	public void setRmblPhone(String rmblPhone) {
+		this.rmblPhone = rmblPhone;
+	}
+
+	public String getStdHome01() {
+		return stdHome01;
+	}
+
+	public void setStdHome01(String stdHome01) {
+		this.stdHome01 = stdHome01;
+	}
+
+	public String getStdHome02() {
+		return stdHome02;
+	}
+
+	public void setStdHome02(String stdHome02) {
+		this.stdHome02 = stdHome02;
+	}
+
+	public String getHomePh01() {
+		return homePh01;
+	}
+
+	public void setHomePh01(String homePh01) {
+		this.homePh01 = homePh01;
+	}
+
+	public String getHomePh02() {
+		return homePh02;
+	}
+
+	public void setHomePh02(String homePh02) {
+		this.homePh02 = homePh02;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public String getCntType() {
+		return cntType;
+	}
+
+	public void setCntType(String cntType) {
+		this.cntType = cntType;
+	}
+
+	public String getCtypeDes() {
+		return ctypeDes;
+	}
+
+	public void setCtypeDes(String ctypeDes) {
+		this.ctypeDes = ctypeDes;
+	}
+
+	public String getAgntNum() {
+		return agntNum;
+	}
+
+	public void setAgntNum(String agntNum) {
+		this.agntNum = agntNum;
+	}
+
+	public String getAggivName() {
+		return aggivName;
+	}
+
+	public void setAggivName(String aggivName) {
+		this.aggivName = aggivName;
+	}
+
+	public String getAgsurName() {
+		return agsurName;
+	}
+
+	public void setAgsurName(String agsurName) {
+		this.agsurName = agsurName;
+	}
+
+	public String getAgntAd01() {
+		return agntAd01;
+	}
+
+	public void setAgntAd01(String agntAd01) {
+		this.agntAd01 = agntAd01;
+	}
+
+	public String getAgntAd02() {
+		return agntAd02;
+	}
+
+	public void setAgntAd02(String agntAd02) {
+		this.agntAd02 = agntAd02;
+	}
+
+	public String getAgntAd03() {
+		return agntAd03;
+	}
+
+	public void setAgntAd03(String agntAd03) {
+		this.agntAd03 = agntAd03;
+	}
+
+	public String getAgntAd04() {
+		return agntAd04;
+	}
+
+	public void setAgntAd04(String agntAd04) {
+		this.agntAd04 = agntAd04;
+	}
+
+	public String getAgntAd05() {
+		return agntAd05;
+	}
+
+	public void setAgntAd05(String agntAd05) {
+		this.agntAd05 = agntAd05;
+	}
+
+	public String getLndmark() {
+		return lndmark;
+	}
+
+	public void setLndmark(String lndmark) {
+		this.lndmark = lndmark;
+	}
+
+	public String getPcode() {
+		return pcode;
+	}
+
+	public void setPcode(String pcode) {
+		this.pcode = pcode;
+	}
+
+	public String getGrossPrem() {
+		return grossPrem;
+	}
+
+	public void setGrossPrem(String grossPrem) {
+		this.grossPrem = grossPrem;
+	}
+
+	public String getPmiscChg() {
+		return pmiscChg;
+	}
+
+	public void setPmiscChg(String pmiscChg) {
+		this.pmiscChg = pmiscChg;
+	}
+
+	public String getSduty() {
+		return sduty;
+	}
+
+	public void setSduty(String sduty) {
+		this.sduty = sduty;
+	}
+
+	public String getAsgnInd() {
+		return asgnInd;
+	}
+
+	public void setAsgnInd(String asgnInd) {
+		this.asgnInd = asgnInd;
+	}
+
+	public String getCpDate() {
+		return cpDate;
+	}
+
+	public void setCpDate(String cpDate) {
+		this.cpDate = cpDate;
+	}
+
+	public String getSinstAmt() {
+		return sinstAmt;
+	}
+
+	public void setSinstAmt(String sinstAmt) {
+		this.sinstAmt = sinstAmt;
+	}
+
+	public String getPtDate() {
+		return ptDate;
+	}
+
+	public void setPtDate(String ptDate) {
+		this.ptDate = ptDate;
+	}
+
+	public String getSplIndic() {
+		return splIndic;
+	}
+
+	public void setSplIndic(String splIndic) {
+		this.splIndic = splIndic;
+	}
+
+	public String getMbnkRef() {
+		return mbnkRef;
+	}
+
+	public void setMbnkRef(String mbnkRef) {
+		this.mbnkRef = mbnkRef;
+	}
+
+	public String getRstaFlag() {
+		return rstaFlag;
+	}
+
+	public void setRstaFlag(String rstaFlag) {
+		this.rstaFlag = rstaFlag;
+	}
+
+	public String getRinternet() {
+		return rinternet;
+	}
+
+	public void setRinternet(String rinternet) {
+		this.rinternet = rinternet;
+	}
+
+	public String getEmailOff() {
+		return emailOff;
+	}
+
+	public void setEmailOff(String emailOff) {
+		this.emailOff = emailOff;
+	}
+
+	public String getAgstdHome01() {
+		return agstdHome01;
+	}
+
+	public void setAgstdHome01(String agstdHome01) {
+		this.agstdHome01 = agstdHome01;
+	}
+
+	public String getAgstdHome02() {
+		return agstdHome02;
+	}
+
+	public void setAgstdHome02(String agstdHome02) {
+		this.agstdHome02 = agstdHome02;
+	}
+
+	public String getAghomePh01() {
+		return aghomePh01;
+	}
+
+	public void setAghomePh01(String aghomePh01) {
+		this.aghomePh01 = aghomePh01;
+	}
+
+	public String getAghomePh02() {
+		return aghomePh02;
+	}
+
+	public void setAghomePh02(String aghomePh02) {
+		this.aghomePh02 = aghomePh02;
+	}
+
+	public String getAgemailOff() {
+		return agemailOff;
+	}
+
+	public void setAgemailOff(String agemailOff) {
+		this.agemailOff = agemailOff;
+	}
+
+	public String getPymtSurc() {
+		return pymtSurc;
+	}
+
+	public void setPymtSurc(String pymtSurc) {
+		this.pymtSurc = pymtSurc;
+	}
+
+	public String getAdsc01() {
+		return adsc01;
+	}
+
+	public void setAdsc01(String adsc01) {
+		this.adsc01 = adsc01;
+	}
+
+	public String getAdsc02() {
+		return adsc02;
+	}
+
+	public void setAdsc02(String adsc02) {
+		this.adsc02 = adsc02;
+	}
+
+	public String getAdsc03() {
+		return adsc03;
+	}
+
+	public void setAdsc03(String adsc03) {
+		this.adsc03 = adsc03;
+	}
+
+	public String getAdsc04() {
+		return adsc04;
+	}
+
+	public void setAdsc04(String adsc04) {
+		this.adsc04 = adsc04;
+	}
+
+	public String getAdsc05() {
+		return adsc05;
+	}
+
+	public void setAdsc05(String adsc05) {
+		this.adsc05 = adsc05;
+	}
+
+	public String getAdsc06() {
+		return adsc06;
+	}
+
+	public void setAdsc06(String adsc06) {
+		this.adsc06 = adsc06;
+	}
+
+	public String getAdsc07() {
+		return adsc07;
+	}
+
+	public void setAdsc07(String adsc07) {
+		this.adsc07 = adsc07;
+	}
+
+	public String getAdsc08() {
+		return adsc08;
+	}
+
+	public void setAdsc08(String adsc08) {
+		this.adsc08 = adsc08;
+	}
+
+	public String getAdsc09() {
+		return adsc09;
+	}
+
+	public void setAdsc09(String adsc09) {
+		this.adsc09 = adsc09;
+	}
+
+	public String getAdsc10() {
+		return adsc10;
+	}
+
+	public void setAdsc10(String adsc10) {
+		this.adsc10 = adsc10;
+	}
+
+	public String getForAttOf() {
+		return forAttOf;
+	}
+
+	public void setForAttOf(String forAttOf) {
+		this.forAttOf = forAttOf;
+	}
+
+	public String getNetAmt() {
+		return netAmt;
+	}
+
+	public void setNetAmt(String netAmt) {
+		this.netAmt = netAmt;
+	}
+
+	public String getBankAccKey() {
+		return bankAccKey;
+	}
+
+	public void setBankAccKey(String bankAccKey) {
+		this.bankAccKey = bankAccKey;
+	}
+
+	public String getIfsc() {
+		return ifsc;
+	}
+
+	public void setIfsc(String ifsc) {
+		this.ifsc = ifsc;
+	}
+
+	public String getBankKey() {
+		return bankKey;
+	}
+
+	public void setBankKey(String bankKey) {
+		this.bankKey = bankKey;
+	}
+
+	public String getBankDesc() {
+		return bankDesc;
+	}
+
+	public void setBankDesc(String bankDesc) {
+		this.bankDesc = bankDesc;
+	}
+
+	public String getBranchDesc() {
+		return branchDesc;
+	}
+
+	public void setBranchDesc(String branchDesc) {
+		this.branchDesc = branchDesc;
+	}
+
+	public String getBankAccDsc() {
+		return bankAccDsc;
+	}
+
+	public void setBankAccDsc(String bankAccDsc) {
+		this.bankAccDsc = bankAccDsc;
+	}
+
+	public String getRemitType() {
+		return remitType;
+	}
+
+	public void setRemitType(String remitType) {
+		this.remitType = remitType;
+	}
+
+	public String getRecDate() {
+		return recDate;
+	}
+
+	public void setRecDate(String recDate) {
+		this.recDate = recDate;
+	}
+
+	public String getAuthCode() {
+		return authCode;
+	}
+
+	public void setAuthCode(String authCode) {
+		this.authCode = authCode;
+	}
+
+	public String getCollAmt() {
+		return collAmt;
+	}
+
+	public void setCollAmt(String collAmt) {
+		this.collAmt = collAmt;
+	}
+
+	public String getStatCode() {
+		return statCode;
+	}
+
+	public void setStatCode(String statCode) {
+		this.statCode = statCode;
+	}
+
+	public String getCownNum() {
+		return cownNum;
+	}
+
+	public void setCownNum(String cownNum) {
+		this.cownNum = cownNum;
+	}
+
+	public String getAsgnNum() {
+		return asgnNum;
+	}
+
+	public void setAsgnNum(String asgnNum) {
+		this.asgnNum = asgnNum;
+	}
+
+	public String getBnyClt() {
+		return bnyClt;
+	}
+
+	public void setBnyClt(String bnyClt) {
+		this.bnyClt = bnyClt;
+	}
+
+	public String getPrmDetails() {
+		return prmDetails;
+	}
+
+	public void setPrmDetails(String prmDetails) {
+		this.prmDetails = prmDetails;
+	}
+
+	public String getMlResInd() {
+		return mlResInd;
+	}
+
+	public void setMlResInd(String mlResInd) {
+		this.mlResInd = mlResInd;
+	}
+
+	public String getChdrStcdE() {
+		return chdrStcdE;
+	}
+
+	public void setChdrStcdE(String chdrStcdE) {
+		this.chdrStcdE = chdrStcdE;
+	}
+
+	public String getNoteLine01() {
+		return noteLine01;
+	}
+
+	public void setNoteLine01(String noteLine01) {
+		this.noteLine01 = noteLine01;
+	}
+
+	public String getNoteLine02() {
+		return noteLine02;
+	}
+
+	public void setNoteLine02(String noteLine02) {
+		this.noteLine02 = noteLine02;
+	}
+
+	public String getNoteLine03() {
+		return noteLine03;
+	}
+
+	public void setNoteLine03(String noteLine03) {
+		this.noteLine03 = noteLine03;
+	}
+
+	public String getNoteLine04() {
+		return noteLine04;
+	}
+
+	public void setNoteLine04(String noteLine04) {
+		this.noteLine04 = noteLine04;
+	}
+
+	public String getNoteLine05() {
+		return noteLine05;
+	}
+
+	public void setNoteLine05(String noteLine05) {
+		this.noteLine05 = noteLine05;
+	}
+
+	public String getZisolName() {
+		return zisolName;
+	}
+
+	public void setZisolName(String zisolName) {
+		this.zisolName = zisolName;
+	}
+
+	public String getDescr() {
+		return descr;
+	}
+
+	public void setDescr(String descr) {
+		this.descr = descr;
+	}
+
+	public String getTdstot() {
+		return tdstot;
+	}
+
+	public void setTdstot(String tdstot) {
+		this.tdstot = tdstot;
+	}
+
+	public String getGross() {
+		return gross;
+	}
+
+	public void setGross(String gross) {
+		this.gross = gross;
+	}
+
+	public String getAgclntNum() {
+		return agclntNum;
+	}
+
+	public void setAgclntNum(String agclntNum) {
+		this.agclntNum = agclntNum;
+	}
+
+	public String getZmastrcd() {
+		return zmastrcd;
+	}
+
+	public void setZmastrcd(String zmastrcd) {
+		this.zmastrcd = zmastrcd;
 	}
 
 	public String getChequeCopy() {
@@ -859,7 +1789,37 @@ public class ChequeReprocessingModel {
 				+ ", bankName=" + bankName + ", paymentMode=" + paymentMode + ", vaccount=" + vaccount + ", dERemark="
 				+ dERemark + ", discrepancyTag=" + discrepancyTag + ", branchname=" + branchname + ", nreNroIndication="
 				+ nreNroIndication + ", discrepancyRaised=" + discrepancyRaised + ", chequeCopy=" + chequeCopy
-				+ ", passbook=" + passbook + ", bankStatement=" + bankStatement + "]";
+				+ ", passbook=" + passbook + ", bankStatement=" + bankStatement + ", payDate=" + payDate + ", authDate="
+				+ authDate + ", clntNum=" + clntNum + ", reqnNo=" + reqnNo + ", cheqNo=" + cheqNo + ", payAmt=" + payAmt
+				+ ", reqnType=" + reqnType + ", chdrNum=" + chdrNum + ", ttmprcNo=" + ttmprcNo + ", salutl=" + salutl
+				+ ", lgivName=" + lgivName + ", lsurName=" + lsurName + ", cltAddr01=" + cltAddr01 + ", cltAddr02="
+				+ cltAddr02 + ", cltAddr03=" + cltAddr03 + ", cltAddr04=" + cltAddr04 + ", cltAddr05=" + cltAddr05
+				+ ", landmark=" + landmark + ", cltpCode=" + cltpCode + ", rmblPhone=" + rmblPhone + ", stdHome01="
+				+ stdHome01 + ", stdHome02=" + stdHome02 + ", homePh01=" + homePh01 + ", homePh02=" + homePh02
+				+ ", description=" + description + ", cntType=" + cntType + ", ctypeDes=" + ctypeDes + ", agntNum="
+				+ agntNum + ", aggivName=" + aggivName + ", agsurName=" + agsurName + ", agntAd01=" + agntAd01
+				+ ", agntAd02=" + agntAd02 + ", agntAd03=" + agntAd03 + ", agntAd04=" + agntAd04 + ", agntAd05="
+				+ agntAd05 + ", lndmark=" + lndmark + ", pcode=" + pcode + ", grossPrem=" + grossPrem + ", pmiscChg="
+				+ pmiscChg + ", sduty=" + sduty + ", asgnInd=" + asgnInd + ", cpDate=" + cpDate + ", sinstAmt="
+				+ sinstAmt + ", ptDate=" + ptDate + ", splIndic=" + splIndic + ", mbnkRef=" + mbnkRef + ", rstaFlag="
+				+ rstaFlag + ", rinternet=" + rinternet + ", emailOff=" + emailOff + ", agstdHome01=" + agstdHome01
+				+ ", agstdHome02=" + agstdHome02 + ", aghomePh01=" + aghomePh01 + ", aghomePh02=" + aghomePh02
+				+ ", agemailOff=" + agemailOff + ", pymtSurc=" + pymtSurc + ", adsc01=" + adsc01 + ", adsc02=" + adsc02
+				+ ", adsc03=" + adsc03 + ", adsc04=" + adsc04 + ", adsc05=" + adsc05 + ", adsc06=" + adsc06
+				+ ", adsc07=" + adsc07 + ", adsc08=" + adsc08 + ", adsc09=" + adsc09 + ", adsc10=" + adsc10
+				+ ", forAttOf=" + forAttOf + ", netAmt=" + netAmt + ", bankAccKey=" + bankAccKey + ", ifsc=" + ifsc
+				+ ", bankKey=" + bankKey + ", bankDesc=" + bankDesc + ", branchDesc=" + branchDesc + ", bankAccDsc="
+				+ bankAccDsc + ", remitType=" + remitType + ", recDate=" + recDate + ", authCode=" + authCode
+				+ ", collAmt=" + collAmt + ", statCode=" + statCode + ", cownNum=" + cownNum + ", asgnNum=" + asgnNum
+				+ ", bnyClt=" + bnyClt + ", prmDetails=" + prmDetails + ", mlResInd=" + mlResInd + ", chdrStcdE="
+				+ chdrStcdE + ", noteLine01=" + noteLine01 + ", noteLine02=" + noteLine02 + ", noteLine03=" + noteLine03
+				+ ", noteLine04=" + noteLine04 + ", noteLine05=" + noteLine05 + ", zisolName=" + zisolName + ", descr="
+				+ descr + ", tdstot=" + tdstot + ", gross=" + gross + ", agclntNum=" + agclntNum + ", zmastrcd="
+				+ zmastrcd + ", mWPARemarkBy=" + mWPARemarkBy + ", mWPARemarkDate=" + mWPARemarkDate + ", prnRemarksBy="
+				+ prnRemarksBy + ", prnRemarksDate=" + prnRemarksDate + ", reconsiledRemarkBy=" + reconsiledRemarkBy
+				+ ", reconsiledRemarkDate=" + reconsiledRemarkDate + ", discrpancyRemarkby=" + discrpancyRemarkby
+				+ ", discrpancyRemarkDate=" + discrpancyRemarkDate + ", recordId=" + recordId + ", paytRefno="
+				+ paytRefno + ", clarification=" + clarification + "]";
 	}
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
@@ -909,7 +1869,6 @@ public class ChequeReprocessingModel {
 		this.amt = amt;
 		this.reconStatus = reconStatus;
 	}
-
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -1037,17 +1996,17 @@ public class ChequeReprocessingModel {
 		this.assigneeName = assigneeName;
 	}
 
-	public ChequeReprocessingModel(String policyNo, String callId, String ownershhip, String status, String reason,
-			String status2, String days) { // hold realse file
-		super();
-		this.policyNo = policyNo;
-		this.callId = callId;
-		this.ownershhip = ownershhip;
-		this.status = status;
-		this.reason = reason;
-		this.status2 = status2;
-		this.days = days;
-	}
+//	public ChequeReprocessingModel(String policyNo, String callId, String ownershhip, String status, String reason,
+//			String status2, String days) { // hold realse file
+//		super();
+//		this.policyNo = policyNo;
+//		this.callId = callId;
+//		this.ownershhip = ownershhip;
+//		this.status = status;
+//		this.reason = reason;
+//		this.status2 = status2;
+//		this.days = days;
+//	}
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String days, String basePrn,
 			String status, String ageing, String reason, String ownershhip) {
@@ -1064,7 +2023,7 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
-			String days) { // scwf 5k
+			String days,String ownershhip) { // scwf 5k  7
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -1072,6 +2031,7 @@ public class ChequeReprocessingModel {
 		this.location1 = location1;
 		this.state = state;
 		this.days = days;
+		this.ownershhip = ownershhip;
 	}
 
 	public ChequeReprocessingModel() {
@@ -1111,7 +2071,7 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String recvdDate, String currentDate, String callId, String policyNo, String trnNo1,
-			String amt1, String remarksBy, String basAmount, String incAmount, String basePrn, String incPrn,
+			String amt1, String trnNo2,String amt2 ,String remarksBy, String basAmount, String incAmount, String basePrn, String incPrn,
 			String remarks) { // unclaim renistment 12
 		super();
 		this.recvdDate = recvdDate;
@@ -1120,6 +2080,8 @@ public class ChequeReprocessingModel {
 		this.policyNo = policyNo;
 		this.trnNo1 = trnNo1;
 		this.amt1 = amt1;
+		this.trnNo2 = trnNo2;
+		this.amt2 = amt2;
 		this.remarksBy = remarksBy;
 		this.basAmount = basAmount;
 		this.incAmount = incAmount;
@@ -1129,4 +2091,406 @@ public class ChequeReprocessingModel {
 
 	}
 
+
+
+
+
+
+
+
+
+
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
+			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
+			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
+			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
+			String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
+			String paymentDate, String ageing, String status2, String reason, String ownershhip, String currentDate,
+			String paymentRequestNo, String chequeDate, String chequeNo, String amt, String reconStatus,
+			String recvdDate, String subType, String callCategory, String callDesc, String tATStatus, String recvdBy,
+			String callSourceRef, String productCode, String accountNo, String ifscCode, String nMCode, String mode,
+			String clientNo, String amount, String repatalert, String oneRsCreditRemarks, String oneRsCheckingName,
+			String indicator, String holdReason, String holdCallid, String department, String callDescHold,
+			String custid, String amt1, String amt2, String amt3, String amt4, String amt5, String trnNo1,
+			String trnNo2, String trnNo3, String trnNo4, String trnNo5, String oldPrnRecon, String remarksBy,
+			String remarkDate, String mWPAName, String clntnumMWPA, String masterBankAccount, String masterIFSC,
+			String masterNmCode, String sparcPrn, String bankName, String paymentMode, String vaccount, String dERemark,
+			String discrepancyTag, String branchname, String nreNroIndication, String discrepancyRaised,
+			String chequeCopy, String passbook, String bankStatement, String payDate, String authDate, String clntNum,
+			String reqnNo, String cheqNo, String payAmt, String reqnType, String chdrNum, String ttmprcNo,
+			String salutl, String lgivName, String lsurName, String cltAddr01, String cltAddr02, String cltAddr03,
+			String cltAddr04, String cltAddr05, String landmark, String cltpCode, String rmblPhone, String stdHome01,
+			String stdHome02, String homePh01, String homePh02, String description, String cntType, String ctypeDes,
+			String agntNum, String aggivName, String agsurName, String agntAd01, String agntAd02, String agntAd03,
+			String agntAd04, String agntAd05, String lndmark, String pcode, String grossPrem, String pmiscChg,
+			String sduty, String asgnInd, String cpDate, String sinstAmt, String ptDate, String splIndic,
+			String mbnkRef, String rstaFlag, String rinternet, String emailOff, String agstdHome01, String agstdHome02,
+			String aghomePh01, String aghomePh02, String agemailOff, String pymtSurc, String adsc01, String adsc02,
+			String adsc03, String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09,
+			String adsc10, String forAttOf, String netAmt, String bankAccKey, String ifsc, String bankKey,
+			String bankDesc, String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode,
+			String collAmt, String statCode, String cownNum, String asgnNum, String bnyClt, String prmDetails,
+			String mlResInd, String chdrStcdE, String noteLine01, String noteLine02, String noteLine03,
+			String noteLine04, String noteLine05, String zisolName, String descr, String tdstot, String gross,
+			String agclntNum, String zmastrcd, String mWPARemarkBy, String mWPARemarkDate, String prnRemarksBy,
+			String prnRemarksDate, String reconsiledRemarkBy, String reconsiledRemarkDate, String discrpancyRemarkby,
+			String discrpancyRemarkDate, String recordId, String paytRefno, String clarification) { // all constructor
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.days = days;
+		this.callLogDate = callLogDate;
+		this.reinstReqstDate = reinstReqstDate;
+		this.transactionNo = transactionNo;
+		this.unclaimedAmt = unclaimedAmt;
+		this.owner = owner;
+		this.basAmount = basAmount;
+		this.incAmount = incAmount;
+		this.basePrn = basePrn;
+		this.incPrn = incPrn;
+		this.remarks = remarks;
+		this.assigneeId = assigneeId;
+		this.assigneeName = assigneeName;
+		this.clientNumber = clientNumber;
+		this.policyStatus = policyStatus;
+		this.custFullName = custFullName;
+		this.status = status;
+		this.dateDeath = dateDeath;
+		this.prn = prn;
+		this.origAmount = origAmount;
+		this.procind = procind;
+		this.paymentReason = paymentReason;
+		this.paymentDate = paymentDate;
+		this.ageing = ageing;
+		this.status2 = status2;
+		this.reason = reason;
+		this.ownershhip = ownershhip;
+		this.currentDate = currentDate;
+		this.paymentRequestNo = paymentRequestNo;
+		this.chequeDate = chequeDate;
+		this.chequeNo = chequeNo;
+		this.amt = amt;
+		this.reconStatus = reconStatus;
+		this.recvdDate = recvdDate;
+		this.subType = subType;
+		this.callCategory = callCategory;
+		this.callDesc = callDesc;
+		this.tATStatus = tATStatus;
+		this.recvdBy = recvdBy;
+		this.callSourceRef = callSourceRef;
+		this.productCode = productCode;
+		this.accountNo = accountNo;
+		this.ifscCode = ifscCode;
+		this.nMCode = nMCode;
+		this.mode = mode;
+		this.clientNo = clientNo;
+		this.amount = amount;
+		this.repatalert = repatalert;
+		OneRsCreditRemarks = oneRsCreditRemarks;
+		OneRsCheckingName = oneRsCheckingName;
+		this.indicator = indicator;
+		this.holdReason = holdReason;
+		this.holdCallid = holdCallid;
+		this.department = department;
+		this.callDescHold = callDescHold;
+		this.custid = custid;
+		this.amt1 = amt1;
+		this.amt2 = amt2;
+		this.amt3 = amt3;
+		this.amt4 = amt4;
+		this.amt5 = amt5;
+		this.trnNo1 = trnNo1;
+		this.trnNo2 = trnNo2;
+		this.trnNo3 = trnNo3;
+		this.trnNo4 = trnNo4;
+		this.trnNo5 = trnNo5;
+		this.oldPrnRecon = oldPrnRecon;
+		this.remarksBy = remarksBy;
+		this.remarkDate = remarkDate;
+		MWPAName = mWPAName;
+		this.clntnumMWPA = clntnumMWPA;
+		this.masterBankAccount = masterBankAccount;
+		this.masterIFSC = masterIFSC;
+		this.masterNmCode = masterNmCode;
+		this.sparcPrn = sparcPrn;
+		this.bankName = bankName;
+		this.paymentMode = paymentMode;
+		this.vaccount = vaccount;
+		this.dERemark = dERemark;
+		this.discrepancyTag = discrepancyTag;
+		this.branchname = branchname;
+		this.nreNroIndication = nreNroIndication;
+		this.discrepancyRaised = discrepancyRaised;
+		this.chequeCopy = chequeCopy;
+		this.passbook = passbook;
+		this.bankStatement = bankStatement;
+		this.payDate = payDate;
+		this.authDate = authDate;
+		this.clntNum = clntNum;
+		this.reqnNo = reqnNo;
+		this.cheqNo = cheqNo;
+		this.payAmt = payAmt;
+		this.reqnType = reqnType;
+		this.chdrNum = chdrNum;
+		this.ttmprcNo = ttmprcNo;
+		this.salutl = salutl;
+		this.lgivName = lgivName;
+		this.lsurName = lsurName;
+		this.cltAddr01 = cltAddr01;
+		this.cltAddr02 = cltAddr02;
+		this.cltAddr03 = cltAddr03;
+		this.cltAddr04 = cltAddr04;
+		this.cltAddr05 = cltAddr05;
+		this.landmark = landmark;
+		this.cltpCode = cltpCode;
+		this.rmblPhone = rmblPhone;
+		this.stdHome01 = stdHome01;
+		this.stdHome02 = stdHome02;
+		this.homePh01 = homePh01;
+		this.homePh02 = homePh02;
+		this.description = description;
+		this.cntType = cntType;
+		this.ctypeDes = ctypeDes;
+		this.agntNum = agntNum;
+		this.aggivName = aggivName;
+		this.agsurName = agsurName;
+		this.agntAd01 = agntAd01;
+		this.agntAd02 = agntAd02;
+		this.agntAd03 = agntAd03;
+		this.agntAd04 = agntAd04;
+		this.agntAd05 = agntAd05;
+		this.lndmark = lndmark;
+		this.pcode = pcode;
+		this.grossPrem = grossPrem;
+		this.pmiscChg = pmiscChg;
+		this.sduty = sduty;
+		this.asgnInd = asgnInd;
+		this.cpDate = cpDate;
+		this.sinstAmt = sinstAmt;
+		this.ptDate = ptDate;
+		this.splIndic = splIndic;
+		this.mbnkRef = mbnkRef;
+		this.rstaFlag = rstaFlag;
+		this.rinternet = rinternet;
+		this.emailOff = emailOff;
+		this.agstdHome01 = agstdHome01;
+		this.agstdHome02 = agstdHome02;
+		this.aghomePh01 = aghomePh01;
+		this.aghomePh02 = aghomePh02;
+		this.agemailOff = agemailOff;
+		this.pymtSurc = pymtSurc;
+		this.adsc01 = adsc01;
+		this.adsc02 = adsc02;
+		this.adsc03 = adsc03;
+		this.adsc04 = adsc04;
+		this.adsc05 = adsc05;
+		this.adsc06 = adsc06;
+		this.adsc07 = adsc07;
+		this.adsc08 = adsc08;
+		this.adsc09 = adsc09;
+		this.adsc10 = adsc10;
+		this.forAttOf = forAttOf;
+		this.netAmt = netAmt;
+		this.bankAccKey = bankAccKey;
+		this.ifsc = ifsc;
+		this.bankKey = bankKey;
+		this.bankDesc = bankDesc;
+		this.branchDesc = branchDesc;
+		this.bankAccDsc = bankAccDsc;
+		this.remitType = remitType;
+		this.recDate = recDate;
+		this.authCode = authCode;
+		this.collAmt = collAmt;
+		this.statCode = statCode;
+		this.cownNum = cownNum;
+		this.asgnNum = asgnNum;
+		this.bnyClt = bnyClt;
+		this.prmDetails = prmDetails;
+		this.mlResInd = mlResInd;
+		this.chdrStcdE = chdrStcdE;
+		this.noteLine01 = noteLine01;
+		this.noteLine02 = noteLine02;
+		this.noteLine03 = noteLine03;
+		this.noteLine04 = noteLine04;
+		this.noteLine05 = noteLine05;
+		this.zisolName = zisolName;
+		this.descr = descr;
+		this.tdstot = tdstot;
+		this.gross = gross;
+		this.agclntNum = agclntNum;
+		this.zmastrcd = zmastrcd;
+		this.mWPARemarkBy = mWPARemarkBy;
+		this.mWPARemarkDate = mWPARemarkDate;
+		this.prnRemarksBy = prnRemarksBy;
+		this.prnRemarksDate = prnRemarksDate;
+		this.reconsiledRemarkBy = reconsiledRemarkBy;
+		this.reconsiledRemarkDate = reconsiledRemarkDate;
+		this.discrpancyRemarkby = discrpancyRemarkby;
+		this.discrpancyRemarkDate = discrpancyRemarkDate;
+		this.recordId = recordId;
+		this.paytRefno = paytRefno;
+		this.clarification = clarification;
+	}
+
+
+
+
+	public ChequeReprocessingModel(String currentDate, String recvdDate, String clientNumber, String reqnNo,
+			String cheqNo, String payAmt, String reqnType, String policyNo, String ttmprcNo, String salutl,
+			String custFullName, String lsurName, String cltAddr01, String cltAddr02, String cltAddr03,
+			String cltAddr04, String cltAddr05, String landmark, String cltpCode, String rmblPhone, String stdHome01,
+			String stdHome02, String homePh01, String homePh02, String description, String cntType, String ctypeDes,
+			String agntNum, String aggivName, String agsurName, String agntAd01, String agntAd02, String agntAd03,
+			String agntAd04, String agntAd05, String lndmark, String pcode, String grossPrem, String pmiscChg,
+			String sduty, String asgnInd, String cpDate, String sinstAmt, String ptDate, String splIndic,
+			String mbnkRef, String rstaFlag, String rinternet, String emailOff, String agstdHome01, String agstdHome02,
+			String aghomePh01, String aghomePh02, String agemailOff, String pymtSurc, String adsc01, String adsc02,
+			String adsc03, String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09,
+			String adsc10, String forAttOf, String netAmt, String bankAccKey, String ifsc, String bankKey,
+			String bankDesc, String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode,
+			String collAmt, String statCode, String cownNum, String asgnNum, String bnyClt, String prmDetails,
+			String mlResInd, String chdrStcdE, String noteLine01, String noteLine02, String noteLine03,
+			String noteLine04, String noteLine05, String zisolName, String descr, String tdstot, String gross,
+			String agclntNum, String zmastrcd) { // one rs constructor
+		super();
+		this.currentDate = currentDate;
+		this.recvdDate = recvdDate;
+		this.clientNumber = clientNumber;
+		this.reqnNo = reqnNo;
+        this.cheqNo = cheqNo;
+        this.payAmt = payAmt;
+		this.reqnType = reqnType;
+        this.policyNo = policyNo;
+        this.ttmprcNo = ttmprcNo;
+		this.salutl = salutl;
+		this.custFullName = custFullName;
+        this.lsurName = lsurName;
+		this.cltAddr01 = cltAddr01;
+		this.cltAddr02 = cltAddr02;
+		this.cltAddr03 = cltAddr03;
+		this.cltAddr04 = cltAddr04;
+		this.cltAddr05 = cltAddr05;
+		this.landmark = landmark;
+		this.cltpCode = cltpCode;
+		this.rmblPhone = rmblPhone;
+		this.stdHome01 = stdHome01;
+		this.stdHome02 = stdHome02;
+		this.homePh01 = homePh01;
+		this.homePh02 = homePh02;
+		this.description = description;
+		this.cntType = cntType;
+		this.ctypeDes = ctypeDes;
+		this.agntNum = agntNum;
+		this.aggivName = aggivName;
+		this.agsurName = agsurName;
+		this.agntAd01 = agntAd01;
+		this.agntAd02 = agntAd02;
+		this.agntAd03 = agntAd03;
+		this.agntAd04 = agntAd04;
+		this.agntAd05 = agntAd05;
+		this.lndmark = lndmark;
+		this.pcode = pcode;
+		this.grossPrem = grossPrem;
+		this.pmiscChg = pmiscChg;
+		this.sduty = sduty;
+		this.asgnInd = asgnInd;
+		this.cpDate = cpDate;
+		this.sinstAmt = sinstAmt;
+		this.ptDate = ptDate;
+		this.splIndic = splIndic;
+		this.mbnkRef = mbnkRef;
+		this.rstaFlag = rstaFlag;
+		this.rinternet = rinternet;
+		this.emailOff = emailOff;
+		this.agstdHome01 = agstdHome01;
+		this.agstdHome02 = agstdHome02;
+		this.aghomePh01 = aghomePh01;
+		this.aghomePh02 = aghomePh02;
+		this.agemailOff = agemailOff;
+		this.pymtSurc = pymtSurc;
+		this.adsc01 = adsc01;
+		this.adsc02 = adsc02;
+		this.adsc03 = adsc03;
+		this.adsc04 = adsc04;
+		this.adsc05 = adsc05;
+		this.adsc06 = adsc06;
+		this.adsc07 = adsc07;
+		this.adsc08 = adsc08;
+		this.adsc09 = adsc09;
+		this.adsc10 = adsc10;
+		this.forAttOf = forAttOf;
+		this.netAmt = netAmt;
+		this.bankAccKey = bankAccKey;
+		this.ifsc = ifsc;
+		this.bankKey = bankKey;
+		this.bankDesc = bankDesc;
+		this.branchDesc = branchDesc;
+		this.bankAccDsc = bankAccDsc;
+		this.remitType = remitType;
+		this.recDate = recDate;
+		this.authCode = authCode;
+		this.collAmt = collAmt;
+		this.statCode = statCode;
+		this.cownNum = cownNum;
+		this.asgnNum = asgnNum;
+		this.bnyClt = bnyClt;
+		this.prmDetails = prmDetails;
+		this.mlResInd = mlResInd;
+		this.chdrStcdE = chdrStcdE;
+		this.noteLine01 = noteLine01;
+		this.noteLine02 = noteLine02;
+		this.noteLine03 = noteLine03;
+		this.noteLine04 = noteLine04;
+		this.noteLine05 = noteLine05;
+		this.zisolName = zisolName;
+		this.descr = descr;
+		this.tdstot = tdstot;
+		this.gross = gross;
+		this.agclntNum = agclntNum;
+		this.zmastrcd = zmastrcd;
+	}
+
+
+
+
+	public ChequeReprocessingModel(String recordId,String chequeNo,String accountNo, String amt, String prn,String paytRefno
+			) {   //6 stop payment file 
+		super();
+		this.recordId = recordId;
+		this.chequeNo = chequeNo;
+		this.accountNo = accountNo;
+		this.amt = amt;
+		this.paytRefno = paytRefno;
+		this.prn = prn;
+	}
+
+
+
+	public ChequeReprocessingModel(String recordId,String chequeNo,String accountNo, String amt, String paytRefno,String prn,
+			String clarification,String callId
+			) {   //8 stop payment file jcr
+		super();
+		this.recordId = recordId;
+		this.chequeNo = chequeNo;
+		this.accountNo = accountNo;
+		this.amt = amt;
+		this.paytRefno = paytRefno;
+		this.prn = prn;
+		this.clarification = clarification;
+		this.callId =callId;
+
+		
+	}
+
+
+
+
+	
+
+
+	
+	
 }

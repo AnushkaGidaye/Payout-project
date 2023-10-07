@@ -69,4 +69,11 @@ public class Cncbasedupl_repoimpl  implements Cncbasedupl_repo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+
+	@Override
+	public String inertMergeIfsc(String sql, List<MapSqlParameterSource> paramList) {
+		return sql;
+//		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+//		return rowAff.toString();
+	}
 }

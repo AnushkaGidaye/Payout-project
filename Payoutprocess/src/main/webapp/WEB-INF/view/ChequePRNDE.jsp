@@ -155,7 +155,7 @@
 									</tr>
 	                                 <tr>
 										<td><b>Remarks By</b></td>
-										<td style="padding-left: 10px;" class="oremark"><input type="text" name="remarksBy"
+										<td style="padding-left: 10px;" class="oremark"><input type="text" name="prnRemarksBy"
 										 readonly
 											tabindex=-1 value="${user.getEmpid() }" 
 											 class="readonly"></td>
@@ -165,7 +165,7 @@
 									<tr>
 										<td><b>Remark Date</b></td>
 										<td style="padding-left: 10px;" class="oremark"><input type="text" readonly
-											value="${currentdate}" name="remarkDate" id="remarkDate"
+											value="${currentdate}" name="prnRemarksDate" id="remarkDate"
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>
 								</table>

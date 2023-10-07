@@ -59,47 +59,34 @@ public class ExceptionAllRepoimpl implements ExceptionAssigneeAllFileRepo {
 		String username = user.getEmpid();
 
 
-		String sql = "INSERT INTO [payout].[dbo].[tbl_totcheque]([Date], [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount], [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason], [NatureOfRefund], [PAYDATE], [AuthDate], [LANno], [AgentID], [PrintingDate], [ChequeNo], [WastageChequeNo], [DispatchDate], [Branchname], [BranchCode], [FinalDecision], [FinalDestination], [Courier], [REF], [PickupDate], [AirwayBillNumber], [Status], [StandardRemarks],upl_date,upl_name) VALUES (:date, :customerName, :prnNo, :contractNo, :productCode, :paymentAmount, :netAmt, :tdsAmount, :clientNo, :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo, :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate, :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref, :pickupDate, :airwayBillNumber, :status, :standardRemarks,'"
+		String sql = "INSERT INTO [payout].[dbo].[tbl_totcheque]([Date], [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount], [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason], [NatureOfRefund], [PAYDATE], [AuthDate], [LANno], [AgentID], [PrintingDate], [ChequeNo], [WastageChequeNo], [DispatchDate], [Branchname], [BranchCode], [FinalDecision], [FinalDestination], [Courier], [REF], [PickupDate], [AirwayBillNumber], [Status], [StandardRemarks],INSTRUCTIONS,upl_date,upl_name) VALUES (:date, :customerName, :prnNo, :contractNo, :productCode, :paymentAmount, :netAmt, :tdsAmount, :clientNo, :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo, :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate, :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref, :pickupDate, :airwayBillNumber, :status, :standardRemarks,:instructions,'"
 				+ today + "',('" + username + "'))";
-		// String sql="INSERT INTO [payout].[dbo].[tbl_totcheque] ([Date],
-		// [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount],
-		// [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason],
-		// [NatureOfRefund], [PAYDATE], [AuthDate], [LANno], [AgentID], [PrintingDate],
-		// [ChequeNo], [WastageChequeNo], [DispatchDate], [Branchname], [BranchCode],
-		// [FinalDecision], [FinalDestination], [Courier], [REF], [PickupDate],
-		// [AirwayBillNumber], [Status], [StandardRemarks]) VALUES(:date, :customerName,
-		// :prnNo, :contractNo, :productCode, CAST(:paymentAmount AS numeric),
-		// CAST(:netAmt AS numeric), CAST(:tdsAmount AS numeric), :clientNo,
-		// :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo,
-		// :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate,
-//		 :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref,
-//		 :pickupDate, :airwayBillNumber, :status, :standardRemarks)";
 
 		int[] rowAff = namedParameterJdbcTemplate.batchUpdate(sql,
 				paramList.toArray(new SqlParameterSource[paramList.size()]));
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set Date=null where Date='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set CustomerName=null where CustomerName='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PRNNo=null where PRNNo='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set contractNo=null where contractNo='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set Productcode=null where Productcode='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PaymentAmount=null where PaymentAmount='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set NetAmt=null where NetAmt='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set TDSAmount=null where TDSAmount='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set ClientNo=null where ClientNo='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PaymentReason=null where PaymentReason='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set NatureOfRefund=null where NatureOfRefund='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PAYDATE=null where PAYDATE='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set AuthDate=null where AuthDate='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set LANno=null where LANno='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set AgentID=null where AgentID='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PrintingDate=null where PrintingDate='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set ChequeNo=null where ChequeNo='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set FinalDecision=null where FinalDecision='';");
-		Jdbctemplate
-				.update("update [payout].[dbo].[tbl_totcheque]  set FinalDestination=null where FinalDestination='';");
-		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set Status=null where Status='';");
-		Jdbctemplate
-				.update("update [payout].[dbo].[tbl_totcheque]  set StandardRemarks=null where StandardRemarks='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set Date=null where Date='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set CustomerName=null where CustomerName='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PRNNo=null where PRNNo='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set contractNo=null where contractNo='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set Productcode=null where Productcode='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PaymentAmount=null where PaymentAmount='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set NetAmt=null where NetAmt='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set TDSAmount=null where TDSAmount='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set ClientNo=null where ClientNo='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PaymentReason=null where PaymentReason='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set NatureOfRefund=null where NatureOfRefund='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PAYDATE=null where PAYDATE='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set AuthDate=null where AuthDate='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set LANno=null where LANno='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set AgentID=null where AgentID='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set PrintingDate=null where PrintingDate='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set ChequeNo=null where ChequeNo='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set FinalDecision=null where FinalDecision='';");
+//		Jdbctemplate
+//				.update("update [payout].[dbo].[tbl_totcheque]  set FinalDestination=null where FinalDestination='';");
+//		Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque]  set Status=null where Status='';");
+//		Jdbctemplate
+//				.update("update [payout].[dbo].[tbl_totcheque]  set StandardRemarks=null where StandardRemarks='';");
 
 		return rowAff.toString();
 
