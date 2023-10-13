@@ -128,7 +128,7 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 			baseFileModel.setEpmCallDesc(rs.getString("calldesc"));
 			baseFileModel.setEpmRecevDate(rs.getString("recvd"));
 			baseFileModel.setEpmAccNumber(rs.getString("epmac"));
-//			baseFileModel.setEpmCallDesc(rs.getString("calldesc"));
+			baseFileModel.setOnersaccno(rs.getString("onersaccno"));
 			return baseFileModel;
 		}
 	}
@@ -168,7 +168,7 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custname,appno,bankaccno,ifsccode,bankacc,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where ([T01_assignto] is null or [T01_assignto] = '') and T01_flag = 'Y' and [T01_Remarks] = 'Need To Be Check' order by maturitydate asc",
+						"select top(1) reqntype,remark,contractno,clientnumber,custname,appno,bankaccno,ifsccode,bankacc,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,onersaccno from [payout].[dbo].[payoutfile] where ([T01_assignto] is null or [T01_assignto] = '') and T01_flag = 'Y' and [T01_Remarks] = 'Need To Be Check' order by maturitydate asc",
 						new BaseFileRowMapperT1());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set [T01_assignto]=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where ([T01_assignto] is null or [T01_assignto] = '') and T01_flag='Y' and [T01_Remarks] = 'Need To Be Check')",
@@ -204,7 +204,7 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custname,appno,epmac,ifsccode,bankacc,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where T01_flag = 'Y' and [contractno] =  ? and ([T01_Remarks]!='Ok To Process' or T01_Remarks is null)",
+				"select reqntype,remark,contractno,clientnumber,custname,appno,epmac,ifsccode,bankacc,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,onersaccno from [payout].[dbo].[payoutfile] where T01_flag = 'Y' and [contractno] =  ? and ([T01_Remarks]!='Ok To Process' or T01_Remarks is null)",
 				new BaseFileRowMapperT1(), policyData);
 
 		return getdata;
@@ -216,7 +216,7 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custname,appno,epmac,bankacc,ifsccode,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where T01_flag = 'Y' and [contractno] =  ? and [T01_Remarks]='Need To Be Check'",
+				"select reqntype,remark,contractno,clientnumber,custname,appno,epmac,bankacc,ifsccode,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,onersaccno from [payout].[dbo].[payoutfile] where T01_flag = 'Y' and [contractno] =  ? and [T01_Remarks]='Need To Be Check'",
 				new BaseFileRowMapperT1(), policyData);
 
 		return getdata;
@@ -351,20 +351,25 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 	}
 	
 	@Override
-	public boolean insertDataEntry(BaseFile coinitiated, String policyno, String Vaccountnumber) {
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno, String Vaccountnumber, String ifsccode) {
 
 		try {
-			
-			if(coinitiated.getAccountnumber() == coinitiated.getOnersaccno() && coinitiated.getCustomername() == coinitiated.getOnersname()) {
-				jdbctemplate.update("update [payout].[dbo].[payoutfile] set [T01_Remarks] = 'Ok To Process' , [current_Status] = 'REONE DONE' ,[T01_finalRemarks] = 'OK TO PROCESS ONE RS' , T01_Flag='Y' , [T01_assignto] = 'System Done',[bankacc] = ? where contractno=?",Vaccountnumber,policyno);
+			if(coinitiated.getPolicyno() != null) {
+				
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set [T01_Remarks]='ONE RS NOT DONE', [bankacc] = ?,[ifsccode]=? where contractno=?",Vaccountnumber,ifsccode,policyno);
+				
+			}
+		else if(coinitiated.getAccountnumber() == coinitiated.getOnersaccno() && coinitiated.getCustomername() == coinitiated.getOnersname()) {
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set [T01_Remarks] = 'Ok To Process' , [current_Status] = 'REONE DONE' ,[T01_finalRemarks] = 'OK TO PROCESS ONE RS' , T01_Flag='Y' , [T01_assignto] = 'System Done',[bankacc] = ?,[ifsccode]=? where contractno=?",Vaccountnumber,ifsccode,policyno);
+				System.out.println("ifsc"+ifsccode);
 			}
 			
 			else if(coinitiated.getOnersname()=="NA" || coinitiated.getCustName() != coinitiated.getOnersname()){
 				
-				jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING' , T01_Flag='Y',[bankacc] = ? where contractno=?",Vaccountnumber,policyno);
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING' , T01_Flag='Y',[bankacc] = ?,[ifsccode]=? where contractno=?",Vaccountnumber,ifsccode,policyno);
 				
 			}else {
-				jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T01_Flag='Y' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark='Data Entry',[bankacc] = ? and contractno=?",Vaccountnumber,policyno);
+				jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T01_Flag='Y' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark='Data Entry',[bankacc] = ?,[ifsccode]=? and contractno=?",Vaccountnumber,ifsccode,policyno);
 			}
 //
 //			if (coinitiated.getDiscripancytag() != "") {
@@ -492,7 +497,7 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 
 			if (count > 0) {
 				//getData = jdbctemplate.queryForObject("select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T01_assignto is null or T01_assignto = '') and T01_flag = 'Y' and [T01_Remarks] = 'Data Entry' order by maturitydate asc",new BaseFileRowMapper());
-				getData = jdbctemplate.queryForObject("select top(1) reqntype,remark,contractno,clientnumber,custname,appno,epmac,ifsccode,bankacc,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T01_assignto is null or T01_assignto = '') and T01_flag = 'Y' and T01_Remarks is null order by maturitydate asc",new BaseFileRowMapperT1());
+				getData = jdbctemplate.queryForObject("select top(1) reqntype,remark,contractno,clientnumber,custname,appno,epmac,ifsccode,bankacc,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,onersaccno from [payout].[dbo].[payoutfile] where (T01_assignto is null or T01_assignto = '') and T01_flag = 'Y' and T01_Remarks is null order by maturitydate asc",new BaseFileRowMapperT1());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where ([T01_assignto] is null or [T01_assignto] = '') and T01_flag='Y' and  T01_Remarks is null)",
 						empId);

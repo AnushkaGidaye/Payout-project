@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,6 +22,9 @@ public class LoanContractBoUpl implements UploadProcessor {
 
 	@Autowired
 	LoanUploadService loanupload;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -56,6 +60,8 @@ public class LoanContractBoUpl implements UploadProcessor {
 			}
 
 			loanupload.insertLoanContractBo(paramList, s);
+			
+			jdbctemplate.update("update [payout].[dbo].[tbl_LoanFileName] set flag='N' where [LoanFileName]='Payout_Contract_Level_Prompt'");
 
 		}
 

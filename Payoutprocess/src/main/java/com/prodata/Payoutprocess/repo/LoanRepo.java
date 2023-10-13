@@ -13,6 +13,8 @@ public interface LoanRepo {
 	public String insertLoanContractBo(String query, List<MapSqlParameterSource> params);
 
 	List<String> LoanfetchFileName();
+	
+	List<String> fetchdiscripancytag();
 
 	
 	
