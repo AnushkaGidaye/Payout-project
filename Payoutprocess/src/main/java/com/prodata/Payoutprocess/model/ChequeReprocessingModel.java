@@ -25,7 +25,7 @@ public class ChequeReprocessingModel {
 			noteLine03, noteLine04, noteLine05, zisolName, descr, tdstot, gross, agclntNum, zmastrcd,
 			
 			 mWPARemarkBy,mWPARemarkDate,prnRemarksBy,prnRemarksDate,reconsiledRemarkBy,reconsiledRemarkDate,discrpancyRemarkby,
-			 discrpancyRemarkDate,recordId,paytRefno,clarification;
+			 discrpancyRemarkDate,recordId,paytRefno,clarification,noc,lanno,nocDate,mergeIfsc;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -118,6 +118,62 @@ public class ChequeReprocessingModel {
 	
 	
 	
+	public String getNoc() {
+		return noc;
+	}
+
+
+
+
+	public String getMergeIfsc() {
+		return mergeIfsc;
+	}
+
+
+
+
+	public void setMergeIfsc(String mergeIfsc) {
+		this.mergeIfsc = mergeIfsc;
+	}
+
+
+
+
+	public void setNoc(String noc) {
+		this.noc = noc;
+	}
+
+
+
+
+	public String getLanno() {
+		return lanno;
+	}
+
+
+
+
+	public void setLanno(String lanno) {
+		this.lanno = lanno;
+	}
+
+
+
+
+	public String getNocDate() {
+		return nocDate;
+	}
+
+
+
+
+	public void setNocDate(String nocDate) {
+		this.nocDate = nocDate;
+	}
+
+
+
+
 	public String getClarification() {
 		return clarification;
 	}
@@ -1819,7 +1875,8 @@ public class ChequeReprocessingModel {
 				+ prnRemarksBy + ", prnRemarksDate=" + prnRemarksDate + ", reconsiledRemarkBy=" + reconsiledRemarkBy
 				+ ", reconsiledRemarkDate=" + reconsiledRemarkDate + ", discrpancyRemarkby=" + discrpancyRemarkby
 				+ ", discrpancyRemarkDate=" + discrpancyRemarkDate + ", recordId=" + recordId + ", paytRefno="
-				+ paytRefno + ", clarification=" + clarification + "]";
+				+ paytRefno + ", clarification=" + clarification + ", noc=" + noc + ", lanno=" + lanno + ", nocDate="
+				+ nocDate + ", mergeIfsc=" + mergeIfsc + "]";
 	}
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
@@ -2071,8 +2128,9 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String recvdDate, String currentDate, String callId, String policyNo, String trnNo1,
-			String amt1, String trnNo2,String amt2 ,String remarksBy, String basAmount, String incAmount, String basePrn, String incPrn,
-			String remarks) { // unclaim renistment 12
+			String amt1, String trnNo2,String amt2 ,String trnNo3,String amt3,String trnNo4,String amt4 ,String trnNo5,String amt5,
+	String remarksBy, String basAmount, String incAmount, String basePrn, String incPrn,
+			String remarks) { // unclaim renistment 20
 		super();
 		this.recvdDate = recvdDate;
 		this.currentDate = currentDate;
@@ -2082,6 +2140,12 @@ public class ChequeReprocessingModel {
 		this.amt1 = amt1;
 		this.trnNo2 = trnNo2;
 		this.amt2 = amt2;
+		this.trnNo3 = trnNo3;
+		this.amt3 = amt3;
+		this.trnNo4 = trnNo4;
+		this.amt4 = amt4;
+		this.trnNo5 = trnNo5;
+		this.amt5 = amt5;
 		this.remarksBy = remarksBy;
 		this.basAmount = basAmount;
 		this.incAmount = incAmount;
@@ -2097,6 +2161,13 @@ public class ChequeReprocessingModel {
 
 
 
+
+
+
+
+
+
+	
 
 
 
@@ -2134,7 +2205,8 @@ public class ChequeReprocessingModel {
 			String noteLine04, String noteLine05, String zisolName, String descr, String tdstot, String gross,
 			String agclntNum, String zmastrcd, String mWPARemarkBy, String mWPARemarkDate, String prnRemarksBy,
 			String prnRemarksDate, String reconsiledRemarkBy, String reconsiledRemarkDate, String discrpancyRemarkby,
-			String discrpancyRemarkDate, String recordId, String paytRefno, String clarification) { // all constructor
+			String discrpancyRemarkDate, String recordId, String paytRefno, String clarification, String noc,
+			String lanno, String nocDate, String mergeIfsc) {  // all value constructor 
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -2333,6 +2405,10 @@ public class ChequeReprocessingModel {
 		this.recordId = recordId;
 		this.paytRefno = paytRefno;
 		this.clarification = clarification;
+		this.noc = noc;
+		this.lanno = lanno;
+		this.nocDate = nocDate;
+		this.mergeIfsc = mergeIfsc;
 	}
 
 

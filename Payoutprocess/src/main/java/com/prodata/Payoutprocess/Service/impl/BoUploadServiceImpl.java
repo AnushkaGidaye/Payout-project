@@ -63,7 +63,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 //		jdbctemplate.update("truncate table [payout].[dbo].[prn_reqiure]");
 		String sql = "insert into [payout].[dbo].[prn_reqiure] ([contractnumber],[sacscode],[sacstype],[paytype],[prn],[paymentdate],[origamount],[procind],[paymentreason],[upl_date],[upl_name]) values (:contractnumber,:sacscode,:sacstype,:paytype,:prn,:paymentdate,:origamount,:procind,:paymentreason,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		jdbctemplate.update("Delete from [payout].[dbo].[prn_reqiure] where paytype in ('R','')");
 		return Bouplrepo.insertprnreqiure(sql, paramList);
 	}
@@ -94,17 +94,17 @@ public class BoUploadServiceImpl implements BoUploadService {
 		String username = user.getEmpid();
 
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_scwf]");
-		String sql = "insert into [payout].[dbo].[tbl_scwf]([Status],[Run_Date],[Start_Time],[End_Time],[Messages],[Message_Data],[Contract],[trnvalue1],[trn_no1],[amt1],[trnvalue2],[trn_no2],[amt2],[trnvalue3],[trn_no3],[amt3],[trnvalue4],[trn_no4],[amt4],[trnvalue5],[trn_no5],[amt5],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo1,:trnNum1, :trnAmt1,:trnNo2,:trnNum2,:trnAmt2,:trnNo3,:trnNum3,:trnAmt3,:trnNo4,:trnNum4,:trnAmt4,:trnNo5,:trnNum5,:trnAmt5,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		String sql = "insert into [payout].[dbo].[tbl_scwf]([Status],[Run_Date],[Start_Time],[End_Time],[Messages],[Message_Data],[Contract],[trnvalue1],[trn_no1],[amt1],[trnvalue2],[trn_no2],[amt2],[trnvalue3],[trn_no3],[amt3],[trnvalue4],[trn_no4],[amt4],[trnvalue5],[trn_no5],[amt5],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo1,:trnNum1, :trnAmt1,:trnNo2,:trnNum2,:trnAmt2,:trnNo3,:trnNum3,:trnAmt3,:trnNo4,:trnNum4,:trnAmt4,:trnNo5,:trnNum5,:trnAmt5,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
 		return Bouplrepo.insertscwf(sql, paramList);
 	}
-	
 
 	public void insertscwf(String status, String runDate, String startTime, String endTime, String messages,
 			String messageData, String contract, String trnNo1, String trnNum1, String trnAmt1, String trnNo2,
 			String trnNum2, String trnAmt2, String trnNo3, String trnNum3, String trnAmt3, String trnNo4,
 			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5,
 			List<MapSqlParameterSource> paramList) {
-        MapSqlParameterSource param = new MapSqlParameterSource();
+		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("status", status);
 		param.addValue("runDate", runDate);
 		param.addValue("startTime", startTime);
@@ -113,21 +113,21 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("messageData", messageData);
 		param.addValue("contract", contract);
 		param.addValue("trnNo1", trnNo1);
-	    param.addValue("trnNum1", trnNum1);
-	    param.addValue("trnAmt1", trnAmt1);
+		param.addValue("trnNum1", trnNum1);
+		param.addValue("trnAmt1", trnAmt1);
 		param.addValue("trnNo2", trnNo2);
 		param.addValue("trnNum2", trnNum2);
 		param.addValue("trnAmt2", trnAmt2);
 		param.addValue("trnNo3", trnNo3);
-        param.addValue("trnNum3", trnNum3);
+		param.addValue("trnNum3", trnNum3);
 		param.addValue("trnAmt3", trnAmt3);
 		param.addValue("trnNo4", trnNo4);
-        param.addValue("trnNum4", trnNum4);
+		param.addValue("trnNum4", trnNum4);
 		param.addValue("trnAmt4", trnAmt4);
 		param.addValue("trnNo5", trnNo5);
-        param.addValue("trnNum5", trnNum5);
+		param.addValue("trnNum5", trnNum5);
 		param.addValue("trnAmt5", trnAmt5);
-        paramList.add(param);
+		paramList.add(param);
 	}
 
 	// ================================================================================================================================================================================================
@@ -185,7 +185,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		paramList1.add(param);
 
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------------------------------------------------------------------
 
 	@Override
 	public String insertmwpaquery(List<MapSqlParameterSource> paramList2, HttpSession s) {
@@ -212,9 +212,8 @@ public class BoUploadServiceImpl implements BoUploadService {
 		paramList2.add(param);
 	}
 
-	
-	//-----------------------------------------------------------------------------------------------------------------------------------------
-	
+	// -----------------------------------------------------------------------------------------------------------------------------------------
+
 	@Override
 	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList3, HttpSession s) {
 
@@ -228,13 +227,15 @@ public class BoUploadServiceImpl implements BoUploadService {
 	}
 
 	@Override
-	public void insertmwpaReport5query(String chdrnum, String role,String clntnum,List<MapSqlParameterSource> paramList3) {
+	public void insertmwpaReport5query(String chdrnum, String role, String clntnum,
+			List<MapSqlParameterSource> paramList3) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("chdrnum", chdrnum);
 		param.addValue("role", role);
 		param.addValue("clntnum", clntnum);
 		paramList3.add(param);
 	}
+
 //-----------------------------------------------------------------------------------------------------------------------------------------
 	@Override
 	public String insertmwpaReport6query(List<MapSqlParameterSource> paramList4, HttpSession s) {
@@ -249,11 +250,12 @@ public class BoUploadServiceImpl implements BoUploadService {
 	}
 
 	@Override
-	public void insertmwpaReport6query(String clientNumber, String custFullName, List<MapSqlParameterSource> paramList4) {
+	public void insertmwpaReport6query(String clientNumber, String custFullName,
+			List<MapSqlParameterSource> paramList4) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("clientNumber", clientNumber);
 		param.addValue("custFullName", custFullName);
-	    paramList4.add(param);
+		paramList4.add(param);
 	}
 
 	// ================================================================================================================================================================================================
@@ -271,9 +273,10 @@ public class BoUploadServiceImpl implements BoUploadService {
 
 	@Override
 	public void insertstale(String status, String runDate, String startTime, String endTime, String messages,
-			String messageData, String contract,String trnNo1, String trnNum1, String trnAmt1, String trnNo2,
+			String messageData, String contract, String trnNo1, String trnNum1, String trnAmt1, String trnNo2,
 			String trnNum2, String trnAmt2, String trnNo3, String trnNum3, String trnAmt3, String trnNo4,
-			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5, List<MapSqlParameterSource> paramList) {
+			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5,
+			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("status", status);
 		param.addValue("runDate", runDate);
@@ -283,19 +286,19 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("messageData", messageData);
 		param.addValue("contract", contract);
 		param.addValue("trnNo1", trnNo1);
-	    param.addValue("trnNum1", trnNum1);
-	    param.addValue("trnAmt1", trnAmt1);
+		param.addValue("trnNum1", trnNum1);
+		param.addValue("trnAmt1", trnAmt1);
 		param.addValue("trnNo2", trnNo2);
 		param.addValue("trnNum2", trnNum2);
 		param.addValue("trnAmt2", trnAmt2);
 		param.addValue("trnNo3", trnNo3);
-        param.addValue("trnNum3", trnNum3);
+		param.addValue("trnNum3", trnNum3);
 		param.addValue("trnAmt3", trnAmt3);
 		param.addValue("trnNo4", trnNo4);
-        param.addValue("trnNum4", trnNum4);
+		param.addValue("trnNum4", trnNum4);
 		param.addValue("trnAmt4", trnAmt4);
 		param.addValue("trnNo5", trnNo5);
-        param.addValue("trnNum5", trnNum5);
+		param.addValue("trnNum5", trnNum5);
 		param.addValue("trnAmt5", trnAmt5);
 
 		paramList.add(param);
@@ -574,7 +577,8 @@ public class BoUploadServiceImpl implements BoUploadService {
 	public void insertunclaim(String status, String runDate, String startTime, String endTime, String messages,
 			String messageData, String contract, String trnNo1, String trnNum1, String trnAmt1, String trnNo2,
 			String trnNum2, String trnAmt2, String trnNo3, String trnNum3, String trnAmt3, String trnNo4,
-			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5, List<MapSqlParameterSource> paramList) {
+			String trnNum4, String trnAmt4, String trnNo5, String trnNum5, String trnAmt5,
+			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("status", status);
 		param.addValue("runDate", runDate);
@@ -584,19 +588,19 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("messageData", messageData);
 		param.addValue("contract", contract);
 		param.addValue("trnNo1", trnNo1);
-	    param.addValue("trnNum1", trnNum1);
-	    param.addValue("trnAmt1", trnAmt1);
+		param.addValue("trnNum1", trnNum1);
+		param.addValue("trnAmt1", trnAmt1);
 		param.addValue("trnNo2", trnNo2);
 		param.addValue("trnNum2", trnNum2);
 		param.addValue("trnAmt2", trnAmt2);
 		param.addValue("trnNo3", trnNo3);
-        param.addValue("trnNum3", trnNum3);
+		param.addValue("trnNum3", trnNum3);
 		param.addValue("trnAmt3", trnAmt3);
 		param.addValue("trnNo4", trnNo4);
-        param.addValue("trnNum4", trnNum4);
+		param.addValue("trnNum4", trnNum4);
 		param.addValue("trnAmt4", trnAmt4);
 		param.addValue("trnNo5", trnNo5);
-        param.addValue("trnNum5", trnNum5);
+		param.addValue("trnNum5", trnNum5);
 		param.addValue("trnAmt5", trnAmt5);
 
 		paramList.add(param);
@@ -694,7 +698,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("fullNameAsKYC", fullNameAsKYC);
 		param.addValue("reason", reason);
 		param.addValue("finalRemark", finalRemark);
-       paramList.add(param);
+		paramList.add(param);
 	}
 	// ================================================================================================================================================================================================
 
@@ -725,11 +729,181 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("clientID", clientID);
 		param.addValue("amt", amt);
 		param.addValue("reconStatus", reconStatus);
-        paramList.add(param);
-		
+		paramList.add(param);
+
 	}
 
-	
 	// ================================================================================================================================================================================================
-	
+
+	@Override
+	public String insertChequeOneRs(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+//		String sql = "insert into [payout].[tbl_ChequeOneRs]([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],[LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[PTDATE],[SPLINDIC],[MBNKREF],[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE],[AUTHCODE],[COLLAMT],[STATCODE],[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03],[NOTELINE04],[NOTELINE05],[ZISOLNAME],[DESCR],[TDSTOT],[GROSS],[Discrepancy_Reason],[Sampler_Name],[Discrepancy_Reason1],[File_Name],[Vendor_Name],[A_c_No],[Mail_Lot],[ipru_Remark],[StatusChq],[OutputChq],[ShiftChq],[TimeChq],[auditChq],[Audit_Reason],[Final_Remark],[Cross_Ref_Policy_No],[Remark],[Reason],[Customer_Name],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[odate],[T_F_acno],[T_F_ifsccode],[True_False],[FinalRemarkOners],[OriginalNameRS1],[Remark2],[Checker_Name],[upl_date],[upl_name]) values (:payDate,:authDate,:clntnum ,: reqnno,: cheqno,: payAmt ,: reqnType ,: chdrnum ,: ttmprcno ,: salutl ,: lgivname ,: lsurname ,: cltaddr01 ,: cltaddr02 ,: cltaddr03 ,: cltaddr04  ,: cltaddr05 ,: landmark ,: cltpcode ,: rmblphone ,: stdhome01 ,: stdhome02 ,: homeph01 ,: homeph02 ,: description ,: cnttype ,: ctypeDes \r\n"
+//				+ ": agntnum ,: aggivname ,: agsurname ,: agntad01 ,: agntad02 ,: agntad03 ,: agntad04 ,: agntad05 ,: lndmark ,: pcode ,: grossPrem ,: pmiscchg ,: sduty ,: asgnind ,: cpdate ,: sinstamt ,: ptdate ,: splindic ,: mbnkref ,: rstaflag ,: rinternet ,: emailoff ,: agstdhom01 ,: agstdhom02 ,: aghomeph01 ,: aghomeph02 ,: agemailoff ,: pymtsurc ,: adsc01 ,: adsc02 ,: adsc03 ,: adsc04 ,: adsc05 ,: adsc06 ,: adsc07 ,: adsc08 ,: adsc09 ,: adsc10 ,: forAttOf ,: netAmt ,: bankAccKey ,: ifsc ,: bankKey ,: bankDesc ,: branchDesc ,: bankAccDsc ,: remitType ,: recDate ,: authCode ,: collAmt ,: statCode ,: cownNum ,: asgnNum ,: bnyClt ,: prmDetails ,: mlResInd, \r\n"
+//				+ ": chdrstcd_e ,: noteLine01 ,: noteLine02 ,: noteLine03 ,: noteLine04 ,: noteLine05 ,: zisolName ,: descr ,: tdstot ,: gross ,: discrepancyReason ,: samplerName ,: discrepancyReason1 ,: fileName ,: vendorName ,: acNo ,: mailLot ,: ipruRemark ,: status ,: output ,: shift ,: time ,: audit ,: auditReason ,: finalRemark ,: crossRefPolicyNo ,: remark ,: reason ,: customerName ,: spoolName ,: accountNo ,: ifscCode ,: rs1Name ,: oStatus ,: remarkOners ,: odate ,: tfAcNo ,: tfIfscCode ,: trueFalse ,: finalRemarkOners,: originalNameRS1 ,: checkerName , (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		String sql = "INSERT INTO [payout].[dbo].[tbl_ChequeOneRs] ([PAYDATE], [AUTHDATE], [CLNTNUM], [REQNNO], [CHEQNO], [PAYAMT], [REQNTYPE], [CHDRNUM], [TTMPRCNO], [SALUTL], [LGIVNAME], [LSURNAME], [CLTADDR01], [CLTADDR02], [CLTADDR03], [CLTADDR04], [CLTADDR05], [LANDMARK], [CLTPCODE], [RMBLPHONE], [STDHOME01], [STDHOME02], [HOMEPH01], [HOMEPH02], [DESCRIPTION], [CNTTYPE], [CTYPEDES], [AGNTNUM], [AGGIVNAME], [AGSURNAME], [AGNTAD01], [AGNTAD02], [AGNTAD03], [AGNTAD04], [AGNTAD05], [LNDMARK], [PCODE], [GROSSPREM], [PMISCCHG], [SDUTY], [ASGNIND], [CPDATE], [SINSTAMT], [PTDATE], [SPLINDIC], [MBNKREF], [RSTAFLAG], [RINTERNET], [EMAILOFF], [AGSTDHOM01], [AGSTDHOM02], [AGHOMEPH01], [AGHOMEPH02], [AGEMAILOFF], [PYMTSURC], [ADSC01], [ADSC02], [ADSC03], [ADSC04], [ADSC05], [ADSC06], [ADSC07], [ADSC08], [ADSC09], [ADSC10], [FOR_ATT_OF], [NETAMT], [BANKACCKEY], [IFSC], [BANKKEY], [BANKDESC], [BRANCHDESC], [BANKACCDSC], [REMITTYPE], [RECDATE], [AUTHCODE], [COLLAMT], [STATCODE], [COWNNUM], [ASGNNUM], [BNYCLT], [PRMDETAILS], [MLRESIND], [CHDRSTCD_E], [NOTELINE01], [NOTELINE02], [NOTELINE03], [NOTELINE04], [NOTELINE05], [ZISOLNAME], [DESCR], [TDSTOT], [GROSS], [Discrepancy_Reason], [Sampler_Name], [Discrepancy_Reason1], [File_Name], [Vendor_Name], [A_c_No], [Mail_Lot], [ipru_Remark], [StatusChq], [OutputChq], [ShiftChq], [TimeChq], [auditChq], [Audit_Reason], [Final_Remark], [Cross_Ref_Policy_No], [Remark], [Reason], [Customer_Name], [Spool_Name], [AccountNo], [IFSC_Code], [RS1_Name], [oStatus], [RemarkOners], [odate], [T_F_acno], [T_F_ifsccode], [True_False], [FinalRemarkOners], [OriginalNameRS1], [Remark2], [Checker_Name], [upl_date], [upl_name])\r\n"
+				+ "VALUES (:payDate, :authDate, :clntnum, :reqnno, :cheqno, :payAmt, :reqnType, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone, :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypeDes, :agntnum, :aggivname, :agsurname, :agntad01, :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossPrem, :pmiscchg, :sduty, :asgnind, :cpdate, :sinstamt, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01, :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :statCode, :cownNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrstcd_e, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zisolName, :descr, :tdstot, :gross, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :acNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :ifscCode, :rs1Name, :oStatus, :remarkOners, :odate, :tfAcNo, :tfIfscCode, :trueFalse, :finalRemarkOners, :originalNameRS1, :checkerName,:remark2, (SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+
+//		String sql="INSERT INTO [payout].[dbo].[tbl_ChequeOneRs] VALUES (:payDate, :authDate, :clntnum, :reqnno, :cheqno, :payAmt, :reqnType, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone, :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypeDes, :agntnum, :aggivname, :agsurname, :agntad01, :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossPrem, :pmiscchg, :sduty, :asgnind, :cpdate, :sinstamt, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01, :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :statCode, :cownNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrstcd_e, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zisolName, :descr, :tdstot, :gross, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :acNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :ifscCode, :rs1Name, :oStatus, :remarkOners, :odate, :tfAcNo, :tfIfscCode, :trueFalse, :finalRemarkOners, :originalNameRS1, :checkerName, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		return Bouplrepo.insertChequeOneRs(sql, paramList);
+
+	}
+
+	@Override
+	public void insertChequeOneRs(String payDate, String authDate, String clntnum, String reqnno, String cheqno,
+			String payAmt, String reqnType, String chdrnum, String ttmprcno, String salutl, String lgivname,
+			String lsurname, String cltaddr01, String cltaddr02, String cltaddr03, String cltaddr04, String cltaddr05,
+			String landmark, String cltpcode, String rmblphone, String stdhome01, String stdhome02, String homeph01,
+			String homeph02, String description, String cnttype, String ctypeDes, String agntnum, String aggivname,
+			String agsurname, String agntad01, String agntad02, String agntad03, String agntad04, String agntad05,
+			String lndmark, String pcode, String grossPrem, String pmiscchg, String sduty, String asgnind,
+			String cpdate, String sinstamt, String ptdate, String splindic, String mbnkref, String rstaflag,
+			String rinternet, String emailoff, String agstdhom01, String agstdhom02, String aghomeph01,
+			String aghomeph02, String agemailoff, String pymtsurc, String adsc01, String adsc02, String adsc03,
+			String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
+			String forAttOf, String netAmt, String bankAccKey, String ifsc, String bankKey, String bankDesc,
+			String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode, String collAmt,
+			String statCode, String cownNum, String asgnNum, String bnyClt, String prmDetails, String mlResInd,
+			String chdrstcd_e, String noteLine01, String noteLine02, String noteLine03, String noteLine04,
+			String noteLine05, String zisolName, String descr, String tdstot, String gross, String discrepancyReason,
+			String samplerName, String discrepancyReason1, String fileName, String vendorName, String acNo,
+			String mailLot, String ipruRemark, String status, String output, String shift, String time, String audit,
+			String auditReason, String finalRemark, String crossRefPolicyNo, String remark, String reason,
+			String customerName, String spoolName, String accountNo, String ifscCode, String rs1Name, String oStatus,
+			String remarkOners, String odate, String tfAcNo, String tfIfscCode, String trueFalse,
+			String finalRemarkOners, String originalNameRS1,String remark2, String checkerName,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("payDate", payDate);
+		param.addValue("authDate", authDate);
+		param.addValue("clntnum", clntnum);
+		param.addValue("reqnno", reqnno);
+		param.addValue("cheqno", cheqno);
+		param.addValue("payAmt", payAmt);
+		param.addValue("reqnType", reqnType);
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("ttmprcno", ttmprcno);
+		param.addValue("salutl", salutl);
+		param.addValue("lgivname", lgivname);
+		param.addValue("lsurname", lsurname);
+		param.addValue("cltaddr01", cltaddr01);
+		param.addValue("cltaddr02", cltaddr02);
+		param.addValue("cltaddr03", cltaddr03);
+		param.addValue("cltaddr04", cltaddr04);
+		param.addValue("cltaddr05", cltaddr05);
+		param.addValue("landmark", landmark);
+		param.addValue("cltpcode", cltpcode);
+		param.addValue("rmblphone", rmblphone);
+		param.addValue("stdhome01", stdhome01);
+		param.addValue("stdhome02", stdhome02);
+		param.addValue("homeph01", homeph01);
+		param.addValue("homeph02", homeph02);
+		param.addValue("description", description);
+		param.addValue("cnttype", cnttype);
+		param.addValue("ctypeDes", ctypeDes);
+		param.addValue("agntnum", agntnum);
+		param.addValue("aggivname", aggivname);
+		param.addValue("agsurname", agsurname);
+		param.addValue("agntad01", agntad01);
+		param.addValue("agntad02", agntad02);
+		param.addValue("agntad03", agntad03);
+		param.addValue("agntad04", agntad04);
+		param.addValue("agntad05", agntad05);
+		param.addValue("lndmark", lndmark);
+		param.addValue("pcode", pcode);
+		param.addValue("grossPrem", grossPrem);
+		param.addValue("pmiscchg", pmiscchg);
+		param.addValue("sduty", sduty);
+		param.addValue("asgnind", asgnind);
+		param.addValue("cpdate", cpdate);
+		param.addValue("sinstamt", sinstamt);
+		param.addValue("ptdate", ptdate);
+		param.addValue("splindic", splindic);
+		param.addValue("mbnkref", mbnkref);
+		param.addValue("rstaflag", rstaflag);
+		param.addValue("rinternet", rinternet);
+		param.addValue("emailoff", emailoff);
+		param.addValue("agstdhom01", agstdhom01);
+		param.addValue("agstdhom02", agstdhom02);
+		param.addValue("aghomeph01", aghomeph01);
+		param.addValue("aghomeph02", aghomeph02);
+		param.addValue("agemailoff", agemailoff);
+		param.addValue("pymtsurc", pymtsurc);
+		param.addValue("adsc01", adsc01);
+		param.addValue("adsc02", adsc02);
+		param.addValue("adsc03", adsc03);
+		param.addValue("adsc04", adsc04);
+		param.addValue("adsc05", adsc05);
+		param.addValue("adsc06", adsc06);
+		param.addValue("adsc07", adsc07);
+		param.addValue("adsc08", adsc08);
+		param.addValue("adsc09", adsc09);
+		param.addValue("adsc10", adsc10);
+		param.addValue("forAttOf", forAttOf);
+		param.addValue("netAmt", netAmt);
+		param.addValue("bankAccKey", bankAccKey);
+		param.addValue("ifsc", ifsc);
+		param.addValue("bankKey", bankKey);
+		param.addValue("bankDesc", bankDesc);
+		param.addValue("branchDesc", branchDesc);
+		param.addValue("bankAccDsc", bankAccDsc);
+		param.addValue("remitType", remitType);
+		param.addValue("recDate", recDate);
+		param.addValue("authCode", authCode);
+		param.addValue("collAmt", collAmt);
+		param.addValue("statCode", statCode);
+		param.addValue("cownNum", cownNum);
+		param.addValue("asgnNum", asgnNum);
+		param.addValue("bnyClt", bnyClt);
+		param.addValue("prmDetails", prmDetails);
+		param.addValue("mlResInd", mlResInd);
+		param.addValue("chdrstcd_e", chdrstcd_e);
+		param.addValue("noteLine01", noteLine01);
+		param.addValue("noteLine02", noteLine02);
+		param.addValue("noteLine03", noteLine03);
+		param.addValue("noteLine04", noteLine04);
+		param.addValue("noteLine05", noteLine05);
+		param.addValue("zisolName", zisolName);
+		param.addValue("descr", descr);
+		param.addValue("tdstot", tdstot);
+		param.addValue("gross", gross);
+		param.addValue("discrepancyReason", discrepancyReason);
+		param.addValue("samplerName", samplerName);
+		param.addValue("discrepancyReason1", discrepancyReason1);
+		param.addValue("fileName", fileName);
+		param.addValue("vendorName", vendorName);
+		param.addValue("acNo", acNo);
+		param.addValue("mailLot", mailLot);
+		param.addValue("ipruRemark", ipruRemark);
+		param.addValue("status", status);
+		param.addValue("output", output);
+		param.addValue("shift", shift);
+		param.addValue("time", time);
+		param.addValue("audit", audit);
+		param.addValue("auditReason", auditReason);
+		param.addValue("finalRemark", finalRemark);
+		param.addValue("crossRefPolicyNo", crossRefPolicyNo);
+		param.addValue("remark", remark);
+		param.addValue("reason", reason);
+		param.addValue("customerName", customerName);
+		param.addValue("spoolName", spoolName);
+		param.addValue("accountNo", accountNo);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("rs1Name", rs1Name);
+		param.addValue("oStatus", oStatus);
+		param.addValue("remarkOners", remarkOners);
+		param.addValue("odate", odate);
+		param.addValue("tfAcNo", tfAcNo);
+		param.addValue("tfIfscCode", tfIfscCode);
+		param.addValue("trueFalse", trueFalse);
+		param.addValue("finalRemarkOners", finalRemarkOners);
+		param.addValue("originalNameRS1", originalNameRS1);
+		param.addValue("remark2", remark2);
+		param.addValue("checkerName", checkerName);
+		paramList.add(param);
+	}
+
 }

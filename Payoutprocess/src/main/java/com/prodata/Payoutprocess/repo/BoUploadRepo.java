@@ -45,6 +45,7 @@ public interface BoUploadRepo {
 	
 	public String insertReconTeamReply(String query, List<MapSqlParameterSource> params);
 
+	public String insertChequeOneRs(String query, List<MapSqlParameterSource> params);
 
 
 }

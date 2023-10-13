@@ -31,6 +31,8 @@ public interface ChequeRepo {
 
 	List<Cheque> chequeMwpaPullCases(HttpSession s);
 
+	List<Cheque> chequeOneRsPullCases(HttpSession s);
+	
 	List<UserModel> userlist(UserModel user, HttpSession s);
 
 	List<UserModel> loginusername(UserModel user, HttpSession s);
@@ -65,6 +67,12 @@ public interface ChequeRepo {
 	
 	int chequeDiscrpancyCount(HttpSession s);
 
+	int chequeOneRsCount(HttpSession s);
+	
+	int chequeNeedCheck(HttpSession s);
+	
+	int chequePartialCases(HttpSession s);
+	
 	List<ChequeDataEntryModel> fetchChequePolicy(String policyNo, HttpSession s, String callId);
 
 	List<ChequeReprocessingModel> fetchChequeReconcileDEPolicy(String policyNo, HttpSession s, String callId);
@@ -74,6 +82,9 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
 	
 	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeReprocessingModel> fetchChequeOneRsDEPolicy(String policyNo, HttpSession s, String callId);
+
 
 	ChequeDataEntryModel getifsccode(String ifscCode);
 
