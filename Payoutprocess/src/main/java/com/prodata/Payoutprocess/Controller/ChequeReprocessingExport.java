@@ -58,7 +58,7 @@ public class ChequeReprocessingExport {
 			
 			ExportProcessor export = null;
 		
-			if ("Unclaim Reinstatement".equalsIgnoreCase(chequeddropdown)) {   //alomost done
+			if ("Unclaim Reinstatement".equalsIgnoreCase(chequeddropdown)) {   // done
 
 				export = context.getBean(UnclaimReinstatementChequeExport.class);
 
@@ -79,11 +79,11 @@ public class ChequeReprocessingExport {
 
 				export = context.getBean(SCWF5kChequeExport.class);
 
-			} else if ("StopPayment01072023NewAc".equalsIgnoreCase(chequeddropdown)) { // remaining query
+			} else if ("StopPayment01072023NewAc".equalsIgnoreCase(chequeddropdown)) { // done
 
 				export = context.getBean(ChequeStoppayment01072023Export.class);
 
-			} else if ("Stop_payment_01072023JCR_New ac".equalsIgnoreCase(chequeddropdown)) { // remaining const and query
+			} else if ("Stop_payment_01072023JCR_New ac".equalsIgnoreCase(chequeddropdown)) { // done
 
 				export = context.getBean(ChequeStopPayment01072023JCR.class);
 

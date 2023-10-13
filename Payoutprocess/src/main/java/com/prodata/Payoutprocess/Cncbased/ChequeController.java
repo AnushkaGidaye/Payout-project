@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
 import com.prodata.Payoutprocess.Service.ChequeService;
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
@@ -31,6 +32,9 @@ import com.prodata.Payoutprocess.repo.impl.ChequeRepoImpl;
 @RequestMapping("/Cheque")
 public class ChequeController {
 
+	@Autowired
+	BaseFileT_180Service baseFileServices;
+	
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
 
@@ -197,6 +201,27 @@ public class ChequeController {
 		return "ChequeMWPAPull";
 
 	}
+	
+	
+	
+	
+	
+	@GetMapping("/chequeOneRsPull")
+	public String chequeOneRsPull(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.chequeOneRsCount(s);
+		List<Cheque> list = checkReprocessingService.chequeOneRsPullCases(s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		return "ChequeOneRsPull";
+
+	}
+	
+	
 
 	@PostMapping("/searchCase")
 	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
@@ -251,6 +276,27 @@ public class ChequeController {
 		return "ChequeReconciledDE";
 
 	}
+	
+	
+	
+	@GetMapping("/oneRsDE")
+	public String oneRsDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeReprocessingModel> oneRslist = checkReprocessingService.fetchChequeOneRsDEPolicy(policyNo, s,callID);
+		List<String> displaydata = baseFileServices.discripancytag();
+
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("oneRslist", oneRslist);
+		m.addAttribute("displaydata", displaydata);
+	    
+		return "ChequeOneRsDE";
+
+	}
 
 //	@PostMapping("/savedataentry")
 //	public String savedataentry(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
@@ -296,16 +342,7 @@ public class ChequeController {
 	}
 
 	
-//	@GetMapping("/getfetchifsc")
-//	public ResponseEntity<List<ChequeDataEntryModel>> getfechdata(@RequestParam("ifscCode") String ifscCode,Model m) {
-//		System.out.println("ifsc old " + ifscCode);
-//		List<ChequeDataEntryModel> l = new ArrayList<ChequeDataEntryModel>();
-//		l = chequeRepoImpl.fetchvalue(ifscCode);
-//		m.addAttribute("report", l);
-//		ResponseEntity<List<ChequeDataEntryModel>> response = new ResponseEntity<List<ChequeDataEntryModel>>(l, HttpStatus.OK);
-//		return response;
-//	}
-	
+
 	@GetMapping("/getIfscDetails")
 	@ResponseBody
 	public ChequeDataEntryModel getIfscDetails(ChequeDataEntryModel cnc, @RequestParam("ifscCode") String ifscCode) {

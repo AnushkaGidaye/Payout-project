@@ -32,6 +32,8 @@ public interface ChequeService {
 
 	List<Cheque>chequeMWPAPullCases(HttpSession s);
 	
+	List<Cheque>chequeOneRsPullCases(HttpSession s);
+	
 	List<UserModel> userlist(UserModel user, HttpSession s);
 
 	List<UserModel> loginusername(UserModel user, HttpSession s);
@@ -50,7 +52,13 @@ public interface ChequeService {
 	int chequeMwpaPullcount(HttpSession s);
 	
 	int chequeDiscrpancyPullcount(HttpSession s);
-
+	
+	
+    int chequeOneRsCount(HttpSession s);
+	
+	int chequeNeedCheck(HttpSession s);
+	
+	int chequePartialCases(HttpSession s);
 	
 	List<ChequeDataEntryModel> fetchChequePolicy(String policyNo, HttpSession s, String callId);
 	
@@ -61,5 +69,6 @@ public interface ChequeService {
 
 	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
 
+	List<ChequeReprocessingModel> fetchChequeOneRsDEPolicy(String policyNo, HttpSession s, String callId);
 
 }

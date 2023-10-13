@@ -54,6 +54,20 @@
 <!-- 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs -->
 <!-- 						Authentication</span> -->
 <!-- 			</a></li> -->
+
+
+<!--             <li><a href="../Cheque/chequeOneRsPull"> <span class="icon"><i -->
+<!-- 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs -->
+<!-- 						Authentication</span> -->
+<!-- 			</a></li> -->
+<!-- 			<li><a href="../Cheque/NeedToCheck"> <span -->
+<!-- 					class="icon"><i class="fa-solid fa-check-circle" style="color: red;"></i></span> <span -->
+<!-- 					class="title" id="lef">Need To Check Cases</span> -->
+<!-- 			</a></li> -->
+<!-- 			<li><a href="../Cheque/PartialCheck"> <span -->
+<!-- 					class="icon"><i class="fa-solid fa-check-circle"></i></span> <span -->
+<!-- 					class="title" id="lef">Partial Check Cases</span> -->
+<!-- 			</a></li>  -->
 			<li><a href="../Cheque/ChequeDiscrp"> <span class="icon">&#129534;</span> <span class="title"
 					id="lef">Discrepancy Cases</span>
 			</a></li>

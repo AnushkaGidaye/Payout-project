@@ -113,6 +113,9 @@ public class ChequeUploadController {
 		}else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ReconReplyChequeController.class);
+		}else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqNameChekicngStatusController.class);
 		}
 
 		else {
@@ -181,7 +184,11 @@ public class ChequeUploadController {
 
 				model.addAttribute("validationMessage", "Recon Team File Sucessfully Uploaded ...!");
 		
-		}else if (response.equals("column")) {
+		}else if (response.equals("OneRssucess")) {
+
+			model.addAttribute("validationMessage", "Recon Team File Sucessfully Uploaded ...!");
+	
+	}else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
