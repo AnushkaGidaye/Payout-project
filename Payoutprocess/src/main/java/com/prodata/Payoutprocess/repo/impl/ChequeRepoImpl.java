@@ -93,7 +93,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	public int chequeCount(HttpSession s) {
 
 		int count = jdbctemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where callsource in ('Branch','Call Center','CSU-Corres','IT') and DERemark is null",
+				"select count(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where callsource in ('CSU-Fin Tran','Branch','Call Center','CSU-Corres','IT','Finops') and DataEntryFlag is null",
 				Integer.class);
 		return count;
 	}
@@ -192,7 +192,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	public List<Cheque> chequeCaseList(HttpSession s) { // list ahe jo destop la data entry la show hote
 
 		List<Cheque> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[cheque_reprocessing_revalidation]  where callsource in ('Branch','Call Center','CSU-Corres','IT') and DERemark is  null",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[cheque_reprocessing_revalidation] where  callsource in ('CSU-Fin Tran','Branch','Call Center','CSU-Corres','IT','Finops') and DataEntryFlag is  null",
 				new chequeCaseRowMapper());
 		return l;
 	}
@@ -557,51 +557,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		}
 
 	}
-//	@Override
-//	public List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate) {
-//
-////		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  CONVERT (date ,upl_date,105) between '"+ startdate + "' and '" + enddate + "'";
-//
-//		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  upl_date=(SELECT CAST( GETDATE() AS Date ))";
-//
-//		System.out.println(" "+query);
-//		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
-//			@Override
-//			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
-//				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
-//				while (rs.next()) {
-//					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2), rs.getString(3),
-//							rs.getString(4), rs.getString(5),rs.getString(6));
-//					studentList.add(student);
-//				}
-//				return studentList;
-//			}
-//		});
-//	}
-//	
 
-//	@Override
-//	public List<ChequeReprocessingModel> unclaimReinstatementfile(String startdate, String enddate) {
-//
-////		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  CONVERT (date ,upl_date,105) between '"+ startdate + "' and '" + enddate + "'";
-//
-//		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  upl_date=(SELECT CAST( GETDATE() AS Date ))";
-//
-//		System.out.println(" "+query);
-//		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
-//			@Override
-//			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
-//				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
-//				while (rs.next()) {
-//					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2), rs.getString(3),
-//							rs.getString(4), rs.getString(5),rs.getString(6),rs.getString(7), rs.getString(8),rs.getString(9),
-//							rs.getString(10), rs.getString(11),rs.getString(12));
-//					studentList.add(student);
-//				}
-//				return studentList;
-//			}
-//		});
-//	}
 
 	@Override
 	public List<ChequeReprocessingModel> rsAuthenticationfile(String startdate, String enddate) {
@@ -609,7 +565,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select currentdate,recvddatedateformat,clientNumber,'000000000','','0',Mode,policyno,'','',[customer fullname],\r\n"
 				+ "'','','','','','','','000000','','','','','','','','','','','','','','','','','','','','','','','','','','','','',\r\n"
 				+ "'','','','','','','','CHQREP','','','','','','','','','','','','',AccountNo,IFSCCode,NMCode,'',[customer fullname],\r\n"
-				+ "'','','','0.000000000000000','005','',clientNumber,'','','','','','','','','','','','','','','','','' from [payout].[dbo].[cheque_reprocessing_revalidation] where  OneRupeeFlag='Y' and   convert(date,currentdate,105) between '"
+				+ "'','','','0.000000000000000','005','',clientNumber,'','','','','','','','','','','','','','','','','' from [payout].[dbo].[cheque_reprocessing_revalidation] where  DataEntryFlag='Y' and   convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
@@ -954,7 +910,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 						+ "[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],\r\n"
 						+ "[affinitynonaffinity],[upl_name],[upl_date]) select [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],\r\n"
 						+ "[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],\r\n"
-						+ "[upl_name],[upl_date] from [payout].[dbo].[cncfile] where [subtype] ='Cheque Reprocessing/Revalidation'");
+						+ "[upl_name],[upl_date] from [payout].[dbo].[cncfile] where subtype='Cheque Reprocessing/Revalidation' and owner='Finops - Payouts' and callsource in ('CSU-Fin Tran','Branch','CSU-Corres','IT','Call Center','Claims','Cops NB','CSU-Corres','Finops')");
 		jdbctemplate.update(
 				"WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY [policyno] ORDER BY  [policyno]) AS seq,[countif] FROM [payout].[dbo].[cheque_reprocessing_revalidation] ) UPDATE t SET  [countif] =  seq");
 		jdbctemplate.update(

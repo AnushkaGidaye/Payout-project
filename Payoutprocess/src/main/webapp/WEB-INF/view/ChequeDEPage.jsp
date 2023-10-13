@@ -594,86 +594,86 @@
 
 
 
-								<div class="panel panel-primary">
-									<div class="panel-heading" align="center"
-										style="color: white; margin-top: 10px; margin-bottom: 25px; background-color: #337ab7; padding: 13px;">
-										One Rupee Credit
-										<button id="hideshow" type="button"
-											class="btn btn-info btn-sm" onclick="myFunctionOne()">show
-											& hide</button>
-									</div>
-									<div class="panel-body" id="showOneRupee">
-										<div class="row readonlydata">
-											<div class="col-sm-6 col-md-6">
-												<table class="fdetails">
+<!-- 								<div class="panel panel-primary"> -->
+<!-- 									<div class="panel-heading" align="center" -->
+<!-- 										style="color: white; margin-top: 10px; margin-bottom: 25px; background-color: #337ab7; padding: 13px;"> -->
+<!-- 										One Rupee Credit -->
+<!-- 										<button id="hideshow" type="button" -->
+<!-- 											class="btn btn-info btn-sm" onclick="myFunctionOne()">show -->
+<!-- 											& hide</button> -->
+<!-- 									</div> -->
+<!-- 									<div class="panel-body" id="showOneRupee"> -->
+<!-- 										<div class="row readonlydata"> -->
+<!-- 											<div class="col-sm-6 col-md-6"> -->
+<!-- 												<table class="fdetails"> -->
 
-													<tr>
-														<td>Customer Name :</td>
-														<td><input type="text" name="name1" readonly
-															tabindex=-1 value="${policylist.getCustomerFullName() }"
-															onCopy="return false" onPaste="return false"
-															style="width: 380px"></td>
-													</tr>
+<!-- 													<tr> -->
+<!-- 														<td>Customer Name :</td> -->
+<!-- 														<td><input type="text" name="name1" readonly -->
+<%-- 															tabindex=-1 value="${policylist.getCustomerFullName() }" --%>
+<!-- 															onCopy="return false" onPaste="return false" -->
+<!-- 															style="width: 380px"></td> -->
+<!-- 													</tr> -->
 
-													<tr>
-														<td>Rupee one Account Number :</td>
-														<td><input type="text" id="onersAccountNumber"
-															readonly value="${ cheque.getmAccountNumber()}"
-															name="onersAccountNumber" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false" autocomplete="off"></td>
-													</tr>
+<!-- 													<tr> -->
+<!-- 														<td>Rupee one Account Number :</td> -->
+<!-- 														<td><input type="text" id="onersAccountNumber" -->
+<%-- 															readonly value="${ cheque.getmAccountNumber()}" --%>
+<!-- 															name="onersAccountNumber" onCopy="return false" -->
+<!-- 															onDrag="return false" onDrop="return false" -->
+<!-- 															onPaste="return false" autocomplete="off"></td> -->
+<!-- 													</tr> -->
 
-													<tr>
-														<td>Name matched <input type="radio" name="checkName"
-															id="Namechecked" value="OkToProcess" class="fakeradio">
-														</td>
+<!-- 													<tr> -->
+<!-- 														<td>Name matched <input type="radio" name="checkName" -->
+<!-- 															id="Namechecked" value="OkToProcess" class="fakeradio"> -->
+<!-- 														</td> -->
 
-														<td><input type="text" name="reason" id="Reason"
-															tabindex=-1 value="" autocomplete="off"
-															style="width: 360px"></td>
-
-
-													</tr>
+<!-- 														<td><input type="text" name="reason" id="Reason" -->
+<!-- 															tabindex=-1 value="" autocomplete="off" -->
+<!-- 															style="width: 360px"></td> -->
 
 
-													<tr>
-														<td>Reverse <input type="radio" name="checkName"
-															id="reverse" value="reverse" class="fakeradio"></td>
+<!-- 													</tr> -->
 
 
-														<td><input type="text" name="adddiscr"
-															id="newadddiscr" tabindex=-1 autocomplete="off" value=""
-															style="width: 360px"></td>
+<!-- 													<tr> -->
+<!-- 														<td>Reverse <input type="radio" name="checkName" -->
+<!-- 															id="reverse" value="reverse" class="fakeradio"></td> -->
 
 
-													</tr>
-												</table>
-											</div>
-											<div class="col-sm-6 col-md-6">
-												<table class="fdetails">
-													<tr>
-														<td>One Rs Name :</td>
-														<td class="nameradio"><input type="text"
-															name="oneRsName" readonly tabindex=-1
-															value="${cheque.getOneRsName()}" onCopy="return false"
-															onPaste="return false" style="width: 360px"></td>
-													</tr>
+<!-- 														<td><input type="text" name="adddiscr" -->
+<!-- 															id="newadddiscr" tabindex=-1 autocomplete="off" value="" -->
+<!-- 															style="width: 360px"></td> -->
 
 
-													<tr>
-														<td>IFSC code :</td>
-														<td><input type="text" name="onersifscCode"
-															id="onersifscCode" readonly
-															value="${cheque.getIfscCode()}" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false" autocomplete="off"></td>
-													</tr>
-												</table>
-											</div>
-										</div>
-									</div>
-								</div>
+<!-- 													</tr> -->
+<!-- 												</table> -->
+<!-- 											</div> -->
+<!-- 											<div class="col-sm-6 col-md-6"> -->
+<!-- 												<table class="fdetails"> -->
+<!-- 													<tr> -->
+<!-- 														<td>One Rs Name :</td> -->
+<!-- 														<td class="nameradio"><input type="text" -->
+<!-- 															name="oneRsName" readonly tabindex=-1 -->
+<%-- 															value="${cheque.getOneRsName()}" onCopy="return false" --%>
+<!-- 															onPaste="return false" style="width: 360px"></td> -->
+<!-- 													</tr> -->
+
+
+<!-- 													<tr> -->
+<!-- 														<td>IFSC code :</td> -->
+<!-- 														<td><input type="text" name="onersifscCode" -->
+<!-- 															id="onersifscCode" readonly -->
+<%-- 															value="${cheque.getIfscCode()}" onCopy="return false" --%>
+<!-- 															onDrag="return false" onDrop="return false" -->
+<!-- 															onPaste="return false" autocomplete="off"></td> -->
+<!-- 													</tr> -->
+<!-- 												</table> -->
+<!-- 											</div> -->
+<!-- 										</div> -->
+<!-- 									</div> -->
+<!-- 								</div> -->
 
 
 								<div class="panel panel-primary">
