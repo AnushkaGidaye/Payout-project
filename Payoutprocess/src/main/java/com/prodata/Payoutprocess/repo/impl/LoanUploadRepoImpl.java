@@ -13,11 +13,9 @@ import com.prodata.Payoutprocess.repo.LoanRepo;
 
 @Service
 public class LoanUploadRepoImpl implements LoanRepo {
-	
 
 	@Autowired
- 	NamedParameterJdbcTemplate jdbcTemplate;
-	
+	NamedParameterJdbcTemplate jdbcTemplate;
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
@@ -27,7 +25,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
-	
+
 	@Override
 	public String insertLoanContractBo(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
@@ -39,7 +37,12 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		return jdbctemplate.queryForList("select [LoanFileName] from [payout].[dbo].[tbl_LoanFileName] where flag='Y'",
 				String.class);
 	}
-	
-	
+
+	@Override
+	public List<String> fetchdiscripancytag() {
+
+		return jdbctemplate.queryForList(
+				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
+	}
 
 }

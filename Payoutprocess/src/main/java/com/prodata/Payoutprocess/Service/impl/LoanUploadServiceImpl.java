@@ -93,7 +93,7 @@ public class LoanUploadServiceImpl implements LoanUploadService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_payoutContractLevelBO]");
 		String sql = "insert into [payout].[dbo].[tbl_payoutContractLevelBO](contractno,assigneeid,assigneename,clientnumber,policystatus,suspenseamount,custfullname,custindicator,dateofdeath,upl_date,upl_name) values "
 				+ "(:contractno,:assigneId,:assigneName,:clientNumber,:policyStatus,:suspensAmt,:custFullName,:custIndicator,:dateOfDeath,'"
 				+ today + "',('" + username + "'))";

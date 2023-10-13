@@ -51,7 +51,7 @@ public class LoanUplPayoutController {
 		List<String> uploadList = loanrepo.LoanfetchFileName();
 		m.addAttribute("uploadList", uploadList);
 
-		return "redirect:/LoanProcess/LoanPage";
+		return "LoanPage";
 
 	}
 
@@ -103,6 +103,10 @@ public class LoanUplPayoutController {
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
+		
+		List<String> uploadList = loanrepo.LoanfetchFileName();
+		model.addAttribute("uploadList", uploadList);
+
 
 		return "LoanPage";
 		}

@@ -720,7 +720,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<ExportOneRsData> co_initiatedOneRsDataT01(String startdate, String enddate) {
 
-		final String query = "select contractno,custfullname,T04_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[payoutfile] where T04_Remarks='ONE RS NOT DONE' AND convert(date,maturitydate,105) between '"
+		final String query = "select contractno,custfullname,bankacc,ifsccode,clientnumber,'COI' from [payout].[dbo].[payoutfile] where T01_Remarks='ONE RS NOT DONE' AND convert(date,maturitydate,105) between'"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query4 " + query);

@@ -46,7 +46,7 @@
 
 	<div class="navigationn" id="left">
 		<ul>
-			<li><a href="../Cheque/ChequeCases"> <span class="icon"><i
+			<li><a href="../LoanDE/LoanCases"> <span class="icon"><i
 						class="fa-solid fa-desktop"></i></span> <span class="title" id="lef">Data
 						Entry</span>
 			</a></li>
@@ -110,7 +110,7 @@
 												<c:forEach var="uploadList" items="${uploadList}">
 													<option value="${uploadList}">${uploadList}</option>
 												</c:forEach>
-											</select> <input type="submit" id="UplLoanPage" class="upload"
+											</select> <input type="submit" id="reUpload" class="upload"
 												formaction="../LoanProcess/UplLoanPage" formmethod="get" value="Get Files" style="">
 
 										</div>
