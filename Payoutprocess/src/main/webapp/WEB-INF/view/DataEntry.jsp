@@ -354,7 +354,10 @@
 											& hide</button>
 									</div>
 
-									<div class="example-button container wrap"
+								
+
+									<div class="panel-body" id="showemp">
+										<div class="example-button container wrap"
 										style="text-align: center; margin-top: 14px;">
 
 										<a class="btn btn-rounded btn-primary" id="ICICIBank">ICICI
@@ -366,8 +369,6 @@
 											id="refresh">Refresh</a>
 
 									</div>
-
-									<div class="panel-body" id="showemp">
 										<div class="row readonlydata">
 											<div class="col-sm-6 col-md-6 p-5 ">
 												<table class="fdetails">
@@ -378,13 +379,7 @@
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
-													<tr>
-														<td>V Policy No. :</td>
-														<td><input type="text" name="vPolicyNo"
-															id="vPolicyNo" style="text-align: left;"
-															onPaste="return false" onDrag="return false"
-															onDrop="return false" autocomplete="off" /></td>
-													</tr>
+												
 													<tr>
 														<td>NRE/NRO Indication :</td>
 														<td><select name="nrenroind" id="nrenroind">
@@ -400,15 +395,15 @@
 																<option value="NEFT" id="neft">NEFT</option>
 																<option value="Direct Credit" id="directcredit">Direct
 																	Credit</option>
-																<option value="Direct-NRE" id="fmode">Direct
+																<option value="Direct Credit-NRE" id="fmode">Direct
 																	Credit-NRE</option>
 																<option value="NEFT-NRE" id="gmode">NEFT-NRE</option>
 																<option value="Cheque" id="cheque">cheque</option>
 																<select></td>
 													</tr>
 													<tr>
-														<input type="hidden"
-															value="${policylist.getMasterBankAccount()}">
+<!-- 														<input type="hidden" -->
+<%-- 															value="${policylist.getMasterBankAccount()}"> --%>
 
 														<td>M-account No. :<span class="starmark"></span></td>
 														<td><input type="hidden" id="mAccount"
@@ -548,6 +543,13 @@
 														</table></td>
 
 
+													<tr>
+														<td>V Policy No. :</td>
+														<td><input type="text" name="vPolicyNo"
+															id="vPolicyNo" style="text-align: left;"
+															onPaste="return false" onDrag="return false"
+															onDrop="return false" autocomplete="off" /></td>
+													</tr>
 
 													<!-- &nbsp;&nbsp;  -->
 													<tr>
@@ -739,7 +741,7 @@
 																<input type="checkbox" name="DiscrepancyTag"
 																	value="${ displaydata }" id="othersreason"> <span
 																	id="others">OTHER</span> <input type="text"
-																	name="otherdis" id="adddiscr" autocomplete="off">
+																	name="DiscrepancyTag" id="adddiscr" autocomplete="off">
 
 															</div>
 														</td>

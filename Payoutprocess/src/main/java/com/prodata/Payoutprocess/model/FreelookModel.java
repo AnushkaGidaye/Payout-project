@@ -10,12 +10,20 @@ public class FreelookModel {
 			ContractStat_Code, CustomerFullName, holdcallid, holdDate, holdsubtype, holdowner, holdReason, sumAssured,
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges,drcode,ifsc,accountNumber,
-			MasterBankAccount,MasterIFSC,MasterNmCode,holdflag,bankname,paymentMode,nmcode,Vaccount;
+			MasterBankAccount,MasterIFSC,MasterNmCode,holdflag,bankname,paymentMode,nmcode,Vaccount,Mapp_Flag;
  
 
 	
 	
 	 
+
+	public String getMapp_Flag() {
+		return Mapp_Flag;
+	}
+
+	public void setMapp_Flag(String mapp_Flag) {
+		Mapp_Flag = mapp_Flag;
+	}
 
 	public String getVaccount() {
 		return Vaccount;
@@ -634,7 +642,7 @@ public class FreelookModel {
 					+ charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
 					+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
 					+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode="
-					+ paymentMode + ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + "]";
+					+ paymentMode + ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", Mapp_Flag=" + Mapp_Flag + "]";
 		}
  
 	   
@@ -654,7 +662,7 @@ public class FreelookModel {
 				String closeDesc, String closureType, String defectReason, String collection_Ageing, String test,
 				String charges, String drcode, String ifsc, String accountNumber, String masterBankAccount,
 				String masterIFSC, String masterNmCode, String holdflag, String bankname, String paymentMode,
-				String nmcode, String vaccount) {
+				String nmcode, String vaccount, String mapp_Flag) {
 			super();
 			this.callid = callid;
 			this.recvddatedateformat = recvddatedateformat;
@@ -729,7 +737,9 @@ public class FreelookModel {
 			this.paymentMode = paymentMode;
 			this.nmcode = nmcode;
 			Vaccount = vaccount;
+			Mapp_Flag = mapp_Flag;
 		}
+ 
 
 		public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
 			String assigneeGroup, String subGroup) {

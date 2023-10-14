@@ -36,5 +36,7 @@ public interface FreelookUploadRepo {
 
 	public String insertMasterchequelist(String query, List<MapSqlParameterSource> params);
 
+	public String insertcordysreportprn(String query, List<MapSqlParameterSource> params);
+
 
 }

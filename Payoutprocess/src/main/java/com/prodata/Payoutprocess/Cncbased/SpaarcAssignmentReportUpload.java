@@ -87,7 +87,7 @@ public class SpaarcAssignmentReportUpload implements UploadProcessor {
 
 			freelookUploadService.insertsparrcassignment(paramList, s);
 			
-			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Spaarc Assignment Report'");
+			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Spaarc Assignment Report-Daily'");
 
 		} catch (Exception e) {
 			e.printStackTrace();
