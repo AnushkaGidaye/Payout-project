@@ -113,9 +113,10 @@ public class ChequeTOTUpl implements FileProcessor{
 					String airwayBillNumber= row.getCell(27) != null ? row.getCell(27).getStringCellValue() : "";
 					String status= row.getCell(28) != null ? row.getCell(28).getStringCellValue() : "";
 					String standardRemarks = row.getCell(29) != null ? row.getCell(29).getStringCellValue() : "";
+					String instructions = row.getCell(30) != null ? row.getCell(30).getStringCellValue() : "";
 
 					exceptionAssigneeRepoImpl.fileTotCheque(date, customerName, prnNo, contractNo, productCode, paymentAmount, netAmt, tdsAmount, clientNo, paymentType, paymentReason, natureOfRefund, paydate, authDate, lanNo, agentID, printingDate, chequeNo, wastageChequeNo, dispatchDate, branchName, branchcode, finalDecision, finalDestination, Courier, ref, pickupDate, airwayBillNumber, status, standardRemarks,
-											paramList);
+							instructions,paramList);
 
 				}
 

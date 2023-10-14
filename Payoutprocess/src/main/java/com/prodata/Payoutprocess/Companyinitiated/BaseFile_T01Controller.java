@@ -199,7 +199,7 @@ public class BaseFile_T01Controller {
 	}
 
 	@PostMapping("/save")
-	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,
+	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,@RequestParam("Vaccountnumber") String Vaccountnumber,@RequestParam("ifsccode") String ifsccode,
 			@ModelAttribute BaseFile coinitiated, HttpSession s) {
 
 		try {
@@ -222,7 +222,7 @@ public class BaseFile_T01Controller {
 				return "redirect:/baseFileT_01/NeedToBeCheck?status=" + status;
 
 			} else if ("dataEntryT1".equalsIgnoreCase(status)) {
-				basefileservices.insertDataEntry(coinitiated, policyno);
+				basefileservices.insertDataEntry(coinitiated, policyno, Vaccountnumber,ifsccode);
 				
 				return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
 			}

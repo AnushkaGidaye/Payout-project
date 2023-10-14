@@ -121,9 +121,9 @@ public class AssigneeAttachedChequeExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Assignee Attached" + today + ".xlsx")) {
+				"//192.168.6.211//upload/ChequeReprocessingAutomation/Assignee Attached" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Assignee Attached" + today
+			String fileName = "//192.168.6.211//upload/ChequeReprocessingAutomation/Assignee Attached" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

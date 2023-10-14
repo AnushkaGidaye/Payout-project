@@ -172,9 +172,9 @@ public class ReconTeamChequeExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Recon Status" + today + ".xlsx")) {
+				"//192.168.6.211//upload/ChequeReprocessingAutomation/Recon Status" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Recon Status" + today
+			String fileName = "//192.168.6.211//upload/ChequeReprocessingAutomation/Recon Status" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

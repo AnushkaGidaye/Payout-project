@@ -13,7 +13,7 @@ public interface BaseFileT_01Service {
 
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
 	
-	boolean insertDataEntry(BaseFile coinitiated, String policyno);
+	boolean insertDataEntry(BaseFile coinitiated, String policyno, String Vaccountnumber, String ifsccode );
 
 	int getLatestCountPartial(String empId, String currentdate);
 	

@@ -27,6 +27,7 @@ public interface Cncbasedupl_repo {
 	public String inertchequetot(String sql, List<MapSqlParameterSource> paramList);
 
 
+	public String inertMergeIfsc(String sql, List<MapSqlParameterSource> paramList);
 
 
 }

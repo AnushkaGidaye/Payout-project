@@ -79,5 +79,9 @@ public interface CncFileUploadService {
 			String calllogunderrefundofpremiums, String calllogundernewbusinessrefund,
 			String freelookrefundofpremiumloancancellation, String newbusinessrefund, String excessrefund,
 			String surrender, String ifnocgivenbymaster, List<MapSqlParameterSource> list);
+	// ========================================================================================================================
+	public String insertMergeList(List<MapSqlParameterSource> paramList, HttpSession s);
+	public void insertMergeList(String oldIFSC, String newIFSCCode, String newNM,
+			 List<MapSqlParameterSource> list);
 
 }

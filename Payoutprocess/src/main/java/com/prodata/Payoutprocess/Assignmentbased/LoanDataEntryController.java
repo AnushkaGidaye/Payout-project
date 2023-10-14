@@ -1,0 +1,107 @@
+package com.prodata.Payoutprocess.Assignmentbased;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.prodata.Payoutprocess.Service.LoanService;
+import com.prodata.Payoutprocess.Service.impl.LoanDataEntryServiceImpl;
+import com.prodata.Payoutprocess.model.Loan;
+import com.prodata.Payoutprocess.model.LoanDataEntryModel;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.impl.LoanUploadRepoImpl;
+
+@Controller
+@RequestMapping("/LoanDE")
+public class LoanDataEntryController {
+	
+	@Autowired
+	LoanDataEntryServiceImpl loanDataEntryCnc;
+	
+	@Autowired
+	LoanUploadRepoImpl loanuplod;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
+	
+
+	@PostMapping("/backDE")
+	public String backDE() {
+		
+		return "redirect:/LoanDE/LoanCases";
+	}
+	
+	
+	@GetMapping("/loanPage")
+	public String chequePage(Model m) {
+
+		List<String> uploadList = loanuplod.LoanfetchFileName();
+		m.addAttribute("uploadList", uploadList);
+
+		return "LoanPage";
+
+	}
+	
+	@GetMapping("/LoanCases")
+	public String Cheque(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = loanDataEntryCnc.userlist(user, s);
+		List<UserModel> loginuser = loanDataEntryCnc.loginusername(user, s);
+		int count = loanDataEntryCnc.LoanCount(s);
+		List<Loan> list = loanDataEntryCnc.loanCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodoListLoan";
+
+	}
+	
+	@PostMapping("/searchCase")
+	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		List<UserModel> userlist = loanDataEntryCnc.userlist(user, s);
+		List<UserModel> loginuser = loanDataEntryCnc.loginusername(user, s);
+		List<Loan> list = loanDataEntryCnc.searchCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "TodoListLoan";
+	}
+	
+	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
+	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<LoanDataEntryModel> policylist = loanDataEntryCnc.fetchLoanPolicy(policyNo, s, callID);
+		List<String> displaydata = loanDataEntryCnc.fetchdiscripancytag();
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+//		return "DataEntry";
+
+		return "LoanDEPage";
+	}
+
+
+}

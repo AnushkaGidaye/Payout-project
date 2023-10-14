@@ -151,7 +151,7 @@ public class MWPAQueryUpload implements UploadProcessor {
 			return "column";
 		}
 
-		return "mwpaquery success";
+		return "mwpaquerysucess";
 
 	}
 }

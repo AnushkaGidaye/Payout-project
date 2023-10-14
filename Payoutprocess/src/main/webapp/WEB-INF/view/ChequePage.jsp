@@ -46,8 +46,7 @@
 
 	<div class="navigationn" id="left">
 		<ul>
-			<li><a href="../Cheque/ChequeCases"> <span class="icon"><i
-						class="fa-solid fa-desktop"></i></span> <span class="title" id="lef">Data
+			<li><a href="../Cheque/ChequeCases"> <span class="icon">&#128187;</span> <span class="title" id="lef">Data
 						Entry</span>
 			</a></li>
 
@@ -55,20 +54,30 @@
 <!-- 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs -->
 <!-- 						Authentication</span> -->
 <!-- 			</a></li> -->
-			<li><a href="../Cheque/ChequeDiscrp"> <span class="icon"><i
-						class="fa-solid fa-window-close "></i></span> <span class="title"
+
+
+<!--             <li><a href="../Cheque/chequeOneRsPull"> <span class="icon"><i -->
+<!-- 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs -->
+<!-- 						Authentication</span> -->
+<!-- 			</a></li> -->
+<!-- 			<li><a href="../Cheque/NeedToCheck"> <span -->
+<!-- 					class="icon"><i class="fa-solid fa-check-circle" style="color: red;"></i></span> <span -->
+<!-- 					class="title" id="lef">Need To Check Cases</span> -->
+<!-- 			</a></li> -->
+<!-- 			<li><a href="../Cheque/PartialCheck"> <span -->
+<!-- 					class="icon"><i class="fa-solid fa-check-circle"></i></span> <span -->
+<!-- 					class="title" id="lef">Partial Check Cases</span> -->
+<!-- 			</a></li>  -->
+			<li><a href="../Cheque/ChequeDiscrp"> <span class="icon">&#129534;</span> <span class="title"
 					id="lef">Discrepancy Cases</span>
 			</a></li>
-			<li><a href="../Cheque/chequePrnPull"> <span class="icon"><i
-						class="fa-solid fa-window-close "></i></span> <span class="title"
+			<li><a href="../Cheque/chequePrnPull"> <span class="icon">&#128188;</span> <span class="title"
 					id="lef">PRN Pullout</span>
 			</a></li>
-			<li><a href="../Cheque/ChequeReconcile"> <span class="icon"><i
-						class="fa-solid fa-window-close "></i></span> <span class="title"
+			<li><a href="../Cheque/ChequeReconcile"> <span class="icon">&#128179;</span> <span class="title"
 					id="lef">Cheque Reconciled</span>
 			</a></li>
-			<li><a href="../Cheque/chequeMWPAPull"> <span class="icon"><i
-						class="fa-solid fa-window-close "></i></span> <span class="title"
+			<li><a href="../Cheque/chequeMWPAPull"> <span class="icon">&#128203;</span> <span class="title"
 					id="lef">MWPA Checking</span>
 			</a></li>
 

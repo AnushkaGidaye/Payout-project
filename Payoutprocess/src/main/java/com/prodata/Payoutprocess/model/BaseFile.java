@@ -32,7 +32,7 @@ public class BaseFile {
 		this.remarks = remarks;
 		this.applicationno = applicationno;
 		this.accountnumber = accountnumber;
-		Vaccountnumber = vaccountnumber;
+		this.Vaccountnumber = vaccountnumber;
 		this.micrcode = micrcode;
 		this.mergeifsc = mergeifsc;
 		this.bankname = bankname;
@@ -55,7 +55,7 @@ public class BaseFile {
 		this.mainPaymentMode = mainPaymentMode;
 		this.srcebus = srcebus;
 		this.deathDate = deathDate;
-		Username = username;
+		this.Username = username;
 		this.epmRecevDate = epmRecevDate;
 		this.epmCallDesc = epmCallDesc;
 		this.epmAccNumber = epmAccNumber;
@@ -162,7 +162,7 @@ public class BaseFile {
 	}
 
 	public void setVaccountnumber(String vaccountnumber) {
-		Vaccountnumber = vaccountnumber;
+		this.Vaccountnumber = vaccountnumber;
 	}
 
 	public String getMicrcode() {

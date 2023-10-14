@@ -104,6 +104,14 @@ public class ChequeServiceImpl implements ChequeService {
 
 	}
 	
+	
+	@Override
+	public List<ChequeReprocessingModel> fetchChequeOneRsDEPolicy(String policyNo, HttpSession s, String callId) {
+		
+		return cheqReprocessingRepo.fetchChequeOneRsDEPolicy(policyNo, s, callId);
+	}
+
+	
 	@Override
 	public List<ChequeReprocessingModel> fetchChequeMwpaDEPolicy(String policyNo, HttpSession s, String callId) {
 		return cheqReprocessingRepo.fetchChequeMwpaDEPolicy(policyNo, s, callId);
@@ -145,6 +153,44 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.chequeDiscrpancyCases(s);
 	}
 
+	
+	
+	@Override
+	public List<Cheque> chequeOneRsPullCases(HttpSession s) {
+		return cheqReprocessingRepo.chequeOneRsPullCases(s);
+	
+	}
+
+	@Override
+	public ChequeDataEntryModel getifsccode(String ifscCode) {
+		return cheqReprocessingRepo.getifsccode(ifscCode);
+	}
+
+	@Override
+	public int chequeOneRsCount(HttpSession s) {
+		return cheqReprocessingRepo.chequeOneRsCount(s);
+	}
+
+	@Override
+	public int chequeNeedCheck(HttpSession s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int chequePartialCases(HttpSession s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+
+	
+//	@Override
+//	public List<ChequeDataEntryModel> getifsccode(String ifscCode) {
+//		return cheqReprocessingRepo.getifsccode(ifscCode);
+//	}
+
+	
 	
 	
 	

@@ -89,15 +89,22 @@ public class SruUploadServiceImpl implements SruUploadService {
 
 			jdbctemplate.update("truncate table [payout].[dbo].[sru_UploadFile]");
 
-			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[policyno],[applicationno],[assigneddate],[assignedtime],"
-					+ "[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],"
-					+ "[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],"
-					+ "[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
-					+ " values (:callid,:policyno,:applicationno,:assigneddate,:assignedtime,:assignedby,:assigneegroup,"
-					+ ":assigneesubgroup,:assignee,:notesbyassignor,:notesbyassignee,:recvddate,:calltype,:subtype,:tracker,:callstatus,:source,:reference,"
-					+ ":tat,:callcategory,:owner,:hni,:productname,:prodcode,:agentid,:advisorname,:status,:closuretype,:firstname,:lastname,:emailid,:mobileno,"
-					+ ":phone1,:phone2,:location,'Y',('" + username + "'),'" + today + "',('" + username
-					+ "'),'DE POOL')";
+			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[custType],[recvddate],[recvdTime],[assigneddate],"
+					+ "[assignedtime],[assignedby],[callcategory],[masterCallType],[calltype],[subtype],[owner],[commitTat],"
+					+ "[escDate],[tracker],[CallSourceRef],[status],[aging],[agingHHMM],[hni],[prodcode],[nri],[applicationno],[policyno],[channelDiscreption],[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
+					+ " values (:callid,:custType,:recvddate,:recvdTime,:assigneddate,:assignedtime,:assignedby,"
+					+ ":callcategory,:masterCallType,:calltype,:subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef,:status,:aging,:agingHHMM,:hni,:prodcode,:nri,:applicationno,:policyno,:channelDiscreption,'Y',('"
+					+ username + "'),'" + today + "',('" + username + "'),'DE POOL')";
+	
+//			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[policyno],[applicationno],[assigneddate],[assignedtime],"
+//					+ "[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],"
+//					+ "[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],"
+//					+ "[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
+//					+ " values (:callid,:policyno,:applicationno,:assigneddate,:assignedtime,:assignedby,:assigneegroup,"
+//					+ ":assigneesubgroup,:assignee,:notesbyassignor,:notesbyassignee,:recvddate,:calltype,:subtype,:tracker,:callstatus,:source,:reference,"
+//					+ ":tat,:callcategory,:owner,:hni,:productname,:prodcode,:agentid,:advisorname,:status,:closuretype,:firstname,:lastname,:emailid,:mobileno,"
+//					+ ":phone1,:phone2,:location,'Y',('" + username + "'),'" + today + "',('" + username
+//					+ "'),'DE POOL')";
 
 			return assignmentbasedrepo.insertSruFile(sql, paramList);
 
@@ -110,52 +117,51 @@ public class SruUploadServiceImpl implements SruUploadService {
 	}
 
 	@Override
-	public void insertsrufile(String callid, String policyno, String applicationno, String assigneddate,
-			String assignedtime, String assignedby, String assigneegroup, String assigneesubgroup, String assignee,
-			String notesbyassignor, String notesbyassignee, String recvddate, String calltype, String subtype,
-			String tracker, String callstatus, String source, String reference, double tat, String callcategory,
-			String owner, String hni, String productname, String prodcode, String agentid, String advisorname,
-			String status, String closuretype, String firstname, String lastname, String emailid, String mobileno,
-			String phone1, String phone2, String location, List<MapSqlParameterSource> paramList, HttpSession s) {
+	public void insertsrufile(String callid, String custType, String recvddate, String recvdTime, String assigneddate,
+			String assignedtime, String assignedby, String callcategory, String masterCallType, String calltype,
+			String subtype, String owner, String commitTat, String escDate, String tracker, String CallSourceRef,
+			String status, String aging, String agingHHMM, String hni, String prodcode, String nri,
+			String applicationno, String policyno,String channelDiscreption, List<MapSqlParameterSource> paramList, HttpSession s) {
 
 		try {
 
 			MapSqlParameterSource param = new MapSqlParameterSource();
 			param.addValue("callid", callid);
-			param.addValue("policyno", policyno);
-			param.addValue("applicationno", applicationno);
+			param.addValue("custType", custType);
+			param.addValue("recvddate", recvddate);
+			param.addValue("recvdTime", recvdTime);
 			param.addValue("assigneddate", assigneddate);
 			param.addValue("assignedtime", assignedtime);
 			param.addValue("assignedby", assignedby);
-			param.addValue("assigneegroup", assigneegroup);
-			param.addValue("assigneesubgroup", assigneesubgroup);
-			param.addValue("assignee", assignee);
-			param.addValue("notesbyassignor", notesbyassignor);
-			param.addValue("notesbyassignee", notesbyassignee);
-			param.addValue("recvddate", recvddate);
+			param.addValue("callcategory", callcategory);
+			param.addValue("masterCallType", masterCallType);
 			param.addValue("calltype", calltype);
 			param.addValue("subtype", subtype);
-			param.addValue("tracker", tracker);
-			param.addValue("callstatus", callstatus);
-			param.addValue("source", source);
-			param.addValue("reference", reference);
-			param.addValue("tat", tat);
-			param.addValue("callcategory", callcategory);
 			param.addValue("owner", owner);
-			param.addValue("hni", hni);
-			param.addValue("productname", productname);
-			param.addValue("prodcode", prodcode);
-			param.addValue("agentid", agentid);
-			param.addValue("advisorname", advisorname);
+			param.addValue("commitTat", commitTat);
+			param.addValue("escDate", escDate);
+			param.addValue("tracker", tracker);
+			param.addValue("CallSourceRef", CallSourceRef);
 			param.addValue("status", status);
-			param.addValue("closuretype", closuretype);
-			param.addValue("firstname", firstname);
-			param.addValue("lastname", lastname);
-			param.addValue("emailid", emailid);
-			param.addValue("mobileno", mobileno);
-			param.addValue("phone1", phone1);
-			param.addValue("phone2", phone2);
-			param.addValue("location", location);
+			param.addValue("aging", aging);
+			param.addValue("agingHHMM", agingHHMM);
+			param.addValue("hni", hni);
+			param.addValue("prodcode", prodcode);
+			param.addValue("nri", nri);
+			param.addValue("applicationno", applicationno);
+			param.addValue("policyno", policyno);
+			param.addValue("channelDiscreption", channelDiscreption);
+//			param.addValue("agentid", agentid);
+//			param.addValue("advisorname", advisorname);
+//			param.addValue("status", status);
+//			param.addValue("closuretype", closuretype);
+//			param.addValue("firstname", firstname);
+//			param.addValue("lastname", lastname);
+//			param.addValue("emailid", emailid);
+//			param.addValue("mobileno", mobileno);
+//			param.addValue("phone1", phone1);
+//			param.addValue("phone2", phone2);
+//			param.addValue("location", location);
 
 			paramList.add(param);
 
@@ -372,5 +378,6 @@ public class SruUploadServiceImpl implements SruUploadService {
 	public List<SruModel> sruFileCount() {
 		return assignmentbasedrepo.sruFileCount();
 	}
+
 
 }

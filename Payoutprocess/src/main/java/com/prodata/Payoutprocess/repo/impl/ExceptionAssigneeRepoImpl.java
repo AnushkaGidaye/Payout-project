@@ -55,7 +55,7 @@ public class ExceptionAssigneeRepoImpl implements ExceptionAssigneeFileRepo {
 			String paymentReason, String natureOfRefund, String paydate, String authDate, String lanNo, String agentID,
 			String printingDate, String chequeNo, String wastageChequeNo, String dispatchDate, String branchName,
 			String branchcode, String finalDecision, String finalDestination, String Courier, String ref,
-			String pickupDate, String airwayBillNumber, String status, String standardRemarks,
+			String pickupDate, String airwayBillNumber, String status, String standardRemarks,String instructions,
 			List<MapSqlParameterSource> list) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("date", date);
@@ -88,6 +88,7 @@ public class ExceptionAssigneeRepoImpl implements ExceptionAssigneeFileRepo {
 		param.addValue("airwayBillNumber", airwayBillNumber);
 		param.addValue("status", status);
 		param.addValue("standardRemarks", standardRemarks);
+		param.addValue("instructions", instructions);
 		list.add(param);
 
 	}

@@ -757,7 +757,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		// from [Disbursal].[dbo].[working_Base_file] where (BankRejectionFlag='Pending'
 		// or BankRejectionFlag is null) and convert(date,Date,105) between '"
 		// + startdate + "' and '" + enddate + "'";
-		final String query = "select RecievedDate,DateBR,AgingTat,dateCan,BeneficiryNameBR,AmountBR,UTRNoBR,ModeofPayBR,StatusNoBR,BatchNoBR,Payment_ref_noBR,UsercreditreferencBR,REQNNO,null,Bank_Rejection_Cases_Recon_Remarks,BankRejectionFlag from [payout].[dbo].[working_Base_file] where (Cancellation_Bank_Rejection_reason is not null and BankRejectionFlag is null) and convert(date,Date,105)  between '"
+		final String query = "select RecievedDate,DateBR,AgingTat,dateCan,BeneficiryNameBR,AmountBR,UTRNoBR,ModeofPayBR,StatusNoBR,BatchNoBR,Payment_ref_noBR,UsercreditreferencBR,REQNNO,null,Bank_Rejection_Cases_Recon_Remarks,BankRejectionFlag from [payout].[dbo].[working_Base_file] where (Cancellation_Bank_Rejection_reason is not null and BankRejectionFlag is null) and    between '"
 				+ startdate + "' and '" + enddate + "'";
 		System.out.println("query " + query);
 

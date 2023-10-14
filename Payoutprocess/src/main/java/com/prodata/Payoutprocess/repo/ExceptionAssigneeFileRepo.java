@@ -20,7 +20,7 @@ public interface ExceptionAssigneeFileRepo {
 			String paymentReason, String natureOfRefund, String paydate, String authDate, String lanNo, String agentID,
 			String printingDate, String chequeNo, String wastageChequeNo, String dispatchDate, String branchName,
 			String branchcode, String finalDecision, String finalDestination, String Courier, String ref,
-			String pickupDate, String airwayBillNumber, String status, String standardRemarks,
+			String pickupDate, String airwayBillNumber, String status, String standardRemarks,String instructions,
 			List<MapSqlParameterSource> list);
 
 	public void fileMwpaBo(String clientNumber, String custFullName, List<MapSqlParameterSource> list);

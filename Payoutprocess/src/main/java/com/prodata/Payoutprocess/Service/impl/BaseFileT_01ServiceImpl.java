@@ -32,8 +32,8 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 	}
 	
 	@Override
-	public boolean insertDataEntry(BaseFile coinitiated, String policyno) {
-		return basefilerepo.insertDataEntry(coinitiated, policyno);
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno, String Vaccountnumber, String ifsccode) {
+		return basefilerepo.insertDataEntry(coinitiated, policyno, Vaccountnumber,ifsccode);
 	}
 
 	@Override

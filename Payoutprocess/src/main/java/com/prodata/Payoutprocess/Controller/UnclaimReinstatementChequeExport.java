@@ -130,6 +130,7 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 		headerCell12.setCellStyle(style);
 	
 		List<ChequeReprocessingModel> transactionList = chequeRepo.unclaimReinstatementfile(startdate, enddate);
+		int excelRow = 1;
 		for (int row = 1; row <= transactionList.size(); row++) {
 			
 			String amt1 = transactionList.get(row - 1).getAmt1();
@@ -139,8 +140,8 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			String amt5 = transactionList.get(row - 1).getAmt5();
 
 			
-			if(amt1 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+			if(amt1 != null && !amt1.isEmpty()) {
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 	
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);
@@ -184,8 +185,9 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			    remarks.setCellStyle(style1);
 			} 
 			
-			if(amt2 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+			if(amt2 != null  && !amt2.isEmpty())  {
+				
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 				
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);
@@ -227,8 +229,8 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			    incPrn.setCellStyle(style1);
 			    remarks.setCellStyle(style1);
 			}
-			if(amt3 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+			if(amt3 != null && !amt3.isEmpty()) {
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 				
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);
@@ -270,8 +272,8 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			    incPrn.setCellStyle(style1);
 			    remarks.setCellStyle(style1);
 			}
-			if(amt4 != null) {
-				XSSFRow empDataRow = sheet.createRow(row);
+			if(amt4 != null && !amt4.isEmpty()) {
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
 				
 				XSSFCell callLogDate = empDataRow.createCell(0);
 				XSSFCell reinstReqstDate = empDataRow.createCell(1);
@@ -314,6 +316,51 @@ public class UnclaimReinstatementChequeExport implements ExportProcessor{
 			    remarks.setCellStyle(style1);
 			}
 			
+			if(amt5 != null && !amt5.isEmpty()) {
+				XSSFRow empDataRow = sheet.createRow(excelRow++);
+				
+				XSSFCell callLogDate = empDataRow.createCell(0);
+				XSSFCell reinstReqstDate = empDataRow.createCell(1);
+				XSSFCell callId = empDataRow.createCell(2);
+				XSSFCell policyNumber = empDataRow.createCell(3);
+				XSSFCell transactionNo = empDataRow.createCell(4);
+				XSSFCell unclaimedAmt = empDataRow.createCell(5);
+				XSSFCell owner = empDataRow.createCell(6);
+				XSSFCell baseAmount = empDataRow.createCell(7);
+				XSSFCell incAmount = empDataRow.createCell(8);
+				XSSFCell basePrn = empDataRow.createCell(9);
+				XSSFCell incPrn = empDataRow.createCell(10);
+				XSSFCell remarks = empDataRow.createCell(11);
+				
+				callLogDate.setCellValue(transactionList.get(row - 1).getRecvdDate());
+			    reinstReqstDate.setCellValue(transactionList.get(row - 1).getCurrentDate());
+			    callId.setCellValue(transactionList.get(row - 1).getCallId());
+			    policyNumber.setCellValue(transactionList.get(row - 1).getPolicyNo());
+			    transactionNo.setCellValue(transactionList.get(row - 1).getTrnNo5());
+			    unclaimedAmt.setCellValue(transactionList.get(row - 1).getAmt5());
+			    owner.setCellValue(transactionList.get(row - 1).getRemarksBy());
+			    baseAmount.setCellValue(transactionList.get(row - 1).getBasAmount());
+			    incAmount.setCellValue(transactionList.get(row - 1).getIncAmount());
+			    basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
+			    incPrn.setCellValue(transactionList.get(row - 1).getIncPrn());
+			    remarks.setCellValue(transactionList.get(row - 1).getRemarks());
+	
+				
+			    callLogDate.setCellStyle(style1);
+			    reinstReqstDate.setCellStyle(style1);
+			    callId.setCellStyle(style1);
+			    policyNumber.setCellStyle(style1);
+			    transactionNo.setCellStyle(style1);
+			    unclaimedAmt.setCellStyle(style1);
+			    owner.setCellStyle(style1);
+			    baseAmount.setCellStyle(style1);
+			    incAmount.setCellStyle(style1);
+			    basePrn.setCellStyle(style1);
+			    incPrn.setCellStyle(style1);
+			    remarks.setCellStyle(style1);
+			}
+			
+
 
 
 		  }

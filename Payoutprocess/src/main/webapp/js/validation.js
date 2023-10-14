@@ -1,9 +1,32 @@
-function getmaccountno(x) {
-	x.type = "password";
-}
-
-//----------------------------------------------------------- Payment Validation --------------------------------------------------------------
 $(document).ready(function() {
+
+$("#mifscCode").blur(
+		function() {
+			var ifccode = $("#mifscCode").val();
+			var Str = { "ifscCode": ifccode };   //name madhli value 
+			$.ajax({
+				type: "GET",
+				dataType: 'json',
+				url: "/Payoutprocess/Cheque/getIfscDetails",
+				data: Str,
+				cache: false,
+				success: function(data) {
+					$("#mergeifsc").val(data.mergeIfsc),
+						$("#mnmCode").val(data.newNM)
+
+
+				},
+				error: function(e) {
+					$("#mergeifsc").val(''),
+						$("#mnmCode").val('')
+
+					e
+				}
+
+			});
+		});
+
+
 
 
 
@@ -11,33 +34,36 @@ $(document).ready(function() {
 	$("#cncbtn").hide();
 	$("#totelcbtn").hide();
 	$("#centralChoice").change(function() {
-		
+
 		var selectedValue = $("#centralChoice").val();
 
-    if (selectedValue == 'CNC') {
-        $("#choose, #upload").hide();
-        $("#cncbtn").show();
-        $("#holdbtn").hide();
-        $("#totelcbtn").hide();
-    } 
-    else if (selectedValue == 'Hold File') {
-        $("#choose, #upload").hide();
-        $("#holdbtn").show();
-        $("#cncbtn").hide();
-        $("#totelcbtn").hide();
-    } 
-    else if (selectedValue == 'TOT Electronic') {
-        $("#choose, #upload").hide();
-        $("#holdbtn").hide();
-        $("#cncbtn").hide();
-        $("#totelcbtn").show();
-    }
-    else {
-        $("#choose, #upload").show();
-        $("#cncbtn, #holdbtn").hide();
-        $("#totelcbtn").hide();
-    }
+		if (selectedValue == 'CNC') {
+			$("#choose, #upload").hide();
+			$("#cncbtn").show();
+			$("#holdbtn").hide();
+			$("#totelcbtn").hide();
+		}
+		else if (selectedValue == 'Hold File') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").show();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+		}
+		else if (selectedValue == 'TOT Electronic') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").show();
+		}
+		else {
+			$("#choose, #upload").show();
+			$("#cncbtn, #holdbtn").hide();
+			$("#totelcbtn").hide();
+		}
 	});
+
+	//----------------------------------------------------------- Payment Validation --------------------------------------------------------------
+
 
 	$("#Vpolicyno").attr('maxlength', '8');
 	$('#ifscCode').prop('readonly', true);
@@ -265,3 +291,12 @@ function IsAlphaNumeric(e) {
 		return false;
 	}
 }
+
+function getmaccountno(x) {
+	x.type = "password";
+}
+
+
+
+
+
