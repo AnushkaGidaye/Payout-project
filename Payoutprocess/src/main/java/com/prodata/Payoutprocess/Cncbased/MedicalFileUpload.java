@@ -1,6 +1,5 @@
 package com.prodata.Payoutprocess.Cncbased;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,17 +9,13 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.InputStreamResource;
-import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.Service.FreelookUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
-import com.prodata.Payoutprocess.repo.FreelookRepo;
 
 @Service
 public class MedicalFileUpload implements UploadProcessor{

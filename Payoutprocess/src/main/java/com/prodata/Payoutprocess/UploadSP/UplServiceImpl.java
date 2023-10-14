@@ -56,7 +56,8 @@ public class UplServiceImpl {
 	public int uplcnc() {
 		
 		int flag=0;
-		File directory = new File("C:\\ChequeAutomation\\");
+		//File directory = new File("C:\\ChequeAutomation\\");
+		File directory = new File("D:\\Deepak\\D\\FreelookFIles\\CNC");
 		String[] n = directory.list();
 
 		File file = null;

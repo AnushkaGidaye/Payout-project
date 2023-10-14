@@ -22,7 +22,16 @@
 
 $(document).ready(function () {
 	
-	
+	 
+	 $('#mAccount').change('click', function () {
+   $(this).attr('type', 'password'); 
+});
+
+
+	 $("#showcnc").hide();
+	 $("#showshowmedical").hide();
+	 $("#showOneRupee").hide();
+	 $("#showdis").hide();
 	 $("#newadddiscr").hide();
 
 					$("#reverse").click(function() {
@@ -183,7 +192,8 @@ $(document).ready(function() {
         $("#mifscCode").val("ICIC0000001");
         $("#bankName").val("ICICI Bank");
         $("#mnmCode").val("000229000");
-        $("#paymentMode").val("Direct Credit-NRE");
+       $("#paymentMode").val("Direct Credit-NRE");
+        $("#nrenroind").val("NRE");
         
         
       
@@ -193,6 +203,7 @@ $(document).ready(function() {
 
 $(document).ready(function() {
     $("#OtherBank").click(function() {
+		$("#nrenroind").val("NRO");
         $("#paymentMode").val("NEFT");
         
          
@@ -202,6 +213,7 @@ $(document).ready(function() {
 
 $(document).ready(function() {
     $("#OtherBankNRE").click(function() {
+		$("#nrenroind").val("NRE");
         $("#paymentMode").val("NEFT-NRE");
          
     });

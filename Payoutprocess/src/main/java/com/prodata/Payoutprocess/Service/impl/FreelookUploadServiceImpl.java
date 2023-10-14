@@ -1,6 +1,5 @@
 package com.prodata.Payoutprocess.Service.impl;
 
-import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -82,6 +81,59 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	}
 	// ================================================================================================================================================================================================
 
+	
+	@Override
+	public String insertcordysreportprn(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		String sql = "insert into [payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
+				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		
+		return freelookUploadRepo.insertcordysreportprn(sql, paramList);
+	}
+
+	@Override
+	public void insertcordysreportprn(String contractNo, String callId, String callType, String subType, String status,
+			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
+			String leerror, String receivedDate, String processedDate, String allocationDate, String modifiedBy,
+			String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		
+		param.addValue("contractNo", contractNo);
+		param.addValue("callId", callId);
+		param.addValue("callType", callType);
+		param.addValue("subType", subType);
+		param.addValue("status", status);
+		param.addValue("vendor", vendor);
+		param.addValue("mandateNumber", mandateNumber);
+		param.addValue("prnNumber", prnNumber);
+		param.addValue("spaarcStatus", spaarcStatus);
+		param.addValue("spaarcRemarks", spaarcRemarks);
+		param.addValue("leerror", leerror);
+ 		param.addValue("receivedDate", receivedDate);
+		param.addValue("processedDate", processedDate);
+ 		param.addValue("allocationDate", allocationDate);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("cntrlMStatus", cntrlMStatus);
+		param.addValue("cntrlMPrnNo", cntrlMPrnNo);
+		param.addValue("cntrlMMandateNo", cntrlMMandateNo);
+		 
+		paramList.add(param);
+		
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	//===================================================================================================================================================================================================
 	@Override
 	public String insertthirdpartypayment(List<MapSqlParameterSource> paramList, HttpSession s) {
 
@@ -521,6 +573,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		paramList.add(param);
 
 	}
+
+
 
 	// ================================================================================================================================================================================================
 	// ================================================================================================================================================================================================

@@ -99,7 +99,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		
 //		String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where BANK_ACCOUNT_NO is null and Mapp_Flag='CordysY' ";
 		 
-		 String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where Mapp_Flag='CordysY' and BANK_ACCOUNT_NO is null";
+		 String sql ="select count(*) FROM [payout].[dbo].[tbl_freelook] where Mapp_Flag='DataEntryY' and BANK_ACCOUNT_NO is null";
  		
 		int count = jdbctemplate.queryForObject(sql, Integer.class);
 		return count;
@@ -138,7 +138,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public int freelookWebEftCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-				" SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] where  Collection_Ageing < 120 and Pay_Type in ('3','7','6','B','C')", Integer.class);
+				" SELECT count(*)  FROM [payout].[dbo].[tbl_freelook] where  Collection_Ageing < 150 and Pay_Type in ('3','7','6','B','C')", Integer.class);
 
 		return count;
 	}
@@ -153,7 +153,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				 * "select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook]  where ContractPolicy_status  in( 'FL','CFL') and PAY_TYPE in('3','7','6','B','C') and OneRupeeFlag !='Y' and callid is Not NULL  ORDER BY subtype ASC"
 				 * ,
 				 */
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook] where  Mapp_Flag='CordysY' and BANK_ACCOUNT_NO is null ORDER BY srno ASC",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_freelook] where  Mapp_Flag='DataEntryY' and BANK_ACCOUNT_NO is null ORDER BY srno ASC",
 				new freelookCaseRowMapper());
 		return l;
 	}
@@ -256,7 +256,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<FreelookModel> freelookWebEftCaseList(HttpSession s) {
 		List<FreelookModel> l = jdbctemplate.query(
-				"SELECT ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,Collection_Ageing FROM tbl_freelook where Collection_Ageing < 120 and Pay_Type in ('3','7','6','B','C')",
+				"SELECT ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,Collection_Ageing FROM tbl_freelook where Collection_Ageing < 150 and Pay_Type in ('3','7','6','B','C')",
 				new freelookWebEftCaseRowMapper());
 		return l;
  	}
@@ -390,6 +390,9 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public String saveDis(DiscrepancyModel discrepancy) {
+		
+//		String ss = "update [payout].[dbo].[tbl_freelook] set Mapp_Flag='DiscrepancyY' where [policyno] = ? ";
+//		jdbctemplate.update(ss,discrepancy.getPolicyno());
 
 		String sql = "insert into [payout].[dbo].[tbl_discrepancyCases]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)";
 		jdbctemplate.update(sql, discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientID(),
@@ -485,7 +488,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ ",[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity]\r\n"
 				+ ",[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag] from [payout].[dbo].[cncfile]\r\n"
 				+ "where subtype in ('Freelook Refund','Freelook Misselling Refund','Refund of premiums','NPS-Freelook Refund',\r\n"
-				+ "'Fraud Refund') and callsource!='Legal'");
+				+ "'Fraud Refund') and callsource not in ('Legal','SRU')");
 		jdbctemplate.update("update a set a.[callid]=b.[CALL_ID],a.[recvddatedateformat]=b.[RECVDDATE], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE], a.[CordysStatus]=b.[STATUS]\r\n"
 				+ ", a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER], a.[SPAARCSTATUS]=b.[SPAARC_STATUS],\r\n"
 				+ "a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[BankName]=b.[BANK_NAME], a.[BANK_ACCOUNT_NO]=b.[BANK_ACCOUNT_NO], a.[MICRCode]=b.[MICR_CODE], a.[IFSC_CODE]=b.[IFSC_CODE], \r\n"
@@ -493,12 +496,16 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ "a.[PAYOUTAMOUNT]=b.[PAYOUT_AMOUNT], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], a.[clientID]=b.[CLIENT_ID], a.[customer fullname]=b.[CUSTOMER_NAME], a.[PAY_TYPE]=b.[PAY_TYPE], \r\n"
 				+ "a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS], a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO],\r\n"
 				+ "a.[ASSIGNEE_NAME]=b. [ASSIGNEE_NAME], a.[ASSIGNEE_NO]=b.[ASSIGNEE_NO], a.[INSTRUCTIONS]=b.[INSTRUCTIONS], a.[MEDICAL]=b.[MEDICAL],\r\n"
-				+ "a.[STAMP_DUTY]=b.[STAMP_DUTY],a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],a.Mapp_Flag='CordysY' from [payout].[dbo].[tbl_freelook]  a,[payout].[dbo].[Cordys_Case_Status_Report_freelook] b where a.policyno=b.CONTRACT_NO");
-		
-		jdbctemplate.update("update [payout].[dbo].[tbl_freelook]  set Mapp_Flag='DataEntryY' where BANK_ACCOUNT_NO is null and Mapp_Flag='CordysY'");
-		jdbctemplate.update("update a set a.holdcallid=b.[call id],a.holdsubtype=b.subtype,a.holdowner=b.ownership,a.holdReason=b.source,a.holdflag='Y' from [payout].[dbo].[tbl_freelook] a, holdfile b where a.policyno=b.[contract no]");
-       
-		jdbctemplate.update("update  [payout].[dbo].[tbl_freelook] set Remark='Payment Creation pending'  where PRN_NUMBER  !='' and PRN_NUMBER is not null");
+				+ "a.[STAMP_DUTY]=b.[STAMP_DUTY],a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],a.Mapp_Flag='CordysY', a.Remark='Policy cancelletion not done' from [payout].[dbo].[tbl_freelook]  a,[payout].[dbo].[Cordys_Case_Status_Report_freelook] b where a.policyno=b.CONTRACT_NO");
+	 	jdbctemplate.update("update a set a.[callid]=b.[CALL_ID],a.[recvddatedateformat]=b.[RECVDDATE], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE],\r\n"
+				+ "a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER], \r\n"
+				+ "a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE],\r\n"
+				+ "a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS], \r\n"
+				+ "a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[upl_date]=b.[upl_date],\r\n"
+				+ "a.[upl_name]=b.[upl_name],a.Remark='Payment Process Done' from [payout].[dbo].[tbl_freelook]  a,[payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook] b where a.callid=b.CALL_ID");
+	  	jdbctemplate.update("update [payout].[dbo].[tbl_freelook]  set Mapp_Flag='DataEntryY' where BANK_ACCOUNT_NO is null and Mapp_Flag='CordysY'");
+	 	jdbctemplate.update("update a set a.holdcallid=b.[call id],a.holdsubtype=b.subtype,a.holdowner=b.ownership,a.holdReason=b.source,a.holdflag='Y' from [payout].[dbo].[tbl_freelook] a, holdfile b where a.policyno=b.[contract no]");
+      	jdbctemplate.update("update  [payout].[dbo].[tbl_freelook] set Remark='Payment Creation pending'  where PRN_NUMBER  !='' and PRN_NUMBER is not null");
 		jdbctemplate.update("update  [payout].[dbo].[tbl_freelook] set Mapp_Flag='DiscrepancyY'  where SPAARCREMARKS is not null");
 		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set Remark='Payment Process Done' where BANK_ACCOUNT_NO !='' and BANK_ACCOUNT_NO is not null\r\n"
 				+ "and IFSC_CODE not in ('') and PAY_TYPE not in ('') and PAYOUTAMOUNT not in ('')  and PRN_NUMBER\r\n"

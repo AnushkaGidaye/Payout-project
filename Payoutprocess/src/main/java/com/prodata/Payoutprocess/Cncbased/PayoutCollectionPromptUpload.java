@@ -69,7 +69,7 @@ public class PayoutCollectionPromptUpload implements UploadProcessor {
 
 			freelookUploadService.insertpayoutcollection(paramList, s);
 			
-			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='PayoutCollectionPrompt'");
+			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Payout_Collection_Prompt'");
 			
 			jdbctemplate.update("");
 

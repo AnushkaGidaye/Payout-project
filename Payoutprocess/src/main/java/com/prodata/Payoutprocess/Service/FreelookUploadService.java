@@ -117,6 +117,17 @@ public interface FreelookUploadService {
     		  String newBusinessRefund,String excessRefund,String surrender,
     		  String nocGivenByMaster,List<MapSqlParameterSource> list);
 
+    //=====================================CORDYS PRN FILE UPLOAD=================================================================  
+    public String insertcordysreportprn(List<MapSqlParameterSource> paramList, HttpSession s);
+      
+      
+	public void insertcordysreportprn(String contractNo, String callId, String callType, String subType, String status,
+			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks, String leerror,
+			String receivedDate, String processedDate, String allocationDate, String modifiedBy, String cntrlMStatus,
+			String cntrlMPrnNo, String cntrlMMandateNo, List<MapSqlParameterSource> paramList);
+
+	
+
 }
 	
   
