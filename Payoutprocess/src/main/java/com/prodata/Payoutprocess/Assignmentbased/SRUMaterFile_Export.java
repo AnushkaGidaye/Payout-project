@@ -30,6 +30,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.model.ExportSruMasterfile;
 import com.prodata.Payoutprocess.model.Export_srufile;
 
 @Service
@@ -65,6 +66,8 @@ public class SRUMaterFile_Export implements ExportProcessor {
 		XSSFCell headerCell18 = rowHeader.createCell(17);
 		XSSFCell headerCell19 = rowHeader.createCell(18);
 		XSSFCell headerCell20 = rowHeader.createCell(19);
+		XSSFCell headerCell21 = rowHeader.createCell(20);
+		XSSFCell headerCell22 = rowHeader.createCell(21);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -97,34 +100,34 @@ public class SRUMaterFile_Export implements ExportProcessor {
 		style1.setBorderRight(BorderStyle.THIN);
 		style1.setBorderLeft(BorderStyle.THIN);
 
-		headerCell1.setCellValue("Mail/Received date");
+		headerCell1.setCellValue("Received Date");
 		headerCell1.setCellStyle(style);
 
-		headerCell2.setCellValue("Assign By");
+		headerCell2.setCellValue("Ageing");
 		headerCell2.setCellStyle(style);
 
-		headerCell3.setCellValue("Payout / TOF call id.");
+		headerCell3.setCellValue("Product code");
 		headerCell3.setCellStyle(style);
 
-		headerCell4.setCellValue("POLICY");
+		headerCell4.setCellValue("Subtype");
 		headerCell4.setCellStyle(style);
 
-		headerCell5.setCellValue("Client ID");
+		headerCell5.setCellValue("Call id");
 		headerCell5.setCellStyle(style);
 
-		headerCell6.setCellValue("Name");
+		headerCell6.setCellValue("Policy");
 		headerCell6.setCellStyle(style);
 
-		headerCell7.setCellValue("1Rs Name ");
+		headerCell7.setCellValue("Client id");
 		headerCell7.setCellStyle(style);
 
-		headerCell8.setCellValue("Product Code");
+		headerCell8.setCellValue("Client name");
 		headerCell8.setCellStyle(style);
 
 		headerCell9.setCellValue("Payment Reason");
 		headerCell9.setCellStyle(style);
 
-		headerCell10.setCellValue("PAYMENT TYPE");
+		headerCell10.setCellValue("GL Type");
 		headerCell10.setCellStyle(style);
 
 		headerCell11.setCellValue("Final Amount");
@@ -133,97 +136,113 @@ public class SRUMaterFile_Export implements ExportProcessor {
 		headerCell12.setCellValue("Bank Account no");
 		headerCell12.setCellStyle(style);
 
-		headerCell13.setCellValue("IFSC");
+		headerCell13.setCellValue("IFSC Code");
 		headerCell13.setCellStyle(style);
 
 		headerCell14.setCellValue("NM code");
 		headerCell14.setCellStyle(style);
 
-		headerCell15.setCellValue("Payment Mode");
+		headerCell15.setCellValue("Mode");
 		headerCell15.setCellStyle(style);
 
-		headerCell16.setCellValue("1 Rs STATUS");
+		headerCell16.setCellValue("Re.1 Status");
 		headerCell16.setCellStyle(style);
 
 		headerCell17.setCellValue("Remark");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("PRN");
+		headerCell18.setCellValue("Assingment Remark");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("Status");
+		headerCell19.setCellValue("PRN");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("Reason");
+		headerCell20.setCellValue("Hold reason");
 		headerCell20.setCellStyle(style);
+		
+		headerCell21.setCellValue("Hold call id");
+		headerCell21.setCellStyle(style);
+		
+		headerCell22.setCellValue("UTRN");
+		headerCell22.setCellStyle(style);
 
-		List<Export_srufile> transactionList = assignmentbasedservice.srufile(startdate, enddate);
+		List<ExportSruMasterfile> transactionList = assignmentbasedservice.srufile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
+			
+			//mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,gltype,finalamt,bankaccno,
+			//ifsc,nmcode,mode,onersstatus,remarks,assigneeRemark,prn,holdreason,hold_callId,utrn
 
 			XSSFCell mailreceiveddate = empDataRow.createCell(0);
-			XSSFCell assignby = empDataRow.createCell(1);
-			XSSFCell callid = empDataRow.createCell(2);
-			XSSFCell policyno = empDataRow.createCell(3);
-			XSSFCell clientid = empDataRow.createCell(4);
-			XSSFCell name = empDataRow.createCell(5);
-			XSSFCell onersname = empDataRow.createCell(6);
-			XSSFCell productcode = empDataRow.createCell(7);
+			XSSFCell aging = empDataRow.createCell(1);
+			XSSFCell productcode = empDataRow.createCell(2);
+			XSSFCell subtype = empDataRow.createCell(3);
+			XSSFCell callid = empDataRow.createCell(4);
+			XSSFCell policyno = empDataRow.createCell(5);
+			XSSFCell clientid = empDataRow.createCell(6);
+			XSSFCell clientname = empDataRow.createCell(7);
 			XSSFCell paymentreason = empDataRow.createCell(8);
-			XSSFCell paymenttype = empDataRow.createCell(9);
-			XSSFCell finalamount = empDataRow.createCell(10);
-			XSSFCell bankaccountno = empDataRow.createCell(11);
+			XSSFCell gltype = empDataRow.createCell(9);
+			XSSFCell finalamt = empDataRow.createCell(10);
+			XSSFCell bankaccno = empDataRow.createCell(11);
 			XSSFCell ifsc = empDataRow.createCell(12);
 			XSSFCell nmcode = empDataRow.createCell(13);
-			XSSFCell paymentmode = empDataRow.createCell(14);
+			XSSFCell mode = empDataRow.createCell(14);
 			XSSFCell onersstatus = empDataRow.createCell(15);
 			XSSFCell remark = empDataRow.createCell(16);
-			XSSFCell prn = empDataRow.createCell(17);
-			XSSFCell status = empDataRow.createCell(18);
-			XSSFCell reason = empDataRow.createCell(19);
+			XSSFCell assigneeRemark = empDataRow.createCell(17);
+			XSSFCell prn = empDataRow.createCell(18);
+			XSSFCell holdreason = empDataRow.createCell(19);
+			XSSFCell holdcallId = empDataRow.createCell(20);
+			XSSFCell utrn = empDataRow.createCell(21);
 
-			mailreceiveddate.setCellValue(transactionList.get(row - 1).getMailreceiveddate());
-			assignby.setCellValue(transactionList.get(row - 1).getAssignby());
-			callid.setCellValue(transactionList.get(row - 1).getCallid());
+			mailreceiveddate.setCellValue(transactionList.get(row - 1).getMailrecdate());
+			aging.setCellValue(transactionList.get(row - 1).getAging());
+			productcode.setCellValue(transactionList.get(row - 1).getProductcode());
+			subtype.setCellValue(transactionList.get(row - 1).getSubtype());
+			callid.setCellValue(transactionList.get(row - 1).getClientid());
 			policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
 			clientid.setCellValue(transactionList.get(row - 1).getClientid());
-			name.setCellValue(transactionList.get(row - 1).getName());
-			onersname.setCellValue(transactionList.get(row - 1).getOnersname());
-			productcode.setCellValue(transactionList.get(row - 1).getProductcode());
+			clientname.setCellValue(transactionList.get(row - 1).getClientname());
 			paymentreason.setCellValue(transactionList.get(row - 1).getPaymentreason());
-			paymenttype.setCellValue(transactionList.get(row - 1).getPaymenttype());
-			finalamount.setCellValue(transactionList.get(row - 1).getFinalamount());
-			bankaccountno.setCellValue(transactionList.get(row - 1).getBankaccountno());
+			gltype.setCellValue(transactionList.get(row - 1).getGltype());
+			finalamt.setCellValue(transactionList.get(row - 1).getFinalamt());
+			bankaccno.setCellValue(transactionList.get(row - 1).getBankaccno());
 			ifsc.setCellValue(transactionList.get(row - 1).getIfsc());
 			nmcode.setCellValue(transactionList.get(row - 1).getNmcode());
-			paymentmode.setCellValue(transactionList.get(row - 1).getPaymentmode());
+			mode.setCellValue(transactionList.get(row - 1).getMode());
 			onersstatus.setCellValue(transactionList.get(row - 1).getOnersstatus());
-			remark.setCellValue(transactionList.get(row - 1).getRemark());
+			remark.setCellValue(transactionList.get(row - 1).getRemarks());
+			assigneeRemark.setCellValue(transactionList.get(row - 1).getAssigneeRemark());
 			prn.setCellValue(transactionList.get(row - 1).getPrn());
-			status.setCellValue(transactionList.get(row - 1).getStatus());
-			reason.setCellValue(transactionList.get(row - 1).getReason());
+			holdreason.setCellValue(transactionList.get(row - 1).getHoldreason());
+			holdcallId.setCellValue(transactionList.get(row - 1).getCallid());
+			utrn.setCellValue(transactionList.get(row - 1).getUtrn());
 
 			mailreceiveddate.setCellStyle(style1);
-			assignby.setCellStyle(style1);
+			aging.setCellStyle(style1);
+			productcode.setCellStyle(style1);
+			subtype.setCellStyle(style1);
 			callid.setCellStyle(style1);
 			policyno.setCellStyle(style1);
 			clientid.setCellStyle(style1);
-			name.setCellStyle(style1);
-			onersname.setCellStyle(style1);
-			productcode.setCellStyle(style1);
+			clientname.setCellStyle(style1);
 			paymentreason.setCellStyle(style1);
-			paymenttype.setCellStyle(style1);
-			finalamount.setCellStyle(style1);
-			bankaccountno.setCellStyle(style1);
+			gltype.setCellStyle(style1);
+			finalamt.setCellStyle(style1);
+			bankaccno.setCellStyle(style1);
 			ifsc.setCellStyle(style1);
 			nmcode.setCellStyle(style1);
-			paymentmode.setCellStyle(style1);
+			mode.setCellStyle(style1);
 			onersstatus.setCellStyle(style1);
 			remark.setCellStyle(style1);
+			assigneeRemark.setCellStyle(style1);
 			prn.setCellStyle(style1);
-			status.setCellStyle(style1);
-			reason.setCellStyle(style1);
+			holdreason.setCellStyle(style1);
+			holdcallId.setCellStyle(style1);
+			utrn.setCellStyle(style1);
 
+			
 		}
 
 		Date date = Calendar.getInstance().getTime();

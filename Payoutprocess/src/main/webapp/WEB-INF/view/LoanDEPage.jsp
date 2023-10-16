@@ -10,7 +10,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Cheque Data Entry</title>
+<title>Loan Data Entry</title>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>      
 
@@ -79,7 +79,7 @@
 
 					<%-- 							<spring:url value="../freelook/save" var="FreelookSaveUrl" />
  --%>
-					<form action="../Cheque/save" method="post">
+					<form action="../LoanDE/save" method="post">
 
 						<div>
 							<table id="POITable1" border="1">

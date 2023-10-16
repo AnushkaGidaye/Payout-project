@@ -5,19 +5,25 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.prodata.Payoutprocess.Service.LoanService;
 import com.prodata.Payoutprocess.Service.impl.LoanDataEntryServiceImpl;
+import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
+import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.LoanRepo;
 import com.prodata.Payoutprocess.repo.impl.LoanUploadRepoImpl;
 
 @Controller
@@ -32,6 +38,9 @@ public class LoanDataEntryController {
 	
 	@Autowired
 	JdbcTemplate jdbctemplate;
+	
+	@Autowired
+	LoanRepo loanrepo;
 	
 
 	@PostMapping("/backDE")
@@ -102,6 +111,43 @@ public class LoanDataEntryController {
 
 		return "LoanDEPage";
 	}
+	
+	@GetMapping("/getIfscDetails")
+	@ResponseBody
+	public LoanDataEntryModel getIfscDetails(LoanDataEntryModel cnc, @RequestParam("ifscCode") String ifscCode) {
+
+		LoanDataEntryModel ifscdetails;
+		try {
+			ifscdetails = loanDataEntryCnc.getifsccode(ifscCode);
+			
+			System.out.println("Ifsc ===="+ ifscCode);
+
+			return  ifscdetails;
+
+		} catch (EmptyResultDataAccessException e) {
+
+			e.printStackTrace();
+
+			return null;
+		}
+	}
+	
+	@PostMapping("/save")
+	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute LoanReprocessingModel loan,
+			@RequestParam("policyNo") String policyNo, @RequestParam("callid") String callID, Model m, HttpSession s,
+			RedirectAttributes attributes) {
+
+		if (discrepancy.getDiscrepancyTag() == null) {
+			String updateOneRupee = loanrepo.updateOneRupee(loan);
+			return "redirect:/LoanDE/LoanCases?policyno=" + policyNo + "&callid=" + callID;
+		}
+		else {
+			String insertdiscr=loanrepo.saveDis(loan);
+			//String insertdiscr=loanservice.saveDis(loan);
+			return "redirect:/LoanDE/LoanCases";
+
+		}
 
 
+}
 }

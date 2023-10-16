@@ -12,8 +12,11 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.LoanService;
+import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
+import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
@@ -131,7 +134,8 @@ public class LoanDataEntryRepoImpl implements LoanService {
 			//loan.setDrcode(rs.getString("drcode"));
 			//loan.setMasterBankAccount(rs.getString("masterBankAccount"));
 			//loan.setMasterIFSC(rs.getString("masterIFSC"));
-			//loan.setMasterNmCode(rs.getString("masterNmCode"));
+//			//loan.setMasterNmCode(rs.getString("masterNmCode"));
+			
 
 			return loan;
 		}
@@ -155,5 +159,43 @@ public class LoanDataEntryRepoImpl implements LoanService {
 		return jdbctemplate.queryForList(
 				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
 	}
+	
+	private static class ifsc implements RowMapper<LoanDataEntryModel> {
 
-}
+		@Override
+		public LoanDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			LoanDataEntryModel cnc = new LoanDataEntryModel();
+			cnc.setMergeIfsc(rs.getString("NewIFSCCode"));
+			cnc.setNewNM(rs.getString("NewNM"));
+			return cnc;
+		}
+
+	}
+
+
+	@Override
+	public LoanDataEntryModel getifsccode(String ifscCode) {
+		
+		LoanDataEntryModel i = jdbctemplate.queryForObject(
+				"select [NewIFSCCode],[NewNM] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?", new ifsc(),
+				ifscCode);
+		
+		return i;
+	}
+	
+//	@Override
+//	public String updateOneRupee(LoanReprocessingModel loande) {
+//
+//		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set DataEntryFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,NMCode=?,Vaccount=?,DERemark=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? ,Mode=? ,Noc=?,LanNo=?,NocDate=? where policyno=?";
+//		jdbctemplate.update(sql, loande.getCustFullName(), loande.getAccountNo(), loande.getIfscCode(),
+//				loande.getBankName(), loande.getPaymentMode(), loande.getnMCode(), loande.getVaccount(),
+//				loande.getRemarks(), loande.getBranchname(), loande.getNreNroIndication(),
+//				loande.getDiscrepancyRaised(), loande.getRemarks(), loande.getRemarksBy(),
+//				loande.getRemarkDate(), loande.getChequeCopy(), loande.getPassbook(), loande.getBankStatement(),
+//				loande.getMode(),loande.getNoc(),loande.getLanno(),loande.getNocDate(), loande.getPolicyNo());
+//		return sql;
+//	}
+	
+	
+
+	}

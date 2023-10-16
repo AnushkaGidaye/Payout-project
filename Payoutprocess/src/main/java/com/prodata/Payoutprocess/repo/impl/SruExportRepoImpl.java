@@ -11,14 +11,15 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.Export_BoSru;
 import com.prodata.Payoutprocess.model.ExportFC24;
+import com.prodata.Payoutprocess.model.ExportSruMasterfile;
+import com.prodata.Payoutprocess.model.Export_BoSru;
+import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
+import com.prodata.Payoutprocess.model.Export_BulkAssignCreation;
 import com.prodata.Payoutprocess.model.Export_Re1authentication;
 import com.prodata.Payoutprocess.model.Export_SE06;
 import com.prodata.Payoutprocess.model.Export_StopPayment;
 import com.prodata.Payoutprocess.model.Export_Unclaim;
-import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
-import com.prodata.Payoutprocess.model.Export_BulkAssignCreation;
 import com.prodata.Payoutprocess.model.Export_srufile;
 import com.prodata.Payoutprocess.repo.SruExportRepo;
 
@@ -29,21 +30,21 @@ public class SruExportRepoImpl implements SruExportRepo {
 	private JdbcTemplate jdbcTemplate;
 
 	@Override
-	public List<Export_srufile> srufile(String startdate, String enddate) {
+	public List<ExportSruMasterfile> srufile(String startdate, String enddate) {
 
-		final String query = "select mailrecdate,assignedby,callid,policyno,clientid,clientname,onersname,productcode,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,prn,status,reason from [payout].[dbo].[sru_masterfile] where convert(date,[upl_date],105) between '"
+		final String query = "select mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,Gltype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,AssigneeRemark,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where convert(date,[upl_date],105) between '"
 				+ startdate + "' and '" + enddate + "' ";
 
-		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_srufile>>() {
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
 			@Override
-			public List<Export_srufile> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<Export_srufile> studentList = new ArrayList<Export_srufile>();
+			public List<ExportSruMasterfile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExportSruMasterfile> studentList = new ArrayList<ExportSruMasterfile>();
 				while (rs.next()) {
-					Export_srufile student = new Export_srufile(rs.getString(1), rs.getString(2), rs.getString(3),
+					ExportSruMasterfile student = new ExportSruMasterfile(rs.getString(1), rs.getString(2), rs.getString(3),
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19), rs.getString(20));
+							rs.getString(19), rs.getString(20),rs.getString(21),rs.getString(22));
 					studentList.add(student);
 				}
 				return studentList;
