@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Cheque Processing</title>
+<title>Loan Process</title>
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 

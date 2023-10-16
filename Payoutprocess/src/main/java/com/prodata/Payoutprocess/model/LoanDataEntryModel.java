@@ -1,10 +1,60 @@
 package com.prodata.Payoutprocess.model;
 
 public class LoanDataEntryModel {
+	
 	String callid,policyno,applicationno,subtype,CustomerFullName,custid,
 	recvddatedateformat,Holdcallid,holdflag,holdDate,holdsubtype,holdowner,
 	location1,holdReason,callsource,sumAssured,stampDuty,ContractSuspence_amount,
-	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode;
+	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode,assigneeId, assigneeName,oldIFSC,newIFSCCode,newNM,mergeIfsc;
+
+	
+	public String getMergeIfsc() {
+		return mergeIfsc;
+	}
+
+	public void setMergeIfsc(String mergeIfsc) {
+		this.mergeIfsc = mergeIfsc;
+	}
+
+	public String getOldIFSC() {
+		return oldIFSC;
+	}
+
+	public void setOldIFSC(String oldIFSC) {
+		this.oldIFSC = oldIFSC;
+	}
+
+	public String getNewIFSCCode() {
+		return newIFSCCode;
+	}
+
+	public void setNewIFSCCode(String newIFSCCode) {
+		this.newIFSCCode = newIFSCCode;
+	}
+
+	public String getNewNM() {
+		return newNM;
+	}
+
+	public void setNewNM(String newNM) {
+		this.newNM = newNM;
+	}
+
+	public String getAssigneeId() {
+		return assigneeId;
+	}
+
+	public void setAssigneeId(String assigneeId) {
+		this.assigneeId = assigneeId;
+	}
+
+	public String getAssigneeName() {
+		return assigneeName;
+	}
+
+	public void setAssigneeName(String assigneeName) {
+		this.assigneeName = assigneeName;
+	}
 
 	public String getCallid() {
 		return callid;
@@ -200,7 +250,7 @@ public class LoanDataEntryModel {
 
 	@Override
 	public String toString() {
-		return "ChequeDataEntryModel [callid=" + callid + ", policyno=" + policyno + ", applicationno=" + applicationno
+		return "LoanDataEntryModel [callid=" + callid + ", policyno=" + policyno + ", applicationno=" + applicationno
 				+ ", subtype=" + subtype + ", CustomerFullName=" + CustomerFullName + ", custid=" + custid
 				+ ", recvddatedateformat=" + recvddatedateformat + ", Holdcallid=" + Holdcallid + ", holdflag="
 				+ holdflag + ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner
@@ -208,14 +258,17 @@ public class LoanDataEntryModel {
 				+ ", sumAssured=" + sumAssured + ", stampDuty=" + stampDuty + ", ContractSuspence_amount="
 				+ ContractSuspence_amount + ", test=" + test + ", Charges=" + Charges + ", drcode=" + drcode
 				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
-				+ MasterNmCode + "]";
+				+ MasterNmCode + ", assigneeId=" + assigneeId + ", assigneeName=" + assigneeName + ", oldIFSC="
+				+ oldIFSC + ", newIFSCCode=" + newIFSCCode + ", newNM=" + newNM + ", mergeIfsc=" + mergeIfsc + "]";
 	}
 
 	public LoanDataEntryModel(String callid, String policyno, String applicationno, String subtype,
 			String customerFullName, String custid, String recvddatedateformat, String holdcallid, String holdflag,
 			String holdDate, String holdsubtype, String holdowner, String location1, String holdReason,
 			String callsource, String sumAssured, String stampDuty, String contractSuspence_amount, String test,
-			String charges, String drcode, String masterBankAccount, String masterIFSC, String masterNmCode) {
+			String charges, String drcode, String masterBankAccount, String masterIFSC, String masterNmCode,
+			String assigneeId, String assigneeName, String oldIFSC, String newIFSCCode, String newNM,
+			String mergeIfsc) {
 		super();
 		this.callid = callid;
 		this.policyno = policyno;
@@ -241,6 +294,12 @@ public class LoanDataEntryModel {
 		MasterBankAccount = masterBankAccount;
 		MasterIFSC = masterIFSC;
 		MasterNmCode = masterNmCode;
+		this.assigneeId = assigneeId;
+		this.assigneeName = assigneeName;
+		this.oldIFSC = oldIFSC;
+		this.newIFSCCode = newIFSCCode;
+		this.newNM = newNM;
+		this.mergeIfsc = mergeIfsc;
 	}
 
 	public LoanDataEntryModel() {
@@ -248,7 +307,12 @@ public class LoanDataEntryModel {
 		// TODO Auto-generated constructor stub
 	}
 
+
+
+
+
 	
+
 	
 	
 	

@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.Service.LoanService;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
+import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.LoanRepo;
 import com.prodata.Payoutprocess.repo.impl.LoanDataEntryRepoImpl;
@@ -61,6 +62,13 @@ public class LoanDataEntryServiceImpl implements LoanService {
 	public List<LoanDataEntryModel> fetchLoanPolicy(String policyNo, HttpSession s, String callId) {
 		return loanprocess.fetchLoanPolicy(policyNo, s, callId);
 	}
+	
+	@Override
+	public LoanDataEntryModel getifsccode(String ifscCode) {
+		return loanprocess.getifsccode(ifscCode);
+	}
+
+	
 
 	
 }

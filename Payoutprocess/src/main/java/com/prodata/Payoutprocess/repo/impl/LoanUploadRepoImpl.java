@@ -9,6 +9,8 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
+import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.repo.LoanRepo;
 
 @Service
@@ -43,6 +45,32 @@ public class LoanUploadRepoImpl implements LoanRepo {
 
 		return jdbctemplate.queryForList(
 				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
+	}
+
+	@Override
+	public String updateOneRupee(LoanReprocessingModel loande) {
+
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set DataEntryFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,NMCode=?,Vaccount=?,DERemark=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? ,Mode=? ,Noc=?,LanNo=?,NocDate=? where policyno=?";
+		jdbctemplate.update(sql, loande.getCustFullName(), loande.getAccountNo(), loande.getIfscCode(),
+				loande.getBankName(), loande.getPaymentMode(), loande.getnMCode(), loande.getVaccount(),
+				loande.getRemarks(), loande.getBranchname(), loande.getNreNroIndication(),
+				loande.getDiscrepancyRaised(), loande.getRemarks(), loande.getRemarksBy(),
+				loande.getRemarkDate(), loande.getChequeCopy(), loande.getPassbook(), loande.getBankStatement(),
+				loande.getMode(),loande.getNoc(),loande.getLanno(),loande.getNocDate(), loande.getPolicyNo());
+		return sql;
+	}
+
+	@Override
+	public String saveDis(LoanReprocessingModel loande) {
+
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set DataEntryFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,NMCode=?,Vaccount=?,DERemark=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? ,Mode=? ,Noc=?,LanNo=?,NocDate=? where policyno=?";
+		jdbctemplate.update(sql, loande.getCustFullName(), loande.getAccountNo(), loande.getIfscCode(),
+				loande.getBankName(), loande.getPaymentMode(), loande.getnMCode(), loande.getVaccount(),
+				loande.getRemarks(), loande.getBranchname(), loande.getNreNroIndication(),
+				loande.getDiscrepancyRaised(), loande.getRemarks(), loande.getRemarksBy(),
+				loande.getRemarkDate(), loande.getChequeCopy(), loande.getPassbook(), loande.getBankStatement(),
+				loande.getMode(),loande.getNoc(),loande.getLanno(),loande.getNocDate(), loande.getPolicyNo());
+		return sql;
 	}
 
 }

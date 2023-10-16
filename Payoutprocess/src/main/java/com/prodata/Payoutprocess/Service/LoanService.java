@@ -5,8 +5,10 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
+import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 public interface LoanService {
@@ -26,8 +28,6 @@ public interface LoanService {
 	
 	List<String> fetchdiscripancytag();
 
-
-
-
+	LoanDataEntryModel getifsccode(String ifscCode);
 
 }
