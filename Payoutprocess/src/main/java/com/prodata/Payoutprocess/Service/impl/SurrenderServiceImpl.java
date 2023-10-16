@@ -1,0 +1,62 @@
+package com.prodata.Payoutprocess.Service.impl;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.Service.SurrenderService;
+import com.prodata.Payoutprocess.model.SurrenderModel;
+import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.SurrenderRepo;
+
+@Service
+
+public class SurrenderServiceImpl implements SurrenderService {
+
+	@Autowired
+	SurrenderRepo surrenderRepo;
+
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+
+	@Override
+	public List<SurrenderModel> freelookCaseList(HttpSession s) {
+		return surrenderRepo.freelookCaseList(s);
+	}
+
+	@Override
+	public List<UserModel> userlist(UserModel user, HttpSession s) {
+		return surrenderRepo.userlist(user, s);
+	}
+
+	@Override
+	public List<UserModel> loginusername(UserModel user, HttpSession s) {
+		return surrenderRepo.loginusername(user, s);
+	}
+
+	@Override
+	public int surrenderCount(HttpSession s) {
+		return surrenderRepo.surrenderCount(s);
+
+	}
+
+	@Override
+	public List<SurrenderModel> surrenderCaseList(HttpSession s) {
+		return surrenderRepo.surrenderCaseList(s);
+	}
+
+	@Override
+	public List<SurrenderModel> fetchSurrenderPolicy(String policyNo, HttpSession s, String callID) {
+		return surrenderRepo.fetchSurrenderPolicy(policyNo, s, callID);
+	}
+
+	@Override
+	public List<String> fetchdiscripancytag() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+}
