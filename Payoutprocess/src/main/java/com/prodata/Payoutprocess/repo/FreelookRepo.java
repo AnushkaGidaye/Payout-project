@@ -66,7 +66,7 @@ public interface FreelookRepo {
 	
 	int freelookAssignmentResolved(HttpSession s);
 
-	List<DiscrepancyModel> freelookAssignmentResolvedCaseList(HttpSession s);
+	List<FreelookModel> freelookAssignmentResolvedCaseList(HttpSession s);
 
  
 	/*

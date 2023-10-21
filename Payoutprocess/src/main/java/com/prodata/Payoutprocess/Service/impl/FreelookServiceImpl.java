@@ -131,7 +131,7 @@ public class FreelookServiceImpl  implements FreelookService {
 		return freelookRepo.freelookOneRupeeCount(s);
 	}
 	@Override
-	public List<DiscrepancyModel> freelookAssignmentResolvedCaseList(HttpSession s) {
+	public List<FreelookModel> freelookAssignmentResolvedCaseList(HttpSession s) {
 		return freelookRepo.freelookAssignmentResolvedCaseList(s);
 	}
 
@@ -139,6 +139,7 @@ public class FreelookServiceImpl  implements FreelookService {
 	public int freelookAssignmentResolved(HttpSession s) {
 		return freelookRepo.freelookAssignmentResolved(s);	
 	}
+ 
 	
 	
 	

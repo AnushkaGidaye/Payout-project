@@ -273,7 +273,7 @@
 												<table class="fdetails">
 													<tr>
 														<td>Suspense Amount :</td>
-														<td><input type="text" name="clientType"
+														<td><input type="text" name="contractSuspence_amount"
 															value="${policylist.getContractSuspence_amount()}"
 															onCopy="return false" onDrag="return false"
 															style="text-align: right;" onDrop="return false"
@@ -282,7 +282,7 @@
 
 													<tr>
 														<td>Sum Assured :</td>
-														<td><input type="text" name="vPolicyNo"
+														<td><input type="text" name="sumAssured"
 															id="vPolicyNo" style="text-align: right;"
 															value="${policylist.getSumAssured()}"
 															onCopy="return false" onDrag="return false"
@@ -546,7 +546,7 @@
 													<tr>
 														<td>V Policy No. :</td>
 														<td><input type="text" name="vPolicyNo"
-															id="vPolicyNo" style="text-align: left;"
+															id="vPoli" style="text-align: left;"
 															onPaste="return false" onDrag="return false"
 															onDrop="return false" autocomplete="off" /></td>
 													</tr>
@@ -564,21 +564,22 @@
 													<tr>
 														<td>Cust Name :</td>
 														<td><input type="text" name="custName" readonly
-															tabindex=-1 value=" " onCopy="return false"
+															tabindex=-1 value="${policylist.getCustomerFullName() } " onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Client Id :</td>
 														<td><input type="text" name="clientId1" readonly
-															tabindex=-1 value=" " onCopy="return false"
+															tabindex=-1 value="${policylist.getClientId()}" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
+													
 													<tr>
 														<td>M-MICR Code :</td>
 														<td><input type="text" name="mmicrCode"
-															id="mmicrCode" value=" " onblur="getMicrDetails(this)"
+															id="mmicrCode" value="${policylist.getMICRCode()}" onblur="getMicrDetails(this)"
 															onkeypress="getMicrDetails(this)" readonly value=""
 															onCopy="return false" onDrag="return false"
 															autocomplete="off" onDrop="return false"
@@ -608,7 +609,7 @@
 													</tr>
 													<tr>
 														<td>Branch Name :</td>
-														<td><input type="text" name="branchname"
+														<td><input type="text" name=branchName
 															id="branchname" readonly tabindex=-1 value=""
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
@@ -621,89 +622,89 @@
 								</div>
 
 
-								<div class="panel panel-primary">
-									<div class="panel-heading" align="center"
-										style="color: white; margin-top: 10px; margin-bottom: 25px; background-color: #337ab7; padding: 13px;">
-										One Rupee Credit
-										<button id="hideshow" type="button"
-											class="btn btn-info btn-sm" onclick="myFunctionOne()">show
-											& hide</button>
-									</div>
-									<div class="panel-body" id="showOneRupee">
-										<div class="row readonlydata">
-											<div class="col-sm-6 col-md-6">
-												<table class="fdetails">
+<!-- 								<div class="panel panel-primary"> -->
+<!-- 									<div class="panel-heading" align="center" -->
+<!-- 										style="color: white; margin-top: 10px; background-color: #337ab7; padding: 13px;"> -->
+<!-- 										One Rupee Credit -->
+<!-- 										<button id="hideshow" type="button" -->
+<!-- 											class="btn btn-info btn-sm" onclick="myFunctionOne()">show -->
+<!-- 											& hide</button> -->
+<!-- 									</div> -->
+<!-- 									<div class="panel-body" id="showOneRupee"> -->
+<!-- 										<div class="row readonlydata"> -->
+<!-- 											<div class="col-sm-6 col-md-6"> -->
+<!-- 												<table class="fdetails"> -->
 
-													<tr>
-														<td>Customer Name :</td>
-														<td><input type="text" name="name1" readonly
-															tabindex=-1 value="${policylist.getCustomerFullName() }"
-															onCopy="return false" onPaste="return false"
-															style="width: 380px"></td>
-													</tr>
+<!-- 													<tr> -->
+<!-- 														<td>Customer Name :</td> -->
+<!-- 														<td><input type="text" name="name1" readonly -->
+<%-- 															tabindex=-1 value="${policylist.getCustomerFullName() }" --%>
+<!-- 															onCopy="return false" onPaste="return false" -->
+<!-- 															style="width: 380px"></td> -->
+<!-- 													</tr> -->
 
-													<tr>
-														<td>Rupee one Account Number :</td>
-														<td><input type="text" id="onersAccountNumber"
-															readonly value="${ cheque.getmAccountNumber()}"
-															name="onersAccountNumber" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false" autocomplete="off"></td>
-													</tr>
+<!-- 													<tr> -->
+<!-- 														<td>Rupee one Account Number :</td> -->
+<!-- 														<td><input type="text" id="onersAccountNumber" -->
+<%-- 															readonly value="${ cheque.getmAccountNumber()}" --%>
+<!-- 															name="onersAccountNumber" onCopy="return false" -->
+<!-- 															onDrag="return false" onDrop="return false" -->
+<!-- 															onPaste="return false" autocomplete="off"></td> -->
+<!-- 													</tr> -->
 
-													<tr>
-														<td>Name matched <input type="radio" name="checkName"
-															id="Namechecked" value="OkToProcess" class="fakeradio">
-														</td>
+<!-- 													<tr> -->
+<!-- 														<td>Name matched <input type="radio" name="checkName" -->
+<!-- 															id="Namechecked" value="OkToProcess" class="fakeradio"> -->
+<!-- 														</td> -->
 
-														<td><input type="text" name="reason" id="Reason"
-															tabindex=-1 value="" autocomplete="off"
-															style="width: 360px"></td>
-
-
-													</tr>
+<!-- 														<td><input type="text" name="reason" id="Reason" -->
+<!-- 															tabindex=-1 value="" autocomplete="off" -->
+<!-- 															style="width: 360px"></td> -->
 
 
-													<tr>
-														<td>Reverse <input type="radio" name="checkName"
-															id="reverse" value="reverse" class="fakeradio"></td>
+<!-- 													</tr> -->
 
 
-														<td><input type="text" name="adddiscr"
-															id="newadddiscr" tabindex=-1 autocomplete="off" value=""
-															style="width: 360px"></td>
+<!-- 													<tr> -->
+<!-- 														<td>Reverse <input type="radio" name="checkName" -->
+<!-- 															id="reverse" value="reverse" class="fakeradio"></td> -->
 
 
-													</tr>
-												</table>
-											</div>
-											<div class="col-sm-6 col-md-6">
-												<table class="fdetails">
-													<tr>
-														<td>One Rs Name :</td>
-														<td class="nameradio"><input type="text"
-															name="oneRsName" readonly tabindex=-1
-															value="${cheque.getOneRsName()}" onCopy="return false"
-															onPaste="return false" style="width: 360px"></td>
-													</tr>
+<!-- 														<td><input type="text" name="adddiscr" -->
+<!-- 															id="newadddiscr" tabindex=-1 autocomplete="off" value="" -->
+<!-- 															style="width: 360px"></td> -->
 
 
-													<tr>
-														<td>IFSC code :</td>
-														<td><input type="text" name="onersifscCode"
-															id="onersifscCode" readonly
-															value="${cheque.getIfscCode()}" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false" autocomplete="off"></td>
-													</tr>
-												</table>
-											</div>
-										</div>
-									</div>
-								</div>
+<!-- 													</tr> -->
+<!-- 												</table> -->
+<!-- 											</div> -->
+<!-- 											<div class="col-sm-6 col-md-6"> -->
+<!-- 												<table class="fdetails"> -->
+<!-- 													<tr> -->
+<!-- 														<td>One Rs Name :</td> -->
+<!-- 														<td class="nameradio"><input type="text" -->
+<!-- 															name="oneRsName" readonly tabindex=-1 -->
+<%-- 															value="${cheque.getOneRsName()}" onCopy="return false" --%>
+<!-- 															onPaste="return false" style="width: 360px"></td> -->
+<!-- 													</tr> -->
 
 
-								<div class="panel panel-primary">
+<!-- 													<tr> -->
+<!-- 														<td>IFSC code :</td> -->
+<!-- 														<td><input type="text" name="onersifscCode" -->
+<!-- 															id="onersifscCode" readonly -->
+<%-- 															value="${cheque.getIfscCode()}" onCopy="return false" --%>
+<!-- 															onDrag="return false" onDrop="return false" -->
+<!-- 															onPaste="return false" autocomplete="off"></td> -->
+<!-- 													</tr> -->
+<!-- 												</table> -->
+<!-- 											</div> -->
+<!-- 										</div> -->
+<!-- 									</div> -->
+<!-- 								</div> -->
+
+
+							<div class="panel panel-primary">
 									<div class="panel-heading" align="center"
 										style="color: white; margin-top: 25px; margin-bottom: 10px; background-color: #337ab7; padding: 13px;">
 										Discrepancy Details
@@ -735,10 +736,10 @@
 																style="display: none;">
 
 																<form:checkboxes var="displaydata" id="discripancytag"
-																	name="DiscrepancyTag" items="${ displaydata }"
+																	name="discripancytag" items="${ displaydata }"
 																	path="displaydata" />
 																<!-- </br>  -->
-																<input type="checkbox" name="DiscrepancyTag"
+																<input type="checkbox" name="othersreason"
 																	value="${ displaydata }" id="othersreason"> <span
 																	id="others">OTHER</span> <input type="text"
 																	name="DiscrepancyTag" id="adddiscr" autocomplete="off">
@@ -816,7 +817,7 @@
 													<tr>
 														<td>Remarks By :</td>
 														<td class="oremark"><input type="text" readonly
-															tabindex=-1 value="${user.username }" name="remarksBy"
+															tabindex=-1 value="${user.getEmpid() }" name="remarksBy"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -840,7 +841,7 @@
 														<td>Remark Date :</td>
 														<td class="oremark"><input type="text" readonly
 															name="remarkDate" id="remarkDate" onCopy="return false"
-															onDrag="return false" onDrop="return false"
+															onDrag="return false" onDrop="return false" value="${currentdate}"
 															onPaste="return false"></td>
 													</tr>
 													<tr>
