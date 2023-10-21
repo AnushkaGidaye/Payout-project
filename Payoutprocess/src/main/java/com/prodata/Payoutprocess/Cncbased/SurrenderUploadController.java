@@ -17,7 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Controller.PayoutContractLevelPromptSurrender;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.repo.SurrenderRepo;
 
 @Controller
 @RequestMapping("/UploadsurrenderFile")
@@ -25,6 +27,9 @@ public class SurrenderUploadController {
 
 	@Autowired
 	ApplicationContext context;
+
+	@Autowired
+	SurrenderRepo surrenderRepo;
 
 	List<String> allFiles = new ArrayList<>(); // Initialize with all available files
 
@@ -50,13 +55,14 @@ public class SurrenderUploadController {
 
 			fileProcessor = context.getBean(CordysReportSurrenderUpload.class);
 
-		} 
-		
-		else if ("Allocation File".equalsIgnoreCase(dropdownfiles)) {
+		}
 
-			fileProcessor = context.getBean(AssignementMasterFileSurrender.class);
+		else if ("Allocation Report".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AllocationFileSurrender.class);
 
 		}
+
 		else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AssignementMasterFileSurrender.class);
@@ -73,10 +79,9 @@ public class SurrenderUploadController {
 
 			fileProcessor = context.getBean(IbankFile.class);
 
-		} else if ("BO File".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
-			fileProcessor = context.getBean(BOFileSurrender.class);
-
+			fileProcessor = context.getBean(PayoutContractLevelPromptSurrender.class);
 		}
 
 		else {
@@ -134,6 +139,15 @@ public class SurrenderUploadController {
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
+
+		int decount, disccount, re1count;
+		decount = surrenderRepo.getDeCount();
+		disccount = surrenderRepo.getDiscCount();
+		re1count = surrenderRepo.getRe1Count();
+
+		s.setAttribute("decount", decount);
+		s.setAttribute("disccount", disccount);
+		s.setAttribute("re1count", re1count);
 
 		return "Surrender";
 	}

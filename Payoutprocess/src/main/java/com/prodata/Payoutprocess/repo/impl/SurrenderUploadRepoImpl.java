@@ -11,10 +11,10 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.repo.SurrenderUploadRepo;
 
 @Service
-public class SurrenderUploadRepoImpl implements SurrenderUploadRepo{
-	
+public class SurrenderUploadRepoImpl implements SurrenderUploadRepo {
+
 	@Autowired
- 	NamedParameterJdbcTemplate jdbcTemplate;
+	NamedParameterJdbcTemplate jdbcTemplate;
 
 	@Override
 	public String insertcordysreport(String query, List<MapSqlParameterSource> params) {
@@ -90,6 +90,12 @@ public class SurrenderUploadRepoImpl implements SurrenderUploadRepo{
 
 	@Override
 	public String insertMasterchequelist(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertcordysreportprn(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
