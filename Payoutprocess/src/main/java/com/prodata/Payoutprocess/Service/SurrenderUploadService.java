@@ -34,7 +34,6 @@ public interface SurrenderUploadService {
 //			String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
 //			List<MapSqlParameterSource> paramList);
 
-	
 	// ========================================================================================================================
 	public String insertsparrcassignment(List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -102,19 +101,33 @@ public interface SurrenderUploadService {
 	public void insertMedicalTrigger(String contractNumber, String transactionCode, String medRecdBranch,
 			String zdoctorCode, String totalSumInsured, String callID, List<MapSqlParameterSource> list);
 
- 	// ========================================================================================================================
+	// ========================================================================================================================
 
-      public String insertMedicalFixFile(List<MapSqlParameterSource>  paramList, HttpSession s);
-      
-      public void insertMedicalFixFile(String doctorcode,String test,String charges, List<MapSqlParameterSource> list);
-   	// ========================================================================================================================
+	public String insertMedicalFixFile(List<MapSqlParameterSource> paramList, HttpSession s);
 
- public String insertMasterchequelist(List<MapSqlParameterSource>  paramList, HttpSession s);
-      
-      public void insertMasterchequelist(String masterCode,String productCode,String applicationNo,String masterPolicyNo,String sourceCode,String assigneeCode,
-    		  String masterName,String bankAccNo,String bankName,String nMCode,String ifscCode,String callLogPolicyStatusFreelook,
-    		  String underRefundPremiums,String underNewBusinessRefund,String loanCancellation,
-    		  String newBusinessRefund,String excessRefund,String surrender,
-    		  String nocGivenByMaster,List<MapSqlParameterSource> list);
+	public void insertMedicalFixFile(String doctorcode, String test, String charges, List<MapSqlParameterSource> list);
+	// ========================================================================================================================
+
+	public String insertMasterchequelist(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertMasterchequelist(String masterCode, String productCode, String applicationNo,
+			String masterPolicyNo, String sourceCode, String assigneeCode, String masterName, String bankAccNo,
+			String bankName, String nMCode, String ifscCode, String callLogPolicyStatusFreelook,
+			String underRefundPremiums, String underNewBusinessRefund, String loanCancellation,
+			String newBusinessRefund, String excessRefund, String surrender, String nocGivenByMaster,
+			List<MapSqlParameterSource> list);
+
+	public void insertcordysreportprn(String contractNo, String callId, String callType, String subType, String status,
+			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
+			String leerror, String receivedDate, String processedDate, String allocationDate, String modifiedBy,
+			String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo, List<MapSqlParameterSource> paramList);
+
+	public String insertcordysreportprn(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertpayoutcontractbo(String contractNo, String assigneeId, String assigneeName, String clientNumber,
+			String policyStatus, String suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
+			String productCode, String statCode, List<MapSqlParameterSource> paramList);
+
+	public String insertpayoutcontractbo(List<MapSqlParameterSource> paramList, HttpSession s);
 
 }

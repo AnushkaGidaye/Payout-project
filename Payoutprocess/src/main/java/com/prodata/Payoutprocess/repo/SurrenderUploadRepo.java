@@ -36,5 +36,9 @@ public interface SurrenderUploadRepo {
 
 	public String insertMasterchequelist(String query, List<MapSqlParameterSource> params);
 
+	public String insertcordysreportprn(String sql, List<MapSqlParameterSource> paramList);
+
+
+
 
 }

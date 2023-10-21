@@ -1,7 +1,5 @@
 package com.prodata.Payoutprocess.model;
 
-import java.util.List;
-
 public class SurrenderModel {
 
 	String callid, recvddatedateformat, calltype, subtype, callcategory, policyno, owner, callsource, location1, state,
@@ -12,326 +10,39 @@ public class SurrenderModel {
 			ContractStat_Code, CustomerFullName, holdcallid, holdDate, holdsubtype, holdowner, holdReason, sumAssured,
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges, drcode, ifsc, accountNumber,
-			MasterBankAccount, MasterIFSC, MasterNmCode, holdflag, bankname, paymentMode, nmcode, Vaccount;
+			MasterBankAccount, MasterIFSC, MasterNmCode, holdflag, bankname, paymentMode, nmcode, Vaccount, branchName,
+			mergeIfsc, atandardRemark, instructions,clientID, micrcode,standardremark;
 
-	public String getVaccount() {
-		return Vaccount;
+	public String getStandardremark() {
+		return standardremark;
 	}
 
-	public void setVaccount(String vaccount) {
-		Vaccount = vaccount;
+	public void setStandardremark(String standardremark) {
+		this.standardremark = standardremark;
 	}
 
-	public String getBankname() {
-		return bankname;
+	public String getMicrcode() {
+		return micrcode;
 	}
 
-	public void setBankname(String bankname) {
-		this.bankname = bankname;
+	public void setMicrcode(String micrcode) {
+		this.micrcode = micrcode;
 	}
 
-	public String getPaymentMode() {
-		return paymentMode;
+	public String getClientID() {
+		return clientID;
 	}
 
-	public void setPaymentMode(String paymentMode) {
-		this.paymentMode = paymentMode;
+	public void setClientID(String clientID) {
+		this.clientID = clientID;
 	}
 
-	public String getNmcode() {
-		return nmcode;
+	public String getInstructions() {
+		return instructions;
 	}
 
-	public void setNmcode(String nmcode) {
-		this.nmcode = nmcode;
-	}
-
-	public String getHoldflag() {
-		return holdflag;
-	}
-
-	public void setHoldflag(String holdflag) {
-		this.holdflag = holdflag;
-	}
-
-	public String getMasterBankAccount() {
-		return MasterBankAccount;
-	}
-
-	public void setMasterBankAccount(String masterBankAccount) {
-		MasterBankAccount = masterBankAccount;
-	}
-
-	public String getMasterIFSC() {
-		return MasterIFSC;
-	}
-
-	public void setMasterIFSC(String masterIFSC) {
-		MasterIFSC = masterIFSC;
-	}
-
-	public String getMasterNmCode() {
-		return MasterNmCode;
-	}
-
-	public void setMasterNmCode(String masterNmCode) {
-		MasterNmCode = masterNmCode;
-	}
-
-	public String getIfsc() {
-		return ifsc;
-	}
-
-	public void setIfsc(String ifsc) {
-		this.ifsc = ifsc;
-	}
-
-	public String getAccountNumber() {
-		return accountNumber;
-	}
-
-	public void setAccountNumber(String accountNumber) {
-		this.accountNumber = accountNumber;
-	}
-
-	public String getDrcode() {
-		return drcode;
-	}
-
-	public void setDrcode(String drcode) {
-		this.drcode = drcode;
-	}
-
-	public String getTest() {
-		return test;
-	}
-
-	public void setTest(String test) {
-		this.test = test;
-	}
-
-	public String getCharges() {
-		return charges;
-	}
-
-	public void setCharges(String charges) {
-		this.charges = charges;
-	}
-
-	public String getCollection_Ageing() {
-		return Collection_Ageing;
-	}
-
-	public void setCollection_Ageing(String collection_Ageing) {
-		Collection_Ageing = collection_Ageing;
-	}
-
-	public String getCloseDesc() {
-		return closeDesc;
-	}
-
-	public void setCloseDesc(String closeDesc) {
-		this.closeDesc = closeDesc;
-	}
-
-	public String getClosureType() {
-		return closureType;
-	}
-
-	public void setClosureType(String closureType) {
-		this.closureType = closureType;
-	}
-
-	public String getDefectReason() {
-		return defectReason;
-	}
-
-	public void setDefectReason(String defectReason) {
-		this.defectReason = defectReason;
-	}
-
-	public String getDecision() {
-		return decision;
-	}
-
-	public void setDecision(String decision) {
-		this.decision = decision;
-	}
-
-	public String getNotesByAssignee() {
-		return notesByAssignee;
-	}
-
-	public void setNotesByAssignee(String notesByAssignee) {
-		this.notesByAssignee = notesByAssignee;
-	}
-
-	public String getDocumentReceived() {
-		return documentReceived;
-	}
-
-	public void setDocumentReceived(String documentReceived) {
-		this.documentReceived = documentReceived;
-	}
-
-	public String getAssignee() {
-		return Assignee;
-	}
-
-	public void setAssignee(String assignee) {
-		Assignee = assignee;
-	}
-
-	public String getAssigneeGroup() {
-		return assigneeGroup;
-	}
-
-	public void setAssigneeGroup(String assigneeGroup) {
-		this.assigneeGroup = assigneeGroup;
-	}
-
-	public String getSubGroup() {
-		return subGroup;
-	}
-
-	public void setSubGroup(String subGroup) {
-		this.subGroup = subGroup;
-	}
-
-	public String getStampDuty() {
-		return stampDuty;
-	}
-
-	public void setStampDuty(String stampDuty) {
-		this.stampDuty = stampDuty;
-	}
-
-	public String getMedicalCharges() {
-		return medicalCharges;
-	}
-
-	public void setMedicalCharges(String medicalCharges) {
-		this.medicalCharges = medicalCharges;
-	}
-
-	public String getSumAssured() {
-		return sumAssured;
-	}
-
-	public void setSumAssured(String sumAssured) {
-		this.sumAssured = sumAssured;
-	}
-
-	public String getHoldReason() {
-		return holdReason;
-	}
-
-	public void setHoldReason(String holdReason) {
-		this.holdReason = holdReason;
-	}
-
-	public String getHoldcallid() {
-		return holdcallid;
-	}
-
-	public void setHoldcallid(String holdcallid) {
-		this.holdcallid = holdcallid;
-	}
-
-	public String getHoldDate() {
-		return holdDate;
-	}
-
-	public void setHoldDate(String holdDate) {
-		this.holdDate = holdDate;
-	}
-
-	public String getHoldsubtype() {
-		return holdsubtype;
-	}
-
-	public void setHoldsubtype(String holdsubtype) {
-		this.holdsubtype = holdsubtype;
-	}
-
-	public String getHoldowner() {
-		return holdowner;
-	}
-
-	public void setHoldowner(String holdowner) {
-		this.holdowner = holdowner;
-	}
-
-	public String getCustomerFullName() {
-		return CustomerFullName;
-	}
-
-	public void setCustomerFullName(String customerFullName) {
-		CustomerFullName = customerFullName;
-	}
-
-	public String getContract_No() {
-		return Contract_No;
-	}
-
-	public void setContract_No(String contract_No) {
-		Contract_No = contract_No;
-	}
-
-	public String getContractClient_Number() {
-		return contractClient_Number;
-	}
-
-	public void setContractClient_Number(String contractClient_Number) {
-		this.contractClient_Number = contractClient_Number;
-	}
-
-	public String getContractPolicy_status() {
-		return ContractPolicy_status;
-	}
-
-	public void setContractPolicy_status(String contractPolicy_status) {
-		ContractPolicy_status = contractPolicy_status;
-	}
-
-	public String getContractSuspence_amount() {
-		return ContractSuspence_amount;
-	}
-
-	public void setContractSuspence_amount(String contractSuspence_amount) {
-		ContractSuspence_amount = contractSuspence_amount;
-	}
-
-	public String getContractCust_indicator() {
-		return ContractCust_indicator;
-	}
-
-	public void setContractCust_indicator(String contractCust_indicator) {
-		ContractCust_indicator = contractCust_indicator;
-	}
-
-	public String getContractDate_of_death() {
-		return ContractDate_of_death;
-	}
-
-	public void setContractDate_of_death(String contractDate_of_death) {
-		ContractDate_of_death = contractDate_of_death;
-	}
-
-	public String getContractStat_Code() {
-		return ContractStat_Code;
-	}
-
-	public void setContractStat_Code(String contractStat_Code) {
-		ContractStat_Code = contractStat_Code;
-	}
-
-	public String getSrno() {
-		return srno;
-	}
-
-	public void setSrno(String srno) {
-		this.srno = srno;
+	public void setInstructions(String instructions) {
+		this.instructions = instructions;
 	}
 
 	public String getCallid() {
@@ -598,9 +309,353 @@ public class SurrenderModel {
 		this.affinitynonaffinity = affinitynonaffinity;
 	}
 
+	public String getSrno() {
+		return srno;
+	}
+
+	public void setSrno(String srno) {
+		this.srno = srno;
+	}
+
+	public String getContract_No() {
+		return Contract_No;
+	}
+
+	public void setContract_No(String contract_No) {
+		Contract_No = contract_No;
+	}
+
+	public String getContractClient_Number() {
+		return contractClient_Number;
+	}
+
+	public void setContractClient_Number(String contractClient_Number) {
+		this.contractClient_Number = contractClient_Number;
+	}
+
+	public String getContractPolicy_status() {
+		return ContractPolicy_status;
+	}
+
+	public void setContractPolicy_status(String contractPolicy_status) {
+		ContractPolicy_status = contractPolicy_status;
+	}
+
+	public String getContractSuspence_amount() {
+		return ContractSuspence_amount;
+	}
+
+	public void setContractSuspence_amount(String contractSuspence_amount) {
+		ContractSuspence_amount = contractSuspence_amount;
+	}
+
+	public String getContractCust_indicator() {
+		return ContractCust_indicator;
+	}
+
+	public void setContractCust_indicator(String contractCust_indicator) {
+		ContractCust_indicator = contractCust_indicator;
+	}
+
+	public String getContractDate_of_death() {
+		return ContractDate_of_death;
+	}
+
+	public void setContractDate_of_death(String contractDate_of_death) {
+		ContractDate_of_death = contractDate_of_death;
+	}
+
+	public String getContractStat_Code() {
+		return ContractStat_Code;
+	}
+
+	public void setContractStat_Code(String contractStat_Code) {
+		ContractStat_Code = contractStat_Code;
+	}
+
+	public String getCustomerFullName() {
+		return CustomerFullName;
+	}
+
+	public void setCustomerFullName(String customerFullName) {
+		CustomerFullName = customerFullName;
+	}
+
+	public String getHoldcallid() {
+		return holdcallid;
+	}
+
+	public void setHoldcallid(String holdcallid) {
+		this.holdcallid = holdcallid;
+	}
+
+	public String getHoldDate() {
+		return holdDate;
+	}
+
+	public void setHoldDate(String holdDate) {
+		this.holdDate = holdDate;
+	}
+
+	public String getHoldsubtype() {
+		return holdsubtype;
+	}
+
+	public void setHoldsubtype(String holdsubtype) {
+		this.holdsubtype = holdsubtype;
+	}
+
+	public String getHoldowner() {
+		return holdowner;
+	}
+
+	public void setHoldowner(String holdowner) {
+		this.holdowner = holdowner;
+	}
+
+	public String getHoldReason() {
+		return holdReason;
+	}
+
+	public void setHoldReason(String holdReason) {
+		this.holdReason = holdReason;
+	}
+
+	public String getSumAssured() {
+		return sumAssured;
+	}
+
+	public void setSumAssured(String sumAssured) {
+		this.sumAssured = sumAssured;
+	}
+
+	public String getStampDuty() {
+		return stampDuty;
+	}
+
+	public void setStampDuty(String stampDuty) {
+		this.stampDuty = stampDuty;
+	}
+
+	public String getMedicalCharges() {
+		return medicalCharges;
+	}
+
+	public void setMedicalCharges(String medicalCharges) {
+		this.medicalCharges = medicalCharges;
+	}
+
+	public String getNotesByAssignee() {
+		return notesByAssignee;
+	}
+
+	public void setNotesByAssignee(String notesByAssignee) {
+		this.notesByAssignee = notesByAssignee;
+	}
+
+	public String getDocumentReceived() {
+		return documentReceived;
+	}
+
+	public void setDocumentReceived(String documentReceived) {
+		this.documentReceived = documentReceived;
+	}
+
+	public String getAssignee() {
+		return Assignee;
+	}
+
+	public void setAssignee(String assignee) {
+		Assignee = assignee;
+	}
+
+	public String getAssigneeGroup() {
+		return assigneeGroup;
+	}
+
+	public void setAssigneeGroup(String assigneeGroup) {
+		this.assigneeGroup = assigneeGroup;
+	}
+
+	public String getSubGroup() {
+		return subGroup;
+	}
+
+	public void setSubGroup(String subGroup) {
+		this.subGroup = subGroup;
+	}
+
+	public String getDecision() {
+		return decision;
+	}
+
+	public void setDecision(String decision) {
+		this.decision = decision;
+	}
+
+	public String getCloseDesc() {
+		return closeDesc;
+	}
+
+	public void setCloseDesc(String closeDesc) {
+		this.closeDesc = closeDesc;
+	}
+
+	public String getClosureType() {
+		return closureType;
+	}
+
+	public void setClosureType(String closureType) {
+		this.closureType = closureType;
+	}
+
+	public String getDefectReason() {
+		return defectReason;
+	}
+
+	public void setDefectReason(String defectReason) {
+		this.defectReason = defectReason;
+	}
+
+	public String getCollection_Ageing() {
+		return Collection_Ageing;
+	}
+
+	public void setCollection_Ageing(String collection_Ageing) {
+		Collection_Ageing = collection_Ageing;
+	}
+
+	public String getTest() {
+		return test;
+	}
+
+	public void setTest(String test) {
+		this.test = test;
+	}
+
+	public String getCharges() {
+		return charges;
+	}
+
+	public void setCharges(String charges) {
+		this.charges = charges;
+	}
+
+	public String getDrcode() {
+		return drcode;
+	}
+
+	public void setDrcode(String drcode) {
+		this.drcode = drcode;
+	}
+
+	public String getIfsc() {
+		return ifsc;
+	}
+
+	public void setIfsc(String ifsc) {
+		this.ifsc = ifsc;
+	}
+
+	public String getAccountNumber() {
+		return accountNumber;
+	}
+
+	public void setAccountNumber(String accountNumber) {
+		this.accountNumber = accountNumber;
+	}
+
+	public String getMasterBankAccount() {
+		return MasterBankAccount;
+	}
+
+	public void setMasterBankAccount(String masterBankAccount) {
+		MasterBankAccount = masterBankAccount;
+	}
+
+	public String getMasterIFSC() {
+		return MasterIFSC;
+	}
+
+	public void setMasterIFSC(String masterIFSC) {
+		MasterIFSC = masterIFSC;
+	}
+
+	public String getMasterNmCode() {
+		return MasterNmCode;
+	}
+
+	public void setMasterNmCode(String masterNmCode) {
+		MasterNmCode = masterNmCode;
+	}
+
+	public String getHoldflag() {
+		return holdflag;
+	}
+
+	public void setHoldflag(String holdflag) {
+		this.holdflag = holdflag;
+	}
+
+	public String getBankname() {
+		return bankname;
+	}
+
+	public void setBankname(String bankname) {
+		this.bankname = bankname;
+	}
+
+	public String getPaymentMode() {
+		return paymentMode;
+	}
+
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
+	}
+
+	public String getNmcode() {
+		return nmcode;
+	}
+
+	public void setNmcode(String nmcode) {
+		this.nmcode = nmcode;
+	}
+
+	public String getVaccount() {
+		return Vaccount;
+	}
+
+	public void setVaccount(String vaccount) {
+		Vaccount = vaccount;
+	}
+
+	public String getBranchName() {
+		return branchName;
+	}
+
+	public void setBranchName(String branchName) {
+		this.branchName = branchName;
+	}
+
+	public String getMergeIfsc() {
+		return mergeIfsc;
+	}
+
+	public void setMergeIfsc(String mergeIfsc) {
+		this.mergeIfsc = mergeIfsc;
+	}
+
+	public String getAtandardRemark() {
+		return atandardRemark;
+	}
+
+	public void setAtandardRemark(String atandardRemark) {
+		this.atandardRemark = atandardRemark;
+	}
+
 	@Override
 	public String toString() {
-		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
+		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
 				+ calltype + ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno
 				+ ", owner=" + owner + ", callsource=" + callsource + ", location1=" + location1 + ", state=" + state
 				+ ", calldesc=" + calldesc + ", custid=" + custid + ", applicationno=" + applicationno + ", callstatus="
@@ -624,7 +679,8 @@ public class SurrenderModel {
 				+ ", charges=" + charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
 				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
 				+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode=" + paymentMode
-				+ ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + "]";
+				+ ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", branchName=" + branchName + ", mergeIfsc="
+				+ mergeIfsc + ", atandardRemark=" + atandardRemark + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -728,6 +784,30 @@ public class SurrenderModel {
 		Assignee = assignee;
 		this.assigneeGroup = assigneeGroup;
 		this.subGroup = subGroup;
+	}
+
+	public SurrenderModel(String policyno, String CustomerFullName, String accountNumber, String ifsc, String custid,
+			String paymentMode, String callid) {
+		super();
+		this.policyno = policyno;
+		this.CustomerFullName = CustomerFullName;
+		this.accountNumber = accountNumber;
+		this.ifsc = ifsc;
+		this.custid = custid;
+		this.paymentMode = paymentMode;
+		this.callid = callid;
+
+	}
+
+	public SurrenderModel(String policyno, String accountNumber, String ifsc, String CustomerFullName,
+			String paymentMode) {
+		super();
+		this.policyno = policyno;
+		this.accountNumber = accountNumber;
+		this.ifsc = ifsc;
+		this.CustomerFullName = CustomerFullName;
+		this.paymentMode = paymentMode;
+
 	}
 
 	public SurrenderModel() {

@@ -31,6 +31,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Case_Status_Report_Surrender]");
 		String sql = "insert into [payout].[dbo].[Cordys_Case_Status_Report_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[BANK_NAME],[BANK_ACCOUNT_NO],[MICR_CODE],[IFSC_CODE],[SACS_CODE],[SACS_TYPE],[PAYOUT_TYPE],[PAYOUT_AMOUNT],[RECVDDATE],[PROCESSED_DATE],[CLIENT_ID],[CUSTOMER_NAME],[PAY_TYPE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[ASSIGNEE_NAME],[ASSIGNEE_NO],[INSTRUCTIONS],[MEDICAL],[STAMP_DUTY],[upl_date],[upl_name]) values (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:bankName,:bankAccountNo,:micrCode,:ifscCode,:sacsCode,:sacsType,:payoutType,:payoutAmount,:receivedDate,:processedDate,:clientId,:customerName,:payType,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,:assigneeName,:assigneeNo,:instructions,:medical,:stampDuty,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
+
+		jdbctemplate
+				.update("update Cordys_Case_Status_Report_Surrender set de_flag ='Y' where BANK_ACCOUNT_NO is null");
+//		jdbctemplate.update("");
+//		jdbctemplate.update("");
+
 		return surrenderUploadRepo.insertcordysreport(sql, paramList);
 	}
 
@@ -519,6 +525,84 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		param.addValue("nocGivenByMaster", nocGivenByMaster);
 		paramList.add(param);
 
+	}
+
+	@Override
+	public String insertcordysreportprn(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender]");
+
+		String sql = "insert into [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
+				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		jdbctemplate
+				.update("update Cordys_Status_Allocation_PRN_Surrender set ctm_flag='Y' where status like '%Failed%'");
+
+		return surrenderUploadRepo.insertcordysreportprn(sql, paramList);
+	}
+
+	@Override
+	public void insertcordysreportprn(String contractNo, String callId, String callType, String subType, String status,
+			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
+			String leerror, String receivedDate, String processedDate, String allocationDate, String modifiedBy,
+			String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		param.addValue("contractNo", contractNo);
+		param.addValue("callId", callId);
+		param.addValue("callType", callType);
+		param.addValue("subType", subType);
+		param.addValue("status", status);
+		param.addValue("vendor", vendor);
+		param.addValue("mandateNumber", mandateNumber);
+		param.addValue("prnNumber", prnNumber);
+		param.addValue("spaarcStatus", spaarcStatus);
+		param.addValue("spaarcRemarks", spaarcRemarks);
+		param.addValue("leerror", leerror);
+		param.addValue("receivedDate", receivedDate);
+		param.addValue("processedDate", processedDate);
+		param.addValue("allocationDate", allocationDate);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("cntrlMStatus", cntrlMStatus);
+		param.addValue("cntrlMPrnNo", cntrlMPrnNo);
+		param.addValue("cntrlMMandateNo", cntrlMMandateNo);
+
+		paramList.add(param);
+
+	}
+
+	@Override
+	public void insertpayoutcontractbo(String contractNo, String assigneeId, String assigneeName, String clientNumber,
+			String policyStatus, String suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
+			String productCode, String statCode, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractNo", contractNo);
+		param.addValue("assigneeId", assigneeId);
+		param.addValue("assigneeName", assigneeName);
+		param.addValue("clientNumber", clientNumber);
+		param.addValue("policyStatus", policyStatus);
+		param.addValue("suspenseAmount", suspenseAmount);
+		param.addValue("custFullName", custFullName);
+		param.addValue("custIndicator", custIndicator);
+		param.addValue("dateOfDeath", dateOfDeath);
+		param.addValue("productCode", productCode);
+		param.addValue("statCode", statCode);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertpayoutcontractbo(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
+		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],ProductCode,StatCod,[upl_date],[upl_name]) values (:contractNo,:assigneeId,:assigneeName,:clientNumber,:policyStatus,:suspenseAmount,:custFullName,:custIndicator,:dateOfDeath,:productCode,:statCode,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		return surrenderUploadRepo.insertpayoutcontract(sql, paramList);
 	}
 
 	// ================================================================================================================================================================================================

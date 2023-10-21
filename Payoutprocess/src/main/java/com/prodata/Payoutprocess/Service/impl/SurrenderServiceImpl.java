@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SurrenderService;
 import com.prodata.Payoutprocess.model.SurrenderModel;
+import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.SurrenderRepo;
 
@@ -22,11 +23,6 @@ public class SurrenderServiceImpl implements SurrenderService {
 
 	@Autowired
 	JdbcTemplate jdbcTemplate;
-
-	@Override
-	public List<SurrenderModel> freelookCaseList(HttpSession s) {
-		return surrenderRepo.freelookCaseList(s);
-	}
 
 	@Override
 	public List<UserModel> userlist(UserModel user, HttpSession s) {
@@ -53,10 +49,39 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> fetchSurrenderPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderPolicy(policyNo, s, callID);
 	}
+	
+	@Override
+	public List<SurrenderModel> fetchSurrenderDiscPolicy(String policyNo, HttpSession s, String callID) {
+		return surrenderRepo.fetchSurrenderDiscPolicy(policyNo, s, callID);
+		}
 
 	@Override
 	public List<String> fetchdiscripancytag() {
+		return surrenderRepo.fetchdiscripancytag();
+	}
+
+	@Override
+	public int surrenderDiscrpancyCount(HttpSession s) {
+		return surrenderRepo.surrenderDiscrpancyCount(s);
+	}
+
+	@Override
+	public List<SurrenderModel> surrenderDiscrpancyCaseList(HttpSession s) {
+		return surrenderRepo.surrenderDiscrpancyCaseList(s);
+	}
+
+	@Override
+	public int surrenderOneRupeeCount(HttpSession s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public List<SurrenderModel> surrenderOneRupeeList(HttpSession s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	
+
 }
