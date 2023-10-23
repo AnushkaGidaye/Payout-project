@@ -36,7 +36,6 @@ public class CentralHoldFileUpload implements FileProcessor {
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
-
 		File directory = new File("//192.168.6.211/upload/Payout Upload/");
 
 		String[] n = directory.list();

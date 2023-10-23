@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Assignmentbased.BulkAssignmentCreation_Export;
+import com.prodata.Payoutprocess.Cncbased.DiscrepancyFile_Surrender;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderPaymentFile;
 import com.prodata.Payoutprocess.Cncbased.SurrenderRe1RendingExport;
@@ -48,6 +49,11 @@ public class SurrenderExportController {
 
 			else if ("CTM File".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderPaymentFile.class);
+
+			}
+
+			else if ("Discrepancy File".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(DiscrepancyFile_Surrender.class);
 
 			}
 

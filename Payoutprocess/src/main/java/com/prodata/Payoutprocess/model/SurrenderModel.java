@@ -653,6 +653,8 @@ public class SurrenderModel {
 		this.atandardRemark = atandardRemark;
 	}
 
+	
+
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -680,7 +682,8 @@ public class SurrenderModel {
 				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
 				+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode=" + paymentMode
 				+ ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", branchName=" + branchName + ", mergeIfsc="
-				+ mergeIfsc + ", atandardRemark=" + atandardRemark + "]";
+				+ mergeIfsc + ", atandardRemark=" + atandardRemark + ", instructions=" + instructions + ", clientID="
+				+ clientID + ", micrcode=" + micrcode + ", standardremark=" + standardremark + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,

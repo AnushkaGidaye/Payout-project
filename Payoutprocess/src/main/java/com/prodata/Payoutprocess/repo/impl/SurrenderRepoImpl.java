@@ -304,9 +304,20 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 //		jdbctemplate.update(
 //				"update a set a.holdcallid=b.[call id],a.holdReason=b.calldesc, a.owner=b. ownership, a.tatstatus=b.Ageing, a.Mapp_Flag='HoldFlag_Y' from [payout].[dbo].[tbl_surrender] a, [payout].[dbo].holdfile b where a.policyno=b.[contract no]");
+		jdbctemplate.update(
+				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile b where a.policyno = b.rldgacct");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_surrender]  set Mapp_Flag='de_flag_Y' where (BANK_ACCOUNT_NO is null or BANK_ACCOUNT_NO = '') and  SPAARCREMARKS is null and  Mapp_Flag='CordysY'");
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.subtype, a.holdReason=b.[call id], a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update(
+				"update a set a.AssignToMeUpload=b.subtype from  tbl_surrender a, assignebyme b where a.policyno = b.policyno and a.callid=b.callid");
+
+		jdbctemplate.update(
+				"update a set a.AssignToFinopsUpload=b.subtype from  tbl_surrender a, assignebyfinops b where a.policyno = b.policyno and a.callid=b.callid");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_surrender]  set Mapp_Flag='de_flag_Y' where (BANK_ACCOUNT_NO is null or BANK_ACCOUNT_NO = '') and  SPAARCREMARKS is null and  Mapp_Flag='CordysY' and lpps_amount is not null and holdflag!='Y' and AssignToMeUpload in ('Surrender','Partial Withdrawal')");
 
 		jdbctemplate.update(
 				"update  [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY'  where SPAARCREMARKS is not null and Mapp_Flag='CordysY'");
@@ -551,6 +562,28 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //				"SELECT count(*) FROM [payout].[dbo].[tbl_freelook] WHERE ContractPolicy_status  in( 'FL','CFL')",
 				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='DiscrepancyY'", Integer.class);
 		return count;
+	}
+
+	@Override
+	public List<SurrenderModel> DiscrepancyFile() {
+
+		final String query = "select policyno,  [customer fullname], BANK_ACCOUNT_NO, IFSC_CODE, paymentMode from [payout].[dbo].tbl_surrender where Current_Status='DISCREPANCY POOL'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
+			@Override
+			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<SurrenderModel> studentList = new ArrayList<SurrenderModel>();
+				while (rs.next()) {
+					SurrenderModel student = new SurrenderModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
 	}
 
 }

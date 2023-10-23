@@ -23,8 +23,8 @@ public class Lppsfileupl implements FileProcessor {
 	@Autowired
 	Cncbasedupl_service cncbaseduplservice;
 
-	String fileHeaders[] = { "RLDGCOY", "SACSCODE", "RLDGPFX", "RLDGACCT", "ORIGCURR", "SACSTYP", "SACSCURBAL",
-			"USER_PROFILE", "JOB_NAME" };
+//	String fileHeaders[] = { "RLDGCOY", "SACSCODE", "RLDGPFX", "RLDGACCT", "ORIGCURR", "SACSTYP", "SACSCURBAL",
+//			"USER_PROFILE", "JOB_NAME" };
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -37,9 +37,9 @@ public class Lppsfileupl implements FileProcessor {
 				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 			}
 
-			if (!validateHeader(excelColums)) {
-				return "failed";
-			}
+//			if (!validateHeader(excelColums)) {
+//				return "failed";
+//			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
@@ -54,32 +54,27 @@ public class Lppsfileupl implements FileProcessor {
 				String userprofile = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
 				String jobname = row.getCell(8).getStringCellValue().equals("null") ? "" : row.getCell(8).getStringCellValue();
 				String datime = row.getCell(9).getStringCellValue();
-//				Double tat = row.getCell(10).getNumericCellValue();
 				String statcode = row.getCell(10).getStringCellValue().equals("null") ? "" : row.getCell(10).getStringCellValue();
-//				String productcode = row.getCell(12).getStringCellValue().equals("null") ? "" : row.getCell(12).getStringCellValue();
-//				String spaarccallid = row.getCell(13).getStringCellValue().equals("null") ? "" : row.getCell(13).getStringCellValue();
-//				String spaarccallstatus = row.getCell(14).getStringCellValue().equals("null") ? "" : row.getCell(14).getStringCellValue();
-//				String standardremark = row.getCell(15).getStringCellValue().equals("null") ? "" : row.getCell(15).getStringCellValue();
 
 				cncbaseduplservice.lppsfileuplaod(rldgcoy, sacscode, rldgpfx, rldgacct, origcurr, sacstyp, sacscurbal,
 						userprofile, jobname, datime,  statcode,  paramList);
 			}
 			cncbaseduplservice.lppsfileuplaod(paramList, s);
-			cncbaseduplservice.query();
-
+//			cncbaseduplservice.query();
+		
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
 		return "lpps sucess";
-	}
+	}}
 
-	public boolean validateHeader(List<String> allHeader) {
-		for (String header : fileHeaders) {
-			if (!allHeader.contains(header)) {
-				return false;
-			}
-		}
-		return true;
-	}
-}
+//	public boolean validateHeader(List<String> allHeader) {
+//		for (String header : fileHeaders) {
+//			if (!allHeader.contains(header)) {
+//				return false;
+//			}
+//		}
+//		return true;
+//	}
+//}
