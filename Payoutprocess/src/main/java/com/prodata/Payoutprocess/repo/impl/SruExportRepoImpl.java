@@ -97,8 +97,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 //		jdbcTemplate.update(
 //				"update [payout].[dbo].[sru_masterfile] set reason = CONCAT('Payment Process Done ' , prn) where reason is NULL");
 
-		final String query = "select callid,'CustomerService','SRU','SRU',reason,'J2' from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
-				+ startdate + "' and '" + enddate + "'";
+		final String query = "select callid,callsource from [payout].[dbo].tbl_freelook where Mapp_Flag='DiscrepancyY' and Remark='Payment Process Done'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkAssignCreation>>() {
 			@Override

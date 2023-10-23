@@ -121,11 +121,11 @@ public class FreelookBulkAssignmentClosureExport implements ExportProcessor{
 			XSSFCell documentReceived = empDataRow.createCell(5);
 						
 			callid.setCellValue(transactionList.get(row - 1).getCallid());
-			assigneeGroup.setCellValue(transactionList.get(row - 1).getAssigneeGroup());
-			subGroup.setCellValue(transactionList.get(row - 1).getSubGroup());
-			Assignee.setCellValue(transactionList.get(row - 1).getAssignee());
-			notesByAssignee.setCellValue(transactionList.get(row - 1).getNotesByAssignee());
-			documentReceived.setCellValue(transactionList.get(row - 1).getDocumentReceived());
+			assigneeGroup.setCellValue(transactionList.get(row - 1).getCops());
+			subGroup.setCellValue(transactionList.get(row - 1).getFinops1());
+			Assignee.setCellValue(transactionList.get(row - 1).getFinops2());
+			notesByAssignee.setCellValue(transactionList.get(row - 1).getRemark());
+			documentReceived.setCellValue(transactionList.get(row - 1).getPdr());
 			
 			callid.setCellStyle(style1);
 			assigneeGroup.setCellStyle(style1);
