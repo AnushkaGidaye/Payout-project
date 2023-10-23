@@ -38,7 +38,10 @@ public class CentrallyCncUploadController implements FileProcessor {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
  
-		File directory = new File("C:\\Cheque Automation (1)");
+//		File directory = new File("C:\\Cheque Automation (1)");
+		
+		File directory = new File("C:\\Upload\\");
+
 
 		String[] n = directory.list();
 		File file1 = null;

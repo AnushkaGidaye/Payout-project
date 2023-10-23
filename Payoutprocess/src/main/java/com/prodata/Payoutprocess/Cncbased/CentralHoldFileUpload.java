@@ -37,7 +37,7 @@ public class CentralHoldFileUpload implements FileProcessor {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
-		File directory = new File("C:\\ChequeAutomation\\");
+		File directory = new File("C:\\Upload\\");
 
 		String[] n = directory.list();
 		File file1 = null;

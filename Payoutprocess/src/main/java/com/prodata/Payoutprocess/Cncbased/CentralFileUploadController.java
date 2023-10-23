@@ -30,7 +30,7 @@ public class CentralFileUploadController {
 
 	@Autowired
 	JdbcTemplate Jdbctemplate;
-	
+
 	@Autowired
 	UplServiceImpl uplserviceimpl;
 
@@ -70,6 +70,10 @@ public class CentralFileUploadController {
 //			Jdbctemplate.update(
 //					"update [payout].[dbo].[holdfile] set  upl_date  =(SELECT ( GETDATE() )) where upl_date is null");
 
+		} else if ("LPPS File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(Lppsfileupl.class);
+
 		} else if ("Vendor Bifurcation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(VendorBifurcationUpload.class);
@@ -90,7 +94,7 @@ public class CentralFileUploadController {
 
 			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
-		}else if ("NewBankMergeList".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("NewBankMergeList".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(NewMergeIFSCController.class);
 
@@ -151,97 +155,91 @@ public class CentralFileUploadController {
 		} else if (response.equals("MergeFilesucess")) {
 			model.addAttribute("validationMessageass", "New Bank merge File Uploaded Sucessfully ...");
 
-		}
-		else if (response.equals("column")) {
+		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
 		return "header";
 	}
-	
+
 	@PostMapping("/uplHdlFile")
-	public String uplhldfile(Model m,@RequestParam("btnVal") String btnVal,HttpSession s) {
+	public String uplhldfile(Model m, @RequestParam("btnVal") String btnVal, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 		System.out.println("userName" + userName);
 
-		
-		if(btnVal.contains("btnVal")) {
-			
+		if (btnVal.contains("btnVal")) {
+
 			int i;
-			i=uplserviceimpl.uplhld();
-			
-			Jdbctemplate.update("update [payout].[dbo].[holdfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");	
+			i = uplserviceimpl.uplhld();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[holdfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
 
-			
-			if(i==1) {
-				m.addAttribute("validationMessage","HOld File uploaded sucessfully");
+			if (i == 1) {
+				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "HOld File not uploaded sucessfully");
 			}
-			else {
-				m.addAttribute("validationMessage","HOld File not uploaded sucessfully");
-			}
-			
-		} 
-		
+
+		}
+
 		return "header";
 	}
-	
+
 	@PostMapping("/uplcncFile")
-	public String uplcncFile(Model m,@RequestParam("cncVal") String cncVal,HttpSession s) {
-		
+	public String uplcncFile(Model m, @RequestParam("cncVal") String cncVal, HttpSession s) {
+
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		
-		
-		if(cncVal.contains("cncVal")) {
-			
+
+		if (cncVal.contains("cncVal")) {
+
 			int i;
-			i=uplserviceimpl.uplcnc();
-			
-			Jdbctemplate.update("update [payout].[dbo].[cncfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");	
+			i = uplserviceimpl.uplcnc();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[cncfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[cncfile] set upl_name = '" + userName + "'");
-			
-			if(i==1) {
-				m.addAttribute("validationMessage","CNC File uploaded sucessfully");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "CNC File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "CNC File not uploaded sucessfully");
 			}
-			else {
-				m.addAttribute("validationMessage","CNC File not uploaded sucessfully");
-			}
-			
-		} 
-		
+
+		}
+
 		return "header";
 	}
-	
+
 	@PostMapping("/upltotElectrFile")
-	public String upltotElectrFile(Model m,@RequestParam("eleVal") String eleVal,HttpSession s) {
-		
+	public String upltotElectrFile(Model m, @RequestParam("eleVal") String eleVal, HttpSession s) {
+
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		
-	
-		if(eleVal.contains("eleVal")) {
-			
+
+		if (eleVal.contains("eleVal")) {
+
 			int i;
-			i=uplserviceimpl.upltotElec();
-			
-			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");	
+			i = uplserviceimpl.upltotElec();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set upl_name = '" + userName + "'");
-			
-			if(i==1) {
-				m.addAttribute("validationMessage","TOT Electronic File uploaded sucessfully");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "TOT Electronic File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "TOT Electronic File not uploaded sucessfully");
 			}
-			else {
-				m.addAttribute("validationMessage","TOT Electronic File not uploaded sucessfully");
-			}
-			
-		} 
-		
+
+		}
+
 		return "header";
 	}
-	
 
 }

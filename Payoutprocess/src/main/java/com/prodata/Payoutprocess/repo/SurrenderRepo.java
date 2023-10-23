@@ -72,4 +72,6 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> fetchSurrenderDiscPolicy(String policyNo, HttpSession s, String callID);
 
+	List<SurrenderModel> DiscrepancyFile();
+
 }

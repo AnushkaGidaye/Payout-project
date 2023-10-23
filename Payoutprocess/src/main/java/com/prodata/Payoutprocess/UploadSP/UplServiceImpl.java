@@ -19,7 +19,7 @@ public class UplServiceImpl {
 	public int uplhld() {
 		
 		int flag=0;
-		File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		File directory = new File("C:\\Upload\\");
 		String[] n = directory.list();
 
 		File file = null;
@@ -56,8 +56,8 @@ public class UplServiceImpl {
 	public int uplcnc() {
 		
 		int flag=0;
- 		//File directory = new File("C:\\ChequeAutomation\\");
- 		File directory = new File("//192.168.6.211/upload/Payout Upload/");
+ 		File directory = new File("C:\\Upload\\");
+// 		File directory = new File("//192.168.6.211/upload/Payout Upload/");
  		String[] n = directory.list();
 
 		File file = null;

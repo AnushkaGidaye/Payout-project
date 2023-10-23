@@ -276,31 +276,31 @@
 																	onPaste="return false" readonly></td>
 															</tr>
 
-															<tr>
-																<td>Sum Assured :</td>
-																<td><input type="text" name="vPolicyNo"
-																	id="vPolicyNo" style="text-align: right;"
-																	value="${policylist.getSumAssured()}"
-																	onCopy="return false" onDrag="return false"
-																	onDrop="return false" onPaste="return false" readonly></td>
-															</tr>
-															<tr>
-																<td>StampDuty :</td>
-																<td><input type="text" name="vPolicyNo"
-																	style="text-align: right;"
-																	value="${policylist.getStampDuty()}" id="vPolicyNo"
-																	onDrag="return false" onDrop="return false"
-																	autocomplete="off" readonly></td>
-															</tr>
-															<tr>
-																<td>Medical charges :</td>
-																<td><input type="text" name="vPolicyNo"
-																	style="text-align: right;" id="vPolicyNo"
-																	onDrag="return false" onDrop="return false"
-																	autocomplete="off">
-																	<button type="button" class="btn btn-outline-secondary"
-																		onclick="myFunctioncharge()">Charges</button></td>
-															</tr>
+<!-- 															<tr> -->
+<!-- 																<td>Sum Assured :</td> -->
+<!-- 																<td><input type="text" name="vPolicyNo" -->
+<!-- 																	id="vPolicyNo" style="text-align: right;" -->
+<%-- 																	value="${policylist.getSumAssured()}" --%>
+<!-- 																	onCopy="return false" onDrag="return false" -->
+<!-- 																	onDrop="return false" onPaste="return false" readonly></td> -->
+<!-- 															</tr> -->
+<!-- 															<tr> -->
+<!-- 																<td>StampDuty :</td> -->
+<!-- 																<td><input type="text" name="vPolicyNo" -->
+<!-- 																	style="text-align: right;" -->
+<%-- 																	value="${policylist.getStampDuty()}" id="vPolicyNo" --%>
+<!-- 																	onDrag="return false" onDrop="return false" -->
+<!-- 																	autocomplete="off" readonly></td> -->
+<!-- 															</tr> -->
+<!-- 															<tr> -->
+<!-- 																<td>Medical charges :</td> -->
+<!-- 																<td><input type="text" name="vPolicyNo" -->
+<!-- 																	style="text-align: right;" id="vPolicyNo" -->
+<!-- 																	onDrag="return false" onDrop="return false" -->
+<!-- 																	autocomplete="off"> -->
+<!-- 																	<button type="button" class="btn btn-outline-secondary" -->
+<!-- 																		onclick="myFunctioncharge()">Charges</button></td> -->
+<!-- 															</tr> -->
 
 
 															<td><table
