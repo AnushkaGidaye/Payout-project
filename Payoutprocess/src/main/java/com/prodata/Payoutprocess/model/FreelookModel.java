@@ -10,12 +10,45 @@ public class FreelookModel {
 			ContractStat_Code, CustomerFullName, holdcallid, holdDate, holdsubtype, holdowner, holdReason, sumAssured,
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges,drcode,ifsc,accountNumber,
-			MasterBankAccount,MasterIFSC,MasterNmCode,holdflag,bankname,paymentMode,nmcode,Vaccount,Mapp_Flag;
+			MasterBankAccount,MasterIFSC,MasterNmCode,holdflag,bankname,paymentMode,nmcode,Vaccount,Mapp_Flag,
+			CollectionReceipt_Date,ClientId,MICRCode,BranchName;
  
 
 	
 	
 	 
+
+	public String getBranchName() {
+		return BranchName;
+	}
+
+	public void setBranchName(String branchName) {
+		BranchName = branchName;
+	}
+
+	public String getMICRCode() {
+		return MICRCode;
+	}
+
+	public void setMICRCode(String mICRCode) {
+		MICRCode = mICRCode;
+	}
+
+	public String getClientId() {
+		return ClientId;
+	}
+
+	public void setClientId(String clientId) {
+		ClientId = clientId;
+	}
+
+	public String getCollectionReceipt_Date() {
+		return CollectionReceipt_Date;
+	}
+
+	public void setCollectionReceipt_Date(String collectionReceipt_Date) {
+		CollectionReceipt_Date = collectionReceipt_Date;
+	}
 
 	public String getMapp_Flag() {
 		return Mapp_Flag;
@@ -642,7 +675,9 @@ public class FreelookModel {
 					+ charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
 					+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
 					+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode="
-					+ paymentMode + ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", Mapp_Flag=" + Mapp_Flag + "]";
+					+ paymentMode + ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", Mapp_Flag=" + Mapp_Flag
+					+ ", CollectionReceipt_Date=" + CollectionReceipt_Date + ", ClientId=" + ClientId + ", MICRCode="
+					+ MICRCode + ", BranchName=" + BranchName + "]";
 		}
  
 	   

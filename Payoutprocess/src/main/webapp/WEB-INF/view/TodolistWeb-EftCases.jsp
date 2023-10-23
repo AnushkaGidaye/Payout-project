@@ -98,6 +98,7 @@
 										<th><b>Serial No.</b></th>
 										<th><b>Policy no</b></th>
 										<th><b>Call id</b></th>
+										<th><b>Collection Date</b></th>
 									</tr>
 								</thead>
 								 	 
@@ -110,7 +111,7 @@
 												href="/Payoutprocess/freelook/fetchData?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
-<%-- 											<td>${list.getCallsource() }</td> --%>
+											<td>${list.getCollectionReceipt_Date() }</td>
 										</tr>
 									</c:forEach>
 								</tbody> 
