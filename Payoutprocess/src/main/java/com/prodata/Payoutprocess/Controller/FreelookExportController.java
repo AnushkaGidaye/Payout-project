@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Assignmentbased.BulkAssignmentCreation_Export;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentClosureExport;
+import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentCreationExport;
+import com.prodata.Payoutprocess.Cncbased.FreelookTppCaseExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -47,9 +49,13 @@ public class FreelookExportController {
 				export=context.getBean(FreelookBulkAssignmentClosureExport.class);
 			}
 			else if ("BulkAssignmentCreationformat".equalsIgnoreCase(freelookdropdown)){
-				export=context.getBean(BulkAssignmentCreation_Export.class);
+				export=context.getBean(FreelookBulkAssignmentCreationExport.class);
 				
-			} 
+			}
+			else if ("TPP_Export".equalsIgnoreCase(freelookdropdown)){
+				export=context.getBean(FreelookTppCaseExport.class);
+				
+			}
 			
 			
 			response = export.fileexport(startdate, enddate, s);

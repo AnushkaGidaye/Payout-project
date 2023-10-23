@@ -467,21 +467,20 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<FreelookModel> bulkAssClosurefile(String startdate, String enddate) {
 
-		final String query = "select callid from [payout].[dbo].[tbl_freelook] where  todadate between '" + startdate
-				+ "' and '" + enddate + "'";
+		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts', Remark,'PDR' from [payout].[dbo].[tbl_freelook] where Remark='Policy cancelletion not done'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<FreelookModel> studentList = new ArrayList<FreelookModel>();
+				List<FreelookModel> ExportList = new ArrayList<FreelookModel>();
 				while (rs.next()) {
 					FreelookModel student = new FreelookModel(rs.getString(1), rs.getString(2), rs.getString(3),
 							rs.getString(4), rs.getString(5), rs.getString(6));
 
-					studentList.add(student);
+					ExportList.add(student);
 				}
-				return studentList;
+				return ExportList;
 			}
 		});
 
@@ -490,8 +489,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<FreelookModel> bulkAssCreationfile(String startdate, String enddate) {
 
-		final String query = "select callid from [payout].[dbo].[tbl_freelook] where  todadate between '" + startdate
-				+ "' and '" + enddate + "'";
+		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CustomerService' WHEN callsource = 'SRU' THEN 'CustomerService' WHEN callsource = 'CLAIMS' THEN 'Claims' WHEN callsource = 'Central Misselling' THEN 'CustomerService' END AS AssigneeGroup, CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee,  Remark, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision,policyno FROM tbl_freelook WHERE Mapp_Flag='DiscrepancyY' AND Remark='Payment Process Done' and callsource in ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling')";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
@@ -500,7 +498,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				List<FreelookModel> studentList = new ArrayList<FreelookModel>();
 				while (rs.next()) {
 					FreelookModel student = new FreelookModel(rs.getString(1), rs.getString(2), rs.getString(3),
-							rs.getString(4), rs.getString(5), rs.getString(6));
+							rs.getString(4), rs.getString(5), rs.getString(6),rs.getString(7));
 
 					studentList.add(student);
 				}
@@ -671,10 +669,22 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	}
 
-	
+	@Override
+	public List<FreelookModel> TppCaseClosureExport(String startdate, String enddate) {
+		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CustomerService' WHEN callsource = 'SRU' THEN 'CustomerService' WHEN callsource = 'CLAIMS' THEN 'Claims' WHEN callsource = 'Central Misselling' THEN 'CustomerService' END AS AssigneeGroup, CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision, policyno, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN Remark LSE 'This Third Party Case Please Create Third Party Client Id' END AS Remark FROM FreelookTpp WHERE callsource in ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling')";
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
+			@Override
+			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<FreelookModel> ExportList = new ArrayList<FreelookModel>();
+				while (rs.next()) {
+					FreelookModel student = new FreelookModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6));
 
-	
-
-	
-
+					ExportList.add(student);
+				}
+				return ExportList;
+			}
+		});
+	}
 }

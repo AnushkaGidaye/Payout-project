@@ -11,12 +11,49 @@ public class FreelookModel {
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges,drcode,ifsc,accountNumber,
 			MasterBankAccount,MasterIFSC,MasterNmCode,holdflag,bankname,paymentMode,nmcode,Vaccount,Mapp_Flag,
-			CollectionReceipt_Date,ClientId,MICRCode,BranchName;
+			CollectionReceipt_Date,ClientId,MICRCode,BranchName,remark,cops,finops1,finops2,pdr;
  
 
-	
-	
-	 
+	  
+	public String getCops() {
+		return cops;
+	}
+
+	public void setCops(String cops) {
+		this.cops = cops;
+	}
+
+	public String getFinops1() {
+		return finops1;
+	}
+
+	public void setFinops1(String finops1) {
+		this.finops1 = finops1;
+	}
+
+	public String getFinops2() {
+		return finops2;
+	}
+
+	public void setFinops2(String finops2) {
+		this.finops2 = finops2;
+	}
+
+	public String getPdr() {
+		return pdr;
+	}
+
+	public void setPdr(String pdr) {
+		this.pdr = pdr;
+	}
+
+	public String getRemark() {
+		return remark;
+	}
+
+	public void setRemark(String remark) {
+		this.remark = remark;
+	}
 
 	public String getBranchName() {
 		return BranchName;
@@ -648,39 +685,44 @@ public class FreelookModel {
 		 
 		
 		
+	 
+	     
+
+		 
+
 		@Override
-		public String toString() {
-			return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
-					+ calltype + ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno
-					+ ", owner=" + owner + ", callsource=" + callsource + ", location1=" + location1 + ", state="
-					+ state + ", calldesc=" + calldesc + ", custid=" + custid + ", applicationno=" + applicationno
-					+ ", callstatus=" + callstatus + ", tatdate=" + tatdate + ", expectedclosuredatetime="
-					+ expectedclosuredatetime + ", todaydate=" + todaydate + ", committat=" + committat + ", days="
-					+ days + ", ageing=" + ageing + ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby="
-					+ recvdby + ", callsourceref=" + callsourceref + ", prodcode=" + prodcode + ", nri=" + nri
-					+ ", recvdtime=" + recvdtime + ", callalerts=" + callalerts + ", modeofdispatch=" + modeofdispatch
-					+ ", expresspayout=" + expresspayout + ", agentid=" + agentid + ", advisorname=" + advisorname
-					+ ", affinitynonaffinity=" + affinitynonaffinity + ", srno=" + srno + ", Contract_No=" + Contract_No
-					+ ", contractClient_Number=" + contractClient_Number + ", ContractPolicy_status="
-					+ ContractPolicy_status + ", ContractSuspence_amount=" + ContractSuspence_amount
-					+ ", ContractCust_indicator=" + ContractCust_indicator + ", ContractDate_of_death="
-					+ ContractDate_of_death + ", ContractStat_Code=" + ContractStat_Code + ", CustomerFullName="
-					+ CustomerFullName + ", holdcallid=" + holdcallid + ", holdDate=" + holdDate + ", holdsubtype="
-					+ holdsubtype + ", holdowner=" + holdowner + ", holdReason=" + holdReason + ", sumAssured="
-					+ sumAssured + ", stampDuty=" + stampDuty + ", medicalCharges=" + medicalCharges
-					+ ", notesByAssignee=" + notesByAssignee + ", documentReceived=" + documentReceived + ", Assignee="
-					+ Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup=" + subGroup + ", decision="
-					+ decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType + ", defectReason="
-					+ defectReason + ", Collection_Ageing=" + Collection_Ageing + ", test=" + test + ", charges="
-					+ charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
-					+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
-					+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode="
-					+ paymentMode + ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", Mapp_Flag=" + Mapp_Flag
-					+ ", CollectionReceipt_Date=" + CollectionReceipt_Date + ", ClientId=" + ClientId + ", MICRCode="
-					+ MICRCode + ", BranchName=" + BranchName + "]";
-		}
- 
-	   
+	public String toString() {
+		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
+				+ calltype + ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno
+				+ ", owner=" + owner + ", callsource=" + callsource + ", location1=" + location1 + ", state=" + state
+				+ ", calldesc=" + calldesc + ", custid=" + custid + ", applicationno=" + applicationno + ", callstatus="
+				+ callstatus + ", tatdate=" + tatdate + ", expectedclosuredatetime=" + expectedclosuredatetime
+				+ ", todaydate=" + todaydate + ", committat=" + committat + ", days=" + days + ", ageing=" + ageing
+				+ ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby=" + recvdby + ", callsourceref="
+				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", recvdtime=" + recvdtime
+				+ ", callalerts=" + callalerts + ", modeofdispatch=" + modeofdispatch + ", expresspayout="
+				+ expresspayout + ", agentid=" + agentid + ", advisorname=" + advisorname + ", affinitynonaffinity="
+				+ affinitynonaffinity + ", srno=" + srno + ", Contract_No=" + Contract_No + ", contractClient_Number="
+				+ contractClient_Number + ", ContractPolicy_status=" + ContractPolicy_status
+				+ ", ContractSuspence_amount=" + ContractSuspence_amount + ", ContractCust_indicator="
+				+ ContractCust_indicator + ", ContractDate_of_death=" + ContractDate_of_death + ", ContractStat_Code="
+				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + ", holdcallid=" + holdcallid
+				+ ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner
+				+ ", holdReason=" + holdReason + ", sumAssured=" + sumAssured + ", stampDuty=" + stampDuty
+				+ ", medicalCharges=" + medicalCharges + ", notesByAssignee=" + notesByAssignee + ", documentReceived="
+				+ documentReceived + ", Assignee=" + Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup="
+				+ subGroup + ", decision=" + decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType
+				+ ", defectReason=" + defectReason + ", Collection_Ageing=" + Collection_Ageing + ", test=" + test
+				+ ", charges=" + charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
+				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
+				+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode=" + paymentMode
+				+ ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", Mapp_Flag=" + Mapp_Flag
+				+ ", CollectionReceipt_Date=" + CollectionReceipt_Date + ", ClientId=" + ClientId + ", MICRCode="
+				+ MICRCode + ", BranchName=" + BranchName + ", remark=" + remark + ", cops=" + cops + ", finops1="
+				+ finops1 + ", finops2=" + finops2 + ", pdr=" + pdr + "]";
+	}
+
+		 
 
 		public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
 				String callcategory, String policyno, String owner, String callsource, String location1, String state,
@@ -697,7 +739,9 @@ public class FreelookModel {
 				String closeDesc, String closureType, String defectReason, String collection_Ageing, String test,
 				String charges, String drcode, String ifsc, String accountNumber, String masterBankAccount,
 				String masterIFSC, String masterNmCode, String holdflag, String bankname, String paymentMode,
-				String nmcode, String vaccount, String mapp_Flag) {
+				String nmcode, String vaccount, String mapp_Flag, String collectionReceipt_Date, String clientId,
+				String mICRCode, String branchName, String remark, String cops, String finops1, String finops2,
+				String pdr) {
 			super();
 			this.callid = callid;
 			this.recvddatedateformat = recvddatedateformat;
@@ -773,19 +817,38 @@ public class FreelookModel {
 			this.nmcode = nmcode;
 			Vaccount = vaccount;
 			Mapp_Flag = mapp_Flag;
+			CollectionReceipt_Date = collectionReceipt_Date;
+			ClientId = clientId;
+			MICRCode = mICRCode;
+			BranchName = branchName;
+			this.remark = remark;
+			this.cops = cops;
+			this.finops1 = finops1;
+			this.finops2 = finops2;
+			this.pdr = pdr;
 		}
- 
 
-		public FreelookModel(String callid, String notesByAssignee, String documentReceived, String assignee,
-			String assigneeGroup, String subGroup) {
-		super();
-		this.callid = callid;
-		this.notesByAssignee = notesByAssignee;
-		this.documentReceived = documentReceived;
-		Assignee = assignee;
-		this.assigneeGroup = assigneeGroup;
-		this.subGroup = subGroup;
-	}
+		    
+  
+	public FreelookModel(String callid, String assigneeGroup, String subGroup, String assignee, String remark,
+				String decision,String policyno) {
+ 			this.callid = callid;
+ 			this.assigneeGroup = assigneeGroup;
+ 			this.subGroup = subGroup;
+ 			Assignee = assignee;
+ 			this.remark = remark;
+ 			this.decision = decision;
+			this.policyno = policyno;
+		}
+
+	public FreelookModel(String callid,  String cops, String finops1, String finops2, String remark,String pdr) {
+ 			this.callid = callid;
+ 			this.cops = cops;
+			this.finops1 = finops1;
+			this.finops2 = finops2;
+			this.remark = remark;
+			this.pdr = pdr;
+		}
 
 	public FreelookModel() {
 

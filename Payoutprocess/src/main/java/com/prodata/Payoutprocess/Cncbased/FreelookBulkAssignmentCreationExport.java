@@ -122,8 +122,8 @@ public class FreelookBulkAssignmentCreationExport  implements ExportProcessor{
 			assigneeGroup.setCellValue(transactionList.get(row - 1).getAssigneeGroup());
 			subGroup.setCellValue(transactionList.get(row - 1).getSubGroup());
 			Assignee.setCellValue(transactionList.get(row - 1).getAssignee());
-			notesByAssignee.setCellValue(transactionList.get(row - 1).getNotesByAssignee());
-			documentReceived.setCellValue(transactionList.get(row - 1).getDocumentReceived());
+			notesByAssignee.setCellValue(transactionList.get(row - 1).getRemark());
+			documentReceived.setCellValue(transactionList.get(row - 1).getDecision());
 			
 			callid.setCellStyle(style1);
 			assigneeGroup.setCellStyle(style1);
