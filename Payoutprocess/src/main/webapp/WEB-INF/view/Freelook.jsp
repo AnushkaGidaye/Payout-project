@@ -66,19 +66,12 @@
 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs
 						Authentication</span>
 			</a></li>
-			<li><a href="../freelook/NeedToCheck"> <span
-					class="icon"><i class="fa-solid fa-check-circle" style="color: red;"></i></span> <span
-					class="title" id="lef">Need To Check Cases</span>
-			</a></li>
-			<li><a href="../freelook/PartialCheck"> <span
-					class="icon"><i class="fa-solid fa-check-circle"></i></span> <span
-					class="title" id="lef">Partial Check Cases</span>
-			</a></li> 
+	
 			<li><a href="../freelook/FreelookDiscCases"> <span
 					class="icon"><i class="fa-solid fa-window-close "></i></span> <span
 					class="title" id="lef">Discrepancy Cases</span>
 			</a></li>
-			<li><a href="#"> <span class="icon"><i
+			<li><a href="../freelook/AssignmentResolve"> <span class="icon"><i
 						class="fa-solid fa-handshake-o"></i></span> <span class="title" id="lef">Assignment
 						Resolved</span>
 			</a></li>
@@ -91,10 +84,10 @@
 					id="lef">TPP Cases</span>
 			</a></li>
 
-			<li><a href="../freelook/FreelookMedicalTab"> <span
-					class="icon"><i class="fa-solid fa-medkit"></i></span> <span
-					class="title" id="lef">Medical TAB</span>
-			</a></li>
+<!-- 			<li><a href="../freelook/FreelookMedicalTab"> <span -->
+<!-- 					class="icon"><i class="fa-solid fa-medkit"></i></span> <span -->
+<!-- 					class="title" id="lef">Medical TAB</span> -->
+<!-- 			</a></li> -->
 
 		</ul>
 	</div>
@@ -144,9 +137,26 @@
 												class="file form-control form-control-md " />
 											<!-- 				 <input type="submit" id="upload" class="upload" formmethod="post" value="Upload File">
  -->
-											<input type="submit" class="mybutton2"
-												style="margin-left: 100px; margin-top: 45px;"
+ 
+											
+											<div class="row">
+											<div class="col-md-6 mb-4">
+												<div class="form-outline">
+													<input type="submit" class="mybutton2"
+														style="background-color: dodgerblue; margin-left: 5px; margin-top: 45px;"
+														formaction="../freelook/exeQuery" formmethod="get"
+														value="Execute Report">
+												</div>
+											</div>
+											<div class="col-md-6 mb-4">
+												<input type="submit" class="mybutton2"
+												style="margin-left: 50px; margin-top: 45px;"
 												formmethod="post" formmethod="post" value="Upload Report">
+											</div>
+
+										</div>
+										
+											
 										</div>
 
 
@@ -234,14 +244,7 @@
 
 
 										<div class="row">
-											<div class="col-md-6 mb-4">
-												<div class="form-outline">
-													<input type="submit" class="mybutton2"
-														style="background-color: dodgerblue; margin-left: 20px;"
-														formaction="../freelook/exeQuery" formmethod="get"
-														value="Execute Report">
-												</div>
-											</div>
+											
 											<div class="col-md-6 mb-4">
 												<div class="form-outline">
 													<input type="submit" class="mybutton2" style=""

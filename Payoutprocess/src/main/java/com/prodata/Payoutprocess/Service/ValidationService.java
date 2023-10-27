@@ -16,4 +16,7 @@ public interface ValidationService {
 	List<Cheque> listofbranchlocation(String location);
 
 	List<SruModel> SplitBranchLocation(String location);
+	
+	Cheque getchequeType(String chequeType);
+
 }

@@ -1,0 +1,154 @@
+package com.prodata.Payoutprocess.Cncbased;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.prodata.Payoutprocess.Controller.PayoutContractLevelPromptSurrender;
+import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.repo.SurrenderRepo;
+
+@Controller
+@RequestMapping("/UploadsurrenderFile")
+public class SurrenderUploadController {
+
+	@Autowired
+	ApplicationContext context;
+
+	@Autowired
+	SurrenderRepo surrenderRepo;
+
+	List<String> allFiles = new ArrayList<>(); // Initialize with all available files
+
+	@GetMapping("/")
+	public String index(Model model) {
+		model.addAttribute("remainingFiles", allFiles);
+		return "Surrender";
+	}
+
+	@PostMapping("/uploadFile")
+	public String freelookrefundupload(@RequestParam("file") MultipartFile file,
+			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
+			throws IOException, IndexOutOfBoundsException {
+
+		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
+			model.addAttribute("notvalidationMessage", "Please Select File...!");
+			return "column";
+		}
+
+		UploadProcessor fileProcessor = null;
+
+		if ("DE Report".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(CordysReportSurrenderUpload.class);
+
+		}
+
+		else if ("Allocation Report".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AllocationFileSurrender.class);
+
+		}
+
+		else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AssignementMasterFileSurrender.class);
+
+		} else if ("LPPS File".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(LppsfileSurrender.class);
+
+		} else if ("Client Level data file".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ClientLevelDataFile.class);
+
+		} else if ("I-Bank file".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(IbankFile.class);
+
+		} else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PayoutContractLevelPromptSurrender.class);
+		}
+
+		else {
+
+			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
+
+			return "Surrender";
+
+		}
+
+		String response = fileProcessor.processFile(file, s);
+
+		if (response.equals("cordysreportsucess")) {
+
+			model.addAttribute("validationMessage", "DE Report File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("thirdpartysucess")) {
+
+			model.addAttribute("validationMessage", "Third Party Payment File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("medicalsuccess")) {
+
+			model.addAttribute("validationMessage", "Medical Trigger Cases File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("mwpaquery sucess")) {
+
+			model.addAttribute("validationMessage", "MWPA Query File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("payoutcontractsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("payoutcollectionsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Collection Prompt File Sucessfully Uploaded ...!");
+		} else if (response.equals("assignmentmastersucess")) {
+
+			model.addAttribute("validationMessage", "Assignment Master  File Sucessfully Uploaded ...!");
+		} else if (response.equals("NewMedicalsucess")) {
+
+			model.addAttribute("validationMessage", "New Medical Charges  File Sucessfully Uploaded ...!");
+		} else if (response.equals("stalereversalsucess")) {
+
+			model.addAttribute("validationMessage", "Bulk Assignment Creation File Sucessfully Uploaded ...!");
+		} else if (response.equals("BulkAssignmentCreationsucess")) {
+
+			model.addAttribute("validationMessage", "Unclaim Reversal File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("Bulkcallclosureformat")) {
+
+			model.addAttribute("validationMessage", "Bulk Call Closure Format File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("column")) {
+
+			model.addAttribute("notvalidationMessage", "Please Check File and Column");
+
+		}
+
+		int decount, disccount, re1count;
+		decount = surrenderRepo.getDeCount();
+		disccount = surrenderRepo.getDiscCount();
+		re1count = surrenderRepo.getRe1Count();
+
+		s.setAttribute("decount", decount);
+		s.setAttribute("disccount", disccount);
+		s.setAttribute("re1count", re1count);
+
+		return "Surrender";
+	}
+}

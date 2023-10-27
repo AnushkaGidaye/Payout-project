@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Cheque Processing</title>
+<title>Loan Process</title>
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 
@@ -55,7 +55,7 @@
 <!-- 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs -->
 <!-- 						Authentication</span> -->
 <!-- 			</a></li> -->
-			<li><a href="../Cheque/ChequeDiscrp"> <span class="icon"><i
+			<li><a href="../LoanDE/LoanDiscrp"> <span class="icon"><i
 						class="fa-solid fa-window-close "></i></span> <span class="title"
 					id="lef">Discrepancy Cases</span>
 			</a></li>
@@ -142,7 +142,7 @@
 							<div class="col-md-6 col-lg-6 d-flex align-items-center">
 								<div class="card-body p-4 p-lg-5 text-black">
 
-									<form action="../exportcheque/exportfile" name="excel"
+									<form action="../exportloan/exportfile" name="excel"
 										enctype="multipart/form-data" method="get">
 
 										<div class="d-flex align-items-center mb-3 pb-1">
@@ -163,7 +163,7 @@
 													<option value="${downloadfile}">${downloadfile}</option>
 												</c:forEach>
 											</select> <input type="submit" id="reUpload" class="upload"
-												formaction="../Cheque/exportfile" value="Get Files" style="">
+												formaction="../LoanDE/exportfile" value="Get Files" style="">
 
 										</div>
 

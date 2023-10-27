@@ -82,6 +82,24 @@ public class SRU_Controller {
 			return null;
 		}
 	}
+	
+	@GetMapping("/getChequeType")
+	@ResponseBody
+	public Cheque getChequeType(@RequestParam("splitIfsc") String splitIfsc) {
+
+		Cheque ifscdetails;
+		try {
+			ifscdetails = validationservices.getchequeType(splitIfsc);
+
+			return ifscdetails;
+
+		} catch (EmptyResultDataAccessException e) {
+
+			e.printStackTrace();
+
+			return null;
+		}
+	}
 
 	/*
 	 * Split Data Insert

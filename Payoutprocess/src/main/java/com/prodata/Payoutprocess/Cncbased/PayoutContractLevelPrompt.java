@@ -69,7 +69,7 @@ public class PayoutContractLevelPrompt implements UploadProcessor {
 
 			freelookUploadService.insertpayoutcontract(paramList, s);
 			
-			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='PayoutContractLevelPrompt'");
+			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Payout_Contract_Level_Prompt'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

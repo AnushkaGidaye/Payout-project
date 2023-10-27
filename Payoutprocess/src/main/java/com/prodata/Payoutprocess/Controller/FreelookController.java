@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import org.apache.xmlbeans.impl.xb.xsdschema.Public;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
@@ -57,7 +56,6 @@ public class FreelookController {
 
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
-		
 		
 
 		jdbctemplate.batchUpdate("update [payout].[dbo].[freelook_FileName] set flag='Y'");
@@ -135,6 +133,22 @@ public class FreelookController {
 		return "TppCasePage";
 
 	}
+	@GetMapping("/AssignmentResolve")   //  tpp count 
+	public String AssignmentCases(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = freelookService.userlist(user, s);
+		List<UserModel> loginuser = freelookService.loginusername(user, s);
+		int count = freelookService.freelookAssignmentResolved(s);
+		List<FreelookModel> list = freelookService.freelookAssignmentResolvedCaseList(s);
+  
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistAssignmentResolve";
+
+	}
 	
 //	@GetMapping("/fetchTppData") // database through fetch data UI with policy and call id
 //	public String fetchTppData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
@@ -177,7 +191,7 @@ public class FreelookController {
 		m.addAttribute("userlist", userlist);
 		m.addAttribute("loginuser", loginuser);
 
-		return "Web-EftCases";
+		return "TodolistWeb-EftCases";
 
 	}
 	
@@ -265,7 +279,7 @@ public class FreelookController {
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute FreelookModel freelook, @RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
  
  		
-		if(discrepancy.getDiscrepancyTag() == null) {
+		if(discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag() == ("")) {
 			
 			String updateOneRupee = freelookRepo.updateOneRupee(freelook);
  			return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
@@ -273,7 +287,7 @@ public class FreelookController {
 					
 			
 		else {
-			
+			jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set Mapp_Flag='DiscrepancyY' where [policyno] = ? ", discrepancy.getPolicyno());
 	 		String insertdiscr = freelookRepo.saveDis(discrepancy);
 	 			/*if(insertdiscr  == true) {*/
 	 					//return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
@@ -284,4 +298,32 @@ public class FreelookController {
 			}
   
 	}
+	
+	@PostMapping("/saveandnext")
+	public String savenext(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute FreelookModel freelook, @RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
+		List<FreelookModel> list = freelookService.freelookCaseList(s);
+		
+
+		if(discrepancy.getDiscrepancyTag() == null) {
+			
+			String updateOneRupee = freelookRepo.updateOneRupee(freelook);
+ 		//	return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
+				
+			return "redirect:/freelook/FreelookCases";
+		}
+					
+			
+		else {
+			jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set Mapp_Flag='DiscrepancyY' where [policyno] = ? ", discrepancy.getPolicyno());
+	 		String insertdiscr = freelookRepo.saveDis(discrepancy);
+	 		return "redirect:/freelook/FreelookCases";
+	 			/*if(insertdiscr  == true) {*/
+	 					//return "redirect:/freelook/freelookpage?policyno="+policyno+"&callid="+callID;
+	 		//return "redirect:/freelook/FreelookCases";
+						/* } */
+					
+		//	return "redirect:/freelook/fetchData?policyno="+policyno+"&callid="+callID;
+			}
+	}
+	
 }

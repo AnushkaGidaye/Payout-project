@@ -1,0 +1,35 @@
+package com.prodata.Payoutprocess.Service;
+
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import com.prodata.Payoutprocess.model.SurrenderModel;
+import com.prodata.Payoutprocess.model.TppCaseModel;
+import com.prodata.Payoutprocess.model.UserModel;
+
+public interface SurrenderService {
+
+	List<UserModel> userlist(UserModel user, HttpSession s);
+
+	List<UserModel> loginusername(UserModel user, HttpSession s);
+
+	List<SurrenderModel> surrenderCaseList(HttpSession s);
+
+	List<SurrenderModel> fetchSurrenderPolicy(String policyNo, HttpSession s, String callID);
+
+	List<String> fetchdiscripancytag();
+
+	int surrenderCount(HttpSession s);
+
+	int surrenderDiscrpancyCount(HttpSession s);
+
+	List<SurrenderModel> surrenderDiscrpancyCaseList(HttpSession s);
+
+	int surrenderOneRupeeCount(HttpSession s);
+
+	List<SurrenderModel> surrenderOneRupeeList(HttpSession s);
+
+	List<SurrenderModel> fetchSurrenderDiscPolicy(String policyNo, HttpSession s, String callID);
+
+}

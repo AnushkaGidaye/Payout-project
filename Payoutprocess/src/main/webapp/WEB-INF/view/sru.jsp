@@ -337,6 +337,15 @@
 												style="width: 30px">Yes <input style="width: 30px"
 												type="radio" id="noifsc" name="ifsc" value="No" checked>No</label></td>
 									</tr>
+									
+									<tr>
+										<td><b>Cheque Type<span class="starmark">*</span></b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											onblur="getIfscDetails(this)"
+											onkeypress="getIfscDetails(this)"
+											value="" autocomplete="off"
+											tabindex=5></td>
+									</tr>
 
 									<tr>
 										<td><b>MICR Code </b></td>
@@ -432,12 +441,14 @@
 										<td style="padding-left: 10px;"><input type="text"
 											name="productcode" id="productcode" tabindex=7
 											class="readonly" readonly
-											value="${policylist.getProductcode() }" autocomplete="off"><label
-											id="radiobtncode"><input type="radio"
-												id="yesproductCode" name="radioProductCode" value="Yes"
-												style="width: 30px">Yes <input style="width: 30px"
-												type="radio" id="noproductCode" name="radioProductCode"
-												value="No" checked>No</label></td>
+											value="${policylist.getProductcode() }" autocomplete="off">
+<!-- 											<label -->
+<!-- 											id="radiobtncode"><input type="radio" -->
+<!-- 												id="yesproductCode" name="radioProductCode" value="Yes" -->
+<!-- 												style="width: 30px">Yes <input style="width: 30px" -->
+<!-- 												type="radio" id="noproductCode" name="radioProductCode" -->
+<!-- 												value="No" checked>No</label> -->
+												</td>
 									</tr>
 
 									<tr>
@@ -492,11 +503,11 @@
 										<td style="padding-left: 10px;"><select name="bankproof"
 											id="bankproof" style="width: 185px" tabindex=1>
 												<option value="select">---- Select ----</option>
-												<option value="Cheque Copy" id="cheqcopy">Cheque
-													Copy</option>
+												<option value="Cheque Copy" id="cheqcopy">Cheque Copy</option>
 												<option value="Passbook" id="passbook">Passbook</option>
-												<option value="Bank Statement" id="bankstatement">Bank
-													Statement</option>
+												<option value="Bank Statement" id="bankstatement">Bank Statement</option>
+												<option value="Pay in Account" id="bankstatement">Pay in Account</option>
+												<option value="Pay out Account" id="bankstatement">Pay out Account</option>
 										</select></td>
 									</tr>
 
@@ -728,7 +739,8 @@
 													onkeypress="getIfscDetails(this)" onDrag="return false"
 													onDrop="return false" autocomplete="off" tabindex=5></td>
 											</tr>
-
+											
+											
 											<tr>
 												<td><b>Merge IFSC code </b></td>
 												<td style="padding-left: 10px;"><input type="text"
@@ -798,7 +810,7 @@
 											<tr>
 												<td><b>Product Code<span class="starmark">*</span>
 												</b></td>
-												<td style="padding-left: 10px;"><input type="text"
+												<td style="padding-left: 10px;"><input type="text" value="${policylist.getProductcode() }"
 													name="splitProductCode" id="splitProductCode" tabindex=6
 													onDrag="return false" onDrop="return false"
 													autocomplete="off"></td>

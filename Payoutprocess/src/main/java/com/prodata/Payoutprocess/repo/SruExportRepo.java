@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.prodata.Payoutprocess.model.Export_BoSru;
 import com.prodata.Payoutprocess.model.ExportFC24;
+import com.prodata.Payoutprocess.model.ExportSruMasterfile;
 import com.prodata.Payoutprocess.model.Export_Re1authentication;
 import com.prodata.Payoutprocess.model.Export_SE06;
 import com.prodata.Payoutprocess.model.Export_StopPayment;
@@ -14,7 +15,7 @@ import com.prodata.Payoutprocess.model.Export_srufile;
 
 public interface SruExportRepo {
 
-	List<Export_srufile> srufile(String startdate, String enddate);
+	List<ExportSruMasterfile> srufile(String startdate, String enddate);
 
 	List<Export_srufile> dePool();
 

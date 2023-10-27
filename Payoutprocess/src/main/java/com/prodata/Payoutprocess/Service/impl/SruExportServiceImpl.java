@@ -7,14 +7,15 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruExportService;
+import com.prodata.Payoutprocess.model.ExportFC24;
+import com.prodata.Payoutprocess.model.ExportSruMasterfile;
+import com.prodata.Payoutprocess.model.Export_BoSru;
+import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
+import com.prodata.Payoutprocess.model.Export_BulkAssignCreation;
+import com.prodata.Payoutprocess.model.Export_Re1authentication;
 import com.prodata.Payoutprocess.model.Export_SE06;
 import com.prodata.Payoutprocess.model.Export_StopPayment;
 import com.prodata.Payoutprocess.model.Export_Unclaim;
-import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
-import com.prodata.Payoutprocess.model.Export_BulkAssignCreation;
-import com.prodata.Payoutprocess.model.Export_BoSru;
-import com.prodata.Payoutprocess.model.ExportFC24;
-import com.prodata.Payoutprocess.model.Export_Re1authentication;
 import com.prodata.Payoutprocess.model.Export_srufile;
 import com.prodata.Payoutprocess.repo.SruExportRepo;
 
@@ -28,7 +29,7 @@ public class SruExportServiceImpl implements SruExportService {
 	JdbcTemplate jdbctemplate;
 
 	@Override
-	public List<Export_srufile> srufile(String startdate, String enddate) {
+	public List<ExportSruMasterfile> srufile(String startdate, String enddate) {
 		return assignmentrepo.srufile(startdate, enddate);
 	}
 

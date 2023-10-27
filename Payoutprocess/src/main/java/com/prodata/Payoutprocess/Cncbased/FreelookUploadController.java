@@ -8,6 +8,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -17,11 +18,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Service.FreelookService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.repo.FreelookRepo;
 
 @Controller
 @RequestMapping("/UploadfreelookFile")
 public class FreelookUploadController {
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
+	@Autowired
+	FreelookRepo freelookRepo;
+
+	@Autowired
+	FreelookService freelookService;
 
 	@Autowired
 	ApplicationContext context;
@@ -60,8 +72,8 @@ public class FreelookUploadController {
 		} else if ("Medical Trigger Cases".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(MedicalTriggerCasesUpload.class);
- 
-		} else if ("PayoutContractLevelPrompt".equalsIgnoreCase(dropdownfiles.trim())) {
+
+		} else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PayoutContractLevelPrompt.class);
 
@@ -88,9 +100,9 @@ public class FreelookUploadController {
 		} else if ("New Medical Charges updatedV2".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(NewMedicalChargesUpload.class);
- 
-		} else if ("Spaarc Assignment Report".equalsIgnoreCase(dropdownfiles.trim())) {	
-		
+
+		} else if ("Spaarc Assignment Report-Daily".equalsIgnoreCase(dropdownfiles.trim())) {
+
 			fileProcessor = context.getBean(SpaarcAssignmentReportUpload.class);
 
 		} else if ("Medical File".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -100,6 +112,11 @@ public class FreelookUploadController {
 		} else if ("Assignment Master Checklist".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(AssignmentMasterChecklistCheque.class);
+		}
+
+		else if ("Cordys Case Status Report PRN".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(CordysCasePRN.class);
 		}
 
 		else {
@@ -159,7 +176,13 @@ public class FreelookUploadController {
 
 			model.addAttribute("validationMessage", "SCWF Confirmation File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("Sparrcsucess")) {
+		} else if (response.equals("cordysreportPRN")) {
+
+			model.addAttribute("validationMessage", "Cordys Case Status Report PRN File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("Sparrcsucess")) {
 
 			model.addAttribute("validationMessage", "Spaarc Assignment Report File Sucessfully Uploaded ...!");
 
@@ -172,6 +195,9 @@ public class FreelookUploadController {
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
+
+		List<String> uploadList = freelookRepo.fetchFileName();
+		model.addAttribute("uploadList", uploadList);
 
 		return "Freelook";
 	}

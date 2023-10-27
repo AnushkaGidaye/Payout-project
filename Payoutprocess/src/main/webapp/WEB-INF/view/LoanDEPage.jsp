@@ -10,7 +10,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Cheque Data Entry</title>
+<title>Loan Data Entry</title>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>      
 
@@ -79,7 +79,7 @@
 
 					<%-- 							<spring:url value="../freelook/save" var="FreelookSaveUrl" />
  --%>
-					<form action="../Cheque/save" method="post">
+					<form action="../LoanDE/save" method="post">
 
 						<div>
 							<table id="POITable1" border="1">
@@ -122,7 +122,7 @@
 
 														<tr>
 															<td>Policy No :</td>
-															<td><input type="text" name="policyNo"
+															<td><input type="text" name="policyno"
 																id="rpolicyno" onDrag="return false"
 																onDrop="return false" readonly tabindex=-1
 																value="${policylist.getPolicyno()}"></td>
@@ -431,7 +431,7 @@
 													
 													
 														<td>M-IFSC code :<span class="starmark"></span></td>
-														<td><input type="text" name="ifscCode" value="${policylist.getMasterIFSC()}"
+														<td><input type="text" name="ifsc" value="${policylist.getMasterIFSC()}"
 															id="mifscCode" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
 															onDrop="return false" autocomplete="off"><input type="hidden" id="mifsc"  value="${policylist.getMasterIFSC()}" >
@@ -574,7 +574,7 @@
 													<tr>
 														<td>M-NM Code :</td>
 														<td><input type="text" name="nMCode" id="mnmCode"
-															value=" " readonly tabindex=-1 value="${policylist.getMasterNmCode()}"
+															value=" " readonly tabindex=-1 value="${policylist.getnMCode()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -624,13 +624,13 @@
 														<td>
 															<div class="disctag" id="reasonsdis" style="display: none;" >
 
-																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyTag"
+																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyRemark"
 																	items="${ displaydata }" path="displaydata" />
 																<!-- </br>  -->
 																<input type="checkbox" name="DiscrepancyTag"
 																	value="${ displaydata }" id="othersreason"> <span
 																	id="others">OTHER</span> <input type="text"
-																	name="otherdis" id="adddiscr" autocomplete="off">
+																	name="discrepancyRemark" id="adddiscr" autocomplete="off">
 
 															</div>
 														</td>

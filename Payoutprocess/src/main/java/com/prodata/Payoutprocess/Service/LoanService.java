@@ -4,9 +4,10 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
+import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 public interface LoanService {
@@ -26,8 +27,17 @@ public interface LoanService {
 	
 	List<String> fetchdiscripancytag();
 
+	LoanDataEntryModel getifsccode(String ifscCode);
+	
+	int LoanDiscrpancyPullcount(HttpSession s);
+	
+	List<Loan>LoanDiscrpancyCases(HttpSession s);
+
+	List<LoanReprocessingModel> fetchLoanDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	String saveDiscrpencyPage(LoanReprocessingModel Discrp);
 
 
-
+	
 
 }

@@ -66,7 +66,7 @@ public interface FreelookRepo {
 	
 	int freelookAssignmentResolved(HttpSession s);
 
-	List<DiscrepancyModel> freelookAssignmentResolvedCaseList(HttpSession s);
+	List<FreelookModel> freelookAssignmentResolvedCaseList(HttpSession s);
 
  
 	/*
@@ -77,7 +77,11 @@ public interface FreelookRepo {
 //	---------------------------------- export list--------------------------
 	List<FreelookModel> bulkAssClosurefile(String startdate,String enddate);
 
-	List<FreelookModel> bulkAssCreationfile(String startdate,String enddate);
+	List<FreelookModel> bulkAssCreationfile(String startdate, String enddate);
+
+	
+	//List<FreelookModel> BulkAssignmentCreation_Export(String startdate, String enddate);
+
 
 	int freelookWebEftCount(HttpSession s);
 
@@ -86,5 +90,9 @@ public interface FreelookRepo {
 	List<FreelookModel> freelookOneRupeeList(HttpSession s);
 
 	int freelookOneRupeeCount(HttpSession s);
+
+	List<FreelookModel> TppCaseClosureExport(String startdate, String enddate);
+
+
 
 }
