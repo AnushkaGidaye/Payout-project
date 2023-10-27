@@ -1878,6 +1878,20 @@ public class ChequeReprocessingModel {
 				+ paytRefno + ", clarification=" + clarification + ", noc=" + noc + ", lanno=" + lanno + ", nocDate="
 				+ nocDate + ", mergeIfsc=" + mergeIfsc + "]";
 	}
+	
+	
+	
+	
+
+	public ChequeReprocessingModel( String policyNo,String callId) {
+		super(); //screen capture data file
+		this.policyNo = policyNo;
+		this.callId = callId;
+		
+	}
+
+
+
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,

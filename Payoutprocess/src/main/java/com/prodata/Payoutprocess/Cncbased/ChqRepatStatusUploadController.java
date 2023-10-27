@@ -16,12 +16,14 @@ import org.springframework.web.multipart.MultipartFile;
 import com.prodata.Payoutprocess.Service.BoUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
+
 @Service
-public class SCWFConfirmationUpload  implements UploadProcessor{
+public class ChqRepatStatusUploadController  implements UploadProcessor{
 
 
-	@Autowired
-	BoUploadService Bouploadservice;
+@Autowired
+BoUploadService Bouploadservice;
+
 	
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -44,23 +46,22 @@ public class SCWFConfirmationUpload  implements UploadProcessor{
 //				if (row.getCell(0) == null)
 //					break;
 
-				String callId = row.getCell(0) == null ? ""  : row.getCell(0).getStringCellValue();
-				String policyNo = row.getCell(1) == null ? ""  : row.getCell(1).getStringCellValue();
-				String tranNo = row.getCell(2) == null ? ""  : row.getCell(2).getStringCellValue();
-				String remark= row.getCell(3) == null ? ""  : row.getCell(3).getStringCellValue();
+				String policyNo = row.getCell(0) == null ? ""  : row.getCell(0).getStringCellValue();
+				String remark = row.getCell(1) == null ? ""  : row.getCell(1).getStringCellValue();
+				String reason = row.getCell(2) == null ? ""  : row.getCell(2).getStringCellValue();
 
-				Bouploadservice.insertSCWFConfirmation(callId, policyNo, tranNo, remark, paramList);
+				Bouploadservice.insertRepatStatus(policyNo, remark, reason, paramList);
 			
 			
 			}
 
-			Bouploadservice.insertSCWFConfirmation(paramList, s);
+			Bouploadservice.insertRepatStatus(paramList, s);
 
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
-		return "SCWFConfirmationsucess";
+		return "RepatSucess";
 	}
 
 }

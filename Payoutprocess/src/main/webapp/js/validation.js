@@ -29,6 +29,34 @@ $("#mifscCode").blur(
 
 
 
+$("#nROAmount").hide();
+ var $input1 = $("#susAmount");
+  var $input2 = $("#nREAmount");
+  var $resultField = $("#nROAmount");
+
+  // Attach an event handler to the input fields
+  $input1.on("input", calculateResult);
+  $input2.on("input", calculateResult);
+
+  // Function to calculate and update the result
+  function calculateResult() {
+    var value1 = parseFloat($input1.val()) || 0; // Parse the value of id1
+    var value2 = parseFloat($input2.val()) || 0; // Parse the value of id2
+    var result = value1 - value2; // Calculate the result
+
+    // Update the value of id3
+    $("#nROAmount").show();
+    $resultField.val(result);
+    
+  }
+
+
+
+
+
+
+
+
 
 	$("#holdbtn").hide();
 	$("#cncbtn").hide();

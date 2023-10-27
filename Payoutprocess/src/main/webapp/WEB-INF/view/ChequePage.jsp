@@ -80,6 +80,9 @@
 			<li><a href="../Cheque/chequeMWPAPull"> <span class="icon">&#128203;</span> <span class="title"
 					id="lef">MWPA Checking</span>
 			</a></li>
+				<li><a href="../Cheque/repatPull"> <span class="icon">&#128203;</span> <span class="title"
+					id="lef">Repat Pullout</span>
+			</a></li>
 
 		</ul>
 	</div>
