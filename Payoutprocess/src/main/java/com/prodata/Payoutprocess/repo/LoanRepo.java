@@ -4,8 +4,6 @@ import java.util.List;
 
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
-
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 
 @Service
@@ -14,14 +12,38 @@ public interface LoanRepo {
 	public String insertLoansparrcAssignment(String query, List<MapSqlParameterSource> params);
 
 	public String insertLoanContractBo(String query, List<MapSqlParameterSource> params);
+	
+	public String insertLoanOneRs(String query, List<MapSqlParameterSource> params);
+	
+	public String insertLoanAmount(String query, List<MapSqlParameterSource> params);
+
+
 
 	List<String> LoanfetchFileName();
+	
+	List<String> LoanfetchDownloadFileName();
 	
 	List<String> fetchdiscripancytag();
 	
 	String updateOneRupee(LoanReprocessingModel loande);
 	
 	String saveDis(LoanReprocessingModel loande);
+	
+	List<LoanReprocessingModel> assignmentClosure(String startdate, String enddate);
+	
+	List<LoanReprocessingModel> LoanMisFinal(String startdate, String enddate);
+	
+//	List<LoanReprocessingModel> namecheckingsamplingstatus(String startdate, String enddate);
+	
+	List<LoanReprocessingModel> payMandateAttPayment(String startdate, String enddate);
+	
+	List<LoanReprocessingModel> PaymentAuthorizationSE06(String startdate, String enddate);
+	
+	List<LoanReprocessingModel> Re1UploadSampleFile(String startdate, String enddate);
+	
+	List<LoanReprocessingModel> SpcAssignment(String startdate, String enddate);
+
+
 
 
 	

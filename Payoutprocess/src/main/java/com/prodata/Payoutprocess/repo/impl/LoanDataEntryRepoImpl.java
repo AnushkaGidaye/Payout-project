@@ -12,8 +12,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.LoanService;
-import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
 import com.prodata.Payoutprocess.model.LoanReprocessingModel;
@@ -73,7 +71,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 	@Override
 	public int LoanCount(HttpSession s) {
 
-		int count = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[LoanMasterFile]",Integer.class);
+		int count = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null",Integer.class);
 		return count;
 	}
 	
@@ -81,7 +79,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 	public List<Loan> loanCaseList(HttpSession s) { // list ahe jo destop la data entry la show hote
 
 		List<Loan> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[LoanMasterFile]",
+				"		select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null ",
 				new loanCaseRowMapper());
 		return l;
 	}
@@ -182,20 +180,80 @@ public class LoanDataEntryRepoImpl implements LoanService {
 		
 		return i;
 	}
+
+	@Override
+	public int LoanDiscrpancyPullcount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				"select COUNT(*) from [payout].[dbo].[LoanMasterFile] where Remarks='Discrepancy'",
+				Integer.class);
+		return count;
+	}
+
+	@Override
+	public List<Loan> LoanDiscrpancyCases(HttpSession s) { // this is list which show in discrpancy pull
+
+		List<Loan> p = jdbctemplate.query(
+				"select ROW_NUMBER() over (order by [policyno] ) as srno, policyno,callid from [payout].[dbo].[LoanMasterFile] where Remarks='Discrepancy'",
+				new DiscrepancyPullCaseRowMapper());
+		return p;
+	}
 	
-//	@Override
-//	public String updateOneRupee(LoanReprocessingModel loande) {
-//
-//		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set DataEntryFlag='Y',[customer fullname]=?,AccountNo=?,IFSCCode=?,BankName=?,paymentMode=?,NMCode=?,Vaccount=?,DERemark=?,BranchName=?,NreNroIndication=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=? ,Mode=? ,Noc=?,LanNo=?,NocDate=? where policyno=?";
-//		jdbctemplate.update(sql, loande.getCustFullName(), loande.getAccountNo(), loande.getIfscCode(),
-//				loande.getBankName(), loande.getPaymentMode(), loande.getnMCode(), loande.getVaccount(),
-//				loande.getRemarks(), loande.getBranchname(), loande.getNreNroIndication(),
-//				loande.getDiscrepancyRaised(), loande.getRemarks(), loande.getRemarksBy(),
-//				loande.getRemarkDate(), loande.getChequeCopy(), loande.getPassbook(), loande.getBankStatement(),
-//				loande.getMode(),loande.getNoc(),loande.getLanno(),loande.getNocDate(), loande.getPolicyNo());
-//		return sql;
-//	}
+	private static class DiscrepancyPullCaseRowMapper implements RowMapper<Loan> {
+
+		@Override
+		public Loan mapRow(ResultSet rs, int rowNum) throws SQLException {
+			Loan Loan = new Loan();
+			Loan.setSrno(rs.getString("srno"));
+			Loan.setPolicyno(rs.getString("policyno"));
+			Loan.setCallid(rs.getString("callid"));
+			return Loan;
+		}
+
+	}
+
+	@Override
+	public List<LoanReprocessingModel> fetchLoanDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
+
+		List<LoanReprocessingModel> p = jdbctemplate.query(
+				"select policyno,callid,callsource,location1,days,accountNo,ifsc,NmCode,clientNumber,[customer fullname],[assign name],indicator,discrepancyRemark,* from [payout].[dbo].[LoanMasterFile] where policyno = ? and callid = ? and Remarks='Discrepancy'",
+				new Discrpancy(), policyNo, callId);
+		return p;
+	}
 	
+	private static class Discrpancy implements RowMapper<LoanReprocessingModel> {
+
+		@Override
+		public LoanReprocessingModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			LoanReprocessingModel loan = new LoanReprocessingModel();
+			loan.setPolicyno(rs.getString("policyNo"));
+			loan.setCallid(rs.getString("callId"));
+			loan.setCallsource(rs.getString("callSource"));
+			loan.setLocation1(rs.getString("location1"));
+			loan.setDays(rs.getString("days"));
+			loan.setAccountNo(rs.getString("accountNo"));
+			loan.setIfsc(rs.getString("ifsc"));
+			loan.setnMCode(rs.getString("nMCode"));
+			loan.setClientNumber(rs.getString("clientNumber"));
+			loan.setCustomerfullname(rs.getString("customer fullname"));
+			loan.setAssignname(rs.getString("assign name"));
+			loan.setIndicator(rs.getString("indicator"));
+			loan.setDiscrepancyRemark(rs.getString("discrepancyRemark"));
+			return loan;
+		}
+
+	}
+
+	@Override
+	public String saveDiscrpencyPage(LoanReprocessingModel Discrp) {
+
+		String sql = "update [payout].[dbo].[]  set OneRupeeFlag='Y',AccountNo=?,IFSCCode=?,NMCode=?,Mode=?,clientNumber=? ,Remarks=?,discrpancyRemarkby=? where policyno=?";
+		jdbctemplate.update(sql,  Discrp.getAccountNo(), Discrp.getIfsc(), Discrp.getnMCode(),Discrp.getModeofpayment(),Discrp.getClientNumber(),
+				Discrp.getRemarks(), Discrp.getDiscrepancyRemark(),
+				Discrp.getPolicyno());
+		return sql;
+	
+	}
+
 	
 
 	}
