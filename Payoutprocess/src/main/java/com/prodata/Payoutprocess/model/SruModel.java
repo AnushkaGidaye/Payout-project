@@ -15,7 +15,7 @@ public class SruModel {
 			needToBeCheck, stopPayment, unclaim, paymentCreationPool, splitProductCode, splitPaymentReason,
 			splitPaymentType, splitRemarks, splitBankProof, Splitdiscripancytag, Splitadddiscr, Splitlocation,
 			Splitgroupname, Splitassignee, Splitsubgroup, otherRemarks, SplitTransactionNo, splitPrnNO,
-			SplitotherRemarks;
+			SplitotherRemarks,chqueType;
 
 	public SruModel() {
 
@@ -39,7 +39,7 @@ public class SruModel {
 			String splitBranchName, String splitPolicyNO, String splitCallId, String splitPayment, String dePool,
 			String reOnePool, String discrepancyPool, String okToProcess, String partialOK, String needToBeCheck,
 			String stopPayment, String unclaim, String paymentCreationPool, String splitProductCode,
-			String splitPaymentReason, String splitPaymentType, String splitRemarks, String splitBankProof) {
+			String splitPaymentReason, String splitPaymentType, String splitRemarks, String splitBankProof,String chqueType) {
 		super();
 		this.policyno = policyno;
 		this.callid = callid;
@@ -138,6 +138,7 @@ public class SruModel {
 		this.splitPaymentType = splitPaymentType;
 		this.splitRemarks = splitRemarks;
 		this.splitBankProof = splitBankProof;
+		this.chqueType = chqueType;
 	}
 
 	public String getSplitTransactionNo() {
@@ -995,6 +996,15 @@ public class SruModel {
 	public void setPaymentCreationPool(String paymentCreationPool) {
 		this.paymentCreationPool = paymentCreationPool;
 	}
+	
+
+	public String getChqueType() {
+		return chqueType;
+	}
+
+	public void setChqueType(String chqueType) {
+		this.chqueType = chqueType;
+	}
 
 	@Override
 	public String toString() {
@@ -1033,7 +1043,9 @@ public class SruModel {
 				+ ", Splitadddiscr=" + Splitadddiscr + ", Splitlocation=" + Splitlocation + ", Splitgroupname="
 				+ Splitgroupname + ", Splitassignee=" + Splitassignee + ", Splitsubgroup=" + Splitsubgroup
 				+ ", otherRemarks=" + otherRemarks + ", SplitTransactionNo=" + SplitTransactionNo + ", splitPrnNO="
-				+ splitPrnNO + ", SplitotherRemarks=" + SplitotherRemarks + "]";
+				+ splitPrnNO + ", SplitotherRemarks=" + SplitotherRemarks + ", chqueType=" + chqueType + "]";
 	}
+
+
 
 }

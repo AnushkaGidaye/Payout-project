@@ -41,4 +41,9 @@ public class ValidationServiceImpl implements ValidationService {
 		return validationrepo.SplitBranchLocation(location);
 	}
 
+	@Override
+	public Cheque getchequeType(String chequeType) {
+		return validationrepo.getChequeType(chequeType);
+	}
+
 }

@@ -59,6 +59,13 @@ public class ValidationRepoImpl implements ValidationRepo {
 
 		}
 	}
+	
+	@Override
+	public Cheque getChequeType(String chequeType) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 
 	private static class ifscRowMapper implements RowMapper<Cheque> {
 		@Override
@@ -151,4 +158,5 @@ public class ValidationRepoImpl implements ValidationRepo {
 		}
 	}
 
+	
 }

@@ -74,9 +74,18 @@ public class LoanUplPayoutController {
 
 			fileProcessor = context.getBean(LoanContractBoUpl.class);
 
-		} else if ("Spaarc Assignment Report-Daily".equalsIgnoreCase(dropdownfiles.trim())) {	
-		
+		} else if ("Spaarc Assignment Report-Daily".equalsIgnoreCase(dropdownfiles.trim())) {
+
 			fileProcessor = context.getBean(LoanSpaarcAssignmentUpl.class);
+			
+		} else if ("NAME CHKEICNG Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(LoanNameCheckingSamplingStatus.class);
+			
+		}else if ("Loan Amount".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(LoanAmount.class);
+			
 		}
 
 
@@ -97,6 +106,14 @@ public class LoanUplPayoutController {
 		} else if (response.equals("LoanSparrcsucess")) {
 
 			model.addAttribute("validationMessage", "Spaarc Assignment Report-Daily File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("LoanNameChecking")) {
+
+			model.addAttribute("validationMessage", "NAME CHKEICNG Sampling Status File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("LoanAmount")) {
+
+			model.addAttribute("validationMessage", "Loan Amount File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("column")) {
 
