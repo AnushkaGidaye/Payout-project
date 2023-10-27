@@ -76,6 +76,7 @@ public class ChequeController {
 		return "ChequePage";
 	}
 
+	
 	@GetMapping("/exportfile")
 	public String exportfile(Model m) {
 		List<String> downloadfile = chequeUploadRepo.exportFetchFile();
@@ -203,6 +204,22 @@ public class ChequeController {
 	}
 	
 	
+	@GetMapping("/repatPull")
+	public String repatPull(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.RepatPullcount(s);
+		List<Cheque> list = checkReprocessingService.chequeRepatPullCases(s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		
+		return "ChequeRepat";
+
+	}
+	
 	
 	
 	
@@ -258,6 +275,27 @@ public class ChequeController {
 		return "ChequeDEPage";
 	}
 
+	
+	@GetMapping("/repatDE")
+	public String repatDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeDataEntryModel> repatlist = checkReprocessingService.fetchChequeRepatDEPolicy(policyNo, s,callID);
+		List<String> displaydata = chequeservice.fetchdiscripancytag();
+
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("repatlist", repatlist);
+		m.addAttribute("displaydata", displaydata);
+		
+		return "ChequeRepatDE";
+
+	}
+	
+	
 	@GetMapping("/reconsileDE")
 	public String reconsileDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
@@ -277,6 +315,7 @@ public class ChequeController {
 
 	}
 	
+
 	
 	
 	@GetMapping("/oneRsDE")

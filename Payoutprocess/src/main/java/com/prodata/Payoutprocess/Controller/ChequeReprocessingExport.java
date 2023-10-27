@@ -109,6 +109,9 @@ public class ChequeReprocessingExport {
 			}else if ("Recon Team".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(ReconTeamChequeExport.class);   //done 
+			}else if ("Screen Capture File".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(UnclaimStaleScwfScreenCaptureConExport.class);   //done 
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);
