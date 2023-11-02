@@ -25,7 +25,13 @@ public class ChequeReprocessingModel {
 			noteLine03, noteLine04, noteLine05, zisolName, descr, tdstot, gross, agclntNum, zmastrcd,
 			
 			 mWPARemarkBy,mWPARemarkDate,prnRemarksBy,prnRemarksDate,reconsiledRemarkBy,reconsiledRemarkDate,discrpancyRemarkby,
-			 discrpancyRemarkDate,recordId,paytRefno,clarification,noc,lanno,nocDate,mergeIfsc;
+			 discrpancyRemarkDate,recordId,paytRefno,clarification,noc,lanno,nocDate,mergeIfsc,
+			    
+			 repatSusAmount,repatNREAmount,repatNROAmount,vPolicyNo,
+	
+	nroDeVpolicy,dENroNreNroIndication,dENropaymentMode,dENroAccountNo,dENroVaccount,dENroIFSCCode,deNroCustomerName,
+	dENroMergeIfsc,dENroBankName,dENroNMCode,dENroBranchName,dENroDiscrepancyRaised,dENroChequeCopy,dENroPassbook,
+	dENroBankStatement,dENroDiscrepancyTag,deNroRemarks,dENroNOc,dENroLanNO,dENroNocDate;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -118,6 +124,342 @@ public class ChequeReprocessingModel {
 	
 	
 	
+	public String getdENroNOc() {
+		return dENroNOc;
+	}
+
+
+
+
+	public void setdENroNOc(String dENroNOc) {
+		this.dENroNOc = dENroNOc;
+	}
+
+
+
+
+	public String getdENroLanNO() {
+		return dENroLanNO;
+	}
+
+
+
+
+	public void setdENroLanNO(String dENroLanNO) {
+		this.dENroLanNO = dENroLanNO;
+	}
+
+
+
+
+	public String getdENroNocDate() {
+		return dENroNocDate;
+	}
+
+
+
+
+	public void setdENroNocDate(String dENroNocDate) {
+		this.dENroNocDate = dENroNocDate;
+	}
+
+
+
+
+	public String getNroDeVpolicy() {
+		return nroDeVpolicy;
+	}
+
+
+
+
+	public void setNroDeVpolicy(String nroDeVpolicy) {
+		this.nroDeVpolicy = nroDeVpolicy;
+	}
+
+
+
+
+	public String getdENroNreNroIndication() {
+		return dENroNreNroIndication;
+	}
+
+
+
+
+	public void setdENroNreNroIndication(String dENroNreNroIndication) {
+		this.dENroNreNroIndication = dENroNreNroIndication;
+	}
+
+
+
+
+	public String getdENropaymentMode() {
+		return dENropaymentMode;
+	}
+
+
+
+
+	public void setdENropaymentMode(String dENropaymentMode) {
+		this.dENropaymentMode = dENropaymentMode;
+	}
+
+
+
+
+	public String getdENroAccountNo() {
+		return dENroAccountNo;
+	}
+
+
+
+
+	public void setdENroAccountNo(String dENroAccountNo) {
+		this.dENroAccountNo = dENroAccountNo;
+	}
+
+
+
+
+	public String getdENroVaccount() {
+		return dENroVaccount;
+	}
+
+
+
+
+	public void setdENroVaccount(String dENroVaccount) {
+		this.dENroVaccount = dENroVaccount;
+	}
+
+
+
+
+	public String getdENroIFSCCode() {
+		return dENroIFSCCode;
+	}
+
+
+
+
+	public void setdENroIFSCCode(String dENroIFSCCode) {
+		this.dENroIFSCCode = dENroIFSCCode;
+	}
+
+
+
+
+	public String getDeNroCustomerName() {
+		return deNroCustomerName;
+	}
+
+
+
+
+	public void setDeNroCustomerName(String deNroCustomerName) {
+		this.deNroCustomerName = deNroCustomerName;
+	}
+
+
+
+
+	public String getdENroMergeIfsc() {
+		return dENroMergeIfsc;
+	}
+
+
+
+
+	public void setdENroMergeIfsc(String dENroMergeIfsc) {
+		this.dENroMergeIfsc = dENroMergeIfsc;
+	}
+
+
+
+
+	public String getdENroBankName() {
+		return dENroBankName;
+	}
+
+
+
+
+	public void setdENroBankName(String dENroBankName) {
+		this.dENroBankName = dENroBankName;
+	}
+
+
+
+
+	public String getdENroNMCode() {
+		return dENroNMCode;
+	}
+
+
+
+
+	public void setdENroNMCode(String dENroNMCode) {
+		this.dENroNMCode = dENroNMCode;
+	}
+
+
+
+
+	public String getdENroBranchName() {
+		return dENroBranchName;
+	}
+
+
+
+
+	public void setdENroBranchName(String dENroBranchName) {
+		this.dENroBranchName = dENroBranchName;
+	}
+
+
+
+
+	public String getdENroDiscrepancyRaised() {
+		return dENroDiscrepancyRaised;
+	}
+
+
+
+
+	public void setdENroDiscrepancyRaised(String dENroDiscrepancyRaised) {
+		this.dENroDiscrepancyRaised = dENroDiscrepancyRaised;
+	}
+
+
+
+
+	public String getdENroChequeCopy() {
+		return dENroChequeCopy;
+	}
+
+
+
+
+	public void setdENroChequeCopy(String dENroChequeCopy) {
+		this.dENroChequeCopy = dENroChequeCopy;
+	}
+
+
+
+
+	public String getdENroPassbook() {
+		return dENroPassbook;
+	}
+
+
+
+
+	public void setdENroPassbook(String dENroPassbook) {
+		this.dENroPassbook = dENroPassbook;
+	}
+
+
+
+
+	public String getdENroBankStatement() {
+		return dENroBankStatement;
+	}
+
+
+
+
+	public void setdENroBankStatement(String dENroBankStatement) {
+		this.dENroBankStatement = dENroBankStatement;
+	}
+
+
+
+
+	public String getdENroDiscrepancyTag() {
+		return dENroDiscrepancyTag;
+	}
+
+
+
+
+	public void setdENroDiscrepancyTag(String dENroDiscrepancyTag) {
+		this.dENroDiscrepancyTag = dENroDiscrepancyTag;
+	}
+
+
+
+
+	public String getDeNroRemarks() {
+		return deNroRemarks;
+	}
+
+
+
+
+	public void setDeNroRemarks(String deNroRemarks) {
+		this.deNroRemarks = deNroRemarks;
+	}
+
+
+
+
+	public String getRepatSusAmount() {
+		return repatSusAmount;
+	}
+
+
+
+
+	public void setRepatSusAmount(String repatSusAmount) {
+		this.repatSusAmount = repatSusAmount;
+	}
+
+
+
+
+	public String getRepatNREAmount() {
+		return repatNREAmount;
+	}
+
+
+
+
+	public void setRepatNREAmount(String repatNREAmount) {
+		this.repatNREAmount = repatNREAmount;
+	}
+
+
+
+
+	public String getRepatNROAmount() {
+		return repatNROAmount;
+	}
+
+
+
+
+	public void setRepatNROAmount(String repatNROAmount) {
+		this.repatNROAmount = repatNROAmount;
+	}
+
+
+
+
+	public String getvPolicyNo() {
+		return vPolicyNo;
+	}
+
+
+
+
+	public void setvPolicyNo(String vPolicyNo) {
+		this.vPolicyNo = vPolicyNo;
+	}
+
+
+
+
 	public String getNoc() {
 		return noc;
 	}
@@ -1876,7 +2218,16 @@ public class ChequeReprocessingModel {
 				+ ", reconsiledRemarkDate=" + reconsiledRemarkDate + ", discrpancyRemarkby=" + discrpancyRemarkby
 				+ ", discrpancyRemarkDate=" + discrpancyRemarkDate + ", recordId=" + recordId + ", paytRefno="
 				+ paytRefno + ", clarification=" + clarification + ", noc=" + noc + ", lanno=" + lanno + ", nocDate="
-				+ nocDate + ", mergeIfsc=" + mergeIfsc + "]";
+				+ nocDate + ", mergeIfsc=" + mergeIfsc + ", repatSusAmount=" + repatSusAmount + ", repatNREAmount="
+				+ repatNREAmount + ", repatNROAmount=" + repatNROAmount + ", vPolicyNo=" + vPolicyNo + ", nroDeVpolicy="
+				+ nroDeVpolicy + ", dENroNreNroIndication=" + dENroNreNroIndication + ", dENropaymentMode="
+				+ dENropaymentMode + ", dENroAccountNo=" + dENroAccountNo + ", dENroVaccount=" + dENroVaccount
+				+ ", dENroIFSCCode=" + dENroIFSCCode + ", deNroCustomerName=" + deNroCustomerName + ", dENroMergeIfsc="
+				+ dENroMergeIfsc + ", dENroBankName=" + dENroBankName + ", dENroNMCode=" + dENroNMCode
+				+ ", dENroBranchName=" + dENroBranchName + ", dENroDiscrepancyRaised=" + dENroDiscrepancyRaised
+				+ ", dENroChequeCopy=" + dENroChequeCopy + ", dENroPassbook=" + dENroPassbook + ", dENroBankStatement="
+				+ dENroBankStatement + ", dENroDiscrepancyTag=" + dENroDiscrepancyTag + ", deNroRemarks=" + deNroRemarks
+				+ ", dENroNOc=" + dENroNOc + ", dENroLanNO=" + dENroLanNO + ", dENroNocDate=" + dENroNocDate + "]";
 	}
 	
 	
@@ -2185,6 +2536,15 @@ public class ChequeReprocessingModel {
 
 
 
+	
+
+
+
+
+
+	
+
+
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
 			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
@@ -2220,7 +2580,13 @@ public class ChequeReprocessingModel {
 			String agclntNum, String zmastrcd, String mWPARemarkBy, String mWPARemarkDate, String prnRemarksBy,
 			String prnRemarksDate, String reconsiledRemarkBy, String reconsiledRemarkDate, String discrpancyRemarkby,
 			String discrpancyRemarkDate, String recordId, String paytRefno, String clarification, String noc,
-			String lanno, String nocDate, String mergeIfsc) {  // all value constructor 
+			String lanno, String nocDate, String mergeIfsc, String repatSusAmount, String repatNREAmount,
+			String repatNROAmount, String vPolicyNo, String nroDeVpolicy, String dENroNreNroIndication,
+			String dENropaymentMode, String dENroAccountNo, String dENroVaccount, String dENroIFSCCode,
+			String deNroCustomerName, String dENroMergeIfsc, String dENroBankName, String dENroNMCode,
+			String dENroBranchName, String dENroDiscrepancyRaised, String dENroChequeCopy, String dENroPassbook,
+			String dENroBankStatement, String dENroDiscrepancyTag, String deNroRemarks, String dENroNOc,
+			String dENroLanNO, String dENroNocDate) {  // all value constructor
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -2423,6 +2789,30 @@ public class ChequeReprocessingModel {
 		this.lanno = lanno;
 		this.nocDate = nocDate;
 		this.mergeIfsc = mergeIfsc;
+		this.repatSusAmount = repatSusAmount;
+		this.repatNREAmount = repatNREAmount;
+		this.repatNROAmount = repatNROAmount;
+		this.vPolicyNo = vPolicyNo;
+		this.nroDeVpolicy = nroDeVpolicy;
+		this.dENroNreNroIndication = dENroNreNroIndication;
+		this.dENropaymentMode = dENropaymentMode;
+		this.dENroAccountNo = dENroAccountNo;
+		this.dENroVaccount = dENroVaccount;
+		this.dENroIFSCCode = dENroIFSCCode;
+		this.deNroCustomerName = deNroCustomerName;
+		this.dENroMergeIfsc = dENroMergeIfsc;
+		this.dENroBankName = dENroBankName;
+		this.dENroNMCode = dENroNMCode;
+		this.dENroBranchName = dENroBranchName;
+		this.dENroDiscrepancyRaised = dENroDiscrepancyRaised;
+		this.dENroChequeCopy = dENroChequeCopy;
+		this.dENroPassbook = dENroPassbook;
+		this.dENroBankStatement = dENroBankStatement;
+		this.dENroDiscrepancyTag = dENroDiscrepancyTag;
+		this.deNroRemarks = deNroRemarks;
+		this.dENroNOc = dENroNOc;
+		this.dENroLanNO = dENroLanNO;
+		this.dENroNocDate = dENroNocDate;
 	}
 
 

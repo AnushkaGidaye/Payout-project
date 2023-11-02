@@ -43,9 +43,11 @@
 <spring:url value="../js/cheque.js" var="chequejs" />
 <script src="${ chequejs }"></script>
 
-<spring:url value="../js/DE.js" var="dejs" />
-<script src="${ dejs }"></script>
+<%-- <spring:url value="../js/DE.js" var="dejs" /> --%>
+<%-- <script src="${ dejs }"></script> --%>
  
+<spring:url value="../js/RepatDE.js" var="repatedejs" />
+<script src="${ repatedejs }"></script>
 
 <link rel="stylesheet" href="../css/DE.css">
 
@@ -115,8 +117,7 @@
 															<td>Call Id :</td>
 															<td><input type="text" name="callId" readonly
 																tabindex=-1 value="${policylist.getCallid() }"
-																onCopy="return false" onDrag="return false"
-																onDrop="return false" onPaste="return false"></td>
+										onDrop="return false" onPaste="return false"></td>
 														</tr>
 
 
@@ -712,7 +713,7 @@
 																<input type="checkbox" name="DiscrepancyTag"
 																	value="${ displaydata }" id="othersreason"> <span
 																	id="others">OTHER</span> <input type="text"
-																	name="otherdis" id="adddiscr" autocomplete="off">
+																	name="discrepancyTag" id="adddiscr" autocomplete="off">
 
 															</div>
 														</td>

@@ -57,8 +57,17 @@ public interface ChequeRepo {
 
 
 	String updateOneRupee(ChequeReprocessingModel chequede);
+	
+	String updateRepatAddDtailOneRupee(ChequeReprocessingModel chequeaddDetail);
 
+	
+	String updateRepatOneRuee(ChequeReprocessingModel chequede);
+	
 	String saveDis(ChequeReprocessingModel cheque);
+	
+	String saveRepat(ChequeReprocessingModel cheque);
+
+	String saveRepatNRo(ChequeReprocessingModel cheque);
 
 	int chequeCount(HttpSession s);
 
@@ -128,6 +137,8 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> stopPayment01072023JCRfile(String startdate, String enddate);
+
+	boolean exportUserCount(String fileName);
 
 //	Cheque getifsccode(String ifscCode);
 
