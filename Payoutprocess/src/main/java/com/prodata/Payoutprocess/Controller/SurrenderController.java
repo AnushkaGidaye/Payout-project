@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.SurrenderService;
+import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
+import com.prodata.Payoutprocess.model.SurrenderDiscModel;
 import com.prodata.Payoutprocess.model.SurrenderModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.SurrenderRepo;
@@ -70,7 +72,7 @@ public class SurrenderController {
 	@GetMapping("/excuteQuery")
 	public String excuteQuery() {
 		surrenderRepo.exeQuery();
-		return "ChequePage";
+		return "Surrender";
 	}
 
 	@GetMapping("/SurrenderCases") // count
@@ -135,7 +137,7 @@ public class SurrenderController {
 	}
 
 	@PostMapping("/save")
-	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute SurrenderModel surrender,
+	public String save(@ModelAttribute SurrenderDiscModel discrepancy, @ModelAttribute SurrenderModel surrender,
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 
@@ -158,7 +160,7 @@ public class SurrenderController {
 	}
 
 	@PostMapping("/saveandnext")	
-	public String savenext(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute SurrenderModel surrender,
+	public String savenext(@ModelAttribute SurrenderDiscModel discrepancy, @ModelAttribute SurrenderModel surrender,
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 		List<SurrenderModel> list = surrenderService.surrenderCaseList(s);
@@ -213,6 +215,21 @@ public class SurrenderController {
 
 		return "SurrenderDiscrplist";
 
+	}
+	
+	@PostMapping("/searchCase")
+	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "ToDoListSurrender";
 	}
 
 	

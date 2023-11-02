@@ -49,6 +49,57 @@
 			</script>
 
 			<br>
+			
+		<div class="nidiv1">
+			<div class="panel-heading" id="refont" align="center"
+				style="margin-top: -2rem !important;">
+				<b>:: Reassign Task ::</b>
+			</div>
+			<br>
+			<form action="#" method="post">
+				<div class="row task">
+					<div class="col-sm-4 col-md-4">
+						<div align="center">
+							<label style="margin-left: 100px"><b>Employee:</b></label> <select
+								name="dropdownuser" id="dropdownuser">
+								<option>--select--</option>
+								<c:forEach var="loginuser" items="${loginuser }">
+									<option value="${loginuser.getEmpid() }">${loginuser.getEmpid() }</option>
+								</c:forEach>
+							</select> <br> <br> <label style="margin-left: 100px"></label> <input
+								type="text" name="noofcases"
+								placeholder="Enter Number to allocate">
+						</div>
+					</div>
+					<div class="col-sm-4 col-md-4">
+						<div align="center">
+							<label><b>New Assignee:</b></label> <select name="newuser"
+								id="newuser">
+								<option>--select--</option>
+								<c:forEach var="userlist" items="${userlist }">
+									<option value="${userlist.getEmpid() }">${userlist.getEmpid() }</option>
+								</c:forEach>
+							</select> <br> <br>
+							<button type="submit" class="btn btn-outline-success"
+								id="allocate" name="allocate">Allocate</button>
+						</div>
+					</div>
+					<div class="col-sm-4 col-md-4">
+						<label><b>Policy No :</b></label> <input type="text"
+							name="policyno" id="policyno">
+						<button type="submit" formaction="../surrender/searchCase"
+							name="search">Search</button>
+						<br> <br>
+						<div align="center">
+							<button type="submit" formaction="../surrender/SurrenderCases"
+								name="back" style="margin-right: 45px;" formmethod="get">Back</button>
+							<button type="submit" formaction="../surrender/SurrenderCases"
+								name="reset" style="margin-right: 20px;" formmethod="get">Reset</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
 			<div class="nidiv1">
 				<div class="panel-group">
 					<div class="panel panel-primary">

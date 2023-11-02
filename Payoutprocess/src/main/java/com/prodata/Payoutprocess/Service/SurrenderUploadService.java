@@ -130,4 +130,43 @@ public interface SurrenderUploadService {
 
 	public String insertpayoutcontractbo(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertChequeOneRs(String payDate,String authDate ,String clntnum ,String reqnno ,String cheqno ,String payAmt 
+			,String reqnType ,String chdrnum ,String ttmprcno ,String salutl ,String lgivname ,String lsurname ,
+			String cltaddr01 ,String cltaddr02 ,String cltaddr03 ,String cltaddr04  ,String cltaddr05 ,String landmark ,
+			String cltpcode ,String rmblphone ,String stdhome01 ,String stdhome02 ,String homeph01 ,String homeph02 
+			,String description ,String cnttype ,String ctypeDes ,String agntnum ,String aggivname ,String agsurname ,
+			String agntad01 ,String agntad02 ,String agntad03 ,String agntad04 ,String agntad05 ,String lndmark ,String pcode ,
+			String grossPrem ,String pmiscchg ,String sduty ,String asgnind ,String cpdate ,String sinstamt ,String ptdate ,
+			String splindic ,String mbnkref ,String rstaflag ,String rinternet ,String emailoff ,String agstdhom01 ,String agstdhom02 
+			,String aghomeph01 ,String aghomeph02 ,String agemailoff ,String pymtsurc ,String adsc01 ,String adsc02 
+			,String adsc03 ,String adsc04 ,String adsc05 ,String adsc06 ,String adsc07 ,String adsc08 ,String adsc09 
+			,String adsc10 ,String forAttOf ,String netAmt ,String bankAccKey ,String ifsc ,String bankKey ,String bankDesc
+			,String branchDesc ,String bankAccDsc ,String remitType ,String recDate ,String authCode ,String collAmt 
+			,String statCode ,String cownNum ,String asgnNum ,String bnyClt ,String prmDetails ,String mlResInd 
+			,String chdrstcd_e ,String noteLine01 ,String noteLine02 ,String noteLine03 ,String noteLine04 ,String noteLine05 
+			,String zisolName ,String descr ,String tdstot ,String gross ,String discrepancyReason ,String samplerName 
+			,String discrepancyReason1 ,String fileName ,String vendorName ,String acNo ,String mailLot ,String ipruRemark 
+			,String status ,String output ,String shift ,String time ,String audit ,String auditReason ,String finalRemark 
+			,String crossRefPolicyNo ,String remark ,String reason ,String customerName ,String spoolName ,String accountNo 
+			,String ifscCode ,String rs1Name ,String oStatus ,String remarkOners ,String odate ,String tfAcNo 
+			,String tfIfscCode ,String trueFalse ,String finalRemarkOners,String originalNameRS1 ,String remark2,String checkerName, 
+            List<MapSqlParameterSource> paramList);
+
+
+	public String insertChequeOneRs(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertpayoutcontractCL(String callid, String calltype, String tracker, String callstatus,
+			String closedby, String closeddate, String recvdby, String subtype, String committat, String originaltat,
+			String closereason, String location1, String owner, String defect_reason, String callcategory,
+			String custid, String custtype, String applicationno, String policyno, String hni, String status,
+			String prucustid, String agenttype, String clienttype, String docpin, String callsourceref,
+			String closuretype, String areacode, String tatdate, String strfield2, String closedtime, String allotedid,
+			String recvdtime, String reopenedby, String reopeneddatetime, String reopenedclosedby,
+			String reopenedcloseddatetime, String sentdt, String recddt, List<MapSqlParameterSource> paramList);
+
+	public String insertpayoutcontractCL(List<MapSqlParameterSource> paramList, HttpSession s);
+
+
+
+
 }
