@@ -18,21 +18,21 @@ import com.prodata.Payoutprocess.repo.impl.LoanDataEntryRepoImpl;
 
 @Service
 public class LoanDataEntryServiceImpl implements LoanService {
-	
+
 	@Autowired
 	LoanDataEntryRepoImpl loanprocess;
-	
+
 	@Autowired
-	 LoanRepo loanrepo;
-	
+	LoanRepo loanrepo;
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
-	
+
 	@Override
 	public List<String> fetchdiscripancytag() {
 		return loanrepo.fetchdiscripancytag();
-		}
-	
+	}
+
 	@Override
 	public List<UserModel> userlist(UserModel user, HttpSession s) {
 		return loanprocess.userlist(user, s);
@@ -42,33 +42,49 @@ public class LoanDataEntryServiceImpl implements LoanService {
 	public List<UserModel> loginusername(UserModel user, HttpSession s) {
 		return loanprocess.loginusername(user, s);
 	}
-	
+
 	@Override
 	public int LoanCount(HttpSession s) {
 		return loanprocess.LoanCount(s);
 	}
-	
+
 	@Override
 	public List<Loan> loanCaseList(HttpSession s) {
 		return loanprocess.loanCaseList(s);
 	}
-	
+
 	@Override
 	public List<Loan> searchCase(HttpSession s, String policyno) {
 		return loanprocess.searchCase(s, policyno);
 	}
-	
+
 	@Override
 	public List<LoanDataEntryModel> fetchLoanPolicy(String policyNo, HttpSession s, String callId) {
 		return loanprocess.fetchLoanPolicy(policyNo, s, callId);
 	}
-	
+
 	@Override
 	public LoanDataEntryModel getifsccode(String ifscCode) {
 		return loanprocess.getifsccode(ifscCode);
 	}
 
-	
+	@Override
+	public int LoanDiscrpancyPullcount(HttpSession s) {
+		return loanprocess.LoanDiscrpancyPullcount(s);
+	}
 
-	
+	@Override
+	public List<Loan> LoanDiscrpancyCases(HttpSession s) {
+		return loanprocess.LoanDiscrpancyCases(s);
+	}
+
+	@Override
+	public List<LoanReprocessingModel> fetchLoanDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
+		return loanprocess.fetchLoanDiscrpancyDEPolicy(policyNo, s, callId);
+	}
+
+	@Override
+	public String saveDiscrpencyPage(LoanReprocessingModel Discrp) {
+		return loanprocess.saveDiscrpencyPage(Discrp);
+	}
 }

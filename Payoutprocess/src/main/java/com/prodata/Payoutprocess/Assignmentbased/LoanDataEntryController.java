@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.impl.LoanDataEntryServiceImpl;
+import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
@@ -29,27 +31,25 @@ import com.prodata.Payoutprocess.repo.impl.LoanUploadRepoImpl;
 @Controller
 @RequestMapping("/LoanDE")
 public class LoanDataEntryController {
-	
+
 	@Autowired
 	LoanDataEntryServiceImpl loanDataEntryCnc;
-	
+
 	@Autowired
 	LoanUploadRepoImpl loanuplod;
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
-	
+
 	@Autowired
 	LoanRepo loanrepo;
-	
 
 	@PostMapping("/backDE")
 	public String backDE() {
-		
+
 		return "redirect:/LoanDE/LoanCases";
 	}
-	
-	
+
 	@GetMapping("/loanPage")
 	public String chequePage(Model m) {
 
@@ -59,7 +59,14 @@ public class LoanDataEntryController {
 		return "LoanPage";
 
 	}
-	
+
+	@GetMapping("/exportfile")
+	public String exportfile(Model m) {
+		List<String> downloadfile = loanuplod.LoanfetchDownloadFileName();
+		m.addAttribute("downloadfile", downloadfile);
+		return "LoanPage";
+	}
+
 	@GetMapping("/LoanCases")
 	public String Cheque(Model m, HttpSession s, UserModel user) {
 
@@ -76,7 +83,7 @@ public class LoanDataEntryController {
 		return "TodoListLoan";
 
 	}
-	
+
 	@PostMapping("/searchCase")
 	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
 
@@ -91,7 +98,7 @@ public class LoanDataEntryController {
 
 		return "TodoListLoan";
 	}
-	
+
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
 	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
@@ -111,7 +118,46 @@ public class LoanDataEntryController {
 
 		return "LoanDEPage";
 	}
+
+	@GetMapping("/LoanDiscrp")
+	public String ChequeDiscrp(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist = loanDataEntryCnc.userlist(user, s);
+		List<UserModel> loginuser = loanDataEntryCnc.loginusername(user, s);
+		int count = loanDataEntryCnc.LoanDiscrpancyPullcount(s);
+		List<Loan> list = loanDataEntryCnc.LoanDiscrpancyCases(s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+
+		return "LoanDiscrepancyPage";
+
+	}
+
+	@GetMapping("/discrpancyDE")
+	public String discrpancyDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
+			Model m, HttpSession s) {
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<LoanReprocessingModel> discrplist = loanDataEntryCnc.fetchLoanDiscrpancyDEPolicy(policyNo, s, callID);
+
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("discrplist", discrplist);
+		return "LoanDisDE";
+
+	}
 	
+	@PostMapping("/saveDiscrpPull")
+	public String saveDiscrpPull(@RequestParam("policyNo") String policyNo,
+			@ModelAttribute LoanReprocessingModel Discrp, Model m, RedirectAttributes attribute) {
+		String updateDiscrpPage = loanDataEntryCnc.saveDiscrpencyPage(Discrp);
+
+		return "redirect:/Cheque/ChequeDiscrp";
+
+	}
+
 	@GetMapping("/getIfscDetails")
 	@ResponseBody
 	public LoanDataEntryModel getIfscDetails(LoanDataEntryModel cnc, @RequestParam("ifscCode") String ifscCode) {
@@ -119,10 +165,10 @@ public class LoanDataEntryController {
 		LoanDataEntryModel ifscdetails;
 		try {
 			ifscdetails = loanDataEntryCnc.getifsccode(ifscCode);
-			
-			System.out.println("Ifsc ===="+ ifscCode);
 
-			return  ifscdetails;
+			System.out.println("Ifsc ====" + ifscCode);
+
+			return ifscdetails;
 
 		} catch (EmptyResultDataAccessException e) {
 
@@ -131,23 +177,28 @@ public class LoanDataEntryController {
 			return null;
 		}
 	}
-	
+
 	@PostMapping("/save")
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute LoanReprocessingModel loan,
-			@RequestParam("policyNo") String policyNo, @RequestParam("callid") String callID, Model m, HttpSession s,
+			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 
-		if (discrepancy.getDiscrepancyTag() == null) {
-			String updateOneRupee = loanrepo.updateOneRupee(loan);
-			return "redirect:/LoanDE/LoanCases?policyno=" + policyNo + "&callid=" + callID;
-		}
-		else {
-			String insertdiscr=loanrepo.saveDis(loan);
-			//String insertdiscr=loanservice.saveDis(loan);
+		if (loan.getDiscrepancyRemark() != null) {
+			String insertdiscr = loanrepo.saveDis(loan);
 			return "redirect:/LoanDE/LoanCases";
 
 		}
+		String updateOneRupee = loanrepo.updateOneRupee(loan);
+		return "redirect:/LoanDE/LoanCases";
 
+		/*
+		 * if (discrepancy.getDiscrepancyTag() == null) { String updateOneRupee =
+		 * loanrepo.updateOneRupee(loan); return "redirect:/LoanDE/LoanCases"; } else {
+		 * String insertdiscr=loanrepo.saveDis(loan); //String
+		 * insertdiscr=loanservice.saveDis(loan); return "redirect:/LoanDE/LoanCases";
+		 * 
+		 * }
+		 */
 
-}
+	}
 }

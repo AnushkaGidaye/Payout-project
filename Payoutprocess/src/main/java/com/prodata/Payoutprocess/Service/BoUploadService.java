@@ -1,6 +1,5 @@
 package com.prodata.Payoutprocess.Service;
 
-import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -138,9 +137,9 @@ public interface BoUploadService {
 			List<MapSqlParameterSource> paramList);
 
 	// ========================================================================================================================
-	public String insertSCWFConfirmation(List<MapSqlParameterSource> paramList, HttpSession s);
+	public String insertSCWFConfirmationRevrsal(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertSCWFConfirmation(String callId, String policyNo, String tranNo, String remark,
+	public void insertSCWFConfirmationRevrsal(String callId, String policyNo, String tranNo, String remark,
 			List<MapSqlParameterSource> paramList);
 
 	// ========================================================================================================================
@@ -185,4 +184,17 @@ public interface BoUploadService {
 	public void insertReconTeamReply(String date, String callId, String paymentRequestNo, String chequeDate,
 			String chequeNo, String chequeDateF, String customerName, String clientID, String amt, String reconStatus,
 			List<MapSqlParameterSource> paramList);
+	// ========================================================================================================================
+
+	public String insertSCWFConfirmation(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertSCWFConfirmation(String callId, String policyNo, String customerName, String keyNo,
+			String callCloseDate,List<MapSqlParameterSource> paramList);
+	// ========================================================================================================================
+	public String insertRepatStatus(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertRepatStatus(String policyNo, String remark, String reason,
+			List<MapSqlParameterSource> paramList);
+	// ========================================================================================================================
+
 }

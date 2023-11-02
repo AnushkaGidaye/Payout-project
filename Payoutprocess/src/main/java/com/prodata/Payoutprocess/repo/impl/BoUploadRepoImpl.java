@@ -136,4 +136,16 @@ public class BoUploadRepoImpl implements BoUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return null;
 	}
+
+	@Override
+	public String insertSCWFConfirmationRevrsal(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return null;
+	}
+
+	@Override
+	public String insertRepatStatus(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return null;
+	}
 }
