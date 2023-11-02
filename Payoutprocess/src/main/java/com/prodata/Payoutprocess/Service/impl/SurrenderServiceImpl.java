@@ -9,6 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SurrenderService;
+import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.SurrenderModel;
 import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
@@ -82,6 +83,11 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return null;
 	}
 
-	
+	@Override
+	public List<SurrenderModel> searchCase(HttpSession s, String policyno) {
+		return surrenderRepo.searchCase(s, policyno);
+		}
 
-}
+
+
+	}

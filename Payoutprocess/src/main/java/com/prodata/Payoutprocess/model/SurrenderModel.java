@@ -11,7 +11,64 @@ public class SurrenderModel {
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges, drcode, ifsc, accountNumber,
 			MasterBankAccount, MasterIFSC, MasterNmCode, holdflag, bankname, paymentMode, nmcode, Vaccount, branchName,
-			mergeIfsc, atandardRemark, instructions,clientID, micrcode,standardremark;
+			mergeIfsc, atandardRemark, instructions, clientID, micrcode, standardremark, cops, finops1, finops2, remark,
+			pdr, lpps_amount, payoutAmount;
+
+	public String getPayoutAmount() {
+		return payoutAmount;
+	}
+
+	public void setPayoutAmount(String payoutAmount) {
+		this.payoutAmount = payoutAmount;
+	}
+
+	public String getCops() {
+		return cops;
+	}
+
+	public void setCops(String cops) {
+		this.cops = cops;
+	}
+
+	public String getLpps_amount() {
+		return lpps_amount;
+	}
+
+	public void setLpps_amount(String lpps_amount) {
+		this.lpps_amount = lpps_amount;
+	}
+
+	public String getFinops1() {
+		return finops1;
+	}
+
+	public void setFinops1(String finops1) {
+		this.finops1 = finops1;
+	}
+
+	public String getFinops2() {
+		return finops2;
+	}
+
+	public void setFinops2(String finops2) {
+		this.finops2 = finops2;
+	}
+
+	public String getRemark() {
+		return remark;
+	}
+
+	public void setRemark(String remark) {
+		this.remark = remark;
+	}
+
+	public String getPdr() {
+		return pdr;
+	}
+
+	public void setPdr(String pdr) {
+		this.pdr = pdr;
+	}
 
 	public String getStandardremark() {
 		return standardremark;
@@ -654,7 +711,8 @@ public class SurrenderModel {
 	}
 
 	
-
+	
+	
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -683,7 +741,9 @@ public class SurrenderModel {
 				+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode=" + paymentMode
 				+ ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", branchName=" + branchName + ", mergeIfsc="
 				+ mergeIfsc + ", atandardRemark=" + atandardRemark + ", instructions=" + instructions + ", clientID="
-				+ clientID + ", micrcode=" + micrcode + ", standardremark=" + standardremark + "]";
+				+ clientID + ", micrcode=" + micrcode + ", standardremark=" + standardremark + ", cops=" + cops
+				+ ", finops1=" + finops1 + ", finops2=" + finops2 + ", remark=" + remark + ", pdr=" + pdr
+				+ ", lpps_amount=" + lpps_amount + ", payoutAmount=" + payoutAmount + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -778,25 +838,25 @@ public class SurrenderModel {
 		Vaccount = vaccount;
 	}
 
-	public SurrenderModel(String callid, String notesByAssignee, String documentReceived, String assignee,
-			String assigneeGroup, String subGroup) {
+	public SurrenderModel(String callid, String assigneeGroup , String subGroup, String assignee, String  notesByAssignee
+			, String  documentReceived) {
 		super();
 		this.callid = callid;
-		this.notesByAssignee = notesByAssignee;
-		this.documentReceived = documentReceived;
-		Assignee = assignee;
 		this.assigneeGroup = assigneeGroup;
 		this.subGroup = subGroup;
+		Assignee = assignee;
+		this.notesByAssignee = notesByAssignee;
+		this.documentReceived = documentReceived;
 	}
 
-	public SurrenderModel(String policyno, String CustomerFullName, String accountNumber, String ifsc, String custid,
+	public SurrenderModel(String policyno, String CustomerFullName, String accountNumber, String ifsc, String clientID,
 			String paymentMode, String callid) {
 		super();
 		this.policyno = policyno;
 		this.CustomerFullName = CustomerFullName;
 		this.accountNumber = accountNumber;
 		this.ifsc = ifsc;
-		this.custid = custid;
+		this.clientID = clientID;
 		this.paymentMode = paymentMode;
 		this.callid = callid;
 
@@ -810,6 +870,20 @@ public class SurrenderModel {
 		this.ifsc = ifsc;
 		this.CustomerFullName = CustomerFullName;
 		this.paymentMode = paymentMode;
+
+	}
+
+	public SurrenderModel(String callid, String cops, String finops1, String finops2, String remark, String pdr,
+			String policyno, String policyno1) {
+		super();
+		this.callid = callid;
+		this.cops = cops;
+		this.finops1 = finops1;
+		this.finops2 = finops2;
+		this.remark = remark;
+		this.pdr = pdr;
+		this.policyno = policyno1;
+		this.policyno = policyno1;
 
 	}
 

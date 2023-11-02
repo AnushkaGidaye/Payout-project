@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.prodata.Payoutprocess.Assignmentbased.BulkAssignmentCreation_Export;
 import com.prodata.Payoutprocess.Cncbased.DiscrepancyFile_Surrender;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentClosureExport;
+import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentCreationExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentClosureExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentCreationExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderPaymentFile;
 import com.prodata.Payoutprocess.Cncbased.SurrenderRe1RendingExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
@@ -42,18 +45,23 @@ public class SurrenderExportController {
 		try {
 			ExportProcessor export = null;
 
-			if ("Re. 1 Rending File".equalsIgnoreCase(surrenderdropdown)) {
+			if ("Re 1 Authentication".equalsIgnoreCase(surrenderdropdown)) {
 
 				export = context.getBean(SurrenderRe1RendingExport.class);
 			}
 
-			else if ("CTM File".equalsIgnoreCase(surrenderdropdown)) {
+			else if ("Payment Creation File".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderPaymentFile.class);
 
 			}
 
-			else if ("Discrepancy File".equalsIgnoreCase(surrenderdropdown)) {
-				export = context.getBean(DiscrepancyFile_Surrender.class);
+			else if ("BulkAssignmentClosure".equalsIgnoreCase(surrenderdropdown)) {
+
+				export = context.getBean(SurrenderBulkAssignmentClosureExport.class);
+			}
+
+			else if ("BulkAssignmentCreation".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderBulkAssignmentCreationExport.class);
 
 			}
 

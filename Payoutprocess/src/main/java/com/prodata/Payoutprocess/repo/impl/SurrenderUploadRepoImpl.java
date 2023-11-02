@@ -100,4 +100,16 @@ public class SurrenderUploadRepoImpl implements SurrenderUploadRepo {
 		return rowAff.toString();
 	}
 
+	@Override
+	public String insertChequeOneRs(String sql, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayoutcontractCL(String sql, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
 }

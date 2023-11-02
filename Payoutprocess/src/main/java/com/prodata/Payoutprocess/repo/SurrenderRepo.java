@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
+import com.prodata.Payoutprocess.model.SurrenderDiscModel;
 import com.prodata.Payoutprocess.model.SurrenderModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
@@ -34,9 +35,7 @@ public interface SurrenderRepo {
 	/*
 	 * String insertDiscrCases(DiscrepancyModel policyno);
 	 */
-	List<DiscrepancyModel> DiscrepancyList(HttpSession s);
-
-	String saveDis(DiscrepancyModel discrepancy);
+	List<SurrenderDiscModel> DiscrepancyList(HttpSession s);
 
 	String updateOneRupee(SurrenderModel freelook);
 
@@ -73,5 +72,9 @@ public interface SurrenderRepo {
 	List<SurrenderModel> fetchSurrenderDiscPolicy(String policyNo, HttpSession s, String callID);
 
 	List<SurrenderModel> DiscrepancyFile();
+
+	List<SurrenderModel> searchCase(HttpSession s, String policyno);
+
+	String saveDis(SurrenderDiscModel discrepancy);
 
 }

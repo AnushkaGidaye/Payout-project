@@ -44,7 +44,7 @@
 <spring:url value="../js/cheque.js" var="chequejs" />
 <script src="${ chequejs }"></script>
 
-<spring:url value="../js/DE.js" var="dejs" />
+<spring:url value="../js/surrender.js" var="dejs" />
 <script src="${ dejs }"></script>
 
 
@@ -75,9 +75,9 @@
 		document.onkeypress = stopRKey;
 	</script>
 
-	<div class="mainborder">
-		<div class="nidiv1">
-			<br>
+<!-- 	<div class="mainborder"> -->
+<!-- 		<div class="nidiv1"> -->
+<!-- 			<br> -->
 
 			<div class="rightsidediv">
 				<div class="panel panel-primary">
@@ -215,7 +215,7 @@
 																		onDrop="return false" onPaste="return false"></td>
 																</tr>
 																<tr>
-																	<td>Click To View Hold Table : </select> --> <input
+																	<td>Click To View Hold Table : </select> <input
 																		type="checkbox" id="checkbox"></td>
 
 																	<td><table
@@ -258,7 +258,7 @@
 										<div class="panel panel-primary">
 											<div class="panel-heading" align="center"
 												style="color: white; margin-top: 10px; background-color: #337ab7; padding: 13px;">
-												Calculation of StampDuty And Medical Charges
+												LPPS Amount
 												<button id="hideshow" type="button"
 													class="btn btn-info btn-sm" onclick="myFunctionmed()">show
 													& hide</button>
@@ -270,38 +270,13 @@
 															<tr>
 																<td>Suspense Amount :</td>
 																<td><input type="text" name="clientType"
-																	value="${policylist.getContractSuspence_amount()}"
+																	value="${policylist.getPayoutAmount()}"
 																	onCopy="return false" onDrag="return false"
 																	style="text-align: right;" onDrop="return false"
 																	onPaste="return false" readonly></td>
 															</tr>
 
-<!-- 															<tr> -->
-<!-- 																<td>Sum Assured :</td> -->
-<!-- 																<td><input type="text" name="vPolicyNo" -->
-<!-- 																	id="vPolicyNo" style="text-align: right;" -->
-<%-- 																	value="${policylist.getSumAssured()}" --%>
-<!-- 																	onCopy="return false" onDrag="return false" -->
-<!-- 																	onDrop="return false" onPaste="return false" readonly></td> -->
-<!-- 															</tr> -->
-<!-- 															<tr> -->
-<!-- 																<td>StampDuty :</td> -->
-<!-- 																<td><input type="text" name="vPolicyNo" -->
-<!-- 																	style="text-align: right;" -->
-<%-- 																	value="${policylist.getStampDuty()}" id="vPolicyNo" --%>
-<!-- 																	onDrag="return false" onDrop="return false" -->
-<!-- 																	autocomplete="off" readonly></td> -->
-<!-- 															</tr> -->
-<!-- 															<tr> -->
-<!-- 																<td>Medical charges :</td> -->
-<!-- 																<td><input type="text" name="vPolicyNo" -->
-<!-- 																	style="text-align: right;" id="vPolicyNo" -->
-<!-- 																	onDrag="return false" onDrop="return false" -->
-<!-- 																	autocomplete="off"> -->
-<!-- 																	<button type="button" class="btn btn-outline-secondary" -->
-<!-- 																		onclick="myFunctioncharge()">Charges</button></td> -->
-<!-- 															</tr> -->
-
+															</tr>
 
 															<td><table
 																	class="table table-bordered border-primary"
@@ -366,9 +341,9 @@
 																<br>
 																<td>Client Type :</td>
 																<td><input type="text" id="clientType"
-																	name="clientType" value=" " onCopy="return false"
-																	onDrag="return false" onDrop="return false"
-																	onPaste="return false"></td>
+																	name="clientType" value="${policylist.getCalltype()} "
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false"></td>
 															</tr>
 															<tr>
 																<td>V Policy No. :</td>
@@ -377,6 +352,10 @@
 																	onPaste="return false" onDrag="return false"
 																	onDrop="return false" autocomplete="off" /></td>
 															</tr>
+															<td><small id="policyMsg" class="text-danger"></small>
+																<small id="success" style="color: green;"></small></td>
+															</tr>
+
 															<tr>
 																<td>NRE/NRO Indication :</td>
 																<td><select name="nrenroind" id="nrenroind">
@@ -441,6 +420,7 @@
 																<td><input type="text" name="ifsc"
 																	value="${policylist.getMasterIFSC()}" id="mifscCode"
 																	value="" onblur="getIfscDetails(this)"
+																	oninput="this.value=this.value.toUpperCase()"
 																	onkeypress="getIfscDetails(this)" onDrag="return false"
 																	onDrop="return false" autocomplete="off"><input
 																	type="hidden" id="mifsc"
@@ -518,7 +498,7 @@
 																						Date</span></td>
 																			</tr>
 																		</tbody>
-																	</table></td> -->
+																	</table></td>
 
 															</tr>
 
@@ -540,7 +520,6 @@
 
 
 
-															<!-- &nbsp;&nbsp;  -->
 															<tr>
 																<td>Assignee Name :</td>
 																<td><input type="text" name="assigneename"
@@ -644,13 +623,14 @@
 																		style="display: none;">
 
 																		<form:checkboxes var="displaydata" id="discripancytag"
-																			name="DiscrepancyTag" items="${ displaydata }"
+																			name="discrepancyTag" items="${ displaydata }"
 																			path="displaydata" />
 																		<!-- </br>  -->
 																		<input type="checkbox" name="DiscrepancyTag"
 																			value="${ displaydata }" id="othersreason"> <span
 																			id="others">OTHER</span> <input type="text"
-																			name="otherdis" id="adddiscr" autocomplete="off">
+																			name="discrepancyTag" id="adddiscr"
+																			autocomplete="off">
 
 																	</div>
 																</td>
@@ -704,9 +684,10 @@
 															<tr>
 																<td>Remarks By :</td>
 																<td class="oremark"><input type="text" readonly
-																	tabindex=-1 value="${user.username }" name="remarksBy"
-																	onCopy="return false" onDrag="return false"
-																	onDrop="return false" onPaste="return false"></td>
+																	tabindex=-1 value="${user.getEmpid() }"
+																	name="remarksBy" onCopy="return false"
+																	onDrag="return false" onDrop="return false"
+																	onPaste="return false"></td>
 															</tr>
 															<tr>
 																<td>Remarks :</td>
@@ -728,8 +709,8 @@
 																<td>Remark Date :</td>
 																<td class="oremark"><input type="text" readonly
 																	name="remarkDate" id="remarkDate" onCopy="return false"
-																	onDrag="return false" onDrop="return false"
-																	onPaste="return false"></td>
+																	value="${currentdate}" onDrag="return false"
+																	onDrop="return false" onPaste="return false"></td>
 															</tr>
 															<tr>
 																<td>Reference :</td>
