@@ -1,13 +1,20 @@
 package com.prodata.Payoutprocess.model;
 
 public class LoanDataEntryModel {
-	
-	String callid,policyno,applicationno,subtype,CustomerFullName,custid,
-	recvddatedateformat,Holdcallid,holdflag,holdDate,holdsubtype,holdowner,
-	location1,holdReason,callsource,sumAssured,stampDuty,ContractSuspence_amount,
-	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode,assigneeId, assigneeName,oldIFSC,newIFSCCode,newNM,mergeIfsc;
 
-	
+	String callid, policyno, applicationno, subtype, CustomerFullName, custid, recvddatedateformat, Holdcallid,
+			holdflag, holdDate, holdsubtype, holdowner, location1, holdReason, callsource, sumAssured, stampDuty,
+			ContractSuspence_amount, test, Charges, drcode, MasterBankAccount, MasterIFSC, MasterNmCode, assigneeId,
+			assigneeName, oldIFSC, newIFSCCode, newNM, mergeIfsc, nmCode;
+
+	public String getNmCode() {
+		return nmCode;
+	}
+
+	public void setNmCode(String nmCode) {
+		this.nmCode = nmCode;
+	}
+
 	public String getMergeIfsc() {
 		return mergeIfsc;
 	}
@@ -259,7 +266,8 @@ public class LoanDataEntryModel {
 				+ ContractSuspence_amount + ", test=" + test + ", Charges=" + Charges + ", drcode=" + drcode
 				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
 				+ MasterNmCode + ", assigneeId=" + assigneeId + ", assigneeName=" + assigneeName + ", oldIFSC="
-				+ oldIFSC + ", newIFSCCode=" + newIFSCCode + ", newNM=" + newNM + ", mergeIfsc=" + mergeIfsc + "]";
+				+ oldIFSC + ", newIFSCCode=" + newIFSCCode + ", newNM=" + newNM + ", mergeIfsc=" + mergeIfsc
+				+ ", nmCode=" + nmCode + "]";
 	}
 
 	public LoanDataEntryModel(String callid, String policyno, String applicationno, String subtype,
@@ -268,7 +276,7 @@ public class LoanDataEntryModel {
 			String callsource, String sumAssured, String stampDuty, String contractSuspence_amount, String test,
 			String charges, String drcode, String masterBankAccount, String masterIFSC, String masterNmCode,
 			String assigneeId, String assigneeName, String oldIFSC, String newIFSCCode, String newNM,
-			String mergeIfsc) {
+			String mergeIfsc, String nmCode) {
 		super();
 		this.callid = callid;
 		this.policyno = policyno;
@@ -300,6 +308,7 @@ public class LoanDataEntryModel {
 		this.newIFSCCode = newIFSCCode;
 		this.newNM = newNM;
 		this.mergeIfsc = mergeIfsc;
+		this.nmCode = nmCode;
 	}
 
 	public LoanDataEntryModel() {
@@ -307,14 +316,4 @@ public class LoanDataEntryModel {
 		// TODO Auto-generated constructor stub
 	}
 
-
-
-
-
-	
-
-	
-	
-	
-	
 }

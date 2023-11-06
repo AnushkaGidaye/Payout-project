@@ -35,10 +35,9 @@ import com.prodata.Payoutprocess.repo.LoanRepo;
 @Service
 public class LoanmisFinal implements ExportProcessor {
 
-	
 	@Autowired
 	LoanRepo loanRepo;
-	
+
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException {
@@ -49,7 +48,16 @@ public class LoanmisFinal implements ExportProcessor {
 		XSSFCell headerCell1 = rowHeader.createCell(0);
 		XSSFCell headerCell2 = rowHeader.createCell(1);
 		XSSFCell headerCell3 = rowHeader.createCell(2);
-		
+		XSSFCell headerCell4 = rowHeader.createCell(3);
+		XSSFCell headerCell5 = rowHeader.createCell(4);
+		XSSFCell headerCell6 = rowHeader.createCell(5);
+		XSSFCell headerCell7 = rowHeader.createCell(6);
+		XSSFCell headerCell8 = rowHeader.createCell(7);
+		XSSFCell headerCell9 = rowHeader.createCell(8);
+		XSSFCell headerCell10 = rowHeader.createCell(9);
+		XSSFCell headerCell11 = rowHeader.createCell(10);
+		XSSFCell headerCell12 = rowHeader.createCell(11);
+		XSSFCell headerCell13 = rowHeader.createCell(12);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -84,36 +92,81 @@ public class LoanmisFinal implements ExportProcessor {
 		style1.setBorderRight(BorderStyle.THIN);
 		style1.setBorderLeft(BorderStyle.THIN);
 
-		headerCell1.setCellValue("Call id");
+		headerCell1.setCellValue("Received Date");
 		headerCell1.setCellStyle(style);
 
-		headerCell2.setCellValue("Policy no");
+		headerCell2.setCellValue("Policyno");
 		headerCell2.setCellStyle(style);
 
-		headerCell3.setCellValue("Tran No");
+		headerCell3.setCellValue("Callid");
 		headerCell3.setCellStyle(style);
 
-	
+		headerCell4.setCellValue("Amt");
+		headerCell4.setCellStyle(style);
+
+		headerCell5.setCellValue("Client Number");
+		headerCell5.setCellStyle(style);
+
+		headerCell6.setCellValue("Name");
+		headerCell6.setCellStyle(style);
+
+		headerCell7.setCellValue("Mode");
+		headerCell7.setCellStyle(style);
+
+		headerCell8.setCellValue("NM Code");
+		headerCell8.setCellStyle(style);
+
+		headerCell9.setCellValue("IFSC code ");
+		headerCell9.setCellStyle(style);
+
+		headerCell10.setCellValue("Account no.");
+		headerCell10.setCellStyle(style);
+
+		headerCell11.setCellValue("PRN");
+		headerCell11.setCellStyle(style);
+
+		headerCell12.setCellValue("Remark");
+		headerCell12.setCellStyle(style);
+
+		headerCell13.setCellValue("Assignment Reason");
+		headerCell13.setCellStyle(style);
+
 		List<LoanReprocessingModel> transactionList = loanRepo.LoanMisFinal(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
-			XSSFCell callId = empDataRow.createCell(0);
-			XSSFCell policyNo = empDataRow.createCell(1);
-			XSSFCell tranNo = empDataRow.createCell(2);
-		
-			
-			callId.setCellValue(transactionList.get(row - 1).getCallId());
-			policyNo.setCellValue(transactionList.get(row - 1).getPolicyNo());
-			tranNo.setCellValue(transactionList.get(row - 1).getTransactionNo());  // check get data 
-			
-			
-			callId.setCellStyle(style1);
-			policyNo.setCellStyle(style1);
-			tranNo.setCellStyle(style1);
-			
-			
-			
+			XSSFCell upldate = empDataRow.createCell(0);
+			XSSFCell policyno = empDataRow.createCell(1);
+			XSSFCell callid = empDataRow.createCell(2);
+			XSSFCell amount = empDataRow.createCell(3);
+			XSSFCell custid = empDataRow.createCell(4);
+			XSSFCell customerfullname = empDataRow.createCell(5);
+			XSSFCell mode = empDataRow.createCell(6);
+			XSSFCell nMCode = empDataRow.createCell(7);
+			XSSFCell ifsc = empDataRow.createCell(8);
+			XSSFCell accountNo = empDataRow.createCell(9);
+			XSSFCell prn = empDataRow.createCell(10);
+			XSSFCell finalRemark = empDataRow.createCell(11);
+			XSSFCell discrepancyRemark = empDataRow.createCell(12);
+
+			upldate.setCellValue(transactionList.get(row - 1).getUpldate());
+			policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
+			callid.setCellValue(transactionList.get(row - 1).getCallid());
+			amount.setCellValue(transactionList.get(row - 1).getAmount());
+			custid.setCellValue(transactionList.get(row - 1).getCustid());
+			customerfullname.setCellValue(transactionList.get(row - 1).getCustomerfullname());
+			mode.setCellValue(transactionList.get(row - 1).getMode());
+			nMCode.setCellValue(transactionList.get(row - 1).getnMCode());
+			ifsc.setCellValue(transactionList.get(row - 1).getIfsc());
+			accountNo.setCellValue(transactionList.get(row - 1).getAccountNo());
+			prn.setCellValue(transactionList.get(row - 1).getPrn());
+			finalRemark.setCellValue(transactionList.get(row - 1).getFinalRemark());
+			discrepancyRemark.setCellValue(transactionList.get(row - 1).getDiscrepancyRemark());
+
+//			callId.setCellStyle(style1);
+//			policyNo.setCellStyle(style1);
+//			tranNo.setCellStyle(style1);
+
 		}
 
 		Date date = Calendar.getInstance().getTime();
@@ -124,8 +177,7 @@ public class LoanmisFinal implements ExportProcessor {
 
 				"//192.168.6.211//upload/Loan Payout/Output/Loan MIS Final MIS_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/Loan Payout/Output/Loan MIS Final MIS_" + today
-					+ ".xlsx";
+			String fileName = "//192.168.6.211//upload/Loan Payout/Output/Loan MIS Final MIS_" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

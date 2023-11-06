@@ -195,12 +195,13 @@ public class SRUMaterFile_Export implements ExportProcessor {
 			XSSFCell holdreason = empDataRow.createCell(19);
 			XSSFCell holdcallId = empDataRow.createCell(20);
 			XSSFCell utrn = empDataRow.createCell(21);
-
+			
+			
 			mailreceiveddate.setCellValue(transactionList.get(row - 1).getMailrecdate());
 			aging.setCellValue(transactionList.get(row - 1).getAging());
 			productcode.setCellValue(transactionList.get(row - 1).getProductcode());
 			subtype.setCellValue(transactionList.get(row - 1).getSubtype());
-			callid.setCellValue(transactionList.get(row - 1).getClientid());
+			callid.setCellValue(transactionList.get(row - 1).getCallid());
 			policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
 			clientid.setCellValue(transactionList.get(row - 1).getClientid());
 			clientname.setCellValue(transactionList.get(row - 1).getClientname());
@@ -216,7 +217,7 @@ public class SRUMaterFile_Export implements ExportProcessor {
 			assigneeRemark.setCellValue(transactionList.get(row - 1).getAssigneeRemark());
 			prn.setCellValue(transactionList.get(row - 1).getPrn());
 			holdreason.setCellValue(transactionList.get(row - 1).getHoldreason());
-			holdcallId.setCellValue(transactionList.get(row - 1).getCallid());
+			holdcallId.setCellValue(transactionList.get(row - 1).getHold_callId());
 			utrn.setCellValue(transactionList.get(row - 1).getUtrn());
 
 			mailreceiveddate.setCellStyle(style1);

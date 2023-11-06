@@ -432,7 +432,7 @@
 													
 														<td>M-IFSC code :<span class="starmark"></span></td>
 														<td><input type="text" name="ifsc" value="${policylist.getMasterIFSC()}"
-															id="mifscCode" value="" onblur="getIfscDetails(this)"
+															id="mifscCodel" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
 															onDrop="return false" autocomplete="off"><input type="hidden" id="mifsc"  value="${policylist.getMasterIFSC()}" >
 														   </td>
@@ -574,7 +574,7 @@
 													<tr>
 														<td>M-NM Code :</td>
 														<td><input type="text" name="nMCode" id="mnmCode"
-															value=" " readonly tabindex=-1 value="${policylist.getnMCode()}"
+															value=" " readonly tabindex=-1 value="${policylist.getMasterNmCode()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -753,9 +753,8 @@
 							<input type="submit" name="submit" value="Save" class="save"
 								id="sav">
 							<!-- <button>Save and Home</button> -->
-							<input type="submit" name="submit" value="Save and Next"
-								class="save" id="sav1">
-							<button type="reset">Reset</button>
+<!-- 							<input type="submit" name="submit" value="Save and Next"class="save" id="sav1"> -->
+<!-- 							<button type="reset">Reset</button> -->
 <!-- 							<button type="button"> -->
 <%-- 								<a href="/mainapp/${controller}/show">Back</a> --%>
 <!-- 							</button> -->

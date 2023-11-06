@@ -7,10 +7,13 @@ public class LoanReprocessingModel {
 			ageing, escage, tatstatus, recvdby, callsourceref, prodcode, nri, recvdtime, callalerts, modeofdispatch,
 			expresspayout, agentid, advisorname, affinitynonaffinity, upldate, uplname, customerfullname, assignid,
 			assignname, MappFlag, ContactedBy, accountNo, ifsc, discrepancyRemark, discrepancyRaised, Remarks,
-			remarksBY, remarkDate, chequeCopy, passbook, bankStatement, paymentReason, nMCode, clientNumber,indicator;
+			remarksBY, remarkDate, chequeCopy, passbook, bankStatement, paymentReason, nMCode, clientNumber, indicator,
+			nreNroIndication, remarksOkNotok, mode, prn, finalRemark;
 
 	String contractno, modeofpayment, factoryhouse, bankbranchcode, ifsccode, acountNo1, accounttype, name, amount,
 			type, dispatchby, branchname, instructions, gmid, sascode, sastype, ownerid, oldprn;
+
+	String assigneegroup, subgroup, notesbyassignor, decision, assignee, documentReceived;
 
 	public LoanReprocessingModel(String contractno, String modeofpayment, String factoryhouse, String bankbranchcode,
 			String ifsccode, String acountNo1, String accounttype, String name, String amount, String type,
@@ -46,7 +49,9 @@ public class LoanReprocessingModel {
 			String advisorname, String affinitynonaffinity, String upldate, String uplname, String customerfullname,
 			String assignid, String assignname, String mappFlag, String contactedBy, String accountNo, String ifsc,
 			String discrepancyRemark, String discrepancyRaised, String remarks, String remarksBY, String remarkDate,
-			String chequeCopy, String passbook, String bankStatement, String paymentReason, String nMCode, String clientNumber, String indicator) {
+			String chequeCopy, String passbook, String bankStatement, String paymentReason, String nMCode,
+			String clientNumber, String indicator, String nreNroIndication, String remarksOkNotok, String assigneegroup,
+			String subgroup, String notesbyassignor, String decision, String documentReceived) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -102,6 +107,97 @@ public class LoanReprocessingModel {
 		this.nMCode = nMCode;
 		this.clientNumber = clientNumber;
 		this.indicator = indicator;
+		this.nreNroIndication = nreNroIndication;
+		this.remarksOkNotok = remarksOkNotok;
+		this.documentReceived = documentReceived;
+	}
+
+	public String getFinalRemark() {
+		return finalRemark;
+	}
+
+	public void setFinalRemark(String finalRemark) {
+		this.finalRemark = finalRemark;
+	}
+
+	public String getPrn() {
+		return prn;
+	}
+
+	public void setPrn(String prn) {
+		this.prn = prn;
+	}
+
+	public String getMode() {
+		return mode;
+	}
+
+	public void setMode(String mode) {
+		this.mode = mode;
+	}
+
+	public String getDocumentReceived() {
+		return documentReceived;
+	}
+
+	public void setDocumentReceived(String documentReceived) {
+		this.documentReceived = documentReceived;
+	}
+
+	public String getAssignee() {
+		return assignee;
+	}
+
+	public void setAssignee(String assignee) {
+		this.assignee = assignee;
+	}
+
+	public String getAssigneegroup() {
+		return assigneegroup;
+	}
+
+	public void setAssigneegroup(String assigneegroup) {
+		this.assigneegroup = assigneegroup;
+	}
+
+	public String getSubgroup() {
+		return subgroup;
+	}
+
+	public void setSubgroup(String subgroup) {
+		this.subgroup = subgroup;
+	}
+
+	public String getNotesbyassignor() {
+		return notesbyassignor;
+	}
+
+	public void setNotesbyassignor(String notesbyassignor) {
+		this.notesbyassignor = notesbyassignor;
+	}
+
+	public String getDecision() {
+		return decision;
+	}
+
+	public void setDecision(String decision) {
+		this.decision = decision;
+	}
+
+	public String getRemarksOkNotok() {
+		return remarksOkNotok;
+	}
+
+	public void setRemarksOkNotok(String remarksOkNotok) {
+		this.remarksOkNotok = remarksOkNotok;
+	}
+
+	public String getNreNroIndication() {
+		return nreNroIndication;
+	}
+
+	public void setNreNroIndication(String nreNroIndication) {
+		this.nreNroIndication = nreNroIndication;
 	}
 
 	public String getIndicator() {
@@ -698,13 +794,16 @@ public class LoanReprocessingModel {
 				+ ", discrepancyRemark=" + discrepancyRemark + ", discrepancyRaised=" + discrepancyRaised + ", Remarks="
 				+ Remarks + ", remarksBY=" + remarksBY + ", remarkDate=" + remarkDate + ", chequeCopy=" + chequeCopy
 				+ ", passbook=" + passbook + ", bankStatement=" + bankStatement + ", paymentReason=" + paymentReason
-				+ ", nMCode=" + nMCode + ", clientNumber=" + clientNumber + ", indicator=" + indicator + ", contractno="
-				+ contractno + ", modeofpayment=" + modeofpayment + ", factoryhouse=" + factoryhouse
-				+ ", bankbranchcode=" + bankbranchcode + ", ifsccode=" + ifsccode + ", acountNo1=" + acountNo1
-				+ ", accounttype=" + accounttype + ", name=" + name + ", amount=" + amount + ", type=" + type
-				+ ", dispatchby=" + dispatchby + ", branchname=" + branchname + ", instructions=" + instructions
-				+ ", gmid=" + gmid + ", sascode=" + sascode + ", sastype=" + sastype + ", ownerid=" + ownerid
-				+ ", oldprn=" + oldprn + "]";
+				+ ", nMCode=" + nMCode + ", clientNumber=" + clientNumber + ", indicator=" + indicator
+				+ ", nreNroIndication=" + nreNroIndication + ", remarksOkNotok=" + remarksOkNotok + ", mode=" + mode
+				+ ", prn=" + prn + ", finalRemark=" + finalRemark + ", contractno=" + contractno + ", modeofpayment="
+				+ modeofpayment + ", factoryhouse=" + factoryhouse + ", bankbranchcode=" + bankbranchcode
+				+ ", ifsccode=" + ifsccode + ", acountNo1=" + acountNo1 + ", accounttype=" + accounttype + ", name="
+				+ name + ", amount=" + amount + ", type=" + type + ", dispatchby=" + dispatchby + ", branchname="
+				+ branchname + ", instructions=" + instructions + ", gmid=" + gmid + ", sascode=" + sascode
+				+ ", sastype=" + sastype + ", ownerid=" + ownerid + ", oldprn=" + oldprn + ", assigneegroup="
+				+ assigneegroup + ", subgroup=" + subgroup + ", notesbyassignor=" + notesbyassignor + ", decision="
+				+ decision + ", assignee=" + assignee + ", documentReceived=" + documentReceived + "]";
 	}
 
 	public LoanReprocessingModel(String policyno, String customerfullname, String accountNo, String ifsc, String custid,
@@ -718,7 +817,50 @@ public class LoanReprocessingModel {
 		this.paymentReason = paymentReason;
 	}
 
-	public LoanReprocessingModel(String policyno) {
+	public LoanReprocessingModel(String callid, String assigneegroup, String assignee, String subgroup,
+			String discrepancyRemark, String decision, String policyno) {
+		super();
+		this.callid = callid;
+		this.assigneegroup = assigneegroup;
+		this.subgroup = subgroup;
+		this.discrepancyRemark = discrepancyRemark;
+		this.decision = decision;
+		this.assignee = assignee;
+		this.policyno = policyno;
+
+	}
+
+	public LoanReprocessingModel(String callid, String assigneegroup, String subgroup, String assignee,
+			String notesbyassignor, String documentReceived, String policyno, String customerfullname) {
+		super();
+		this.callid = callid;
+		this.assigneegroup = assigneegroup;
+		this.subgroup = subgroup;
+		this.assignee = assignee;
+		this.notesbyassignor = notesbyassignor;
+		this.documentReceived = documentReceived;
+		this.policyno = policyno;
+		this.customerfullname = customerfullname;
+
+	}
+
+	public LoanReprocessingModel(String upldate, String policyno, String callid, String amount, String custid,
+			String customerfullname, String mode, String nMCode, String ifsc, String accountNo, String prn,
+			String finalRemark, String discrepancyRemark) {
+		super();
+		this.upldate = upldate;
+		this.policyno = policyno;
+		this.callid = callid;
+		this.amount = amount;
+		this.custid = custid;
+		this.customerfullname = customerfullname;
+		this.mode = mode;
+		this.nMCode = nMCode;
+		this.ifsc = ifsc;
+		this.accountNo = accountNo;
+		this.prn = prn;
+		this.finalRemark = finalRemark;
+		this.discrepancyRemark = discrepancyRemark;
 
 	}
 
