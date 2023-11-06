@@ -20,11 +20,13 @@ import com.prodata.Payoutprocess.repo.LoanRepo;
 @Service
 public class LoanUploadServiceImpl implements LoanUploadService {
 	
+	
 	@Autowired
 	JdbcTemplate jdbctemplate;
 	
 //	@Autowired
 //	LoanUploadRepoImpl loanupload;
+	
 //	
 	
 	@Autowired
@@ -122,19 +124,9 @@ public class LoanUploadServiceImpl implements LoanUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_LoanNameCheckingStatus]");
-//		String sql = "INSERT INTO [payout].[dbo].[tbl_LoanNameCheckingStatus] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],[LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[PTDATE],[SPLINDIC],[MBNKREF],[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE],[AUTHCODE],[COLLAMT],[STATCODE],[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03],[NOTELINE04],[NOTELINE05],[ZISOLNAME],[DESCR],[TDSTOT],[GROSS],[DiscrepancyReason],[SamplerName],[DiscrepancyReason1],[FileNames],[VendorName],[AcNo],[MailLot],[ipruRermark],[Status],[Output],[Shift],[Time],[Audit],[AuditReason],[FinalRemark],[CrossRefPolicyNo],[Remark],[Reason],[CustomerName],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[odate],[TF_acno],[TF_ifsccode],[TrueFalse],[FinalRemarkOners],[OriginalNameRS1],[Remark_DU],[CheckerName])\r\n"
-//				+ "VALUES (:paydate,:authdate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno,:salutl,:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05,:landmark,:cltpcode,:rmblphone,:stdhome01,:stdhome02,:homeph01,:homeph02,:description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname,:agntad01,:agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode,:grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,:sinstamt,:ptdate,:splindic,:mbnkref,:rstaflag,:rinternet,:emailoff,:agstdhom01,:agstdhom02,:aghomeph01,:aghomeph02,:agemailoff,:pymtsurc,:adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,:adsc10,:for_att_of,:netamt,:bankacckey,:ifsc,:bankkey,:bankdesc,:branchdesc,:bankaccdsc,:remittype,:recdate,:authcode,:collamt,:statcode,:cownnum,:asgnnum,:bnyclt,:prmdetails,:mlresind,:chdrstcd_e,:noteline01,:noteline02,:noteline03,:noteline04,:noteline05,:zisolname,:descr,:tdstot,:gross,:discrepancyreason,:samplername,:discrepancyreason1,:filenames,:vendorname,:acno,:maillot,:iprurermark,:status,:output,:shift,:time,:audit,:auditreason,:finalremark,:crossrefpolicyno,:remark,:reason,:customername,:spool_name,:accountno,:ifsc_code,:rs1_name,:ostatus,:remarkoners,:odate,:tf_acno,:tf_ifsccode,:truefalse,:finalremarkoners,:originalnamers1,:remark_du,:checkername";
-
-		String sql = "	INSERT INTO [payout].[dbo].[tbl_LoanNameCheckingStatus] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],\r\n" + 
-				"				  [LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[PTDATE],[SPLINDIC],[MBNKREF],[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE],[AUTHCODE],[COLLAMT],[STATCODE],[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03], [NOTELINE04],[NOTELINE05],[ZISOLNAME],[DESCR],[TDSTOT],[GROSS],[DiscrepancyReason],[SamplerName],[DiscrepancyReason1],[FileNames],[VendorName],[AcNo],[MailLot],[ipruRermark],[Status],[Output],[Shift],[Time],[Audit],[AuditReason],[FinalRemark],[CrossRefPolicyNo],[Remark],[Reason],[CustomerName],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[odate],[TF_acno],[TF_ifsccode],[TrueFalse],[FinalRemarkOners],[OriginalNameRS1],[Remark_DU],[CheckerName])\r\n" + 
-				"				VALUES(:paydate,:authdate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno,:salutl,:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05,:landmark,:cltpcode,:rmblphone,:stdhome01,:stdhome02,:homeph01,:homeph02,:description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname,:agntad01,:agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode,:grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,:sinstamt,:ptdate,:splindic,:mbnkref,:rstaflag,:rinternet, :emailoff,:agstdhom01,:agstdhom02,:aghomeph01,:aghomeph02,:agemailoff,:pymtsurc,:adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,:adsc10,:for_att_of,:netamt,:bankacckey,:ifsc,:bankkey,:bankdesc,:branchdesc,:bankaccdsc,:remittype,:recdate,:authcode,:collamt,:statcode,:cownnum,:asgnnum,:bnyclt,:prmdetails,:mlresind,:chdrstcd_e,:noteline01,:noteline02,:noteline03, :noteline04,:noteline05,:zisolname,:descr,:tdstot,:gross,:discrepancyreason,:samplername,:discrepancyreason1,:filenames,:vendorname,:acno,:maillot,:iprurermark,:status,:output,:shift,:time,:audit,:auditreason,:finalremark,:crossrefpolicyno,:remark,:reason,:customername,:spool_name,:accountno,:ifsc_code,:rs1_name,:ostatus,:remarkoners,:odate,:tf_acno,:tf_ifsccode,:truefalse,:finalremarkoners,:originalnamers1,:remark_du,:checkername)";
-
-		
-//		INSERT INTO [payout].[dbo].[tbl_LoanNameCheckingStatus] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],
-//				  [LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[PTDATE],[SPLINDIC],[MBNKREF],[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE],[AUTHCODE],[COLLAMT],[STATCODE],[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03], [NOTELINE04],[NOTELINE05],[ZISOLNAME],[DESCR],[TDSTOT],[GROSS],[DiscrepancyReason],[SamplerName],[DiscrepancyReason1],[FileNames],[VendorName],[AcNo],[MailLot],[ipruRermark],[Status],[Output],[Shift],[Time],[Audit],[AuditReason],[FinalRemark],[CrossRefPolicyNo],[Remark],[Reason],[CustomerName],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[odate],[TF_acno],[TF_ifsccode],[TrueFalse],[FinalRemarkOners],[OriginalNameRS1],[Remark_DU],[CheckerName])
-//				VALUES(:paydate,:authdate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno,:salutl,:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05,:landmark,:cltpcode,:rmblphone,:stdhome01,:stdhome02,:homeph01,:homeph02,:description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname,:agntad01,:agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode,:grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,:sinstamt,:ptdate,:splindic,:mbnkref,:rstaflag,:rinternet, :emailoff,:agstdhom01,:agstdhom02,:aghomeph01,:aghomeph02,:agemailoff,:pymtsurc,:adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,:adsc10,:for_att_of,:netamt,:bankacckey,:ifsc,:bankkey,:bankdesc,:branchdesc,:bankaccdsc,:remittype,:recdate,:authcode,:collamt,:statcode,:cownnum,:asgnnum,:bnyclt,:prmdetails,:mlresind,:chdrstcd_e,:noteline01,:noteline02,:noteline03, :noteline04,:noteline05,:zisolname,:descr,:tdstot,:gross,:discrepancyreason,:samplername,:discrepancyreason1,:filenames,:vendorname,:acno,:maillot,:iprurermark,:status,:output,:shift,:time,:audit,:auditreason,:finalremark,:crossrefpolicyno,:remark,:reason,:customername,:spool_name,:accountno,:ifsc_code,:rs1_name,:ostatus,:remarkoners,:odate,:tf_acno,:tf_ifsccode,:truefalse,:finalremarkoners,:originalnamers1,:remark_du,:checkername);
-
+		String sql = "	INSERT INTO [payout].[dbo].[tbl_LoanNameCheckingStatus] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],\r\n"
+				+ "				  [LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[PTDATE],[SPLINDIC],[MBNKREF],[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE],[AUTHCODE],[COLLAMT],[STATCODE],[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03], [NOTELINE04],[NOTELINE05],[ZISOLNAME],[DESCR],[TDSTOT],[GROSS],[DiscrepancyReason],[SamplerName],[DiscrepancyReason1],[FileNames],[VendorName],[AcNo],[MailLot],[ipruRermark],[Status],[Output],[Shift],[Time],[Audit],[AuditReason],[FinalRemark],[CrossRefPolicyNo],[Remark],[Reason],[CustomerName],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[odate],[TF_acno],[TF_ifsccode],[TrueFalse],[FinalRemarkOners],[OriginalNameRS1],[Remark_DU],[CheckerName])\r\n"
+				+ "				VALUES(:paydate,:authdate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno,:salutl,:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05,:landmark,:cltpcode,:rmblphone,:stdhome01,:stdhome02,:homeph01,:homeph02,:description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname,:agntad01,:agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode,:grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,:sinstamt,:ptdate,:splindic,:mbnkref,:rstaflag,:rinternet, :emailoff,:agstdhom01,:agstdhom02,:aghomeph01,:aghomeph02,:agemailoff,:pymtsurc,:adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,:adsc10,:for_att_of,:netamt,:bankacckey,:ifsc,:bankkey,:bankdesc,:branchdesc,:bankaccdsc,:remittype,:recdate,:authcode,:collamt,:statcode,:cownnum,:asgnnum,:bnyclt,:prmdetails,:mlresind,:chdrstcd_e,:noteline01,:noteline02,:noteline03, :noteline04,:noteline05,:zisolname,:descr,:tdstot,:gross,:discrepancyreason,:samplername,:discrepancyreason1,:filenames,:vendorname,:acno,:maillot,:iprurermark,:status,:output,:shift,:time,:audit,:auditreason,:finalremark,:crossrefpolicyno,:remark,:reason,:customername,:spool_name,:accountno,:ifsc_code,:rs1_name,:ostatus,:remarkoners,:odate,:tf_acno,:tf_ifsccode,:truefalse,:finalremarkoners,:originalnamers1,:remark_du,:checkername)";
 
 		return loanRepo.insertLoanOneRs(sql, paramList);
 
@@ -323,6 +315,32 @@ public class LoanUploadServiceImpl implements LoanUploadService {
 		param.addValue("Amt", Amt);
 		paramList.add(param);
 
+	}
+
+	@Override
+	public void insertPrnUpload(String Callid, String policyNo, String prn, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("Callid", Callid);
+		param.addValue("policyNo", policyNo);
+		param.addValue("prn", prn);
+		paramList.add(param);
+
+	}
+
+	@Override
+	public String insertPrnUploadFile(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_prnUpload]");
+		String sql = "insert into [payout].[dbo].[tbl_prnUpload](Callid,Policyno,PRN) values "
+				+ "(:Callid,:policyNo,:prn)";
+		return loanRepo.insertPrnupload(sql, paramList);
 	}
 
 }

@@ -118,11 +118,11 @@ public class AssignmentClosure implements ExportProcessor{
 			XSSFCell DocumnetsReceived = empDataRow.createCell(5);
 		
 			
-			callId.setCellValue(transactionList.get(row - 1).getCallId());
-			assigneeGroup.setCellValue(transactionList.get(row - 1).getAssigneeGrop());
-			subgroup.setCellValue(transactionList.get(row - 1).getSubGroup());
+			callId.setCellValue(transactionList.get(row - 1).getCallid());
+			assigneeGroup.setCellValue(transactionList.get(row - 1).getAssigneegroup());
+			subgroup.setCellValue(transactionList.get(row - 1).getSubgroup());
 			assignee.setCellValue(transactionList.get(row - 1).getAssignee());
-			notesByAssignee.setCellValue(transactionList.get(row - 1).getNotesByAssignee());
+			notesByAssignee.setCellValue(transactionList.get(row - 1).getNotesbyassignor());
 			DocumnetsReceived.setCellValue(transactionList.get(row - 1).getDocumentReceived());  // check get data 
 			
 			

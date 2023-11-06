@@ -7,6 +7,7 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
@@ -165,6 +166,19 @@ public class LoanDataEntryRepoImpl implements LoanService {
 			LoanDataEntryModel cnc = new LoanDataEntryModel();
 			cnc.setMergeIfsc(rs.getString("NewIFSCCode"));
 			cnc.setNewNM(rs.getString("NewNM"));
+			//cnc.setNmCode(rs.getString("NM_Code"));
+			return cnc;
+		}
+
+	}
+	
+	private static class ifscNmCode implements RowMapper<LoanDataEntryModel> {
+
+		@Override
+		public LoanDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			LoanDataEntryModel cnc = new LoanDataEntryModel();
+			//cnc.setMergeIfsc(rs.getString("ifscCode"));
+			cnc.setNewNM(rs.getString("NM_Code"));
 			return cnc;
 		}
 
@@ -174,17 +188,34 @@ public class LoanDataEntryRepoImpl implements LoanService {
 	@Override
 	public LoanDataEntryModel getifsccode(String ifscCode) {
 		
-		LoanDataEntryModel i = jdbctemplate.queryForObject(
-				"select [NewIFSCCode],[NewNM] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?", new ifsc(),
-				ifscCode);
-		
+//		if (!ifscCode.equals(" ")) {
+		LoanDataEntryModel i = null;
+		try {
+			 i = jdbctemplate.queryForObject(
+					"select [NewIFSCCode],[NewNM] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?", new ifsc(),
+					ifscCode);
+			} catch (EmptyResultDataAccessException e) {
+				 i = jdbctemplate.queryForObject(
+							"select [NM_Code] from [payout].[dbo].[NM_Code_List] where [ifscCode] = ? and [NM_Code] like '%nm%'", new ifscNmCode(),
+							ifscCode);
+			}
 		return i;
+//		}
+//		else {
+//			LoanDataEntryModel i = jdbctemplate.queryForObject(
+//					"select NM_Code from [payout].[dbo].[NM_Code_List] where [ifscCode] = ? and NM_Code like ('NM%')", new ifsc(),
+//					ifscCode);
+//			return i;
+//			
+//		}
+		
+		
 	}
 
 	@Override
 	public int LoanDiscrpancyPullcount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[LoanMasterFile] where Remarks='Discrepancy'",
+				"select COUNT(*) from [payout].[dbo].[LoanMasterFile] where Remarks='Discrepancy' and Onersflag is null",
 				Integer.class);
 		return count;
 	}
@@ -193,7 +224,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 	public List<Loan> LoanDiscrpancyCases(HttpSession s) { // this is list which show in discrpancy pull
 
 		List<Loan> p = jdbctemplate.query(
-				"select ROW_NUMBER() over (order by [policyno] ) as srno, policyno,callid from [payout].[dbo].[LoanMasterFile] where Remarks='Discrepancy'",
+				"select ROW_NUMBER() over (order by [policyno] ) as srno, policyno,callid from [payout].[dbo].[LoanMasterFile] where Remarks='Discrepancy' and Onersflag is null",
 				new DiscrepancyPullCaseRowMapper());
 		return p;
 	}
@@ -215,7 +246,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 	public List<LoanReprocessingModel> fetchLoanDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
 
 		List<LoanReprocessingModel> p = jdbctemplate.query(
-				"select policyno,callid,callsource,location1,days,accountNo,ifsc,NmCode,clientNumber,[customer fullname],[assign name],indicator,discrepancyRemark,* from [payout].[dbo].[LoanMasterFile] where policyno = ? and callid = ? and Remarks='Discrepancy'",
+				"select policyno,callid,callsource,location1,days,accountNo,ifsc,NmCode,clientNumber,[customer fullname],[assign name],indicator,discrepancyRemark,nrenro,custid from [payout].[dbo].[LoanMasterFile] where policyno = ? and callid = ? and Remarks='Discrepancy' and Onersflag is null",
 				new Discrpancy(), policyNo, callId);
 		return p;
 	}
@@ -238,6 +269,8 @@ public class LoanDataEntryRepoImpl implements LoanService {
 			loan.setAssignname(rs.getString("assign name"));
 			loan.setIndicator(rs.getString("indicator"));
 			loan.setDiscrepancyRemark(rs.getString("discrepancyRemark"));
+			loan.setNreNroIndication(rs.getString("nrenro"));
+			loan.setCustid(rs.getString("custid"));
 			return loan;
 		}
 
@@ -246,12 +279,12 @@ public class LoanDataEntryRepoImpl implements LoanService {
 	@Override
 	public String saveDiscrpencyPage(LoanReprocessingModel Discrp) {
 
-		String sql = "update [payout].[dbo].[]  set OneRupeeFlag='Y',AccountNo=?,IFSCCode=?,NMCode=?,Mode=?,clientNumber=? ,Remarks=?,discrpancyRemarkby=? where policyno=?";
-		jdbctemplate.update(sql,  Discrp.getAccountNo(), Discrp.getIfsc(), Discrp.getnMCode(),Discrp.getModeofpayment(),Discrp.getClientNumber(),
-				Discrp.getRemarks(), Discrp.getDiscrepancyRemark(),
-				Discrp.getPolicyno());
+		String sql = "update [payout].[dbo].[LoanMasterFile] set Onersflag='Y', accountNo=?,ifsc=? ,NmCode=?,nrenro=?,custid=?,discrepancyRemark=?,remarksOkNotok=? where policyno = ?";
+		jdbctemplate.update(sql, Discrp.getAccountNo(), Discrp.getIfsc(), Discrp.getnMCode(),
+				Discrp.getNreNroIndication(), Discrp.getCustid(), Discrp.getDiscrepancyRemark(),
+				Discrp.getRemarksOkNotok(), Discrp.getPolicyno());
 		return sql;
-	
+
 	}
 
 	
