@@ -43,7 +43,7 @@
 <spring:url value="../js/cheque.js" var="chequejs" />
 <script src="${ chequejs }"></script>
 
-<spring:url value="../js/DE.js" var="dejs" />
+<spring:url value="../js/LoanDE.js" var="dejs" />
 <script src="${ dejs }"></script>
  
 
