@@ -681,9 +681,8 @@
 														<form action="../Upload/uplIBankcncFile" method="post">
 															<button id="IBankcncbtn" name="IBankcncVal" class="upload"
 																value="IBankcncVal">Upload File</button>
-														</form>
-														
-
+														</form> 
+                            
 														<form action="../Upload/upltotElectrFile" method="post">
 															<button id="totelcbtn" name="eleVal" class="upload"
 																value="eleVal">Upload File</button>

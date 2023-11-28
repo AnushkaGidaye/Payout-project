@@ -6,9 +6,11 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.SurrenderDiscModel;
 import com.prodata.Payoutprocess.model.SurrenderModel;
+import com.prodata.Payoutprocess.model.SurrenderPaymentFileModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
@@ -63,7 +65,7 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> ReOneFile(String startdate, String enddate);
 
-	List<SurrenderModel> SurrenderPaymentFile();
+	List<SurrenderPaymentFileModel> SurrenderPaymentFile();
 
 	List<SurrenderModel> surrenderDiscrpancyCaseList(HttpSession s);
 
@@ -76,5 +78,33 @@ public interface SurrenderRepo {
 	List<SurrenderModel> searchCase(HttpSession s, String policyno);
 
 	String saveDis(SurrenderDiscModel discrepancy);
+
+	String updateonersSplit(SurrenderModel surrender);
+
+	String savediscSplit(SurrenderDiscModel discrepancy);
+
+	String updateReserved(SurrenderModel surrender);
+
+	List<SurrenderModel> assignToBranchfile();
+
+	List<SurrenderModel> assignToSPC();
+
+	List<SurrenderModel> assignToCSU();
+
+	List<SurrenderModel> SurrenderExport();
+
+	int surrenderAssigmentResolveCount(HttpSession s);
+
+	List<SurrenderModel> surrenderAssigmentResolveCaseList(HttpSession s);
+
+	List<SurrenderModel> fetchSurrenderResolvedPolicy(String policyNo, HttpSession s, String callID);
+
+	String updateOneRupeeResolve(SurrenderModel surrender);
+
+	String saveDisResolved(SurrenderDiscModel discrepancy);
+
+	
+
+
 
 }

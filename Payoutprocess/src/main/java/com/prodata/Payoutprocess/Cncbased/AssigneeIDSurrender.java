@@ -18,7 +18,7 @@ import com.prodata.Payoutprocess.Service.SurrenderUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
-public class AssigneeIDSurrender implements UploadProcessor{
+public class AssigneeIDSurrender implements UploadProcessor {
 
 	@Autowired
 	SurrenderUploadService surrenderUploadService;
@@ -38,51 +38,41 @@ public class AssigneeIDSurrender implements UploadProcessor{
 				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 			}
 
-//			if (!validateHeader(excelColums)) {
-//				return "failed";
-//			}
-
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
 //				if (row.getCell(0) == null)
 //					break;
+				String contractno = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
+//				Double assigneId = row.getCell(1).getNumericCellValue();
+				String assigneId = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+				String assigneName = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+				String clientNumber = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
+				String policyStatus = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
+				Double suspensAmt = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
+				String custFullName = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
+				String custIndicator = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
+				String dateOfDeath = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
 
-				String contractNo = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
-				String callId = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String callType = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
-				String subType = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-				String status = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String vendor = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
-				String mandateNumber = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String prnNumber = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-				String spaarcStatus = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
-				String spaarcRemarks = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
-				String leerror = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
-				String receivedDate = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
-				String processedDate = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
-				String allocationDate = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
-				String modifiedBy = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
-				String cntrlMStatus = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
-				String cntrlMPrnNo = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
-				String cntrlMMandateNo = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
+				surrenderUploadService.insert_payoutContractLevel(contractno, assigneId, assigneName, clientNumber,
+						policyStatus, suspensAmt, custFullName, custIndicator, dateOfDeath, paramList);
 
-				surrenderUploadService.insertcordysreportprn(contractNo, callId, callType, subType, status, vendor,
-						mandateNumber, prnNumber, spaarcStatus, spaarcRemarks, leerror, receivedDate, processedDate,
-						allocationDate, modifiedBy, cntrlMStatus, cntrlMPrnNo, cntrlMMandateNo, paramList);
 			}
 
-			surrenderUploadService.insertcordysreportprn(paramList, s);
+			surrenderUploadService.insert_payoutContractLevel(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Allocation Report'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Assignee ID File'");
 
-		} catch (Exception e) {
+		}
+
+		catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
-		return "cordysreportsucessprn";
+
+		return "payoutcontractsucess";
 	}
 
 }

@@ -18,18 +18,16 @@ public interface SurrenderUploadRepo {
 
 	public String insertpayoutcollection(String query, List<MapSqlParameterSource> params);
 
-	
 	public String insertassignmentmaster(String query, List<MapSqlParameterSource> params);
-	
+
 	public String insertassignmentcoluser(String query, List<MapSqlParameterSource> params);
 
 	public String insertassignmentcreation(String query, List<MapSqlParameterSource> params);
 
 	public String insertbulkcallclosure(String query, List<MapSqlParameterSource> params);
-	
+
 	public String insertSumAssured(String query, List<MapSqlParameterSource> params);
 
-	
 	public String insertMedicalTriggerCase(String query, List<MapSqlParameterSource> params);
 
 	public String insertMedicalFixFile(String query, List<MapSqlParameterSource> params);
@@ -38,11 +36,16 @@ public interface SurrenderUploadRepo {
 
 	public String insertcordysreportprn(String sql, List<MapSqlParameterSource> paramList);
 
-	public String insertChequeOneRs(String sql, List<MapSqlParameterSource> paramList);
-
 	public String insertpayoutcontractCL(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insertRepatStatus(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insert_payoutContractLevel(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insertSurrenderOneRs(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertclientID(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertPRNUpload(String sql, List<MapSqlParameterSource> paramList);
 
 }

@@ -99,7 +99,7 @@ public class AssignementCallClosureSurrender implements UploadProcessor {
 			surrenderUploadService.insertpayoutcontractCL(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Payout_Contract_Level_Prompt'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Assignment Call Closure'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

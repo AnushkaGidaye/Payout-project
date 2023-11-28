@@ -1,0 +1,167 @@
+package com.prodata.Payoutprocess.Cncbased;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.repo.SurrenderRepo;
+
+@Controller
+@RequestMapping("/ReUploadsurrenderFile")
+public class SurrenderReUploadController {
+
+	@Autowired
+	ApplicationContext context;
+
+	@Autowired
+	SurrenderRepo surrenderRepo;
+
+	List<String> allFiles = new ArrayList<>(); // Initialize with all available files
+
+	@GetMapping("/")
+	public String index(Model model) {
+		model.addAttribute("remainingFiles", allFiles);
+		return "Surrender";
+	}
+
+	@PostMapping("/uploadFile")
+	public String freelookrefundupload(@RequestParam("file") MultipartFile file,
+			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
+			throws IOException, IndexOutOfBoundsException {
+
+		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
+			model.addAttribute("notvalidationMessage", "Please Select File...!");
+			return "column";
+		}
+
+		UploadProcessor fileProcessor = null;
+
+		if ("DE Report".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(CordysReportSurrenderReUpload.class);
+
+		}
+
+		else if ("Allocation Report".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AllocationFileReSurrender.class);
+
+		}
+
+		else if ("NAME CHEKICNG Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqNameChekicngStatusControllerSurrender.class);
+		}
+
+		else if ("Assignment Call Closure".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(AssignementCallClosureSurrender.class);
+		}
+
+		else if ("Reserved Pool".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ReservedPoolUpload.class);
+		}
+
+		else if ("Payment_Authorization_SE06".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PRNUploadController.class);
+
+		}
+
+		else {
+
+			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
+
+			return "Surrender";
+
+		}
+
+		String response = fileProcessor.processFile(file, s);
+
+		if (response.equals("cordysreportsucess")) {
+
+			model.addAttribute("validationMessage", "DE Report File Sucessfully Uploaded ...!");
+
+		}
+
+		if (response.equals("cordysreportsucessprn")) {
+
+			model.addAttribute("validationMessage", "Allocation Report File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("ClientLevelDataFileSucess")) {
+
+			model.addAttribute("validationMessage", "Client Level Data File Sucessfully Uploaded ...!");
+		}
+
+		else if (response.equals("ChqNameChekicngStatusControllerSurrenderSucess")) {
+
+			model.addAttribute("validationMessage", "Re.1 File Sucessfully Uploaded ...!");
+		}
+
+		else if (response.equals("payoutcontractsucessCL")) {
+
+			model.addAttribute("validationMessage", "Call Closed File Sucessfully Uploaded ...!");
+		}
+
+		else if (response.equals("RepatSucess")) {
+
+			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("Bulkcallclosureformat")) {
+
+			model.addAttribute("validationMessage", "Bulk Call Closure Format File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("payoutcontractsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("RepatSucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("PRNSucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		}
+
+		List<String> uploadList = surrenderRepo.fetchFileName();
+		model.addAttribute("uploadList", uploadList);
+
+		int decount, disccount, re1count;
+		decount = surrenderRepo.getDeCount();
+		disccount = surrenderRepo.getDiscCount();
+		re1count = surrenderRepo.getRe1Count();
+
+		s.setAttribute("decount", decount);
+		s.setAttribute("disccount", disccount);
+		s.setAttribute("re1count", re1count);
+
+		return "Surrender";
+	}
+}

@@ -30,6 +30,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.SurrenderModel;
+import com.prodata.Payoutprocess.model.SurrenderPaymentFileModel;
 import com.prodata.Payoutprocess.repo.SurrenderRepo;
 
 @Service
@@ -90,8 +91,7 @@ public class SurrenderPaymentFile implements ExportProcessor {
 		style.setBorderLeft(BorderStyle.THIN);
 
 		XSSFCellStyle style1 = workbook.createCellStyle();
-		style1.setFont(font);
-		style1.setDataFormat(fmt2.getFormat("@"));
+
 		style1.setBorderTop(BorderStyle.THIN);
 		style1.setBorderBottom(BorderStyle.THIN);
 		style1.setBorderRight(BorderStyle.THIN);
@@ -151,7 +151,7 @@ public class SurrenderPaymentFile implements ExportProcessor {
 		headerCell18.setCellValue("OLD_PRN");
 		headerCell18.setCellStyle(style);
 
-		List<SurrenderModel> transactionList = surrenderRepo.SurrenderPaymentFile();
+		List<SurrenderPaymentFileModel> transactionList = surrenderRepo.SurrenderPaymentFile();
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -160,47 +160,45 @@ public class SurrenderPaymentFile implements ExportProcessor {
 			XSSFCell factoryhouse = empDataRow.createCell(2);
 			XSSFCell bankbranchcode = empDataRow.createCell(3);
 			XSSFCell ifsccode = empDataRow.createCell(4);
-			XSSFCell paymentReason = empDataRow.createCell(5);
-			XSSFCell acountno = empDataRow.createCell(6);
-			XSSFCell accounttype = empDataRow.createCell(7);
-			XSSFCell name = empDataRow.createCell(8);
-			XSSFCell amount = empDataRow.createCell(9);
-			XSSFCell type = empDataRow.createCell(10);
-			XSSFCell dispatchby = empDataRow.createCell(11);
-			XSSFCell branchname = empDataRow.createCell(12);
-			XSSFCell instructions = empDataRow.createCell(13);
-			XSSFCell gmid = empDataRow.createCell(14);
-			XSSFCell sascode = empDataRow.createCell(15);
-			XSSFCell sastype = empDataRow.createCell(16);
-			XSSFCell ownerid = empDataRow.createCell(17);
-			XSSFCell old_prn = empDataRow.createCell(18);
+			XSSFCell acountno = empDataRow.createCell(5);
+			XSSFCell accounttype = empDataRow.createCell(6);
+			XSSFCell name = empDataRow.createCell(7);
+			XSSFCell amount = empDataRow.createCell(8);
+			XSSFCell type = empDataRow.createCell(9);
+			XSSFCell dispatchby = empDataRow.createCell(10);
+			XSSFCell branchname = empDataRow.createCell(11);
+			XSSFCell instructions = empDataRow.createCell(12);
+			XSSFCell gmid = empDataRow.createCell(13);
+			XSSFCell sascode = empDataRow.createCell(14);
+			XSSFCell sastype = empDataRow.createCell(15);
+			XSSFCell ownerid = empDataRow.createCell(16);
+			XSSFCell old_prn = empDataRow.createCell(17);
 
-			contractno.setCellValue(transactionList.get(row - 1).getPolicyno());
-			modeofpayment.setCellValue(transactionList.get(row - 1).getAccountNumber());
-			factoryhouse.setCellValue(transactionList.get(row - 1).getIfsc());
-			bankbranchcode.setCellValue(transactionList.get(row - 1).getCustomerFullName());
-			ifsccode.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			paymentReason.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			acountno.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			accounttype.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			name.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			amount.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			type.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			dispatchby.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			branchname.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			instructions.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			gmid.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			sascode.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			sastype.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			ownerid.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			old_prn.setCellValue(transactionList.get(row - 1).getPaymentMode());
+			contractno.setCellValue(transactionList.get(row - 1).getContractno());
+			modeofpayment.setCellValue(transactionList.get(row - 1).getModeOfPayment());
+			factoryhouse.setCellValue(transactionList.get(row - 1).getFactoryhouse());
+			bankbranchcode.setCellValue(transactionList.get(row - 1).getBankbranchcode());
+			ifsccode.setCellValue(transactionList.get(row - 1).getIfsccode());
+			acountno.setCellValue(transactionList.get(row - 1).getAcountno());
+			accounttype.setCellValue(transactionList.get(row - 1).getAccounttype());
+			name.setCellValue(transactionList.get(row - 1).getName());
+			amount.setCellValue(transactionList.get(row - 1).getAmount());
+			type.setCellValue(transactionList.get(row - 1).getType());
+			dispatchby.setCellValue(transactionList.get(row - 1).getDispatchby());
+			branchname.setCellValue(transactionList.get(row - 1).getBranchname());
+			instructions.setCellValue(transactionList.get(row - 1).getInstructions());
+			gmid.setCellValue(transactionList.get(row - 1).getGmid());
+			sascode.setCellValue(transactionList.get(row - 1).getSasCode());
+			sastype.setCellValue(transactionList.get(row - 1).getSasType());
+			ownerid.setCellValue(transactionList.get(row - 1).getOwnerid());
+			old_prn.setCellValue(transactionList.get(row - 1).getOld_prn());
+
 
 			contractno.setCellStyle(style1);
 			modeofpayment.setCellStyle(style1);
 			factoryhouse.setCellStyle(style1);
 			bankbranchcode.setCellStyle(style1);
 			ifsccode.setCellStyle(style1);
-			paymentReason.setCellStyle(style1);
 			acountno.setCellStyle(style1);
 			accounttype.setCellStyle(style1);
 			name.setCellStyle(style1);
@@ -224,10 +222,10 @@ public class SurrenderPaymentFile implements ExportProcessor {
 		try (FileOutputStream outputStream = new FileOutputStream(
 
 //				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/BulkAssignmentClosureformat" + today
-				"C:\\Upload/CTM File" + today + ".xlsx")) {
+				"C:\\Upload/CTM File_" + today + ".xlsx")) {
 
 			workbook.write(outputStream);
-			String fileName = "C:\\Upload/CTM File" + today + ".xlsx";
+			String fileName = "C:\\Upload/CTM File_" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();
