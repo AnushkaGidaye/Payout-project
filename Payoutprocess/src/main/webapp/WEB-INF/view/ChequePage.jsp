@@ -71,6 +71,9 @@
 			<li><a href="../Cheque/ChequeDiscrp"> <span class="icon">&#129534;</span> <span class="title"
 					id="lef">Discrepancy Cases</span>
 			</a></li>
+			<li><a href="../Cheque/ChequeAssigneeResolve"> <span class="icon">&#xf170;</span> 
+			<span class="title" id="lef">Assignment Resolved</span> 
+			</a></li>
 			<li><a href="../Cheque/chequePrnPull"> <span class="icon">&#128188;</span> <span class="title"
 					id="lef">PRN Pullout</span>
 			</a></li>
@@ -82,6 +85,9 @@
 			</a></li>
 				<li><a href="../Cheque/repatPull"> <span class="icon">&#128203;</span> <span class="title"
 					id="lef">Repat Pullout</span>
+			</a></li>
+					<li><a href="../Cheque/cheqMultiTransPull"> <span class="icon">&#128203;</span> <span class="title"
+					id="lef">Multiple  Transaction </span>
 			</a></li>
 
 		</ul>

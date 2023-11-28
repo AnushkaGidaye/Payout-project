@@ -60,7 +60,7 @@ public class SCWF5kChequeExport implements ExportProcessor {
 
 		XSSFFont font1 = workbook.createFont();
 		font1.setFontName("Calibri");
-		font1.setColor(IndexedColors.BLACK.getIndex());
+		font1.setColor(IndexedColors.WHITE.getIndex());
 		font1.setFontHeightInPoints((short) 11);
 		font1.setBold(true);
 
@@ -71,7 +71,7 @@ public class SCWF5kChequeExport implements ExportProcessor {
 		XSSFCellStyle style = workbook.createCellStyle();
 		style.setFont(font1);
 		style.setDataFormat(fmt2.getFormat("@"));
-		style.setFillForegroundColor(IndexedColors.CORNFLOWER_BLUE.getIndex());
+		style.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
 		style.setFillPattern(CellStyle.SOLID_FOREGROUND);
 		style.setBorderTop(BorderStyle.THIN);
 		style.setBorderBottom(BorderStyle.THIN);

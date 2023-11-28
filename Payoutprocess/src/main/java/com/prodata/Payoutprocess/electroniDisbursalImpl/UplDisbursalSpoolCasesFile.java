@@ -500,14 +500,15 @@ public class UplDisbursalSpoolCasesFile implements ElectronicDisbursalFileUpload
 	}
 
 	@Override
-	public void uplElectronicDisbursalNatureOfRefund(String type, String paytype, String natureofrefund, String vendor,
+	public void uplElectronicDisbursalNatureOfRefund(String type, String paytype, String natureofrefund, String vendor,String ownership,
 			List<MapSqlParameterSource> list) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("type", type);
 		param.addValue("paytype", paytype);
 		param.addValue("natureofrefund", natureofrefund);
 		param.addValue("vendor", vendor);
-		list.add(param);
+		param.addValue("ownership", ownership);
+       list.add(param);
 
 	}
 

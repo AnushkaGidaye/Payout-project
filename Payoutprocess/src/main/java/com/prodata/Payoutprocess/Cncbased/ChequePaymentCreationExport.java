@@ -26,11 +26,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 
+@Service
 public class ChequePaymentCreationExport implements ExportProcessor {
 
 	@Autowired
@@ -146,8 +148,9 @@ public class ChequePaymentCreationExport implements ExportProcessor {
 		headerCell17.setCellValue("OwnerId");
 		headerCell17.setCellStyle(style);
 
-		headerCell17.setCellValue("OLD_PRN");
-		headerCell17.setCellStyle(style);
+		headerCell18.setCellValue("OLD_PRN");
+		headerCell18.setCellStyle(style);
+		
 		List<ChequeReprocessingModel> transactionList = chequeRepo.paymentCreationfile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 
@@ -155,7 +158,7 @@ public class ChequePaymentCreationExport implements ExportProcessor {
 
 				XSSFRow empDataRow = sheet.createRow(row);
 
-				XSSFCell  contractNo= empDataRow.createCell(0);
+				XSSFCell contractNo= empDataRow.createCell(0);
 				XSSFCell modeOfPayment = empDataRow.createCell(1);
 				XSSFCell factoryHouse = empDataRow.createCell(2);
 				XSSFCell bankBranchCode = empDataRow.createCell(3);
@@ -175,24 +178,24 @@ public class ChequePaymentCreationExport implements ExportProcessor {
 				XSSFCell oldPrn = empDataRow.createCell(17);
 
 
-//				contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
-//				modeOfPayment.setCellValue(transactionList.get(row - 1).getModeOfPayment());
-//				factoryHouse.setCellValue(transactionList.get(row - 1).getFactoryHouse());
-//				bankBranchCode.setCellValue(transactionList.get(row - 1).getBankBranchCode());
-//				ifscCode.setCellValue(transactionList.get(row - 1).getIFSCCode());
-//				accountNo.setCellValue(transactionList.get(row - 1).getAccountNo());
-//				accountType.setCellValue(transactionList.get(row - 1).getAccountType());
-//				name.setCellValue(transactionList.get(row - 1).getName());
-//				amount.setCellValue(transactionList.get(row - 1).getAmount());
-//				type.setCellValue(transactionList.get(row - 1).getType());
-//				dispatchBy.setCellValue(transactionList.get(row - 1).getDispatchBy());
-//				branchName.setCellValue(transactionList.get(row - 1).getBranchName());
-//				instructions.setCellValue(transactionList.get(row - 1).getInstructions());
-//				gmid.setCellValue(transactionList.get(row - 1).getGMID());
-//				sasCode.setCellValue(transactionList.get(row - 1).getSASCode());
-//				sasType.setCellValue(transactionList.get(row - 1).getSASType());
-//				ownerId.setCellValue(transactionList.get(row - 1).getOwnerID());
-//				oldPrn.setCellValue(transactionList.get(row - 1).getOldPRN());
+				contractNo.setCellValue(transactionList.get(row - 1).getPolicyNo());
+				modeOfPayment.setCellValue(transactionList.get(row - 1).getMode());
+				factoryHouse.setCellValue(transactionList.get(row - 1).getFactoryHouse());
+				bankBranchCode.setCellValue(transactionList.get(row - 1).getnMCode());
+				ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
+				accountNo.setCellValue(transactionList.get(row - 1).getAccountNo());
+				accountType.setCellValue(transactionList.get(row - 1).getAccountType());
+				name.setCellValue(transactionList.get(row - 1).getCustFullName());
+				amount.setCellValue(transactionList.get(row - 1).getAmount());
+				type.setCellValue(transactionList.get(row - 1).getType());
+				dispatchBy.setCellValue(transactionList.get(row - 1).getDispatchBy());
+				branchName.setCellValue(transactionList.get(row - 1).getBranchname());
+				instructions.setCellValue(transactionList.get(row - 1).getInstructions());
+				gmid.setCellValue(transactionList.get(row - 1).getGmid());
+				sasCode.setCellValue(transactionList.get(row - 1).getSasCode());
+				sasType.setCellValue(transactionList.get(row - 1).getSasType());
+				ownerId.setCellValue(transactionList.get(row - 1).getOwnerId());
+				oldPrn.setCellValue(transactionList.get(row - 1).getPrn());
 
 				contractNo.setCellStyle(style1);
 				modeOfPayment.setCellStyle(style1);
@@ -224,10 +227,10 @@ public class ChequePaymentCreationExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement"
+				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Cheque Payment Creation"
 						+ today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement"
+			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Cheque Payment Creation"
 					+ today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

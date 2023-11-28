@@ -59,7 +59,9 @@ public class ExceptionAllRepoimpl implements ExceptionAssigneeAllFileRepo {
 		String username = user.getEmpid();
 
 
-		String sql = "INSERT INTO [payout].[dbo].[tbl_totcheque]([Date], [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount], [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason], [NatureOfRefund], [PAYDATE], [AuthDate], [LANno], [AgentID], [PrintingDate], [ChequeNo], [WastageChequeNo], [DispatchDate], [Branchname], [BranchCode], [FinalDecision], [FinalDestination], [Courier], [REF], [PickupDate], [AirwayBillNumber], [Status], [StandardRemarks],INSTRUCTIONS,upl_date,upl_name) VALUES (:date, :customerName, :prnNo, :contractNo, :productCode, :paymentAmount, :netAmt, :tdsAmount, :clientNo, :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo, :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate, :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref, :pickupDate, :airwayBillNumber, :status, :standardRemarks,:instructions,'"
+		Jdbctemplate.update("Truncate table  [payout].[dbo].[tbl_totcheque]");
+
+		String sql = "INSERT INTO [payout].[dbo].[tbl_totcheque]([Date], [CustomerName], [PRNNo], [contractNo], [Productcode], [PaymentAmount], [NetAmt], [TDSAmount], [ClientNo], [PaymentType], [PaymentReason], [NatureOfRefund], [PAYDATE], [AuthDate], [LANno], [AgentID], [PrintingDate], [ChequeNo], [WastageChequeNo], [DispatchDate], [Branchname], [BranchCode], [FinalDecision], [FinalDestination], [Courier], [REF], [PickupDate], [AirwayBillNumber], [Status], [StandardRemarks],[INSTRUCTIONS],[upl_date],[upl_name]) VALUES (:date, :customerName, :prnNo, :contractNo, :productCode, :paymentAmount, :netAmt, :tdsAmount, :clientNo, :paymentType, :paymentReason, :natureOfRefund, :paydate, :authDate, :lanNo, :agentID, :printingDate, :chequeNo, :wastageChequeNo, :dispatchDate, :branchName, :branchcode, :finalDecision, :finalDestination, :Courier, :ref, :pickupDate, :airwayBillNumber, :status, :standardRemarks,:instructions,'"
 				+ today + "',('" + username + "'))";
 
 		int[] rowAff = namedParameterJdbcTemplate.batchUpdate(sql,

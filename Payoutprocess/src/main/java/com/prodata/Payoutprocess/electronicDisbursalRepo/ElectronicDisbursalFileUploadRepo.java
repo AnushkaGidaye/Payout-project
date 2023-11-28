@@ -92,7 +92,7 @@ public interface ElectronicDisbursalFileUploadRepo {
 			String refundmessage, String remarkal, String refunddate, String tilldate, String ageing,
 			String reconstatus, String knockoffda, List<MapSqlParameterSource> list);
 
-	public void uplElectronicDisbursalNatureOfRefund(String type, String paytype, String natureofrefund, String vendor,
+	public void uplElectronicDisbursalNatureOfRefund(String type, String paytype, String natureofrefund, String vendor,String ownership,
 			List<MapSqlParameterSource> list);
 
 }

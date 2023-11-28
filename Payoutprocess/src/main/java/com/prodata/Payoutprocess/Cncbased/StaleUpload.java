@@ -28,7 +28,7 @@ public class StaleUpload implements UploadProcessor {
 		try {
 
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(0);
+			XSSFSheet sheet = workbook.getSheet("Stale output");
 			List<String> excelColums = new ArrayList<String>();
 			XSSFRow headerRow = sheet.getRow(0);
 			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {

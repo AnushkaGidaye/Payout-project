@@ -49,5 +49,12 @@ public interface BoUploadRepo {
 	public String insertSCWFConfirmation(String query, List<MapSqlParameterSource> params);
 
 	public String insertRepatStatus(String query, List<MapSqlParameterSource> params);
+	
+	public String insertStopPaymentResponce(String query, List<MapSqlParameterSource> params);
+	
+	public String insertGokur(String query, List<MapSqlParameterSource> params);
+
+	public String insertAssignToMefile(String query, List<MapSqlParameterSource> params);
+
 
 }

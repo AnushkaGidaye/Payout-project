@@ -27,6 +27,8 @@ public interface ChequeService {
 	
 	List<Cheque>chequeDiscrpancyCases(HttpSession s);
 
+	List<Cheque>chequeAsigneeResolvedCases(HttpSession s);
+
 	
 	List<Cheque>chequePrnPullCases(HttpSession s);
 
@@ -35,6 +37,9 @@ public interface ChequeService {
 	List<Cheque>chequeRepatPullCases(HttpSession s);
 	
 	List<Cheque>chequeOneRsPullCases(HttpSession s);
+	
+	List<Cheque>chequeMulipTransPullCases(HttpSession s);
+
 	
 	List<UserModel> userlist(UserModel user, HttpSession s);
 
@@ -55,7 +60,11 @@ public interface ChequeService {
 	
 	int chequeDiscrpancyPullcount(HttpSession s);
 	
+	int chequeAssigneeResolvedcount(HttpSession s);
+
 	int RepatPullcount(HttpSession s);
+
+	int MultipleTranPullcount(HttpSession s);
 
     int chequeOneRsCount(HttpSession s);
 	
@@ -71,7 +80,12 @@ public interface ChequeService {
 	
 	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
 
+	List<ChequeReprocessingModel> fetchChequeMultiTransDEPolicy(String policyNo, HttpSession s, String callId);
+
 	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeDataEntryModel> fetchChequeAssigneeResolvedDEPolicy(String policyNo, HttpSession s, String callId);
+
 
 	List<ChequeReprocessingModel> fetchChequeOneRsDEPolicy(String policyNo, HttpSession s, String callId);
 	

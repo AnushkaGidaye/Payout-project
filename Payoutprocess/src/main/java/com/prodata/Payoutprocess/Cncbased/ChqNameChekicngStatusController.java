@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,6 +22,9 @@ public class ChqNameChekicngStatusController implements UploadProcessor {
 
 	@Autowired
 	BoUploadService Bouploadservice;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -188,7 +192,15 @@ public class ChqNameChekicngStatusController implements UploadProcessor {
 			}
 
 			Bouploadservice.insertChequeOneRs(paramList, s);
-
+			
+			jdbctemplate.update(
+					"update a set  a.OneRsRemark=b.Remark2 from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_ChequeOneRs]  b where a.AccountNo=b.BANKACCKEY");
+			
+			jdbctemplate.update(
+					"update [payout].[dbo].[cheque_reprocessing_revalidation] set OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
+			jdbctemplate.update(
+					"update [payout].[dbo].[cheque_reprocessing_revalidation] set Discflag='Y' where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";

@@ -175,9 +175,9 @@
 									<tr>
 										<td><b>Reason</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											style="width: 570px" name="sparcPrn" id="epmRecevDate"
-											readonly onDrag="return false" onDrop="return false"
-											class="readonly" value="${discrplist.getDiscrepancyTag() }"></td>
+											style="width: 570px" name="discrepancyTag" id="epmRecevDate"
+										      onDrag="return false" onDrop="return false"
+										      value="${discrplist.getDiscrepancyTag() }"></td>
 									</tr>
 
 									<tr>

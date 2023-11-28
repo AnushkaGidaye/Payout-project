@@ -115,7 +115,6 @@ public class SpcAssignment implements ExportProcessor {
 			XSSFCell assignee = empDataRow.createCell(3);
 			XSSFCell notesbyassignor = empDataRow.createCell(4);
 			XSSFCell decision = empDataRow.createCell(5);
-		
 			
 			callId.setCellValue(transactionList.get(row - 1).getCallid());
 			assigneegroup.setCellValue(transactionList.get(row - 1).getAssigneegroup());
@@ -131,8 +130,6 @@ public class SpcAssignment implements ExportProcessor {
 			assignee.setCellStyle(style1);
 			notesbyassignor.setCellStyle(style1);
 			decision.setCellStyle(style1);
-			
-			
 			
 		}
 

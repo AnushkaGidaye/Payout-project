@@ -22,4 +22,6 @@ public interface CncFileUploadRepo {
 
 	public String insertmasterchecklist(String query, List<MapSqlParameterSource> params);
 
+	public String insertPayoutAging(String query, List<MapSqlParameterSource> params);
+
 }

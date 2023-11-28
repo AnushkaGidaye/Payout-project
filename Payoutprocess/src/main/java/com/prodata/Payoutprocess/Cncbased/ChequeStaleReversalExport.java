@@ -26,11 +26,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 
+@Service
 public class ChequeStaleReversalExport  implements ExportProcessor{
 
 	
@@ -120,9 +122,9 @@ public class ChequeStaleReversalExport  implements ExportProcessor{
 
 			try (FileOutputStream outputStream = new FileOutputStream(
 
-					"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/5k SCWF" + today + ".xlsx")) {
+					"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Stale Reversal" + today + ".xlsx")) {
 				workbook.write(outputStream);
-				String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/5k SCWF" + today
+				String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Stale Reversal" + today
 						+ ".xlsx";
 				File file = new File(fileName);
 				System.out.println("file name is............. " + file);

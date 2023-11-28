@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Controller.NewMergeIFSCController;
+import com.prodata.Payoutprocess.Controller.PayoutAgingController;
 import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.impl.FreelookServiceImpl;
 import com.prodata.Payoutprocess.UploadSP.UplServiceImpl;
@@ -102,6 +103,10 @@ public class CentralFileUploadController {
 
 			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
+		}else if ("Aging".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PayoutAgingController.class);
+
 		} else if ("NewBankMergeList".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(NewMergeIFSCController.class);
@@ -162,6 +167,9 @@ public class CentralFileUploadController {
 
 		} else if (response.equals("MergeFilesucess")) {
 			model.addAttribute("validationMessageass", "New Bank merge File Uploaded Sucessfully ...");
+
+		}else if (response.equals("Agingsucess")) {
+			model.addAttribute("validationMessageass", "Aging  File Uploaded Sucessfully ...");
 
 		} else if (response.equals("column")) {
 

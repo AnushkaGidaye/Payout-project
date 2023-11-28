@@ -70,10 +70,11 @@ public class ElectronicDisbursalNatureOfRefundFileUpl implements CollectionFileU
 					String paytype = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 					String natureofrefund = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 					String vendor = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
+					String ownership = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
 
 					// Create a DataObject object and populate it with the values
 					upldisbursalspoolcasesfile.uplElectronicDisbursalNatureOfRefund(type, paytype, natureofrefund,
-							vendor, paramList);
+							vendor, ownership,paramList);
 				}
 
 				electronidisbursaluploadfiles.upl_NatureofRefundFile(paramList, s);
