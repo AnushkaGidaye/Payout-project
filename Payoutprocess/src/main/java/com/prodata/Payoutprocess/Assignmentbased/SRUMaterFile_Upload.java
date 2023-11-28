@@ -64,7 +64,7 @@ public class SRUMaterFile_Upload implements UploadProcessor {
 				String calltype = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
 				String subtype = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
 				String owner = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
-				String commitTat = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
+				int commitTat = row.getCell(12) != null ? row.getCell(12).getCellType() : 0;
 				String escDate = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
 				String tracker = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
 				String CallSourceRef = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";

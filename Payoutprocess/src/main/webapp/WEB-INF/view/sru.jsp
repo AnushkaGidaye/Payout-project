@@ -133,8 +133,7 @@
 										<td><b>Policy Status </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="policystatus" id="policystatus"
-											value="${policylist.getPolicystatus() }" class="readonly"
-											readonly></td>
+											value="${policylist.getPolicystatus() }" ></td>
 									</tr>
 
 									<tr>
@@ -238,7 +237,7 @@
 										<td><b>Remarks </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											style="margin-left: 50px" name="remark" id="remark"
-											class="readonly" readonly value="${policylist.getRemark() }"></td>
+											value="${policylist.getRemark() }"></td>
 									</tr>
 
 								</table>

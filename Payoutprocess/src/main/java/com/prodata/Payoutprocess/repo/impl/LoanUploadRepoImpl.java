@@ -139,7 +139,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		jdbctemplate.update(
 				"update a set a.amount=b.Amt from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_LoanAmount] b where a.policyno=b.policyno");
 
-		final String query = "select CHDRNUM,REQNTYPE,'01',BANKKEY,'',BANKACCKEY,'S',BRANCHDESC,'','LN','COURIER','','','00000000','LP','LT',CLNTNUM,'' from tbl_LoanNameCheckingStatus where NameCheckingflag='Y' and upl_date between '"
+		final String query = "select CHDRNUM,REQNTYPE,'01',BANKKEY,'',BANKACCKEY,'S',BRANCHDESC,'','LN','COURIER','','','00000000','LP','LT',CLNTNUM,'' from tbl_LoanNameCheckingStatus where NameCheckingflag='Y' and uplDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);

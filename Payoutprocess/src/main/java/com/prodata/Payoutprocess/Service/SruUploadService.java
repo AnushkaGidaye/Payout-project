@@ -19,7 +19,7 @@ public interface SruUploadService {
 
 	public void insertsrufile(String callid, String custType, String recvddate, String recvdTime, String assigneddate,
 			String assignedtime, String assignedby, String callcategory, String masterCallType, String calltype,
-			String subtype, String owner, String commitTat, String escDate, String tracker, String CallSourceRef,
+			String subtype, String owner, int commitTat, String escDate, String tracker, String CallSourceRef,
 			String status, String aging, String agingHHMM, String hni, String prodcode, String nri,
 			String applicationno, String policyno,String channelDiscreption, List<MapSqlParameterSource> list, HttpSession s);
 	

@@ -65,8 +65,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.bankaccno = b.modify_banckAccNo from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankaccno is null");
 			jdbctemplate.update(
 					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandatestatus is null");
-			jdbctemplate.update(
-					"update [payout].[dbo].payoutfile set effectivedate = FORMAT(cast(effectivedate as date),'dd-MM-yyyy')");
+			//jdbctemplate.update("update [payout].[dbo].payoutfile set effectivedate = FORMAT(cast(effectivedate as date),'dd-MM-yyyy')");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'True' where epmac=bankaccno");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=bankaccno");
 			jdbctemplate.update(
