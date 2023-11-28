@@ -84,6 +84,27 @@ public class SurrenderUploadController {
 			fileProcessor = context.getBean(PayoutContractLevelPromptSurrender.class);
 		}
 
+		else if ("NAME CHEKICNG Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqNameChekicngStatusControllerSurrender.class);
+		}
+
+		else if ("Assignment Call Closure".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(AssignementCallClosureSurrender.class);
+		}
+
+
+		else if ("Repat File".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(RepatUploadSurrender.class);
+		}
+
+		else if ("Assignee ID File".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(AssigneeIDSurrender.class);
+		}
+
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -98,45 +119,42 @@ public class SurrenderUploadController {
 
 			model.addAttribute("validationMessage", "DE Report File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("thirdpartysucess")) {
+		}
 
-			model.addAttribute("validationMessage", "Third Party Payment File Sucessfully Uploaded ...!");
+		if (response.equals("cordysreportsucessprn")) {
 
-		} else if (response.equals("medicalsuccess")) {
+			model.addAttribute("validationMessage", "Allocation Report File Sucessfully Uploaded ...!");
 
-			model.addAttribute("validationMessage", "Medical Trigger Cases File Sucessfully Uploaded ...!");
+		}
 
-		} else if (response.equals("mwpaquery sucess")) {
-
-			model.addAttribute("validationMessage", "MWPA Query File Sucessfully Uploaded ...!");
-
-		} else if (response.equals("payoutcontractsucess")) {
+		else if (response.equals("payoutcontractsucess")) {
 
 			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("payoutcollectionsucess")) {
 
 			model.addAttribute("validationMessage", "Payout Collection Prompt File Sucessfully Uploaded ...!");
-		} else if (response.equals("assignmentmastersucess")) {
+		}
+
+		else if (response.equals("assignmentmastersucess")) {
 
 			model.addAttribute("validationMessage", "Assignment Master  File Sucessfully Uploaded ...!");
-		} else if (response.equals("NewMedicalsucess")) {
+		}
 
-			model.addAttribute("validationMessage", "New Medical Charges  File Sucessfully Uploaded ...!");
-		} else if (response.equals("stalereversalsucess")) {
+		else if (response.equals("payoutcontractsucessCL")) {
 
-			model.addAttribute("validationMessage", "Bulk Assignment Creation File Sucessfully Uploaded ...!");
-		} else if (response.equals("BulkAssignmentCreationsucess")) {
+			model.addAttribute("validationMessage", "payoutcontractsucessCL File Sucessfully Uploaded ...!");
+		}
+
+		else if (response.equals("BulkAssignmentCreationsucess")) {
 
 			model.addAttribute("validationMessage", "Unclaim Reversal File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("Bulkcallclosureformat")) {
+		}
+
+		else if (response.equals("Bulkcallclosureformat")) {
 
 			model.addAttribute("validationMessage", "Bulk Call Closure Format File Sucessfully Uploaded ...!");
-
-		} else if (response.equals("column")) {
-
-			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
 

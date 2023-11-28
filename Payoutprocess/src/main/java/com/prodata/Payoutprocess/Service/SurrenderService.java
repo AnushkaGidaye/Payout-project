@@ -32,4 +32,6 @@ public interface SurrenderService {
 
 	List<SurrenderModel> fetchSurrenderDiscPolicy(String policyNo, HttpSession s, String callID);
 
+	List<SurrenderModel> searchCase(HttpSession s, String policyno);
+
 }

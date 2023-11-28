@@ -43,7 +43,7 @@
 <spring:url value="../js/cheque.js" var="chequejs" />
 <script src="${ chequejs }"></script>
 
-<spring:url value="../js/DE.js" var="dejs" />
+<spring:url value="../js/LoanDE.js" var="dejs" />
 <script src="${ dejs }"></script>
  
 
@@ -122,7 +122,7 @@
 
 														<tr>
 															<td>Policy No :</td>
-															<td><input type="text" name="policyNo"
+															<td><input type="text" name="policyno"
 																id="rpolicyno" onDrag="return false"
 																onDrop="return false" readonly tabindex=-1
 																value="${policylist.getPolicyno()}"></td>
@@ -431,8 +431,8 @@
 													
 													
 														<td>M-IFSC code :<span class="starmark"></span></td>
-														<td><input type="text" name="ifscCode" value="${policylist.getMasterIFSC()}"
-															id="mifscCode" value="" onblur="getIfscDetails(this)"
+														<td><input type="text" name="ifsc" value="${policylist.getMasterIFSC()}"
+															id="mifscCodel" value="" onblur="getIfscDetails(this)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
 															onDrop="return false" autocomplete="off"><input type="hidden" id="mifsc"  value="${policylist.getMasterIFSC()}" >
 														   </td>
@@ -624,13 +624,13 @@
 														<td>
 															<div class="disctag" id="reasonsdis" style="display: none;" >
 
-																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyTag"
+																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyRemark"
 																	items="${ displaydata }" path="displaydata" />
 																<!-- </br>  -->
 																<input type="checkbox" name="DiscrepancyTag"
 																	value="${ displaydata }" id="othersreason"> <span
 																	id="others">OTHER</span> <input type="text"
-																	name="otherdis" id="adddiscr" autocomplete="off">
+																	name="discrepancyRemark" id="adddiscr" autocomplete="off">
 
 															</div>
 														</td>
@@ -753,9 +753,8 @@
 							<input type="submit" name="submit" value="Save" class="save"
 								id="sav">
 							<!-- <button>Save and Home</button> -->
-							<input type="submit" name="submit" value="Save and Next"
-								class="save" id="sav1">
-							<button type="reset">Reset</button>
+<!-- 							<input type="submit" name="submit" value="Save and Next"class="save" id="sav1"> -->
+<!-- 							<button type="reset">Reset</button> -->
 <!-- 							<button type="button"> -->
 <%-- 								<a href="/mainapp/${controller}/show">Back</a> --%>
 <!-- 							</button> -->

@@ -8,18 +8,17 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class UplServiceImpl {
-	
+
 	@Autowired
 	public JdbcTemplate jdbctemplate;
-	
+
 	@Autowired
 	UploadRepo upldrepo;
 
-
 	public int uplhld() {
-		
-		int flag=0;
-		File directory = new File("C:\\Upload\\");
+
+		int flag = 0;
+		File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
 
 		File file = null;
@@ -29,12 +28,11 @@ public class UplServiceImpl {
 				if (file.exists()) {
 					try {
 						boolean f = upldrepo.uplhldFile(string);
-						
-						if (f == true) {
-							
-								flag = 1;
 
-							
+						if (f == true) {
+
+							flag = 1;
+
 						}
 
 					}
@@ -46,8 +44,9 @@ public class UplServiceImpl {
 					}
 				}
 			}
-	}
+		}
 		return flag;
+
 }
 	
 	
@@ -87,28 +86,26 @@ public int uplIBankcnc() {
 	}
 		return flag;
 }
-	
 
-	public int uplcnc() {
-		
-		int flag=0;
-// 		File directory = new File("D:\\CNC\\");
- 		File directory = new File("//192.168.6.211/upload/Payout Upload/");
- 		String[] n = directory.list();
+  public int uplcnc() {
 
-		File file = null;
+		int flag = 0;
+// 		File directory = new File("C:\\Upload\\");
+		File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		String[] n = directory.list();
+
+    File file = null;
 		for (String string : n) {
 			if (string.contains("CNC")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
 						boolean f = upldrepo.uplcncFile(string);
-						
-						if (f == true) {
-							
-								flag = 1;
 
-							
+						if (f == true) {
+
+							flag = 1;
+
 						}
 
 					}
@@ -120,14 +117,13 @@ public int uplIBankcnc() {
 					}
 				}
 			}
-	}
+		}
 		return flag;
-}
-	
-	
-public int upltotElec() {
-		
-		int flag=0;
+	}
+
+	public int upltotElec() {
+
+		int flag = 0;
 		File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
 
@@ -138,12 +134,11 @@ public int upltotElec() {
 				if (file.exists()) {
 					try {
 						boolean f = upldrepo.upltotElecFile(string);
-						
-						if (f == true) {
-							
-								flag = 1;
 
-							
+						if (f == true) {
+
+							flag = 1;
+
 						}
 
 					}
@@ -155,7 +150,7 @@ public int upltotElec() {
 					}
 				}
 			}
-	}
+		}
 		return flag;
-}
+	}
 }

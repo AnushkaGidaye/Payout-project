@@ -38,6 +38,10 @@ public interface SurrenderUploadRepo {
 
 	public String insertcordysreportprn(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insertChequeOneRs(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertpayoutcontractCL(String sql, List<MapSqlParameterSource> paramList);
+
 
 
 

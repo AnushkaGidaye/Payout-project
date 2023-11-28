@@ -101,9 +101,9 @@ public class ChequeUploadController {
 		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(UnclaimChequeUpload.class);
-		} else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("SCWF Reversal Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
-			fileProcessor = context.getBean(SCWFConfirmationUpload.class);
+			fileProcessor = context.getBean(SCWFReversalConfirmationUpload.class);
 		} else if ("Stop Payment Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(StopPaymentConfirmationUpload.class);
@@ -116,6 +116,12 @@ public class ChequeUploadController {
 		}else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqNameChekicngStatusController.class);
+		}else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqSCWFConfirmUPlController.class);
+		}else if ("Repat Status".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqRepatStatusUploadController.class);
 		}
 
 		else {
@@ -186,8 +192,16 @@ public class ChequeUploadController {
 		
 		}else if (response.equals("OneRssucess")) {
 
-			model.addAttribute("validationMessage", "Recon Team File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "CHQ NAME CHKEICNG Status File Sucessfully Uploaded ...!");
 	
+	}else if (response.equals("SCWFConfirmationSucess")) {
+
+		model.addAttribute("validationMessage", "SCWF Confirmation File Status File Sucessfully Uploaded ...!");
+
+	}else if (response.equals("RepatSucess")) {
+
+		model.addAttribute("validationMessage", "Repat Status File Sucessfully Uploaded ...!");
+
 	}else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");

@@ -34,7 +34,7 @@ public class ChequeController {
 
 	@Autowired
 	BaseFileT_180Service baseFileServices;
-	
+
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
 
@@ -62,11 +62,18 @@ public class ChequeController {
 		return "ChequePage";
 
 	}
-	
+
 	@GetMapping("/todolistcheque")
 	public String todolistcheque(Model m) {
-		
+
 		return "TodoListCheque";
+	}
+	
+	
+	@GetMapping("/Export")
+	public String Export(Model m) {
+
+		return "Export";
 	}
 
 	@GetMapping("/excuteQuery")
@@ -90,37 +97,41 @@ public class ChequeController {
 
 	}
 
-	
 	@PostMapping("/backMwpa")
 	public String backMwpa() {
-		
+
 		return "redirect:/Cheque/chequeMWPAPull";
 	}
-	
-	
+
 	@PostMapping("/backReconsile")
 	public String backReconsile() {
-		
+
 		return "redirect:/Cheque/ChequeReconcile";
 	}
-	
+
 	@PostMapping("/backprn")
 	public String backprn() {
-		
+
 		return "redirect:/Cheque/chequePrnPull";
 	}
-	
+
 	@PostMapping("/backDiscrp")
 	public String backDiscrp() {
-		
+
 		return "redirect:/Cheque/ChequeDiscrp";
 	}
-	
 
 	@PostMapping("/backDE")
 	public String backDE() {
-		
+
 		return "redirect:/Cheque/ChequeCases";
+	}
+
+
+	@PostMapping("/backrepat")
+	public String backrepat() {
+
+		return "redirect:/Cheque/repatPull";
 	}
 	
 	@GetMapping("/ChequeCases")
@@ -139,22 +150,21 @@ public class ChequeController {
 		return "TodoListCheque";
 
 	}
-	
-	
+
 	@GetMapping("/ChequeDiscrp")
-	public String ChequeDiscrp(Model m, HttpSession s,UserModel user) {
+	public String ChequeDiscrp(Model m, HttpSession s, UserModel user) {
 		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
 		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
-		int count= checkReprocessingService.chequeDiscrpancyPullcount(s);
-		List<Cheque> list= checkReprocessingService.chequeDiscrpancyCases(s);
-		
+		int count = checkReprocessingService.chequeDiscrpancyPullcount(s);
+		List<Cheque> list = checkReprocessingService.chequeDiscrpancyCases(s);
+
 		m.addAttribute("userlist", userlist);
 		m.addAttribute("loginuser", loginuser);
 		m.addAttribute("count", count);
 		m.addAttribute("list", list);
 
 		return "ChequeDiscrepancy";
-		
+
 	}
 
 	@GetMapping("/ChequeReconcile")
@@ -201,11 +211,23 @@ public class ChequeController {
 		return "ChequeMWPAPull";
 
 	}
-	
-	
-	
-	
-	
+
+	@GetMapping("/repatPull")
+	public String repatPull(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.RepatPullcount(s);
+		List<Cheque> list = checkReprocessingService.chequeRepatPullCases(s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+
+		return "ChequeRepat";
+
+	}
+
 	@GetMapping("/chequeOneRsPull")
 	public String chequeOneRsPull(Model m, HttpSession s, UserModel user) {
 		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
@@ -220,8 +242,6 @@ public class ChequeController {
 		return "ChequeOneRsPull";
 
 	}
-	
-	
 
 	@PostMapping("/searchCase")
 	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
@@ -258,7 +278,29 @@ public class ChequeController {
 		return "ChequeDEPage";
 	}
 
-	@GetMapping("/reconsileDE")
+	@GetMapping("/repatDE") // policy no and call id through fetch data in repat pull from database
+	public String repatDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeDataEntryModel> repatlist = checkReprocessingService.fetchChequeRepatDEPolicy(policyNo, s, callID);
+		List<String> displaydata = chequeservice.fetchdiscripancytag();
+
+		List<String> displaydisc = chequeservice.fetchdiscripancytag();
+
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("repatlist", repatlist);
+		m.addAttribute("displaydata", displaydata);
+		m.addAttribute("displaydisc", displaydisc);
+
+		return "ChequeRepatDE";
+
+	}
+
+	@GetMapping("/reconsileDE") // policy no and call id through fetch data in Reconsile pull from database
 	public String reconsileDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 
@@ -276,9 +318,7 @@ public class ChequeController {
 		return "ChequeReconciledDE";
 
 	}
-	
-	
-	
+
 	@GetMapping("/oneRsDE")
 	public String oneRsDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
@@ -287,29 +327,17 @@ public class ChequeController {
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
-		List<ChequeReprocessingModel> oneRslist = checkReprocessingService.fetchChequeOneRsDEPolicy(policyNo, s,callID);
+		List<ChequeReprocessingModel> oneRslist = checkReprocessingService.fetchChequeOneRsDEPolicy(policyNo, s,
+				callID);
 		List<String> displaydata = baseFileServices.discripancytag();
 
 		s.setAttribute("currentdate", currentdate);
 		m.addAttribute("oneRslist", oneRslist);
 		m.addAttribute("displaydata", displaydata);
-	    
+
 		return "ChequeOneRsDE";
 
 	}
-
-//	@PostMapping("/savedataentry")
-//	public String savedataentry(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
-//			HttpSession s) {
-////
-////		User user = (User) s.getAttribute("user");
-////		String Username = user.getUsername();
-////		checkReprocessingService.insertDataEntryDetails(tracker, Username);
-////
-////		System.out.println(" Saved Asset Pool" + tracker.getApplication_No() + Username);
-////
-////		return "redirect:/NB/Dataentry";
-//	}
 
 	@GetMapping("/mwpaDE")
 	public String mwpaDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
@@ -328,7 +356,7 @@ public class ChequeController {
 	}
 
 	@GetMapping("/prnDE")
-    public String prnDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+	public String prnDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
@@ -341,8 +369,6 @@ public class ChequeController {
 		return "ChequePRNDE";
 	}
 
-	
-
 	@GetMapping("/getIfscDetails")
 	@ResponseBody
 	public ChequeDataEntryModel getIfscDetails(ChequeDataEntryModel cnc, @RequestParam("ifscCode") String ifscCode) {
@@ -350,10 +376,10 @@ public class ChequeController {
 		ChequeDataEntryModel ifscdetails;
 		try {
 			ifscdetails = checkReprocessingService.getifsccode(ifscCode);
-			
-			System.out.println("Ifsc ===="+ ifscCode);
 
-			return  ifscdetails;
+			System.out.println("Ifsc ====" + ifscCode);
+
+			return ifscdetails;
 
 		} catch (EmptyResultDataAccessException e) {
 
@@ -363,24 +389,21 @@ public class ChequeController {
 		}
 	}
 
-		
-	
 	@GetMapping("/discrpancyDE")
-	public String discrpancyDE(@RequestParam("policyNo") String policyNo,@RequestParam("Callid") String callID,Model m,
-			HttpSession s) {
+	public String discrpancyDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
+			Model m, HttpSession s) {
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
-		List<ChequeReprocessingModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s, callID);
+		List<ChequeReprocessingModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s,
+				callID);
 
 		s.setAttribute("currentdate", currentdate);
 		m.addAttribute("discrplist", discrplist);
-				return "ChequeDiscrpDE";
-		
+		return "ChequeDiscrpDE";
+
 	}
-	
-	
-	
+
 	@PostMapping("/saveReconsile")
 	public String saveReconsile(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute ChequeReprocessingModel chequerepro, Model m, RedirectAttributes attributes) {
@@ -405,7 +428,7 @@ public class ChequeController {
 		return "redirect:/Cheque/chequePrnPull";
 
 	}
-	
+
 	@PostMapping("/saveDiscrpPull")
 	public String saveDiscrpPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute ChequeReprocessingModel Discrp, Model m, RedirectAttributes attribute) {
@@ -423,17 +446,51 @@ public class ChequeController {
 		if (discrepancy.getDiscrepancyTag() == null) {
 			String updateOneRupee = chequeRepo.updateOneRupee(cheque);
 			return "redirect:/Cheque/ChequeCases?policyno=" + policyNo + "&callid=" + callID;
-		}
-		else {
+		} else {
 //			String insertdiscr=chequeRepo.saveDis(discrepancy);
-			String insertdiscr=chequeRepo.saveDis(cheque);
+			String insertdiscr = chequeRepo.saveDis(cheque);
 			return "redirect:/Cheque/ChequeCases";
 
 		}
-		
 
-	
-	
 	}
+
+	@PostMapping("/saveRepatPull")
+	public String saveRepatPull(@ModelAttribute DiscrepancyModel discrepancy,
+			@ModelAttribute ChequeReprocessingModel cheque, @RequestParam("policyNo") String policyNo,
+			@RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
+
+		if (discrepancy.getDiscrepancyTag() == null) {
+			String updateOneRupee = chequeRepo.updateRepatOneRuee(cheque);
+			// return "redirect:/Cheque/repatPull?policyno=" + policyNo + "&callid=" +
+			// callID;
+			return "redirect:/Cheque/repatPull?policyno=" + policyNo + "&callid=" + callID;
+
+		} else {
+			String insertdiscr = chequeRepo.saveRepat(cheque);
+			return "redirect:/Cheque/repatPull";
+
+		}
+
 }
 
+	@PostMapping("/saveRepatAddDetails")
+	public String saveRepatAddDetails(@ModelAttribute DiscrepancyModel discrepancy,
+			@ModelAttribute ChequeReprocessingModel cheque, @RequestParam("policyNo") String policyNo,
+			@RequestParam("Callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
+
+		if (discrepancy.getdENroDiscrepancyTag() == null) {
+
+			String updateOneRupee = chequeRepo.updateRepatAddDtailOneRupee(cheque);
+			return "redirect:/Cheque/repatDE?policyNo=" + policyNo + "&Callid=" + callID;
+
+		}else {
+			String  insertdiscr=chequeRepo.saveRepatNRo(cheque);
+			return "redirect:/Cheque/repatDE?policyNo=" + policyNo + "&Callid=" + callID;
+
+			
+		}
+
+
+	}
+}

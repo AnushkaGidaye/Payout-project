@@ -118,7 +118,7 @@ public class SurrenderRe1RendingExport implements ExportProcessor {
 			custname.setCellValue(transactionList.get(row - 1).getCustomerFullName());
 			accno.setCellValue(transactionList.get(row - 1).getAccountNumber());
 			ifsccode.setCellValue(transactionList.get(row - 1).getIfsc());
-			addtionRefNo.setCellValue(transactionList.get(row - 1).getContractClient_Number());
+			addtionRefNo.setCellValue(transactionList.get(row - 1).getClientID());
 			paymentReason.setCellValue(transactionList.get(row - 1).getPaymentMode());
 
 			policyno.setCellStyle(style1);
