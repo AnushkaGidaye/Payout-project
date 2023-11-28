@@ -73,11 +73,12 @@ public class ChequeReprocessingExport {
 
 				export = context.getBean(UnclaimReinstatementChequeExport.class);
 
-			} else if ("Stale Reversal".equalsIgnoreCase(chequeddropdown)) { // remaining const and query
+			} else if ("Stale Reversal".equalsIgnoreCase(chequeddropdown)) { // done (Check Query Condition)
 
 				export = context.getBean(ChequeStaleReversalExport.class);
 
-			} else if ("SCWF Reversal".equalsIgnoreCase(chequeddropdown)) { // remaining const and query
+			} else if ("SCWF Reversal".equalsIgnoreCase(chequeddropdown)) { // done (Check Query Condition)
+
 
 				export = context.getBean(ChequeScwfReversalExport.class);
 
@@ -102,7 +103,7 @@ public class ChequeReprocessingExport {
 
 				export = context.getBean(ChequePaymentAuthorizationExport.class);
 
-			} else if ("Payment Creation".equalsIgnoreCase(chequeddropdown)) { // remaining const and query and repoimpl
+			} else if ("Payment Creation".equalsIgnoreCase(chequeddropdown)) { // done
 
 				export = context.getBean(ChequePaymentCreationExport.class);
 			}else if ("Hold Release".equalsIgnoreCase(chequeddropdown)) { // done
@@ -123,6 +124,22 @@ public class ChequeReprocessingExport {
 			}else if ("Screen Capture File".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(UnclaimStaleScwfScreenCaptureConExport.class);   //done 
+			}
+			else if ("Assign To Branch".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(ChequeAssignToBranchExport.class);    //done
+			}else if ("Assign To SPC".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(ChequeAssignToSPCController.class);    //done
+			}else if ("Assign To CSU".equalsIgnoreCase(chequeddropdown)) { 
+
+				export = context.getBean(ChequeAssignToCSUExport.class);   //done
+			}else if ("Bulk Assignment Closure".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(ChequeBulkAssignmentClosureController.class);   //done 
+			}else if ("Bulk Call Closure".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(ChequeBulkCallClosureController.class);    
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);

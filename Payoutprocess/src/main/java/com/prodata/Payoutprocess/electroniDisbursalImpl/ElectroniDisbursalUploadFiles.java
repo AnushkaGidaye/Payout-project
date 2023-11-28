@@ -145,7 +145,7 @@ public class ElectroniDisbursalUploadFiles implements ElectronicDisbursalFileImp
 
 		jdbctemplate.update("truncate table  [payout].[dbo].[tbl_Nature_OF_Refund]");
 
-		String sql = "insert into  [payout].[dbo].[tbl_Nature_OF_Refund]([Type],[PayType],[NatureofRefund],[vendor]) Values(:type,:paytype,:natureofrefund,:vendor)";
+		String sql = "insert into  [payout].[dbo].[tbl_Nature_OF_Refund]([Type],[PayType],[NatureofRefund],[vendor],[ownership]) Values(:type,:paytype,:natureofrefund,:vendor,:ownership)";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 		return rowAff.toString();

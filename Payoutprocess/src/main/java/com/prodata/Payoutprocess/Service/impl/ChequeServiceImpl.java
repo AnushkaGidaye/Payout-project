@@ -73,6 +73,13 @@ public class ChequeServiceImpl implements ChequeService {
 
 
 	@Override
+	public int MultipleTranPullcount(HttpSession s) {
+		return cheqReprocessingRepo.cheqMultipleTransCount(s);
+	}
+
+
+	
+	@Override
 	public List<Cheque> chequeCaseList(HttpSession s) {
 		return cheqReprocessingRepo.chequeCaseList(s);
 	}
@@ -122,6 +129,12 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.fetchChequePRNDEPolicy(policyNo, s, callId);
 	}
 
+	
+	@Override
+	public List<ChequeReprocessingModel> fetchChequeMultiTransDEPolicy(String policyNo, HttpSession s, String callId) {
+		return cheqReprocessingRepo.fetchChequeMultiTransDEPolicy(policyNo, s, callId);
+	}
+
 
 	@Override
 	public List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
@@ -129,6 +142,19 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.fetchChequeDiscrpancyDEPolicy(policyNo, s, callId);
 	}
 
+	
+	@Override
+	public List<ChequeDataEntryModel> fetchChequeAssigneeResolvedDEPolicy(String policyNo, HttpSession s,
+			String callId) {
+	
+		return cheqReprocessingRepo.fetchChequeAssigneeResolvedDEPolicy(policyNo, s, callId);
+	}
+
+
+
+	
+	
+	
 	
 	@Override
 	public List<ChequeDataEntryModel> fetchChequeRepatDEPolicy(String policyNo, HttpSession s, String callId) {
@@ -149,6 +175,15 @@ public class ChequeServiceImpl implements ChequeService {
 
 	
 	@Override
+	public int chequeAssigneeResolvedcount(HttpSession s) {
+		return cheqReprocessingRepo.chequeAssigneeResolvedcount(s);
+	}
+
+
+
+	
+	
+	@Override
 	public List<Cheque> chequeMWPAPullCases(HttpSession s) {
 		return cheqReprocessingRepo.chequeMwpaPullCases(s);
 	}
@@ -159,6 +194,12 @@ public class ChequeServiceImpl implements ChequeService {
 	}
 
 	
+	@Override
+	public List<Cheque> chequeAsigneeResolvedCases(HttpSession s) {
+	    return cheqReprocessingRepo.chequeAsigneeResolvedCases(s);
+	}
+
+
 	
 	@Override
 	public List<Cheque> chequeOneRsPullCases(HttpSession s) {
@@ -200,10 +241,12 @@ public class ChequeServiceImpl implements ChequeService {
 
 	}
 
-
+	@Override
+	public List<Cheque> chequeMulipTransPullCases(HttpSession s) {
+		return cheqReprocessingRepo.chequeMultiTransCases(s);
+	}
 
 	
-
 	
 //	@Override
 //	public List<ChequeDataEntryModel> getifsccode(String ifscCode) {

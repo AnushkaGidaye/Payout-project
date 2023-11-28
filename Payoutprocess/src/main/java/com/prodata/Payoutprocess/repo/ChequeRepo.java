@@ -10,6 +10,7 @@ import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
+import com.prodata.Payoutprocess.model.SpoolModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Component
@@ -24,6 +25,8 @@ public interface ChequeRepo {
 	List<Cheque> chequeCaseList(HttpSession s);
 	
 	List<Cheque> chequeDiscrpancyCases(HttpSession s);
+	
+	List<Cheque>chequeAsigneeResolvedCases(HttpSession s);
 
 	List<Cheque> chequeReconcileCases(HttpSession s);
 
@@ -34,6 +37,9 @@ public interface ChequeRepo {
 	List<Cheque> chequeOneRsPullCases(HttpSession s);
 	
 	List<Cheque> chequeRepatPullCases(HttpSession s);
+	
+	
+	List<Cheque> chequeMultiTransCases(HttpSession s);
 
 	
 	List<UserModel> userlist(UserModel user, HttpSession s);
@@ -55,15 +61,23 @@ public interface ChequeRepo {
 	
 	String saveDiscrpencyPage(ChequeReprocessingModel Discrp);
 
+	String saveOneRupee(ChequeReprocessingModel Discrp);
 
 	String updateOneRupee(ChequeReprocessingModel chequede);
 	
 	String updateRepatAddDtailOneRupee(ChequeReprocessingModel chequeaddDetail);
 
-	
+	String updateMultiTansaction(ChequeReprocessingModel chequemulti);
+
 	String updateRepatOneRuee(ChequeReprocessingModel chequede);
 	
+	String updateAssigneeResolveOneRuee(ChequeReprocessingModel chequede);
+
+	
 	String saveDis(ChequeReprocessingModel cheque);
+	
+
+	String saveAssigneeThroughDis(ChequeReprocessingModel cheque);
 	
 	String saveRepat(ChequeReprocessingModel cheque);
 
@@ -78,8 +92,13 @@ public interface ChequeRepo {
 	int chequeMwpaPullcount(HttpSession s);
 	
 	int chequeDiscrpancyCount(HttpSession s);
+	
+	int chequeAssigneeResolvedcount(HttpSession s);
 
 	int chequeOneRsCount(HttpSession s);
+	
+
+	int cheqMultipleTransCount(HttpSession s);
 	
 	int chequeRepatCount(HttpSession s);
 
@@ -99,8 +118,13 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
 	
 	List<ChequeReprocessingModel> fetchChequeOneRsDEPolicy(String policyNo, HttpSession s, String callId);
+	
+    List<ChequeReprocessingModel>fetchChequeMultiTransDEPolicy(String policyNo, HttpSession s, String callId);
 
 	List<ChequeDataEntryModel> fetchChequeRepatDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeDataEntryModel> fetchChequeAssigneeResolvedDEPolicy(String policyNo, HttpSession s, String callId);
+
 
 	ChequeDataEntryModel getifsccode(String ifscCode);
 
@@ -137,6 +161,16 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> stopPayment01072023JCRfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> assignToBranchfile(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> assignToCSU(String startdate, String enddate);
+	
+	List<ChequeReprocessingModel> assignToSPC(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> bulkAssignmentClosure(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> bulkAssignmentCallClosure(String startdate, String enddate);
 
 	boolean exportUserCount(String fileName);
 

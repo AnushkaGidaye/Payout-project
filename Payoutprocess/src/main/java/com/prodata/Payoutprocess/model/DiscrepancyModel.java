@@ -2,10 +2,18 @@ package com.prodata.Payoutprocess.model;
 
 public class DiscrepancyModel {
 	
-	String policyno,CustomerName,ClientID,DiscrepancyTag,callid,dENroDiscrepancyTag,CallID;
+	String policyno,CustomerName,ClientID,DiscrepancyTag,callid,dENroDiscrepancyTag,CallID,remarks;
 
 	
 	
+	public String getRemarks() {
+		return remarks;
+	}
+
+	public void setRemarks(String remarks) {
+		this.remarks = remarks;
+	}
+
 	public String getCallID() {
 		return CallID;
 	}
@@ -69,15 +77,16 @@ public class DiscrepancyModel {
 
 
 
+	
 	@Override
 	public String toString() {
 		return "DiscrepancyModel [policyno=" + policyno + ", CustomerName=" + CustomerName + ", ClientID=" + ClientID
 				+ ", DiscrepancyTag=" + DiscrepancyTag + ", callid=" + callid + ", dENroDiscrepancyTag="
-				+ dENroDiscrepancyTag + ", CallID=" + CallID + "]";
+				+ dENroDiscrepancyTag + ", CallID=" + CallID + ", remarks=" + remarks + "]";
 	}
 
 	public DiscrepancyModel(String policyno, String customerName, String clientID, String discrepancyTag, String callid,
-			String dENroDiscrepancyTag, String callID2) {
+			String dENroDiscrepancyTag, String callID2, String remarks) {
 		super();
 		this.policyno = policyno;
 		CustomerName = customerName;
@@ -86,7 +95,9 @@ public class DiscrepancyModel {
 		this.callid = callid;
 		this.dENroDiscrepancyTag = dENroDiscrepancyTag;
 		CallID = callID2;
+		this.remarks = remarks;
 	}
+
 
 
 	 

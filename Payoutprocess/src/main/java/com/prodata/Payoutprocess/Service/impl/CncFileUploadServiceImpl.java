@@ -381,4 +381,22 @@ public class CncFileUploadServiceImpl implements CncFileUploadService {
 		
 	}
 
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertPayoutAging(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[PayoutAging]");
+		String sql = "insert into [payout].[dbo].[PayoutAging]([Aging],[AgingTat]) values (:aging,:agingTat)";
+		return uplfilerepo.insertmasterchecklist(sql, paramList);
+	}
+
+	@Override
+	public void insertPayoutAging(String aging, String agingTat, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("aging", aging);
+		param.addValue("agingTat", agingTat);
+		paramList.add(param);
+	}
+
 }

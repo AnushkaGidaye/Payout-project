@@ -65,19 +65,156 @@ function myFunctiondis() {
 }
 
 
-
-
-$(document).ready(function() {
-	
-
-//$("#splitPyament").hide();
-$("#nROAmount").change(function() {
+function checkROAmount() {
     if ($("#nROAmount").val() === '') {
         $("#splitPyament").hide();
     } else {
         $("#splitPyament").show();
     }
-});
+}
+
+
+$(document).ready(function() {
+	
+	
+	
+					$("#mifscCode").attr('maxlength', '11');
+					$("#iFSC").attr('maxlength', '11');
+
+					$("#sav")
+							.click(
+									function() {
+
+										var status = $("#currentstatus").val();
+
+										// alert("status" +
+
+										var x = document
+												.getElementById("accNoNominee");
+										var y = document
+												.getElementById("vaccnumber");
+
+										var mobNumber = $('#mobileno').val();
+										var emailid = $("#emailid").val();
+										var rege = /^([A-Za-z0-9_\-\.\*])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
+
+										var partneramount = parseInt($(
+												"#payablePartner").val());
+										var payableNomineeamount = parseInt($(
+												"#payableNominee").val());
+
+										var a = document
+												.getElementById("payableNominee");
+										var b = document
+												.getElementById("reverifypayableNominee");
+										var policyno = $("#policyNo").val();
+										var reg1 = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+
+										if ($("#clientType").val() == ""
+												&& $("#selectchoice").val() == "no") {
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please Enter clientType!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+
+										else if ($("#vPolicyNo").val() == ""
+												&& $("#selectchoice").val() == "no") {
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please Enter vPolicyNo!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+
+										else if ($("#nrenroind").val() == ""
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please Enter nrenroind!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										} else if ($("#directcredit").val() == "select"
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please Enter directcredit!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										} else if ($("#vAccountNumber").val() == ""
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please Enter vAccountNumber!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+
+										else if ($("#mifscCode").val() == ""
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please Enter mifscCode!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+
+									});
+	
+
+$("#splitPyament").hide();
+//$("#nROAmount").blur(function() {
+//    if ($("#nROAmount").val() === '') {
+//        $("#splitPyament").hide();
+//    } else {
+//        $("#splitPyament").show();
+//    }
+//});
 
 	 $('#selectchoice').change(function () {
         if ($(this).val() == "yes") {
@@ -238,6 +375,20 @@ function calculateResult() {
 		}
 
 	});
+	
+	$("#vPolicyNo").on('input', function() {
+
+						if ($("#vPolicyNo").val() == $("#rpolicyno").val()) {
+
+							policyMsg.innerText = "Policy number is match";
+
+						} else {
+
+							policyMsg.innerText = "Policy number is different";
+
+						}
+
+					});
 
 });
  
@@ -295,7 +446,7 @@ $(document).ready(function() {
 											$("#assigneeId").val("");
 										}
 										/*---------------------------- if v policy no field empty then show error  ----------------------------------*/
-										var policyempty = $("#vPoli").val();
+										var policyempty = $("#vPolicyNo").val();
 										// alert("policyempty = "+policyempty);
 										if (policyempty == "") {
 											// alert("policy number should not

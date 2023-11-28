@@ -101,10 +101,10 @@ public class PaymentAuthorizationSE06 implements ExportProcessor {
 			XSSFCell policyNo = empDataRow.createCell(1);
 			XSSFCell tranNo = empDataRow.createCell(2);
 		
-			
-			callId.setCellValue(transactionList.get(row - 1).getCallId());
-			policyNo.setCellValue(transactionList.get(row - 1).getPolicyNo());
-			tranNo.setCellValue(transactionList.get(row - 1).getTransactionNo());  // check get data 
+//			
+//			callId.setCellValue(transactionList.get(row - 1).getCallId());
+//			policyNo.setCellValue(transactionList.get(row - 1).getPolicyNo());
+//			tranNo.setCellValue(transactionList.get(row - 1).getTransactionNo());  // check get data 
 			
 			
 			callId.setCellStyle(style1);

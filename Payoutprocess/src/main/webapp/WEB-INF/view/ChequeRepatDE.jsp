@@ -287,24 +287,24 @@
 
 													<tr>
 														<td>Sum Assured :</td>
-														<td><input type="text" name="vPolicyNo"
-															id="vPolicyNo" style="text-align: right;"
+														<td><input type="text" name="SumAssured"
+															id="SumAssured" style="text-align: right;"
 															value="${repatlist.getSumAssured()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
 													<tr>
 														<td>StampDuty :</td>
-														<td><input type="text" name="vPolicyNo"
+														<td><input type="text" name="StampDuty"
 															style="text-align: right;"
-															value="${repatlist.getStampDuty()}" id="vPolicyNo"
+															value="${repatlist.getStampDuty()}" id="StampDuty"
 															onDrag="return false" onDrop="return false"
 															autocomplete="off" readonly></td>
 													</tr>
 													<tr>
 														<td>Medical charges :</td>
-														<td><input type="text" name="vPolicyNo"
-															style="text-align: right;" id="vPolicyNo"
+														<td><input type="text" name="Medicalcharges"
+															style="text-align: right;" id="Medicalcharges"
 															onDrag="return false" onDrop="return false"
 															autocomplete="off">
 															<button type="button" class="btn btn-outline-secondary"
@@ -372,7 +372,7 @@
 													</tr>
 													<tr>
 														<td>NRE Amount:</td>
-														<td class="oremark"><input type="text" id="nREAmount"
+														<td class="oremark"><input type="text" id="nREAmount" onblur="checkROAmount()"
 															tabindex=-1 name="repatNREAmount"  
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
@@ -380,11 +380,11 @@
 													
 													<tr>
 														<td>NRO Amount :</td>
-														<td class="oremark"><input type="text" id="nROAmount"
-															tabindex=-1  name="repatNROAmount" readonly
+														<td class="oremark"><input type="text" id="nROAmount" 
+															tabindex=-1  name="repatNROAmount"  readonly
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false">
-															<button type="button" class="btn btn-outline-secondary" id="splitPyament" >Split Payment</button>
+															<button type="button" class="btn btn-outline-secondary" id="splitPyament"  >Split Payment</button>
 															
 															</td>
 													</tr>
@@ -896,7 +896,7 @@
 														<tr>
 															<td>Policy No :</td>
 															<td><input type="text" name="policyNo"
-																id="rpolicyno" onDrag="return false"
+																id="rnroDepolicyno" onDrag="return false"
 																onDrop="return false" readonly tabindex=-1
 																value="${repatlist.getPolicyno()}"></td>
 														</tr>
@@ -909,7 +909,7 @@
 													<tr>
 														<td>V Policy No :</td>
 														<td><input type="text" name="nroDeVpolicy"
-															id="vPolicyNo" style="text-align: left;"
+															id="nroDevPolicyNo" style="text-align: left;"
 															onPaste="return false" onDrag="return false"
 															onDrop="return false" autocomplete="off" /></td>
 													</tr>

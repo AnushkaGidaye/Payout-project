@@ -666,10 +666,9 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("remark", remark);
 		paramList.add(param);
 	}
-	
+
 	// ================================================================================================================================================================================================
 
-	
 	@Override
 	public String insertSCWFConfirmation(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
@@ -691,7 +690,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("customerName", customerName);
 		param.addValue("keyNo", keyNo);
 		param.addValue("callCloseDate", callCloseDate);
-        paramList.add(param);
+		paramList.add(param);
 	}
 	// ================================================================================================================================================================================================
 
@@ -711,11 +710,38 @@ public class BoUploadServiceImpl implements BoUploadService {
 	public void insertRepatStatus(String policyNo, String remark, String reason,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-	    param.addValue("policyNo", policyNo);
+		param.addValue("policyNo", policyNo);
 		param.addValue("remark", remark);
 		param.addValue("reason", reason);
-        paramList.add(param);
+		paramList.add(param);
 	}
+
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertGokurfile(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[ChequeRepatStatus]");
+		String sql = "insert into [payout].[dbo].[ChequeGokur]([LOCATION],[Groupname],[Subgroup],[Assignee],[upl_date],[upl_name]) values (:location,:groupname,:subgroup,:assignee,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertGokur(sql, paramList);
+	}
+
+	@Override
+	public void insertGokurfile(String location, String groupname, String subgroup, String assignee,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("location", location);
+		param.addValue("groupname", groupname);
+		param.addValue("subgroup", subgroup);
+		param.addValue("assignee", assignee);
+		paramList.add(param);
+
+	}
+
 	// ================================================================================================================================================================================================
 
 	@Override
@@ -789,14 +815,10 @@ public class BoUploadServiceImpl implements BoUploadService {
 	public String insertChequeOneRs(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
-//		String sql = "insert into [payout].[tbl_ChequeOneRs]([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],[LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[PTDATE],[SPLINDIC],[MBNKREF],[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE],[AUTHCODE],[COLLAMT],[STATCODE],[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03],[NOTELINE04],[NOTELINE05],[ZISOLNAME],[DESCR],[TDSTOT],[GROSS],[Discrepancy_Reason],[Sampler_Name],[Discrepancy_Reason1],[File_Name],[Vendor_Name],[A_c_No],[Mail_Lot],[ipru_Remark],[StatusChq],[OutputChq],[ShiftChq],[TimeChq],[auditChq],[Audit_Reason],[Final_Remark],[Cross_Ref_Policy_No],[Remark],[Reason],[Customer_Name],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[odate],[T_F_acno],[T_F_ifsccode],[True_False],[FinalRemarkOners],[OriginalNameRS1],[Remark2],[Checker_Name],[upl_date],[upl_name]) values (:payDate,:authDate,:clntnum ,: reqnno,: cheqno,: payAmt ,: reqnType ,: chdrnum ,: ttmprcno ,: salutl ,: lgivname ,: lsurname ,: cltaddr01 ,: cltaddr02 ,: cltaddr03 ,: cltaddr04  ,: cltaddr05 ,: landmark ,: cltpcode ,: rmblphone ,: stdhome01 ,: stdhome02 ,: homeph01 ,: homeph02 ,: description ,: cnttype ,: ctypeDes \r\n"
-//				+ ": agntnum ,: aggivname ,: agsurname ,: agntad01 ,: agntad02 ,: agntad03 ,: agntad04 ,: agntad05 ,: lndmark ,: pcode ,: grossPrem ,: pmiscchg ,: sduty ,: asgnind ,: cpdate ,: sinstamt ,: ptdate ,: splindic ,: mbnkref ,: rstaflag ,: rinternet ,: emailoff ,: agstdhom01 ,: agstdhom02 ,: aghomeph01 ,: aghomeph02 ,: agemailoff ,: pymtsurc ,: adsc01 ,: adsc02 ,: adsc03 ,: adsc04 ,: adsc05 ,: adsc06 ,: adsc07 ,: adsc08 ,: adsc09 ,: adsc10 ,: forAttOf ,: netAmt ,: bankAccKey ,: ifsc ,: bankKey ,: bankDesc ,: branchDesc ,: bankAccDsc ,: remitType ,: recDate ,: authCode ,: collAmt ,: statCode ,: cownNum ,: asgnNum ,: bnyClt ,: prmDetails ,: mlResInd, \r\n"
-//				+ ": chdrstcd_e ,: noteLine01 ,: noteLine02 ,: noteLine03 ,: noteLine04 ,: noteLine05 ,: zisolName ,: descr ,: tdstot ,: gross ,: discrepancyReason ,: samplerName ,: discrepancyReason1 ,: fileName ,: vendorName ,: acNo ,: mailLot ,: ipruRemark ,: status ,: output ,: shift ,: time ,: audit ,: auditReason ,: finalRemark ,: crossRefPolicyNo ,: remark ,: reason ,: customerName ,: spoolName ,: accountNo ,: ifscCode ,: rs1Name ,: oStatus ,: remarkOners ,: odate ,: tfAcNo ,: tfIfscCode ,: trueFalse ,: finalRemarkOners,: originalNameRS1 ,: checkerName , (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		String sql = "INSERT INTO [payout].[dbo].[tbl_ChequeOneRs] ([PAYDATE], [AUTHDATE], [CLNTNUM], [REQNNO], [CHEQNO], [PAYAMT], [REQNTYPE], [CHDRNUM], [TTMPRCNO], [SALUTL], [LGIVNAME], [LSURNAME], [CLTADDR01], [CLTADDR02], [CLTADDR03], [CLTADDR04], [CLTADDR05], [LANDMARK], [CLTPCODE], [RMBLPHONE], [STDHOME01], [STDHOME02], [HOMEPH01], [HOMEPH02], [DESCRIPTION], [CNTTYPE], [CTYPEDES], [AGNTNUM], [AGGIVNAME], [AGSURNAME], [AGNTAD01], [AGNTAD02], [AGNTAD03], [AGNTAD04], [AGNTAD05], [LNDMARK], [PCODE], [GROSSPREM], [PMISCCHG], [SDUTY], [ASGNIND], [CPDATE], [SINSTAMT], [PTDATE], [SPLINDIC], [MBNKREF], [RSTAFLAG], [RINTERNET], [EMAILOFF], [AGSTDHOM01], [AGSTDHOM02], [AGHOMEPH01], [AGHOMEPH02], [AGEMAILOFF], [PYMTSURC], [ADSC01], [ADSC02], [ADSC03], [ADSC04], [ADSC05], [ADSC06], [ADSC07], [ADSC08], [ADSC09], [ADSC10], [FOR_ATT_OF], [NETAMT], [BANKACCKEY], [IFSC], [BANKKEY], [BANKDESC], [BRANCHDESC], [BANKACCDSC], [REMITTYPE], [RECDATE], [AUTHCODE], [COLLAMT], [STATCODE], [COWNNUM], [ASGNNUM], [BNYCLT], [PRMDETAILS], [MLRESIND], [CHDRSTCD_E], [NOTELINE01], [NOTELINE02], [NOTELINE03], [NOTELINE04], [NOTELINE05], [ZISOLNAME], [DESCR], [TDSTOT], [GROSS], [Discrepancy_Reason], [Sampler_Name], [Discrepancy_Reason1], [File_Name], [Vendor_Name], [A_c_No], [Mail_Lot], [ipru_Remark], [StatusChq], [OutputChq], [ShiftChq], [TimeChq], [auditChq], [Audit_Reason], [Final_Remark], [Cross_Ref_Policy_No], [Remark], [Reason], [Customer_Name], [Spool_Name], [AccountNo], [IFSC_Code], [RS1_Name], [oStatus], [RemarkOners], [odate], [T_F_acno], [T_F_ifsccode], [True_False], [FinalRemarkOners], [OriginalNameRS1], [Remark2], [Checker_Name], [upl_date], [upl_name])\r\n"
-				+ "VALUES (:payDate, :authDate, :clntnum, :reqnno, :cheqno, :payAmt, :reqnType, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone, :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypeDes, :agntnum, :aggivname, :agsurname, :agntad01, :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossPrem, :pmiscchg, :sduty, :asgnind, :cpdate, :sinstamt, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01, :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :statCode, :cownNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrstcd_e, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zisolName, :descr, :tdstot, :gross, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :acNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :ifscCode, :rs1Name, :oStatus, :remarkOners, :odate, :tfAcNo, :tfIfscCode, :trueFalse, :finalRemarkOners, :originalNameRS1, :remark2,:checkerName, (SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
-
-//		String sql="INSERT INTO [payout].[dbo].[tbl_ChequeOneRs] VALUES (:payDate, :authDate, :clntnum, :reqnno, :cheqno, :payAmt, :reqnType, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone, :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypeDes, :agntnum, :aggivname, :agsurname, :agntad01, :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossPrem, :pmiscchg, :sduty, :asgnind, :cpdate, :sinstamt, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01, :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :statCode, :cownNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrstcd_e, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zisolName, :descr, :tdstot, :gross, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :acNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :ifscCode, :rs1Name, :oStatus, :remarkOners, :odate, :tfAcNo, :tfIfscCode, :trueFalse, :finalRemarkOners, :originalNameRS1, :checkerName, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+				+ "VALUES (:payDate, :authDate, :clntnum, :reqnno, :cheqno, :payAmt, :reqnType, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone, :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypeDes, :agntnum, :aggivname, :agsurname, :agntad01, :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossPrem, :pmiscchg, :sduty, :asgnind, :cpdate, :sinstamt, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01, :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :statCode, :cownNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrstcd_e, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zisolName, :descr, :tdstot, :gross, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :acNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :ifscCode, :rs1Name, :oStatus, :remarkOners, :odate, :tfAcNo, :tfIfscCode, :trueFalse, :finalRemarkOners, :originalNameRS1, :remark2,:checkerName, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
 
 		return Bouplrepo.insertChequeOneRs(sql, paramList);
 
@@ -824,7 +846,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 			String auditReason, String finalRemark, String crossRefPolicyNo, String remark, String reason,
 			String customerName, String spoolName, String accountNo, String ifscCode, String rs1Name, String oStatus,
 			String remarkOners, String odate, String tfAcNo, String tfIfscCode, String trueFalse,
-			String finalRemarkOners, String originalNameRS1,String remark2, String checkerName,
+			String finalRemarkOners, String originalNameRS1, String remark2, String checkerName,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("payDate", payDate);
@@ -955,7 +977,97 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("checkerName", checkerName);
 		paramList.add(param);
 	}
+	// ================================================================================================================================================================================================
 
-	
+	@Override
+	public String insertChequeStopPaymentResponce(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		String sql = "INSERT INTO [payout].[dbo].[Tbl_ChequeStopPaymentResponce] ([PayTo],[InstrumentAmount],[InstrumentNo],[PaymentInstruction_Date],[Authorizer1],[Status],[CustomerRefNo],[CustomerAccountNo],[PaymentProductCode],[PaymentRefNo],[SPLMakerCode],[SPLMakerDate],[SPLCheckerCode],[SPLCheckerDate],[ReactMakerCode],[ReactMakerDate],[ReacTCheckerCODE],[ReacTCheckerDate],[upl_date],[upl_name]) VALUES (:payTo, :instrumentAmount, :instrumentNo, :paymentInstructionDate, :authorizer1, :status, :customerRefNo, :customerAccountNo, :paymentProductCode, :paymentRefNo, :sPLMakerCode, :sPLMakerDate, :sPLCheckerCode, :sPLCheckerDate, :reactMakerCode, :reactMakerDate, :reactCheckerCode, :ReactCheckerDate, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertStopPaymentResponce(sql, paramList);
+
+	}
+
+	@Override
+	public void insertChequeStopPaymentResponce(String payTo, String instrumentAmount, String instrumentNo,
+			String paymentInstructionDate, String authorizer1, String status, String customerRefNo,
+			String customerAccountNo, String paymentProductCode, String paymentRefNo, String sPLMakerCode,
+			String sPLMakerDate, String sPLCheckerCode, String sPLCheckerDate, String reactMakerCode,
+			String reactMakerDate, String reactCheckerCode, String ReactCheckerDate,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("payTo", payTo);
+		param.addValue("instrumentAmount", instrumentAmount);
+		param.addValue("instrumentNo", instrumentNo);
+		param.addValue("paymentInstructionDate", paymentInstructionDate);
+		param.addValue("authorizer1", authorizer1);
+		param.addValue("status", status);
+		param.addValue("customerRefNo", customerRefNo);
+		param.addValue("customerAccountNo", customerAccountNo);
+		param.addValue("paymentProductCode", paymentProductCode);
+		param.addValue("paymentRefNo", paymentRefNo);
+		param.addValue("sPLMakerCode", sPLMakerCode);
+		param.addValue("sPLMakerDate", sPLMakerDate);
+		param.addValue("sPLCheckerCode", sPLCheckerCode);
+		param.addValue("sPLCheckerDate", sPLCheckerDate);
+		param.addValue("reactMakerCode", reactMakerCode);
+		param.addValue("reactMakerDate", reactMakerDate);
+		param.addValue("reactCheckerCode", reactCheckerCode);
+		param.addValue("ReactCheckerDate", ReactCheckerDate);
+		paramList.add(param);
+
+	}
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertAssignToMefile(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		String sql = "INSERT INTO [payout].[dbo].[ChequeAssignToMe] ([CallID],[CustType],[RecvdDate],[RecvdTime],[DateAssign],[TimeAssign],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],[ChannelDescription9],[upl_date],[upl_name])VALUES (:callID, :custType, :recvdDate, :recvdTime, :dateAssign,:timeAssign, :assignedBy, :callCategory, :masterCallType, :callType,:subType, :owner, :commitTAT, :escDate, :tracker,:callSourceRef, :state, :aging,:agingHHMM,:HNI,:prodCode,:NRI,:applicationNo,:policyNo,:channelDescription9, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertAssignToMefile(sql, paramList);
+
+	}
+
+	@Override
+	public void insertAssignToMefile(String callID, String custType, String recvdDate, String recvdTime,
+			String dateAssign, String timeAssign, String assignedBy, String callCategory, String masterCallType,
+			String callType, String subType, String owner, String commitTAT, String escDate, String tracker,
+			String callSourceRef, String state, String aging, String agingHHMM, String HNI, String prodCode, String NRI,
+			String applicationNo, String policyNo, String channelDescription9, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callID", callID);
+		param.addValue("custType", custType);
+		param.addValue("recvdDate", recvdDate);
+		param.addValue("recvdTime", recvdTime);
+		param.addValue("dateAssign", dateAssign);
+		param.addValue("timeAssign", timeAssign);
+		param.addValue("assignedBy", assignedBy);
+		param.addValue("callCategory", callCategory);
+		param.addValue("masterCallType", masterCallType);
+		param.addValue("callType", callType);
+		param.addValue("subType", subType);
+		param.addValue("owner", owner);
+		param.addValue("commitTAT", commitTAT);
+		param.addValue("escDate", escDate);
+		param.addValue("tracker", tracker);
+		param.addValue("callSourceRef", callSourceRef);
+		param.addValue("state", state);
+		param.addValue("aging", aging);
+		param.addValue("agingHHMM", agingHHMM);
+		param.addValue("HNI", HNI);
+		param.addValue("prodCode", prodCode);
+		param.addValue("NRI", NRI);
+		param.addValue("applicationNo", applicationNo);
+		param.addValue("policyNo", policyNo);
+		param.addValue("channelDescription9", channelDescription9);
+		paramList.add(param);
+
+	}
 
 }

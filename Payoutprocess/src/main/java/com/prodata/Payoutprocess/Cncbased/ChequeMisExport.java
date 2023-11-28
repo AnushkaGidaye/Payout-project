@@ -16,6 +16,7 @@ import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.DataFormat;
 import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
 import org.apache.poi.xssf.usermodel.XSSFFont;
@@ -45,6 +46,230 @@ public class ChequeMisExport implements ExportProcessor {
 			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
+		
+		
+		
+		
+		XSSFSheet sheet1 = workbook.createSheet("Table");
+		XSSFRow rowHeader01 = sheet1.createRow(2);
+		XSSFCell headerCell01 = rowHeader01.createCell(0);
+        XSSFCell headerCell02 = rowHeader01.createCell(1);
+        
+
+		XSSFRow rowHeader02 = sheet1.createRow(3);
+		XSSFCell headerCell03 = rowHeader02.createCell(0);
+		XSSFCell headerCell04 = rowHeader02.createCell(1);
+		XSSFCell headerCell05 = rowHeader02.createCell(2);
+		XSSFCell headerCell06 = rowHeader02.createCell(3);
+		XSSFCell headerCell07 = rowHeader02.createCell(4);
+		XSSFCell headerCell08 = rowHeader02.createCell(5);
+		XSSFCell headerCell09 = rowHeader02.createCell(6);
+		XSSFCell headerCell010 = rowHeader02.createCell(7);
+		
+
+		XSSFRow rowHeader03 = sheet1.createRow(4);
+		XSSFCell headerCell011= rowHeader03.createCell(0);
+		
+		XSSFRow rowHeader04 = sheet1.createRow(5);
+		XSSFCell headerCell012 = rowHeader04.createCell(0);
+        
+        
+		
+		XSSFRow rowHeader05 = sheet1.createRow(6);
+		XSSFCell headerCell013 = rowHeader05.createCell(0);
+		
+
+		XSSFRow rowHeader06 = sheet1.createRow(7);
+		XSSFCell headerCell014 = rowHeader06.createCell(0);
+		
+		
+		XSSFRow rowHeader07 = sheet1.createRow(8);
+		XSSFCell headerCell015 = rowHeader07.createCell(0);
+		
+		
+
+		XSSFRow rowHeader08 = sheet1.createRow(9);
+		XSSFCell headerCell016 = rowHeader08.createCell(0);
+		
+		XSSFRow rowHeader09 = sheet1.createRow(10);
+		XSSFCell headerCell017 = rowHeader09.createCell(0);
+		
+		
+		XSSFRow rowHeader010 = sheet1.createRow(11);
+		XSSFCell headerCell018 = rowHeader010.createCell(0);
+		
+     	XSSFRow rowHeader011 = sheet1.createRow(12);
+		XSSFCell headerCell019 = rowHeader011.createCell(0);
+		
+		
+		XSSFRow rowHeader012 = sheet1.createRow(13);
+		XSSFCell headerCell020 = rowHeader012.createCell(0);
+		
+		XSSFRow rowHeader013 = sheet1.createRow(14);
+        XSSFCell headerCell021 = rowHeader013.createCell(0);
+		
+		
+        XSSFRow rowHeader014 = sheet1.createRow(15);
+		XSSFCell headerCell022 = rowHeader014.createCell(0);
+		
+		
+		XSSFRow rowHeader015 = sheet1.createRow(16);
+		XSSFCell headerCell023 = rowHeader015.createCell(0);
+		
+		
+		XSSFRow rowHeader016 = sheet1.createRow(17);
+		XSSFCell headerCell024= rowHeader016.createCell(0);
+		
+
+		XSSFRow rowHeader017 = sheet1.createRow(18);
+		XSSFCell headerCell025 = rowHeader017.createCell(0);
+		
+		XSSFRow rowHeader018 = sheet1.createRow(19);
+		XSSFCell headerCell026 = rowHeader018.createCell(0);
+		
+		
+		XSSFFont font30 = workbook.createFont();
+		font30.setFontName("Calibri");
+		font30.setFontHeightInPoints((short) 11);
+		font30.setBold(true);
+
+		XSSFFont font31 = workbook.createFont();
+		font31.setFontName("Calibri");
+		font31.setColor(IndexedColors.WHITE.getIndex());
+		font31.setBold(true);
+		font31.setFontHeightInPoints((short) 11);
+		
+		XSSFFont font32 = workbook.createFont();
+		font32.setFontName("Calibri");
+		font32.setColor(IndexedColors.BLACK.getIndex());
+		font32.setBold(true);
+		font32.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt6 = workbook.createDataFormat();
+		CellStyle cellStyle31 = workbook.createCellStyle();
+		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+		XSSFCellStyle style30 = workbook.createCellStyle();
+		style30.setFont(font31);
+		style30.setDataFormat(fmt6.getFormat("@"));
+		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style30.setBorderTop(BorderStyle.THIN);
+		style30.setBorderBottom(BorderStyle.THIN);
+		style30.setBorderRight(BorderStyle.THIN);
+		style30.setBorderLeft(BorderStyle.THIN);
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B2:H2"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B3:C3"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("D3:K3"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B18:J18"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B19:J19"));
+		
+		
+		XSSFCellStyle style32 = workbook.createCellStyle();
+		style32.setFont(font32);
+		style32.setDataFormat(fmt6.getFormat("@"));
+		style32.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+		style32.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style32.setBorderTop(BorderStyle.THIN);
+		style32.setBorderBottom(BorderStyle.THIN);
+		style32.setBorderRight(BorderStyle.THIN);
+		style32.setBorderLeft(BorderStyle.THIN);
+		
+		
+		XSSFCellStyle style31 = workbook.createCellStyle();
+		style31.setFont(font30);
+		style31.setDataFormat(fmt6.getFormat("@"));
+		style31.setBorderTop(BorderStyle.THIN);
+		style31.setBorderBottom(BorderStyle.THIN);
+		style31.setBorderRight(BorderStyle.THIN);
+		style31.setBorderLeft(BorderStyle.THIN);
+		
+
+		headerCell01.setCellValue("Count of Call id");
+		headerCell01.setCellStyle(style30);
+		
+
+		headerCell02.setCellValue("Column Labels");
+		headerCell02.setCellStyle(style30);
+
+		headerCell03.setCellValue("Row Labels");
+		headerCell03.setCellStyle(style30);
+
+		headerCell04.setCellValue("10 days");
+		headerCell04.setCellStyle(style30);
+
+		headerCell05.setCellValue("9 days");
+		headerCell05.setCellStyle(style30);
+
+		headerCell06.setCellValue("8 days");
+		headerCell06.setCellStyle(style30);
+
+		headerCell07.setCellValue("7 days");
+		headerCell07.setCellStyle(style30);
+
+		headerCell08.setCellValue("5-6 days");
+		headerCell08.setCellStyle(style30);
+
+		headerCell09.setCellValue("0-4 days");
+		headerCell09.setCellStyle(style30);
+
+		headerCell010.setCellValue("Grand Total");
+		headerCell010.setCellStyle(style30);
+
+		headerCell011.setCellValue("IPRU");
+		headerCell011.setCellStyle(style32);
+
+		headerCell012.setCellValue("Policy On Hold");
+		headerCell012.setCellStyle(style31);
+
+		headerCell013.setCellValue("Assigned to CSU");
+		headerCell013.setCellStyle(style31);
+
+		headerCell014.setCellValue("Awaiting risk decision");
+		headerCell014.setCellStyle(style31);
+
+		headerCell015.setCellValue("Assigned to CSU Closure ");
+		headerCell015.setCellStyle(style31);
+
+
+		headerCell016.setCellValue("Assigned to Branch");
+		headerCell016.setCellStyle(style31);
+		
+
+		headerCell017.setCellValue("Irisk decision pending");
+		headerCell017.setCellStyle(style31);
+
+		headerCell018.setCellValue("Assigned to SPC");
+		headerCell018.setCellStyle(style31);
+
+
+		headerCell019.setCellValue("PRODATA");
+		headerCell019.setCellStyle(style32);
+
+		headerCell020.setCellValue("Payment process done");
+		headerCell020.setCellStyle(style31);
+
+		headerCell021.setCellValue("Sent to stop payment_");
+		headerCell021.setCellStyle(style31);
+
+		headerCell022.setCellValue("Call closed");
+		headerCell022.setCellStyle(style31);
+		
+
+		headerCell023.setCellValue("Fresh case ");
+		headerCell023.setCellStyle(style31);
+
+		headerCell024.setCellValue("Sent to Unclaimed_");
+		headerCell024.setCellStyle(style31);
+		
+		headerCell025.setCellValue("Follow up with claims");
+		headerCell025.setCellStyle(style31);
+
+		headerCell026.setCellValue("Grand Total");
+		headerCell026.setCellStyle(style30);
+		
+		
+		
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
@@ -212,7 +437,7 @@ public class ChequeMisExport implements ExportProcessor {
 		headerCell27.setCellValue("Name");
 		headerCell27.setCellStyle(style);
 
-		headerCell28.setCellValue("x");
+		headerCell28.setCellValue("Assignee Name");
 		headerCell28.setCellStyle(style);
 
 		headerCell29.setCellValue("Assignee id");
@@ -331,19 +556,19 @@ public class ChequeMisExport implements ExportProcessor {
 			recvdBy.setCellValue(transactionList.get(row - 1).getRecvdBy());
 			callSourceRef.setCellValue(transactionList.get(row - 1).getCallSourceRef());
 			productCode.setCellValue(transactionList.get(row - 1).getProductCode());
-			owner.setCellValue(transactionList.get(row - 1).getOwner());
+			owner.setCellValue(transactionList.get(row - 1).getOwnershhip());
 			status.setCellValue(transactionList.get(row - 1).getStatus());
-			reason.setCellValue(transactionList.get(row - 1).getReason());
+			reason.setCellValue(transactionList.get(row - 1).getDiscrepancyTag());
 			basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
 			accountNo.setCellValue(transactionList.get(row - 1).getAccountNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
 			nMCode.setCellValue(transactionList.get(row - 1).getnMCode());
 			mode.setCellValue(transactionList.get(row - 1).getMode());
-			clientNo.setCellValue(transactionList.get(row - 1).getClientNo());
+			clientNo.setCellValue(transactionList.get(row - 1).getClientNumber());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
 			assigneeName.setCellValue(transactionList.get(row - 1).getAssigneeName());
 			assigneeId.setCellValue(transactionList.get(row - 1).getAssigneeId());
-			incPrn.setCellValue(transactionList.get(row - 1).getIncPrn());
+			incPrn.setCellValue(transactionList.get(row - 1).getOldPrnRecon());
 			chequeNo.setCellValue(transactionList.get(row - 1).getChequeNo());
 			chequeDate.setCellValue(transactionList.get(row - 1).getChequeDate());
 			amount.setCellValue(transactionList.get(row - 1).getAmount());
@@ -355,54 +580,54 @@ public class ChequeMisExport implements ExportProcessor {
 			indicator.setCellValue(transactionList.get(row - 1).getIndicator());
 			holdReason.setCellValue(transactionList.get(row - 1).getHoldReason());
 			holdCallid.setCellValue(transactionList.get(row - 1).getHoldCallid());
-//			CallID.setCellValue(transactionList.get(row - 1).getCallID());
-//			callDescHold.setCellValue(transactionList.get(row - 1).getCallDescHold());
-//			department.setCellValue(transactionList.get(row - 1).getDepartment());
-//
-//
-//			currentDate.setCellStyle(style1);
-//			subType.setCellStyle(style1);
-//			callCategory.setCellStyle(style1);
-//			callId.setCellStyle(style1);
-//			policyNo.setCellStyle(style1);
-//			callSource.setCellStyle(style1);
-//			policyStatus.setCellStyle(style1);
-//			location1.setCellStyle(style1);
-//			state.setCellStyle(style1);
-//			callDesc.setCellStyle(style1);
-//			days.setCellStyle(style1);
-//			ageing.setCellStyle(style1);
-//			tATStatus.setCellStyle(style1);
-//			recvdBy.setCellStyle(style1);
-//			callSourceRef.setCellStyle(style1);
-//			productCode.setCellStyle(style1);
-//			owner.setCellStyle(style1);
-//			status.setCellStyle(style1);
-//			reason.setCellStyle(style1);
-//			basePrn.setCellStyle(style1);
-//			accountNo.setCellStyle(style1);
-//			ifscCode.setCellStyle(style1);
-//			nMCode.setCellStyle(style1);
-//			mode.setCellStyle(style1);
-//			clientNo.setCellStyle(style1);
-//			custFullName.setCellStyle(style1);
-//			assigneeName.setCellStyle(style1);
-//			assigneeId.setCellStyle(style1);
-//			incPrn.setCellStyle(style1);
-//			chequeNo.setCellStyle(style1);
-//			chequeDate.setCellStyle(style1);
-//			amount.setCellStyle(style1);
-//			status2.setCellStyle(style1);
-//			paymentReason.setCellStyle(style1);
-//			repatAlert.setCellStyle(style1);
-//			OneRsCreditRemarks.setCellStyle(style1);
-//			OneRsCheckingName.setCellStyle(style1);
-//			indicator.setCellStyle(style1);
-//			holdReason.setCellStyle(style1);
-//			holdCallid.setCellStyle(style1);
-//			CallID.setCellStyle(style1);
-//			callDescHold.setCellStyle(style1);
-//			department.setCellStyle(style1);
+			CallID.setCellValue(transactionList.get(row - 1).getAdsc07());
+			callDescHold.setCellValue(transactionList.get(row - 1).getCallDescHold());
+			department.setCellValue(transactionList.get(row - 1).getDepartment());
+
+
+			currentDate.setCellStyle(style1);
+			subType.setCellStyle(style1);
+			callCategory.setCellStyle(style1);
+			callId.setCellStyle(style1);
+			policyNo.setCellStyle(style1);
+			callSource.setCellStyle(style1);
+			policyStatus.setCellStyle(style1);
+			location1.setCellStyle(style1);
+			state.setCellStyle(style1);
+			callDesc.setCellStyle(style1);
+			days.setCellStyle(style1);
+			ageing.setCellStyle(style1);
+			tATStatus.setCellStyle(style1);
+			recvdBy.setCellStyle(style1);
+			callSourceRef.setCellStyle(style1);
+			productCode.setCellStyle(style1);
+			owner.setCellStyle(style1);
+			status.setCellStyle(style1);
+			reason.setCellStyle(style1);
+			basePrn.setCellStyle(style1);
+			accountNo.setCellStyle(style1);
+			ifscCode.setCellStyle(style1);
+			nMCode.setCellStyle(style1);
+			mode.setCellStyle(style1);
+			clientNo.setCellStyle(style1);
+			custFullName.setCellStyle(style1);
+			assigneeName.setCellStyle(style1);
+			assigneeId.setCellStyle(style1);
+			incPrn.setCellStyle(style1);
+			chequeNo.setCellStyle(style1);
+			chequeDate.setCellStyle(style1);
+			amount.setCellStyle(style1);
+			status2.setCellStyle(style1);
+			paymentReason.setCellStyle(style1);
+			repatAlert.setCellStyle(style1);
+			OneRsCreditRemarks.setCellStyle(style1);
+			OneRsCheckingName.setCellStyle(style1);
+			indicator.setCellStyle(style1);
+			holdReason.setCellStyle(style1);
+			holdCallid.setCellStyle(style1);
+			CallID.setCellStyle(style1);
+			callDescHold.setCellStyle(style1);
+			department.setCellStyle(style1);
 
 		}
 

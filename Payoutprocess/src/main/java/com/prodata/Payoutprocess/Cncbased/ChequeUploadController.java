@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Controller.ChequeAssignToMeUploadController;
+import com.prodata.Payoutprocess.Controller.ChequeStopPaymentResponceController;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
@@ -59,7 +61,7 @@ public class ChequeUploadController {
 		// FileProcessor filePr= null;
 		System.out.println("file  " + dropdownfiles);
 
-		if ("Contract Bo".equalsIgnoreCase(dropdownfiles)) {
+		if ("Contract Bo".equalsIgnoreCase(dropdownfiles)) {  //done
 
 			fileProcessor = context.getBean(ChequePayoutContractBoUpload.class);
 //
@@ -67,24 +69,25 @@ public class ChequeUploadController {
 //
 //			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
-		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {    //done
 
-			
+
 			fileProcessor = context.getBean(PrnRequireUpload.class);
 
-		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) {   //done
+
 
 			fileProcessor = context.getBean(MWPAQueryUpload.class);
 
-		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) { //done
 
 			fileProcessor = context.getBean(SCWFUpload.class);
 
-		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) { //done
 
 			fileProcessor = context.getBean(StaleUpload.class);
 
-		} else if ("Sparc Details".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Sparc Details".equalsIgnoreCase(dropdownfiles.trim())) {   
 
 			fileProcessor = context.getBean(SparcDetailsChequeUpload.class);
 
@@ -98,7 +101,7 @@ public class ChequeUploadController {
 		} else if ("Unclaim Reversal".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(UnclaimReversalChequeUpload.class);
-		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {  //done
 
 			fileProcessor = context.getBean(UnclaimChequeUpload.class);
 		} else if ("SCWF Reversal Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -110,18 +113,28 @@ public class ChequeUploadController {
 		} else if ("IPRU Name Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(IPRUNameConfirmationChequeUpload.class);
-		}else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) {   //done
 
 			fileProcessor = context.getBean(ReconReplyChequeController.class);
-		}else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqNameChekicngStatusController.class);
-		}else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqSCWFConfirmUPlController.class);
-		}else if ("Repat Status".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Repat Status".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqRepatStatusUploadController.class);
+		}else if ("Goukar".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChequeGokurUploadController.class);
+		} 
+			else if ("Assign To Me".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChequeAssignToMeUploadController.class);
+		}  else if ("STOP Payment Responce".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChequeStopPaymentResponceController.class);
 		}
 
 		else {
@@ -180,29 +193,40 @@ public class ChequeUploadController {
 		} else if (response.equals("SCWFConfirmationsucess")) {
 
 			model.addAttribute("validationMessage", "SCWF Confirmation File Sucessfully Uploaded ...!");
-			
-		} 
-		else if (response.equals("IPRUsucess")) {
+
+		} else if (response.equals("IPRUsucess")) {
 
 			model.addAttribute("validationMessage", "IPRU Name Confirmation File Sucessfully Uploaded ...!");
-			
-		}	else if (response.equals("reconsucess")) {
 
-				model.addAttribute("validationMessage", "Recon Team File Sucessfully Uploaded ...!");
-		
-		}else if (response.equals("OneRssucess")) {
+		} else if (response.equals("reconsucess")) {
+
+			model.addAttribute("validationMessage", "Recon Team File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("OneRssucess")) {
 
 			model.addAttribute("validationMessage", "CHQ NAME CHKEICNG Status File Sucessfully Uploaded ...!");
-	
-	}else if (response.equals("SCWFConfirmationSucess")) {
 
-		model.addAttribute("validationMessage", "SCWF Confirmation File Status File Sucessfully Uploaded ...!");
+		} else if (response.equals("SCWFConfirmationSucess")) {
 
-	}else if (response.equals("RepatSucess")) {
+			model.addAttribute("validationMessage", "SCWF Confirmation File Status File Sucessfully Uploaded ...!");
 
-		model.addAttribute("validationMessage", "Repat Status File Sucessfully Uploaded ...!");
+		} else if (response.equals("StopSucess")) {
 
-	}else if (response.equals("column")) {
+			model.addAttribute("validationMessage", "Stop Payment Responce File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("RepatSucess")) {
+
+			model.addAttribute("validationMessage", "Repat Status File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("AssignTosucess")) {
+
+			model.addAttribute("validationMessage", "Assign To Me File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("GokurSucess")) {
+
+			model.addAttribute("validationMessage", "Gokur 	File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 

@@ -197,4 +197,26 @@ public interface BoUploadService {
 			List<MapSqlParameterSource> paramList);
 	// ========================================================================================================================
 
+	public String insertGokurfile(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertGokurfile(String location,String groupname,String subgroup,String assignee,
+			List<MapSqlParameterSource> paramList);
+	
+	// ========================================================================================================================
+
+	
+	public String insertChequeStopPaymentResponce(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertChequeStopPaymentResponce(String payTo, String instrumentAmount, String instrumentNo,String paymentInstructionDate, String authorizer1, String status,
+			String customerRefNo, String customerAccountNo, String paymentProductCode,String paymentRefNo, String sPLMakerCode, String sPLMakerDate,String sPLCheckerCode, String sPLCheckerDate, String reactMakerCode,
+			String reactMakerDate, String reactCheckerCode, String ReactCheckerDate,List<MapSqlParameterSource> paramList);
+	// ========================================================================================================================
+
+	public String insertAssignToMefile(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertAssignToMefile(String callID,String custType,String recvdDate,String recvdTime,String dateAssign,String timeAssign,String assignedBy,String callCategory,String masterCallType
+			,String callType,String subType,String owner ,String commitTAT ,String escDate ,String tracker ,String callSourceRef ,String state ,String aging ,String agingHHMM ,String HNI ,String prodCode
+			,String NRI,String applicationNo,String policyNo ,String channelDescription9,
+			List<MapSqlParameterSource> paramList);
+	
 }

@@ -84,4 +84,9 @@ public interface CncFileUploadService {
 	public void insertMergeList(String oldIFSC, String newIFSCCode, String newNM,
 			 List<MapSqlParameterSource> list);
 
+	// ========================================================================================================================
+
+	public String insertPayoutAging(List<MapSqlParameterSource> paramList, HttpSession s);
+	public void insertPayoutAging(String aging, String agingTat, List<MapSqlParameterSource> list);
+
 }

@@ -4,9 +4,84 @@ public class ChequeDataEntryModel {
 	String callid,policyno,applicationno,subtype,CustomerFullName,custid,
 	recvddatedateformat,Holdcallid,holdflag,holdDate,holdsubtype,holdowner,
 	location1,holdReason,callsource,sumAssured,stampDuty,ContractSuspence_amount,
-	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode,assigneeId, assigneeName,oldIFSC,newIFSCCode,newNM,mergeIfsc;
+	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode,assigneeId, assigneeName,oldIFSC,newIFSCCode,newNM,mergeIfsc,
+	paymentMode,bankName,vPolicyNo,accountNo,Vaccount,ifscCode,custFullName,nMCode,branchname;
 
 	
+	
+	public String getvPolicyNo() {
+		return vPolicyNo;
+	}
+
+	public void setvPolicyNo(String vPolicyNo) {
+		this.vPolicyNo = vPolicyNo;
+	}
+
+	public String getAccountNo() {
+		return accountNo;
+	}
+
+	public void setAccountNo(String accountNo) {
+		this.accountNo = accountNo;
+	}
+
+	public String getVaccount() {
+		return Vaccount;
+	}
+
+	public void setVaccount(String vaccount) {
+		Vaccount = vaccount;
+	}
+
+	public String getIfscCode() {
+		return ifscCode;
+	}
+
+	public void setIfscCode(String ifscCode) {
+		this.ifscCode = ifscCode;
+	}
+
+	public String getCustFullName() {
+		return custFullName;
+	}
+
+	public void setCustFullName(String custFullName) {
+		this.custFullName = custFullName;
+	}
+
+
+	public String getnMCode() {
+		return nMCode;
+	}
+
+	public void setnMCode(String nMCode) {
+		this.nMCode = nMCode;
+	}
+
+	public String getBranchname() {
+		return branchname;
+	}
+
+	public void setBranchname(String branchname) {
+		this.branchname = branchname;
+	}
+
+	public String getBankName() {
+		return bankName;
+	}
+
+	public void setBankName(String bankName) {
+		this.bankName = bankName;
+	}
+
+	public String getPaymentMode() {
+		return paymentMode;
+	}
+
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
+	}
+
 	public String getMergeIfsc() {
 		return mergeIfsc;
 	}
@@ -254,6 +329,9 @@ public class ChequeDataEntryModel {
 
 	
 
+	
+
+
 	@Override
 	public String toString() {
 		return "ChequeDataEntryModel [callid=" + callid + ", policyno=" + policyno + ", applicationno=" + applicationno
@@ -265,16 +343,21 @@ public class ChequeDataEntryModel {
 				+ ContractSuspence_amount + ", test=" + test + ", Charges=" + Charges + ", drcode=" + drcode
 				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
 				+ MasterNmCode + ", assigneeId=" + assigneeId + ", assigneeName=" + assigneeName + ", oldIFSC="
-				+ oldIFSC + ", newIFSCCode=" + newIFSCCode + ", newNM=" + newNM + ", mergeIfsc=" + mergeIfsc + "]";
+				+ oldIFSC + ", newIFSCCode=" + newIFSCCode + ", newNM=" + newNM + ", mergeIfsc=" + mergeIfsc
+				+ ", paymentMode=" + paymentMode + ", bankName=" + bankName + ", vPolicyNo=" + vPolicyNo
+				+ ", accountNo=" + accountNo + ", Vaccount=" + Vaccount + ", ifscCode=" + ifscCode + ", custFullName="
+				+ custFullName + ", nMCode=" + nMCode + ", branchname=" + branchname + "]";
 	}
+
 
 	public ChequeDataEntryModel(String callid, String policyno, String applicationno, String subtype,
 			String customerFullName, String custid, String recvddatedateformat, String holdcallid, String holdflag,
 			String holdDate, String holdsubtype, String holdowner, String location1, String holdReason,
 			String callsource, String sumAssured, String stampDuty, String contractSuspence_amount, String test,
 			String charges, String drcode, String masterBankAccount, String masterIFSC, String masterNmCode,
-			String assigneeId, String assigneeName, String oldIFSC, String newIFSCCode, String newNM,
-			String mergeIfsc) {
+			String assigneeId, String assigneeName, String oldIFSC, String newIFSCCode, String newNM, String mergeIfsc,
+			String paymentMode, String bankName, String vPolicyNo, String accountNo, String vaccount, String ifscCode,
+			String custFullName, String nMCode, String branchname) {
 		super();
 		this.callid = callid;
 		this.policyno = policyno;
@@ -306,6 +389,15 @@ public class ChequeDataEntryModel {
 		this.newIFSCCode = newIFSCCode;
 		this.newNM = newNM;
 		this.mergeIfsc = mergeIfsc;
+		this.paymentMode = paymentMode;
+		this.bankName = bankName;
+		this.vPolicyNo = vPolicyNo;
+		this.accountNo = accountNo;
+		Vaccount = vaccount;
+		this.ifscCode = ifscCode;
+		this.custFullName = custFullName;
+		this.nMCode = nMCode;
+		this.branchname = branchname;
 	}
 
 	public ChequeDataEntryModel() {

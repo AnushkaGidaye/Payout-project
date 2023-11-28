@@ -80,7 +80,7 @@ public class ExceptionControllerExport {
 	        @RequestParam(value = "startdate", defaultValue = "") String startdate,
 			@RequestParam(value = "enddate", defaultValue = "") String enddate)
 			throws IOException, IndexOutOfBoundsException {
-	System.out.println(" " + splname);
+
 		ResponseEntity<InputStreamResource> response = null;
 		try {
 
