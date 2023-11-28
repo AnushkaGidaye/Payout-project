@@ -80,15 +80,15 @@ public class PayMandateATTPayment implements ExportProcessor {
 		CellStyle cellStyle = workbook.createCellStyle();
 		cellStyle.setDataFormat(fmt2.getFormat("@"));
 
-		XSSFCellStyle style = workbook.createCellStyle();
-		style.setFont(font1);
-		style.setDataFormat(fmt2.getFormat("@"));
-		style.setFillForegroundColor(IndexedColors.CORNFLOWER_BLUE.getIndex());
-		style.setFillPattern(CellStyle.SOLID_FOREGROUND);
-		style.setBorderTop(BorderStyle.THIN);
-		style.setBorderBottom(BorderStyle.THIN);
-		style.setBorderRight(BorderStyle.THIN);
-		style.setBorderLeft(BorderStyle.THIN);
+//		XSSFCellStyle style = workbook.createCellStyle();
+//		style.setFont(font1);
+//		style.setDataFormat(fmt2.getFormat("@"));
+//		style.setFillForegroundColor(IndexedColors.CORNFLOWER_BLUE.getIndex());
+//		style.setFillPattern(CellStyle.SOLID_FOREGROUND);
+//		style.setBorderTop(BorderStyle.THIN);
+//		style.setBorderBottom(BorderStyle.THIN);
+//		style.setBorderRight(BorderStyle.THIN);
+//		style.setBorderLeft(BorderStyle.THIN);
 
 		XSSFCellStyle style1 = workbook.createCellStyle();
 		style1.setFont(font);
@@ -99,58 +99,58 @@ public class PayMandateATTPayment implements ExportProcessor {
 		style1.setBorderLeft(BorderStyle.THIN);
 
 		headerCell1.setCellValue("ContractNo");
-		headerCell1.setCellStyle(style);
+		headerCell1.setCellStyle(cellStyle);
 
 		headerCell2.setCellValue("Mode OF Payment");
-		headerCell2.setCellStyle(style);
+		headerCell2.setCellStyle(cellStyle);
 
 		headerCell3.setCellValue("FactoryHouse");
-		headerCell3.setCellStyle(style);
+		headerCell3.setCellStyle(cellStyle);
 		
 		headerCell4.setCellValue("BankBranchCode");
-		headerCell4.setCellStyle(style);
+		headerCell4.setCellStyle(cellStyle);
 
 		headerCell5.setCellValue("IFSCCode");
-		headerCell5.setCellStyle(style);
+		headerCell5.setCellStyle(cellStyle);
 
 		headerCell6.setCellValue("AcountNo");
-		headerCell6.setCellStyle(style);
+		headerCell6.setCellStyle(cellStyle);
 		
 		headerCell7.setCellValue("AccountType");
-		headerCell7.setCellStyle(style);
+		headerCell7.setCellStyle(cellStyle);
 
 		headerCell8.setCellValue("Name");
-		headerCell8.setCellStyle(style);
+		headerCell8.setCellStyle(cellStyle);
 
 		headerCell9.setCellValue("Amount");
-		headerCell9.setCellStyle(style);
+		headerCell9.setCellStyle(cellStyle);
 		
 		headerCell10.setCellValue("Type");
-		headerCell10.setCellStyle(style);
+		headerCell10.setCellStyle(cellStyle);
 
 		headerCell11.setCellValue("DispatchBy");
-		headerCell11.setCellStyle(style);
+		headerCell11.setCellStyle(cellStyle);
 
 		headerCell12.setCellValue("BranchName");
-		headerCell12.setCellStyle(style);
+		headerCell12.setCellStyle(cellStyle);
 		
 		headerCell13.setCellValue("Instructions");
-		headerCell13.setCellStyle(style);
+		headerCell13.setCellStyle(cellStyle);
 
 		headerCell14.setCellValue("GMID");
-		headerCell14.setCellStyle(style);
+		headerCell14.setCellStyle(cellStyle);
 
 		headerCell15.setCellValue("SAS code");
-		headerCell15.setCellStyle(style);
+		headerCell15.setCellStyle(cellStyle);
 		
 		headerCell16.setCellValue("SAS type");
-		headerCell16.setCellStyle(style);
+		headerCell16.setCellStyle(cellStyle);
 
 		headerCell17.setCellValue("OwnerId");
-		headerCell17.setCellStyle(style);
+		headerCell17.setCellStyle(cellStyle);
 
 		headerCell18.setCellValue("OLD_PRN");
-		headerCell18.setCellStyle(style);
+		headerCell18.setCellStyle(cellStyle);
 
 	
 		List<LoanReprocessingModel> transactionList = loanRepo.payMandateAttPayment(startdate, enddate);

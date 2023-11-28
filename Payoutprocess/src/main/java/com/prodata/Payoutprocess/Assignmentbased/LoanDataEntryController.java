@@ -66,10 +66,10 @@ public class LoanDataEntryController {
 		m.addAttribute("downloadfile", downloadfile);
 		return "LoanPage";
 	}
-	
+
 	@GetMapping("/excuteQuery")
 	public String excuteQuery() {
-		System.out.println("inn executequery");
+		System.out.println("inn executequery+++");
 
 		loanrepo.executquery();
 		return "LoanPage";
@@ -156,7 +156,7 @@ public class LoanDataEntryController {
 		return "LoanDisDE";
 
 	}
-	
+
 	@PostMapping("/saveDiscrpPull")
 	public String saveDiscrpPull(@RequestParam("policyno") String policyno,
 			@ModelAttribute LoanReprocessingModel Discrp, Model m, RedirectAttributes attribute) {
