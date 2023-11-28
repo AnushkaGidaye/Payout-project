@@ -1,5 +1,10 @@
 $(document).ready(function() {
-	
+//	$("#executebtn").hide();
+//
+//        if ($("#dropdownfiles option").length === 2) {
+//            $("#executebtn").show();
+//        }
+
 	$("#adddiscr").hide();
 					$("#others").click(function() {
 					

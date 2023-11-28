@@ -73,6 +73,38 @@ public interface FreelookService {
 	List<FreelookModel> freelookAssignmentResolvedCaseList(HttpSession s);
 
 
+	List<FreelookModel> fetchDiscrepancyDE(String policyNo, HttpSession s, String callId);
+
+
+	List<FreelookModel> fetchWebEftDE(String policyNo, HttpSession s, String callID);
+
+
+	FreelookModel getChequeType(String chequetype);
+
+
+	int FreelookWebEftResolveCount(HttpSession s);
+
+
+	List<FreelookModel> FreelookWebEftResolveList(HttpSession s);
+
+
+	int freelookReserveCount(HttpSession s);
+
+
+	List<FreelookModel> FreelookReserveList(HttpSession s);
+
+
+	List<FreelookModel> fetchReservePolicy(String policyNo, HttpSession s, String callID);
+
+
+	int freelookTppResolveCount(HttpSession s);
+
+
+	List<FreelookModel> freelookTppResolveCaseList(HttpSession s);
+
+
+ 
+
  
 
  

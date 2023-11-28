@@ -66,6 +66,14 @@ public class LoanDataEntryController {
 		m.addAttribute("downloadfile", downloadfile);
 		return "LoanPage";
 	}
+	
+	@GetMapping("/excuteQuery")
+	public String excuteQuery() {
+		System.out.println("inn executequery");
+
+		loanrepo.executquery();
+		return "LoanPage";
+	}
 
 	@GetMapping("/LoanCases")
 	public String Cheque(Model m, HttpSession s, UserModel user) {
@@ -150,11 +158,11 @@ public class LoanDataEntryController {
 	}
 	
 	@PostMapping("/saveDiscrpPull")
-	public String saveDiscrpPull(@RequestParam("policyNo") String policyNo,
+	public String saveDiscrpPull(@RequestParam("policyno") String policyno,
 			@ModelAttribute LoanReprocessingModel Discrp, Model m, RedirectAttributes attribute) {
 		String updateDiscrpPage = loanDataEntryCnc.saveDiscrpencyPage(Discrp);
 
-		return "redirect:/Cheque/ChequeDiscrp";
+		return "redirect:/LoanDE/LoanDiscrp";
 
 	}
 

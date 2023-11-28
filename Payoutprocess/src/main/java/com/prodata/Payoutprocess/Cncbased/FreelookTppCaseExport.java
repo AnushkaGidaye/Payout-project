@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Cncbased;
 
 import java.io.File;
+
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -26,10 +27,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
+@Service
 public class FreelookTppCaseExport implements ExportProcessor {
 
 	

@@ -75,8 +75,11 @@ public interface LoanUploadService {
 	//==========================================================================================
 	public String insertLoanAmountfile(List<MapSqlParameterSource> paramList, HttpSession s);
 	
-	public void insertLoanAMount(String policyNo,String Callid,String Amt,
-			List<MapSqlParameterSource> list);
+	public void insertLoanAMount(String policyNo,String Callid,String Amt,List<MapSqlParameterSource> list);
+	//===========================================================================================
+	
+	public String insertPrnUploadFile(List<MapSqlParameterSource> paramList, HttpSession s);
+	public void insertPrnUpload(String Callid,String policyNo,String prn,List<MapSqlParameterSource> list);
 
 
 }

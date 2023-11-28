@@ -59,7 +59,8 @@
 </head>
 <body>
 
-									<form action="../exportcheque/exportCountReport" name="excel"
+
+									<form action="../exportfreelook/exportCountReport" name="excel"
 										enctype="multipart/form-data" method="get">
 
 										<div class="d-flex align-items-center mb-3 pb-1">

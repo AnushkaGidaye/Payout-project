@@ -48,6 +48,9 @@ public class SpcAssignment implements ExportProcessor {
 		XSSFCell headerCell1 = rowHeader.createCell(0);
 		XSSFCell headerCell2 = rowHeader.createCell(1);
 		XSSFCell headerCell3 = rowHeader.createCell(2);
+		XSSFCell headerCell4 = rowHeader.createCell(3);
+		XSSFCell headerCell5 = rowHeader.createCell(4);
+		XSSFCell headerCell6 = rowHeader.createCell(5);
 		
 
 		XSSFFont font = workbook.createFont();
@@ -86,11 +89,20 @@ public class SpcAssignment implements ExportProcessor {
 		headerCell1.setCellValue("Call id");
 		headerCell1.setCellStyle(style);
 
-		headerCell2.setCellValue("Policy no");
+		headerCell2.setCellValue("AssigneeGroup");
 		headerCell2.setCellStyle(style);
 
-		headerCell3.setCellValue("Tran No");
+		headerCell3.setCellValue("SubGroup");
 		headerCell3.setCellStyle(style);
+		
+		headerCell4.setCellValue("Assignee");
+		headerCell4.setCellStyle(style);
+		
+		headerCell5.setCellValue("NotesByAssignor");
+		headerCell5.setCellStyle(style);
+		
+		headerCell6.setCellValue("Decision");
+		headerCell6.setCellStyle(style);
 
 	
 		List<LoanReprocessingModel> transactionList = loanRepo.SpcAssignment(startdate, enddate);
@@ -98,20 +110,26 @@ public class SpcAssignment implements ExportProcessor {
 			XSSFRow empDataRow = sheet.createRow(row);
 
 			XSSFCell callId = empDataRow.createCell(0);
-			XSSFCell policyNo = empDataRow.createCell(1);
-			XSSFCell tranNo = empDataRow.createCell(2);
-		
-//			
-//			callId.setCellValue(transactionList.get(row - 1).getCallId());
-//			policyNo.setCellValue(transactionList.get(row - 1).getPolicyNo());
-//			tranNo.setCellValue(transactionList.get(row - 1).getTransactionNo());  // check get data 
+			XSSFCell assigneegroup = empDataRow.createCell(1);
+			XSSFCell subgroup = empDataRow.createCell(2);
+			XSSFCell assignee = empDataRow.createCell(3);
+			XSSFCell notesbyassignor = empDataRow.createCell(4);
+			XSSFCell decision = empDataRow.createCell(5);
+			
+			callId.setCellValue(transactionList.get(row - 1).getCallid());
+			assigneegroup.setCellValue(transactionList.get(row - 1).getAssigneegroup());
+			subgroup.setCellValue(transactionList.get(row - 1).getSubgroup());  // check get data 
+			assignee.setCellValue(transactionList.get(row - 1).getAssignee());
+			notesbyassignor.setCellValue(transactionList.get(row - 1).getDiscrepancyRemark());
+			decision.setCellValue(transactionList.get(row - 1).getDecision());  // check get data 
 			
 			
 			callId.setCellStyle(style1);
-			policyNo.setCellStyle(style1);
-			tranNo.setCellStyle(style1);
-			
-			
+			assigneegroup.setCellStyle(style1);
+			subgroup.setCellStyle(style1);
+			assignee.setCellStyle(style1);
+			notesbyassignor.setCellStyle(style1);
+			decision.setCellStyle(style1);
 			
 		}
 

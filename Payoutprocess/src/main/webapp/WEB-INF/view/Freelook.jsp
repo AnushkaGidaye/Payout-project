@@ -61,6 +61,11 @@
 						class="fa-solid fa-desktop"></i></span> <span class="title" id="lef">Data
 						Entry</span>
 			</a></li>
+			
+			<li><a href="../freelook/DataEntryReserve"> <span class="icon"><i
+						class="fa fa-get-pocket"></i></span> <span class="title" id="lef">Data
+						Entry Reserve</span>
+			</a></li>
 
 			<li><a href="../freelook/OneRupeeCases"> <span class="icon"><i
 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs
@@ -79,10 +84,20 @@
 					class="icon"><i class="fa-solid fa-globe"></i></span> <span
 					class="title" id="lef">WEB-EFT</span>
 			</a></li>
+			<li><a href="../freelook/FreelookWebEftResolve"> <span
+					class="icon"><i class="fa fa-calendar-check-o"></i></span> <span
+					class="title" id="lef">EFT-Resolve Cases</span>
+			</a></li>
 			<li><a href="../freelook/TppCases"> <span class="icon"><i
 						class="fa-solid fa-external-link"></i></span> <span class="title"
 					id="lef">TPP Cases</span>
 			</a></li>
+			
+			<li><a href="../freelook/TppResolve"> <span class="icon"><i
+						class="fa-solid fa-external-link"></i></span> <span class="title"
+					id="lef">TPP Resolve Cases</span>
+			</a></li>
+			
 
 <!-- 			<li><a href="../freelook/FreelookMedicalTab"> <span -->
 <!-- 					class="icon"><i class="fa-solid fa-medkit"></i></span> <span -->
@@ -95,8 +110,7 @@
 
 	<section>
 		<div class="container h-80">
-			<div
-				class="row d-flex justify-content-center align-items-center h-80">
+			<div  class="row d-flex justify-content-center align-items-center h-80">
 				<div class="col col-xl-10">
 					<div class="card" style="border-radius: 1rem;">
 						<div class="row g-0">
@@ -142,7 +156,7 @@
 											<div class="row">
 											<div class="col-md-6 mb-4">
 												<div class="form-outline">
-													<input type="submit" class="mybutton2"
+													<input type="submit" class="mybutton2" id="executebtn"
 														style="background-color: dodgerblue; margin-left: 5px; margin-top: 45px;"
 														formaction="../freelook/exeQuery" formmethod="get"
 														value="Execute Report">
@@ -220,27 +234,7 @@
 												</div>
 											</div>
 										</div>
-										<!--   <div class="form-outline mb-2">
-                 Start Date : <input type="date" name="startdate" class="form-control form-control-sm " />
-                
-                 End Date : <input type="date" name="enddate" class="form-control form-control-sm " />
-                 
-                 </div>  -->
-										<!--                  	<div class="col-md-6 col-sm-6"> -->
-										<!-- 				    <form action="../exportcheque/exportfreelook" method="post"> -->
-										<!-- 					<div style="margin-left: 71px"> -->
-										<!-- 						<b>Select File:</b> <select name="freelookdropdown" -->
-										<!-- 							class="selectpicker show-menu-arrow"> -->
-										<!-- 							<option>---- Select File ----</option> -->
-										<!-- 						 	<option>BulkAssignmentCreationformat</option> -->
-										<!-- 							<option>BulkAssignmentClosureformat</option> -->
-
-										<!-- 						</select> -->
-										<!-- 					</div> -->
-
-										<!--                  <input type="submit" class="mybutton2" -->
-										<!-- 						style="margin-left: 160px" formmethod="post" -->
-										<!-- 						value="Download Report"> -->
+										 
 
 
 										<div class="row">
@@ -267,72 +261,95 @@
 				</div>
 
 			</div>
+			
+				<div  class="row d-flex justify-content-center align-items-center h-80">
+				<div class="col col-xl-10">
+					<div class="card" style="border-radius: 1rem;">
+						<div class="row g-0">
+							<div class="col-md-12 col-lg-12 d-flex align-items-center">
+
+
+								<div class="card-body p-4 p-lg-5 text-black">
+
+										<form action="../UploadfreelookFile/reuploadFile" name="excel"
+										enctype="multipart/form-data" method="get">
+										
+										<div class="align-items-center mb-3 pb-1" style="text-align:center;">
+											<i class="fas fa-upload fa-2x me-3" style="color: #ff6219; text-align: center;"></i>
+											<span class="h1 fw-bold mb-0">Re-Upload</span>
+										</div>
+
+										<h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px; text-align: center;">Upload
+											Your Excel Files</h5>
+
+										<div class="form-outline mb-4" style="text-align: center;">
+
+											<select name="dropdownfiles" id="dropdownfiles"
+												class="selectpicker show-menu-arrow form-control-md ">
+
+												<option>--------select--------</option>
+												<c:forEach var="uploadList" items="${uploadList}">
+													<option value="${uploadList}">${uploadList}</option>
+												</c:forEach>
+											</select> <input type="submit" id="reUpload" class="upload"
+												formaction="../freelook/reUploadfile" value="Get Files" style="">
+											<!--                     <input type="email" id="form2Example17" class="form-control form-control-md" />
+ -->
+										</div>
+
+										<div class="row justify-content-center"
+											style="text-align: center;">
+											 
+											<div class="col-md-12" style="margin-bottom: 20px;">
+												<div class="form-outline" style="text-align: center;">
+													<input type="file" name="file" class="file form-control-md">
+												</div>
+											</div>
+											<div class="col-md-12" style="margin-left: 296px;">
+												<div class="row">
+													<div class="col-md-4 mb-2" style="text-align: end;">
+														<div class="form-outline">
+															<input type="submit" class="mybutton2" id="executebtn"
+																style="background-color: dodgerblue;"
+																formaction="../freelook/exeReupload" formmethod="get"
+																value="Execute Report">
+														</div>
+													</div>
+													<div class="col-md-6 mb-2">
+														<div class="form-outline" style="text-align: justify;">
+															<input type="submit" class="mybutton2"
+																style="margin-left: 0;" formmethod="post"
+																value="Upload Report">
+														</div>
+													</div>
+												</div>
+											</div>
+ 										</div>
+
+										<h4 class="successmsg">${validationMessage }</h4>
+										<h4 class="notsuccessmsg">${notvalidationMessage }</h4>
+
+
+
+									</form>
+
+								</div>
+ 
+							</div>
+							 
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+			
 		</div>
 		</div>
 	</section>
 
-	<%-- 
-
-
-<div class="container border" style="width: 1000px">
- 		
 	 
-		<br> <br> <br> <br> <br>
-		<div class="row ">
-			<div class="col-md-6 col-sm-6">
-				<h2 class="successmsg">${validationMessage }</h2>
-				<h2 class="notsuccessmsg">${notvalidationMessage }</h2>
- 
-
-
-	               <form action="../UploadfreelookFile/uploadFile" name="excel"
-					enctype="multipart/form-data" method="get">
-					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
-						class="selectpicker show-menu-arrow">
-						
-						<option>--------select--------</option>
-						<c:forEach var="uploadList" items="${uploadList}">
-							<option value="${uploadList}">${uploadList}</option>
-						</c:forEach>
-					</select> <input type="submit" id="reUpload" class="upload"
-						formaction="../freelook/reUpload" value="Re Upload" >
-					<table>
-						<tr>
-							<td><b><input type="file" name="file" class="file" /></b></td>
-							<td class="mytest"><b> <input type="submit" id="upload"
-									class="upload" formmethod="post" value="Upload File"></b></td>
-						</tr>
-					</table>
-				</form>
-			
-			</div>
-			<br> <br>
-			<div class="col-md-6 col-sm-6">
-				<form action="../exportcheque/exportfile" method="post">
-					<div style="margin-left: 71px">
-						<b>Select File:</b> <select name="freelookdropdown"
-							class="selectpicker show-menu-arrow">
-							<option>---- Select File ----</option>
-						 	<option>Stop_payment_01072023_New ac</option>
-							<option>Stop_payment_01072023_New ac</option>
-							<option>Payment Authourization</option>
-							<option>Payment Creation</option>
-							
-						</select>
-					</div>
-					<br> <b>Start Date :</b> <input type="date" name="startdate">
-					<br>
-					<br>
-					<b>End Date :</b> <input type="date" name="enddate"> <br>
-					<br> <input type="submit" class="mybutton2"
-						style="margin-left: 160px" formmethod="post"
-						value="Download Report">
-				</form>
-			</div>
-		</div>
-	</div> --%>
-
-
 
 </body>
 </html>

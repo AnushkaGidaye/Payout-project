@@ -26,12 +26,39 @@ $("#mifscCode").blur(
 			});
 		});
 
+$("#mifscCodel").blur(
+		function() {
+			var ifccode = $("#mifscCodel").val();
+			var Str = { "ifscCode": ifccode };   //name madhli value 
+			$.ajax({
+				type: "GET",
+				dataType: 'json',
+				url: "/Payoutprocess/LoanDE/getIfscDetails",
+				data: Str,
+				cache: false,
+				success: function(data) {
+					$("#mergeifsc").val(data.mergeIfsc),
+						$("#mnmCode").val(data.newNM)
+
+
+				},
+				error: function(e) {
+					$("#mergeifsc").val(''),
+						$("#mnmCode").val('')
+
+					e
+				}
+
+			});
+		});
+
 
 
 
 
 	$("#holdbtn").hide();
 	$("#cncbtn").hide();
+	$("#IBankcncbtn").hide();
 	$("#totelcbtn").hide();
 	$("#centralChoice").change(function() {
 
@@ -40,6 +67,12 @@ $("#mifscCode").blur(
 		if (selectedValue == 'CNC') {
 			$("#choose, #upload").hide();
 			$("#cncbtn").show();
+			$("#holdbtn").hide();
+			$("#totelcbtn").hide();
+		}
+		else if (selectedValue == 'CNC I Bank') {
+			$("#choose, #upload").hide();
+			$("#IBankcncbtn").show();
 			$("#holdbtn").hide();
 			$("#totelcbtn").hide();
 		}

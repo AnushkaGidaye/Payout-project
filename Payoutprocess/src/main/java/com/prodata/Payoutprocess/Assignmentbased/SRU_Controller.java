@@ -309,7 +309,7 @@ public class SRU_Controller {
 
 				String currentStatus = jdbctemplate
 						.queryForObject("select CurrentStatus from [payout].[dbo].[sru_masterfile] where policyno='"
-								+ policyNo + "' and splitpayment is NULL", String.class);
+								+ policyNo + "' and callid='"+callId+"' and splitpayment is NULL", String.class);
 
 				m.addAttribute("currentStatus", currentStatus);
 

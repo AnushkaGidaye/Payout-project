@@ -56,7 +56,15 @@ public class CentralFileUploadController {
 
 			fileProcessor = context.getBean(CentrallyCncUploadController.class);
 
-		} else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
+		}
+		if ("CNC I Bank".equalsIgnoreCase(dropdownfiles)) {
+
+//			fileProcessor = context.getBean(CNCFile_Upload.class);
+
+			fileProcessor = context.getBean(CentrallyIBankCNCUpload.class);
+
+		}
+		else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
 
 //			String j = "";
 //
@@ -198,6 +206,32 @@ public class CentralFileUploadController {
 		return "header";
 	}
 
+	@PostMapping("/uplIBankcncFile")
+	public String uplIBankcncFile(Model m, @RequestParam("IBankcncVal") String IBankcncVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (IBankcncVal.contains("IBankcncVal")) {
+
+			int i;
+			i = uplserviceimpl.uplIBankcnc();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[IBankCNC] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update("update [payout].[dbo].[IBankCNC] set upl_name = '" + userName + "'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "CNC I Bank File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "CNC I Bank File not uploaded sucessfully");
+			}
+
+		}
+
+		return "header";
+	}
+	
 	@PostMapping("/uplcncFile")
 	public String uplcncFile(Model m, @RequestParam("cncVal") String cncVal, HttpSession s) {
 
@@ -223,6 +257,7 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
+	
 
 	@PostMapping("/upltotElectrFile")
 	public String upltotElectrFile(Model m, @RequestParam("eleVal") String eleVal, HttpSession s) {
