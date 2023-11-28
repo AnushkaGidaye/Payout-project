@@ -58,6 +58,7 @@ $("#mifscCodel").blur(
 
 	$("#holdbtn").hide();
 	$("#cncbtn").hide();
+	$("#IBankcncbtn").hide();
 	$("#totelcbtn").hide();
 	$("#centralChoice").change(function() {
 
@@ -66,6 +67,12 @@ $("#mifscCodel").blur(
 		if (selectedValue == 'CNC') {
 			$("#choose, #upload").hide();
 			$("#cncbtn").show();
+			$("#holdbtn").hide();
+			$("#totelcbtn").hide();
+		}
+		else if (selectedValue == 'CNC I Bank') {
+			$("#choose, #upload").hide();
+			$("#IBankcncbtn").show();
 			$("#holdbtn").hide();
 			$("#totelcbtn").hide();
 		}

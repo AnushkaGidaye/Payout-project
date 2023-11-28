@@ -11,10 +11,405 @@ public class FreelookModel {
 			stampDuty, medicalCharges, notesByAssignee, documentReceived, Assignee, assigneeGroup, subGroup, decision,
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges,drcode,ifsc,accountNumber,
 			MasterBankAccount,MasterIFSC,MasterNmCode,holdflag,bankname,paymentMode,nmcode,Vaccount,Mapp_Flag,
-			CollectionReceipt_Date,ClientId,MICRCode,BranchName,remark,cops,finops1,finops2,pdr;
+			CollectionReceipt_Date,ClientId,MICRCode,BranchName,remark,cops,finops1,finops2,pdr,DiscrepancyTag,
+			CollectionReceipt_Number,PAY_TYPE,CollectionOrig_Amount,collection_cheque_date,collection_cheque_number,
+			CollectionCheque_Type,gateway, factoryhouse,accounttype,dispatchBy,sasCode,sasType,branch,instruction, reserve
+			,splitclientType,splitpaymentMode,splitaccountNumber,splitifsc,splitinstructions,splitdiscrepancy,
+			splitVpolicy,splitNreNro,splitVaccount,closuretype,nrenroind,checkerId,assignid,assigneeName ,prn,
+			prnCreatedDate,prnauthDate,disbursalDT,ReprocessPrn,reprocessPrnCreationDate,authDate,disbursalDate,
+			assignmentRemark,finalRemarkDate,CallCloseDate,cordyHoldCase,assignmentDate,disbursalStatus,channel,callLogDate,
+			dayAgeing,status;
  
-
+ 
 	  
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getDayAgeing() {
+		return dayAgeing;
+	}
+
+	public void setDayAgeing(String dayAgeing) {
+		this.dayAgeing = dayAgeing;
+	}
+
+	public String getCallLogDate() {
+		return callLogDate;
+	}
+
+	public void setCallLogDate(String callLogDate) {
+		this.callLogDate = callLogDate;
+	}
+
+	public String getCordyHoldCase() {
+		return cordyHoldCase;
+	}
+
+	public void setCordyHoldCase(String cordyHoldCase) {
+		this.cordyHoldCase = cordyHoldCase;
+	}
+
+	public String getPrnCreatedDate() {
+		return prnCreatedDate;
+	}
+
+	public void setPrnCreatedDate(String prnCreatedDate) {
+		this.prnCreatedDate = prnCreatedDate;
+	}
+
+	public String getPrnauthDate() {
+		return prnauthDate;
+	}
+
+	public void setPrnauthDate(String prnauthDate) {
+		this.prnauthDate = prnauthDate;
+	}
+
+	public String getDisbursalDT() {
+		return disbursalDT;
+	}
+
+	public void setDisbursalDT(String disbursalDT) {
+		this.disbursalDT = disbursalDT;
+	}
+
+	public String getReprocessPrn() {
+		return ReprocessPrn;
+	}
+
+	public void setReprocessPrn(String reprocessPrn) {
+		ReprocessPrn = reprocessPrn;
+	}
+
+	public String getReprocessPrnCreationDate() {
+		return reprocessPrnCreationDate;
+	}
+
+	public void setReprocessPrnCreationDate(String reprocessPrnCreationDate) {
+		this.reprocessPrnCreationDate = reprocessPrnCreationDate;
+	}
+
+	public String getAuthDate() {
+		return authDate;
+	}
+
+	public void setAuthDate(String authDate) {
+		this.authDate = authDate;
+	}
+
+	public String getDisbursalDate() {
+		return disbursalDate;
+	}
+
+	public void setDisbursalDate(String disbursalDate) {
+		this.disbursalDate = disbursalDate;
+	}
+
+	public String getAssignmentRemark() {
+		return assignmentRemark;
+	}
+
+	public void setAssignmentRemark(String assignmentRemark) {
+		this.assignmentRemark = assignmentRemark;
+	}
+
+	public String getFinalRemarkDate() {
+		return finalRemarkDate;
+	}
+
+	public void setFinalRemarkDate(String finalRemarkDate) {
+		this.finalRemarkDate = finalRemarkDate;
+	}
+
+	public String getCallCloseDate() {
+		return CallCloseDate;
+	}
+
+	public void setCallCloseDate(String callCloseDate) {
+		CallCloseDate = callCloseDate;
+	}
+
+	 
+	public String getAssignmentDate() {
+		return assignmentDate;
+	}
+
+	public void setAssignmentDate(String assignmentDate) {
+		this.assignmentDate = assignmentDate;
+	}
+
+	public String getDisbursalStatus() {
+		return disbursalStatus;
+	}
+
+	public void setDisbursalStatus(String disbursalStatus) {
+		this.disbursalStatus = disbursalStatus;
+	}
+
+	public String getChannel() {
+		return channel;
+	}
+
+	public void setChannel(String channel) {
+		this.channel = channel;
+	}
+
+	public String getPrn() {
+		return prn;
+	}
+
+	public void setPrn(String prn) {
+		this.prn = prn;
+	}
+
+	public String getAssignid() {
+		return assignid;
+	}
+
+	public void setAssignid(String assignid) {
+		this.assignid = assignid;
+	}
+
+	public String getAssigneeName() {
+		return assigneeName;
+	}
+
+	public void setAssigneeName(String assigneeName) {
+		this.assigneeName = assigneeName;
+	}
+
+	public String getCheckerId() {
+		return checkerId;
+	}
+
+	public void setCheckerId(String checkerId) {
+		this.checkerId = checkerId;
+	}
+
+	public String getNrenroind() {
+		return nrenroind;
+	}
+
+	public void setNrenroind(String nrenroind) {
+		this.nrenroind = nrenroind;
+	}
+
+	public String getClosuretype() {
+		return closuretype;
+	}
+
+	public void setClosuretype(String closuretype) {
+		this.closuretype = closuretype;
+	}
+
+	public String getSplitVaccount() {
+		return splitVaccount;
+	}
+
+	public void setSplitVaccount(String splitVaccount) {
+		this.splitVaccount = splitVaccount;
+	}
+
+	public String getSplitNreNro() {
+		return splitNreNro;
+	}
+
+	public void setSplitNreNro(String splitNreNro) {
+		this.splitNreNro = splitNreNro;
+	}
+
+	public String getSplitVpolicy() {
+		return splitVpolicy;
+	}
+
+	public void setSplitVpolicy(String splitVpolicy) {
+		this.splitVpolicy = splitVpolicy;
+	}
+
+	public String getSplitclientType() {
+		return splitclientType;
+	}
+
+	public void setSplitclientType(String splitclientType) {
+		this.splitclientType = splitclientType;
+	}
+
+	 
+
+	public String getSplitpaymentMode() {
+		return splitpaymentMode;
+	}
+
+	public void setSplitpaymentMode(String splitpaymentMode) {
+		this.splitpaymentMode = splitpaymentMode;
+	}
+
+	public String getSplitaccountNumber() {
+		return splitaccountNumber;
+	}
+
+	public void setSplitaccountNumber(String splitaccountNumber) {
+		this.splitaccountNumber = splitaccountNumber;
+	}
+
+	public String getSplitifsc() {
+		return splitifsc;
+	}
+
+	public void setSplitifsc(String splitifsc) {
+		this.splitifsc = splitifsc;
+	}
+
+	public String getSplitinstructions() {
+		return splitinstructions;
+	}
+
+	public void setSplitinstructions(String splitinstructions) {
+		this.splitinstructions = splitinstructions;
+	}
+
+	public String getSplitdiscrepancy() {
+		return splitdiscrepancy;
+	}
+
+	public void setSplitdiscrepancy(String splitdiscrepancy) {
+		this.splitdiscrepancy = splitdiscrepancy;
+	}
+
+	public String getReserve() {
+		return reserve;
+	}
+
+	public void setReserve(String reserve) {
+		this.reserve = reserve;
+	}
+
+	public String getInstruction() {
+		return instruction;
+	}
+
+	public void setInstruction(String instruction) {
+		this.instruction = instruction;
+	}
+
+	public String getBranch() {
+		return branch;
+	}
+
+	public void setBranch(String branch) {
+		this.branch = branch;
+	}
+
+	public String getFactoryhouse() {
+		return factoryhouse;
+	}
+
+	public void setFactoryhouse(String factoryhouse) {
+		this.factoryhouse = factoryhouse;
+	}
+
+	public String getAccounttype() {
+		return accounttype;
+	}
+
+	public void setAccounttype(String accounttype) {
+		this.accounttype = accounttype;
+	}
+
+	public String getDispatchBy() {
+		return dispatchBy;
+	}
+
+	public void setDispatchBy(String dispatchBy) {
+		this.dispatchBy = dispatchBy;
+	}
+
+	public String getSasCode() {
+		return sasCode;
+	}
+
+	public void setSasCode(String sasCode) {
+		this.sasCode = sasCode;
+	}
+
+	public String getSasType() {
+		return sasType;
+	}
+
+	public void setSasType(String sasType) {
+		this.sasType = sasType;
+	}
+
+	public String getGateway() {
+		return gateway;
+	}
+
+	public void setGateway(String gateway) {
+		this.gateway = gateway;
+	}
+
+	public String getCollectionCheque_Type() {
+		return CollectionCheque_Type;
+	}
+
+	public void setCollectionCheque_Type(String collectionCheque_Type) {
+		CollectionCheque_Type = collectionCheque_Type;
+	}
+
+	public String getCollectionReceipt_Number() {
+		return CollectionReceipt_Number;
+	}
+
+	public void setCollectionReceipt_Number(String collectionReceipt_Number) {
+		CollectionReceipt_Number = collectionReceipt_Number;
+	}
+
+	public String getPAY_TYPE() {
+		return PAY_TYPE;
+	}
+
+	public void setPAY_TYPE(String pAY_TYPE) {
+		PAY_TYPE = pAY_TYPE;
+	}
+
+	public String getCollectionOrig_Amount() {
+		return CollectionOrig_Amount;
+	}
+
+	public void setCollectionOrig_Amount(String collectionOrig_Amount) {
+		CollectionOrig_Amount = collectionOrig_Amount;
+	}
+
+	public String getCollection_cheque_date() {
+		return collection_cheque_date;
+	}
+
+	public void setCollection_cheque_date(String collection_cheque_date) {
+		this.collection_cheque_date = collection_cheque_date;
+	}
+
+	public String getCollection_cheque_number() {
+		return collection_cheque_number;
+	}
+
+	public void setCollection_cheque_number(String collection_cheque_number) {
+		this.collection_cheque_number = collection_cheque_number;
+	}
+
+	public String getDiscrepancyTag() {
+		return DiscrepancyTag;
+	}
+
+	public void setDiscrepancyTag(String discrepancyTag) {
+		DiscrepancyTag = discrepancyTag;
+	}
+
 	public String getCops() {
 		return cops;
 	}
@@ -678,158 +1073,70 @@ public class FreelookModel {
 	public void setAffinitynonaffinity(String affinitynonaffinity) {
 		this.affinitynonaffinity = affinitynonaffinity;
 	}
-    
-
-		
-		
-		 
-		
-		
-	 
-	     
-
-		 
-
+ 
 		@Override
-	public String toString() {
-		return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
-				+ calltype + ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno
-				+ ", owner=" + owner + ", callsource=" + callsource + ", location1=" + location1 + ", state=" + state
-				+ ", calldesc=" + calldesc + ", custid=" + custid + ", applicationno=" + applicationno + ", callstatus="
-				+ callstatus + ", tatdate=" + tatdate + ", expectedclosuredatetime=" + expectedclosuredatetime
-				+ ", todaydate=" + todaydate + ", committat=" + committat + ", days=" + days + ", ageing=" + ageing
-				+ ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby=" + recvdby + ", callsourceref="
-				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", recvdtime=" + recvdtime
-				+ ", callalerts=" + callalerts + ", modeofdispatch=" + modeofdispatch + ", expresspayout="
-				+ expresspayout + ", agentid=" + agentid + ", advisorname=" + advisorname + ", affinitynonaffinity="
-				+ affinitynonaffinity + ", srno=" + srno + ", Contract_No=" + Contract_No + ", contractClient_Number="
-				+ contractClient_Number + ", ContractPolicy_status=" + ContractPolicy_status
-				+ ", ContractSuspence_amount=" + ContractSuspence_amount + ", ContractCust_indicator="
-				+ ContractCust_indicator + ", ContractDate_of_death=" + ContractDate_of_death + ", ContractStat_Code="
-				+ ContractStat_Code + ", CustomerFullName=" + CustomerFullName + ", holdcallid=" + holdcallid
-				+ ", holdDate=" + holdDate + ", holdsubtype=" + holdsubtype + ", holdowner=" + holdowner
-				+ ", holdReason=" + holdReason + ", sumAssured=" + sumAssured + ", stampDuty=" + stampDuty
-				+ ", medicalCharges=" + medicalCharges + ", notesByAssignee=" + notesByAssignee + ", documentReceived="
-				+ documentReceived + ", Assignee=" + Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup="
-				+ subGroup + ", decision=" + decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType
-				+ ", defectReason=" + defectReason + ", Collection_Ageing=" + Collection_Ageing + ", test=" + test
-				+ ", charges=" + charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
-				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
-				+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode=" + paymentMode
-				+ ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", Mapp_Flag=" + Mapp_Flag
-				+ ", CollectionReceipt_Date=" + CollectionReceipt_Date + ", ClientId=" + ClientId + ", MICRCode="
-				+ MICRCode + ", BranchName=" + BranchName + ", remark=" + remark + ", cops=" + cops + ", finops1="
-				+ finops1 + ", finops2=" + finops2 + ", pdr=" + pdr + "]";
-	}
+		public String toString() {
+			return "FreelookModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
+					+ calltype + ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno
+					+ ", owner=" + owner + ", callsource=" + callsource + ", location1=" + location1 + ", state="
+					+ state + ", calldesc=" + calldesc + ", custid=" + custid + ", applicationno=" + applicationno
+					+ ", callstatus=" + callstatus + ", tatdate=" + tatdate + ", expectedclosuredatetime="
+					+ expectedclosuredatetime + ", todaydate=" + todaydate + ", committat=" + committat + ", days="
+					+ days + ", ageing=" + ageing + ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby="
+					+ recvdby + ", callsourceref=" + callsourceref + ", prodcode=" + prodcode + ", nri=" + nri
+					+ ", recvdtime=" + recvdtime + ", callalerts=" + callalerts + ", modeofdispatch=" + modeofdispatch
+					+ ", expresspayout=" + expresspayout + ", agentid=" + agentid + ", advisorname=" + advisorname
+					+ ", affinitynonaffinity=" + affinitynonaffinity + ", srno=" + srno + ", Contract_No=" + Contract_No
+					+ ", contractClient_Number=" + contractClient_Number + ", ContractPolicy_status="
+					+ ContractPolicy_status + ", ContractSuspence_amount=" + ContractSuspence_amount
+					+ ", ContractCust_indicator=" + ContractCust_indicator + ", ContractDate_of_death="
+					+ ContractDate_of_death + ", ContractStat_Code=" + ContractStat_Code + ", CustomerFullName="
+					+ CustomerFullName + ", holdcallid=" + holdcallid + ", holdDate=" + holdDate + ", holdsubtype="
+					+ holdsubtype + ", holdowner=" + holdowner + ", holdReason=" + holdReason + ", sumAssured="
+					+ sumAssured + ", stampDuty=" + stampDuty + ", medicalCharges=" + medicalCharges
+					+ ", notesByAssignee=" + notesByAssignee + ", documentReceived=" + documentReceived + ", Assignee="
+					+ Assignee + ", assigneeGroup=" + assigneeGroup + ", subGroup=" + subGroup + ", decision="
+					+ decision + ", closeDesc=" + closeDesc + ", closureType=" + closureType + ", defectReason="
+					+ defectReason + ", Collection_Ageing=" + Collection_Ageing + ", test=" + test + ", charges="
+					+ charges + ", drcode=" + drcode + ", ifsc=" + ifsc + ", accountNumber=" + accountNumber
+					+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
+					+ MasterNmCode + ", holdflag=" + holdflag + ", bankname=" + bankname + ", paymentMode="
+					+ paymentMode + ", nmcode=" + nmcode + ", Vaccount=" + Vaccount + ", Mapp_Flag=" + Mapp_Flag
+					+ ", CollectionReceipt_Date=" + CollectionReceipt_Date + ", ClientId=" + ClientId + ", MICRCode="
+					+ MICRCode + ", BranchName=" + BranchName + ", remark=" + remark + ", cops=" + cops + ", finops1="
+					+ finops1 + ", finops2=" + finops2 + ", pdr=" + pdr + ", DiscrepancyTag=" + DiscrepancyTag
+					+ ", CollectionReceipt_Number=" + CollectionReceipt_Number + ", PAY_TYPE=" + PAY_TYPE
+					+ ", CollectionOrig_Amount=" + CollectionOrig_Amount + ", collection_cheque_date="
+					+ collection_cheque_date + ", collection_cheque_number=" + collection_cheque_number
+					+ ", CollectionCheque_Type=" + CollectionCheque_Type + ", gateway=" + gateway + ", factoryhouse="
+					+ factoryhouse + ", accounttype=" + accounttype + ", dispatchBy=" + dispatchBy + ", sasCode="
+					+ sasCode + ", sasType=" + sasType + ", branch=" + branch + ", instruction=" + instruction
+					+ ", reserve=" + reserve + ", splitclientType=" + splitclientType + ", splitpaymentMode="
+					+ splitpaymentMode + ", splitaccountNumber=" + splitaccountNumber + ", splitifsc=" + splitifsc
+					+ ", splitinstructions=" + splitinstructions + ", splitdiscrepancy=" + splitdiscrepancy
+					+ ", splitVpolicy=" + splitVpolicy + ", splitNreNro=" + splitNreNro + ", splitVaccount="
+					+ splitVaccount + ", closuretype=" + closuretype + ", nrenroind=" + nrenroind + ", checkerId="
+					+ checkerId + ", assignid=" + assignid + ", assigneeName=" + assigneeName + ", prn=" + prn
+					+ ", prnCreatedDate=" + prnCreatedDate + ", prnauthDate=" + prnauthDate + ", disbursalDT="
+					+ disbursalDT + ", ReprocessPrn=" + ReprocessPrn + ", reprocessPrnCreationDate="
+					+ reprocessPrnCreationDate + ", authDate=" + authDate + ", disbursalDate=" + disbursalDate
+					+ ", assignmentRemark=" + assignmentRemark + ", finalRemarkDate=" + finalRemarkDate
+					+ ", CallCloseDate=" + CallCloseDate + ", cordyHoldCase=" + cordyHoldCase + ", assignmentDate="
+					+ assignmentDate + ", disbursalStatus=" + disbursalStatus + ", channel=" + channel
+					+ ", callLogDate=" + callLogDate + ", dayAgeing=" + dayAgeing + ", status=" + status + "]";
+		}
 
-		 
-
-		public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
-				String callcategory, String policyno, String owner, String callsource, String location1, String state,
-				String calldesc, String custid, String applicationno, String callstatus, String tatdate,
-				String expectedclosuredatetime, String todaydate, String committat, String days, String ageing,
-				String escage, String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,
-				String recvdtime, String callalerts, String modeofdispatch, String expresspayout, String agentid,
-				String advisorname, String affinitynonaffinity, String srno, String contract_No,
-				String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
-				String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
-				String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
-				String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
-				String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision,
-				String closeDesc, String closureType, String defectReason, String collection_Ageing, String test,
-				String charges, String drcode, String ifsc, String accountNumber, String masterBankAccount,
-				String masterIFSC, String masterNmCode, String holdflag, String bankname, String paymentMode,
-				String nmcode, String vaccount, String mapp_Flag, String collectionReceipt_Date, String clientId,
-				String mICRCode, String branchName, String remark, String cops, String finops1, String finops2,
-				String pdr) {
-			super();
+	 
+	 
+ 
+	 
+	public FreelookModel(String callid, String closeDesc, String closureType, String defectReason) {
 			this.callid = callid;
-			this.recvddatedateformat = recvddatedateformat;
-			this.calltype = calltype;
-			this.subtype = subtype;
-			this.callcategory = callcategory;
-			this.policyno = policyno;
-			this.owner = owner;
-			this.callsource = callsource;
-			this.location1 = location1;
-			this.state = state;
-			this.calldesc = calldesc;
-			this.custid = custid;
-			this.applicationno = applicationno;
-			this.callstatus = callstatus;
-			this.tatdate = tatdate;
-			this.expectedclosuredatetime = expectedclosuredatetime;
-			this.todaydate = todaydate;
-			this.committat = committat;
-			this.days = days;
-			this.ageing = ageing;
-			this.escage = escage;
-			this.tatstatus = tatstatus;
-			this.recvdby = recvdby;
-			this.callsourceref = callsourceref;
-			this.prodcode = prodcode;
-			this.nri = nri;
-			this.recvdtime = recvdtime;
-			this.callalerts = callalerts;
-			this.modeofdispatch = modeofdispatch;
-			this.expresspayout = expresspayout;
-			this.agentid = agentid;
-			this.advisorname = advisorname;
-			this.affinitynonaffinity = affinitynonaffinity;
-			this.srno = srno;
-			Contract_No = contract_No;
-			this.contractClient_Number = contractClient_Number;
-			ContractPolicy_status = contractPolicy_status;
-			ContractSuspence_amount = contractSuspence_amount;
-			ContractCust_indicator = contractCust_indicator;
-			ContractDate_of_death = contractDate_of_death;
-			ContractStat_Code = contractStat_Code;
-			CustomerFullName = customerFullName;
-			this.holdcallid = holdcallid;
-			this.holdDate = holdDate;
-			this.holdsubtype = holdsubtype;
-			this.holdowner = holdowner;
-			this.holdReason = holdReason;
-			this.sumAssured = sumAssured;
-			this.stampDuty = stampDuty;
-			this.medicalCharges = medicalCharges;
-			this.notesByAssignee = notesByAssignee;
-			this.documentReceived = documentReceived;
-			Assignee = assignee;
-			this.assigneeGroup = assigneeGroup;
-			this.subGroup = subGroup;
-			this.decision = decision;
 			this.closeDesc = closeDesc;
 			this.closureType = closureType;
 			this.defectReason = defectReason;
-			Collection_Ageing = collection_Ageing;
-			this.test = test;
-			this.charges = charges;
-			this.drcode = drcode;
-			this.ifsc = ifsc;
-			this.accountNumber = accountNumber;
-			MasterBankAccount = masterBankAccount;
-			MasterIFSC = masterIFSC;
-			MasterNmCode = masterNmCode;
-			this.holdflag = holdflag;
-			this.bankname = bankname;
-			this.paymentMode = paymentMode;
-			this.nmcode = nmcode;
-			Vaccount = vaccount;
-			Mapp_Flag = mapp_Flag;
-			CollectionReceipt_Date = collectionReceipt_Date;
-			ClientId = clientId;
-			MICRCode = mICRCode;
-			BranchName = branchName;
-			this.remark = remark;
-			this.cops = cops;
-			this.finops1 = finops1;
-			this.finops2 = finops2;
-			this.pdr = pdr;
 		}
 
-		    
-  
 	public FreelookModel(String callid, String assigneeGroup, String subGroup, String assignee, String remark,
 				String decision,String policyno) {
  			this.callid = callid;
@@ -840,6 +1147,81 @@ public class FreelookModel {
  			this.decision = decision;
 			this.policyno = policyno;
 		}
+	
+	
+	
+
+	public FreelookModel(String policyno, String customerFullName,  String accountNumber,  String ifsc, String custid,
+			String paymentMode, String assigneeGroup,String callid) {
+		super();
+		this.policyno = policyno;
+		CustomerFullName = customerFullName;
+		this.accountNumber = accountNumber;
+		this.ifsc = ifsc;
+		this.custid = custid;
+		this.paymentMode = paymentMode;
+        this.assigneeGroup = assigneeGroup;
+        this.callid = callid;
+	}
+
+	 
+	public FreelookModel(String policyno, String paymentMode,  String factoryhouse, String nmcode,String ifsc, String accountNumber, 
+ 			String accounttype, String customerFullName, String contractSuspence_amount, String contractPolicy_status, 
+		    String dispatchBy,  String branch ,String instruction,String callid, String sasCode,
+			String sasType,String clientId) {
+ 		this.policyno = policyno;
+ 		this.paymentMode = paymentMode;
+ 		this.factoryhouse = factoryhouse;
+ 		this.nmcode = nmcode;
+ 		this.ifsc = ifsc;
+ 		this.accountNumber = accountNumber;
+ 		this.accounttype = accounttype;
+ 		CustomerFullName = customerFullName;
+ 		ContractSuspence_amount = contractSuspence_amount;
+		ContractPolicy_status = contractPolicy_status;
+		this.instruction = instruction;
+		this.dispatchBy = dispatchBy;
+		this.callid = callid;
+		this.branch = branch;
+		this.sasCode = sasCode;
+		this.sasType = sasType;
+		ClientId = clientId;
+	}
+	
+	public FreelookModel(String policyno, String paymentMode,  String factoryhouse, String nmcode,String ifsc, String accountNumber, 
+ 			String accounttype, String customerFullName, String stampDuty, String medicalCharges, String contractSuspence_amount, String contractPolicy_status, 
+		    String dispatchBy,  String branch ,String instruction,String callid, String sasCode,
+			String sasType,String clientId) {
+ 		this.policyno = policyno;
+ 		this.paymentMode = paymentMode;
+ 		this.factoryhouse = factoryhouse;
+ 		this.nmcode = nmcode;
+ 		this.ifsc = ifsc;
+ 		this.accountNumber = accountNumber;
+ 		this.accounttype = accounttype;
+ 		CustomerFullName = customerFullName;
+ 		this.stampDuty = stampDuty;
+		this.medicalCharges = medicalCharges;
+ 		ContractSuspence_amount = contractSuspence_amount;
+		ContractPolicy_status = contractPolicy_status;
+		this.instruction = instruction;
+		this.dispatchBy = dispatchBy;
+		this.callid = callid;
+		this.branch = branch;
+		this.sasCode = sasCode;
+		this.sasType = sasType;
+		ClientId = clientId;
+	}
+	
+	
+	
+	public FreelookModel(String callid, String policyno, String callsource, String customerFullName, String remark) {
+		this.callid = callid;
+		this.policyno = policyno;
+		this.callsource = callsource;
+		CustomerFullName = customerFullName;
+		this.remark = remark;
+	}
 
 	public FreelookModel(String callid,  String cops, String finops1, String finops2, String remark,String pdr) {
  			this.callid = callid;
@@ -852,6 +1234,266 @@ public class FreelookModel {
 
 	public FreelookModel() {
 
+	}
+
+	/**
+	 * @param callLogDate
+	 */
+	
+	public FreelookModel(String callid, String recvddatedateformat, String calltype, String subtype,
+			String callcategory, String policyno, String owner, String callsource, String location1, String state,
+			String calldesc, String custid, String applicationno, String callstatus, String tatdate,
+			String expectedclosuredatetime, String todaydate, String committat, String days, String ageing,
+			String escage, String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,
+			String recvdtime, String callalerts, String modeofdispatch, String expresspayout, String agentid,
+			String advisorname, String affinitynonaffinity, String srno, String contract_No,
+			String contractClient_Number, String contractPolicy_status, String contractSuspence_amount,
+			String contractCust_indicator, String contractDate_of_death, String contractStat_Code,
+			String customerFullName, String holdcallid, String holdDate, String holdsubtype, String holdowner,
+			String holdReason, String sumAssured, String stampDuty, String medicalCharges, String notesByAssignee,
+			String documentReceived, String assignee, String assigneeGroup, String subGroup, String decision,
+			String closeDesc, String closureType, String defectReason, String collection_Ageing, String test,
+			String charges, String drcode, String ifsc, String accountNumber, String masterBankAccount,
+			String masterIFSC, String masterNmCode, String holdflag, String bankname, String paymentMode, String nmcode,
+			String vaccount, String mapp_Flag, String collectionReceipt_Date, String clientId, String mICRCode,
+			String branchName, String remark, String cops, String finops1, String finops2, String pdr,
+			String discrepancyTag, String collectionReceipt_Number, String pAY_TYPE, String collectionOrig_Amount,
+			String collection_cheque_date, String collection_cheque_number, String collectionCheque_Type,
+			String gateway, String factoryhouse, String accounttype, String dispatchBy, String sasCode, String sasType,
+			String branch, String instruction, String reserve, String splitclientType, String splitpaymentMode,
+			String splitaccountNumber, String splitifsc, String splitinstructions, String splitdiscrepancy,
+			String splitVpolicy, String splitNreNro, String splitVaccount, String closuretype2, String nrenroind,
+			String checkerId, String assignid, String assigneeName) {
+		this.callid = callid;
+		this.recvddatedateformat = recvddatedateformat;
+		this.calltype = calltype;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.policyno = policyno;
+		this.owner = owner;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.state = state;
+		this.calldesc = calldesc;
+		this.custid = custid;
+		this.applicationno = applicationno;
+		this.callstatus = callstatus;
+		this.tatdate = tatdate;
+		this.expectedclosuredatetime = expectedclosuredatetime;
+		this.todaydate = todaydate;
+		this.committat = committat;
+		this.days = days;
+		this.ageing = ageing;
+		this.escage = escage;
+		this.tatstatus = tatstatus;
+		this.recvdby = recvdby;
+		this.callsourceref = callsourceref;
+		this.prodcode = prodcode;
+		this.nri = nri;
+		this.recvdtime = recvdtime;
+		this.callalerts = callalerts;
+		this.modeofdispatch = modeofdispatch;
+		this.expresspayout = expresspayout;
+		this.agentid = agentid;
+		this.advisorname = advisorname;
+		this.affinitynonaffinity = affinitynonaffinity;
+		this.srno = srno;
+		Contract_No = contract_No;
+		this.contractClient_Number = contractClient_Number;
+		ContractPolicy_status = contractPolicy_status;
+		ContractSuspence_amount = contractSuspence_amount;
+		ContractCust_indicator = contractCust_indicator;
+		ContractDate_of_death = contractDate_of_death;
+		ContractStat_Code = contractStat_Code;
+		CustomerFullName = customerFullName;
+		this.holdcallid = holdcallid;
+		this.holdDate = holdDate;
+		this.holdsubtype = holdsubtype;
+		this.holdowner = holdowner;
+		this.holdReason = holdReason;
+		this.sumAssured = sumAssured;
+		this.stampDuty = stampDuty;
+		this.medicalCharges = medicalCharges;
+		this.notesByAssignee = notesByAssignee;
+		this.documentReceived = documentReceived;
+		Assignee = assignee;
+		this.assigneeGroup = assigneeGroup;
+		this.subGroup = subGroup;
+		this.decision = decision;
+		this.closeDesc = closeDesc;
+		this.closureType = closureType;
+		this.defectReason = defectReason;
+		Collection_Ageing = collection_Ageing;
+		this.test = test;
+		this.charges = charges;
+		this.drcode = drcode;
+		this.ifsc = ifsc;
+		this.accountNumber = accountNumber;
+		MasterBankAccount = masterBankAccount;
+		MasterIFSC = masterIFSC;
+		MasterNmCode = masterNmCode;
+		this.holdflag = holdflag;
+		this.bankname = bankname;
+		this.paymentMode = paymentMode;
+		this.nmcode = nmcode;
+		Vaccount = vaccount;
+		Mapp_Flag = mapp_Flag;
+		CollectionReceipt_Date = collectionReceipt_Date;
+		ClientId = clientId;
+		MICRCode = mICRCode;
+		BranchName = branchName;
+		this.remark = remark;
+		this.cops = cops;
+		this.finops1 = finops1;
+		this.finops2 = finops2;
+		this.pdr = pdr;
+		DiscrepancyTag = discrepancyTag;
+		CollectionReceipt_Number = collectionReceipt_Number;
+		PAY_TYPE = pAY_TYPE;
+		CollectionOrig_Amount = collectionOrig_Amount;
+		this.collection_cheque_date = collection_cheque_date;
+		this.collection_cheque_number = collection_cheque_number;
+		CollectionCheque_Type = collectionCheque_Type;
+		this.gateway = gateway;
+		this.factoryhouse = factoryhouse;
+		this.accounttype = accounttype;
+		this.dispatchBy = dispatchBy;
+		this.sasCode = sasCode;
+		this.sasType = sasType;
+		this.branch = branch;
+		this.instruction = instruction;
+		this.reserve = reserve;
+		this.splitclientType = splitclientType;
+		this.splitpaymentMode = splitpaymentMode;
+		this.splitaccountNumber = splitaccountNumber;
+		this.splitifsc = splitifsc;
+		this.splitinstructions = splitinstructions;
+		this.splitdiscrepancy = splitdiscrepancy;
+		this.splitVpolicy = splitVpolicy;
+		this.splitNreNro = splitNreNro;
+		this.splitVaccount = splitVaccount;
+		closuretype = closuretype2;
+		this.nrenroind = nrenroind;
+		this.checkerId = checkerId;
+		this.assignid = assignid;
+		this.assigneeName = assigneeName;
+	}
+
+//	public FreelookModel(String callid, String recvddatedateformat, String subtype, String callcategory,
+//			String policyno, String owner, String callsource, String location1, String state, String custid,
+//			String applicationno, String days, String ageing, String escage, String tatstatus, String recvdby,
+//			String callsourceref, String prodcode, String nri, String contractPolicy_status, String holdDate,
+//			String holdReason, String sumAssured, String stampDuty, String medicalCharges, String collectionOrig_Amount,
+//			String collectionCheque_Type, 
+//			String contractSuspence_amount, String customerFullName, String holdowner, String notesByAssignee,
+//			String clientId, String remark, String factoryhouse, String accounttype, String dispatchBy, String sasType,
+//			String instruction) {
+//		this.callid = callid;
+//		this.recvddatedateformat = recvddatedateformat;
+//		this.subtype = subtype;
+//		this.callcategory = callcategory;
+//		this.policyno = policyno;
+//		this.owner = owner;
+//		this.callsource = callsource;
+//		this.location1 = location1;
+//		this.state = state;
+//		this.custid = custid;
+//		this.applicationno = applicationno;
+//		this.days = days;
+//		this.ageing = ageing;
+//		this.escage = escage;
+//		this.tatstatus = tatstatus;
+//		this.recvdby = recvdby;
+//		this.callsourceref = callsourceref;
+//		this.prodcode = prodcode;
+//		this.nri = nri;
+//		ContractPolicy_status = contractPolicy_status;
+//		this.holdDate = holdDate;
+//		this.holdReason = holdReason;
+//		this.sumAssured = sumAssured;
+//		this.stampDuty = stampDuty;
+//		this.medicalCharges = medicalCharges;
+//		CollectionOrig_Amount = collectionOrig_Amount;
+//		CollectionCheque_Type = collectionCheque_Type;
+//		this.callid = callid;
+//		this.callsourceref = callsourceref;
+//		ContractPolicy_status = contractPolicy_status;
+//		ContractSuspence_amount = contractSuspence_amount;
+//		CustomerFullName = customerFullName;
+//		this.holdowner = holdowner;
+//		this.notesByAssignee = notesByAssignee;
+//		ClientId = clientId;
+//		this.remark = remark;
+//		this.factoryhouse = factoryhouse;
+//		this.accounttype = accounttype;
+//		this.dispatchBy = dispatchBy;
+//		this.sasType = sasType;
+//		this.instruction = instruction;
+//	}
+ 
+	 
+
+	public FreelookModel(String recvddatedateformat, String callLogDate ,String calltype,  String subtype, 
+			String callcategory, String callid, String policyno, String owner, String callsource, String location1, 
+			String state, String custid, String applicationno,String expectedclosuredatetime, String days, String dayAgeing,String ageing, String escage, 
+			String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,String customerFullName,
+			String CollectionCheque_Type, String ContractPolicy_status, String sumAssured, String holdReason,
+			String holdDate, String contractSuspence_amount, String stampDuty, String medicalCharges,
+			String CollectionOrig_Amount, String prn, String prnCreatedDate, String prnauthDate, String disbursalDT,
+			String reprocessPrn, String reprocessPrnCreationDate, String authDate, String disbursalDate, 
+			String assignmentRemark,String remark, String callCloseDate,String cordyHoldCase,String assignmentDate,String holdcallid,
+			String holdowner, 
+			String disbursalStatus, String channel) {
+		this.recvddatedateformat = recvddatedateformat;
+		this.callLogDate = callLogDate;
+		this.calltype = calltype;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.callid = callid;
+		this.policyno = policyno;
+		this.owner = owner;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.state = state;
+		this.custid = custid;
+		this.applicationno = applicationno;
+		this.expectedclosuredatetime = expectedclosuredatetime;
+ 		this.days = days;
+		this.dayAgeing = dayAgeing;
+		this.ageing = ageing;
+		this.escage = escage;
+		this.tatstatus = tatstatus;
+		this.recvdby = recvdby;
+		this.callsourceref = callsourceref;
+		this.prodcode = prodcode;
+		this.nri = nri;
+		CustomerFullName = customerFullName;
+ 		this.CollectionCheque_Type = CollectionCheque_Type;
+		this.ContractPolicy_status = ContractPolicy_status;
+		this.sumAssured = sumAssured;
+		this.holdReason = holdReason;
+		this.holdDate = holdDate;
+		ContractSuspence_amount = contractSuspence_amount;
+		this.stampDuty = stampDuty;
+		this.medicalCharges = medicalCharges;
+		this.CollectionOrig_Amount = CollectionOrig_Amount;
+		this.prn = prn;
+		this.prnCreatedDate = prnCreatedDate;
+		this.prnauthDate = prnauthDate;
+		this.disbursalDT = disbursalDT;
+ 		ReprocessPrn = reprocessPrn;
+		this.reprocessPrnCreationDate = reprocessPrnCreationDate;
+		this.authDate = authDate;
+		this.disbursalDate = disbursalDate;
+		this.assignmentRemark = assignmentRemark;  
+		this.remark = remark;
+		CallCloseDate = callCloseDate;
+		this.cordyHoldCase = cordyHoldCase;	
+		this.assignmentDate = assignmentDate;
+		this.holdcallid = holdcallid;
+		this.holdowner = holdowner;
+		this.disbursalStatus = disbursalStatus;
+		this.channel = channel;
 	}
 
 }

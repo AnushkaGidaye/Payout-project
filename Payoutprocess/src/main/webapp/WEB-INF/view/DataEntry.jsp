@@ -47,6 +47,7 @@
 <spring:url value="../js/DE.js" var="dejs" />
 <script src="${ dejs }"></script>
 
+<jsp:include page="onlyheader.jsp"></jsp:include>
 
 <link rel="stylesheet" href="../css/DE.css">
 
@@ -273,7 +274,7 @@
 												<table class="fdetails">
 													<tr>
 														<td>Suspense Amount :</td>
-														<td><input type="text" name="contractSuspence_amount"
+														<td><input type="text" name="ContractSuspence_amount"
 															value="${policylist.getContractSuspence_amount()}"
 															onCopy="return false" onDrag="return false"
 															style="text-align: right;" onDrop="return false"
@@ -283,14 +284,14 @@
 													<tr>
 														<td>Sum Assured :</td>
 														<td><input type="text" name="sumAssured"
-															id="vPolicyNo" style="text-align: right;"
+															id="sumAssured" style="text-align: right;"
 															value="${policylist.getSumAssured()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
 													<tr>
 														<td>StampDuty :</td>
-														<td><input type="text" name="vPolicyNo"
+														<td><input type="text" name="stampDuty"
 															style="text-align: right;"
 															value="${policylist.getStampDuty()}" id="vPolicyNo"
 															onDrag="return false" onDrop="return false"
@@ -298,8 +299,8 @@
 													</tr>
 													<tr>
 														<td>Medical charges :</td>
-														<td><input type="text" name="vPolicyNo"
-															style="text-align: right;" id="vPolicyNo"
+														<td><input type="text" name="medicalCharges"
+															style="text-align: right;" id="medicalCharges"
 															onDrag="return false" onDrop="return false"
 															autocomplete="off">
 															<button type="button" class="btn btn-outline-secondary"
@@ -399,7 +400,7 @@
 																	Credit-NRE</option>
 																<option value="NEFT-NRE" id="gmode">NEFT-NRE</option>
 																<option value="Cheque" id="cheque">cheque</option>
-																<select></td>
+																</select></td>
 													</tr>
 													<tr>
 <!-- 														<input type="hidden" -->
@@ -442,7 +443,7 @@
 														<td>M-IFSC code :<span class="starmark"></span></td>
 														<td><input type="text" name="ifsc"
 															value="${policylist.getMasterIFSC()}" id="mifscCode"
-															value="" onblur="getIfscDetails(this)"
+															value="" onblur="getIfscDetails(this\)"
 															onkeypress="getIfscDetails(this)" onDrag="return false"
 															onDrop="return false" autocomplete="off"><input
 															type="hidden" id="mifsc"
@@ -459,7 +460,7 @@
 													</tr>
 													<tr>
 														<td>Instructions :</td>
-														<td colspan=2><input type="text" name="instructions"
+														<td colspan=2><input type="text" name="instruction"
 															id="instructions" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
@@ -470,10 +471,10 @@
 												<table class="fdetails">
 													<tr>
 														<td>Assignee Id :</td>
-														<td><input type="text" name="assigneeId"
+														<td><input type="text" name="assignid"
 															id="assigneeId" onblur="getAssigneeId(this)"
 															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false" value=" "
+															onDrop="return false" onPaste="return false" value="${policylist.getAssignid()}"
 															readonly></td>
 
 
@@ -554,9 +555,9 @@
 													<!-- &nbsp;&nbsp;  -->
 													<tr>
 														<td>Assignee Name :</td>
-														<td><input type="text" name="assigneename"
+														<td><input type="text" name="assigneeName"
 															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false" value=""
+															onDrop="return false" onPaste="return false" value="${policylist.getAssigneeName()}"
 															readonly></td>
 													</tr>
 
@@ -773,6 +774,16 @@
 
 
 													</tr>
+													
+													<tr>
+														<td width="18%">Reserve Pool :
+														</td>
+													<td><input type="text" name="reserve"
+															id="reserve" value="" onCopy="return false"
+															onDrag="return false" onDrop="return false"
+															onPaste="return false" autocomplete="off"></td>
+													</tr>
+													
 
 
 
@@ -817,7 +828,7 @@
 													<tr>
 														<td>Remarks By :</td>
 														<td class="oremark"><input type="text" readonly
-															tabindex=-1 value="${user.getEmpid() }" name="remarksBy"
+															tabindex=-1 value="${user.getEmpid() }" name="checkerId"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -825,7 +836,7 @@
 														<td>Remarks :</td>
 														<!-- <td class="oremark"><textarea cols="40" rows="3" name="remarks"></textarea></td> -->
 														<td class="oremark"><input type="text" readonly
-															tabindex=-1 name="remarks" id="remarks" value="Process"
+															tabindex=-1 name="remark" id="remarks" value="Process"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>

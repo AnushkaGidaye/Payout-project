@@ -15,11 +15,41 @@ $(document).ready(function() {
 		}
 	});
 
+ 
+$("#xyz").hide();
 
-
-
-
-
+					$("#splitPyament").click(function() {
+						$("#xyz").show();
+					});
+					$("#close1").click(function() {
+						$("#xyz").hide();
+					});
+					
+	 $('#selectchoicexyz').change(function () {
+        if ($(this).val() == "yes") {
+            $('#reasonsdisxyz').fadeIn('slow');
+        } else if ($(this).val() == "no") {
+            $('#reasonsdisxyz').fadeOut('slow');
+        }
+    });
+    
+     $('#selectchoice').change(function () {
+        if ($(this).val() == "yes") {
+            $('#reasonsdis').fadeIn('slow');
+        } else if ($(this).val() == "no") {
+            $('#reasonsdis').fadeOut('slow');
+        }
+    });
+     $('#selectchoicexyz').change(function () {
+        if ($(this).val() == "yes") {
+            $('#remarks').val('Discrepancy');
+        } else if ($(this).val() == "no") {
+            $('#remarks').val('Process');
+        }
+    });
+    
+		
+	 
 	$('#mAccount').change('click', function() {
 		$(this).attr('type', 'password');
 	});
@@ -40,6 +70,9 @@ $(document).ready(function() {
 		$("#paymentMode").val("Direct Credit");
 		$("#nrenroind").val("NRO");
 		$("#branchname").val("ICICI main");
+		
+		
+		
 
 
 
@@ -88,6 +121,31 @@ $(document).ready(function() {
 				},
 				error: function(e) {
 					$("#mergeifsc").val(''),
+						$("#mnmCode").val('')
+
+					e
+				}
+
+			});
+		});
+		
+		
+		$("#chequeType").blur(
+		function() {
+			var chequetype = $("#chequeType").val();
+			var Str = { "chequetype": chequetype };   //name madhli value 
+			$.ajax({
+				type: "GET",
+				dataType: 'json',
+				url: "/Payoutprocess/freelook/getchequeDetails",
+				data: Str,
+				cache: false,
+				success: function(data) {
+					$("#gateway").val(data.gateway),
+						$("#mnmCode").val(data.nmcode)
+ 				},
+				error: function(e) {
+					$("#gateway").val(''),
 						$("#mnmCode").val('')
 
 					e
@@ -420,20 +478,49 @@ $(document).ready(function() {
 		$("#mnmCode").val('');
 		$("#paymentMode").val('');
 		$("#nrenroind").val('');
-		//        $("#branchname").val('');
-		//        $("#assigneeId").val('');
-		//        $("assigneeName").val('');
-		//        $("clientId").val('');
 		$("#mergeifsc").val('');
-		//        $("bankName").val('');
 		$("#mnmCode").val('');
-		//        $("branchname").val('');
+ 
+		});
+		
+	
+});
 
 
 
-
-
-
+$(document).ready(function() {
+	$("#ICICIBankNRE").click(function() {
+		$("#mAccountNumber").attr("maxlength", 12);
+		$("#vAccountNumber").attr("maxlength", 12);
+		$("#mifscCode").val("ICIC0000001");
+		$("#bankName").val("ICICI Bank");
+		$("#mnmCode").val("000229000");
+		$("#paymentMode").val("Direct Credit-NRE");
+		$("#nrenroind").val("NRE");
+	});
+	
+		$("#refreshxyz").click(function() {
+		$("#mAccountxyz").val('');
+		$("#vAccountNumberxyz").val('');
+		$("#mifscCodexyz").val('');
+		$("#bankNamexyz").val('');
+		$("#mnmCodexyz").val('');
+		$("#paymentModexyz").val('');
+		$("#nrenroindxyz").val('');
+		$("#mergeifscxyz").val('');
+		$("#mnmCodexyz").val('');
+		});
+		
+	$("#ICICIBankxyz").click(function() {
+		$("#mAccountxyz").attr("maxlength", 12);
+		$("#vAccountNumberxyz").attr("maxlength", 12);
+		$("#mifscCodexyz").val("ICIC0000001");
+		$("#bankNamexyz").val("ICICI Bank");
+		$("#mnmCodexyz").val("000229000");
+		$("#paymentModexyz").val("Direct Credit");
+		$("#nrenroindxyz").val("NRO");
+		$("#branchnamexyz").val("ICICI main");
+ 
 
 		$("#Repatrefresh").click(function() {
 			$("#mRepatAccountNumber").val('');
@@ -443,175 +530,131 @@ $(document).ready(function() {
 			$("#mRepatnmCode").val('');
 			$("#RepatpaymentMode").val('');
 			$("#Repatnrenroind").val('');
-			//        $("#branchname").val('');
-			//        $("#assigneeId").val('');
-			//        $("assigneeName").val('');
-			//        $("clientId").val('');
-			//		$("#mergeifsc").val('');
-			//		//        $("bankName").val('');
-			//		$("#mnmCode").val('');
-			//		//        $("branchname").val('');
-
-
-
-
-
+			 
 		});
+ 
+ 
+	$("#ICICIBankNRExyz").click(function() {
+		$("#mAccountxyz").attr("maxlength", 12);
+		$("#vAccountNumberxyz").attr("maxlength", 12);
+		$("#mifscCodexyz").val("ICIC0000001");
+		$("#bankNamexyz").val("ICICI Bank");
+		$("#mnmCodexyz").val("000229000");
+		$("#paymentModexyz").val("Direct Credit-NRE");
+		$("#nrenroindxyz").val("NRE");
+	});
+	
+	});
+	
+	});
+	
+
+$(document).ready(function() {
+	
+	$("#OtherBankxyz").click(function() {
+		$("#nrenroindxyz").val("NRO");
+		$("#paymentModexyz").val("NEFT");
+
+
+	});
+	$("#OtherBank").click(function() {
+		$("#nrenroind").val("NRO");
+		$("#paymentMode").val("NEFT");
+
 	});
 
+	$("#ICICIBankNRE").click(function() {
+		$("#mAccountNumber").attr("maxlength", 12);
+		$("#vAccountNumber").attr("maxlength", 12);
+		$("#mifscCode").val("ICIC0000001");
+		$("#bankName").val("ICICI Bank");
+		$("#mnmCode").val("000229000");
+		$("#paymentMode").val("Direct Credit-NRE");
+		$("#nrenroind").val("NRE");
+ 	});
+ 
+	$("#ICICIBankNRERepat").click(function() {
+		$("#mRepatAccountNumber").attr("maxlength", 12);
+		$("#vRepatAccountNumber").attr("maxlength", 12);
+		$("#mRepatifscCode").val("ICIC0000001");
+		$("#RepatbankName").val("ICICI Bank");
+		$("#mRepatnmCode").val("000229000");
+		$("#RepatpaymentMode").val("Direct Credit-NRE");
+		$("#Repatnrenroind").val("NRE");
 
-
-
-
-
-
-
-	$(document).ready(function() {
-		$("#ICICIBankNRE").click(function() {
-			$("#mAccountNumber").attr("maxlength", 12);
-			$("#vAccountNumber").attr("maxlength", 12);
-			$("#mifscCode").val("ICIC0000001");
-			$("#bankName").val("ICICI Bank");
-			$("#mnmCode").val("000229000");
-			$("#paymentMode").val("Direct Credit-NRE");
-			$("#nrenroind").val("NRE");
-
-
-
-		});
 	});
 
-
-	$(document).ready(function() {
-		$("#ICICIBankNRERepat").click(function() {
-			$("#mRepatAccountNumber").attr("maxlength", 12);
-			$("#vRepatAccountNumber").attr("maxlength", 12);
-			$("#mRepatifscCode").val("ICIC0000001");
-			$("#RepatbankName").val("ICICI Bank");
-			$("#mRepatnmCode").val("000229000");
-			$("#RepatpaymentMode").val("Direct Credit-NRE");
-			$("#Repatnrenroind").val("NRE");
+	$("#OtherBankRepat").click(function() {
+		$("#Repatnrenroind").val("NRO");
+		$("#RepatpaymentMode").val("NEFT");
 
 
+	});
+	$("#OtherBankNRExyz").click(function() {
+		$("#nrenroindxyz").val("NRE");
+		$("#paymentModexyz").val("NEFT-NRE");
 
-		});
 	});
 
+	$("#OtherBankNRERepat").click(function() {
+		$("#Repatnrenroind").val("NRE");
+		$("#RepatpaymentMode").val("NEFT-NRE");
 
-	$(document).ready(function() {
-		$("#OtherBankRepat").click(function() {
-			$("#Repatnrenroind").val("NRO");
-			$("#RepatpaymentMode").val("NEFT");
-
-
-		});
 	});
 
-	$(document).ready(function() {
-		$("#OtherBank").click(function() {
-			$("#nrenroind").val("NRO");
-			$("#paymentMode").val("NEFT");
+	$("#OtherBankNRE").click(function() {
+		$("#nrenroind").val("NRE");
+		$("#paymentMode").val("NEFT-NRE");
 
-
-		});
+	});
+	$('#checkbox').change(function() {
+		if (!this.checked)
+			$('#showtablehold').fadeOut('slow');
+		else
+			$('#showtablehold').fadeIn('slow');
 	});
 
-
-	$(document).ready(function() {
-		$("#OtherBankNRERepat").click(function() {
-			$("#Repatnrenroind").val("NRE");
-			$("#RepatpaymentMode").val("NEFT-NRE");
-
-		});
+	$('#checkboxnocno').change(function() {
+		if (this.checked) {
+			$("select").val("NRO");
+			$("#mAccountName").val().show();
+			$("#vAccountNumber").val().show();
+			$("#mifscCode").val().show();
+		} else {
+			$("select").val("");
+			$("#mAccountName").val('');
+		}
 	});
 
-
-
-	$(document).ready(function() {
-		$("#OtherBankNRE").click(function() {
-			$("#nrenroind").val("NRE");
-			$("#paymentMode").val("NEFT-NRE");
-
-		});
+	$('#checkboxnocnoRepat').change(function() {
+		if (this.checked) {
+			$("select").val("NRO");
+			$("#mRepatAccountNumber").val().show();
+			$("#vRepatAccountNumber").val().show();
+			$("#mRepatifscCode").val().show();
+		} else {
+			$("select").val("");
+			$("#mRepatAccountNumber").val('');
+		}
 	});
 
-
-
-
-	$(document).ready(function() {
-		$('#checkbox').change(function() {
-			if (!this.checked)
-				$('#showtablehold').fadeOut('slow');
-			else
-				$('#showtablehold').fadeIn('slow');
-		});
+	$('#checkboxnoc').change(function() {
+		if (!this.checked)
+			$('#showtablenoc').fadeOut('slow');
+		else
+			$('#showtablenoc').fadeIn('slow');
 	});
 
-
-	$(document).ready(function() {
-		$('#checkboxnocno').change(function() {
-			if (this.checked) {
-				$("select").val("NRO");
-				$("#mAccountName").val().show();
-				$("#vAccountNumber").val().show();
-				$("#mifscCode").val().show();
-			} else {
-				$("select").val("");
-				$("#mAccountName").val('');
-			}
-		});
+	$('#checkboxnocRepat').change(function() {
+		if (!this.checked)
+			$('#showtablenocRepat').fadeOut('slow');
+		else
+			$('#showtablenocRepat').fadeIn('slow');
 	});
-
-
-	$(document).ready(function() {
-		$('#checkboxnocnoRepat').change(function() {
-			if (this.checked) {
-				$("select").val("NRO");
-				$("#mRepatAccountNumber").val().show();
-				$("#vRepatAccountNumber").val().show();
-				$("#mRepatifscCode").val().show();
-			} else {
-				$("select").val("");
-				$("#mRepatAccountNumber").val('');
-			}
-		});
-	});
-
-	/*
-	$(document).ready(function(){
-	   $('#checkboxnocno').change(function(){
-		   if (this.checked) {
-				   $("select").val("NRO");
-				   $("#mAccountNumber").val().show();
-	 }
-	 if (!this.checked) {
-				   $("select").val("");
-				   $("#mAccountNumber").val("");
-	 }
-	  });
-	 
-	});*/
-
-
-	$(document).ready(function() {
-		$('#checkboxnoc').change(function() {
-			if (!this.checked)
-				$('#showtablenoc').fadeOut('slow');
-			else
-				$('#showtablenoc').fadeIn('slow');
-		});
-	});
-
-
-	$(document).ready(function() {
-		$('#checkboxnocRepat').change(function() {
-			if (!this.checked)
-				$('#showtablenocRepat').fadeOut('slow');
-			else
-				$('#showtablenocRepat').fadeIn('slow');
-		});
-	});
-
+		
+});
+  	 
+ 
 
 	function myFunctioncharge() {
 		var charge = document.getElementById("showcharge");
@@ -676,4 +719,3 @@ $(document).ready(function() {
 			dis.style.display = "none";
 		}
 	}
-});
