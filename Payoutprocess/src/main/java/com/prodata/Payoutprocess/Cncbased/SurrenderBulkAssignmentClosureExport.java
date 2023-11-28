@@ -80,8 +80,6 @@ public class SurrenderBulkAssignmentClosureExport implements ExportProcessor {
 		style.setBorderLeft(BorderStyle.THIN);
 
 		XSSFCellStyle style1 = workbook.createCellStyle();
-		style1.setFont(font);
-		style1.setDataFormat(fmt2.getFormat("@"));
 		style1.setBorderTop(BorderStyle.THIN);
 		style1.setBorderBottom(BorderStyle.THIN);
 		style1.setBorderRight(BorderStyle.THIN);
@@ -138,11 +136,11 @@ public class SurrenderBulkAssignmentClosureExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"\\\\192.168.6.211\\upload\\Payout\\Cncbased Export\\SUPW/BulkAssignmentClosureformat" + today
+				"\\\\192.168.6.211\\upload\\Payout\\Cncbased Export\\SUPW/BulkAssignmentClosureformat_" + today
 						+ ".xlsx")) {
 
 			workbook.write(outputStream);
-			String fileName = "\\\\192.168.6.211\\upload\\Payout\\Cncbased Export\\SUPW/BulkAssignmentClosureformat"
+			String fileName = "\\\\192.168.6.211\\upload\\Payout\\Cncbased Export\\SUPW/BulkAssignmentClosureformat_"
 					+ today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

@@ -12,7 +12,178 @@ public class SurrenderModel {
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges, drcode, ifsc, accountNumber,
 			MasterBankAccount, MasterIFSC, MasterNmCode, holdflag, bankname, paymentMode, nmcode, Vaccount, branchName,
 			mergeIfsc, atandardRemark, instructions, clientID, micrcode, standardremark, cops, finops1, finops2, remark,
-			pdr, lpps_amount, payoutAmount;
+			pdr, payoutAmount, nreAmount, nroAmount, nrenroind, reservedPool, assigneeId, assigneename,
+			vendor, ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
+			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation;
+	Double lpps_amount;
+
+	public String getVendor() {
+		return vendor;
+	}
+
+	public void setVendor(String vendor) {
+		this.vendor = vendor;
+	}
+
+	public String getOwnership() {
+		return ownership;
+	}
+
+	public void setOwnership(String ownership) {
+		this.ownership = ownership;
+	}
+
+	public String getPrn() {
+		return prn;
+	}
+
+	public void setPrn(String prn) {
+		this.prn = prn;
+	}
+
+	public String getPatmentDate() {
+		return patmentDate;
+	}
+
+	public void setPatmentDate(String patmentDate) {
+		this.patmentDate = patmentDate;
+	}
+
+	public String getPaymentReason() {
+		return paymentReason;
+	}
+
+	public void setPaymentReason(String paymentReason) {
+		this.paymentReason = paymentReason;
+	}
+
+	public String getAssignmentremark() {
+		return assignmentremark;
+	}
+
+	public void setAssignmentremark(String assignmentremark) {
+		this.assignmentremark = assignmentremark;
+	}
+
+	public String getAssignmentdate() {
+		return assignmentdate;
+	}
+
+	public void setAssignmentdate(String assignmentdate) {
+		this.assignmentdate = assignmentdate;
+	}
+
+	public String getEmailoutdate() {
+		return emailoutdate;
+	}
+
+	public void setEmailoutdate(String emailoutdate) {
+		this.emailoutdate = emailoutdate;
+	}
+
+	public String getTofprn() {
+		return tofprn;
+	}
+
+	public void setTofprn(String tofprn) {
+		this.tofprn = tofprn;
+	}
+
+	public String getOnersstatus() {
+		return onersstatus;
+	}
+
+	public void setOnersstatus(String onersstatus) {
+		this.onersstatus = onersstatus;
+	}
+
+	public String getRepatstatus() {
+		return repatstatus;
+	}
+
+	public void setRepatstatus(String repatstatus) {
+		this.repatstatus = repatstatus;
+	}
+
+	public String getMwpa() {
+		return mwpa;
+	}
+
+	public void setMwpa(String mwpa) {
+		this.mwpa = mwpa;
+	}
+
+	public String getChannel() {
+		return channel;
+	}
+
+	public void setChannel(String channel) {
+		this.channel = channel;
+	}
+
+	public String getClientchanges() {
+		return clientchanges;
+	}
+
+	public void setClientchanges(String clientchanges) {
+		this.clientchanges = clientchanges;
+	}
+
+	public String getNameconfirmation() {
+		return nameconfirmation;
+	}
+
+	public void setNameconfirmation(String nameconfirmation) {
+		this.nameconfirmation = nameconfirmation;
+	}
+
+	public String getAssigneeId() {
+		return assigneeId;
+	}
+
+	public void setAssigneeId(String assigneeId) {
+		this.assigneeId = assigneeId;
+	}
+
+	public String getAssigneename() {
+		return assigneename;
+	}
+
+	public void setAssigneename(String assigneename) {
+		this.assigneename = assigneename;
+	}
+
+	public String getReservedPool() {
+		return reservedPool;
+	}
+
+	public void setReservedPool(String reservedPool) {
+		this.reservedPool = reservedPool;
+	}
+
+	public String getNrenroind() {
+		return nrenroind;
+	}
+
+	public void setNrenroind(String nrenroind) {
+		this.nrenroind = nrenroind;
+	}
+
+	public String getNreAmount() {
+		return nreAmount;
+	}
+
+	public void setNreAmount(String nreAmount) {
+		this.nreAmount = nreAmount;
+	}
+
+	public String getNroAmount() {
+		return nroAmount;
+	}
+
+	public void setNroAmount(String nroAmount) {
+		this.nroAmount = nroAmount;
+	}
 
 	public String getPayoutAmount() {
 		return payoutAmount;
@@ -30,11 +201,11 @@ public class SurrenderModel {
 		this.cops = cops;
 	}
 
-	public String getLpps_amount() {
+	public Double getLpps_amount() {
 		return lpps_amount;
 	}
 
-	public void setLpps_amount(String lpps_amount) {
+	public void setLpps_amount(Double lpps_amount) {
 		this.lpps_amount = lpps_amount;
 	}
 
@@ -710,9 +881,6 @@ public class SurrenderModel {
 		this.atandardRemark = atandardRemark;
 	}
 
-	
-	
-	
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -743,7 +911,14 @@ public class SurrenderModel {
 				+ mergeIfsc + ", atandardRemark=" + atandardRemark + ", instructions=" + instructions + ", clientID="
 				+ clientID + ", micrcode=" + micrcode + ", standardremark=" + standardremark + ", cops=" + cops
 				+ ", finops1=" + finops1 + ", finops2=" + finops2 + ", remark=" + remark + ", pdr=" + pdr
-				+ ", lpps_amount=" + lpps_amount + ", payoutAmount=" + payoutAmount + "]";
+				+ ", lpps_amount=" + lpps_amount + ", payoutAmount=" + payoutAmount + ", nreAmount=" + nreAmount
+				+ ", nroAmount=" + nroAmount + ", nrenroind=" + nrenroind + ", reservedPool=" + reservedPool
+				+ ", assigneeId=" + assigneeId + ", assigneename=" + assigneename + ", vendor=" + vendor
+				+ ", ownership=" + ownership + ", prn=" + prn + ", patmentDate=" + patmentDate + ", paymentReason="
+				+ paymentReason + ", assignmentremark=" + assignmentremark + ", assignmentdate=" + assignmentdate
+				+ ", emailoutdate=" + emailoutdate + ", tofprn=" + tofprn + ", onersstatus=" + onersstatus
+				+ ", repatstatus=" + repatstatus + ", mwpa=" + mwpa + ", channel=" + channel + ", clientchanges="
+				+ clientchanges + ", nameconfirmation=" + nameconfirmation + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -838,8 +1013,8 @@ public class SurrenderModel {
 		Vaccount = vaccount;
 	}
 
-	public SurrenderModel(String callid, String assigneeGroup , String subGroup, String assignee, String  notesByAssignee
-			, String  documentReceived) {
+	public SurrenderModel(String callid, String assigneeGroup, String subGroup, String assignee, String notesByAssignee,
+			String documentReceived) {
 		super();
 		this.callid = callid;
 		this.assigneeGroup = assigneeGroup;
@@ -889,6 +1064,46 @@ public class SurrenderModel {
 
 	public SurrenderModel() {
 
+	}
+
+	public SurrenderModel(String todaydate, String recvddatedateformat, String subtype, String callcategory,
+			String callid, String policyno, String callsource, String location1, String applicationno, String days,
+			String ageing, String prodcode, Double lpps_amount, String vendor, String owner, String remark,
+			String prn, String patmentDate, String paymentReason, String assignmentremark, String assignmentdate,
+			String emailoutdate, String tofprn, String onersstatus, String repatstatus, String mwpa, String holdsubtype,
+			String holdcallid, String channel, String clientchanges, String nameconfirmation) {
+		super();
+		this.callid = callid;
+		this.recvddatedateformat = recvddatedateformat;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.policyno = policyno;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.applicationno = applicationno;
+		this.todaydate = todaydate;
+		this.days = days;
+		this.ageing = ageing;
+		this.prodcode = prodcode;
+		this.holdcallid = holdcallid;
+		this.holdsubtype = holdsubtype;
+		this.remark = remark;
+		this.lpps_amount = lpps_amount;
+		this.vendor = vendor;
+		this.owner = owner;
+		this.prn = prn;
+		this.patmentDate = patmentDate;
+		this.paymentReason = paymentReason;
+		this.assignmentremark = assignmentremark;
+		this.assignmentdate = assignmentdate;
+		this.emailoutdate = emailoutdate;
+		this.tofprn = tofprn;
+		this.onersstatus = onersstatus;
+		this.repatstatus = repatstatus;
+		this.mwpa = mwpa;
+		this.channel = channel;
+		this.clientchanges = clientchanges;
+		this.nameconfirmation = nameconfirmation;
 	}
 
 }

@@ -1,6 +1,13 @@
 $(document)
 		.ready(
 				function() {
+					
+					$("#executebtn").hide();
+
+					if ($("#dropdownfiles").length === '2') {
+						$("#executebtn").show();
+
+					}
 
 					$("#mifscCode").attr('maxlength', '11');
 					$("#iFSC").attr('maxlength', '11');
@@ -411,6 +418,21 @@ $(document)
 						}
 					});
 
+					$('#selectchoicexyz').change(function() {
+						if ($(this).val() == "yes") {
+							$('#reasonsdisxyz').fadeIn('slow');
+						} else if ($(this).val() == "no") {
+							$('#reasonsdisxyz').fadeOut('slow');
+						}
+					});
+					$('#selectchoicexyz').change(function() {
+						if ($(this).val() == "yes") {
+							$('#remarksxyz').val('Discrepancy');
+						} else if ($(this).val() == "no") {
+							$('#remarksxyz').val('Process');
+						}
+					});
+
 					$('#mAccount').change('click', function() {
 						$(this).attr('type', 'password');
 					});
@@ -419,17 +441,31 @@ $(document)
 					$("#showshowmedical").hide();
 					$("#showOneRupee").hide();
 					$("#showdis").hide();
+					$("#showdisxyz").hide();
+
 					$("#newadddiscr").hide();
 
 					$("#ICICIBank").click(function() {
 						$("#mAccountNumber").attr("maxlength", 12);
 						$("#vAccountNumber").attr("maxlength", 12);
 						$("#mifscCode").val("ICIC0000001");
-						$("#bankName").val("ICICI Bank");
+						$("#bankname").val("ICICI Bank");
 						$("#mnmCode").val("000229000");
 						$("#paymentMode").val("Direct Credit");
 						$("#nrenroind").val("NRO");
 						$("#branchname").val("ICICI main");
+
+					});
+
+					$("#ICICIBankxyz").click(function() {
+						$("#mAccountNumberxyz").attr("maxlength", 12);
+						$("#vAccountNumberxyz").attr("maxlength", 12);
+						$("#mifscCodexyz").val("ICIC0000001");
+						$("#banknamexyz").val("ICICI Bank");
+						$("#mnmCodexyz").val("000229000");
+						$("#paymentModexyz").val("Direct Credit");
+						$("#nrenroindxyz").val("NRO");
+						$("#branchnamexyz").val("ICICI main");
 
 					});
 
@@ -463,6 +499,106 @@ $(document)
 
 						}
 
+					});
+
+					$("#vAccountNumberxyz")
+							.on(
+									'input',
+									function() {
+
+										if ($("#vAccountNumberxyz").val() == $(
+												"#mAccountNumberxyz").val()) {
+
+											passwordMsgxyz.innerText = "Account number is match";
+
+										} else {
+
+											passwordMsgxyz.innerText = "Account number is different";
+
+										}
+
+									});
+
+					$("#vPolicyNoxyz")
+							.on(
+									'input',
+									function() {
+
+										if ($("#vPolicyNoxyz").val() == $(
+												"#rpolicynoxyz").val()) {
+
+											policyMsgxyz.innerText = "Policy number is match";
+
+										} else {
+
+											policyMsgxyz.innerText = "Policy number is different";
+
+										}
+
+									});
+
+					var $input1 = $("#lppsAmount");
+					var $input2 = $("#nREAmountss");
+					var $resultField = $("#nROAmountss");
+
+					// Attach an event handler to the input fields
+					$input1.on("input", calculateResult);
+					$input2.on("input", calculateResult);
+
+					// Function to calculate and update the result
+					function calculateResult() {
+						var value1 = parseFloat($input1.val());
+						var value2 = parseFloat($input2.val());
+
+						if (isNaN(value1) && isNaN(value2)) {
+							$resultField.val(""); // Both input fields are
+							// empty, set the result
+							// field to an empty string
+						} else {
+							var result = (isNaN(value1) ? 0 : value1)
+									- (isNaN(value2) ? 0 : value2);
+							$resultField.val(result);
+						}
+
+						if (value1 - value2 === 0) {
+							$resultField.val(""); // Both input fields are
+							// empty, set the result
+							// field to an empty string
+						}
+					}
+
+					// ////////////////////////////////////////////////////
+
+					$("#xyz").hide();
+
+					$("#splitPyament").click(function() {
+						$("#xyz").show();
+					});
+					$("#close1").click(function() {
+						$("#xyz").hide();
+					});
+
+					// /////////////////////////////////////////////
+					$("#splitPyament").on('input', function() {
+
+						if ($("#lppsAmount").val() == $("#nREAmountss").val()) {
+
+							$("#splitPyament").hide();
+
+						} else {
+
+							$("#splitPyament").show();
+
+						}
+					});
+
+					// ////////////////////////
+					$("#nROAmountss").change(function() {
+						if ($("#nROAmountss").val() === '') {
+							$("#splitPyament").hide();
+						} else {
+							$("#splitPyament").show();
+						}
 					});
 
 				});
@@ -736,6 +872,23 @@ $(document)
 
 										}
 
+										if ($('#selectchoicexyz').val() == 'yes') {
+
+											if ($(
+													"input[name='discrepancyTagxyz']")
+													.is(":checked")
+													|| $(
+															"input[name='othersreasonxyz']")
+															.is(":checked")) {
+												// return true;
+											} else {
+												// alert("error");
+												alert("Please select Discrepancy");
+												return false;
+											}
+
+										}
+
 										/*
 										 * if ($("#remarks").val() == 'Process') {
 										 * if ($("input[id='Namechecked']")
@@ -765,6 +918,19 @@ $(document)
 												|| $("input[name='othercheck']")
 														.is(":checked")) {
 											if ($('#selectchoice').val() == 'yes') {
+												// return true;
+											} else {
+												alert("select discrepancy indication");
+												return false;
+											}
+
+										}
+
+										if ($("input[name='discrepancyTagxyz']")
+												.is(":checked")
+												|| $("input[name='othercheck']")
+														.is(":checked")) {
+											if ($('#selectchoicexyz').val() == 'yes') {
 												// return true;
 											} else {
 												alert("select discrepancy indication");
@@ -943,7 +1109,7 @@ $(document).ready(function() {
 		$("#nrenroind").val("NRE");
 		$("#paymentMode").val("Direct-NRE");
 		$("#mifscCode").val("ICIC0000001");
-		$("#bankName").val("ICICI Bank");
+		$("#bankname").val("ICICI Bank");
 		$("#mnmCode").val("000229000");
 		$("#branchname").val("ICICI main");
 
@@ -956,7 +1122,7 @@ $(document).ready(function() {
 		$("#paymentMode").val("NEFT");
 		$("#branchname").val("");
 		$("#mnmCode").val("");
-		$("#bankName").val("");
+		$("#bankname").val("");
 		$("#mifscCode").val("");
 
 	});
@@ -970,6 +1136,44 @@ $(document).ready(function() {
 		$("#mnmCode").val("");
 		$("#bankName").val("");
 		$("#mifscCode").val("");
+
+	});
+});
+
+$(document).ready(function() {
+	$("#ICICIBankNRExyz").click(function() {
+		$("#mAccountNumberxyz").attr("maxlength", 12);
+		$("#vAccountNumberxyz").attr("maxlength", 12);
+		$("#nrenroindxyz").val("NRE");
+		$("#paymentModexyz").val("Direct-NRE");
+		$("#mifscCodexyz").val("ICIC0000001");
+		$("#bankNamexyz").val("ICICI Bank");
+		$("#mnmCodexyz").val("000229000");
+		$("#branchnamexyz").val("ICICI main");
+
+	});
+});
+
+$(document).ready(function() {
+	$("#OtherBankxyz").click(function() {
+		$("#nrenroindxyz").val("NRO");
+		$("#paymentModexyz").val("NEFT");
+		$("#branchnamexyz").val("");
+		$("#mnmCodexyz").val("");
+		$("#bankNamexyz").val("");
+		$("#mifscCodexyz").val("");
+
+	});
+});
+
+$(document).ready(function() {
+	$("#OtherBankNRExyz").click(function() {
+		$("#nrenroindxyz").val("NRE");
+		$("#paymentModexyz").val("NEFT-NRE");
+		$("#branchnamexyz").val("");
+		$("#mnmCodexyz").val("");
+		$("#bankNamexyz").val("");
+		$("#mifscCodexyz").val("");
 
 	});
 });
@@ -997,6 +1201,34 @@ $(document).ready(function() {
 	});
 });
 
+$(document).ready(function() {
+	$('#checkboxnocnoxyz').change(function() {
+		if (this.checked) {
+			$("select").val("NRO");
+			$("#mAccountName").val().show();
+			$("#vAccountNumber").val().show();
+			$("#mifscCode").val().show();
+		} else {
+			$("select").val("");
+			$("#mAccountName").val('');
+		}
+	});
+});
+
+// $(document).ready(function() {
+// $('#checkboxnocxyz').change(function() {
+// if (this.checked) {
+// $("select").val("NRO");
+// $("#mAccountName").val().show();
+// $("#vAccountNumber").val().show();
+// $("#mifscCode").val().show();
+// } else {
+// $("select").val("");
+// $("#mAccountName").val('');
+// }
+// });
+// });
+
 /*
  * $(document).ready(function(){ $('#checkboxnocno').change(function(){ if
  * (this.checked) { $("select").val("NRO"); $("#mAccountNumber").val().show(); }
@@ -1011,6 +1243,15 @@ $(document).ready(function() {
 			$('#showtablenoc').fadeOut('slow');
 		else
 			$('#showtablenoc').fadeIn('slow');
+	});
+});
+
+$(document).ready(function() {
+	$('#checkboxnocxyz').change(function() {
+		if (!this.checked)
+			$('#showNOCxyz').fadeOut('slow');
+		else
+			$('#showNOCxyz').fadeIn('slow');
 	});
 });
 
@@ -1066,6 +1307,16 @@ function myFunctionemp() {
 
 function myFunctiondis() {
 	var dis = document.getElementById("showdis");
+
+	if (dis.style.display === "none") {
+		dis.style.display = "block";
+	} else {
+		dis.style.display = "none";
+	}
+}
+
+function myFunctiondisxyz() {
+	var dis = document.getElementById("showdisxyz");
 
 	if (dis.style.display === "none") {
 		dis.style.display = "block";

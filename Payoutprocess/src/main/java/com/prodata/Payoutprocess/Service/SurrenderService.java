@@ -34,4 +34,10 @@ public interface SurrenderService {
 
 	List<SurrenderModel> searchCase(HttpSession s, String policyno);
 
+	int surrenderAssigmentResolveCount(HttpSession s);
+
+	List<SurrenderModel> surrenderAssigmentResolveCaseList(HttpSession s);
+
+	List<SurrenderModel> fetchSurrenderResolvedPolicy(String policyNo, HttpSession s, String callID);
+
 }

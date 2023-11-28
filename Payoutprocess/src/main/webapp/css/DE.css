@@ -1,9 +1,11 @@
 #mainbody {
 	background-color: #aba3a30f;
 }
+
 .mainbody {
-	width:100%;
+	width: 100%;
 }
+
 .header {
 	padding: 2%;
 }
@@ -16,22 +18,24 @@ img#close1 {
 	height: 35px;
 }
 
-#hideshow{
+#hideshow {
 	float: right;
 }
-#logoutbtn{
-	    margin-right: 0;
-    float: right;
-    /* margin-top: 0%; */
-    margin-left: 80%;
+
+#logoutbtn {
+	margin-right: 0;
+	float: right;
+	/* margin-top: 0%; */
+	margin-left: 80%;
 }
+
 #projecttitle h2 {
 	text-align: center;
-    font-weight: bold;
-    color: #337ab7;
-    text-transform: uppercase;
-   /*  letter-spacing: 0.5px; */
-    margin-top: 35px;
+	font-weight: bold;
+	color: #337ab7;
+	text-transform: uppercase;
+	/*  letter-spacing: 0.5px; */
+	margin-top: 35px;
 }
 /* .userdetails {
 	padding-top: 1%;
@@ -40,136 +44,160 @@ img#close1 {
 .userdetails p {
 	font-weight: bold;
 	font-size: 16px;
-    letter-spacing: 1px;
-    font-style: italic;
-    color: black!important;
-    float: right;
-    margin-bottom: 0;
+	letter-spacing: 1px;
+	font-style: italic;
+	color: black !important;
+	float: right;
+	margin-bottom: 0;
 }
-#backcolor{
-	background: #337ab7;
-    /* height: 15px; */
-}
-.menu {
-    padding-left: 8px;
-}
-.menu ul{
-	padding: 0;
-} 
 
-.menu ul li{
-	
-    text-align: -webkit-center;
-    list-style: none;
-    padding: 0.6%;
-    display: -webkit-inline-box;
-        width: 11.8%;
+#backcolor {
+	background: #337ab7;
+	/* height: 15px; */
 }
-.menu ul li a{
+
+.menu {
+	padding-left: 8px;
+}
+
+.menu ul {
+	padding: 0;
+}
+
+.menu ul li {
+	text-align: -webkit-center;
+	list-style: none;
+	padding: 0.6%;
+	display: -webkit-inline-box;
+	width: 11.8%;
+}
+
+.menu ul li a {
 	color: white;
 	font-size: 13px;
-    font-weight: bold;
+	font-weight: bold;
 }
+
 .menu ul li a:hover {
-	width:100%;
+	width: 100%;
 	text-decoration: none;
 }
-.rightside{
+
+.rightside {
 	padding: 1%;
 }
+
 .rightside .panel, .rightside .panel-heading, .rightside .panel-body {
-	border-radius: 0px;	 
-	
+	border-radius: 0px;
 }
+
 .rightside .panel {
-	margin-top: 0!important;
+	margin-top: 0 !important;
 }
+
 .spal .panel-group {
-    margin-bottom: 0px;
+	margin-bottom: 0px;
 }
-.readonlydata td input[readonly]{
+
+.readonlydata td input[readonly] {
 	background: #80808038;
-    border: 1px solid #8080808c;
- 
-     width:auto; 
+	border: 1px solid #8080808c;
+	width: auto;
 }
 /* .readonlydata td input[type=text] {
 	width: 100%;
 } */
-
-#tdnoc{
+#tdnoc {
 	padding: 18px;
-	
 }
- 
+
 .cncd1 tr td {
 	padding: 2px;
 }
+
 .cncd tr td, .fdetails tr td {
-	
 	text-align: left;
 }
-.cncd #fundingBy
-{
-	width:100%;
+
+.cncd #fundingBy {
+	width: 100%;
 }
+
 .discdetails tr td {
 	padding: 1px;
 }
+
 .fdetails tr td select {
 	width: 100%;
 }
+
 .cncd tr td select {
 	width: 100%;
 }
+
 .cncd tr td.oremark {
 	text-align: left;
 }
+
 .sparc tr td {
 	padding: 1px;
 }
+
 .niya tr td {
 	padding: 1px;
 }
+
 .sppan .panel-group {
-    margin-bottom: 0px;
+	margin-bottom: 0px;
 }
+
 .nidiv .panel-group {
-    margin-bottom: 0px;
+	margin-bottom: 0px;
 }
+
 .niya tr td select {
-    width: 98%;
-    height: 28px;
+	width: 98%;
+	height: 28px;
 }
+
 #imgsize {
-	width:100%;
+	width: 100%;
 }
+
 .mainrow {
 	margin: 0;
 }
+
 #rstask {
 	padding: 0;
 }
+
 #rstask .rtask {
 	padding: 2%;
-	width:100%;
+	width: 100%;
 }
+
 .rightsidediv .panel, .rightsidediv .panel-heading {
 	border-radius: 0px;
 }
+
 #imgright img {
-	width:100%;
+	width: 100%;
 }
+
 .spal tr td select {
-    width: 98%;
-    height: 28px;
-} 
+	width: 98%;
+	height: 28px;
+}
+
 .spal hr {
 	border-top: 1px solid #dedbdb;
 }
+
 .nidiv1 {
 	padding: 0.5%;
 }
+
 .nidiv2 {
 	padding: 0% 0.5% 0 0.5%;
 }
@@ -181,42 +209,48 @@ img#close1 {
 	background-color: #f1f1c0;
 } */
 #refont {
-    background-color: #80808073;
-    font-weight: bold;
-    font-size: 15px
+	background-color: #80808073;
+	font-weight: bold;
+	font-size: 15px
 }
+
 .spal .bd, .cheprocess .mainheading {
 	border-color: #c6c6c6;
 }
+
 .niya .clr {
-	    background-color: #13608061;
+	background-color: #13608061;
 }
-.niya tr th,.niya tr td,#print td {
-	    border: 1px solid gray;
-	    border-top: 1px solid gray!important;
-	    text-align: center;
+
+.niya tr th, .niya tr td, #print td {
+	border: 1px solid gray;
+	border-top: 1px solid gray !important;
+	text-align: center;
 }
+
 div.disctag {
-	
 	height: 120px;
-    overflow: auto;
-    width: 80%;
-    border: 1px solid gray;
-    padding: 0 0 0 1%;
-    margin-top: 10px;
+	overflow: auto;
+	width: 80%;
+	border: 1px solid gray;
+	padding: 0 0 0 1%;
+	margin-top: 10px;
 }
+
 .disctag span {
 	display: flex;
-} 
+}
+
 .chequebtndiv {
 	padding-bottom: 2%;
 }
+
 .chequebtndiv button {
 	background: #982020;
-    color: white;
-    border: 1px solid #982020;
-    margin-right: 5px;
-}	
+	color: white;
+	border: 1px solid #982020;
+	margin-right: 5px;
+}
 /* .chequebtndiv #save, .chequebtndiv #savedesc {
 	background: #982020;
     border: 1px solid #982020;
@@ -228,20 +262,21 @@ div.disctag {
 }
 
 .dropdown ul.dropdown-menu {
-    /* width: 100%;  */
-    /* min-width: 75px; */
-    margin: 0;
+	/* width: 100%;  */
+	/* min-width: 75px; */
+	margin: 0;
 }
+
 .dropdown ul.dropdown-menu li {
 	/* background-color: white;
 	border: 1px solid #2817b5; */
-	
 	background-color: white;
 	border: 1px solid #2817b5;
 	display: -webkit-box;
-    /* width: 115%; */
-    width: 100%;
+	/* width: 115%; */
+	width: 100%;
 }
+
 .dropdown ul.dropdown-menu li a {
 	color: #2817b5;
 	/* padding: 3px 0; */
@@ -253,106 +288,122 @@ div.disctag {
     background-color: #2817b5;
 } */
 #ufile {
-    margin-top: 20px;
+	margin-top: 20px;
 }
+
 .deletebtn a, #deletediscrepency a {
 	color: white;
 }
+
 .deletebtn a:hover, #deletediscrepency a:hover {
 	text-decoration: none;
 	color: white;
 }
+
 .successmsg {
 	color: green;
 	text-align: center;
 }
+
 #myInput {
 	padding: 8px;
-    margin: 2% 0;
+	margin: 2% 0;
 }
 /* .chequebtndiv input[type=text], .chequebtndiv input[type=reset] {
 	background: #982020;
     color: white;
     border: 1px solid #982020;
 } */
-.chequebtndiv .save, .chequebtndiv .save, .chequebtndiv .savedesc , .chequebtndiv .savedesc {
+.chequebtndiv .save, .chequebtndiv .save, .chequebtndiv .savedesc,
+	.chequebtndiv .savedesc {
 	background: #982020;
-    color: white;
-    border: 1px solid #982020;
+	color: white;
+	border: 1px solid #982020;
 }
+
 .chequebtndiv a {
 	color: white;
 }
+
 .errordiv #errormsg {
 	color: red;
 	font-weight: bold;
 }
 
 .emp_choice {
-    width: 32%!important;
+	width: 32% !important;
 }
+
 .uploadtitle {
 	color: #294abf;
-    font-weight: bold;
+	font-weight: bold;
 }
+
 .row {
-	margin:0!important;
+	margin: 0 !important;
 }
+
 .readonlydata #rpolicyno {
-    background: #c0e1ef;
+	background: #c0e1ef;
 }
-
-
 
 .exportExcel {
 	padding: 1%;
 }
+
 .exportExcel h2 {
-    margin-bottom: 30px;
-    color: chocolate;
-    font-weight: bold;
+	margin-bottom: 30px;
+	color: chocolate;
+	font-weight: bold;
 }
+
 .exportExcel .datepicker {
 	padding: 3px;
-    width: 15%;
-    margin-right: 2%;
+	width: 15%;
+	margin-right: 2%;
 }
+
 .exportExcel button.btn a {
 	color: white;
 }
+
 .exportExcel button.btn {
-    margin-top: 1%;
-    margin-bottom: 2%;
+	margin-top: 1%;
+	margin-bottom: 2%;
 }
+
 .exportExcel input[type=submit], .exportExcel input[type=button] {
-    margin-top: 1%;
-    margin-bottom: 2%;
+	margin-top: 1%;
+	margin-bottom: 2%;
 }
+
 .exportExcel button.btn a:hover {
 	text-decoration: none;
 }
-.exportExcel .exdisc {
-    margin-left: 1%;
-}
 
+.exportExcel .exdisc {
+	margin-left: 1%;
+}
 
 .report {
 	padding: 2%;
 }
+
 .report table.report_tbl {
-    margin-top: 3%;
-    width: 50%;
-}
-.report table.report_tbl tr th, .report table.report_tbl tr td {
-	border: 1px solid #ddd!important;
-    text-align: center;
-}
-.report .datepicker, .report select.emp_choice1 {
-	padding: 3px;
-    width: 15%;
-    margin-right: 2%;
+	margin-top: 3%;
+	width: 50%;
 }
 
+.report table.report_tbl tr th, .report table.report_tbl tr td {
+	border: 1px solid #ddd !important;
+	text-align: center;
+}
+
+.report .datepicker, .report select.emp_choice1 {
+	padding: 3px;
+	width: 15%;
+	margin-right: 2%;
+}
 
 .processname {
 	font-weight: bold;
@@ -360,158 +411,185 @@ div.disctag {
 }
 
 #myProgress {
-  width: 100%;
-  background-color: #ddd;
+	width: 100%;
+	background-color: #ddd;
 }
 
 #myBar {
-  width: 0%;
-  height: 30px;
-  background-color: #4CAF50;
+	width: 0%;
+	height: 30px;
+	background-color: #4CAF50;
 }
-
 
 .ui-widget-header .ui-icon {
-    background-image: url(../images/ui-icons_444444_256x240.png)!important;
+	background-image: url(../images/ui-icons_444444_256x240.png) !important;
 }
 
-
-
-.forgetpass .panel-default, .forgetpass .panel
-{
-	    border-color: white!important;
-	    border: 0px solid transparent!important;
+.forgetpass .panel-default, .forgetpass .panel {
+	border-color: white !important;
+	border: 0px solid transparent !important;
 }
-.forgetpass .loginerror
-{
-	color:red;
+
+.forgetpass .loginerror {
+	color: red;
 }
+
 .forgetpass .input-group {
 	width: 100%;
 }
+
 .forgetpass .input-group .emp_choice1 {
 	width: 100%;
-    height: 35px;
-    border-radius: 5px;
+	height: 35px;
+	border-radius: 5px;
 }
 
 li.dropdown-submenu ul.dropdown-menu {
 	top: -2px;
-    margin-left: 100%;
+	margin-left: 100%;
 }
+
 li.dropdown-submenu ul.dropdown-menu li {
 	width: 100%;
 }
 
-
-
-
 #othercheck {
 	float: left;
 }
+
 #otherchk {
 	font-weight: bold;
-    float: left;
+	float: left;
 }
+
 #adddiscr {
 	margin-left: 2%;
-    margin-bottom: 2%;
-    width: 80%;
-    text-transform: uppercase;
+	margin-bottom: 2%;
+	width: 80%;
+	text-transform: uppercase;
 }
+
 .udisdiv {
-    padding: 2%;
+	padding: 2%;
 }
+
 .diserrormsg {
 	color: green;
-    font-size: 25px;
+	font-size: 25px;
 }
 
 .height {
-	    height: 35px;
+	height: 35px;
 }
+
 .uploadtitle {
 	color: #294abf;
-    font-weight: bold;
-    font-size: 23px;
-    margin-bottom: 40px;
+	font-weight: bold;
+	font-size: 23px;
+	margin-bottom: 40px;
 }
+
 .errormsg {
-    color: red;
-    text-align: center;
+	color: red;
+	text-align: center;
 }
- 
+
 /* #discremark {
 	    height: 70px;
     width: 25%;
 } */
 #employee {
-	     width: 60%!important;
+	width: 60% !important;
 }
+
 .formfield {
-  float: left;
-} 
-#dremark {
-    vertical-align: top;
+	float: left;
 }
+
+#dremark {
+	vertical-align: top;
+}
+
 #formfield2 {
 	width: 50%;
 }
+
 #formfield3 {
 	width: 20%;
 }
 
 .menuback {
-    background: #337ab7;
-    height: 30px;
+	background: #337ab7;
+	height: 30px;
 }
 
 .status_tbl {
-    border: 1px solid #dddddd;
-}
-.status_tbl tr th, .status_tbl tr td {
-    text-align: center;
-    border: 1px solid #dddddd;
-}
-.uname {
-    text-transform: capitalize;
-}
-.exoprtupreport {
-    margin-bottom: 2%;
-}
-.datedisplay {
-    margin-bottom: 2%;
-    font-weight: bold;
+	border: 1px solid #dddddd;
 }
 
+.status_tbl tr th, .status_tbl tr td {
+	text-align: center;
+	border: 1px solid #dddddd;
+}
+
+.uname {
+	text-transform: capitalize;
+}
+
+.exoprtupreport {
+	margin-bottom: 2%;
+}
+
+.datedisplay {
+	margin-bottom: 2%;
+	font-weight: bold;
+}
 
 .fdetails #assignneList {
 	float: left;
-    width: 57%;
+	width: 57%;
 }
+
 .collectionDetails .cdheader {
-    width: 100%;
+	width: 100%;
 }
+
 .collectionDetails .cdheader tr th, .collectionDetails .cdheader tr td {
 	text-align: center;
-    border: 1px solid black;
-    padding: 5px;
+	border: 1px solid black;
+	padding: 5px;
 }
+
 .fdetails input[type="text"] {
-  
+	
 }
- 
+
 .show_hide {
-    display:none;
+	display: none;
 }
 
- .panel{
-  position:relative;
+.panel {
+	position: relative;
 }
 
+#ICICIBank {
+	background-color: blue;
+	display: inline-block;
+	font-weight: 400;
+}
 
+#ICICIBankNRE {
+	background-color: blue;
+}
 
+#OtherBank {
+	background-color: blue;
+}
 
+#OtherBankNRE {
+	background-color: blue;
+}
 
-
-
+#refresh {
+	background-color: blue;
+}

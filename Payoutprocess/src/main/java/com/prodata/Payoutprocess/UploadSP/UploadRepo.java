@@ -11,5 +11,7 @@ public interface UploadRepo {
 	
 	boolean upltotElecFile(String string);
 
+	boolean uplIBankcncfile(String string);
+
 
 }

@@ -101,7 +101,7 @@ public class SurrenderUploadRepoImpl implements SurrenderUploadRepo {
 	}
 
 	@Override
-	public String insertChequeOneRs(String sql, List<MapSqlParameterSource> params) {
+	public String insertSurrenderOneRs(String sql, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
@@ -110,6 +110,30 @@ public class SurrenderUploadRepoImpl implements SurrenderUploadRepo {
 	public String insertpayoutcontractCL(String sql, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
+	}
+
+	@Override
+	public String insertRepatStatus(String sql, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
+		return null;
+	}
+
+	@Override
+	public String insert_payoutContractLevel(String sql, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
+		return null;
+	}
+
+	@Override
+	public String insertclientID(String sql, List<MapSqlParameterSource> paramList) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+		return null;
+	}
+
+	@Override
+	public String insertPRNUpload(String sql, List<MapSqlParameterSource> paramList) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+		return null;
 	}
 
 }

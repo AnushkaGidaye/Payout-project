@@ -90,9 +90,10 @@
 								class="icon"><i class="fa-solid fa-window-close "></i></span> <span
 								class="title" id="lef">Discrepancy Cases</span>
 						</a></li>
-						<li><a href="#"> <span class="icon"><i
-									class="fa-solid fa-handshake-o"></i></span> <span class="title"
-								id="lef">Assignment Resolved</span>
+
+						<li><a href="../surrender/SurrenderAssignmentResolved"> <span
+								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
+								class="title" id="lef">Assignment Resolved</span>
 						</a></li>
 
 					</ul>
@@ -124,7 +125,7 @@
 														style="letter-spacing: 1px;">Upload Required Excel
 														Files</h5>
 
-													<div class="form-outline mb-4">
+													<div class="form-outline mb-4" style="margin-bottom: 20px;">
 
 														<select name="dropdownfiles" id="dropdownfiles"
 															class="selectpicker show-menu-arrow form-control form-control-md ">
@@ -136,23 +137,30 @@
 														</select> <input type="submit" id="reUpload" class="upload"
 															formaction="../surrender/reUpload" value="Get Files"
 															style="">
-														<!--                     <input type="email" id="form2Example17" class="form-control form-control-md" />
- -->
+													</div>
+													<div class="row">
+														<div class="form-outline ">
+
+															<input type="file" name="file"
+																class="file form-control form-control-md " /> <input
+																type="submit" class="mybutton2"
+																style="margin-left: 10px; margin-top: 35px;"
+																formmethod="post" formmethod="post"
+																value="Upload Report">
+														</div>
+
+														<!-- 														<div class="form-outline"> -->
+														<!-- 															<input type="submit" class="mybutton2" -->
+														<!-- 																style="background-color: blue; margin-left: -10px; margin-top: 35px" -->
+														<!-- 																formaction="../surrender/exeQuery" formmethod="get" -->
+														<!-- 																value="Execute Report" id="executebtn"> -->
+														<!-- 														</div> -->
 													</div>
 
-													<div class="form-outline ">
-
-														<input type="file" name="file"
-															class="file form-control form-control-md " />
- -->
-														<input type="submit" class="mybutton2"
-															style="margin-left: 100px; margin-top: 45px;"
-															formmethod="post" formmethod="post" value="Upload Report">
-													</div>
 
 
-													<h4 class="successmsg">${validationMessage }</h4>
-													<h4 class="notsuccessmsg">${notvalidationMessage }</h4>
+													<%-- 													<h4 class="successmsg">${validationMessage }</h4> --%>
+													<%-- 													<h4 class="notsuccessmsg">${notvalidationMessage }</h4> --%>
 
 
 
@@ -180,7 +188,8 @@
 													<h5 class="fw-normal mb-3 pb-3"
 														style="letter-spacing: 1px;">Download Your Excel</h5>
 
-													<div class="form-outline" style="margin-bottom: 20px;">
+													<div class="form-outline" style="margin-bottom: 20px;"
+														Style="margin-left: -80px;">
 
 														<select name="surrenderdropdown" id="dropdownfiles"
 															class="selectpicker show-menu-arrow form-control form-control-md ">
@@ -218,24 +227,23 @@
 														<div class="col-md-6 mb-4">
 															<div class="form-outline">
 																<input type="submit" class="mybutton2"
-																	style="background-color: dodgerblue; margin-left: 20px;"
+																	style="background-color: blue; margin-left: -300px;"
 																	formaction="../surrender/exeQuery" formmethod="get"
-																	value="Execute Report">
+																	value="Execute Report" id="executebtn">
 															</div>
 														</div>
 														<div class="col-md-6 mb-4">
 															<div class="form-outline">
-																<input type="submit" class="mybutton2" style=""
-																	formmethod="post" value="Download Report">
+																<input type="submit" class="mybutton2"
+																	style="margin-left: -150px;" formmethod="post"
+																	value="Download Report">
 															</div>
 														</div>
 
 													</div>
 
 												</form>
-
 											</div>
-
 
 										</div>
 									</div>
@@ -245,8 +253,86 @@
 							</div>
 
 						</div>
+
+						<div
+							class="row d-flex justify-content-center align-items-center h-80">
+							<div class="col col-xl-10">
+								<div class="card" style="border-radius: 1rem;">
+									<div class="row g-0">
+										<div class="col-md-12 col-lg-12 d-flex align-items-center">
+
+
+											<div class="card-body p-4 p-lg-5 text-black">
+
+												<form action="/Payoutprocess/ReUploadsurrenderFile/uploadFile"
+													name="excel" enctype="multipart/form-data" method="get">
+
+													<div class=" align-items-center pb-1"
+														style="text-align: center;">
+														<i class="fas fa-upload fa-2x me-3"
+															style="color: #ff6219;"></i> <span
+															class="h1 fw-bold mb-0">ReUpload</span>
+													</div>
+
+													<h5 class="fw-normal pb-3"
+														style="letter-spacing: 1px; text-align: center; margin-top: 10px;">ReUpload
+														Excel Files</h5>
+
+													<div class="form-outline mb-4"
+														style="margin-bottom: 20px; text-align: center;">
+
+														<select name="dropdownfiles" id="dropdownfiles"
+															class="selectpicker show-menu-arrow form-control-sm">
+
+															<option>--------select--------</option>
+															<c:forEach var="uploadList" items="${uploadList}">
+																<option value="${uploadList}">${uploadList}</option>
+															</c:forEach>
+														</select> <input type="submit" id="reUpload" class="upload"
+															formaction="../surrender/reUpload" value="Get Files"
+															style="">
+													</div>
+													<div class="row">
+														<div class="form-outline"
+															style="text-align: center; margin-top: -20px;">
+
+															<input type="file" name="file"
+																class="file form-control-md  " /> <input type="submit"
+																class="mybutton2"
+																style="margin-left: 10px; margin-top: 35px;"
+																formmethod="post" formmethod="post"
+																value="Upload Report">
+														</div>
+
+													</div>
+
+
+												</form>
+
+											</div>
+
+
+
+
+
+										</div>
+
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+
 					</div>
+
 				</section>
+				<h4 class="successmsg" style="margin-left: 500px; margin-top: 10px;">${validationMessage }
+				</h4>
+				<h4 class="notsuccessmsg"
+					style="margin-left: 500px; margin-top: 10px;">${notvalidationMessage }</h4>
+
 
 			</div>
 		</div>

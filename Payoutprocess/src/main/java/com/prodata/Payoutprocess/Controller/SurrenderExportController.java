@@ -18,8 +18,12 @@ import com.prodata.Payoutprocess.Assignmentbased.BulkAssignmentCreation_Export;
 import com.prodata.Payoutprocess.Cncbased.DiscrepancyFile_Surrender;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentCreationExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToBranchExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToCSUExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToSPCController;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentCreationExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderExportReport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderPaymentFile;
 import com.prodata.Payoutprocess.Cncbased.SurrenderRe1RendingExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
@@ -28,9 +32,6 @@ import com.prodata.Payoutprocess.repo.FreelookRepo;
 @Controller
 @RequestMapping("/exportsurrender")
 public class SurrenderExportController {
-
-	@Autowired
-	FreelookRepo freelookRepo;
 
 	@Autowired
 	ApplicationContext context;
@@ -50,11 +51,6 @@ public class SurrenderExportController {
 				export = context.getBean(SurrenderRe1RendingExport.class);
 			}
 
-			else if ("Payment Creation File".equalsIgnoreCase(surrenderdropdown)) {
-				export = context.getBean(SurrenderPaymentFile.class);
-
-			}
-
 			else if ("BulkAssignmentClosure".equalsIgnoreCase(surrenderdropdown)) {
 
 				export = context.getBean(SurrenderBulkAssignmentClosureExport.class);
@@ -63,6 +59,31 @@ public class SurrenderExportController {
 			else if ("BulkAssignmentCreation".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderBulkAssignmentCreationExport.class);
 
+			}
+
+			else if ("Payment Creation File".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderPaymentFile.class);
+
+			}
+
+			else if ("Assign To Branch".equalsIgnoreCase(surrenderdropdown)) {
+
+				export = context.getBean(SurrenderAssignToBranchExport.class); // done
+			}
+
+			else if ("Assign To SPC".equalsIgnoreCase(surrenderdropdown)) {
+
+				export = context.getBean(SurrenderAssignToSPCController.class); // done
+			}
+
+			else if ("Assign To CSU".equalsIgnoreCase(surrenderdropdown)) {
+
+				export = context.getBean(SurrenderAssignToCSUExport.class); // done
+			}
+
+			else if ("Surrender Export".equalsIgnoreCase(surrenderdropdown)) {
+
+				export = context.getBean(SurrenderExportReport.class); // done
 			}
 
 			response = export.fileexport(startdate, enddate, s);

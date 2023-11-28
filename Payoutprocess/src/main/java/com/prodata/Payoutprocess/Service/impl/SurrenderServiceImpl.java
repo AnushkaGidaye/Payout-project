@@ -50,11 +50,16 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> fetchSurrenderPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderPolicy(policyNo, s, callID);
 	}
-	
+
 	@Override
 	public List<SurrenderModel> fetchSurrenderDiscPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderDiscPolicy(policyNo, s, callID);
-		}
+	}
+
+	@Override
+	public List<SurrenderModel> fetchSurrenderResolvedPolicy(String policyNo, HttpSession s, String callID) {
+		return surrenderRepo.fetchSurrenderResolvedPolicy(policyNo, s, callID);
+	}
 
 	@Override
 	public List<String> fetchdiscripancytag() {
@@ -72,6 +77,16 @@ public class SurrenderServiceImpl implements SurrenderService {
 	}
 
 	@Override
+	public int surrenderAssigmentResolveCount(HttpSession s) {
+		return surrenderRepo.surrenderAssigmentResolveCount(s);
+	}
+
+	@Override
+	public List<SurrenderModel> surrenderAssigmentResolveCaseList(HttpSession s) {
+		return surrenderRepo.surrenderAssigmentResolveCaseList(s);
+	}
+
+	@Override
 	public int surrenderOneRupeeCount(HttpSession s) {
 		// TODO Auto-generated method stub
 		return 0;
@@ -86,8 +101,6 @@ public class SurrenderServiceImpl implements SurrenderService {
 	@Override
 	public List<SurrenderModel> searchCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchCase(s, policyno);
-		}
-
-
-
 	}
+
+}

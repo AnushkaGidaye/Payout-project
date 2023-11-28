@@ -32,6 +32,7 @@ $("#mifscCode").blur(
 
 	$("#holdbtn").hide();
 	$("#cncbtn").hide();
+	$("#IBankcncbtn").hide();
 	$("#totelcbtn").hide();
 	$("#centralChoice").change(function() {
 
@@ -43,6 +44,14 @@ $("#mifscCode").blur(
 			$("#holdbtn").hide();
 			$("#totelcbtn").hide();
 		}
+		
+		else if (selectedValue == 'CNC I Bank') {
+			$("#choose, #upload").hide();
+			$("#IBankcncbtn").show();
+			$("#holdbtn").hide();
+			$("#totelcbtn").hide();
+		}
+		
 		else if (selectedValue == 'Hold File') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").show();

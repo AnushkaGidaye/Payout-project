@@ -19,11 +19,11 @@ import com.prodata.Payoutprocess.Service.SurrenderUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
-public class ChqNameChekicngStatusControllerSurrender implements UploadProcessor{
+public class ChqNameChekicngStatusControllerSurrender implements UploadProcessor {
 
 	@Autowired
 	SurrenderUploadService surrenderUploadService;
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
@@ -174,31 +174,34 @@ public class ChqNameChekicngStatusControllerSurrender implements UploadProcessor
 				String remark2 = row.getCell(124) == null ? "" : row.getCell(124).getStringCellValue();
 				String checkerName = row.getCell(125) == null ? "" : row.getCell(125).getStringCellValue();
 
-				surrenderUploadService.insertChequeOneRs(payDate, authDate, clntnum, reqnno, cheqno, payAmt, reqnType, chdrnum,
-						ttmprcno, salutl, lgivname, lsurname, cltaddr01, cltaddr02, cltaddr03, cltaddr04, cltaddr05,
-						landmark, cltpcode, rmblphone, stdhome01, stdhome02, homeph01, homeph02, description, cnttype,
-						ctypeDes, agntnum, aggivname, agsurname, agntad01, agntad02, agntad03, agntad04, agntad05,
-						lndmark, pcode, grossPrem, pmiscchg, sduty, asgnind, cpdate, sinstamt, ptdate, splindic,
-						mbnkref, rstaflag, rinternet, emailoff, agstdhom01, agstdhom02, aghomeph01, aghomeph02,
-						agemailoff, pymtsurc, adsc01, adsc02, adsc03, adsc04, adsc05, adsc06, adsc07, adsc08, adsc09,
-						adsc10, forAttOf, netAmt, bankAccKey, ifsc, bankKey, bankDesc, branchDesc, bankAccDsc,
-						remitType, recDate, authCode, collAmt, statCode, cownNum, asgnNum, bnyClt, prmDetails, mlResInd,
-						chdrstcd_e, noteLine01, noteLine02, noteLine03, noteLine04, noteLine05, zisolName, descr,
-						tdstot, gross, discrepancyReason, samplerName, discrepancyReason1, fileName, vendorName, acNo,
-						mailLot, ipruRemark, status, output, shift, time, audit, auditReason, finalRemark,
-						crossRefPolicyNo, remark, reason, customerName, spoolName, accountNo, ifscCode, rs1Name,
-						oStatus, remarkOners, odate, tfAcNo, tfIfscCode, trueFalse, finalRemarkOners, originalNameRS1,remark2,
-						checkerName, paramList);
+				surrenderUploadService.insertSurrenderOneRs(payDate, authDate, clntnum, reqnno, cheqno, payAmt, reqnType,
+						chdrnum, ttmprcno, salutl, lgivname, lsurname, cltaddr01, cltaddr02, cltaddr03, cltaddr04,
+						cltaddr05, landmark, cltpcode, rmblphone, stdhome01, stdhome02, homeph01, homeph02, description,
+						cnttype, ctypeDes, agntnum, aggivname, agsurname, agntad01, agntad02, agntad03, agntad04,
+						agntad05, lndmark, pcode, grossPrem, pmiscchg, sduty, asgnind, cpdate, sinstamt, ptdate,
+						splindic, mbnkref, rstaflag, rinternet, emailoff, agstdhom01, agstdhom02, aghomeph01,
+						aghomeph02, agemailoff, pymtsurc, adsc01, adsc02, adsc03, adsc04, adsc05, adsc06, adsc07,
+						adsc08, adsc09, adsc10, forAttOf, netAmt, bankAccKey, ifsc, bankKey, bankDesc, branchDesc,
+						bankAccDsc, remitType, recDate, authCode, collAmt, statCode, cownNum, asgnNum, bnyClt,
+						prmDetails, mlResInd, chdrstcd_e, noteLine01, noteLine02, noteLine03, noteLine04, noteLine05,
+						zisolName, descr, tdstot, gross, discrepancyReason, samplerName, discrepancyReason1, fileName,
+						vendorName, acNo, mailLot, ipruRemark, status, output, shift, time, audit, auditReason,
+						finalRemark, crossRefPolicyNo, remark, reason, customerName, spoolName, accountNo, ifscCode,
+						rs1Name, oStatus, remarkOners, odate, tfAcNo, tfIfscCode, trueFalse, finalRemarkOners,
+						originalNameRS1, remark2, checkerName, paramList);
 
 			}
 
-			surrenderUploadService.insertChequeOneRs(paramList, s);
+			surrenderUploadService.insertSurrenderOneRs(paramList, s);
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='NAME CHEKICNG Sampling Status'");
 
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
-		return "OneRssucess";
+		return "ChqNameChekicngStatusControllerSurrenderSucess";
 	}
 
 }

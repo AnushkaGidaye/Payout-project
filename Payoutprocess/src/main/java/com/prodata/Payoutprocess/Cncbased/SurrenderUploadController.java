@@ -63,25 +63,10 @@ public class SurrenderUploadController {
 
 		}
 
-		else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles)) {
-
-			fileProcessor = context.getBean(AssignementMasterFileSurrender.class);
-
-		} else if ("LPPS File".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(LppsfileSurrender.class);
-
-		} else if ("Client Level data file".equalsIgnoreCase(dropdownfiles.trim())) {
+		else if ("Client Level Changes data".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ClientLevelDataFile.class);
 
-		} else if ("I-Bank file".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(IbankFile.class);
-
-		} else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(PayoutContractLevelPromptSurrender.class);
 		}
 
 		else if ("NAME CHEKICNG Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -94,15 +79,43 @@ public class SurrenderUploadController {
 			fileProcessor = context.getBean(AssignementCallClosureSurrender.class);
 		}
 
-
 		else if ("Repat File".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(RepatUploadSurrender.class);
 		}
 
-		else if ("Assignee ID File".equalsIgnoreCase(dropdownfiles.trim())) {
+		else if ("BO Upload".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(AssigneeIDSurrender.class);
+		}
+
+		else if ("Reserved Pool".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ReservedPoolUpload.class);
+		}
+
+//		else if ("I-Bank file".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			fileProcessor = context.getBean(IbankFile.class);
+//		}
+
+		else if ("Payment_Authorization_SE06".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PRNUploadController.class);
+
+		}
+
+		
+		/////////////// ===============////////////////////////////////////////////
+//		else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			fileProcessor = context.getBean(PayoutContractLevelPromptSurrender.class);
+//		}
+
+		else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AssignementMasterFileSurrender.class);
+
 		}
 
 		else {
@@ -127,28 +140,24 @@ public class SurrenderUploadController {
 
 		}
 
-		else if (response.equals("payoutcontractsucess")) {
+		else if (response.equals("ClientLevelDataFileSucess")) {
 
-			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
-
-		} else if (response.equals("payoutcollectionsucess")) {
-
-			model.addAttribute("validationMessage", "Payout Collection Prompt File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Client Level Data File Sucessfully Uploaded ...!");
 		}
 
-		else if (response.equals("assignmentmastersucess")) {
+		else if (response.equals("ChqNameChekicngStatusControllerSurrenderSucess")) {
 
-			model.addAttribute("validationMessage", "Assignment Master  File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Re.1 File Sucessfully Uploaded ...!");
 		}
 
 		else if (response.equals("payoutcontractsucessCL")) {
 
-			model.addAttribute("validationMessage", "payoutcontractsucessCL File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Call Closed File Sucessfully Uploaded ...!");
 		}
 
-		else if (response.equals("BulkAssignmentCreationsucess")) {
+		else if (response.equals("RepatSucess")) {
 
-			model.addAttribute("validationMessage", "Unclaim Reversal File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
 
 		}
 
@@ -157,6 +166,27 @@ public class SurrenderUploadController {
 			model.addAttribute("validationMessage", "Bulk Call Closure Format File Sucessfully Uploaded ...!");
 
 		}
+
+		else if (response.equals("payoutcontractsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("RepatSucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("PRNSucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		}
+
+		List<String> uploadList = surrenderRepo.fetchFileName();
+		model.addAttribute("uploadList", uploadList);
 
 		int decount, disccount, re1count;
 		decount = surrenderRepo.getDeCount();
