@@ -195,7 +195,7 @@
 												<div class="form-outline">
 													<input type="submit" class="mybutton2"
 														style="background-color: dodgerblue; margin-left: 20px;"
-														formaction="../Cheque/excuteQuery" formmethod="get"
+														formaction="../LoanDE/excuteQuery" formmethod="get"
 														value="Execute Report">
 												</div>
 											</div>

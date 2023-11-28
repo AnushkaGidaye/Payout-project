@@ -70,7 +70,7 @@
 									<tr>
 										<td><b>Policy No</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="policyNo" id="policyno" onDrag="return false"
+											name="policyno" id="policyno" onDrag="return false"
 											onDrop="return false" readonly
 											value="${discrplist.getPolicyno() }" class="readonly"></td>
 									</tr>
@@ -141,15 +141,15 @@
 									<tr>
 										<td><b>Mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="mode" id="" onDrag="return false"
-											onDrop="return false" class="" value=""></td>
+											name="mode" id="" onDrag="return false" value="${discrplist.getNreNroIndication() }"
+											onDrop="return false" class="" ></td>
 									</tr>
 									<tr>
 										<td><b>Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="clientNumber" id="epmRecevDate" onDrag="return false"
 											onDrop="return false" class=""
-											value="${discrplist.getClientNumber() }"></td>
+											value="${discrplist.getCustid() }"></td>
 									</tr>
 									<tr>
 										<td><b>Customer Name</b></td>
@@ -175,9 +175,9 @@
 									<tr>
 										<td><b>Reason</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											style="width: 570px" name="sparcPrn" id="epmRecevDate"
-											readonly onDrag="return false" onDrop="return false"
-											class="readonly" value="${discrplist.getDiscrepancyRemark() }"></td>
+											style="width: 570px" name="discrepancyRemark" id="epmRecevDate"
+											 onDrop="return false"
+											 value="${discrplist.getDiscrepancyRemark() }"></td>
 									</tr>
 
 									<tr>
@@ -185,8 +185,8 @@
 										<td style="padding-left: 10px;">
 											<!-- 										<input type="radio" name="remarks"  --> <!-- 											value="ok">OK<br><input type="radio"  name="remarks" value="Not Ok"> -->
 											<!-- 											Not Ok</td> --> 
-											<label><input type="radio" name="remarks" value="ok"> OK</label>
-											 <label><input type="radio" name="remarks" value="Not ok"> Not OK</label>
+											<label><input type="radio" name="remarksOkNotok" value="ok"> OK</label>
+											 <label><input type="radio" name="remarksOkNotok" value="Not ok"> Not OK</label>
 									</tr>
 									<tr>
 										<td><b>Remarks By</b></td>

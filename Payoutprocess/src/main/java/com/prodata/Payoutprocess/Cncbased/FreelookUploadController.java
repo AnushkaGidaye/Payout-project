@@ -118,6 +118,16 @@ public class FreelookUploadController {
 
 			fileProcessor = context.getBean(CordysCasePRN.class);
 		}
+		else if ("PRN Upload".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PRNreport.class);
+		}
+		
+		else if ("NAME CHEKICNG Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(NameCheckingFreelook.class);
+		}
+		
 
 		else {
 
@@ -181,6 +191,19 @@ public class FreelookUploadController {
 			model.addAttribute("validationMessage", "Cordys Case Status Report PRN File Sucessfully Uploaded ...!");
 
 		}
+		
+		
+		else if (response.equals("NamecheckFreelook")) {
+
+			model.addAttribute("validationMessage", "Name Checking File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("PRNsucess")) {
+
+			model.addAttribute("validationMessage", "PRN File Sucessfully Uploaded ...!");
+
+		}
 
 		else if (response.equals("Sparrcsucess")) {
 
@@ -195,10 +218,138 @@ public class FreelookUploadController {
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
-
+ 
+		
 		List<String> uploadList = freelookRepo.fetchFileName();
 		model.addAttribute("uploadList", uploadList);
 
 		return "Freelook";
 	}
+	
+	
+	@PostMapping("/reuploadFile")
+	public String freelookreupload(@RequestParam("file") MultipartFile file,
+			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
+			throws IOException, IndexOutOfBoundsException {
+
+		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
+			model.addAttribute("notvalidationMessage", "Please Select File...!");
+			return "column";
+		}
+
+		UploadProcessor fileProcessor = null;
+
+		// FileProcessor filePr= null;
+		System.out.println("file  " + dropdownfiles);
+
+		if ("Cordys Case Status Report".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(CordysReportFreelookUpload.class);
+
+		} else if ("Spaarc Assignment Report-Daily".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SpaarcAssignmentReportUpload.class);
+
+		} else if ("Cordys Case Status Report PRN".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(CordysCasePRN.class);
+		}
+		 
+		else {
+
+			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
+
+			return "Freelook";
+
+		}
+
+		String response = fileProcessor.processFile(file, s);
+
+		if (response.equals("cordysreportsucess")) {
+
+			model.addAttribute("validationMessage", "Cordys Report File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("thirdpartysucess")) {
+
+			model.addAttribute("validationMessage", "Third Party Payment File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("medicalsuccess")) {
+
+			model.addAttribute("validationMessage", "Medical Trigger Cases File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("mwpaquery sucess")) {
+
+			model.addAttribute("validationMessage", "MWPA Query File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("payoutcontractsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("payoutcollectionsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Collection Prompt File Sucessfully Uploaded ...!");
+		} else if (response.equals("assignmentmastersucess")) {
+
+			model.addAttribute("validationMessage", "Assignment Master  File Sucessfully Uploaded ...!");
+		} else if (response.equals("NewMedicalsucess")) {
+
+			model.addAttribute("validationMessage", "New Medical Charges  File Sucessfully Uploaded ...!");
+		} else if (response.equals("stalereversalsucess")) {
+
+			model.addAttribute("validationMessage", "Bulk Assignment Creation File Sucessfully Uploaded ...!");
+		} else if (response.equals("BulkAssignmentCreationsucess")) {
+
+			model.addAttribute("validationMessage", "Unclaim Reversal File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("Bulkcallclosureformat")) {
+
+			model.addAttribute("validationMessage", "Bulk Call Closure Format File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("stalereversalsucess")) {
+
+			model.addAttribute("validationMessage", "Stale  Reversal File Sucessfully Uploaded ...!");
+		} else if (response.equals("SCWFConfirmationsucess")) {
+
+			model.addAttribute("validationMessage", "SCWF Confirmation File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("cordysreportPRN")) {
+
+			model.addAttribute("validationMessage", "Cordys Case Status Report PRN File Sucessfully Uploaded ...!");
+
+		}
+		
+		
+		else if (response.equals("NamecheckFreelook")) {
+
+			model.addAttribute("validationMessage", "Name Checking File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("PRNsucess")) {
+
+			model.addAttribute("validationMessage", "PRN File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("Sparrcsucess")) {
+
+			model.addAttribute("validationMessage", "Spaarc Assignment Report File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("mastersucess")) {
+
+			model.addAttribute("validationMessage", "Assignment Master chaecklist  File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("column")) {
+
+			model.addAttribute("notvalidationMessage", "Please Check File and Column");
+
+		}
+ 
+		
+		List<String> uploadList = freelookRepo.fetchReuploadName();
+		model.addAttribute("uploadList", uploadList);
+
+		return "Freelook";
+	}
+	
 }

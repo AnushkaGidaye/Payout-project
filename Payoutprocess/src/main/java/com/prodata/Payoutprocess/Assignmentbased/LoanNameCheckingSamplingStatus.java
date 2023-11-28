@@ -193,6 +193,10 @@ public class LoanNameCheckingSamplingStatus implements UploadProcessor {
 
 			loanupload.insertLoanNameCheckingStatus(paramList, s);
 			
+			jdbctemplate.update("update [payout].[dbo].[tbl_LoanNameCheckingStatus] set uplDate=convert(varchar, getdate(), 23)	where uplDate is null");
+			jdbctemplate.update("update a set a.NameCheckingflag='Y' from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_LoanNameCheckingStatus] b where a.accountNo=b.BANKACCKEY and (Remark_DU='Ok To Process OneRS' or Remark_DU='Ok To Process')");
+			jdbctemplate.update("update [payout].[dbo].[tbl_LoanNameCheckingStatus] set REQNTYPE='5' where REQNTYPE='Direct Credit'");
+			jdbctemplate.update("update [payout].[dbo].[tbl_LoanNameCheckingStatus] set REQNTYPE='B' where REQNTYPE='NEFT'");
 			jdbctemplate.update("update [payout].[dbo].[tbl_LoanFileName] set flag='N' where [LoanFileName]='NAME CHKEICNG Sampling Status'");
 
 

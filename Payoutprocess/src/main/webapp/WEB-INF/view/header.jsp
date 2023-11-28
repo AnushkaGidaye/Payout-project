@@ -639,6 +639,7 @@
 																id="centralChoice">
 																<option>select</option>
 																<option>CNC</option>
+																<option>CNC I Bank</option>
 																<option>Vendor Bifurcation</option>
 																<option>LPPS File</option>
 																<option>Assign By me</option>
@@ -680,8 +681,8 @@
 														<form action="../Upload/uplIBankcncFile" method="post">
 															<button id="IBankcncbtn" name="IBankcncVal" class="upload"
 																value="IBankcncVal">Upload File</button>
-														</form>
-
+														</form> 
+                            
 														<form action="../Upload/upltotElectrFile" method="post">
 															<button id="totelcbtn" name="eleVal" class="upload"
 																value="eleVal">Upload File</button>

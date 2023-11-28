@@ -26,6 +26,8 @@ public interface FreelookRepo {
 	boolean upldholdfile(String file);
 	
 	boolean uplcncfile(String string);
+	
+	boolean uplIBankcncfile(String string);
 
 	int freelookCount(HttpSession s);
 	
@@ -92,6 +94,70 @@ public interface FreelookRepo {
 	int freelookOneRupeeCount(HttpSession s);
 
 	List<FreelookModel> TppCaseClosureExport(String startdate, String enddate);
+ 
+	List<FreelookModel> fetchDiscrepancyDE(String policyNo, HttpSession s, String callId);
+
+	List<FreelookModel> bulkAssCreationSPCfile(String startdate, String enddate);
+
+	List<FreelookModel> fetchWebEftDE(String policyNo, HttpSession s, String callId);
+
+	List<FreelookModel> bulkAssCreationOthersfile(String startdate, String enddate);
+
+	FreelookModel getChequeType(String chequetype);
+
+	String updateweb(FreelookModel freelook);
+
+	int FreelookWebEftResolveCount(HttpSession s);
+
+	List<FreelookModel> FreelookWebEftResolveList(HttpSession s);
+
+	List<FreelookModel> ReOneFile(String startdate, String enddate);
+
+	List<FreelookModel> FC24Export(String startdate, String enddate);
+
+	List<FreelookModel> MISExport(String startdate, String enddate);
+
+	public boolean PRNExport(String file);
+
+	String moveReservePool(FreelookModel freelook);
+
+	String saveDiscrepancy(FreelookModel freelook);
+
+	int freelookReserveCount(HttpSession s);
+
+	List<FreelookModel> FreelookReserveList(HttpSession s);
+
+ 
+	List<FreelookModel> fetchReservePolicy(String policyNo, HttpSession s, String callId);
+
+	int freelookTppResolveCount(HttpSession s);
+
+	List<FreelookModel> freelookTppResolveCaseList(HttpSession s);
+
+ 
+	List<FreelookModel> FC24FLExport(String startdate, String enddate);
+
+	List<String> exportDiscrepancy();
+
+	List<FreelookModel> DiscrepancyExport(String startdate, String enddate);
+
+	String updateSplitDiscrepancy(FreelookModel freelook);
+
+	String updateSplitPayment(FreelookModel freelook);
+
+	List<String> exportOners();
+
+	List<FreelookModel> BulkCallCloseExport(String startdate, String enddate);
+
+	List<FreelookModel> bulkAssClosureTPP(String startdate, String enddate);
+
+	List<FreelookModel> bulkAssCreationTPP(String startdate, String enddate);
+
+	List<FreelookModel> OtherVendorExport(String startdate, String enddate);
+
+	boolean exereupload();
+
+	List<String> fetchReuploadName();
 
 
 

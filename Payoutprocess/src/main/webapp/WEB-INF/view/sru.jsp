@@ -90,15 +90,14 @@
 										<td><b>Client Id </b></td>
 										<td style="padding-left: 10px; margin-top: 5px;"><input
 											type="text" value="${policylist.getClientid() }"
-											name="clientid" id="clientid" class="readonly" readonly></td>
+											name="clientid" id="clientid" ></td>
 									</tr>
 
 									<tr>
 										<td><b>Customer Name </b></td>
 										<td style="padding-left: 10px; margin-top: 5px;"><input
 											type="text" value="${policylist.getCustname() }"
-											name="custname" id="custname" style="width: 308px"
-											class="readonly" readonly></td>
+											name="custname" id="custname" style="width: 308px"></td>
 									</tr>
 
 
@@ -487,6 +486,22 @@
 													<option value="Unclaim" id="unclaim">Unclaim</option>
 													<option value="Stale Reversal" id="staleReversal">Stale
 														Reversal</option>
+													<option value="Assigned to SRU for closure"
+														id="assignedToSruForClosure">Assigned to SRU for
+														closure</option>
+													<option value="Assigned to SRU for requirement"
+														id="assignedToSruForRequirement">Assigned to SRU
+														for requirement</option>
+													<option value="sent to stop payment" id="sentToStopPayment">sent
+														to stop payment</option>
+													<option value="sent to unclaimed reinstatement"
+														id="sentToUnclaimedReinstatement">sent to
+														unclaimed reinstatement</option>
+													<option value="Sent for Re.1 authentication"
+														id="sentForRe1Authentication">Sent for Re.1
+														authentication</option>
+													<option value="Follow up with IPRU" id="followUpWithIpru">Follow
+														up with IPRU</option>
 													<option value="otherRemarks" id="otherRemarks">Others</option>
 												</c:if>
 
@@ -840,11 +855,15 @@
 													style="width: 200px; height: 35px" name="splitRemarks"
 													id="splitRemarks" onchange="onChangeSplitDisc()"><option
 															value="Assigne To SRU">---- Select ----</option>
-														<option value="Stop Payment" id="stopPayment">Stop
-															Payment</option>
+														<option value="Stop Payment" id="stopPayment">Stop Payment</option>
 														<option value="Unclaim" id="unclaim">Unclaim</option>
-														<option value="Stale Reversal" id="staleReversal">Stale
-															Reversal</option>
+														<option value="Stale Reversal" id="staleReversal">Stale	Reversal</option>
+														<option value="Assigned to SRU for closure" id="assignedToSruForClosure">Assigned to SRU for closure</option>
+														<option value="Assigned to SRU for requirement" id="assignedToSruForRequirement">Assigned to SRU for requirement</option>
+														<option value="sent to stop payment" id="sentToStopPayment">sent to stop payment</option>
+														<option value="sent to unclaimed reinstatement" id="sentToUnclaimedReinstatement">sent to unclaimed reinstatement</option>
+														<option value="Sent for Re.1 authentication" id="sentForRe1Authentication">Sent for Re.1 authentication</option>
+														<option value="Follow up with IPRU" id="followUpWithIpru">Follow up with IPRU</option>
 														<option value="splitotherRemarks" id="splitotherRemarks">Others</option>
 
 												</select></td>

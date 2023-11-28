@@ -229,13 +229,13 @@ img#close1 {
 }
 
 div.disctag {
-	height: 120px;
-	overflow: auto;
-	width: 80%;
-	border: 1px solid gray;
-	padding: 0 0 0 1%;
-	margin-top: 10px;
-}
+	  height: 120px;
+    overflow: auto;
+    width: 90%;
+    border: 1px solid gray;
+    padding: 0 0 0 1%;
+    margin-top: 10px;
+ }
 
 .disctag span {
 	display: flex;
@@ -577,11 +577,86 @@ li.dropdown-submenu ul.dropdown-menu li {
 	display: inline-block;
 	font-weight: 400;
 }
-
+ 
 #ICICIBankNRE {
 	background-color: blue;
 }
+ 
+#xyz #popupContact1 img#close {
+	position: absolute;
+	right: -14px;
+	top: -14px;
+	cursor: pointer;
+	height: 35px;
+}
 
+div#popupContact1 {
+	position: absolute;
+	left: 20%;
+	top: 15%;
+	margin-left: -202px;
+	font-family: 'Raleway', sans-serif;
+	height: 100%
+}
+
+#xyz #popupContact1 form {
+	max-width: 1300px;
+	min-width: 1300px;
+	/* min-height:400px; */
+	padding: 10px 50px;
+	border: 2px solid gray;
+	border-radius: 10px;
+	font-family: raleway;
+	background-color: #fff
+}
+
+#xyz #popupContact1 p {
+	margin-top: 30px
+}
+
+#xyz #popupContact1 h2 {
+	background-color: #a4f9f7;
+	padding: 20px 35px;
+	margin: -10px -50px;
+	text-align: center;
+	border-radius: 10px 10px 0 0
+}
+
+#xyz #popupContact1 hr {
+	margin: 20px -50px;
+	border: 0;
+	border-top: 1px solid #90caf9
+}
+
+#xyz #popupContact1 form input[type=text] {
+	padding: 5px;
+	margin-top: 5px;
+	font-size: 15px;
+	font-family: raleway;
+	height: 32px;
+}
+
+.buttonclass {
+	background: #0d6efd78;
+	padding: 1px 30px;
+	color: black;
+	font-weight: bold;
+	margin: 5px 0 0 20px;
+	font-size: 16px;
+	border: 1px thick;
+	border-radius: 5px;
+}
+
+.btn-primary {
+	color: #fff;
+	background-color: #0d6efd;
+	border-color: #0d6efd;
+}
+
+.btns {
+	background-color: #fff;
+}
+ 
 #OtherBank {
 	background-color: blue;
 }

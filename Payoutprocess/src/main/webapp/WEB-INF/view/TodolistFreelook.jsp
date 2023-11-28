@@ -40,7 +40,7 @@
 				<b>:: Reassign Task ::</b>
 			</div>
 			<br>
-			<form action="#" method="post">
+				<form action="#" method="post">
 				<div class="row task">
 					<div class="col-sm-4 col-md-4">
 						<div align="center">

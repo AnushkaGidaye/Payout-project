@@ -10,8 +10,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script src="https://kit.fontawesome.com/64d58efce2.js"></script>
 <link rel="stylesheet" href="../css/login.css">
+<spring:url value="../js/jquery.min.js" var="jqueryminjs" />
+<script src="${ jqueryminjs }"></script>
+<spring:url value="../js/jquery-confirm.min.js" var="jqueryconfminjs" />
+<script src="${ jqueryconfminjs }"></script>
+<spring:url value="../js/jquery-ui.min.js" var="jqueryuiminjs" />
+<script src="${ jqueryuiminjs }"></script>
 <spring:url value="../js/login.js" var="loginjs" />
 <script src="${ loginjs }"></script>
+
+<spring:url value="../js/passEncr.js" var="passEncrjs" />
+<script src="${ passEncrjs }"></script>
+
 <title>Login Page</title>
 </head>
 <body>
@@ -30,7 +40,7 @@
 							onblur="expireid()" />
 					</div>
 					<div class="input-field">
-						<i class="fas fa-lock"></i> <input type="password" name="password"
+						<i class="fas fa-lock"></i> <input type="password" name="password" id="password"
 							autocomplete="off" placeholder="Password" />
 					</div>
 					<input type="submit" value="Login" class="btn solid" id="login" />

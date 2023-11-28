@@ -86,6 +86,10 @@ public class LoanUplPayoutController {
 
 			fileProcessor = context.getBean(LoanAmount.class);
 			
+		}else if ("PRN Upload".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PrnUpload.class);
+			
 		}
 
 
@@ -115,11 +119,17 @@ public class LoanUplPayoutController {
 
 			model.addAttribute("validationMessage", "Loan Amount File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("column")) {
+		}else if (response.equals("prnUpload")) {
+
+			model.addAttribute("validationMessage", "Prn Upload File Sucessfully Uploaded ...!");
+
+		}  else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 		}
+		
+		
 		
 		List<String> uploadList = loanrepo.LoanfetchFileName();
 		model.addAttribute("uploadList", uploadList);
