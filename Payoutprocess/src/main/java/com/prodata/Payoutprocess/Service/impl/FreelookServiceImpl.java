@@ -62,7 +62,16 @@ public class FreelookServiceImpl  implements FreelookService {
 	public List<FreelookModel> fetchfreelookPolicy(String policyNo, HttpSession s, String callId) {
 		return freelookRepo.fetchfreelookPolicy(policyNo, s, callId);
 	}
-
+	@Override
+	public List<FreelookModel> fetchDiscrepancyDE(String policyNo, HttpSession s, String callId) {
+		return freelookRepo.fetchDiscrepancyDE(policyNo, s, callId);
+	}
+	
+	@Override
+	public List<FreelookModel> fetchWebEftDE(String policyNo, HttpSession s, String callId) {
+		return freelookRepo.fetchWebEftDE(policyNo, s, callId);
+	}
+	
 	@Override
 	public List<FreelookModel> freelookCaseList(HttpSession s) {
 		return freelookRepo.freelookCaseList(s);
@@ -96,13 +105,7 @@ public class FreelookServiceImpl  implements FreelookService {
 		return freelookRepo.freelookPayoutContractList(s);
 
 	}
-
-	
-
-
-	
-
-	
+ 	
 	@Override
 	public List<String> fetchdiscripancytag() {
 		return freelookRepo.fetchdiscripancytag();		
@@ -139,6 +142,51 @@ public class FreelookServiceImpl  implements FreelookService {
 	public int freelookAssignmentResolved(HttpSession s) {
 		return freelookRepo.freelookAssignmentResolved(s);	
 	}
+
+	@Override
+	public FreelookModel getChequeType(String chequetype) {
+		return freelookRepo.getChequeType(chequetype);
+	}
+
+	@Override
+	public int FreelookWebEftResolveCount(HttpSession s) {
+		return freelookRepo.FreelookWebEftResolveCount(s);	
+	}
+
+	@Override
+	public List<FreelookModel> FreelookWebEftResolveList(HttpSession s) {
+		return freelookRepo.FreelookWebEftResolveList(s);
+	}
+
+	 
+	@Override
+	public int freelookReserveCount(HttpSession s) {
+		return freelookRepo.freelookReserveCount(s);	
+	}
+
+	@Override
+	public List<FreelookModel> FreelookReserveList(HttpSession s) {
+		return freelookRepo.FreelookReserveList(s);
+	}
+
+	@Override
+	public List<FreelookModel> fetchReservePolicy(String policyNo, HttpSession s, String callId) {
+		return freelookRepo.fetchReservePolicy(policyNo, s, callId);
+	}
+
+	@Override
+	public int freelookTppResolveCount(HttpSession s) {
+		return freelookRepo.freelookTppResolveCount(s);
+	}
+
+	@Override
+	public List<FreelookModel> freelookTppResolveCaseList(HttpSession s) {
+		return freelookRepo.freelookTppResolveCaseList(s);
+	}
+
+	 
+
+	
  
 	
 	

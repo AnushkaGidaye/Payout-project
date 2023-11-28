@@ -4,14 +4,32 @@
 
 $(document).ready(function() {
 
-	 $('#selectchoice').change(function () {
+
+$("#xyz").hide();
+
+					$("#splitPyament").click(function() {
+						$("#xyz").show();
+					});
+					$("#close1").click(function() {
+						$("#xyz").hide();
+					});
+					
+	 $('#selectchoicexyz').change(function () {
+        if ($(this).val() == "yes") {
+            $('#reasonsdisxyz').fadeIn('slow');
+        } else if ($(this).val() == "no") {
+            $('#reasonsdisxyz').fadeOut('slow');
+        }
+    });
+    
+     $('#selectchoice').change(function () {
         if ($(this).val() == "yes") {
             $('#reasonsdis').fadeIn('slow');
         } else if ($(this).val() == "no") {
             $('#reasonsdis').fadeOut('slow');
         }
     });
-     $('#selectchoice').change(function () {
+     $('#selectchoicexyz').change(function () {
         if ($(this).val() == "yes") {
             $('#remarks').val('Discrepancy');
         } else if ($(this).val() == "no") {
@@ -41,10 +59,17 @@ $(document).ready(function() {
 		$("#paymentMode").val("Direct Credit");
 		$("#nrenroind").val("NRO");
 		$("#branchname").val("ICICI main");
+		
+		
+		
 
 
 
 	});
+
+
+
+
 
 	$("#vAccountNumber").on('input', function() {
 
@@ -85,6 +110,31 @@ $(document).ready(function() {
 				},
 				error: function(e) {
 					$("#mergeifsc").val(''),
+						$("#mnmCode").val('')
+
+					e
+				}
+
+			});
+		});
+		
+		
+		$("#chequeType").blur(
+		function() {
+			var chequetype = $("#chequeType").val();
+			var Str = { "chequetype": chequetype };   //name madhli value 
+			$.ajax({
+				type: "GET",
+				dataType: 'json',
+				url: "/Payoutprocess/freelook/getchequeDetails",
+				data: Str,
+				cache: false,
+				success: function(data) {
+					$("#gateway").val(data.gateway),
+						$("#mnmCode").val(data.nmcode)
+ 				},
+				error: function(e) {
+					$("#gateway").val(''),
 						$("#mnmCode").val('')
 
 					e
@@ -417,18 +467,11 @@ $(document).ready(function() {
 		$("#mnmCode").val('');
 		$("#paymentMode").val('');
 		$("#nrenroind").val('');
-		//        $("#branchname").val('');
-		//        $("#assigneeId").val('');
-		//        $("assigneeName").val('');
-		//        $("clientId").val('');
 		$("#mergeifsc").val('');
-		//        $("bankName").val('');
 		$("#mnmCode").val('');
-		//        $("branchname").val('');
-
-
-
-	});
+		});
+		
+	
 });
 
 
@@ -442,14 +485,54 @@ $(document).ready(function() {
 		$("#mnmCode").val("000229000");
 		$("#paymentMode").val("Direct Credit-NRE");
 		$("#nrenroind").val("NRE");
-
+	});
+	
+		$("#refreshxyz").click(function() {
+		$("#mAccountxyz").val('');
+		$("#vAccountNumberxyz").val('');
+		$("#mifscCodexyz").val('');
+		$("#bankNamexyz").val('');
+		$("#mnmCodexyz").val('');
+		$("#paymentModexyz").val('');
+		$("#nrenroindxyz").val('');
+		$("#mergeifscxyz").val('');
+		$("#mnmCodexyz").val('');
+		});
+		
+	$("#ICICIBankxyz").click(function() {
+		$("#mAccountxyz").attr("maxlength", 12);
+		$("#vAccountNumberxyz").attr("maxlength", 12);
+		$("#mifscCodexyz").val("ICIC0000001");
+		$("#bankNamexyz").val("ICICI Bank");
+		$("#mnmCodexyz").val("000229000");
+		$("#paymentModexyz").val("Direct Credit");
+		$("#nrenroindxyz").val("NRO");
+		$("#branchnamexyz").val("ICICI main");
 
 
 	});
-});
+
+	$("#ICICIBankNRExyz").click(function() {
+		$("#mAccountxyz").attr("maxlength", 12);
+		$("#vAccountNumberxyz").attr("maxlength", 12);
+		$("#mifscCodexyz").val("ICIC0000001");
+		$("#bankNamexyz").val("ICICI Bank");
+		$("#mnmCodexyz").val("000229000");
+		$("#paymentModexyz").val("Direct Credit-NRE");
+		$("#nrenroindxyz").val("NRE");
+	});
+	
+	});
+	
 
 
 $(document).ready(function() {
+	$("#OtherBankxyz").click(function() {
+		$("#nrenroindxyz").val("NRO");
+		$("#paymentModexyz").val("NEFT");
+
+
+	});
 	$("#OtherBank").click(function() {
 		$("#nrenroind").val("NRO");
 		$("#paymentMode").val("NEFT");
@@ -463,6 +546,11 @@ $(document).ready(function() {
 	$("#OtherBankNRE").click(function() {
 		$("#nrenroind").val("NRE");
 		$("#paymentMode").val("NEFT-NRE");
+
+	});
+	$("#OtherBankNRExyz").click(function() {
+		$("#nrenroindxyz").val("NRE");
+		$("#paymentModexyz").val("NEFT-NRE");
 
 	});
 });

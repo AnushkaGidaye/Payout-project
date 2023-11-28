@@ -41,7 +41,9 @@
 					<div class="collapse navbar-collapse" id="navbar-content">
 						<form class="d-flex ms-auto">
 							<div class="input-group">
-								<a class="nav-link scroll" href="../user/main"><button
+								<a class="nav-link scroll" href="../freelook/freelookpage"><button
+										type="button" class="btn btn-outline-warning">
+										Back</button> </a> <a class="nav-link scroll" href="../user/main"><button
 										type="button" class="btn btn-outline-primary">&#127969;
 										Home</button> </a> <a class="nav-link scroll"
 									href="/Payoutprocess/user/Logout"><button type="button"

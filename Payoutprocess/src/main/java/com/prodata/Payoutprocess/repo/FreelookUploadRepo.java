@@ -38,5 +38,9 @@ public interface FreelookUploadRepo {
 
 	public String insertcordysreportprn(String query, List<MapSqlParameterSource> params);
 
+	public String insertPRNFile(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertFreelookOneRs(String sql, List<MapSqlParameterSource> paramList);
+
 
 }
