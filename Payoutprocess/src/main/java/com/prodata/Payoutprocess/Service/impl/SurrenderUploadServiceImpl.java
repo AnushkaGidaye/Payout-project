@@ -47,12 +47,11 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		String sql = "insert into [payout].[dbo].[Cordys_Case_Status_Report_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[BANK_NAME],[BANK_ACCOUNT_NO],[MICR_CODE],[IFSC_CODE],[SACS_CODE],[SACS_TYPE],[PAYOUT_TYPE],[PAYOUT_AMOUNT],[RECVDDATE],[PROCESSED_DATE],[CLIENT_ID],[CUSTOMER_NAME],[PAY_TYPE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[ASSIGNEE_NAME],[ASSIGNEE_NO],[INSTRUCTIONS],[MEDICAL],[STAMP_DUTY],[upl_date],[upl_name]) values (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:bankName,:bankAccountNo,:micrCode,:ifscCode,:sacsCode,:sacsType,:payoutType,:payoutAmount,:receivedDate,:processedDate,:clientId,:customerName,:payType,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,:assigneeName,:assigneeNo,:instructions,:medical,:stampDuty,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-
-		jdbctemplate
-				.update("update Cordys_Case_Status_Report_Surrender set de_flag ='Y' where BANK_ACCOUNT_NO is null");
+//		jdbctemplate
+//				.update("update Cordys_Case_Status_Report_Surrender set de_flag ='Y' where BANK_ACCOUNT_NO is null");
 //		jdbctemplate.update("");
 //		jdbctemplate.update("");
 
@@ -115,14 +114,13 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		String sql = "insert into [payout].[dbo].[Cordys_Case_Status_Report_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[BANK_NAME],[BANK_ACCOUNT_NO],[MICR_CODE],[IFSC_CODE],[SACS_CODE],[SACS_TYPE],[PAYOUT_TYPE],[PAYOUT_AMOUNT],[RECVDDATE],[PROCESSED_DATE],[CLIENT_ID],[CUSTOMER_NAME],[PAY_TYPE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[ASSIGNEE_NAME],[ASSIGNEE_NO],[INSTRUCTIONS],[MEDICAL],[STAMP_DUTY],[upl_date],[upl_name]) values (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:bankName,:bankAccountNo,:micrCode,:ifscCode,:sacsCode,:sacsType,:payoutType,:payoutAmount,:receivedDate,:processedDate,:clientId,:customerName,:payType,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,:assigneeName,:assigneeNo,:instructions,:medical,:stampDuty,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 //		jdbctemplate
 //				.update("update Cordys_Case_Status_Report_Surrender set de_flag ='Y' where BANK_ACCOUNT_NO is null");
 		jdbctemplate.update("\r\n"
-				+ "update a set a.[callid]=b.[CALL_ID],a.[recvddatedateformat]=b.[RECVDDATE], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE], \r\n"
+				+ "update a set a.[callid]=b.[CALL_ID], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE], \r\n"
 				+ "a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER], \r\n"
 				+ "a.[SPAARCSTATUS]=b.[SPAARC_STATUS],	a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[BankName]=b.[BANK_NAME], a.[BANK_ACCOUNT_NO]=b.[BANK_ACCOUNT_NO], \r\n"
 				+ "a.[MICRCode]=b.[MICR_CODE], a.[IFSC_CODE]=b.[IFSC_CODE], a.[SACSCode]=b.[SACS_CODE], a.[SacsType]=b.[SACS_TYPE], \r\n"
@@ -154,6 +152,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update  [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where (SPAARCREMARKS is not null and  SPAARCREMARKS !='') and Mapp_Flag='CordysY'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
 
 //		jdbctemplate.update("");
 
@@ -218,7 +222,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "insert into [payout].[dbo].[Third_Party_Payment_Data_freelook] ([Application_Number],[Contract_number],[Third_party_name],[Genders],[Birthdate],[Nation],[Addrs01],[Addrs02],[Addrs03],[Pin_code],[City_Name],[State],[Rescountry],[Pep],[Recipt_number],[Pancard],[Ckycnumber],[Datime],[upl_date],[upl_name]) values (:applicationNumber,:contractNumber,:thirdPartyName,:genders,:birthdate,:nation,:addressLine1,:addressLine2,"
 				+ ":addressLine3,:pinCode,:cityName,:state,:resCountry,:pep,:receiptNumber,:panCard,:ckycNumber,:dateTime,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertthirdpartypayment(sql, paramList);
@@ -289,7 +293,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ " (:callID,:custType,:recvdDate,:recvdTime,:dateAssign,:timeAssign,:assignedBy,:callCategory,:masterCallType,"
 				+ ":callType,:subType,:owner,:commitTAT,:escDate,:tracker,:callSourceRef,:state,:aging,:agingHHMM,:hni,:prodCode,:nri,:applicationNo,:policyNo,:channelDescription9,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertsparrcAssignment(sql, paramList);
@@ -342,7 +346,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
 		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],ProductCode,StatCod,[upl_date],[upl_name]) values (:contractNo,:assigneeId,:assigneeName,:clientNumber,:policyStatus,:suspenseAmount,:custFullName,:custIndicator,:dateOfDeath,:productCode,:statCode,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertpayoutcontract(sql, paramList);
@@ -377,7 +381,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[Payout_Collection_Prompt_freelook]");
 		String sql = "insert into [payout].[dbo].[Payout_Collection_Prompt_freelook] ([Contract_Number],[Receipt_Number],[Cust_Full_Name],[Pay_Type],[Receipt_Date],[Orig_Amount],[Cheque_Number],[Cheque_Date],[Cheque_Type],[Bank_Code],[Money_Realization_Date],[Reverse_Rept],[upl_date],[upl_name]) values  (:contractNumber,:receiptNumber,:custFullName,:payType,:receiptDate,:origAmount,:chequeNumber,:chequeDate,:chequeType,:bankCode,:moneyRealizationDate,:reverseRept,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertpayoutcollection(sql, paramList);
@@ -440,7 +444,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[Bulk_Assignment_Closure_format_freelook]");
 		String sql = "insert into [payout].[dbo].[Bulk_Assignment_Closure_format_freelook] ([CallID],[AssigneeGroup],[SubGroup],[Assignee],[NotesByAssignee],[DocumentReceived],[upl_date],[upl_name]) values (:callID,:assigneeGroup,:subGroup,:assignee,:notesByAssignee,:documentReceived,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertassignmentmaster(sql, paramList);
@@ -471,7 +475,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "insert into [payout].[dbo].[Bulk_Assignment_Creation_format_freelook] ([CallID],[AssigneeGroup],[SubGroup],[Assignee],[NotesByAssignor],[Decision],[upl_date],[upl_name]) values "
 				+ "(:callID,:assigneeGroup,:subGroup,:assignee,:notesByAssignor,:decision,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertassignmentcreation(sql, paramList);
@@ -502,7 +506,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "insert into [payout].[dbo].[New_Medical_Charges_updatedV2_freelook] ([Medical_Descrepancies_Code_in_LA],[Medical_Code_Description],[UHC_Alinea],[HA],[HI],[Gowelnext],[CML],[Visit_Health],[Dummy_Code],[upl_date],[upl_name]) values"
 				+ " (:medicalDescrepanciescode,:MedicalCodeDescription,:UHC,:HA,:HI,:Gowelnext,:CML,:visitHealth,:dummyCode,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertassignmentcreation(sql, paramList);
@@ -537,7 +541,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "insert into [payout].[dbo].[Bulk_Call_Closure_format_freelook] ([CallID],[CloseDesc],[Closuretype],[DefectReason],[upl_date],[upl_name]) values "
 				+ "(:callID,:closeDesc,:closureType,:defectReason,(SELECT CAST( GETDATE() AS Date )),('" + username
 				+ "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertassignmentcreation(sql, paramList);
@@ -564,7 +568,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[Sum_Assured_freelook]");
 		String sql = "insert into [payout].[dbo].[Sum_Assured_freelook] ([ContractNumber],[TotalSumInsured],[upl_date],[upl_name]) values "
 				+ "(:contractNumber,:totalSumInsured,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertSumAssured(sql, paramList);
@@ -686,7 +690,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "insert into [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
 				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 //		jdbctemplate
@@ -736,14 +740,14 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "insert into [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
 				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 //		jdbctemplate
 //				.update("update Cordys_Status_Allocation_PRN_Surrender set ctm_flag='Y' where status like '%Failed%'");
 
 		jdbctemplate.update("\r\n"
-				+ " update a set a.[callid]=b.[CALL_ID],a.[recvddatedateformat]=b.[RECVDDATE], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE], \r\n"
+				+ " update a set a.[callid]=b.[CALL_ID], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE], \r\n"
 				+ " a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER],  \r\n"
 				+ " a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], \r\n"
 				+ " a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS],  \r\n"
@@ -773,6 +777,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Allocation pending', Mapp_Flag='Pending' where CordysStatus in ('ASSIGN TO ENTRY1','ASSIGN TO ENTRY2','ASSIGN TO MANAGER') and Mapp_Flag='Cordys_PRN_Y'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
 
 		return surrenderUploadRepo.insertcordysreportprn(sql, paramList);
 	}
@@ -836,7 +843,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level BO]");
 		String sql = "insert into [payout].[dbo].[payout contract level BO] ([contractno],[assigneeid],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath],ProductCode,StatCod,[upl_date],[upl_name]) values (:contractNo,:assigneeId,:assigneeName,:clientNumber,:policyStatus,:suspenseAmount,:custFullName,:custIndicator,:dateOfDeath,:productCode,:statCode,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insertpayoutcontract(sql, paramList);
@@ -862,9 +869,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "INSERT INTO [payout].[dbo].[tbl_SurrenderOneRsInput] ([PAYDATE], [AUTHDATE], [CLNTNUM], [REQNNO], [CHEQNO], [PAYAMT], [REQNTYPE], [CHDRNUM], [TTMPRCNO], [SALUTL], [LGIVNAME], [LSURNAME], [CLTADDR01], [CLTADDR02], [CLTADDR03], [CLTADDR04], [CLTADDR05], [LANDMARK], [CLTPCODE], [RMBLPHONE], [STDHOME01], [STDHOME02], [HOMEPH01], [HOMEPH02], [DESCRIPTION], [CNTTYPE], [CTYPEDES], [AGNTNUM], [AGGIVNAME], [AGSURNAME], [AGNTAD01], [AGNTAD02], [AGNTAD03], [AGNTAD04], [AGNTAD05], [LNDMARK], [PCODE], [GROSSPREM], [PMISCCHG], [SDUTY], [ASGNIND], [CPDATE], [SINSTAMT], [PTDATE], [SPLINDIC], [MBNKREF], [RSTAFLAG], [RINTERNET], [EMAILOFF], [AGSTDHOM01], [AGSTDHOM02], [AGHOMEPH01], [AGHOMEPH02], [AGEMAILOFF], [PYMTSURC], [ADSC01], [ADSC02], [ADSC03], [ADSC04], [ADSC05], [ADSC06], [ADSC07], [ADSC08], [ADSC09], [ADSC10], [FOR_ATT_OF], [NETAMT], [BANKACCKEY], [IFSC], [BANKKEY], [BANKDESC], [BRANCHDESC], [BANKACCDSC], [REMITTYPE], [RECDATE], [AUTHCODE], [COLLAMT], [STATCODE], [COWNNUM], [ASGNNUM], [BNYCLT], [PRMDETAILS], [MLRESIND], [CHDRSTCD_E], [NOTELINE01], [NOTELINE02], [NOTELINE03], [NOTELINE04], [NOTELINE05], [ZISOLNAME], [DESCR], [TDSTOT], [GROSS], [Discrepancy_Reason], [Sampler_Name], [Discrepancy_Reason1], [File_Name], [Vendor_Name], [A_c_No], [Mail_Lot], [ipru_Remark], [StatusChq], [OutputChq], [ShiftChq], [TimeChq], [auditChq], [Audit_Reason], [Final_Remark], [Cross_Ref_Policy_No], [Remark], [Reason], [Customer_Name], [Spool_Name], [AccountNo], [IFSC_Code], [RS1_Name], [oStatus], [RemarkOners], [odate], [T_F_acno], [T_F_ifsccode], [True_False], [FinalRemarkOners], [OriginalNameRS1], [Remark2], [Checker_Name], [upl_date], [upl_name])\r\n"
 				+ "VALUES (:payDate, :authDate, :clntnum, :reqnno, :cheqno, :payAmt, :reqnType, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone, :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypeDes, :agntnum, :aggivname, :agsurname, :agntad01, :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossPrem, :pmiscchg, :sduty, :asgnind, :cpdate, :sinstamt, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01, :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :statCode, :cownNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrstcd_e, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zisolName, :descr, :tdstot, :gross, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :acNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :ifscCode, :rs1Name, :oStatus, :remarkOners, :odate, :tfAcNo, :tfIfscCode, :trueFalse, :finalRemarkOners, :originalNameRS1,:remark2, :checkerName, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update(
 				"update a set a.OneRsRemarkFinal=b.Remark2, a.Mapp_Flag='OneRs_Done' from tbl_surrender a, tbl_SurrenderOneRsInput b where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY");
@@ -876,7 +882,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update tbl_surrender set Mapp_Flag='Payment_Y' , Current_Status='Payment Creation pending' where OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Name Mismatch' , Current_Status='Name Mismatch' where OneRsRemarkFinal not in ('OK TO PROCESS')");
+				"update tbl_surrender set Remark='Name Mismatch' , Current_Status='Name Mismatch' where OneRsRemarkFinal not in ('OK TO PROCESS', 'Ok To Process OneRS')");
 
 		return surrenderUploadRepo.insertSurrenderOneRs(sql, paramList);
 
@@ -1041,9 +1047,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("Truncate table assignment_CallClosed");
+		jdbctemplate.update("Truncate table [assignment_CallClosed_Surrender]");
 
-		String sql = "INSERT INTO assignment_CallClosed ( callid, calltype, tracker, callstatus, closedby,  closeddate, recvdby,"
+		String sql = "INSERT INTO [assignment_CallClosed_Surrender] ( callid, calltype, tracker, callstatus, closedby,  closeddate, recvdby,"
 				+ " subtype, committat, originaltat,  closereason, location1, owner, defect_reason,  callcategory, custid, "
 				+ "custtype, applicationno, policyno, hni, status, prucustid, agenttype, clienttype, docpin, callsourceref,"
 				+ " closuretype, areacode, tatdate, strfield2, closedtime, allotedid, recvdtime, reopenedby, reopeneddatetime, "
@@ -1054,12 +1060,11 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ ":clienttype, :docpin, :callsourceref, :closuretype, :areacode, :tatdate, :strfield2,:closedtime, "
 				+ ":allotedid, :recvdtime, :reopenedby, :reopeneddatetime, :reopenedclosedby, :reopenedcloseddatetime, "
 				+ ":sentdt,:recddt)";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='CALL CLOSE', a.Current_Status='CLosed', owner='Closed' from tbl_surrender a, assignment_CallClosed b where a.callid=b.callid ");
+				"update a set a.Mapp_Flag='CALL CLOSE', a.Current_Status='Call Closed', a.owner='Closed', a.Remark='Call Closed' from tbl_surrender a, [assignment_CallClosed_Surrender] b where a.callid=b.callid");
 
 //		String sql = "INSERT INTO assignment_CallClosed (callid, calltype, tracker, callstatus, closedby, closeddate, recvdby, subtype, "
 //				+ "committat, originaltat, closereason, location1, owner, defectreason, callcategory, custid, custtype, applicationno, "
@@ -1143,9 +1148,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		String sql = "insert into [payout].[dbo].[SurrenderRepatStatus]([PolicyNo],[Remark],[Reason],[upl_date],[upl_name]) values (:policyNo,:remark,:reason,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
-		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update("");
 
@@ -1184,7 +1188,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String sql = "insert into [payout].[dbo].[payout contract level BO_Surrender](contractno,assigneeid,assigneename,clientnumber,policystatus,suspenseamount,custfullname,custindicator,dateofdeath,upl_date,upl_name) values "
 				+ "(:contractno,:assigneId,:assigneName,:clientNumber,:policyStatus,:suspensAmt,:custFullName,:custIndicator,:dateOfDeath,'"
 				+ today + "',('" + username + "'))";
-		
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		return surrenderUploadRepo.insert_payoutContractLevel(sql, paramList);
@@ -1326,9 +1330,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[PRN_Upload_Surrender]");
 
 		String sql = "insert into PRN_Upload_Surrender (PRNnumber, Policy_no, Amount ) values (:prnNumber, :policyNo,:amount)";
-		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update(
 				"update PRN_Upload_Surrender  set [uplDate] = CONVERT(nvarchar(10),GETDATE(),120) where [upldate] is null");
@@ -1336,7 +1339,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update("update  PRN_Upload_Surrender set upld_User = ? where upld_User is null", username);
 
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Creation Done', a.PRN_NUMBER=b.PRNnumber from tbl_surrender a, PRN_Upload_Surrender b where a.policyno=b.Policy_no");
+				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.PRN_NUMBER=b.PRNnumber, PRN_uplDate = CONVERT(varchar, GETDATE(), 127) from tbl_surrender a, PRN_Upload_Surrender b where a.policyno=b.Policy_no");
 
 		return surrenderUploadRepo.insertPRNUpload(sql, paramList);
 	}
@@ -1360,6 +1363,164 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		}
 		return true;
 
+	}
+
+	@Override
+	public void insertassigntofinops(String callid, String custtype, String recvddate, String recvdtime, String recvdby,
+			String dateassign, String timeassign, String groupname, String assignee, String subgroup, String assignedby,
+			String callcategory, String mastercalltype, String calltype, String subtype, String owner, Double committat,
+			String escdate, String tracker, String callsourceref, String state, Double aging, String aginghhmm,
+			String hni, String prodcode, String nri, String applicationno, String policyno, String notesbyassignor,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callid", callid);
+		param.addValue("custtype", custtype);
+		param.addValue("recvddate", recvddate);
+		param.addValue("recvdtime", recvdtime);
+		param.addValue("recvdby", recvdby);
+		param.addValue("dateassign", dateassign);
+		param.addValue("timeassign", timeassign);
+		param.addValue("groupname", groupname);
+		param.addValue("assignee", assignee);
+		param.addValue("subgroup", subgroup);
+		param.addValue("assignedby", assignedby);
+		param.addValue("callcategory", callcategory);
+		param.addValue("mastercalltype", mastercalltype);
+		param.addValue("calltype", calltype);
+		param.addValue("subtype", subtype);
+		param.addValue("owner", owner);
+		param.addValue("committat", committat);
+		param.addValue("escdate", escdate);
+		param.addValue("tracker", tracker);
+		param.addValue("callsourceref", callsourceref);
+		param.addValue("state", state);
+		param.addValue("aging", aging);
+		param.addValue("aginghhmm", aginghhmm);
+		param.addValue("hni", hni);
+		param.addValue("prodcode", prodcode);
+		param.addValue("nri", nri);
+		param.addValue("applicationno", applicationno);
+		param.addValue("policyno", policyno);
+		param.addValue("notesbyassignor", notesbyassignor);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertassigntofinops(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[assignebyfinops_surrender]");
+		String sql = "insert into [payout].[dbo].[assignebyfinops_surrender] ([callid],[custtype],[recvddate],[recvdtime],[recvdby],[dateassign],[timeassign],[groupname],[assignee],[subgroup],[assignedby],[callcategory],[mastercalltype],[calltype],[subtype],[owner],[committat],[escdate],[tracker],[callsourceref],[state],[aging],[aging_hhmm],[hni],[prodcode],[nri],[applicationno],[policyno],[notes by assignor],[upl_date],[upl_name]) values(:callid,:custtype,:recvddate,:recvdtime,:recvdby,:dateassign,:timeassign,:groupname,:assignee,:subgroup,:assignedby,:callcategory,:mastercalltype,:calltype,:subtype,:owner,:committat,:escdate,:tracker,:callsourceref,:state,:aging,:aginghhmm,:hni,:prodcode,:nri,:applicationno,:policyno,:notesbyassignor,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a.AssignToFinopsUpload = b.subtype, a.Mapp_Flag='DiscrepancyY', a.Current_Status='Discrepancy Pool', a.assignMentDate =b.dateassign, a.assignmetRemark=b.[notes by assignor] from  tbl_surrender a, [assignebyfinops_surrender] b where a.policyno = b.policyno and a.callid=b.callid and Mapp_Flag is not null");
+
+		return surrenderUploadRepo.insertassigntome(sql, paramList);
+	}
+
+	@Override
+	public void insertassigntome(String callid, String custtype, String recvddate, String recvdtime, String dateassign,
+			String timeassign, String assignedby, String callcategory, String mastercalltype, String calltype,
+			String subtype, String owner, Double committat, String escdate, String tracker, String callsourceref,
+			String state, Double aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
+			String policyno, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callid", callid);
+		param.addValue("custtype", custtype);
+		param.addValue("recvddate", recvddate);
+		param.addValue("recvdtime", recvdtime);
+		param.addValue("dateassign", dateassign);
+		param.addValue("timeassign", timeassign);
+		param.addValue("assignedby", assignedby);
+		param.addValue("callcategory", callcategory);
+		param.addValue("mastercalltype", mastercalltype);
+		param.addValue("calltype", calltype);
+		param.addValue("subtype", subtype);
+		param.addValue("owner", owner);
+		param.addValue("committat", committat);
+		param.addValue("escdate", escdate);
+		param.addValue("tracker", tracker);
+		param.addValue("callsourceref", callsourceref);
+		param.addValue("state", state);
+		param.addValue("aging", aging);
+		param.addValue("aginghhmm", aginghhmm);
+		param.addValue("hni", hni);
+		param.addValue("prodcode", prodcode);
+		param.addValue("nri", nri);
+		param.addValue("applicationno", applicationno);
+		param.addValue("policyno", policyno);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[assignebyme_Surrender]");
+		String sql = "insert into [payout].[dbo].[assignebyme_Surrender] ([callid],[custtype],[recvddate],[recvdtime],[dateassign],[timeassign],[assignedby],[callcategory],[mastercalltype],[calltype],[subtype],[owner],[committat],[escdate],[tracker],[callsourceref],[state],[aging],[aging_hhmm],[hni],[prodcode],[nri],[applicationno],[policyno],[upl_date],[upl_name]) values(:callid,:custtype,:recvddate,:recvdtime,:dateassign,:timeassign,:assignedby,:callcategory,:mastercalltype,:calltype,:subtype,:owner,:committat,:escdate,:tracker,:callsourceref,:state,:aging,:aginghhmm,:hni,:prodcode,:nri,:applicationno,:policyno,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a.AssignToMeUpload=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved'  from  tbl_surrender a, [assignebyme_Surrender] b where a.policyno = b.policyno and a.callid=b.callid and Current_Status in ('Discrepancy Pool', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC')");
+
+		return surrenderUploadRepo.insertassigntome(sql, paramList);
+	}
+
+	@Override
+	public void lppsfileuplaodSU(String rldgcoy, String sacscode, String rldgpfx, String rldgacct, String origcurr,
+			String sacstyp, Double sacscurbal, String userprofile, String jobname, String datime, String statcode,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("rldgcoy", rldgcoy);
+		param.addValue("sacscode", sacscode);
+		param.addValue("rldgpfx", rldgpfx);
+		param.addValue("rldgacct", rldgacct);
+		param.addValue("origcurr", origcurr);
+		param.addValue("sacstyp", sacstyp);
+		param.addValue("sacscurbal", sacscurbal);
+		param.addValue("userprofile", userprofile);
+		param.addValue("jobname", jobname);
+		param.addValue("datime", datime);
+//		param.addValue("tat", tat);
+		param.addValue("statcode", statcode);
+//		param.addValue("productcode", productcode);
+//		param.addValue("spaarccallid", spaarccallid);
+//		param.addValue("spaarccallstatus", spaarccallstatus);
+//		param.addValue("standardremark", standardremark);
+		paramList.add(param);
+	}
+
+	@Override
+	public String lppsfileuplaodSU(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[lpps_queryfile_SU]");
+		
+		String sql = "insert into [payout].[dbo].[lpps_queryfile_SU] ([rldgcoy],[sacscode],[rldgpfx],[rldgacct],[origcurr],[sacstyp],[sacscurbal],[user_profile],[job_name],[datime],[statcode],[upl_date],[upl_name]) values(:rldgcoy,:sacscode,:rldgpfx,:rldgacct,:origcurr,:sacstyp,:sacscurbal,:userprofile,:jobname,:datime,:statcode,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU b where a.policyno = b.rldgacct and a.lpps_amount is not null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
+
+		return surrenderUploadRepo.insertlppsfile(sql, paramList);
 	}
 
 }

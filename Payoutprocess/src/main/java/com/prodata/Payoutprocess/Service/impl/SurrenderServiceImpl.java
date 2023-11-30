@@ -60,6 +60,12 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> fetchSurrenderResolvedPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderResolvedPolicy(policyNo, s, callID);
 	}
+	
+	@Override
+	public List<SurrenderModel> fetchSurrenderResservedPolicy(String policyNo, HttpSession s, String callID) {
+		return surrenderRepo.fetchSurrenderResservedPolicy(policyNo, s, callID);
+	}
+
 
 	@Override
 	public List<String> fetchdiscripancytag() {
@@ -102,5 +108,15 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> searchCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchCase(s, policyno);
 	}
+
+	@Override
+	public int surrenderReservedPoolCount(HttpSession s) {
+		return surrenderRepo.surrenderReservedPoolCount(s);
+		}
+
+	@Override
+	public List<SurrenderModel> surrenderReservedPoolCaseList(HttpSession s) {
+		return surrenderRepo.surrenderReservedPoolCaseList(s);
+		}
 
 }

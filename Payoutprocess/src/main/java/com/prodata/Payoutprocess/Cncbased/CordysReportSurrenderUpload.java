@@ -92,7 +92,7 @@ public class CordysReportSurrenderUpload implements UploadProcessor {
 
 			surrenderUploadService.insertcordysreport(paramList, s);
 
-			jdbctemplate.update("update [payout].[dbo].Surrender_FileName set flag='N' where [FileName]='DE Report'");
+			jdbctemplate.update("update [payout].[dbo].Surrender_FileName set flag='N' where [FileName]='Cordys Case Status Report'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

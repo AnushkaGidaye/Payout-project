@@ -578,6 +578,14 @@
 
 
 															</tr>
+															
+															<tr>
+														<td>Reserved Pool :</td>
+														<td><input type="text" id="reservedPool"
+															name="reservedPool" value="" onCopy="return false"
+															onDrag="return false" onDrop="return false"
+															onPaste="return false"></td>
+													</tr>
 
 
 

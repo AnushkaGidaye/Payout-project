@@ -95,6 +95,11 @@
 								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
 								class="title" id="lef">Assignment Resolved</span>
 						</a></li>
+						
+						<li><a href="../surrender/SurrenderReservedPool"> <span
+								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
+								class="title" id="lef">Reserved Pool</span>
+						</a></li>
 
 					</ul>
 				</div>
@@ -289,7 +294,7 @@
 																<option value="${uploadList}">${uploadList}</option>
 															</c:forEach>
 														</select> <input type="submit" id="reUpload" class="upload"
-															formaction="../surrender/reUpload" value="Get Files"
+															formaction="../surrender/reUpload2" value="Get Files"
 															style="">
 													</div>
 													<div class="row">

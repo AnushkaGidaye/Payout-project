@@ -18,11 +18,13 @@ import com.prodata.Payoutprocess.Assignmentbased.BulkAssignmentCreation_Export;
 import com.prodata.Payoutprocess.Cncbased.DiscrepancyFile_Surrender;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentCreationExport;
+import com.prodata.Payoutprocess.Cncbased.FreelookBulkCallCloseExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToBranchExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToCSUExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToSPCController;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentCreationExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderBulkCallCloseExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderExportReport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderPaymentFile;
 import com.prodata.Payoutprocess.Cncbased.SurrenderRe1RendingExport;
@@ -84,6 +86,11 @@ public class SurrenderExportController {
 			else if ("Surrender Export".equalsIgnoreCase(surrenderdropdown)) {
 
 				export = context.getBean(SurrenderExportReport.class); // done
+			}
+
+			else if ("Bulk Call Closure".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderBulkCallCloseExport.class);
+
 			}
 
 			response = export.fileexport(startdate, enddate, s);
