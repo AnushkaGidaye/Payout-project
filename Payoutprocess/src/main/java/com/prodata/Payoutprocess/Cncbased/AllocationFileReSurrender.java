@@ -76,7 +76,7 @@ public class AllocationFileReSurrender implements UploadProcessor {
 			surrenderUploadService.insertcordysreportprnRE(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Allocation Report'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Cordys Case Status Report PRN'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

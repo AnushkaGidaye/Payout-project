@@ -40,4 +40,10 @@ public interface SurrenderService {
 
 	List<SurrenderModel> fetchSurrenderResolvedPolicy(String policyNo, HttpSession s, String callID);
 
+	int surrenderReservedPoolCount(HttpSession s);
+
+	List<SurrenderModel> surrenderReservedPoolCaseList(HttpSession s);
+
+	List<SurrenderModel> fetchSurrenderResservedPolicy(String policyNo, HttpSession s, String callID);
+
 }

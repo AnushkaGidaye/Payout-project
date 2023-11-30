@@ -136,4 +136,16 @@ public class SurrenderUploadRepoImpl implements SurrenderUploadRepo {
 		return null;
 	}
 
+	@Override
+	public String insertassigntome(String sql, List<MapSqlParameterSource> paramList) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+		return null;
+	}
+
+	@Override
+	public String insertlppsfile(String sql, List<MapSqlParameterSource> paramList) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+		return null;
+	}
+
 }
