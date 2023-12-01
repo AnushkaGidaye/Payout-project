@@ -699,12 +699,12 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 			surrender.setLocation1(rs.getString("location1"));
 			surrender.setHoldReason(rs.getString("holdReason"));
 			surrender.setCallsource(rs.getString("callsource"));
-			surrender.setSumAssured(rs.getString("sumAssured"));
+//			surrender.setSumAssured(rs.getString("sumAssured"));
 			surrender.setStampDuty(rs.getString("stampDuty"));
 			surrender.setPayoutAmount(rs.getString("PAYOUTAMOUNT"));
 			surrender.setTest(rs.getString("test"));
 			surrender.setCharges(rs.getString("charges"));
-			surrender.setDrcode(rs.getString("drcode"));
+//			surrender.setDrcode(rs.getString("drcode"));
 			surrender.setMasterBankAccount(rs.getString("masterBankAccount"));
 			surrender.setMasterIFSC(rs.getString("masterIFSC"));
 			surrender.setMasterNmCode(rs.getString("masterNmCode"));
