@@ -50,19 +50,19 @@ public class SurrenderReUploadController {
 
 		UploadProcessor fileProcessor = null;
 
-		if ("DE Report".equalsIgnoreCase(dropdownfiles)) {
+		if ("Cordys Case Status Report".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(CordysReportSurrenderReUpload.class);
 
 		}
 
-		else if ("Allocation Report".equalsIgnoreCase(dropdownfiles)) {
+		else if ("Cordys Case Status Report PRN".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AllocationFileReSurrender.class);
 
 		}
 
-		else if ("NAME CHEKICNG Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
+		else if ("Name Checking Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqNameChekicngStatusControllerSurrender.class);
 		}
@@ -83,6 +83,20 @@ public class SurrenderReUploadController {
 
 		}
 
+		else if ("Assign to Finops".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AssignToFinopsUploadSurrender.class);
+
+		} else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AssignToMeUploadSurrender.class);
+
+		}
+
+		else if ("LPPS File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(LppsfileuplSurrender.class);
+		}
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -95,13 +109,13 @@ public class SurrenderReUploadController {
 
 		if (response.equals("cordysreportsucess")) {
 
-			model.addAttribute("validationMessage", "DE Report File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Cordys Case Status Report Sucessfully Uploaded ...!");
 
 		}
 
 		if (response.equals("cordysreportsucessprn")) {
 
-			model.addAttribute("validationMessage", "Allocation Report File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Cordys Case Status Report PRN Sucessfully Uploaded ...!");
 
 		}
 
@@ -112,41 +126,34 @@ public class SurrenderReUploadController {
 
 		else if (response.equals("ChqNameChekicngStatusControllerSurrenderSucess")) {
 
-			model.addAttribute("validationMessage", "Re.1 File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Name Checking Sampling Status Sucessfully Uploaded ...!");
 		}
 
 		else if (response.equals("payoutcontractsucessCL")) {
 
-			model.addAttribute("validationMessage", "Call Closed File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Assignment Call Closure File Sucessfully Uploaded ...!");
 		}
 
-		else if (response.equals("RepatSucess")) {
+		else if (response.equals("Reservedsucess")) {
 
-			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
-
-		}
-
-		else if (response.equals("Bulkcallclosureformat")) {
-
-			model.addAttribute("validationMessage", "Bulk Call Closure Format File Sucessfully Uploaded ...!");
-
-		}
-
-		else if (response.equals("payoutcontractsucess")) {
-
-			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
-
-		}
-
-		else if (response.equals("RepatSucess")) {
-
-			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
-
+			model.addAttribute("validationMessage", "Reserved Pool Sucessfully Uploaded ...!");
 		}
 
 		else if (response.equals("PRNSucess")) {
 
-			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Payment_Authorization_SE06 Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("assigntofinopssucess")) {
+
+			model.addAttribute("validationMessage", "Assign to Finops Sucessfully Uploaded ...!");
+
+		}
+		
+		else if (response.equals("assigntomesucess")) {
+
+			model.addAttribute("validationMessage", "Assign by me Sucessfully Uploaded ...!");
 
 		}
 

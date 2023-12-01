@@ -45,7 +45,8 @@
 <spring:url value="../js/DE.js" var="dejs" />
 <script src="${ dejs }"></script>
 
-<jsp:include page="onlyheader.jsp"></jsp:include>
+ <jsp:include page="freelookHeader.jsp"></jsp:include>
+
 
 
 <link rel="stylesheet" href="../css/DE.css">
@@ -382,13 +383,6 @@
 														<td>${policylist.getPolicyno()}</td>
 														<td>${policylist.getCollectionReceipt_Number()}</td>
 														<td>${policylist.getPAY_TYPE()}</td>
-<%-- 													<td>	<c:set var="formattedDate"> --%>
-<%-- 															<fmt:formatDate --%>
-<%-- 																value="${policylist.collectionReceipt_Date}" --%>
-<%-- 																pattern="dd/MM/yyyy" /> --%>
-<%-- 														</c:set></td> --%>
-														
-<%-- 													 	<td><c:out value="${formattedDate}"/></td> --%>
 														<td>${policylist.getCollectionReceipt_Date()}</td>
 														<td>${policylist.getCollectionOrig_Amount()}</td>
 														<td>${policylist.getCollection_cheque_number()}</td>

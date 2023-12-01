@@ -48,4 +48,8 @@ public interface SurrenderUploadRepo {
 
 	public String insertPRNUpload(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insertassigntome(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertlppsfile(String sql, List<MapSqlParameterSource> paramList);
+
 }
