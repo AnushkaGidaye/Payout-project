@@ -42,7 +42,7 @@
 
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
-<jsp:include page="onlyheader.jsp"></jsp:include>
+ <jsp:include page="freelookHeader.jsp"></jsp:include>
 
 <!-- <link href="../css/style.css" rel='stylesheet' type='text/css' />
  -->

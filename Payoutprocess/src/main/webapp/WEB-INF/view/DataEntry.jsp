@@ -47,7 +47,8 @@
 <spring:url value="../js/DE.js" var="dejs" />
 <script src="${ dejs }"></script>
 
-<jsp:include page="onlyheader.jsp"></jsp:include>
+ <jsp:include page="freelookHeader.jsp"></jsp:include>
+
 
 <link rel="stylesheet" href="../css/DE.css">
 
@@ -737,7 +738,7 @@
 																style="display: none;">
 
 																<form:checkboxes var="displaydata" id="discripancytag"
-																	name="discripancytag" items="${ displaydata }"
+																	name="discrepancyTag" items="${ displaydata }"
 																	path="displaydata" />
 																<!-- </br>  -->
 																<input type="checkbox" name="othersreason"

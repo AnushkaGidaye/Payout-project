@@ -30,7 +30,8 @@
 
 <link rel="stylesheet" href="../css/Todolist.css">
 </head>
-<jsp:include page="onlyheader.jsp"></jsp:include>
+ <jsp:include page="freelookHeader.jsp"></jsp:include>
+
 <body>
 <div class="mainborder">
 		<div class="nidiv1">

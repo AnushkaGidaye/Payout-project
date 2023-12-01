@@ -49,6 +49,8 @@
 
 
 <link rel="stylesheet" href="../css/DE.css">
+<jsp:include page="freelookHeader.jsp"></jsp:include>
+
 
 
 <style type="text/css">
