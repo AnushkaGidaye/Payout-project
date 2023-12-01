@@ -102,7 +102,16 @@ $("#xyz").hide();
 
 
 $(document).ready(function() {
-
+	
+ 
+//	$('#mAccountNumber').keydown(function(e) {
+//		if (e.keyCode == 9) { // Check if Tab key is pressed
+//			e.preventDefault(); // Prevent default tab behavior
+//			$('#mAccountNumber').attr('type', 'password'); // Change input type to password
+//			$('#mAccountNumber').next().focus(); // Focus on the next input element
+//		}
+//	});
+      
 	$("#mifscCode").blur(
 		function() {
 			var ifccode = $("#mifscCode").val();
@@ -195,6 +204,45 @@ $(document).ready(function() {
 						});
 					return false;
 				}
+			
+				
+				var discrepancyremark = $("#selectchoice").val();
+				if(discrepancyremark == "no"){
+					
+						var ifscempt = $("#mifscCode").val(); // Fetch the value of the input field
+
+				if (ifscempt === "") { // Check if the value is empty
+					$.confirm({
+						title: 'Error!',
+						content: 'IFSC Number Should Not Be Empty!!!',
+						buttons: {
+							OK: function() {
+								// You can perform any action needed here
+								// This function will be executed on clicking OK
+							}
+						}
+					});
+					return false; // Prevent further execution if the field is empty
+				}
+				
+				var chequeSelected = $("input[name='Cheque']:checked").length > 0;
+				var passbookSelected = $("input[name='Passbook']:checked").length > 0;
+				var bankSelected = $("input[name='Bank']:checked").length > 0;
+
+				if (!chequeSelected && !passbookSelected && !bankSelected) {
+					$.confirm({
+						title: 'Error!',
+						content: 'Please select an option for Cheque Copy, Passbook, or Bank Statement!!!',
+						buttons: {
+							OK: function() {
+								return true;
+							}
+						}
+					});
+					return false;
+				}
+}
+				
 				/*---------------------------- //if v policy no field empty then show error  -----------------------------------*/
 
 				/*-------------------------- if v policy no not match with policy no then show error  -------------------------*/
@@ -269,7 +317,12 @@ $(document).ready(function() {
 						|| $(
 							"input[name='othersreason']")
 							.is(":checked")) {
-						// return true;
+								var addsidcr = $('#adddiscr').val();
+								if(addsidcr == ""){
+									alert("Please Insert Discrepancy Reason");
+										return false;
+								}
+						 return true;
 					} else {
 						// alert("error");
 						alert("Please select Discrepancy");
@@ -481,7 +534,12 @@ $(document).ready(function() {
 		$("#mergeifsc").val('');
 		$("#mnmCode").val('');
  
-		});
+		})
+
+
+ 
+ 
+ 
 		
 	
 });
@@ -719,3 +777,11 @@ $(document).ready(function() {
 			dis.style.display = "none";
 		}
 	}
+	
+	function IsPassword() {
+	var x = document.getElementById("mAccountNumber");
+	if (x.type = "text") {
+		x.type = "password";
+	}
+}
+
