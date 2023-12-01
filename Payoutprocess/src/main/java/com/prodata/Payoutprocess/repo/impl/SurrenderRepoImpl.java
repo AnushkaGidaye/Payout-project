@@ -710,6 +710,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 			surrender.setHoldReason(rs.getString("holdReason"));
 			surrender.setCallsource(rs.getString("callsource"));
 //			surrender.setSumAssured(sumAssured);(rs.getString("sumAssured"));
+
 			surrender.setStampDuty(rs.getString("stampDuty"));
 			surrender.setPayoutAmount(rs.getString("PAYOUTAMOUNT"));
 			surrender.setTest(rs.getString("test"));

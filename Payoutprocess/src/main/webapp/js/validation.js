@@ -69,6 +69,7 @@ $("#mifscCodel").blur(
 			$("#cncbtn").show();
 			$("#holdbtn").hide();
 			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
 		}
  
 		else if (selectedValue == 'CNC I Bank') {
@@ -76,6 +77,7 @@ $("#mifscCodel").blur(
 			$("#IBankcncbtn").show();
 			$("#holdbtn").hide();
 			$("#totelcbtn").hide();
+			$("#cncbtn").hide();
 		}
 
 		else if (selectedValue == 'Hold File') {
@@ -83,17 +85,20 @@ $("#mifscCodel").blur(
 			$("#holdbtn").show();
 			$("#cncbtn").hide();
 			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
 		}
 		else if (selectedValue == 'TOT Electronic') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
 			$("#cncbtn").hide();
 			$("#totelcbtn").show();
+			$("#IBankcncbtn").hide();
 		}
 		else {
 			$("#choose, #upload").show();
 			$("#cncbtn, #holdbtn").hide();
 			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
 		}
 	});
 

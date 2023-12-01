@@ -49,6 +49,9 @@
 			<li><a href="../Cheque/ChequeCases"> <span class="icon">&#128187;</span> <span class="title" id="lef">Data
 						Entry</span>
 			</a></li>
+			<li><a href="../Cheque/dataEntryReserve"> <span class="icon">&#128187;</span> <span class="title" id="lef">Data
+						Entry Reserve</span>
+			</a></li>
 
 <!-- 			<li><a href="#"> <span class="icon"><i -->
 <!-- 						class="fa-solid fa-rupee-sign"></i></span> <span class="title" id="lef">1rs -->

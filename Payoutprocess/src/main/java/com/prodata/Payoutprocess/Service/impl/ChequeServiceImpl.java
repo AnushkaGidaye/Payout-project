@@ -246,6 +246,16 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.chequeMultiTransCases(s);
 	}
 
+	@Override
+	public int chequeDEResrveCount(HttpSession s) {
+		return cheqReprocessingRepo.chequeDEReserveCount(s);
+	}
+
+	@Override
+	public List<Cheque> chequeDEReserveList(HttpSession s) {
+		return cheqReprocessingRepo.chequeDEReserveList(s);
+	}
+
 	
 	
 //	@Override

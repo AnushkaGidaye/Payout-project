@@ -280,7 +280,7 @@ public class DisbursalController {
 			fileupload = context.getBean(ElectronicDisbursalWebReversalFileUpl.class);
 			String response = fileupload.fileUpload(new File(filePath), s);
 
-			if (response.equals("sucessWebReversal")) {
+			if (response.equals("sucessWebReversal")) { 
 				m.addAttribute("validationMessageass", "Web Reversal Master File Uploaded Sucessfully ...");
 			} else if (r == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Plase Check File and Column");
