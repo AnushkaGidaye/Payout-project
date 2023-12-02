@@ -1106,4 +1106,10 @@ public class SurrenderModel {
 		this.nameconfirmation = nameconfirmation;
 	}
 
+	public SurrenderModel(String callid, String closeDesc, String closureType, String defectReason) {
+		this.callid = callid;
+		this.closeDesc = closeDesc;
+		this.closureType = closureType;
+		this.defectReason = defectReason;
+	}
 }

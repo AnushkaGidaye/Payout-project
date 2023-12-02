@@ -162,6 +162,24 @@ public class ChequeController {
 		return "TodoListCheque";
 
 	}
+	
+	
+	@GetMapping("/dataEntryReserve")
+	public String dataEntryReserve(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.chequeDEResrveCount(s);
+		List<Cheque> list = checkReprocessingService.chequeDEReserveList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "ChequeTolistReserve";
+
+	}
 
 	@GetMapping("/ChequeDiscrp")
 	public String ChequeDiscrp(Model m, HttpSession s, UserModel user) {
@@ -540,12 +558,21 @@ public class ChequeController {
 			@RequestParam("policyNo") String policyNo, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 
-		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().equals("")) {
+		
+		if (discrepancy.getReservedPool() != null  && !discrepancy.getReservedPool().equals("")) {
+
+			String updateReserved = chequeRepo.updateReserveDe(cheque);
+			
+			return "redirect:/Cheque/ChequeCases";
+		}
+		else if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().equals("")) {
 			String updateOneRupee = chequeRepo.updateOneRupee(cheque);
+			
 			return "redirect:/Cheque/ChequeCases?policyno=" + policyNo + "&callid=" + callID;
 		} else {
 //			String insertdiscr=chequeRepo.saveDis(discrepancy);
 			String insertdiscr = chequeRepo.saveDis(cheque);
+			
 			return "redirect:/Cheque/ChequeCases";
 
 		}

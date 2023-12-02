@@ -218,4 +218,27 @@ public interface SurrenderUploadService {
 
 	public String insertcordysreportprnRE(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertassigntofinops(String callid, String custtype, String recvddate, String recvdtime, String recvdby,
+			String dateassign, String timeassign, String groupname, String assignee, String subgroup, String assignedby,
+			String callcategory, String mastercalltype, String calltype, String subtype, String owner, Double committat,
+			String escdate, String tracker, String callsourceref, String state, Double aging, String aginghhmm,
+			String hni, String prodcode, String nri, String applicationno, String policyno, String notesbyassignor,
+			List<MapSqlParameterSource> paramList);
+
+	public String insertassigntofinops(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertassigntome(String callid, String custtype, String recvddate, String recvdtime, String dateassign,
+			String timeassign, String assignedby, String callcategory, String mastercalltype, String calltype,
+			String subtype, String owner, Double committat, String escdate, String tracker, String callsourceref,
+			String state, Double aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
+			String policyno, List<MapSqlParameterSource> paramList);
+
+	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void lppsfileuplaodSU(String rldgcoy, String sacscode, String rldgpfx, String rldgacct, String origcurr,
+			String sacstyp, Double sacscurbal, String userprofile, String jobname, String datime, String statcode,
+			List<MapSqlParameterSource> paramList);
+
+	public String lppsfileuplaodSU(List<MapSqlParameterSource> paramList, HttpSession s);
+
 }

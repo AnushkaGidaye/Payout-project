@@ -140,6 +140,9 @@ public class ChequeReprocessingExport {
 			}else if ("Bulk Call Closure".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(ChequeBulkCallClosureController.class);    
+			}else if ("Bulk Assignment Creation".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(ChequeBulkAssignmentCreaExport.class);    
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);

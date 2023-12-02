@@ -22,6 +22,9 @@ public interface ChequeService {
 
 	List<Cheque> chequeCaseList(HttpSession s);
 	
+	List<Cheque> chequeDEReserveList(HttpSession s);
+
+	
 	List<Cheque>chequeReconcileCases(HttpSession s);
 	
 	
@@ -67,6 +70,9 @@ public interface ChequeService {
 	int MultipleTranPullcount(HttpSession s);
 
     int chequeOneRsCount(HttpSession s);
+	
+
+    int chequeDEResrveCount(HttpSession s);
 	
 	int chequeNeedCheck(HttpSession s);
 	

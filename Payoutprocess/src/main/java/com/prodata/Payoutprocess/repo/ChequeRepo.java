@@ -38,6 +38,7 @@ public interface ChequeRepo {
 	
 	List<Cheque> chequeRepatPullCases(HttpSession s);
 	
+	List<Cheque> chequeDEReserveList(HttpSession s);
 	
 	List<Cheque> chequeMultiTransCases(HttpSession s);
 
@@ -64,6 +65,9 @@ public interface ChequeRepo {
 	String saveOneRupee(ChequeReprocessingModel Discrp);
 
 	String updateOneRupee(ChequeReprocessingModel chequede);
+	
+	String updateReserveDe(ChequeReprocessingModel chequede);
+
 	
 	String updateRepatAddDtailOneRupee(ChequeReprocessingModel chequeaddDetail);
 
@@ -97,6 +101,8 @@ public interface ChequeRepo {
 
 	int chequeOneRsCount(HttpSession s);
 	
+	int chequeDEReserveCount(HttpSession s);
+
 
 	int cheqMultipleTransCount(HttpSession s);
 	
@@ -169,6 +175,9 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> assignToSPC(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> bulkAssignmentClosure(String startdate, String enddate);
+
+	
+	List<ChequeReprocessingModel> bulkAssignmentCreation(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> bulkAssignmentCallClosure(String startdate, String enddate);
 

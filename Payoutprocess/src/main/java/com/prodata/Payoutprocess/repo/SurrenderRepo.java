@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.SurrenderDiscModel;
 import com.prodata.Payoutprocess.model.SurrenderModel;
 import com.prodata.Payoutprocess.model.SurrenderPaymentFileModel;
@@ -102,6 +103,29 @@ public interface SurrenderRepo {
 	String updateOneRupeeResolve(SurrenderModel surrender);
 
 	String saveDisResolved(SurrenderDiscModel discrepancy);
+
+	List<String> fetchFileNameRE();
+
+	int surrenderReservedPoolCount(HttpSession s);
+
+	List<SurrenderModel> surrenderReservedPoolCaseList(HttpSession s);
+
+	String updateReservedDisc(SurrenderModel surrender);
+
+	String updateOneRupeeDisc(SurrenderModel surrender);
+
+	String saveDisDisc(SurrenderDiscModel discrepancy);
+
+	List<SurrenderModel> fetchSurrenderResservedPolicy(String policyNo, HttpSession s, String callID);
+
+	String updateReservedpool(SurrenderModel surrender);
+
+	String updateOneRupeeReservedpool(SurrenderModel surrender);
+
+	String saveReservedDiscpool(SurrenderDiscModel discrepancy);
+
+	List<SurrenderModel> SUBulkCallCloseExport(String startdate, String enddate);
+
 
 	
 

@@ -195,7 +195,7 @@ public class ChqNameChekicngStatusControllerSurrender implements UploadProcessor
 			surrenderUploadService.insertSurrenderOneRs(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='NAME CHEKICNG Sampling Status'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Name Checking Sampling Status'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

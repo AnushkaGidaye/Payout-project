@@ -114,11 +114,20 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 						+ "WHERE StandardRemarks = '1 - PRN Reversed'\r\n" + "AND NOT EXISTS (\r\n"
 						+ "    SELECT 1 \r\n" + "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n"
 						+ "    WHERE rr.PRNNo = ttc.PRNNo\r\n" + ")");
+//		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocess] (\r\n"
+//				+ "    SpoolDate, CustomerName, PRNNo, mode, PolicyNo, Amount,\r\n"
+//				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR\r\n" + ") \r\n" + "SELECT \r\n"
+//				+ "    Date, CustomerName, PRN, ReqnType, contractNo, NetAmt,\r\n"
+//				+ "    ClientID,PaymentReason, Productcode, FinalRemark,DESCR FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
+//				+ "WHERE DisbursalDate = 'PRN REVERSED'\r\n" + "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n"
+//				+ "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
+//				+ ");\r\n" + "");
+		
 		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocess] (\r\n"
 				+ "    SpoolDate, CustomerName, PRNNo, mode, PolicyNo, Amount,\r\n"
 				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR\r\n" + ") \r\n" + "SELECT \r\n"
 				+ "    Date, CustomerName, PRN, ReqnType, contractNo, NetAmt,\r\n"
-				+ "    ClientID,PaymentReason, Productcode, FinalRemark,DESCR FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
+				+ "    ClientID,PaymentReason,Productcode, FinalRemark,DESCR FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
 				+ "WHERE DisbursalDate = 'PRN REVERSED'\r\n" + "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n"
 				+ "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
 				+ ");\r\n" + "");

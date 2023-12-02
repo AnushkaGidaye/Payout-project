@@ -2,10 +2,18 @@ package com.prodata.Payoutprocess.model;
 
 public class DiscrepancyModel {
 	
-	String policyno,CustomerName,ClientID,DiscrepancyTag,callid,dENroDiscrepancyTag,CallID,remarks;
+	String policyno,CustomerName,ClientID,DiscrepancyTag,callid,dENroDiscrepancyTag,CallID,remarks,reservedPool;
 
 	
 	
+	public String getReservedPool() {
+		return reservedPool;
+	}
+
+	public void setReservedPool(String reservedPool) {
+		this.reservedPool = reservedPool;
+	}
+
 	public String getRemarks() {
 		return remarks;
 	}
@@ -82,11 +90,12 @@ public class DiscrepancyModel {
 	public String toString() {
 		return "DiscrepancyModel [policyno=" + policyno + ", CustomerName=" + CustomerName + ", ClientID=" + ClientID
 				+ ", DiscrepancyTag=" + DiscrepancyTag + ", callid=" + callid + ", dENroDiscrepancyTag="
-				+ dENroDiscrepancyTag + ", CallID=" + CallID + ", remarks=" + remarks + "]";
+				+ dENroDiscrepancyTag + ", CallID=" + CallID + ", remarks=" + remarks + ", reservedPool=" + reservedPool
+				+ "]";
 	}
 
 	public DiscrepancyModel(String policyno, String customerName, String clientID, String discrepancyTag, String callid,
-			String dENroDiscrepancyTag, String callID2, String remarks) {
+			String dENroDiscrepancyTag, String callID2, String remarks, String reservedPool) {
 		super();
 		this.policyno = policyno;
 		CustomerName = customerName;
@@ -96,8 +105,10 @@ public class DiscrepancyModel {
 		this.dENroDiscrepancyTag = dENroDiscrepancyTag;
 		CallID = callID2;
 		this.remarks = remarks;
+		this.reservedPool = reservedPool;
 	}
 
+	
 
 
 	 
