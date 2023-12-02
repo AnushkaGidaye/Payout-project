@@ -43,6 +43,8 @@ public interface LoanRepo {
 
 	List<LoanReprocessingModel> SpcAssignment(String startdate, String enddate);
 
+	List<LoanReprocessingModel> loanDataEntryExport(String startdate, String enddate);
+	
 	boolean executquery();
 
 }

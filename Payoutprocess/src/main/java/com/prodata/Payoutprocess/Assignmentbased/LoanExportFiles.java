@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.prodata.Payoutprocess.Controller.AssignmentClosure;
+import com.prodata.Payoutprocess.Controller.LoanDataEntryExport;
 import com.prodata.Payoutprocess.Controller.LoanmisFinal;
 import com.prodata.Payoutprocess.Controller.PayMandateATTPayment;
 import com.prodata.Payoutprocess.Controller.Re1UploadSampleFile;
@@ -67,6 +68,10 @@ public class LoanExportFiles {
 			} else if ("SPC Assignment".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(SpcAssignment.class);
+
+			} else if ("Loan Data Entry Output".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(LoanDataEntryExport.class);
 
 			}
 

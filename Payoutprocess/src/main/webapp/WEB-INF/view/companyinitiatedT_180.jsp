@@ -348,12 +348,19 @@
 						<div class="row scriteria" id="content">
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
-									<tr>
-										<td><b>Re1 Customer Name </b></td>
+<!-- 									<tr> -->
+<!-- 										<td><b>Re1 Customer Name </b></td> -->
+<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+<!-- 											name="onersname" id="onersname" readonly tabindex=-1 -->
+<%-- 											value="${getData.getOnersname() }" style="width: 360px" --%>
+<!-- 											class="readonly"></td> -->
+<!-- 									</tr> -->
+<tr>
+										<td><b>Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="onersname" id="onersname" readonly tabindex=-1
-											value="${getData.getOnersname() }" style="width: 360px"
-											class="readonly"></td>
+											name="customername" id="customername" tabindex=-1
+											value="${getData.getCustomername() }" class="readonly"
+											style="width: 380px"></td>
 									</tr>
 
 									<tr>
@@ -393,13 +400,21 @@
 							</div>
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
-									<tr>
-										<td><b>Customer Name </b></td>
+								<tr>
+										<td><b>Re1 Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="customername" id="customername" tabindex=-1
-											value="${getData.getCustomername() }" class="readonly"
-											style="width: 380px"></td>
+											name="onersname" id="onersname" readonly tabindex=-1
+											value="${getData.getOnersname() }" style="width: 360px"
+											class="readonly"></td>
 									</tr>
+									
+<!-- 									<tr> -->
+<!-- 										<td><b>Customer Name </b></td> -->
+<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+<!-- 											name="customername" id="customername" tabindex=-1 -->
+<%-- 											value="${getData.getCustomername() }" class="readonly" --%>
+<!-- 											style="width: 380px"></td> -->
+<!-- 									</tr> -->
 
 
 									<tr>

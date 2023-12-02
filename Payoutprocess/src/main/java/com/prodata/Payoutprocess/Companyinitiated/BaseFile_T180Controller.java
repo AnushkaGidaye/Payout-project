@@ -414,6 +414,7 @@ public class BaseFile_T180Controller {
 			}
 
 			if ("partialOk".equalsIgnoreCase(status)) {
+				System.out.println("inn");
 
 				baseFileServices.insertpartialok(coinitiated, policyno);
 

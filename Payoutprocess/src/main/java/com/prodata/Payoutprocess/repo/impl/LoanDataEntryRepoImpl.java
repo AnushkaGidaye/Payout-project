@@ -20,12 +20,10 @@ import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
 public class LoanDataEntryRepoImpl implements LoanService {
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
-
-	
 	private static class showlistofvalidationuser implements RowMapper<UserModel> {
 		@Override
 		public UserModel mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -35,7 +33,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 
 		}
 	}
-	
+
 	@Override
 	public List<UserModel> userlist(UserModel user, HttpSession s) {
 
@@ -58,7 +56,6 @@ public class LoanDataEntryRepoImpl implements LoanService {
 				new showlistofloginuser());
 		return l;
 	}
-	
 
 	private static class showlistofloginuser implements RowMapper<UserModel> {
 		@Override
@@ -72,16 +69,18 @@ public class LoanDataEntryRepoImpl implements LoanService {
 	@Override
 	public int LoanCount(HttpSession s) {
 
-		int count = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null",Integer.class);
+		int count = jdbctemplate.queryForObject(
+				"select count(*) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null", Integer.class);
 		return count;
 	}
-	
+
 	@Override
-	public List<Loan> loanCaseList(HttpSession s) { // list ahe jo destop la data entry la show hote
+	public List<Loan> loanCaseList(HttpSession s) {
+		UserModel loginuser1 = (UserModel) s.getAttribute("user");
+		
 
 		List<Loan> l = jdbctemplate.query(
-				"		select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null ",
-				new loanCaseRowMapper());
+				"		select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null and assignTo=? ",new loanCaseRowMapper(), loginuser1.getEmpid());
 		return l;
 	}
 
@@ -96,7 +95,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 			return loan;
 		}
 	}
-	
+
 	@Override
 	public List<Loan> searchCase(HttpSession s, String policyno) {
 
@@ -105,7 +104,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 				new loanCaseRowMapper(), policyno);
 		return l;
 	}
-	
+
 	private static class ToDoListintenalRowMapper1 implements RowMapper<LoanDataEntryModel> {
 		@Override
 		public LoanDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -117,24 +116,23 @@ public class LoanDataEntryRepoImpl implements LoanService {
 			loan.setCustomerFullName(rs.getString("customer fullname"));
 			loan.setCustid(rs.getString("custid"));
 			loan.setRecvddatedateformat(rs.getString("recvddatedateformat"));
-			//loan.setHoldcallid(rs.getString("HoldCallId"));
-			//loan.setHoldflag(rs.getString("holdflag"));
-			//loan.setHoldDate(rs.getString("holdDate"));
-			//loan.setHoldsubtype(rs.getString("holdsubtype"));
-			//loan.setHoldowner(rs.getString("holdowner"));
+			// loan.setHoldcallid(rs.getString("HoldCallId"));
+			// loan.setHoldflag(rs.getString("holdflag"));
+			// loan.setHoldDate(rs.getString("holdDate"));
+			// loan.setHoldsubtype(rs.getString("holdsubtype"));
+			// loan.setHoldowner(rs.getString("holdowner"));
 			loan.setLocation1(rs.getString("location1"));
-			//loan.setHoldReason(rs.getString("holdReason"));
+			// loan.setHoldReason(rs.getString("holdReason"));
 			loan.setCallsource(rs.getString("callsource"));
-			//loan.setSumAssured(rs.getString("sumAssured"));
-			//loan.setStampDuty(rs.getString("stampDuty"));
-			//loan.setContractSuspence_amount(rs.getString("ContractSuspence_amount"));
-			//loan.setTest(rs.getString("test"));
-			//loan.setCharges(rs.getString("charges"));
-			//loan.setDrcode(rs.getString("drcode"));
-			//loan.setMasterBankAccount(rs.getString("masterBankAccount"));
-			//loan.setMasterIFSC(rs.getString("masterIFSC"));
+			// loan.setSumAssured(rs.getString("sumAssured"));
+			// loan.setStampDuty(rs.getString("stampDuty"));
+			// loan.setContractSuspence_amount(rs.getString("ContractSuspence_amount"));
+			// loan.setTest(rs.getString("test"));
+			// loan.setCharges(rs.getString("charges"));
+			// loan.setDrcode(rs.getString("drcode"));
+			// loan.setMasterBankAccount(rs.getString("masterBankAccount"));
+			// loan.setMasterIFSC(rs.getString("masterIFSC"));
 //			//loan.setMasterNmCode(rs.getString("masterNmCode"));
-			
 
 			return loan;
 		}
@@ -147,8 +145,8 @@ public class LoanDataEntryRepoImpl implements LoanService {
 		String username = user.getEmpid();
 
 		List<LoanDataEntryModel> l = jdbctemplate.query(
-				"select * from [LoanMasterFile] where policyno = ? and callid = ?",
-				new ToDoListintenalRowMapper1(), policyNo, callId);
+				"select * from [LoanMasterFile] where policyno = ? and callid = ?", new ToDoListintenalRowMapper1(),
+				policyNo, callId);
 		return l;
 	}
 
@@ -158,7 +156,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 		return jdbctemplate.queryForList(
 				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
 	}
-	
+
 	private static class ifsc implements RowMapper<LoanDataEntryModel> {
 
 		@Override
@@ -166,39 +164,40 @@ public class LoanDataEntryRepoImpl implements LoanService {
 			LoanDataEntryModel cnc = new LoanDataEntryModel();
 			cnc.setMergeIfsc(rs.getString("NewIFSCCode"));
 			cnc.setNewNM(rs.getString("NewNM"));
-			//cnc.setNmCode(rs.getString("NM_Code"));
+			// cnc.setNmCode(rs.getString("NM_Code"));
 			return cnc;
 		}
 
 	}
-	
+
 	private static class ifscNmCode implements RowMapper<LoanDataEntryModel> {
 
 		@Override
 		public LoanDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
 			LoanDataEntryModel cnc = new LoanDataEntryModel();
-			//cnc.setMergeIfsc(rs.getString("ifscCode"));
+			// cnc.setMergeIfsc(rs.getString("ifscCode"));
 			cnc.setNewNM(rs.getString("NM_Code"));
 			return cnc;
 		}
 
 	}
 
-
 	@Override
 	public LoanDataEntryModel getifsccode(String ifscCode) {
-		
+
 //		if (!ifscCode.equals(" ")) {
 		LoanDataEntryModel i = null;
 		try {
-			 i = jdbctemplate.queryForObject(
-					"select [NewIFSCCode],[NewNM] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?", new ifsc(),
-					ifscCode);
-			} catch (EmptyResultDataAccessException e) {
-				 i = jdbctemplate.queryForObject(
-							"select [NM_Code] from [payout].[dbo].[NM_Code_List] where [ifscCode] = ? and [NM_Code] like '%nm%'", new ifscNmCode(),
-							ifscCode);
-			}
+			i = jdbctemplate.queryForObject(
+					"select [NewIFSCCode],[NewNM] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?",
+					new ifsc(), ifscCode);
+			// i = jdbctemplate.queryForObject("select [ifscCode],[NM_Code] from
+			// [payout].[dbo].[NM_Code_List] where [ifscCode] = ?", new ifsc(),ifscCode);
+		} catch (EmptyResultDataAccessException e) {
+			i = jdbctemplate.queryForObject(
+					"select [NM_Code] from [payout].[dbo].[NM_Code_List] where [ifscCode] = ? and [NM_Code] like '%nm%'",
+					new ifscNmCode(), ifscCode);
+		}
 		return i;
 //		}
 //		else {
@@ -208,8 +207,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 //			return i;
 //			
 //		}
-		
-		
+
 	}
 
 	@Override
@@ -228,7 +226,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 				new DiscrepancyPullCaseRowMapper());
 		return p;
 	}
-	
+
 	private static class DiscrepancyPullCaseRowMapper implements RowMapper<Loan> {
 
 		@Override
@@ -250,7 +248,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 				new Discrpancy(), policyNo, callId);
 		return p;
 	}
-	
+
 	private static class Discrpancy implements RowMapper<LoanReprocessingModel> {
 
 		@Override
@@ -287,6 +285,4 @@ public class LoanDataEntryRepoImpl implements LoanService {
 
 	}
 
-	
-
-	}
+}
