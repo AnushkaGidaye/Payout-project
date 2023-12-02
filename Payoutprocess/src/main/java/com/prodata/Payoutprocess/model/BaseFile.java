@@ -6,7 +6,7 @@ public class BaseFile {
 			remarks, applicationno, accountnumber, Vaccountnumber, micrcode, mergeifsc, bankname, nmcode, branchname,
 			onersaccno, onersifsc, reason, discripancytag, adddiscr, remarkby, remarkdate, bankStatus, bankRemarks,
 			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username,
-			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof, finalRemarks,custName;
+			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof, finalRemarks,custName,currentStatus;
 
 	public BaseFile() {
 
@@ -18,7 +18,7 @@ public class BaseFile {
 			String nmcode, String branchname, String onersaccno, String onersifsc, String reason, String discripancytag,
 			String adddiscr, String remarkby, String remarkdate, String bankStatus, String bankRemarks, String kycName,
 			String bankProofName, String checkName, String deuDate, String type, String mainPaymentMode, String srcebus,
-			String deathDate, String username, String epmRecevDate, String epmCallDesc, String epmAccNumber) {
+			String deathDate, String username, String epmRecevDate, String epmCallDesc, String epmAccNumber, String currentStatus) {
 		super();
 		this.customername = customername;
 		this.clientid = clientid;
@@ -59,6 +59,17 @@ public class BaseFile {
 		this.epmRecevDate = epmRecevDate;
 		this.epmCallDesc = epmCallDesc;
 		this.epmAccNumber = epmAccNumber;
+		this.currentStatus = currentStatus;
+	}
+	
+	
+
+	public String getCurrentStatus() {
+		return currentStatus;
+	}
+
+	public void setCurrentStatus(String currentStatus) {
+		this.currentStatus = currentStatus;
 	}
 
 	public String getCustomername() {
@@ -420,8 +431,9 @@ public class BaseFile {
 				+ mainPaymentMode + ", srcebus=" + srcebus + ", deathDate=" + deathDate + ", Username=" + Username
 				+ ", epmRecevDate=" + epmRecevDate + ", epmCallDesc=" + epmCallDesc + ", epmAccNumber=" + epmAccNumber
 				+ ", discrepancyReason=" + discrepancyReason + ", bankproof=" + bankproof + ", finalRemarks="
-				+ finalRemarks + ", custName=" + custName + "]";
+				+ finalRemarks + ", custName=" + custName + ", currentStatus=" + currentStatus + "]";
 	}
 
+	
 	
 }

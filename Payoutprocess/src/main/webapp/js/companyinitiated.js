@@ -538,16 +538,16 @@ $(document).ready(function() {
 										
 										
 											}
-//												else if($("#discrepancyraised").change(function() {
-//													if($("#discrepancyraised").val()=="yes"){
-//														$("#bankproof").hide();
-//													}
-//													else{
-//														$("#bankproof").show();
-//														
-//													}
-//													
-//												}));
+												else if($("#discrepancyraised").change(function() {
+													if($("#discrepancyraised").val()=="yes"){
+														$("#bankproof").hide();
+													}
+													else{
+														$("#bankproof").show();
+														
+													}
+													
+												}));
 												if  ($("#bankproof").val() == 'select' && $("#status").val() != 'partialOk' && $("#newadddiscr").val() != 'Discripancy Case') {
 													
 													$.confirm({
