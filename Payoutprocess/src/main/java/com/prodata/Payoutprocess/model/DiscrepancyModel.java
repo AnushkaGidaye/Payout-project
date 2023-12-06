@@ -2,7 +2,7 @@ package com.prodata.Payoutprocess.model;
 
 public class DiscrepancyModel {
 	
-	String policyno,CustomerName,ClientID,DiscrepancyTag,callid,dENroDiscrepancyTag,CallID,remarks,reservedPool;
+	String policyno,CustomerName,ClientID,discrepancyTag,callid,dENroDiscrepancyTag,CallID,remarks,reservedPool;
 
 	
 	
@@ -70,26 +70,22 @@ public class DiscrepancyModel {
 		ClientID = clientID;
 	}
 
+
 	public String getDiscrepancyTag() {
-		return DiscrepancyTag;
+		return discrepancyTag;
 	}
 
 	public void setDiscrepancyTag(String discrepancyTag) {
-		DiscrepancyTag = discrepancyTag;
-	}
-
-
-	public DiscrepancyModel() {
-		// TODO Auto-generated constructor stub
+		this.discrepancyTag = discrepancyTag;
 	}
 
 
 
-	
+
 	@Override
 	public String toString() {
 		return "DiscrepancyModel [policyno=" + policyno + ", CustomerName=" + CustomerName + ", ClientID=" + ClientID
-				+ ", DiscrepancyTag=" + DiscrepancyTag + ", callid=" + callid + ", dENroDiscrepancyTag="
+				+ ", discrepancyTag=" + discrepancyTag + ", callid=" + callid + ", dENroDiscrepancyTag="
 				+ dENroDiscrepancyTag + ", CallID=" + CallID + ", remarks=" + remarks + ", reservedPool=" + reservedPool
 				+ "]";
 	}
@@ -100,7 +96,7 @@ public class DiscrepancyModel {
 		this.policyno = policyno;
 		CustomerName = customerName;
 		ClientID = clientID;
-		DiscrepancyTag = discrepancyTag;
+		this.discrepancyTag = discrepancyTag;
 		this.callid = callid;
 		this.dENroDiscrepancyTag = dENroDiscrepancyTag;
 		CallID = callID2;
@@ -108,10 +104,12 @@ public class DiscrepancyModel {
 		this.reservedPool = reservedPool;
 	}
 
-	
 
 
-	 
+	public DiscrepancyModel() {
+		// TODO Auto-generated constructor stub
+	}
+ 
 	
 	
 	

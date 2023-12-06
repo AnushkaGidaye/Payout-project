@@ -115,7 +115,7 @@ public class ChequeController {
 
 		return "redirect:/Cheque/chequePrnPull";
 	}
-	
+
 	@PostMapping("/backMultiTrans")
 	public String backMultiTrans() {
 
@@ -162,8 +162,7 @@ public class ChequeController {
 		return "TodoListCheque";
 
 	}
-	
-	
+
 	@GetMapping("/dataEntryReserve")
 	public String dataEntryReserve(Model m, HttpSession s, UserModel user) {
 
@@ -196,6 +195,22 @@ public class ChequeController {
 		return "ChequeDiscrepancy";
 
 	}
+
+//	@GetMapping("/ChequeDiscrp")
+//	public String ChequeDiscrp(Model m, HttpSession s, UserModel user) {
+//		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+//		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+//		int count = checkReprocessingService.chequeDiscrpancyPullcount(s);
+//		List<Cheque> list = checkReprocessingService.chequeDiscrpancyCases(s);
+//
+//		m.addAttribute("userlist", userlist);
+//		m.addAttribute("loginuser", loginuser);
+//		m.addAttribute("count", count);
+//		m.addAttribute("list", list);
+//
+//		return "ChequeDiscrPullDePage";
+//
+//	}
 
 	@GetMapping("/ChequeAssigneeResolve")
 	public String ChequeAssigneeResolve(Model m, HttpSession s, UserModel user) {
@@ -242,8 +257,7 @@ public class ChequeController {
 		m.addAttribute("list", list);
 		return "ChequePrnPull";
 	}
-	
-	
+
 	@GetMapping("/cheqMultiTransPull")
 	public String cheqMultiTransPull(Model m, HttpSession s, UserModel user) {
 		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
@@ -339,6 +353,39 @@ public class ChequeController {
 		return "ChequeDEPage";
 	}
 
+	@GetMapping("/discrpancyDE")
+	public String discrpancyDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
+			Model m, HttpSession s) {
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeDataEntryModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s,
+				callID);
+		List<String> displaydata = chequeservice.fetchdiscripancytag();
+
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("discrplist", discrplist);
+		m.addAttribute("displaydata", displaydata);
+
+		return "ChequeDiscrPullDePage";
+
+	}
+
+//	@GetMapping("/discrpancyDE")
+//	public String discrpancyDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
+//			Model m, HttpSession s) {
+//		String currentdate = jdbctemplate.queryForObject(
+//				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+//				String.class);
+//		List<ChequeReprocessingModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s,
+//				callID);
+//
+//		s.setAttribute("currentdate", currentdate);
+//		m.addAttribute("discrplist", discrplist);
+//		return "ChequeDiscrpDE";
+//
+//	}
+
 	@GetMapping("/repatDE") // policy no and call id through fetch data in repat pull from database
 	public String repatDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
@@ -429,23 +476,21 @@ public class ChequeController {
 
 		return "ChequePRNDE";
 	}
-	
-	
+
 	@GetMapping("/MultiTransDE")
-	public String MultiTransDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
-			HttpSession s) {
+	public String MultiTransDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
+			Model m, HttpSession s) {
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
-		List<ChequeReprocessingModel> MultiTranlist = checkReprocessingService.fetchChequeMultiTransDEPolicy(policyNo, s, callID);
+		List<ChequeReprocessingModel> MultiTranlist = checkReprocessingService.fetchChequeMultiTransDEPolicy(policyNo,
+				s, callID);
 
 		m.addAttribute("MultiTranlist", MultiTranlist);
 		s.setAttribute("currentdate", currentdate);
 
 		return "ChequeMultiTransDE";
 	}
-	
-	
 
 	@GetMapping("/getIfscDetails")
 	@ResponseBody
@@ -467,21 +512,6 @@ public class ChequeController {
 		}
 	}
 
-	@GetMapping("/discrpancyDE")
-	public String discrpancyDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
-			Model m, HttpSession s) {
-		String currentdate = jdbctemplate.queryForObject(
-				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
-				String.class);
-		List<ChequeReprocessingModel> discrplist = checkReprocessingService.fetchChequeDiscrpancyDEPolicy(policyNo, s,
-				callID);
-
-		s.setAttribute("currentdate", currentdate);
-		m.addAttribute("discrplist", discrplist);
-		return "ChequeDiscrpDE";
-
-	}
-
 	@GetMapping("/AssigneeDE")
 	public String AssigneeDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
@@ -499,7 +529,6 @@ public class ChequeController {
 		return "ChequeAssigneeResloveDE";
 
 	}
-
 
 	@PostMapping("/saveReconsile")
 	public String saveReconsile(@RequestParam("policyNo") String policyNo,
@@ -529,24 +558,22 @@ public class ChequeController {
 	@PostMapping("/saveMultiTransPull")
 	public String saveMultiTransPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute ChequeReprocessingModel chequePrn, Model m, RedirectAttributes attribute) {
-		String updateMultiTransPage  = chequeRepo.updateMultiTansaction(chequePrn);
+		String updateMultiTransPage = chequeRepo.updateMultiTansaction(chequePrn);
 
 		return "redirect:/Cheque/cheqMultiTransPull";
 
 	}
-	
-	
-	
+
 	@PostMapping("/saveDiscrpPull")
 	public String saveDiscrpPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute ChequeReprocessingModel Discrp, Model m,
 			RedirectAttributes attribute) {
-		if (discrepancy.getRemarks().equals("Not ok")) {
+		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().equals("")) {
 
-			String updateDiscrpPage = chequeRepo.saveDiscrpencyPage(Discrp);
+			String updateOneRupee = chequeRepo.saveOneRupee(Discrp);
 
 		} else {
-			String updateOneRupee = chequeRepo.saveOneRupee(Discrp);
+			String updateDiscrpPage = chequeRepo.saveDiscrpencyPage(Discrp);
 		}
 
 		return "redirect:/Cheque/ChequeDiscrp";
@@ -558,7 +585,6 @@ public class ChequeController {
 			@RequestParam("policyNo") String policyNo, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 
-		
 		if (discrepancy.getReservedPool() != null  && !discrepancy.getReservedPool().equals("")) {
 
 			String updateReserved = chequeRepo.updateReserveDe(cheque);
@@ -577,6 +603,21 @@ public class ChequeController {
 
 		}
 
+//		if (cheque.getReservedPool() != null && !cheque.getReservedPool().equals("")) {
+//
+//			String updateReserved = chequeRepo.updateReserveDe(cheque);
+//
+//			return "redirect:/Cheque/ChequeCases";
+//		} else if (cheque.getDiscrepancyRemark()!=null) {
+//			
+//			String insertdiscr = chequeRepo.saveDis(cheque);
+//
+//			return "redirect:/Cheque/ChequeCases";
+//		} else {
+//			String updateOneRupee = chequeRepo.updateOneRupee(cheque);
+//
+//			return "redirect:/Cheque/ChequeCases?policyno=" + policyNo + "&callid=" + callID;
+//		}
 	}
 
 	@PostMapping("/saveRepatPull")
@@ -604,7 +645,7 @@ public class ChequeController {
 			@RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
 
 		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().equals("")) {
-		
+
 			String updateOneRupee = chequeRepo.updateAssigneeResolveOneRuee(cheque);
 			// return "redirect:/Cheque/repatPull?policyno=" + policyNo + "&callid=" +
 			// callID;

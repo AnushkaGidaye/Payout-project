@@ -137,7 +137,7 @@ public class ChequeServiceImpl implements ChequeService {
 
 
 	@Override
-	public List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
+	public List<ChequeDataEntryModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
 		
 		return cheqReprocessingRepo.fetchChequeDiscrpancyDEPolicy(policyNo, s, callId);
 	}

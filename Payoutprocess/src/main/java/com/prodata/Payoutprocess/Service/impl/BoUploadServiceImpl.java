@@ -172,7 +172,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery1]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery1]");
 		String sql = " insert into [payout].[dbo].[tbl_MwpaQuery1]([Col1],[upl_date],[upl_name]) values (:col1,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaqueryOne(sql, paramList1);
@@ -193,7 +193,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery2]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MwpaQuery2]");
 		String sql = " insert into [payout].[dbo].[tbl_MwpaQuery2]([Contract],[ProductCode],[Statcode],[CustIndicator],[DeathDate],[Srcebus],[upl_date],[upl_name]) values (:contract,:productCode,:statCode,:custIndicator,:deathDate,:srcebus,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaquery(sql, paramList2);
@@ -220,7 +220,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport5]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport5]");
 		String sql = " insert into [payout].[dbo].[tbl_MWPAReport5]([Chdrnum],[Role],[Clntnum],[upl_date],[upl_name]) values (:chdrnum,:role,:clntnum,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaReport5query(sql, paramList3);
@@ -243,7 +243,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport6]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MWPAReport6]");
 		String sql = " insert into [payout].[dbo].[tbl_MWPAReport6]([ClientNumber],[CustFullName],[upl_date],[upl_name]) values (:clientNumber,:custFullName,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertmwpaReport6query(sql, paramList4);
@@ -265,7 +265,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_stale]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_stale]");
 		String sql = "insert into [payout].[dbo].[tbl_stale]([Status],[RunDate],[StartTime],[EndTime],[Messages],[MessageData],[contract],[trnvalue1],[trn_no1],[amt1],[trnvalue2],[trn_no2],[amt2],[trnvalue3],[trn_no3],[amt3],[trnvalue4],[trn_no4],[amt4],[trnvalue5],[trn_no5],[amt5],[upl_date],[upl_name]) values (:status,:runDate,:startTime,:endTime,:messages,:messageData,:contract,:trnNo1,:trnNum1, :trnAmt1,:trnNo2,:trnNum2,:trnAmt2,:trnNo3,:trnNum3,:trnAmt3,:trnNo4,:trnNum4,:trnAmt4,:trnNo5,:trnNum5,:trnAmt5,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertstale(sql, paramList);

@@ -103,7 +103,7 @@ public class ReversalReprocessController {
 
 		System.out.println("file  " + dropdownfiles);
 
-		if ("Reprocess Upload File Conso".equalsIgnoreCase(dropdownfiles.trim())) {
+		if ("Reprocess Upload File".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ReprocessUploadConsoFileController.class);
 

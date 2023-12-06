@@ -49,6 +49,10 @@
 <spring:url value="../js/RepatDE.js" var="repatedejs" />
 <script src="${ repatedejs }"></script>
 
+<%-- <spring:url value="../js/LoanDE.js" var="repatedejs" /> --%>
+<%-- <script src="${ repatedejs }"></script> --%>
+
+
 <link rel="stylesheet" href="../css/DE.css">
 
 
@@ -385,7 +389,7 @@
 																<option value="select">---Select---</option>
 																<option value="NEFT" id="neft">NEFT</option>
 																<option value="Direct Credit" id="directcredit">Direct Credit</option>
-																<option value="Direct-NRE" id="fmode">Direct Credit-NRE</option>
+																<option value="Direct Credit-NRE" id="fmode">Direct Credit-NRE</option>
 																<option value="NEFT-NRE" id="gmode">NEFT-NRE</option>
 																<option value="Cheque" id="cheque">cheque</option>
 																<select></td>
@@ -700,15 +704,18 @@
 
 														<td>Discrepancy Tag :</td>
 														<td>
-															<div class="disctag" id="reasonsdis" style="display: none;" >
+															<div class="disctag" id="reasonsdis"
+																style="display: none;">
 
-																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyTag"
-																	items="${ displaydata }" path="displaydata" />
+																<form:checkboxes var="displaydata" id="discripancytag"
+																	name="discrepancyTag" items="${ displaydata }"
+																	path="displaydata" />
 																<!-- </br>  -->
 																<input type="checkbox" name="discrepancyTag"
 																	value="${ displaydata }" id="othersreason"> <span
 																	id="others">OTHER</span> <input type="text"
-																	name="discrepancyTag" id="adddiscr" autocomplete="off">
+																	name="discrepancyTag" autocomplete="off"
+																	style="width: 650px;">
 
 															</div>
 														</td>
