@@ -121,7 +121,7 @@ public interface ChequeRepo {
 
 	List<ChequeReprocessingModel> fetchChequePRNDEPolicy(String policyNo, HttpSession s, String callId);
 	
-	List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
+	List<ChequeDataEntryModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
 	
 	List<ChequeReprocessingModel> fetchChequeOneRsDEPolicy(String policyNo, HttpSession s, String callId);
 	

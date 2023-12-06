@@ -125,9 +125,9 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		
 		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocess] (\r\n"
 				+ "    SpoolDate, CustomerName, PRNNo, mode, PolicyNo, Amount,\r\n"
-				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR\r\n" + ") \r\n" + "SELECT \r\n"
+				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR,DecisionReason\r\n" + ") \r\n" + "SELECT \r\n"
 				+ "    Date, CustomerName, PRN, ReqnType, contractNo, NetAmt,\r\n"
-				+ "    ClientID,PaymentReason,Productcode, FinalRemark,DESCR FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
+				+ "    ClientID,PaymentReason,Productcode, FinalRemark,DESCR,StatusDecision FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
 				+ "WHERE DisbursalDate = 'PRN REVERSED'\r\n" + "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n"
 				+ "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
 				+ ");\r\n" + "");
@@ -150,7 +150,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor ='CAMS',OWNERSHIP='CAMS'  where  DESCR like '%SUPW%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocess set Vendor='CAMS',OWNERSHIP='Vasant Chavan' where DESCR  like '%GL%'");
+				"update [payout].[dbo].ReversalReprocess set Vendor='CAMS MUMBAI',OWNERSHIP='Vasant Chavan' where DESCR  like '%GL%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA',OWNERSHIP='Nikita Joshi' where DESCR  like '%CHQ%'");
 		jdbctemplate.update(
@@ -174,7 +174,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS',OWNERSHIP='CAMS' where DESCR  like '%SUPW %' ");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Nikita Joshi' where DESCR  like '%PENAL INTEREST%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Bhumika Dhawale' where DESCR  like '%PENAL INTEREST%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS',OWNERSHIP='CAMS' where DESCR  like '%SBMAFC%'");
 		jdbctemplate.update(
@@ -184,11 +184,11 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Nikita Joshi' where DESCR like '%cheques reprocessing%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Nikita Joshi' where DESCR like 'AN%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Bhumika Dhawale' where DESCR like 'AN%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS',OWNERSHIP='CAMS' where DESCR like 'EX CALL ID%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Nikita Joshi' where DESCR like 'DG%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Bhumika Dhawale' where DESCR like 'DG%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='IPRU' where DESCR like 'INTERIM BOUNS%'");
 		jdbctemplate.update(
@@ -198,7 +198,10 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Anjali Pataye' where DESCR  like 'REPROCESS CLAIM CASE%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set Vendor='CAMS',OWNERSHIP='Vasant Chavan' where DESCR  like 'LAN#%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS MUMBAI',OWNERSHIP='Vasant Chavan' where DESCR  like 'LAN#%'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='Siddhant Baniya' where DESCR  like '%TOF%'");
+		
 		jdbctemplate.update(
 				"update a set a.OWNERSHIP = b.ownership from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor='Prodata' and b.vendor='Prodata'");
 		jdbctemplate.update(
@@ -213,8 +216,8 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 				"update [payout].[dbo].[ReversalReprocess] set ReprocessPendingReason='Reprocess Pending' where ReprocessPendingReason is null");
 		jdbctemplate.update(
 				"update  [payout].[dbo].[ReversalReprocess] set FinalReprocessStatus='Pending' where ReprocessPendingReason='Reprocess Pending'");
-		jdbctemplate.update("update  [ReversalReprocess]  set [Aging Tat]='30 days above' where [Aging Tat] is null");
-		jdbctemplate.update("");
+		jdbctemplate.update("update  [payout].[dbo].[ReversalReprocess]  set [Aging Tat]='30 days above' where [Aging Tat] is null");
+		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set DecisionReason='Cordys Reversal' where Mode='1' and (DecisionReason is null  or DecisionReason='')");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");

@@ -5,10 +5,83 @@ public class ChequeDataEntryModel {
 	recvddatedateformat,Holdcallid,holdflag,holdDate,holdsubtype,holdowner,
 	location1,holdReason,callsource,sumAssured,stampDuty,ContractSuspence_amount,
 	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode,assigneeId, assigneeName,oldIFSC,newIFSCCode,newNM,mergeIfsc,
-	paymentMode,bankName,vPolicyNo,accountNo,Vaccount,ifscCode,custFullName,nMCode,branchname;
+	paymentMode,bankName,vPolicyNo,accountNo,Vaccount,ifscCode,custFullName,nMCode,branchname,clientNumber,indicator,discrepancyTag,otherReason,
+	chequeCopy,passbook,bankStatement,discrepancyRaised,nreNroIndication;
 
 	
 	
+	public String getOtherReason() {
+		return otherReason;
+	}
+
+	public void setOtherReason(String otherReason) {
+		this.otherReason = otherReason;
+	}
+
+	public String getNreNroIndication() {
+		return nreNroIndication;
+	}
+
+	public void setNreNroIndication(String nreNroIndication) {
+		this.nreNroIndication = nreNroIndication;
+	}
+
+	public String getDiscrepancyRaised() {
+		return discrepancyRaised;
+	}
+
+	public void setDiscrepancyRaised(String discrepancyRaised) {
+		this.discrepancyRaised = discrepancyRaised;
+	}
+
+	public String getChequeCopy() {
+		return chequeCopy;
+	}
+
+	public void setChequeCopy(String chequeCopy) {
+		this.chequeCopy = chequeCopy;
+	}
+
+	public String getPassbook() {
+		return passbook;
+	}
+
+	public void setPassbook(String passbook) {
+		this.passbook = passbook;
+	}
+
+	public String getBankStatement() {
+		return bankStatement;
+	}
+
+	public void setBankStatement(String bankStatement) {
+		this.bankStatement = bankStatement;
+	}
+
+	public String getClientNumber() {
+		return clientNumber;
+	}
+
+	public void setClientNumber(String clientNumber) {
+		this.clientNumber = clientNumber;
+	}
+
+	public String getIndicator() {
+		return indicator;
+	}
+
+	public void setIndicator(String indicator) {
+		this.indicator = indicator;
+	}
+
+	public String getDiscrepancyTag() {
+		return discrepancyTag;
+	}
+
+	public void setDiscrepancyTag(String discrepancyTag) {
+		this.discrepancyTag = discrepancyTag;
+	}
+
 	public String getvPolicyNo() {
 		return vPolicyNo;
 	}
@@ -331,6 +404,11 @@ public class ChequeDataEntryModel {
 
 	
 
+	
+
+
+
+
 
 	@Override
 	public String toString() {
@@ -346,8 +424,12 @@ public class ChequeDataEntryModel {
 				+ oldIFSC + ", newIFSCCode=" + newIFSCCode + ", newNM=" + newNM + ", mergeIfsc=" + mergeIfsc
 				+ ", paymentMode=" + paymentMode + ", bankName=" + bankName + ", vPolicyNo=" + vPolicyNo
 				+ ", accountNo=" + accountNo + ", Vaccount=" + Vaccount + ", ifscCode=" + ifscCode + ", custFullName="
-				+ custFullName + ", nMCode=" + nMCode + ", branchname=" + branchname + "]";
+				+ custFullName + ", nMCode=" + nMCode + ", branchname=" + branchname + ", clientNumber=" + clientNumber
+				+ ", indicator=" + indicator + ", discrepancyTag=" + discrepancyTag + ", otherReason=" + otherReason
+				+ ", chequeCopy=" + chequeCopy + ", passbook=" + passbook + ", bankStatement=" + bankStatement
+				+ ", discrepancyRaised=" + discrepancyRaised + ", nreNroIndication=" + nreNroIndication + "]";
 	}
+
 
 
 	public ChequeDataEntryModel(String callid, String policyno, String applicationno, String subtype,
@@ -357,7 +439,9 @@ public class ChequeDataEntryModel {
 			String charges, String drcode, String masterBankAccount, String masterIFSC, String masterNmCode,
 			String assigneeId, String assigneeName, String oldIFSC, String newIFSCCode, String newNM, String mergeIfsc,
 			String paymentMode, String bankName, String vPolicyNo, String accountNo, String vaccount, String ifscCode,
-			String custFullName, String nMCode, String branchname) {
+			String custFullName, String nMCode, String branchname, String clientNumber, String indicator,
+			String discrepancyTag, String chequeCopy, String passbook, String bankStatement, String discrepancyRaised,
+			String nreNroIndication) {
 		super();
 		this.callid = callid;
 		this.policyno = policyno;
@@ -398,6 +482,14 @@ public class ChequeDataEntryModel {
 		this.custFullName = custFullName;
 		this.nMCode = nMCode;
 		this.branchname = branchname;
+		this.clientNumber = clientNumber;
+		this.indicator = indicator;
+		this.discrepancyTag = discrepancyTag;
+		this.chequeCopy = chequeCopy;
+		this.passbook = passbook;
+		this.bankStatement = bankStatement;
+		this.discrepancyRaised = discrepancyRaised;
+		this.nreNroIndication = nreNroIndication;
 	}
 
 	public ChequeDataEntryModel() {
