@@ -147,7 +147,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1] set bankaccno = RTRIM(bankaccno)");
 		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1] set bankaccno = LTRIM(bankaccno)");
-		jdbctemplate.update("delete from payinpayoutdetailsR1 where reqntype in ('1','A','8')");
+	//	jdbctemplate.update("delete from payinpayoutdetailsR1 where reqntype in ('1','A','8')");
 		jdbctemplate.update(
 				"with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
 
@@ -466,7 +466,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			if (coinitiated.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark=?,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark=?,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ? where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getRemarks(), coinitiated.getDiscripancytag(), coinitiated.getBankproof(),
@@ -522,7 +522,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			if (coinitiated.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N', status = ? , finalRemark=? ,[current_Status] = 'REONE DONE',Bank_Proof = ?  where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N', status = ? , finalRemark=? ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?  where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getRemarks(), coinitiated.getDiscripancytag(), coinitiated.getBankproof(),

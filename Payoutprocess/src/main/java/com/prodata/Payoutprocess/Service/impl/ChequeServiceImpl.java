@@ -137,7 +137,7 @@ public class ChequeServiceImpl implements ChequeService {
 
 
 	@Override
-	public List<ChequeReprocessingModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
+	public List<ChequeDataEntryModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId) {
 		
 		return cheqReprocessingRepo.fetchChequeDiscrpancyDEPolicy(policyNo, s, callId);
 	}
@@ -244,6 +244,16 @@ public class ChequeServiceImpl implements ChequeService {
 	@Override
 	public List<Cheque> chequeMulipTransPullCases(HttpSession s) {
 		return cheqReprocessingRepo.chequeMultiTransCases(s);
+	}
+
+	@Override
+	public int chequeDEResrveCount(HttpSession s) {
+		return cheqReprocessingRepo.chequeDEReserveCount(s);
+	}
+
+	@Override
+	public List<Cheque> chequeDEReserveList(HttpSession s) {
+		return cheqReprocessingRepo.chequeDEReserveList(s);
 	}
 
 	

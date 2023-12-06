@@ -97,6 +97,12 @@ public class SurrenderReUploadController {
 
 			fileProcessor = context.getBean(LppsfileuplSurrender.class);
 		}
+		
+		else if ("Repat File".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(RepatUploadSurrender.class);
+		}
+		
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -156,9 +162,15 @@ public class SurrenderReUploadController {
 			model.addAttribute("validationMessage", "Assign by me Sucessfully Uploaded ...!");
 
 		}
+		
+		else if (response.equals("lpps sucess")) {
+
+			model.addAttribute("validationMessage", "LPPS File Sucessfully Uploaded ...!");
+
+		}
 
 		List<String> uploadList = surrenderRepo.fetchFileName();
-		model.addAttribute("uploadList", uploadList);
+		model.addAttribute("uploadList2", uploadList);
 
 		int decount, disccount, re1count;
 		decount = surrenderRepo.getDeCount();

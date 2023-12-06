@@ -32,7 +32,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 		if (T_180Flag.equals("N")) {
 
-			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set [maturitydate] = FORMAT(cast([maturitydate] as date),'dd-MM-yyyy') where appno is NULL");
+			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set [maturitydate] =
+			// FORMAT(cast([maturitydate] as date),'dd-MM-yyyy') where appno is NULL");
 
 			jdbctemplate.update(
 					"update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[basic_d] b where a.contractno=b.contractno");
@@ -65,7 +66,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.bankaccno = b.modify_banckAccNo from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankaccno is null");
 			jdbctemplate.update(
 					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandatestatus is null");
-			//jdbctemplate.update("update [payout].[dbo].payoutfile set effectivedate = FORMAT(cast(effectivedate as date),'dd-MM-yyyy')");
+			// jdbctemplate.update("update [payout].[dbo].payoutfile set effectivedate =
+			// FORMAT(cast(effectivedate as date),'dd-MM-yyyy')");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'True' where epmac=bankaccno");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=bankaccno");
 			jdbctemplate.update(
@@ -109,8 +111,19 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] SET custname = custfullname , onersname = rs1name where custname is NULL and onersname is NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set custname = LOWER(custname) , onersname = LOWER(onersname) where custname is NOT NULL and onersname is NOT NULL");
+			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs
+			// Not Found' where onersname is NULL");
+
+			//=============================query added 30.11.2023===================================
+			//jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
+			
+			jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
+
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where onersname is NULL");
+					"update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where sheet_BeneName is null and remark is null");
+			
+			//=============================End=================================
+
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set custname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(custname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where custname is NOT NULL");
 			jdbctemplate.update(
@@ -123,16 +136,24 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,3,LEN(onersname)-1) where (onersname like 'mr%' OR onersname like 'ms%') and onersname is NOT NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
+			// =============================New query added(29.11.2023)===========================================
+			jdbctemplate.update("update payoutfile set rs1name=sheet_BeneName where rs1name is null");
+			
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS ONE RS' , flag='N' , assignto = 'System Done' where custname = onersname");
+					"UPDATE a SET a.finalRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process', a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND a.custname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name and a.remark is null;");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where onersname = 'NA'");
+					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where sheet_BeneName='NA' and remark is null");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
+					"update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(sheet_BeneName,LEN(sheet_BeneName)-5,LEN(sheet_BeneName)) or SUBSTRING(custname,0,7) = SUBSTRING(sheet_BeneName,0,7) or SUBSTRING(sheet_BeneName,0,LEN(sheet_BeneName)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is null and remark is null");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where remark is NULL and [accno remark] != 'No Mandate'");
+					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check', [current_Status] = 'REONE PENDING' where custname != sheet_BeneName and remark is null");
 
-			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+//			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS ONE RS' , flag='N' , assignto = 'System Done' where custname = onersname");
+//			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where onersname = 'NA'");
+//			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
+//			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where remark is NULL and [accno remark] != 'No Mandate'");
+
+			// ----------------------------------------end-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set clientnumber = trusteeclientid where trusteeclientid is not null and [accno remark] != 'No Mandate'");
@@ -140,7 +161,6 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set custfullname = trusteename where trusteename is not null and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set deathdate='-' where deathdate='99999999' and [accno remark] != 'No Mandate'");
-
 			jdbctemplate.update(
 					"update [payout].[dbo].payoutfile set len_AccNo = LEN(bankaccno) where len_AccNo is NULL and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
@@ -155,16 +175,18 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number',flag='D' where ifsccode like 'ICIC%' and len_AccNo <> '12' and  [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',flag='D' where ifsccode like 'PMC%' and [accno remark] != 'No Mandate'");
+			jdbctemplate.update(
+					"update a set a.current_Status = 'DISCREPANCY POOL',a.discripancyreason='Wrong Mode',a.flag='D' from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.reqntype in ('1','8','A') and [accno remark] != 'No Mandate'");
 
 		} else if (T_04Flag.equals("N")) {
-			
+
 			System.out.println("flag-----n");
 
 //			jdbctemplate.update(
 //					"update [payout].[dbo].[payoutfile] set maturitydate = FORMAT(cast(maturitydate as date),'dd-MM-yyyy') where type is null");
-			
+
 			jdbctemplate.update("");
-			
+
 			jdbctemplate.update(
 					"update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[basic_d] b where a.contractno=b.contractno");
 
@@ -321,26 +343,35 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //			jdbctemplate.update(
 //					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',T04_Flag='D' where ifsccode like 'PMC%'");
 
-		} 
-		else if (T_01Flag.equals("N")) {
-			//jdbctemplate.update("update [payout].[dbo].[emp] set Dateflag='Y' where TRY_CONVERT(DATETIME2, recvdate, 121) >= DATEADD(MONTH, -3, GETDATE())");
-			//jdbctemplate.update("update a set T01_Remarks='Data Entry' from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where a.contractno=b.policyno and b.flag='Y'");
+		} else if (T_01Flag.equals("N")) {
+			// jdbctemplate.update("update [payout].[dbo].[emp] set Dateflag='Y' where
+			// TRY_CONVERT(DATETIME2, recvdate, 121) >= DATEADD(MONTH, -3, GETDATE())");
+			// jdbctemplate.update("update a set T01_Remarks='Data Entry' from
+			// [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where
+			// a.contractno=b.policyno and b.flag='Y'");
 			System.out.println("Dateflag");
 			jdbctemplate.update("update [payout].[dbo].[emp] set conDate=recvdate where recvdate is not null");
-			jdbctemplate.update("update [payout].[dbo].[emp] set conDate= REPLACE(conDate, '/', '-') where  recvdate is not null");
-			jdbctemplate.update("update  [payout].[dbo].[emp] set ThreeMonthsAgoDate=CONVERT(NVARCHAR(10), DATEADD(MONTH, -3, GETDATE()), 105) where  recvdate is not null");
-			jdbctemplate.update("update [payout].[dbo].[emp] set Dateflag='Y' where   CONVERT(date,conDate,105)>=CONVERT(date,ThreeMonthsAgoDate,105)");
-			
-			jdbctemplate.update("update a set a.T01_Flag='Y' from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b WHERE a.contractno=b.policyno and b.Dateflag='Y'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[emp] set conDate= REPLACE(conDate, '/', '-') where  recvdate is not null");
+			jdbctemplate.update(
+					"update  [payout].[dbo].[emp] set ThreeMonthsAgoDate=CONVERT(NVARCHAR(10), DATEADD(MONTH, -3, GETDATE()), 105) where  recvdate is not null");
+			jdbctemplate.update(
+					"update [payout].[dbo].[emp] set Dateflag='Y' where   CONVERT(date,conDate,105)>=CONVERT(date,ThreeMonthsAgoDate,105)");
 
-			jdbctemplate.update("update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where b.flag='Y' and a.contractno=b.policyno");
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
+			jdbctemplate.update(
+					"update a set a.T01_Flag='Y' from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b WHERE a.contractno=b.policyno and b.Dateflag='Y'");
+
+			jdbctemplate.update(
+					"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[payoutfile] a,[payout].[dbo].[emp] b where b.flag='Y' and a.contractno=b.policyno");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[payoutfile] acc  where payoutfile.contractno = acc.contractno)");
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'True' where epmac=bankaccno");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set truefasle = 'False' where epmac!=bankaccno");
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set [accno remark] = 'Epm Acc' where truefasle = 'True'");		
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set [accno remark] = 'Epm Acc' where truefasle = 'True'");
 			//////////////////////////////////////////////////////////////////////////////////////////
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -375,10 +406,23 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 //			jdbctemplate.update("update [payout].[dbo].[payoutfile] set [T01_Remarks] = 'Ok To Process' , [current_Status] = 'REONE DONE' , [T01_finalRemarks] = 'OK TO PROCESS ONE RS' , T01_Flag='N' , [T01_assignto] = 'System Done' where custname = onersname and maturitydate = '"+ DateT01 + "'");
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set [T01_Remarks] = 'Ok To Process' , [current_Status] = 'REONE DONE' , [T01_finalRemarks] = 'OK TO PROCESS ONE RS' , [T01_assignto] = 'System Done' where custname = onersname and maturitydate = '"+ DateT01 + "'");
-			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING' , T01_Flag='Y' where onersname = 'NA' and maturitydate ='"+ DateT01 + "'");
-			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T01_Flag='Y'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL and maturitydate = '"+ DateT01 + "'");
-			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks = 'Need To Be Check' , [current_Status] = 'REONE PENDING' , T01_Flag='Y' where T04_Remarks is NULL and maturitydate = '"+ DateT01 + "'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set [T01_Remarks] = 'Ok To Process' , [current_Status] = 'REONE DONE' , [T01_finalRemarks] = 'OK TO PROCESS ONE RS' , [T01_assignto] = 'System Done' where custname = onersname and maturitydate = '"
+							+ DateT01 + "'");
+			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks =
+			// 'Need To Be Check' , [current_Status] = 'REONE PENDING' , T01_Flag='Y' where
+			// onersname = 'NA' and maturitydate ='"+ DateT01 + "'");
+			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks
+			// ='Partial OK' , [current_Status] = 'REONE PENDING' , T01_Flag='Y' WHERE
+			// (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) =
+			// SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or
+			// SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or
+			// SUBSTRING(onersname,0,LEN(onersname)/2) =
+			// SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL and maturitydate =
+			// '"+ DateT01 + "'");
+			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set T01_Remarks =
+			// 'Need To Be Check' , [current_Status] = 'REONE PENDING' , T01_Flag='Y' where
+			// T04_Remarks is NULL and maturitydate = '"+ DateT01 + "'");
 
 		}
 

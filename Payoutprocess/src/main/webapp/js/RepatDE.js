@@ -535,7 +535,7 @@ $(document).ready(function() {
 													"input[name='discrepancyTag']")
 													.is(":checked")
 													|| $(
-															"input[name='othersreason']")
+															"input[name='DiscrepancyTag']")
 															.is(":checked")) {
 												// return true;
 											} else {

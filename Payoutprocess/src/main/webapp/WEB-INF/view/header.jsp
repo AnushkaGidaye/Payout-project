@@ -640,14 +640,20 @@
 																<option>select</option>
 																<option>CNC</option>
 																<option>CNC I Bank</option>
-																<option>Vendor Bifurcation</option>
+<!-- 																<option>Vendor Bifurcation</option> -->
 																<option>LPPS File</option>
-																<option>Assign By me</option>
+<!-- 																<option>Assign By me</option> -->
 																<option>Hold File</option>
-																<option>Assign to Finops</option>
+<!-- 																<option>Assign to Finops</option> -->
 																<option>Cheque TOT</option>
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
+																<option>Ageing</option>
+																
+<!-- 															    <option>NatureOfRefund</option> -->
+																																
+																
+ 
 															
 															</select>
 

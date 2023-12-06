@@ -133,11 +133,11 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "						where a.callid=b.CALL_ID and Mapp_Flag in ('AssigneeToMe', 'Pending')");
 
 		jdbctemplate.update(
-				"update a set a.Current_Status='PAYMENT PROCESS DONE', Mapp_Flag='PaymentDone'  from tbl_surrender a, Cordys_Status_Allocation_PRN_Surrender b where b.STATUS like '%DONE%' and Mapp_Flag='CordysY'");
+				"update a set a.Current_Status='PAYMENT PROCESS DONE', Mapp_Flag='PaymentDone'  from tbl_surrender a, Cordys_Case_Status_Report_Surrender b where b.STATUS like '%DONE%' and Mapp_Flag='CordysY'");
 		jdbctemplate.update(
-				"update a set a.Current_Status='Payment Creation pending' , Mapp_Flag='Payment_Y' from tbl_surrender a, Cordys_Status_Allocation_PRN_Surrender b where b.STATUS like '%FAILED%' and Mapp_Flag='CordysY'");
+				"update a set a.Current_Status='Payment Creation pending' , Mapp_Flag='Payment_Y' from tbl_surrender a, Cordys_Case_Status_Report_Surrender b where b.STATUS like '%FAILED%' and Mapp_Flag='CordysY'");
 		jdbctemplate.update(
-				"update a set a.Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y'  from tbl_surrender a, Cordys_Status_Allocation_PRN_Surrender b where b.STATUS like '%Case on Hold, Cannot generate PRN%' and Mapp_Flag='CordysY'");
+				"update a set a.Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y'  from tbl_surrender a, Cordys_Case_Status_Report_Surrender b where b.STATUS like '%Case on Hold, Cannot generate PRN%' and Mapp_Flag='CordysY'");
 
 		jdbctemplate.update(
 				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile b where a.policyno = b.rldgacct");
@@ -158,6 +158,25 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
+
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
 //		jdbctemplate.update("");
 
@@ -781,6 +800,25 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
 
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
 		return surrenderUploadRepo.insertcordysreportprn(sql, paramList);
 	}
 
@@ -883,6 +921,25 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Name Mismatch' , Current_Status='Name Mismatch' where OneRsRemarkFinal not in ('OK TO PROCESS', 'Ok To Process OneRS')");
+
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
 		return surrenderUploadRepo.insertSurrenderOneRs(sql, paramList);
 
@@ -1151,7 +1208,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		jdbctemplate.update("");
+		jdbctemplate.update(
+				"update a set a.RepatStatus=b.Remark from tbl_surrender a, SurrenderRepatStatus b where a.policyno=b.PolicyNo");
 
 		return surrenderUploadRepo.insertRepatStatus(sql, paramList);
 	}
@@ -1341,6 +1399,25 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.PRN_NUMBER=b.PRNnumber, PRN_uplDate = CONVERT(varchar, GETDATE(), 127) from tbl_surrender a, PRN_Upload_Surrender b where a.policyno=b.Policy_no");
 
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
 		return surrenderUploadRepo.insertPRNUpload(sql, paramList);
 	}
 
@@ -1472,6 +1549,25 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.AssignToMeUpload=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved'  from  tbl_surrender a, [assignebyme_Surrender] b where a.policyno = b.policyno and a.callid=b.callid and Current_Status in ('Discrepancy Pool', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC')");
 
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
 		return surrenderUploadRepo.insertassigntome(sql, paramList);
 	}
 
@@ -1506,19 +1602,37 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[lpps_queryfile_SU]");
-		
+
 		String sql = "insert into [payout].[dbo].[lpps_queryfile_SU] ([rldgcoy],[sacscode],[rldgpfx],[rldgacct],[origcurr],[sacstyp],[sacscurbal],[user_profile],[job_name],[datime],[statcode],[upl_date],[upl_name]) values(:rldgcoy,:sacscode,:rldgpfx,:rldgacct,:origcurr,:sacstyp,:sacscurbal,:userprofile,:jobname,:datime,:statcode,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update(
-				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU b where a.policyno = b.rldgacct and a.lpps_amount is not null");
+				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU b where a.policyno = b.rldgacct and a.lpps_amount is null");
 
 		jdbctemplate.update(
 				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
+
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
 		return surrenderUploadRepo.insertlppsfile(sql, paramList);
 	}

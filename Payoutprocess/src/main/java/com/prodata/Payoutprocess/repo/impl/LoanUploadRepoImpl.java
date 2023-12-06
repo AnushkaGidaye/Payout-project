@@ -59,7 +59,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 	@Override
 	public String updateOneRupee(LoanReprocessingModel loan) {
 
-		String sql = "update [payout].[dbo].[LoanMasterFile] set DataEntryFlag='Y',NmCode=?,accountNo=?,ifsc=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=?,discrepancyRemark=?,nrenro=? where policyno=?";
+		String sql = "update [payout].[dbo].[LoanMasterFile] set dataEntryDate=convert(varchar, getdate(), 23),DataEntryFlag='Y',NmCode=?,accountNo=?,ifsc=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=?,discrepancyRemark=?,nrenro=? where policyno=?";
 		jdbctemplate.update(sql, loan.getnMCode(), loan.getAccountNo(), loan.getIfsc(), loan.getDiscrepancyRaised(),
 				loan.getRemarks(), loan.getRemarksBY(), loan.getRemarkDate(), loan.getChequeCopy(), loan.getPassbook(),
 				loan.getBankStatement(), loan.getDiscrepancyRemark(), loan.getNreNroIndication(), loan.getPolicyno());
@@ -69,7 +69,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 	@Override
 	public String saveDis(LoanReprocessingModel loande) {
 
-		String sql = "update [payout].[dbo].[LoanMasterFile] set DataEntryFlag='Y',accountNo=?,ifsc=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=?,discrepancyRemark=?,NmCode=?,nrenro=? where policyno=?";
+		String sql = "update [payout].[dbo].[LoanMasterFile] set dataEntryDate=convert(varchar, getdate(), 23),DataEntryFlag='Y',accountNo=?,ifsc=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=?,discrepancyRemark=?,NmCode=?,nrenro=? where policyno=?";
 		jdbctemplate.update(sql, loande.getAccountNo(), loande.getIfsc(), loande.getDiscrepancyRaised(),
 				loande.getRemarks(), loande.getRemarksBY(), loande.getRemarkDate(), loande.getChequeCopy(),
 				loande.getPassbook(), loande.getBankStatement(), loande.getDiscrepancyRemark(), loande.getnMCode(),
@@ -258,6 +258,31 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		jdbctemplate.update("update a set a.[customer fullname]=b.custfullname from [payout].[dbo].[LoanMasterFile] a, [payout].[dbo].[tbl_payoutContractLevelBO] b where a.policyno=b.contractno");
 
 		return false;
+	}
+
+	@Override
+	public List<LoanReprocessingModel> loanDataEntryExport(String startdate, String enddate) {
+
+		final String query = "select policyno,nrenro,'01',NmCode,ifsc,accountNo,'S',[customer fullname],'','','','','','','','',clientNumber,'' from LoanMasterFile where dataEntryflag='Y' and dataEntryDate between '"+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
+			@Override
+			public List<LoanReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<LoanReprocessingModel> studentList = new ArrayList<LoanReprocessingModel>();
+				while (rs.next()) {
+					LoanReprocessingModel student = new LoanReprocessingModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
 	}
 
 }

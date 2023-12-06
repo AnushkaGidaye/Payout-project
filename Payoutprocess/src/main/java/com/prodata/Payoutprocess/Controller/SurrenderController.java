@@ -80,7 +80,7 @@ public class SurrenderController {
 		return "Surrender";
 
 	}
-	
+
 	@GetMapping("/reUpload2")
 	public String reUpload2(Model m) {
 
@@ -99,8 +99,6 @@ public class SurrenderController {
 		m.addAttribute("downloadlist", downloadlist);
 		return "Surrender";
 	}
-	
-	
 
 	@GetMapping("/excuteQuery")
 	public String excuteQuery() {
@@ -108,9 +106,6 @@ public class SurrenderController {
 		return "Surrender";
 	}
 
-	
-	
-	
 	@GetMapping("/SurrenderCases") // count
 	public String Cheque(Model m, HttpSession s, UserModel user) {
 
@@ -176,8 +171,6 @@ public class SurrenderController {
 
 		return "SurrenderDiscrepancyPool";
 	}
-	
-	
 
 	@GetMapping("/fetchResolvedData") // database through fetch data UI with policy and call id
 	public String fetchResolvedData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID,
@@ -201,13 +194,12 @@ public class SurrenderController {
 		m.addAttribute("displaydatadisc", displaydatadisc);
 
 		return "AssignmentResolvedSurrender";
-		
-		
+
 	}
-	
+
 	@GetMapping("/fetchReservedPoolData") // database through fetch data UI with policy and call id
-	public String fetchReservedPoolData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID,
-			Model m, HttpSession s) {
+	public String fetchReservedPoolData(@RequestParam("policyno") String policyNo,
+			@RequestParam("callid") String callID, Model m, HttpSession s) {
 
 		System.out.println("policy " + policyNo);
 		System.out.println("callId" + callID);
@@ -227,8 +219,7 @@ public class SurrenderController {
 		m.addAttribute("displaydatadisc", displaydatadisc);
 
 		return "ReservedPoolSurrender";
-}
-	
+	}
 
 	@PostMapping("/save")
 	public String save(@ModelAttribute SurrenderDiscModel discrepancy, @ModelAttribute SurrenderModel surrender,
@@ -239,13 +230,13 @@ public class SurrenderController {
 
 //		if (surrender.getReservedPool() != null || surrender.getReservedPool() !='') {
 
-		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
+		if (surrender.getReservedPool() != null && !surrender.getReservedPool().equals("")) {
 
 			String updateReserved = surrenderRepo.updateReserved(surrender);
 			return "redirect:/surrender/SurrenderCases";
 		}
 
-		 if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
+		else if (discrepancy.getDiscrepancyTag() == null && discrepancy.getDiscrepancyTag().isEmpty()) {
 
 			String updateOneRupee = surrenderRepo.updateOneRupee(surrender);
 			return "redirect:/surrender/SurrenderCases";
@@ -262,7 +253,7 @@ public class SurrenderController {
 		}
 
 	}
-	
+
 	@PostMapping("/saveDisc")
 	public String saveDisc(@ModelAttribute SurrenderDiscModel discrepancy, @ModelAttribute SurrenderModel surrender,
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
@@ -278,7 +269,7 @@ public class SurrenderController {
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
-		 if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
+		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
 			String updateOneRupee = surrenderRepo.updateOneRupeeDisc(surrender);
 			return "redirect:/surrender/SurrenderDiscCases";
@@ -344,12 +335,11 @@ public class SurrenderController {
 		}
 
 	}
-	
-	
+
 	@PostMapping("/saveReservedPool")
-	public String saveReservedPool(@ModelAttribute SurrenderDiscModel discrepancy, @ModelAttribute SurrenderModel surrender,
-			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
-			RedirectAttributes attributes) {
+	public String saveReservedPool(@ModelAttribute SurrenderDiscModel discrepancy,
+			@ModelAttribute SurrenderModel surrender, @RequestParam("policyno") String policyno,
+			@RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
 
 //		if (discrepancy.getDiscrepancyTag() == null ) {
 
@@ -361,7 +351,7 @@ public class SurrenderController {
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
-		 if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
+		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
 			String updateOneRupee = surrenderRepo.updateOneRupeeReservedpool(surrender);
 			return "redirect:/surrender/SurrenderDiscCases";
@@ -453,8 +443,7 @@ public class SurrenderController {
 		return "ToDoListSurrenderAssignmentResol";
 
 	}
-	
-	
+
 	@GetMapping("/SurrenderReservedPool") // Discrpancy count
 	public String SurrenderReservedPool(Model m, HttpSession s, UserModel user) {
 
@@ -471,8 +460,6 @@ public class SurrenderController {
 		return "todolistReservePoolSurrender";
 
 	}
-	
-	
 
 	@PostMapping("/searchCase")
 	public String searchCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
@@ -489,5 +476,4 @@ public class SurrenderController {
 		return "ToDoListSurrender";
 	}
 
-	
 }

@@ -34,7 +34,7 @@ public class ChequeReprocessingModel {
 	dENroBankStatement,dENroDiscrepancyTag,deNroRemarks,dENroNOc,dENroLanNO,dENroNocDate,
 	
 	factoryHouse,accountType,type,dispatchBy,instructions,gmid,sasCode,sasType,ownerId,groupname,subgroup,assignee,decision,
-	assigneeResolveRemarkBy,assigneeResolveRemarkdate,multiTransRemarkBy,multiTransRemarkDate;
+	assigneeResolveRemarkBy,assigneeResolveRemarkdate,multiTransRemarkBy,multiTransRemarkDate,reservedPool,otherReason,discrepancyRemark;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -127,6 +127,69 @@ public class ChequeReprocessingModel {
 	
 	
 	
+	
+
+
+	public String getDiscrepancyRemark() {
+		return discrepancyRemark;
+	}
+
+
+
+
+
+
+
+	public void setDiscrepancyRemark(String discrepancyRemark) {
+		this.discrepancyRemark = discrepancyRemark;
+	}
+
+
+
+
+
+
+
+	public String getOtherReason() {
+		return otherReason;
+	}
+
+
+
+
+
+
+
+	public void setOtherReason(String otherReason) {
+		this.otherReason = otherReason;
+	}
+
+
+
+
+
+
+
+	public String getReservedPool() {
+		return reservedPool;
+	}
+
+
+
+
+
+
+
+	public void setReservedPool(String reservedPool) {
+		this.reservedPool = reservedPool;
+	}
+
+
+
+
+
+
+
 	public String getMultiTransRemarkBy() {
 		return multiTransRemarkBy;
 	}
@@ -2403,6 +2466,9 @@ public class ChequeReprocessingModel {
 	
 	
 
+
+
+
 	@Override
 	public String toString() {
 		return "ChequeReprocessingModel [callId=" + callId + ", policyNo=" + policyNo + ", callSource=" + callSource
@@ -2478,8 +2544,13 @@ public class ChequeReprocessingModel {
 				+ ", sasType=" + sasType + ", ownerId=" + ownerId + ", groupname=" + groupname + ", subgroup="
 				+ subgroup + ", assignee=" + assignee + ", decision=" + decision + ", assigneeResolveRemarkBy="
 				+ assigneeResolveRemarkBy + ", assigneeResolveRemarkdate=" + assigneeResolveRemarkdate
-				+ ", multiTransRemarkBy=" + multiTransRemarkBy + ", multiTransRemarkDate=" + multiTransRemarkDate + "]";
+				+ ", multiTransRemarkBy=" + multiTransRemarkBy + ", multiTransRemarkDate=" + multiTransRemarkDate
+				+ ", reservedPool=" + reservedPool + ", otherReason=" + otherReason + ", discrepancyRemark="
+				+ discrepancyRemark + "]";
 	}
+
+
+
 
 
 
@@ -2799,6 +2870,10 @@ public class ChequeReprocessingModel {
 
 
 
+	
+
+
+
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
 			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
@@ -2843,7 +2918,8 @@ public class ChequeReprocessingModel {
 			String dENroLanNO, String dENroNocDate, String factoryHouse, String accountType, String type,
 			String dispatchBy, String instructions, String gmid, String sasCode, String sasType, String ownerId,
 			String groupname, String subgroup, String assignee, String decision, String assigneeResolveRemarkBy,
-			String assigneeResolveRemarkdate, String multiTransRemarkBy, String multiTransRemarkDate) { // all value
+			String assigneeResolveRemarkdate, String multiTransRemarkBy, String multiTransRemarkDate,
+			String reservedPool, String otherReason, String discrepancyRemark) { //all value
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -3087,7 +3163,13 @@ public class ChequeReprocessingModel {
 		this.assigneeResolveRemarkdate = assigneeResolveRemarkdate;
 		this.multiTransRemarkBy = multiTransRemarkBy;
 		this.multiTransRemarkDate = multiTransRemarkDate;
+		this.reservedPool = reservedPool;
+		this.otherReason = otherReason;
+		this.discrepancyRemark = discrepancyRemark;
 	}
+
+
+
 
 
 
@@ -3144,23 +3226,12 @@ public class ChequeReprocessingModel {
         this.holdCallid = holdCallid;
         this.reason = reason;
         this.department = department;
-	
-
-	
-
-
-
-
-	
-
-	
 		OneRsCreditRemarks = oneRsCreditRemarks;
 		OneRsCheckingName = oneRsCheckingName;
 		this.indicator = indicator;
 		this.holdReason = holdReason;
 		this.holdCallid = holdCallid;
-	
-		this.recDate = recDate;
+	    this.recDate = recDate;
 	}
 
 

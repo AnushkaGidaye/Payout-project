@@ -49,6 +49,10 @@
 <spring:url value="../js/RepatDE.js" var="repatedejs" />
 <script src="${ repatedejs }"></script>
 
+<%-- <spring:url value="../js/LoanDE.js" var="repatedejs" /> --%>
+<%-- <script src="${ repatedejs }"></script> --%>
+
+
 <link rel="stylesheet" href="../css/DE.css">
 
 
@@ -385,7 +389,7 @@
 																<option value="select">---Select---</option>
 																<option value="NEFT" id="neft">NEFT</option>
 																<option value="Direct Credit" id="directcredit">Direct Credit</option>
-																<option value="Direct-NRE" id="fmode">Direct Credit-NRE</option>
+																<option value="Direct Credit-NRE" id="fmode">Direct Credit-NRE</option>
 																<option value="NEFT-NRE" id="gmode">NEFT-NRE</option>
 																<option value="Cheque" id="cheque">cheque</option>
 																<select></td>
@@ -464,8 +468,8 @@
 													
 														
 														
-														<td id="tdnoc">NOC  <input type="checkbox" name="noc" id="checkboxnoc">&nbsp;Yes <br> NOC 
-								<input type="checkbox" name="noc" id="checkboxnocno">&nbsp;No
+														<td id="tdnoc">NOC  <input type="checkbox" name="noc" value="Yes" id="checkboxnoc">&nbsp;Yes <br> NOC 
+								<input type="checkbox"  value="No" name="noc" id="checkboxnocno">&nbsp;No
 								</td>
 				 
                  
@@ -700,46 +704,29 @@
 
 														<td>Discrepancy Tag :</td>
 														<td>
-															<div class="disctag" id="reasonsdis" style="display: none;" >
+															<div class="disctag" id="reasonsdis"
+																style="display: none;">
 
-																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyTag"
-																	items="${ displaydata }" path="displaydata" />
+																<form:checkboxes var="displaydata" id="discripancytag"
+																	name="discrepancyTag" items="${ displaydata }"
+																	path="displaydata" />
 																<!-- </br>  -->
-																<input type="checkbox" name="DiscrepancyTag"
+																<input type="checkbox" name="discrepancyTag"
 																	value="${ displaydata }" id="othersreason"> <span
 																	id="others">OTHER</span> <input type="text"
-																	name="discrepancyTag" id="adddiscr" autocomplete="off">
+																	name="discrepancyTag" autocomplete="off"
+																	style="width: 650px;">
 
 															</div>
 														</td>
-
-														<%-- 
-										 			<td>Discrepancy Tag :</td>
-													<td>
-														<div>
-														 <select name="discripancytag" id="discripancytag">
-									<option value="">----select Discrepancy----</option>
-									<c:forEach var="displaydata" items="${displaydata }">
-										<option value="${displaydata}">${displaydata}</option>
-									</c:forEach> 
-									</select><br> <br>
-									
-									<lable id="othersreason"> <b>Other Reason</b></lable>
-								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
-									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
-									type="text" name="adddiscr" id="adddiscr" autocomplete="off"
-									style="width: 650px;"> <br> <br>
-									
-									
-									
-									
-									</div>
-													</td>  --%>
-
-
-
+                                                </tr>
+                                                 <tr>
+														<td>Reserved Pool :</td>
+														<td><input type="text" id="reservedPool"
+															name="reservedPool" value="" onCopy="return false"
+															onDrag="return false" onDrop="return false"
+															onPaste="return false"></td>
 													</tr>
-
 
 
 												</table>
