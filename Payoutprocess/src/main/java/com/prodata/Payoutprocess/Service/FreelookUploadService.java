@@ -156,6 +156,34 @@ public interface FreelookUploadService {
 			String finalRemarkOners, String originalNameRS1, String remark2, String checkerName,
 			List<MapSqlParameterSource> paramList);
 
+	public void insertcordysreportRE(String contractNo, String callId, String callType, String subType, String status,
+			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
+			String bankName, String bankAccountNo, String micrCode, String ifscCode, String sacsCode, String sacsType,
+			String payoutType, String payoutAmount, String receivedDate, String processedDate, String clientId,
+			String customerName, String payType, String allocationDate, String modifiedBy, String cntrlMStatus,
+			String cntrlMPrnNo, String cntrlMMandateNo, String assigneeName, String assigneeNo, String instructions,
+			String medical, String stampDuty, List<MapSqlParameterSource> paramList);
+
+	public String insertcordysreportRE(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertcordysreportprnRE(String contractNo, String callId, String callType, String subType,
+			String status, String vendor, String mandateNumber, String prnNumber, String spaarcStatus,
+			String spaarcRemarks, String leerror, String receivedDate, String processedDate, String allocationDate,
+			String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
+			List<MapSqlParameterSource> paramList);
+
+	public String insertcordysreportprnRE(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertsparrcassignmentRE(String callID, String custType, String recvdDate, String recvdTime,
+			String dateAssign, String timeAssign, String assignedBy, String callCategory, String masterCallType,
+			String callType, String subType, String owner, String commitTAT, String escDate, String tracker,
+			String callSourceRef, String state, String aging_HHMM, String agingHHMM, String hni, String prodCode,
+			String nri, String applicationNo, String policyNo, String channelDescription9,
+			List<MapSqlParameterSource> paramList);
+
+	public String insertsparrcassignmentRE(List<MapSqlParameterSource> paramList, HttpSession s);
+
+ 
 	
 
 }

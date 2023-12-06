@@ -94,9 +94,14 @@
 			</a></li>
 			
 			<li><a href="../freelook/TppResolve"> <span class="icon"><i
-						class="fa-solid fa-external-link"></i></span> <span class="title"
+						class="bi bi-arrow-down-left-square"></i></span> <span class="title"
 					id="lef">TPP Resolve Cases</span>
 			</a></li>
+				<li><a href="../freelook/ReversalReprocess"> <span class="icon"><i
+						class="fa fa-arrows-alt"></i></span> <span class="title"
+					id="lef">Reversal Reprocess</span>
+			</a></li>
+			
 			
 
 <!-- 			<li><a href="../freelook/FreelookMedicalTab"> <span -->
@@ -271,7 +276,7 @@
 
 								<div class="card-body p-4 p-lg-5 text-black">
 
-										<form action="../UploadfreelookFile/reuploadFile" name="excel"
+										<form action="../UploadfreelookFile/uploadFile" name="excel"
 										enctype="multipart/form-data" method="get">
 										
 										<div class="align-items-center mb-3 pb-1" style="text-align:center;">
@@ -307,15 +312,7 @@
 											</div>
 											<div class="col-md-12" style="margin-left: 296px;">
 												<div class="row">
-													<div class="col-md-4 mb-2" style="text-align: end;">
-														<div class="form-outline">
-															<input type="submit" class="mybutton2" id="executebtn"
-																style="background-color: dodgerblue;"
-																formaction="../freelook/exeReupload" formmethod="get"
-																value="Execute Report">
-														</div>
-													</div>
-													<div class="col-md-6 mb-2">
+										 			<div class="col-md-6 mb-2">
 														<div class="form-outline" style="text-align: justify;">
 															<input type="submit" class="mybutton2"
 																style="margin-left: 0;" formmethod="post"

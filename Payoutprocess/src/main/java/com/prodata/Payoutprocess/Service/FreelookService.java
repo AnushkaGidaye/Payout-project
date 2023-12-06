@@ -103,6 +103,15 @@ public interface FreelookService {
 	List<FreelookModel> freelookTppResolveCaseList(HttpSession s);
 
 
+	int freelookReversalReprocessCount(HttpSession s);
+
+
+	List<FreelookModel> freelookReversalReprocessCaseList(HttpSession s);
+
+
+	List<FreelookModel> fetchReversalCases(String policyNo, HttpSession s, String callID);
+
+
  
 
  

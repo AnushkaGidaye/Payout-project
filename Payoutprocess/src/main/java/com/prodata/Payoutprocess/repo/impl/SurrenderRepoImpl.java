@@ -422,7 +422,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				+ "    [payout].[dbo].[cncfile] c\r\n" + "WHERE \r\n" + "    [calltype] = 'Payouts' \r\n"
 				+ "    AND [subtype] IN ('Surrender', 'Partial Withdrawal') \r\n"
 				+ "    AND [owner] = 'Finops - Payouts' \r\n" + "    AND NOT EXISTS (\r\n" + "        SELECT 1 \r\n"
-				+ "        FROM [payout].[dbo].[tbl_surrender] s \r\n" + "        WHERE s.[callid] = c.[callid])");
+				+ "    FROM [payout].[dbo].[tbl_surrender] s WHERE s.[callid] = c.[callid])");
 
 		jdbctemplate.update("delete from tbl_surrender where prodcode like '%G%'");
 
