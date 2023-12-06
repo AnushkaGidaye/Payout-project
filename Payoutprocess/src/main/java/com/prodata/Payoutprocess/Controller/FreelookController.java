@@ -141,6 +141,31 @@ public class FreelookController {
 		return "TodolistFreelook";
 
 	}
+	
+	
+	
+	@GetMapping("/ReversalReprocess")   // count 
+	public String todolistReversalReprocess(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = freelookService.userlist(user, s);
+		List<UserModel> loginuser = freelookService.loginusername(user, s);
+		int count = freelookService.freelookReversalReprocessCount(s);
+		List<FreelookModel> list = freelookService.freelookReversalReprocessCaseList(s);
+  
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistReversalReprocess";
+
+	}
+	
+	
+
+	
+	
+	
 	@GetMapping("/TppResolve")   // count 
 	public String todolistTpp(Model m, HttpSession s, UserModel user) {
 
@@ -312,6 +337,32 @@ public class FreelookController {
 		return "FreelookDiscrplist";
 
 	}
+ 	
+ 	@GetMapping("/Reversalcases")   // count 
+	public String ReversalReprocess(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+ 		
+ 		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+
+		List<FreelookModel> policylist = freelookService.fetchReversalCases(policyNo, s, callID);
+		List<String> displaydata = freelookService.fetchdiscripancytag();
+		
+		System.out.println(policylist );
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "ReversalReprocessDE";
+
+	}
+	
+ 	
 	  
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
 	public String fetchData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
@@ -439,6 +490,8 @@ public class FreelookController {
 	@PostMapping("/save")
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute FreelookModel freelook, @RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
  
+		if (freelook.getCurrent_Status().equals("DATA ENTRY POOL")) {
+			
 		
 		if(freelook.getReserve() != null && !freelook.getReserve().equals("")) {
 			
@@ -455,9 +508,77 @@ public class FreelookController {
 			freelookRepo.saveDiscrepancy(freelook);
 			freelookRepo.saveDis(discrepancy);
 			return "redirect:/freelook/FreelookCases";
-		}	
+		}
+		
+		}
+		
+		else if (freelook.getCurrent_Status().equals("RESERVE POOL")) {
+			
+			
+			if(freelook.getReserve() != null && !freelook.getReserve().equals("")) {
+				
+				freelookRepo.moveReservePool(freelook);
+				return "redirect:/freelook/FreelookCases";
+			}
+			if(freelook.getRemark().equals("Process")) {
 	 		
-	 		return "redirect:/freelook/FreelookCases";
+				freelookRepo.updateOneRupee(freelook);
+				return "redirect:/freelook/FreelookCases";
+		 	 		
+			}
+			if (freelook.getRemark().equals("Discrepancy")) {
+				freelookRepo.saveDiscrepancy(freelook);
+				freelookRepo.saveDis(discrepancy);
+				return "redirect:/freelook/FreelookCases";
+			}
+			
+			}
+
+			else if (freelook.getCurrent_Status().equals("DISCREPANCY POOL")) {
+
+				if (freelook.getReserve() != null && !freelook.getReserve().equals("")) {
+
+					freelookRepo.moveReservePool(freelook);
+					return "redirect:/freelook/FreelookCases";
+				}
+				if (freelook.getRemark().equals("Process")) {
+
+					freelookRepo.updateOneRupee(freelook);
+					return "redirect:/freelook/FreelookCases";
+
+				}
+				if (freelook.getRemark().equals("Discrepancy")) {
+					freelookRepo.saveDiscrepancy(freelook);
+					freelookRepo.saveDis(discrepancy);
+					return "redirect:/freelook/FreelookCases";
+				}
+
+			}
+		
+	 	
+		else if(freelook.getCurrent_Status().equals("REVERSAL REPROCESS POOL")) {
+			
+		
+		if(freelook.getReserve() != null && !freelook.getReserve().equals("")) {
+			
+			freelookRepo.moveReservePool(freelook);
+			return "redirect:/freelook/ReversalReprocess";
+		}
+		if(freelook.getRemark().equals("Process")) {
+ 		
+			freelookRepo.updateOneRupee(freelook);
+			return "redirect:/freelook/ReversalReprocess";
+	 	 		
+		}
+		if (freelook.getRemark().equals("Discrepancy")) {
+			freelookRepo.saveDiscrepancy(freelook);
+			freelookRepo.saveDis(discrepancy);
+			return "redirect:/freelook/ReversalReprocess";
+		}
+		
+		}
+	 		
+	 		return "redirect:/freelook/freelookpage";
 	 		//	 		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set Mapp_Flag='DiscrepancyY' where [policyno] = ? ", discrepancy.getPolicyno());
 	}
 	

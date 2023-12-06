@@ -175,6 +175,12 @@ public class FreelookServiceImpl  implements FreelookService {
 	}
 
 	@Override
+	public List<FreelookModel> fetchReversalCases(String policyNo, HttpSession s, String callID) {
+		return freelookRepo.fetchReversalCases(policyNo, s, callID);
+	}
+
+	
+	@Override
 	public int freelookTppResolveCount(HttpSession s) {
 		return freelookRepo.freelookTppResolveCount(s);
 	}
@@ -184,6 +190,17 @@ public class FreelookServiceImpl  implements FreelookService {
 		return freelookRepo.freelookTppResolveCaseList(s);
 	}
 
+	@Override
+	public int freelookReversalReprocessCount(HttpSession s) {
+		return freelookRepo.freelookReversalReprocessCount(s);
+	}
+
+	@Override
+	public List<FreelookModel> freelookReversalReprocessCaseList(HttpSession s) {
+		return freelookRepo.freelookReversalReprocessCaseList(s);
+	}
+
+	
 	 
 
 	

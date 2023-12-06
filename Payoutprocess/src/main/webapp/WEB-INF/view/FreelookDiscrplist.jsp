@@ -100,6 +100,7 @@
 										<th><b>Serial No.</b></th>
 										<th><b>Policy no</b></th>
 										<th><b>Call id</b></th>
+										<th><b>Status</b></th>
 									</tr>
 								</thead>
 								 	 
@@ -112,6 +113,7 @@
 												href="/Payoutprocess/freelook/DiscrepancyDE?policyno=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
+											<td>${list.getRemark() }</td>
 <%-- 											<td>${list.getCallsource() }</td> --%>
 										</tr>
 									</c:forEach>

@@ -648,11 +648,6 @@
 																<option>Cheque TOT</option>
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
-																<option>Aging</option>
-																
-<!-- 															    <option>NatureOfRefund</option> -->
-																																
-																
 															
 															</select>
 
@@ -812,16 +807,6 @@
 								</div>
 							</div>
 						</li>
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-
 <li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
@@ -853,6 +838,7 @@
 								</div>
 							</div>
 						</li>
+
 
 					</ul>
 				</div>

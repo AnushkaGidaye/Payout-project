@@ -1,5 +1,9 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -7,6 +11,8 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.FreelookUploadService;
@@ -21,6 +27,111 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
+	
+	@Autowired
+	NamedParameterJdbcTemplate namedJdbcTemplate;
+	
+	@Override
+	public void insertcordysreportRE(String contractNo, String callId, String callType, String subType, String status,
+			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
+			String bankName, String bankAccountNo, String micrCode, String ifscCode, String sacsCode, String sacsType,
+			String payoutType, String payoutAmount, String receivedDate, String processedDate, String clientId,
+			String customerName, String payType, String allocationDate, String modifiedBy, String cntrlMStatus,
+			String cntrlMPrnNo, String cntrlMMandateNo, String assigneeName, String assigneeNo, String instructions,
+			String medical, String stampDuty, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractNo", contractNo);
+		param.addValue("callId", callId);
+		param.addValue("callType", callType);
+		param.addValue("subType", subType);
+		param.addValue("status", status);
+		param.addValue("vendor", vendor);
+		param.addValue("mandateNumber", mandateNumber);
+		param.addValue("prnNumber", prnNumber);
+		param.addValue("spaarcStatus", spaarcStatus);
+		param.addValue("spaarcRemarks", spaarcRemarks);
+		param.addValue("bankName", bankName);
+		param.addValue("bankAccountNo", bankAccountNo);
+		param.addValue("micrCode", micrCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("sacsCode", sacsCode);
+		param.addValue("sacsType", sacsType);
+		param.addValue("payoutType", payoutType);
+		param.addValue("payoutAmount", payoutAmount);
+		param.addValue("receivedDate", receivedDate);
+		param.addValue("processedDate", processedDate);
+		param.addValue("clientId", clientId);
+		param.addValue("customerName", customerName);
+		param.addValue("payType", payType);
+		param.addValue("allocationDate", allocationDate);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("cntrlMStatus", cntrlMStatus);
+		param.addValue("cntrlMPrnNo", cntrlMPrnNo);
+		param.addValue("cntrlMMandateNo", cntrlMMandateNo);
+		param.addValue("assigneeName", assigneeName);
+		param.addValue("assigneeNo", assigneeNo);
+		param.addValue("instructions", instructions);
+		param.addValue("medical", medical);
+		param.addValue("stampDuty", stampDuty);
+		paramList.add(param);
+		
+	}
+
+	@Override
+	public String insertcordysreportRE(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+ 		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Case_Status_Report_freelook]");
+		String sql = "insert into [payout].[dbo].[Cordys_Case_Status_Report_freelook] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[BANK_NAME],[BANK_ACCOUNT_NO],[MICR_CODE],[IFSC_CODE],[SACS_CODE],[SACS_TYPE],[PAYOUT_TYPE],[PAYOUT_AMOUNT],[RECVDDATE],[PROCESSED_DATE],[CLIENT_ID],[CUSTOMER_NAME],[PAY_TYPE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[ASSIGNEE_NAME],[ASSIGNEE_NO],[INSTRUCTIONS],[MEDICAL],[STAMP_DUTY],[upl_date],[upl_name]) values (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:bankName,:bankAccountNo,:micrCode,:ifscCode,:sacsCode,:sacsType,:payoutType,:payoutAmount,:receivedDate,:processedDate,:clientId,:customerName,:payType,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,:assigneeName,:assigneeNo,:instructions,:medical,:stampDuty,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update("update a set a.[callid]=b.[CALL_ID],a.[recvddatedateformat]=b.[RECVDDATE], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE], a.[CordysStatus]=b.[STATUS] \r\n"
+				+ " , a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER], a.[SPAARCSTATUS]=b.[SPAARC_STATUS],  \r\n"
+				+ " a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[BankName]=b.[BANK_NAME], a.[BANK_ACCOUNT_NO]=b.[BANK_ACCOUNT_NO], a.[MICRCode]=b.[MICR_CODE], a.[IFSC_CODE]=b.[IFSC_CODE],  \r\n"
+				+ " a.[SACSCode]=b.[SACS_CODE], a.[SacsType]=b.[SACS_TYPE], a.[PayoutType]=b.[PAYOUT_TYPE],  \r\n"
+				+ " a.[PAYOUTAMOUNT]=b.[PAYOUT_AMOUNT], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], a.[clientID]=b.[CLIENT_ID], a.[customer fullname]=b.[CUSTOMER_NAME], a.[PAY_TYPE]=b.[PAY_TYPE],  \r\n"
+				+ " a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS], a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO],  \r\n"
+				+ " a.[ASSIGNEE_NAME]=b. [ASSIGNEE_NAME], a.[ASSIGNEE_NO]=b.[ASSIGNEE_NO], a.[INSTRUCTIONS]=b.[INSTRUCTIONS], a.[MEDICAL]=b.[MEDICAL],  \r\n"
+				+ " a.[STAMP_DUTY]=b.[STAMP_DUTY],a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],a.Mapp_Flag='CordysY' , a.Current_Status='Allocation Pending'\r\n"
+				+ "	from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].[Cordys_Case_Status_Report_freelook] b\r\n"
+				+ "	where a.policyno=b.CONTRACT_NO  and Mapp_Flag in ('AssigneeToMe', 'Pending')");
+
+
+		
+		jdbctemplate.update(
+				"update a set a.Current_Status='PAYMENT PROCESS DONE', Mapp_Flag='PaymentDone'  from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Cordys_Case_Status_Report_freelook] b where b.STATUS like '%DONE%' and Mapp_Flag='CordysY'");
+		
+		jdbctemplate.update(
+				"update a set a.Current_Status='Payment Creation pending' , Mapp_Flag='Payment_Y' from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Cordys_Case_Status_Report_freelook] b where b.STATUS like '%FAILED%' and a.Mapp_Flag='CordysY'");
+		
+		jdbctemplate.update(
+				"update a set a.Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y'  from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Cordys_Case_Status_Report_freelook] b where b.STATUS like '%Case on Hold, Cannot generate PRN%' and Mapp_Flag='CordysY'");
+
+		 jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  [payout].[dbo].[tbl_freelook] a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Current_Status='RE1_PENDING', Mapp_Flag='RE1_PENDING' where  (BANK_ACCOUNT_NO is not null and BANK_ACCOUNT_NO !='' and BANK_ACCOUNT_NO !='0') and (SPAARCREMARKS is null or SPAARCREMARKS ='') and Mapp_Flag='CordysY'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook]  set Mapp_Flag='DataEntryY', Current_Status='DATA ENTRY POOL' where (BANK_ACCOUNT_NO is null or BANK_ACCOUNT_NO = ''  or BANK_ACCOUNT_NO ='0') and  SPAARCREMARKS is null and  Mapp_Flag='CordysY'");
+
+		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_freelook] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where (SPAARCREMARKS is not null and  SPAARCREMARKS !='') and Mapp_Flag='CordysY'");
+  
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where ContractSuspence_amount is null ");
+
+		return freelookUploadRepo.insertcordysreport(sql, paramList);
+	}
+
+	
+	
+	//=======================================================================================================================
 
 	@Override
 	public String insertcordysreport(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -81,6 +192,109 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	}
 	// ================================================================================================================================================================================================
 
+	
+	
+
+	@Override
+	public String insertcordysreportprnRE(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+ 		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook]");
+ 
+		String sql = "insert into [payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
+				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+
+		jdbctemplate.update("update a set a.[callid]=b.[CALL_ID],a.[recvddatedateformat]=b.[RECVDDATE], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE],  \r\n"
+				+ " a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER],   \r\n"
+				+ " a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE],  \r\n"
+				+ " a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS],  \r\n"
+				+ " a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[upl_date]=b.[upl_date],  \r\n"
+				+ " a.[upl_name]=b.[upl_name],a.Mapp_Flag = 'Cordys_PRN_Y' \r\n"
+				+ " from [payout].[dbo].[tbl_freelook]  a,[payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook] b  \r\n"
+				+ " where a.callid=b.CALL_ID a.Mapp_Flag in ('AssigneeToMe', 'Pending') and a.Mapp_Flag != 'IBankCases'");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='PAYMENT PROCESS DONE', Mapp_Flag='PaymentDone'  \r\n"
+				+ " from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook] b \r\n"
+				+ " where b.STATUS like '%DONE%' and Mapp_Flag='Cordys_PRN_Y'");
+		jdbctemplate.update(
+				" update a set a.Current_Status='Payment Creation pending' , Mapp_Flag='Payment_Y'\r\n"
+				+ " from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook] b where b.STATUS like '%FAILED%'  and\r\n"
+				+ " a.Mapp_Flag='Cordys_PRN_Y'");
+		jdbctemplate.update(
+				"update a set a.Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y'\r\n"
+				+ " from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Cordys_Case_Status_Report_PRN_freelook] b where\r\n"
+				+ " b.STATUS like '%Case on Hold, Cannot generate PRN%' and Mapp_Flag='Cordys_PRN_Y'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook]  set Current_Status='PAYMENT PROCESS DONE', Mapp_Flag='PaymentDone'\r\n"
+				+ " where Mapp_Flag='Cordys_PRN_Y' and CordysStatus like '%Done%' and (PRN_NUMBER is not null or PRN_NUMBER !='')");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' \r\n"
+				+ " where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus like '%FAILED%'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y'\r\n"
+				+ " where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus ='Case on Hold, Cannot generate PRN'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y'\r\n"
+				+ " where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus ='CLIENT MANDATE CREATION DONE'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Current_Status='Allocation pending', Mapp_Flag='Pending'\r\n"
+				+ " where CordysStatus in ('ASSIGN TO ENTRY1','ASSIGN TO ENTRY2','ASSIGN TO MANAGER') and Mapp_Flag='Cordys_PRN_Y'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Remark='Transaction not triggered' , Current_Status='Transaction not triggered'\r\n"
+				+ " where ContractSuspence_amount is null ");
+
+		
+		return freelookUploadRepo.insertcordysreportprn(sql, paramList);
+	}
+	
+	@Override
+	public void insertcordysreportprnRE(String contractNo, String callId, String callType, String subType,
+			String status, String vendor, String mandateNumber, String prnNumber, String spaarcStatus,
+			String spaarcRemarks, String leerror, String receivedDate, String processedDate, String allocationDate,
+			String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		
+		param.addValue("contractNo", contractNo);
+		param.addValue("callId", callId);
+		param.addValue("callType", callType);
+		param.addValue("subType", subType);
+		param.addValue("status", status);
+		param.addValue("vendor", vendor);
+		param.addValue("mandateNumber", mandateNumber);
+		param.addValue("prnNumber", prnNumber);
+		param.addValue("spaarcStatus", spaarcStatus);
+		param.addValue("spaarcRemarks", spaarcRemarks);
+		param.addValue("leerror", leerror);
+ 		param.addValue("receivedDate", receivedDate);
+		param.addValue("processedDate", processedDate);
+ 		param.addValue("allocationDate", allocationDate);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("cntrlMStatus", cntrlMStatus);
+		param.addValue("cntrlMPrnNo", cntrlMPrnNo);
+		param.addValue("cntrlMMandateNo", cntrlMMandateNo);
+		 
+		paramList.add(param);
+		
+		
+	}
+
+	
+	
+	//===============================================================================================================================================================================================================
 	
 	@Override
 	public String insertcordysreportprn(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -201,6 +415,77 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 
 	}
 
+	
+	
+	//========================================================================================================================
+	
+	
+
+
+
+	@Override
+	public String insertsparrcassignmentRE(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook]");
+		String sql = "insert into [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] ([CallID],[CustType],[RecvdDate],[RecvdTime],[DateAssign],[TimeAssign],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],[ChannelDescription9],[upl_date],[upl_name]) values"
+				+ " (:callID,:custType,:recvdDate,:recvdTime,:dateAssign,:timeAssign,:assignedBy,:callCategory,:masterCallType,"
+				+ ":callType,:subType,:owner,:commitTAT,:escDate,:tracker,:callSourceRef,:state,:aging,:agingHHMM,:hni,:prodCode,:nri,:applicationNo,:policyNo,:channelDescription9,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				" update a set a.subtype=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved' \r\n"
+				+ " from  [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] b\r\n"
+				+ " where a.policyno = b.policyno and a.callid=b.callid and Current_Status in\r\n"
+				+ " ('DISCREPANCY POOL', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC')");
+
+		
+		return freelookUploadRepo.insertsparrcAssignment(sql, paramList);
+	}
+	
+	
+	@Override
+	public void insertsparrcassignmentRE(String callID, String custType, String recvdDate, String recvdTime,
+			String dateAssign, String timeAssign, String assignedBy, String callCategory, String masterCallType,
+			String callType, String subType, String owner, String commitTAT, String escDate, String tracker,
+			String callSourceRef, String state, String aging, String agingHHMM, String hni, String prodCode, String nri,
+			String applicationNo, String policyNo, String channelDescription9, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callID", callID);
+		param.addValue("custType", custType);
+		param.addValue("recvdDate", recvdDate);
+		param.addValue("recvdTime", recvdTime);
+		param.addValue("dateAssign", dateAssign);
+		param.addValue("timeAssign", timeAssign);
+		param.addValue("assignedBy", assignedBy);
+		param.addValue("callCategory", callCategory);
+		param.addValue("masterCallType", masterCallType);
+		param.addValue("callType", callType);
+		param.addValue("subType", subType);
+		param.addValue("owner", owner);
+		param.addValue("commitTAT", commitTAT);
+		param.addValue("escDate", escDate);
+		param.addValue("tracker", tracker);
+		param.addValue("callSourceRef", callSourceRef);
+		param.addValue("state", state);
+		param.addValue("aging", aging);
+		param.addValue("agingHHMM", agingHHMM);
+		param.addValue("hni", hni);
+		param.addValue("prodCode", prodCode);
+		param.addValue("nri", nri);
+		param.addValue("applicationNo", applicationNo);
+		param.addValue("policyNo", policyNo);
+		param.addValue("channelDescription9", channelDescription9);
+		paramList.add(param);
+	}
+
+	
+	
+	
 	// ================================================================================================================================================================================================
 
 	@Override
@@ -523,10 +808,34 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	public String insertPRNFile(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
+		
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		
+		jdbctemplate
+		.update(" insert into  [payout].[dbo].[PRN_Upload_Freelook_bckup] Select * from [payout].[dbo].[PRNFile]");
 
 		jdbctemplate.update("truncate table [payout].[dbo].[PRNFile]");
-		String sql = "insert into [payout].[dbo].[PRNFile] ( [policyno],[prn],[callid],[upl_date],[upl_name]) values "
-				+ "(:policyno,:prn,:callid,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+		String sql = "insert into [payout].[dbo].[PRNFile] ( [policyno],[prn],[callid],[amount],[upl_date],[upl_name]) values "
+				+ "(:policyno,:prn,:callid,:amount,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+	
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[PRNFile] set [upl_date] = CONVERT(nvarchar(10),GETDATE(),120) where [upl_date] is null");
+
+		jdbctemplate.update(" update  [payout].[dbo].[PRNFile] set [upl_name] = ? where [upl_name] is null ", username);
+
+		jdbctemplate.update(
+				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending',\r\n"
+				+ " a.PRN_NUMBER=b.prn, upl_date = CONVERT(varchar, GETDATE(), 127) from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[PRNFile] b\r\n"
+				+ " where a.policyno=b.policyno");
+
+		
 		return freelookUploadRepo.insertPRNFile(sql, paramList);
 		
 	}
@@ -561,10 +870,39 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	public String insertFreelookOneRs(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
+		
+		jdbctemplate.update(
+				" INSERT INTO [payout].[dbo].[tbl_FreelookOneRs_backup] SELECT * FROM [payout].[dbo].[tbl_FreelookOneRs] ");
+
+		jdbctemplate.update(" truncate table [payout].[dbo].[tbl_FreelookOneRs]");
+
+		
+		
  		String sql = "INSERT INTO [payout].[dbo].[tbl_FreelookOneRs] ([PAYDATE], [AUTHDATE], [CLNTNUM], [REQNNO], [CHEQNO], [PAYAMT], [REQNTYPE], [CHDRNUM], [TTMPRCNO], [SALUTL], [LGIVNAME], [LSURNAME], [CLTADDR01], [CLTADDR02], [CLTADDR03], [CLTADDR04], [CLTADDR05], [LANDMARK], [CLTPCODE], [RMBLPHONE], [STDHOME01], [STDHOME02], [HOMEPH01], [HOMEPH02], [DESCRIPTION], [CNTTYPE], [CTYPEDES], [AGNTNUM], [AGGIVNAME], [AGSURNAME], [AGNTAD01], [AGNTAD02], [AGNTAD03], [AGNTAD04], [AGNTAD05], [LNDMARK], [PCODE], [GROSSPREM], [PMISCCHG], [SDUTY], [ASGNIND], [CPDATE], [SINSTAMT], [PTDATE], [SPLINDIC], [MBNKREF], [RSTAFLAG], [RINTERNET], [EMAILOFF], [AGSTDHOM01], [AGSTDHOM02], [AGHOMEPH01], [AGHOMEPH02], [AGEMAILOFF], [PYMTSURC], [ADSC01], [ADSC02], [ADSC03], [ADSC04], [ADSC05], [ADSC06], [ADSC07], [ADSC08], [ADSC09], [ADSC10], [FOR_ATT_OF], [NETAMT], [BANKACCKEY], [IFSC], [BANKKEY], [BANKDESC], [BRANCHDESC], [BANKACCDSC], [REMITTYPE], [RECDATE], [AUTHCODE], [COLLAMT], [STATCODE], [COWNNUM], [ASGNNUM], [BNYCLT], [PRMDETAILS], [MLRESIND], [CHDRSTCD_E], [NOTELINE01], [NOTELINE02], [NOTELINE03], [NOTELINE04], [NOTELINE05], [ZISOLNAME], [DESCR], [TDSTOT], [GROSS], [Discrepancy_Reason], [Sampler_Name], [Discrepancy_Reason1], [File_Name], [Vendor_Name], [A_c_No], [Mail_Lot], [ipru_Remark], [StatusChq], [OutputChq], [ShiftChq], [TimeChq], [auditChq], [Audit_Reason], [Final_Remark], [Cross_Ref_Policy_No], [Remark], [Reason], [Customer_Name], [Spool_Name], [AccountNo], [IFSC_Code], [RS1_Name], [oStatus], [RemarkOners], [odate], [T_F_acno], [T_F_ifsccode], [True_False], [FinalRemarkOners], [OriginalNameRS1], [Remark2], [Checker_Name], [upl_date], [upl_name])\r\n"
 				+ "VALUES (:payDate, :authDate, :clntnum, :reqnno, :cheqno, :payAmt, :reqnType, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone, :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypeDes, :agntnum, :aggivname, :agsurname, :agntad01, :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossPrem, :pmiscchg, :sduty, :asgnind, :cpdate, :sinstamt, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01, :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :statCode, :cownNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrstcd_e, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zisolName, :descr, :tdstot, :gross, :discrepancyReason, :samplerName, :discrepancyReason1, :fileName, :vendorName, :acNo, :mailLot, :ipruRemark, :status, :output, :shift, :time, :audit, :auditReason, :finalRemark, :crossRefPolicyNo, :remark, :reason, :customerName, :spoolName, :accountNo, :ifscCode, :rs1Name, :oStatus, :remarkOners, :odate, :tfAcNo, :tfIfscCode, :trueFalse, :finalRemarkOners, :originalNameRS1, :remark2,:checkerName,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
+ 		
+ 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a.OneRsRemark=b.Remark2, a.Mapp_Flag='OneRs_Done', a.OneRupeeFlag='Y'\r\n"
+				+ "from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[tbl_FreelookOneRs] b \r\n"
+				+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Mapp_Flag='DiscrepancyY' , Current_Status='OneRs Dicrepancy'\r\n"
+				+ "where OneRsRemark not in ('Ok To Process OneRS','OK TO PROCESS') and  OneRsRemark is not null");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_freelook] set Mapp_Flag='Payment_Y' , Current_Status='Payment Creation pending' \r\n"
+				+ "where OneRsRemark in ('Ok To Process OneRS','OK TO PROCESS')");
+
+		jdbctemplate.update(
+				" update [payout].[dbo].[tbl_freelook] set Remark='Name Mismatch' , Current_Status='Name Mismatch' \r\n"
+				+ "where OneRsRemark not in ('OK TO PROCESS', 'Ok To Process OneRS')");
+
+		
  
 		return freelookUploadRepo.insertFreelookOneRs(sql, paramList);
 
@@ -769,6 +1107,10 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		paramList.add(param);
 
 	}
+
+ 
+	 
+
 
 	
 
