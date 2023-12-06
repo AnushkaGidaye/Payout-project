@@ -9,11 +9,11 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.prodata.Payoutprocess.Service.Cncbasedupl_service;
 import com.prodata.Payoutprocess.Service.SurrenderUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
@@ -22,6 +22,9 @@ public class LppsfileuplSurrender  implements UploadProcessor{
 
 	@Autowired
 	SurrenderUploadService surrenderUploadService;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 //	String fileHeaders[] = { "RLDGCOY", "SACSCODE", "RLDGPFX", "RLDGACCT", "ORIGCURR", "SACSTYP", "SACSCURBAL",
 //			"USER_PROFILE", "JOB_NAME" };
@@ -60,6 +63,10 @@ public class LppsfileuplSurrender  implements UploadProcessor{
 						userprofile, jobname, datime,  statcode,  paramList);
 			}
 			surrenderUploadService.lppsfileuplaodSU(paramList, s);
+			
+			jdbctemplate.update(
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='LPPS File'");
+
 //			cncbaseduplservice.query();
 		
 		} catch (Exception e) {

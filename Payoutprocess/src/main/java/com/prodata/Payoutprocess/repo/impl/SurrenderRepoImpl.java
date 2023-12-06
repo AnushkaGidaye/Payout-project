@@ -455,31 +455,6 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update a set a.Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y'  from tbl_surrender a, Cordys_Status_Allocation_PRN_Surrender b where b.STATUS like '%Case on Hold, Cannot generate PRN%' and Mapp_Flag='AssigneeToMe'");
 
 		jdbctemplate.update(
-				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
-
-		jdbctemplate.update(
-				"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  a.holdflag= null, Current_Status='Hold Resolved', Remark='Hold Resolved' from tbl_surrender a , holdfile b where a.policyno != b.[contract no] and holdReason is not null");
-
-		jdbctemplate.update(
-				"update tbl_surrender set Remark='Policy on Hold' , Current_Status='Policy on Hold' where holdReason != null");
-
-		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
-				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
-				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
-				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
-				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
-				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
-				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
-
-		jdbctemplate.update(
 				"update tbl_Surrender set Current_Status='Waiting For 1rs Output', Mapp_Flag='RE1 PENDING', Remark='Waiting For 1rs Output' where  (BANK_ACCOUNT_NO is not null and BANK_ACCOUNT_NO !='' and BANK_ACCOUNT_NO !='0') and (SPAARCREMARKS is null or SPAARCREMARKS ='') and Mapp_Flag='CordysY'");
 
 		jdbctemplate.update(
@@ -537,7 +512,38 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Disbursal_date not in ('PENDING','Hold','PRN REVERSED')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Reverse pool' , Mapp_Flag='Reverse_Y' where Disbursal_date='PRN REVERSED'");
+				"update tbl_surrender set Current_Status='PAYMENT REVERSE' , Mapp_Flag='DiscrepancyY' where Disbursal_date='PRN REVERSED'");
+
+		jdbctemplate.update(
+				"update a set a.Reversal_reason=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date='PRN REVERSED'");
+
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+//		jdbctemplate.update(
+//				"update tbl_surrender set Remark='Policy on Hold' , Current_Status='Policy on Hold' where holdReason != null");
+
+		jdbctemplate.update(
+				"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  a.holdflag= null, Current_Status='Hold Resolved', Remark='Hold Resolved' from tbl_surrender a , holdfile b where a.policyno != b.[contract no] and a.holdReason != null");
+
+//		jdbctemplate.update(
+//				"update tbl_surrender set Remark='Policy on Hold' , Current_Status='Policy on Hold' where holdReason != null");
+
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
 		jdbctemplate.update("UPDATE tbl_surrender SET ToDaysDate = FORMAT(GETDATE(), 'dd-MMM-yyyy')");
 
