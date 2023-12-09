@@ -1,5 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+ pageEncoding="ISO-8859-1"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
 <!DOCTYPE html>
@@ -186,27 +185,54 @@
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
 
+									<!-- 									<tr> -->
+
+
+
+
+									<!-- 									<input type="hidden" -->
+									<!-- 												name="mainpaymentmode" id="mainpaymentmode" readonly -->
+									<!-- 												onDrag="return false" onDrop="return false" class="readonly" -->
+									<%-- 												value="${getData.getMainPaymentMode() }"> --%>
+
+
+									<!-- 										<td><b>NRE/NRO </b></td>	 -->
+									<!-- 										<td style="padding-left: 10px;"><select name="nrenroind" -->
+									<!-- 											id="nrenroind"  style="width: 185px" -->
+									<!-- 											tabindex=9> -->
+									<!-- 												<option value="select">---- Select ----</option> -->
+									<!-- 												<option value="NRE" id="nre">NRE</option> -->
+									<!-- 												<option value="NRO" id="nro">NRO</option> -->
+									<!-- 										</select><input type="radio" id="yesNroNre" name="nreNro" value="Yes" -->
+									<!-- 											style="width: 30px">Yes <input style="width: 30px" -->
+									<!-- 											type="radio" id="noNroNre" name="nreNro" value="No" checked>No</td> -->
+									<!-- 									</tr> -->
+
+
+
 									<tr>
-										<td><b>NRE/NRO </b></td>
-										<td style="padding-left: 10px;"><select name="nrenroind"
-											id="nrenroind" onchange="nrenroind()" style="width: 185px"
-											tabindex=9>
-												<option value="select">---- Select ----</option>
-												<option value="NRE" id="nre">NRE</option>
-												<option value="NRO" id="nro">NRO</option>
-										</select><input type="radio" id="yesNroNre" name="nreNro" value="Yes"
-											style="width: 30px">Yes <input style="width: 30px"
-											type="radio" id="noNroNre" name="nreNro" value="No" checked>No</td>
+										<td><b>NRE/NRO</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="nrenro" id="nrenro" onDrag="return false"
+											onDrop="return false" readonly
+											value="${getData.getNrenro() }" class="readonly"></td>
 									</tr>
 
 									<tr>
-										<td><b>Payment Mode </b></td>
-										<td style="padding-left: 10px;"><select
-											name="paymentmode" id="paymentmode" style="width: 185px"
-											tabindex=10>
-												<option value="select">---- Select ----</option>
-										</select></td>
+										<td><b>Payment mode</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											value="${getData.getMainPaymentMode() }" id="mainPaymentMode"
+											name="mainPaymentMode" readonly class="readonly"></td>
 									</tr>
+
+<!-- 									<tr> -->
+<!-- 										<td><b>Payment Mode </b></td> -->
+<!-- 										<td style="padding-left: 10px;"><select -->
+<!-- 											name="paymentmode" id="paymentmode" style="width: 185px" -->
+<!-- 											tabindex=10> -->
+<!-- 												<option value="select">---- Select ----</option> -->
+<!-- 										</select></td> -->
+<!-- 									</tr> -->
 
 									<tr>
 										<td><b>Account No </b></td>
@@ -348,14 +374,14 @@
 						<div class="row scriteria" id="content">
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
-<!-- 									<tr> -->
-<!-- 										<td><b>Re1 Customer Name </b></td> -->
-<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-<!-- 											name="onersname" id="onersname" readonly tabindex=-1 -->
-<%-- 											value="${getData.getOnersname() }" style="width: 360px" --%>
-<!-- 											class="readonly"></td> -->
-<!-- 									</tr> -->
-<tr>
+									<!-- 									<tr> -->
+									<!-- 										<td><b>Re1 Customer Name </b></td> -->
+									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+									<!-- 											name="onersname" id="onersname" readonly tabindex=-1 -->
+									<%-- 											value="${getData.getOnersname() }" style="width: 360px" --%>
+									<!-- 											class="readonly"></td> -->
+									<!-- 									</tr> -->
+									<tr>
 										<td><b>Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="customername" id="customername" tabindex=-1
@@ -400,21 +426,21 @@
 							</div>
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
-								<tr>
+									<tr>
 										<td><b>Re1 Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="onersname" id="onersname" readonly tabindex=-1
 											value="${getData.getOnersname() }" style="width: 360px"
 											class="readonly"></td>
 									</tr>
-									
-<!-- 									<tr> -->
-<!-- 										<td><b>Customer Name </b></td> -->
-<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-<!-- 											name="customername" id="customername" tabindex=-1 -->
-<%-- 											value="${getData.getCustomername() }" class="readonly" --%>
-<!-- 											style="width: 380px"></td> -->
-<!-- 									</tr> -->
+
+									<!-- 									<tr> -->
+									<!-- 										<td><b>Customer Name </b></td> -->
+									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+									<!-- 											name="customername" id="customername" tabindex=-1 -->
+									<%-- 											value="${getData.getCustomername() }" class="readonly" --%>
+									<!-- 											style="width: 380px"></td> -->
+									<!-- 									</tr> -->
 
 
 									<tr>
@@ -560,11 +586,11 @@
 											onDrop="return false"></td>
 									</tr>
 
-<!-- 									<tr> -->
-<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-<!-- 											name="finalRemarks" autocomplete="off" onDrag="return false" -->
-<%-- 											value="${getData.getFinalRemarks() }" onDrop="return false"></td> --%>
-<!-- 									</tr> -->
+									<!-- 									<tr> -->
+									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+									<!-- 											name="finalRemarks" autocomplete="off" onDrag="return false" -->
+									<%-- 											value="${getData.getFinalRemarks() }" onDrop="return false"></td> --%>
+									<!-- 									</tr> -->
 
 								</table>
 							</div>

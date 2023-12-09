@@ -58,6 +58,7 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell12 = rowHeader.createCell(11);
 		XSSFCell headerCell13 = rowHeader.createCell(12);
 		XSSFCell headerCell14 = rowHeader.createCell(13);
+		XSSFCell headerCell15 = rowHeader.createCell(14);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -90,7 +91,7 @@ public class SamplingCansoExport implements ExportProcessor {
 		headerCell5.setCellValue("Ifsc Code");
 		headerCell5.setCellStyle(style1);
 
-		headerCell6.setCellValue("Micr Code");
+		headerCell6.setCellValue("Nm Code");
 		headerCell6.setCellStyle(style1);
 
 		headerCell7.setCellValue("Bank Name");
@@ -111,11 +112,14 @@ public class SamplingCansoExport implements ExportProcessor {
 		headerCell12.setCellValue("Final_Remarks");
 		headerCell12.setCellStyle(style1);
 
-		headerCell13.setCellValue("Sampler Name");
+		headerCell13.setCellValue("Discrepancy Reason");
 		headerCell13.setCellStyle(style1);
 
-		headerCell14.setCellValue("Sampling Date");
+		headerCell14.setCellValue("Sampler Name");
 		headerCell14.setCellStyle(style1);
+
+		headerCell15.setCellValue("Sampling Date");
+		headerCell15.setCellStyle(style1);
 
 		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.samplingConsoReport(startdate,
 				enddate);
@@ -134,8 +138,9 @@ public class SamplingCansoExport implements ExportProcessor {
 			XSSFCell clientNumber = empDataRow.createCell(9);
 			XSSFCell remarks = empDataRow.createCell(10);
 			XSSFCell finalRemarks = empDataRow.createCell(11);
-			XSSFCell processByName = empDataRow.createCell(12);
-			XSSFCell processByDate = empDataRow.createCell(13);
+			XSSFCell discrepancyReason = empDataRow.createCell(12);
+			XSSFCell processByName = empDataRow.createCell(13);
+			XSSFCell processByDate = empDataRow.createCell(14);
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
 			applicationNo.setCellValue(transactionList.get(row - 1).getApplicationNo());
@@ -149,6 +154,7 @@ public class SamplingCansoExport implements ExportProcessor {
 			clientNumber.setCellValue(transactionList.get(row - 1).getClientNumber());
 			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
 			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
+			discrepancyReason.setCellValue(transactionList.get(row - 1).getDiscrepancyReason());
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
 
@@ -164,6 +170,7 @@ public class SamplingCansoExport implements ExportProcessor {
 			clientNumber.setCellStyle(style1);
 			remarks.setCellStyle(style1);
 			finalRemarks.setCellStyle(style1);
+			discrepancyReason.setCellStyle(style1);
 			processByName.setCellStyle(style1);
 			processByDate.setCellStyle(style1);
 
@@ -173,9 +180,9 @@ public class SamplingCansoExport implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Sampling Conso Status" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("180 Conso Status" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Sampling Conso Status" + today + ".xlsx";
+			String fileName = "180 Conso Status" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

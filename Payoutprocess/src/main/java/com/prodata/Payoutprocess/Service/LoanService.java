@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
 import com.prodata.Payoutprocess.model.LoanReprocessingModel;
@@ -16,6 +15,8 @@ public interface LoanService {
 	List<UserModel> userlist(UserModel user, HttpSession s);
 	
 	List<UserModel> loginusername(UserModel user, HttpSession s);
+	
+	//List<UserModel> countloan(UserModel user, HttpSession s);
 	
 	int LoanCount(HttpSession s);
 	

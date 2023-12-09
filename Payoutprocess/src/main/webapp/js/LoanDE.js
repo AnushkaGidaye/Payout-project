@@ -66,6 +66,7 @@ $(document).ready(function() {
 		$("#paymentMode").val("Direct Credit");
 		$("#nrenroind").val("NRO");
 		$("#branchname").val("ICICI main");
+		$("#mifscCode1").prop("readonly", true);
 
 	});
 
@@ -82,7 +83,10 @@ $(document).ready(function() {
 		}
 
 	});
+	$("#mifscCode1").attr("maxlength", 11);
+ 	
 
+	
 });
 
 function getmaccountnopass(x) {
@@ -136,10 +140,10 @@ $(document)
 					// }
 					// });
 
-					$("#mifscCode")
+					$("#mifscCode1")
 							.blur(
 									function() {
-										var ifccode = $("#mifscCode").val();
+										var ifccode = $("#mifscCode1").val();
 										var Str = {
 											"ifscCode" : ifccode
 										}; // name madhli value
@@ -147,7 +151,7 @@ $(document)
 												.ajax({
 													type : "GET",
 													dataType : 'json',
-													url : "/Payoutprocess/Cheque/getIfscDetails",
+													url : "/Payoutprocess/LoanDE/getIfscDetails",
 													data : Str,
 													cache : false,
 													success : function(data) {
@@ -156,15 +160,19 @@ $(document)
 																				data.mergeIfsc),
 																$("#mnmCode")
 																		.val(
-																				data.newNM)
+																				data.newNM),
+																$("#bankName")
+																		.val(
+																				data.bankName)
 
 													},
 													error : function(e) {
 																$("#mergeifsc")
 																		.val(''),
 																$("#mnmCode")
+																		.val(''),
+																$("#bankName")
 																		.val('')
-
 														e
 													}
 
@@ -205,7 +213,7 @@ $(document)
 												});
 									});
 
-					$(".save")
+					$("#save")
 							.click(
 									function() {
 
@@ -243,46 +251,35 @@ $(document)
 												"#selectchoice").val();
 										if (discrepancyremark == "no") {
 
-											var ifscempt = $("#mifscCode")
+											var ifscempt = $("#mifscCode1")
 													.val(); // Fetch the value
-															// of the input
-															// field
-
-											if (ifscempt === "") { // Check if
-																	// the value
-																	// is empty
+											// of the input
+											// field
+											
+											
+											if (ifscempt === "") {
+										 
 												$
 														.confirm({
 															title : 'Error!',
 															content : 'IFSC Number Should Not Be Empty!!!',
 															buttons : {
 																OK : function() {
-																	// You can
-																	// perform
-																	// any
-																	// action
-																	// needed
-																	// here
-																	// This
-																	// function
-																	// will be
-																	// executed
-																	// on
-																	// clicking
-																	// OK
+
 																}
 															}
 														});
 												return false; // Prevent
-																// further
-																// execution if
-																// the field is
-																// empty
+												// further
+												// execution if
+												// the field is
+												// empty
 											}
-
-											var chequeSelected = $("input[name='Cheque']:checked").length > 0;
-											var passbookSelected = $("input[name='Passbook']:checked").length > 0;
-											var bankSelected = $("input[name='Bank']:checked").length > 0;
+											
+											  
+											var chequeSelected = $("input[name='chequeCopy']:checked").length > 0;
+											var passbookSelected = $("input[name='passbook']:checked").length > 0;
+											var bankSelected = $("input[name='bankStatement']:checked").length > 0;
 
 											if (!chequeSelected
 													&& !passbookSelected
@@ -390,25 +387,22 @@ $(document)
 										 * .is(":checked")) { if
 										 * ($("#Reason").val() == "") {
 										 * alert("Reason cant be empty"); return
-										 * false; }
-										 *  } }
+										 * false; } } }
 										 * 
 										 * if ($("#remarks").val() == 'Process') {
 										 * if ($("input[id='reverse']").is(
 										 * ":checked")) { if
 										 * ($("#newadddiscr").val() == "") {
 										 * alert("Reason cant be empty"); return
-										 * false; }
-										 *  } }
+										 * false; } } }
 										 */
 
 										/*
 										 * if ($("#remarks").val() == 'Process') {
 										 * if ($("input[name='checkName']")
-										 * .is(":checked")) {
-										 *  } else { // alert("error");
-										 * alert("Please select checkbox");
-										 * return false; } }
+										 * .is(":checked")) { } else { //
+										 * alert("error"); alert("Please select
+										 * checkbox"); return false; } }
 										 */
 
 										if ($("input[name='discrepancyRemark']")
@@ -491,7 +485,7 @@ $(document)
 												return false;
 											}
 										}
-
+									
 										if ($('#paymentMode').val() == "Direct Credit"
 												|| $('#paymentMode').val() == "F") {
 											if ($("#mAccountNumber").val().length != 12
@@ -506,6 +500,14 @@ $(document)
 												return false;
 											}
 											return true;
+										}
+									 	if ($("#mAccountNumber").val() == '') {
+											alert("m account number/v account number should not be empty");
+											return false;
+										}
+									 	if ($("#vAccountNumber").val() == '') {
+											alert("m account number/v account number should not be empty");
+											return false;
 										}
 
 										if ($('#paymentMode').val() == "ECS") {
@@ -546,25 +548,29 @@ $(document)
 												return false;
 											}
 
-											if ($("#mifscCode").val().length != 11
-													&& $("#remarks").val() == 'Process'
-													&& !$("input[id='reverse']")
-															.is(":checked")) {
-												alert("IFSC Code Should be 11 digit!!!");
-												document
-														.getElementById("mifscCode").value = "";
-												document
-														.getElementById("mmicrCode").value = "";
-												document
-														.getElementById("bankName").value = "";
-												document
-														.getElementById("mnmCode").value = "";
-												return false;
-											}
+//											if ($("#mifscCode1").val().length == 11
+//													&& $("#remarks").val() == 'Process'
+//													&& !$("input[id='reverse']")
+//															.is(":checked")) {
+//											//	alert("IFSC Code Should be 11 digit!!!");
+//												document
+//														.getElementById("mifscCode1").value = "";
+//												document
+//														.getElementById("mmicrCode").value = "";
+//												document
+//														.getElementById("bankName").value = "";
+//												document
+//														.getElementById("mnmCode").value = "";
+//												return false;
+//											}
 											return true;
 										}
+										
+								
 
 										return true;
+										
+										
 									});
 
 					$("#refresh").click(function() {
@@ -652,6 +658,7 @@ $(document).ready(function() {
 		$("#nrenroind").val("NRO");
 		$("#paymentMode").val("NEFT");
 		$("#branchname").val('');
+		$("#mifscCode1").prop("readonly", false);
 
 	});
 
@@ -663,6 +670,8 @@ $(document).ready(function() {
 		$("#mnmCode").val("000229000");
 		$("#paymentMode").val("Direct Credit-NRE");
 		$("#nrenroind").val("NRE");
+		$("#mifscCode1").prop("readonly", true);
+
 	});
 
 	$("#ICICIBankNRERepat").click(function() {
@@ -745,6 +754,29 @@ $(document).ready(function() {
 	});
 
 });
+
+$(document)
+		.ready(
+				function() {
+					$("#allocate").show();
+
+					$("#allocate")
+							.click(
+									function() {
+										if ($("#newassignee").val() == ''
+												|| $("#transfer").val() == ''
+												|| $("#employee").val() == '') {
+											alert("please enter all mandatory fields");
+											return false;
+										} else if ($("#newassignee").val() == $(
+												"#employee").val()) {
+											alert("Employee field & New Assignee field can't be same.");
+											return false;
+										} else {
+											$("#allocate").hide();
+										}
+									});
+				});
 
 function myFunctioncharge() {
 	var charge = document.getElementById("showcharge");

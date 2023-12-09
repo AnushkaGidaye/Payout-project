@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.model.LoanReprocessingModel;
+import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
 public interface LoanRepo {
@@ -20,6 +21,8 @@ public interface LoanRepo {
 	public String insertPrnupload(String query, List<MapSqlParameterSource> params);
 
 	List<String> LoanfetchFileName();
+	
+	List<UserModel> LoanfetchUserName();
 
 	List<String> LoanfetchDownloadFileName();
 

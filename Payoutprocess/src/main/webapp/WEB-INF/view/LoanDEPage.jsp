@@ -80,7 +80,7 @@
 
 					<%-- 							<spring:url value="../freelook/save" var="FreelookSaveUrl" />
  --%>
-					<form action="../LoanDE/save" method="post">
+					<form>
 
 						<div>
 							<table id="POITable1" border="1">
@@ -390,7 +390,7 @@
 																<option value="NEFT" id="neft">NEFT</option>
 																<option value="Direct Credit" id="directcredit">Direct
 																	Credit</option>
-																<option value="Direct-NRE" id="fmode">Direct
+																<option value="Direct Credit-NRE" id="fmode">Direct
 																	Credit-NRE</option>
 																<option value="NEFT-NRE" id="gmode">NEFT-NRE</option>
 																<option value="Cheque" id="cheque">cheque</option>
@@ -433,9 +433,9 @@
 
 														<td>M-IFSC code :<span class="starmark"></span></td>
 														<td><input type="text" name="ifsc"
-															value="${policylist.getMasterIFSC()}" id="mifscCode"
+															value="${policylist.getMasterIFSC()}" id="mifscCode1"
 															value="" onblur="getIfscDetails(this)"
-															onkeypress="getIfscDetails(this)" onDrag="return false"
+															 onDrag="return false"
 															onDrop="return false" autocomplete="off"><input
 															type="hidden" id="mifsc"
 															value="${policylist.getMasterIFSC()}"></td>
@@ -586,7 +586,7 @@
 														<td>M-NM Code :</td>
 														<td><input type="text" name="nMCode" id="mnmCode"
 															value=" " readonly tabindex=-1
-															value="${policylist.getMasterNmCode()}"
+															value=""
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -661,23 +661,23 @@
 												<table class="table righttable">
 													<tr>
 														<td>Cheque Copy :<span class="starmark"></span></td>
-														<td><input type="radio" id="Cheque" name="Cheque"
+														<td><input type="radio" id="Cheque" name="chequeCopy"
 															value="Yes">Yes <br> <input type="radio"
-															id="Cheque" name="Cheque" value="Yes Discripant">Yes
+															id="Cheque" name="chequeCopy" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 													<tr>
 														<td>Passbook :<span class="starmark"></span></td>
-														<td><input type="radio" id="Passbook" name="Passbook"
+														<td><input type="radio" id="Passbook" name="passbook"
 															value="Yes">Yes <br> <input type="radio"
-															id="Passbook" name="Passbook" value="Yes Discripant">Yes
+															id="Passbook" name="passbook" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 													<tr>
 														<td>Bank Statement :<span class="starmark"></span></td>
-														<td><input type="radio" id="Bank" name="Bank"
+														<td><input type="radio" id="Bank" name="bankStatement"
 															value="Yes">Yes <br> <input type="radio"
-															id="Bank" name="Bank" value="Yes Discripant">Yes
+															id="Bank" name="bankStatement" value="Yes Discripant">Yes
 															Discripant</td>
 													</tr>
 												</table>
@@ -697,7 +697,7 @@
 													<tr>
 														<td>Remarks By :</td>
 														<td class="oremark"><input type="text" readonly
-															tabindex=-1 value="${user.getEmpid() }" name="remarksBy"
+															tabindex=-1 value="${user.getEmpid() }" name="remarksBY"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
@@ -740,9 +740,13 @@
 						</c:forEach>
 
 
+
 						<div class="chequebtndiv" align="center">
-							<input type="submit" name="submit" value="Save" class="save"
-								id="sav">
+							<input type="submit" name="submit" formaction="../LoanDE/save" formmethod="post" value="Save" class="save"
+								id="save">
+								
+						<input type="submit" name="submit" formaction="../LoanDE/savenext" id="save" formmethod="post" value="Save and Next"
+								class="save"> 		
 							<!-- <button>Save and Home</button> -->
 							<!-- 							<input type="submit" name="submit" value="Save and Next"class="save" id="sav1"> -->
 							<!-- 							<button type="reset">Reset</button> -->

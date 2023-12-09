@@ -68,19 +68,20 @@ public class LoanDataEntryRepoImpl implements LoanService {
 
 	@Override
 	public int LoanCount(HttpSession s) {
+		UserModel loginuser1 = (UserModel) s.getAttribute("user");
 
-		int count = jdbctemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null", Integer.class);
+		//int count = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null and assignTo=?", Integer.class);
+		int count = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null and assignTo=? ", Integer.class,loginuser1.getEmpid());
 		return count;
 	}
 
 	@Override
 	public List<Loan> loanCaseList(HttpSession s) {
 		UserModel loginuser1 = (UserModel) s.getAttribute("user");
-		
 
 		List<Loan> l = jdbctemplate.query(
-				"		select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null and assignTo=? ",new loanCaseRowMapper(), loginuser1.getEmpid());
+				"		select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is null and assignTo=? ",
+				new loanCaseRowMapper(), loginuser1.getEmpid());
 		return l;
 	}
 
@@ -162,8 +163,9 @@ public class LoanDataEntryRepoImpl implements LoanService {
 		@Override
 		public LoanDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
 			LoanDataEntryModel cnc = new LoanDataEntryModel();
-			cnc.setMergeIfsc(rs.getString("NewIFSCCode"));
-			cnc.setNewNM(rs.getString("NewNM"));
+		//	cnc.setMergeIfsc(rs.getString("NewIFSCCode"));
+			cnc.setNewNM(rs.getString("nmCode"));
+			cnc.setBankName(rs.getString("bankName"));
 			// cnc.setNmCode(rs.getString("NM_Code"));
 			return cnc;
 		}
@@ -188,11 +190,11 @@ public class LoanDataEntryRepoImpl implements LoanService {
 //		if (!ifscCode.equals(" ")) {
 		LoanDataEntryModel i = null;
 		try {
-			i = jdbctemplate.queryForObject(
-					"select [NewIFSCCode],[NewNM] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?",
-					new ifsc(), ifscCode);
-			// i = jdbctemplate.queryForObject("select [ifscCode],[NM_Code] from
-			// [payout].[dbo].[NM_Code_List] where [ifscCode] = ?", new ifsc(),ifscCode);
+			i = jdbctemplate.queryForObject("select [nmCode],[bankName] from [payout].[dbo].[tbl_nm] where [ifsc] = ?",new ifsc(), ifscCode);
+			//i = jdbctemplate.queryForObject("select [NewIFSCCode],[NewNM],[BankName] from [payout].[dbo].[NewBankMergeList] where [OldIFSC] = ?",new ifsc(), ifscCode);
+			
+			
+			// i = jdbctemplate.queryForObject("select [ifscCode],[NM_Code] from [payout].[dbo].[NM_Code_List] where [ifscCode] = ?", new ifsc(),ifscCode);
 		} catch (EmptyResultDataAccessException e) {
 			i = jdbctemplate.queryForObject(
 					"select [NM_Code] from [payout].[dbo].[NM_Code_List] where [ifscCode] = ? and [NM_Code] like '%nm%'",
@@ -253,7 +255,7 @@ public class LoanDataEntryRepoImpl implements LoanService {
 
 		@Override
 		public LoanReprocessingModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-			LoanReprocessingModel loan = new LoanReprocessingModel();
+			LoanReprocessingModel loan = new  LoanReprocessingModel();
 			loan.setPolicyno(rs.getString("policyNo"));
 			loan.setCallid(rs.getString("callId"));
 			loan.setCallsource(rs.getString("callSource"));

@@ -148,8 +148,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1] set bankaccno = RTRIM(bankaccno)");
 		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1] set bankaccno = LTRIM(bankaccno)");
 	//	jdbctemplate.update("delete from payinpayoutdetailsR1 where reqntype in ('1','A','8')");
-		jdbctemplate.update(
-				"with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
+		jdbctemplate.update("with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
 
 		return false;
 	}
@@ -203,7 +202,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Need To Be Check' and current_Status = 'REONE PENDING' and [accno remark] != 'No Mandate'",
+				"select nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Need To Be Check' and current_Status = 'REONE PENDING' and [accno remark] != 'No Mandate'",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
@@ -267,6 +266,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		public BaseFile mapRow(ResultSet rs, int rowNum) throws SQLException {
 			BaseFile baseFileModel = new BaseFile();
 
+			baseFileModel.setNrenro(rs.getString("nrenro"));
 			baseFileModel.setMainPaymentMode(rs.getString("reqntype"));
 			baseFileModel.setRemarks(rs.getString("remark"));
 			baseFileModel.setPolicyno(rs.getString("contractno"));
@@ -331,7 +331,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc",
+						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(select top(1) contractno from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc)",
