@@ -94,7 +94,7 @@ public class ChequeScwfReversalExport  implements ExportProcessor{
 		headerCell3.setCellStyle(style);
 
 	
-		List<ChequeReprocessingModel> transactionList = chequeRepo.staleReversalfile(startdate, enddate);
+		List<ChequeReprocessingModel> transactionList = chequeRepo.sCWFReversalfile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

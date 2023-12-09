@@ -60,6 +60,8 @@ $("#mifscCodel").blur(
 	$("#cncbtn").hide();
 	$("#IBankcncbtn").hide();
 	$("#totelcbtn").hide();
+	$("#totcheqbtn").hide();
+
 	$("#centralChoice").change(function() {
 
 		var selectedValue = $("#centralChoice").val();
@@ -93,6 +95,14 @@ $("#mifscCodel").blur(
 			$("#cncbtn").hide();
 			$("#totelcbtn").show();
 			$("#IBankcncbtn").hide();
+		}
+		else if (selectedValue == 'TOT Cheque') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").show();
 		}
 		else {
 			$("#choose, #upload").show();

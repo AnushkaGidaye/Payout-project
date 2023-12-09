@@ -256,6 +256,16 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.chequeDEReserveList(s);
 	}
 
+	@Override
+	public int chequeReversalTotCount(HttpSession s) {
+		return cheqReprocessingRepo.chequeReversalTotCount(s);
+	}
+
+	@Override
+	public List<Cheque> chequeReversalTotPullCases(HttpSession s) {
+		return cheqReprocessingRepo.chequeReversalTotPullCases(s);
+	}
+
 	
 	
 //	@Override

@@ -271,6 +271,22 @@ public class ChequeController {
 		m.addAttribute("list", list);
 		return "ChequeMultiTrans";
 	}
+	
+	
+	@GetMapping("/cheqTotReversalPull")
+	public String cheqTotReversalPull(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.chequeReversalTotCount(s);
+		List<Cheque> list = checkReprocessingService.chequeReversalTotPullCases(s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		return "ChequeReversalToList";
+	}
+
 
 	@GetMapping("/chequeMWPAPull")
 	public String chequeMWPAPull(Model m, HttpSession s, UserModel user) {
@@ -490,6 +506,21 @@ public class ChequeController {
 		s.setAttribute("currentdate", currentdate);
 
 		return "ChequeMultiTransDE";
+	}
+	
+	@GetMapping("/TotReversalDE")
+	public String TotReversalDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
+			Model m, HttpSession s) {
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeReprocessingModel> TotReversallist = checkReprocessingService.fetchChequeMultiTransDEPolicy(policyNo,
+				s, callID);
+
+		m.addAttribute("TotReversallist", TotReversallist);
+		s.setAttribute("currentdate", currentdate);
+
+		return "ChequeTotReveralDE";
 	}
 
 	@GetMapping("/getIfscDetails")

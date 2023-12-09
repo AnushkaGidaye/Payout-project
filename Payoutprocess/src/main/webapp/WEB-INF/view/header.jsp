@@ -645,7 +645,7 @@
 <!-- 																<option>Assign By me</option> -->
 																<option>Hold File</option>
 <!-- 																<option>Assign to Finops</option> -->
-																<option>Cheque TOT</option>
+																<option>TOT Cheque</option>
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
 																<option>Ageing</option>
@@ -692,6 +692,11 @@
 														<form action="../Upload/upltotElectrFile" method="post">
 															<button id="totelcbtn" name="eleVal" class="upload"
 																value="eleVal">Upload File</button>
+														</form>
+
+		                                            	<form action="../Upload/upltotChequeFile" method="post">
+															<button id="totcheqbtn" name="cheqVal" class="upload"
+																value="cheqVal">Upload File</button>
 														</form>
 
 													</div>

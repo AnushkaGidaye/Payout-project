@@ -284,5 +284,32 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
+	
+	
+	@PostMapping("/upltotChequeFile")
+	public String upltotChequeFile(Model m, @RequestParam("cheqVal") String cheqVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (cheqVal.contains("cheqVal")) {
+
+			int i;
+			i = uplserviceimpl.upltotcheq();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set upl_name = '" + userName + "'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "TOT Electronic File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "TOT Electronic File not uploaded sucessfully");
+			}
+
+		}
+
+		return "header";
+	}
 
 }
