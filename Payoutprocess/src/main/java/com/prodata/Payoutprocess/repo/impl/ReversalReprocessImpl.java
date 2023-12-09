@@ -52,34 +52,29 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 	}
 
 	@Override
-	public List<ReversalReprocessModel> reversalReprocessExportfile(String startdate, String enddate,String ownership) {
+	public List<ReversalReprocessModel> reversalReprocessExportfile(String startdate, String enddate,
+			String ownership) {
 
-//		final String query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE FinalReprocessStatus='Pending'and convert(date,ReprocessRequestDate,105)  between '"
-//				+ startdate + "' and '" + enddate + "'"; 
 		String query;
 		if (!ownership.isEmpty()) {
-//			String[] ownershipname = ownership.split(",");
-		
-//			StringBuilder ownershipNameBuilder = new StringBuilder();
-//			for (String name : ownershipname) {
-//				ownershipNameBuilder.append("'");
-//				ownershipNameBuilder.append(name.trim());
-//				ownershipNameBuilder.append("',");
-//			}
-//			
-//			String ownershipString = ownershipNameBuilder.toString();
-//			ownershipString = ownershipString.substring(0, ownershipString.length() - 1);
-		 	
-			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE FinalReprocessStatus='Pending'and convert(date,ReprocessRequestDate,105)  between '"
-				+ startdate + "' and '" + enddate + "' And ownership = '" + ownership + "'";
-			
+
+//		 	
+//			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE Finaland convert(date,ReprocessRequestDate,105)  between '"
+//				+ startdate + "' and '" + enddate + "' And ownership = '" + ownership + "'";
+
+			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE convert(date,ReprocessRequestDate,105)  between '"
+					+ startdate + "' and '" + enddate + "' And ownership = '" + ownership + "'";
+
 		} else {
-			
-			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE FinalReprocessStatus='Pending'and convert(date,ReprocessRequestDate,105)  between '"
+
+//			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE FinalReprocessStatus='Pending'and convert(date,ReprocessRequestDate,105)  between '"
+//					+ startdate + "' and '" + enddate + "'";
+
+			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE convert(date,ReprocessRequestDate,105)  between '"
 					+ startdate + "' and '" + enddate + "'";
-				
+
 		}
-			
+
 		System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ReversalReprocessModel>>() {
@@ -122,11 +117,11 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 //				+ "WHERE DisbursalDate = 'PRN REVERSED'\r\n" + "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n"
 //				+ "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
 //				+ ");\r\n" + "");
-		
+
 		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocess] (\r\n"
 				+ "    SpoolDate, CustomerName, PRNNo, mode, PolicyNo, Amount,\r\n"
-				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR,DecisionReason\r\n" + ") \r\n" + "SELECT \r\n"
-				+ "    Date, CustomerName, PRN, ReqnType, contractNo, NetAmt,\r\n"
+				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR,DecisionReason\r\n" + ") \r\n"
+				+ "SELECT \r\n" + "    Date, CustomerName, PRN, ReqnType, contractNo, NetAmt,\r\n"
 				+ "    ClientID,PaymentReason,Productcode, FinalRemark,DESCR,StatusDecision FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
 				+ "WHERE DisbursalDate = 'PRN REVERSED'\r\n" + "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n"
 				+ "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
@@ -138,7 +133,8 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 				+ "        WHEN TRY_CONVERT(DATE, [TillDate], 120) IS NOT NULL AND TRY_CONVERT(DATE, [ReprocessRequestDate], 120) IS NOT NULL \r\n"
 				+ "        THEN DATEDIFF(DAY, CONVERT(DATE, [TillDate], 120), CONVERT(DATE, [ReprocessRequestDate], 120))\r\n"
 				+ "        ELSE 0 \r\n" + "    END\r\n" + "");
-		jdbctemplate.update("update a set a.[Aging Tat] = b.AgingTat from [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[PayoutAging] b where a.Ageing=b.Aging");
+		jdbctemplate.update(
+				"update a set a.[Aging Tat] = b.AgingTat from [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[PayoutAging] b where a.Ageing=b.Aging");
 		jdbctemplate.update(
 				"update a set a.Vendor = b.vendor from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type");
 		jdbctemplate.update(
@@ -201,7 +197,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS MUMBAI',OWNERSHIP='Vasant Chavan' where DESCR  like 'LAN#%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='Siddhant Baniya' where DESCR  like '%TOF%'");
-		
+
 		jdbctemplate.update(
 				"update a set a.OWNERSHIP = b.ownership from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor='Prodata' and b.vendor='Prodata'");
 		jdbctemplate.update(
@@ -212,13 +208,19 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 				"update  [payout].[dbo].[ReversalReprocess] set Vendor='CAMS' ,OWNERSHIP='CAMS' where CAST(Amount AS decimal(18, 2)) < 200000 and Vendor='PRODATA/CAMS'");
 		jdbctemplate.update(
 				"update  [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='IPRU' where PaymentType is null");
+
+		jdbctemplate.update(
+				"update a set a.NewPRN=b.NewPRN,a.PrnAuthDate=b.PrnAuthDate,a.ReprocessPendingReason=b.ReprocessPendingReason,\r\n"
+						+ "a.FinalReprocessStatus=b.FinalReprocesStatus from  [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[ReprocessUploadFile] b where a.PRNNo=b.OldPRNNo");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set ReprocessPendingReason='Reprocess Pending' where ReprocessPendingReason is null");
 		jdbctemplate.update(
 				"update  [payout].[dbo].[ReversalReprocess] set FinalReprocessStatus='Pending' where ReprocessPendingReason='Reprocess Pending'");
-		jdbctemplate.update("update  [payout].[dbo].[ReversalReprocess]  set [Aging Tat]='30 days above' where [Aging Tat] is null");
-		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set DecisionReason='Cordys Reversal' where Mode='1' and (DecisionReason is null  or DecisionReason='')");
-		jdbctemplate.update("");
+		jdbctemplate.update(
+				"update  [payout].[dbo].[ReversalReprocess]  set [Aging Tat]='30 days above' where [Aging Tat] is null");
+		jdbctemplate.update(
+				"update [payout].[dbo].[ReversalReprocess] set DecisionReason='Cordys Reversal' where Mode='1' and (DecisionReason is null  or DecisionReason='')");
+
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
@@ -237,23 +239,25 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 
 	@Override
 	public List<ReversalReprocessModel> ownershipdata() {
-		
+
 		List<ReversalReprocessModel> l = new ArrayList<>();
-		
-		l = jdbctemplate.query("select DISTINCT ownership from [payout].[dbo].[ReversalReprocess] where ownership is not null", new showownership());
-		System.out.println("list "+l);
+
+		l = jdbctemplate.query(
+				"select DISTINCT ownership from [payout].[dbo].[ReversalReprocess] where ownership is not null",
+				new showownership());
+		System.out.println("list " + l);
 		return l;
-   }
-	
-	private static class showownership implements RowMapper<ReversalReprocessModel>{
+	}
+
+	private static class showownership implements RowMapper<ReversalReprocessModel> {
 
 		@Override
 		public ReversalReprocessModel mapRow(ResultSet rs, int rowNum) throws SQLException {
-		 ReversalReprocessModel reversal = new ReversalReprocessModel();
-		reversal.setOwnership(rs.getString(1));
-		
-		return reversal;
-		}  
+			ReversalReprocessModel reversal = new ReversalReprocessModel();
+			reversal.setOwnership(rs.getString(1));
 
-   }
+			return reversal;
+		}
+
+	}
 }

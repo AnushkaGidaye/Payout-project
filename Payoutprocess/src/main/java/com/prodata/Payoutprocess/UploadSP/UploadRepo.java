@@ -13,5 +13,6 @@ public interface UploadRepo {
 
 	boolean uplIBankcncfile(String string);
 
+	boolean upltotchequefile(String string);
 
 }

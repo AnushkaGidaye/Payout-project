@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -18,6 +19,9 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
 public class ReprocessUploadConsoFileController implements UploadProcessor{
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Autowired
 	ReversalReprocessService reversalReprocessService;
@@ -57,7 +61,14 @@ public class ReprocessUploadConsoFileController implements UploadProcessor{
 			}
 
 			reversalReprocessService.insertReprocessReversalUploadFile(paramList, s);
+			
+			
 
+			jdbctemplate.update(
+					"update a set a.NewPRN=b.NewPRN,a.PrnAuthDate=b.PrnAuthDate,a.ReprocessPendingReason=b.ReprocessPendingReason,\r\n"
+							+ "a.FinalReprocessStatus=b.FinalReprocesStatus from  [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[ReprocessUploadFile] b where a.PRNNo=b.OldPRNNo");
+
+	
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";

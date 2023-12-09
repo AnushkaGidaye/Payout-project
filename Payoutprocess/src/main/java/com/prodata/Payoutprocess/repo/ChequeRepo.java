@@ -43,6 +43,9 @@ public interface ChequeRepo {
 	List<Cheque> chequeMultiTransCases(HttpSession s);
 
 	
+	List<Cheque>chequeReversalTotPullCases(HttpSession s);
+	
+	
 	List<UserModel> userlist(UserModel user, HttpSession s);
 
 	List<UserModel> loginusername(UserModel user, HttpSession s);
@@ -108,6 +111,7 @@ public interface ChequeRepo {
 	
 	int chequeRepatCount(HttpSession s);
 
+	 int chequeReversalTotCount(HttpSession s);
 	
 	int chequeNeedCheck(HttpSession s);
 	

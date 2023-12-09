@@ -712,7 +712,8 @@
 																	path="displaydata" />
 																<!-- </br>  -->
 																<input type="checkbox" name="discrepancyTag"
-																	value="${ displaydata }" id="othersreason"> <span
+																	value="" id="othersreason"> 
+																	<span
 																	id="others">OTHER</span> <input type="text"
 																	name="discrepancyTag" autocomplete="off"
 																	style="width: 650px;">
