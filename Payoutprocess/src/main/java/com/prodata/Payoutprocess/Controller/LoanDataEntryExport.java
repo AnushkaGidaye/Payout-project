@@ -35,13 +35,12 @@ import com.prodata.Payoutprocess.repo.LoanRepo;
 
 @Service
 public class LoanDataEntryExport implements ExportProcessor {
-	
+
 	@Autowired
 	LoanRepo loanRepo;
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
-
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
@@ -68,7 +67,20 @@ public class LoanDataEntryExport implements ExportProcessor {
 		XSSFCell headerCell16 = rowHeader.createCell(15);
 		XSSFCell headerCell17 = rowHeader.createCell(16);
 		XSSFCell headerCell18 = rowHeader.createCell(17);
-		
+		XSSFCell headerCell19 = rowHeader.createCell(18);
+		XSSFCell headerCell20 = rowHeader.createCell(19);
+		XSSFCell headerCell21 = rowHeader.createCell(20);
+		XSSFCell headerCell22 = rowHeader.createCell(21);
+		XSSFCell headerCell23 = rowHeader.createCell(22);
+		XSSFCell headerCell24 = rowHeader.createCell(23);
+		XSSFCell headerCell25 = rowHeader.createCell(24);
+		XSSFCell headerCell26 = rowHeader.createCell(25);
+		XSSFCell headerCell27 = rowHeader.createCell(26);
+		XSSFCell headerCell28 = rowHeader.createCell(27);
+		XSSFCell headerCell29 = rowHeader.createCell(28);
+		XSSFCell headerCell30 = rowHeader.createCell(29);
+		XSSFCell headerCell31 = rowHeader.createCell(30);
+		XSSFCell headerCell32 = rowHeader.createCell(31);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -111,7 +123,7 @@ public class LoanDataEntryExport implements ExportProcessor {
 
 		headerCell3.setCellValue("FactoryHouse");
 		headerCell3.setCellStyle(cellStyle);
-		
+
 		headerCell4.setCellValue("BankBranchCode");
 		headerCell4.setCellStyle(cellStyle);
 
@@ -120,7 +132,7 @@ public class LoanDataEntryExport implements ExportProcessor {
 
 		headerCell6.setCellValue("AcountNo");
 		headerCell6.setCellStyle(cellStyle);
-		
+
 		headerCell7.setCellValue("AccountType");
 		headerCell7.setCellStyle(cellStyle);
 
@@ -129,41 +141,84 @@ public class LoanDataEntryExport implements ExportProcessor {
 
 		headerCell9.setCellValue("Amount");
 		headerCell9.setCellStyle(cellStyle);
-		
+
 		headerCell10.setCellValue("Type");
 		headerCell10.setCellStyle(cellStyle);
 
 		headerCell11.setCellValue("DispatchBy");
 		headerCell11.setCellStyle(cellStyle);
 
-		headerCell12.setCellValue("BranchName");
+		headerCell12.setCellValue("Instructions");
 		headerCell12.setCellStyle(cellStyle);
-		
-		headerCell13.setCellValue("Instructions");
+
+		headerCell13.setCellValue("GMID");
 		headerCell13.setCellStyle(cellStyle);
 
-		headerCell14.setCellValue("GMID");
+		headerCell14.setCellValue("SAS code");
 		headerCell14.setCellStyle(cellStyle);
 
-		headerCell15.setCellValue("SAS code");
+		headerCell15.setCellValue("SAS type");
 		headerCell15.setCellStyle(cellStyle);
-		
-		headerCell16.setCellValue("SAS type");
+
+		headerCell16.setCellValue("OwnerId");
 		headerCell16.setCellStyle(cellStyle);
 
-		headerCell17.setCellValue("OwnerId");
+		headerCell17.setCellValue("OLD_PRN");
 		headerCell17.setCellStyle(cellStyle);
 
-		headerCell18.setCellValue("OLD_PRN");
+		headerCell18.setCellValue("Date");
 		headerCell18.setCellStyle(cellStyle);
 
-	
+		headerCell19.setCellValue("Discrepancy Tag");
+		headerCell19.setCellStyle(cellStyle);
+
+		headerCell20.setCellValue("Remarks");
+		headerCell20.setCellStyle(cellStyle);
+
+		headerCell21.setCellValue("Reference");
+		headerCell21.setCellStyle(cellStyle);
+
+		headerCell22.setCellValue("SubTypeTeam");
+		headerCell22.setCellStyle(cellStyle);
+
+		headerCell23.setCellValue("Remarks By");
+		headerCell23.setCellStyle(cellStyle);
+
+		headerCell24.setCellValue("CrossRefPolicy");
+		headerCell24.setCellStyle(cellStyle);
+
+		headerCell25.setCellValue("ApplicationNo");
+		headerCell25.setCellStyle(cellStyle);
+
+		headerCell26.setCellValue("CrossRefApplication");
+		headerCell26.setCellStyle(cellStyle);
+
+		headerCell27.setCellValue("SPAARC/PAYIN A/C No");
+		headerCell27.setCellStyle(cellStyle);
+
+		headerCell28.setCellValue("IFSC_Code");
+		headerCell28.setCellStyle(cellStyle);
+
+		headerCell29.setCellValue("Cheque Copy");
+		headerCell29.setCellStyle(cellStyle);
+
+		headerCell30.setCellValue("Passbook");
+		headerCell30.setCellStyle(cellStyle);
+
+		headerCell31.setCellValue("Bank Statement");
+		headerCell31.setCellStyle(cellStyle);
+
+		headerCell32.setCellValue("BranchName");
+		headerCell32.setCellStyle(cellStyle);
+
 		List<LoanReprocessingModel> transactionList = loanRepo.loanDataEntryExport(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
-			
-		//	contractno, modeofpayment, factoryhouse, bankbranchcode, ifsccode,acountNo1, accounttype, name, amount, type,
-		//	dispatchby, branchname, instructions, gmid, sascode, sastype, ownerid, oldprn;
+
+			// contractno, modeofpayment, factoryhouse, bankbranchcode, ifsccode,acountNo1,
+			// accounttype, name, amount, type,
+			// dispatchby, branchname, instructions, gmid, sascode, sastype, ownerid,
+			// oldprn;
 
 			XSSFCell contractno = empDataRow.createCell(0);
 			XSSFCell modeofpayment = empDataRow.createCell(1);
@@ -176,16 +231,28 @@ public class LoanDataEntryExport implements ExportProcessor {
 			XSSFCell amount = empDataRow.createCell(8);
 			XSSFCell type = empDataRow.createCell(9);
 			XSSFCell dispatchby = empDataRow.createCell(10);
-			XSSFCell branchname = empDataRow.createCell(11);
-			XSSFCell instructions = empDataRow.createCell(12);
-			XSSFCell gmid = empDataRow.createCell(13);
-			XSSFCell sascode = empDataRow.createCell(14);
-			XSSFCell sastype = empDataRow.createCell(15);
-			XSSFCell ownerid = empDataRow.createCell(16);
-			XSSFCell oldprn = empDataRow.createCell(17);
-			
-		
-			
+			XSSFCell instructions = empDataRow.createCell(11);
+			XSSFCell gmid = empDataRow.createCell(12);
+			XSSFCell sascode = empDataRow.createCell(13);
+			XSSFCell sastype = empDataRow.createCell(14);
+			XSSFCell ownerid = empDataRow.createCell(15);
+			XSSFCell oldprn = empDataRow.createCell(16);
+			XSSFCell date = empDataRow.createCell(17);
+			XSSFCell discrepancyTag = empDataRow.createCell(18);
+			XSSFCell remarksby1 = empDataRow.createCell(19);
+			XSSFCell reference = empDataRow.createCell(20);
+			XSSFCell subtypeteam = empDataRow.createCell(21);
+			XSSFCell remarksby = empDataRow.createCell(22);
+			XSSFCell crossrefpolicy = empDataRow.createCell(23);
+			XSSFCell applicationno = empDataRow.createCell(24);
+			XSSFCell crossrefapplication = empDataRow.createCell(25);
+			XSSFCell spaarcpayinacno = empDataRow.createCell(26);
+			XSSFCell ifsccode1 = empDataRow.createCell(27);
+			XSSFCell chequecopy = empDataRow.createCell(28);
+			XSSFCell passbook = empDataRow.createCell(29);
+			XSSFCell bankstatement = empDataRow.createCell(30);
+			XSSFCell branchname = empDataRow.createCell(31);
+
 			contractno.setCellValue(transactionList.get(row - 1).getContractno());
 			modeofpayment.setCellValue(transactionList.get(row - 1).getModeofpayment());
 			factoryhouse.setCellValue(transactionList.get(row - 1).getFactoryhouse());
@@ -197,23 +264,32 @@ public class LoanDataEntryExport implements ExportProcessor {
 			amount.setCellValue(transactionList.get(row - 1).getAmount());
 			type.setCellValue(transactionList.get(row - 1).getType());
 			dispatchby.setCellValue(transactionList.get(row - 1).getDispatchby());
-			branchname.setCellValue(transactionList.get(row - 1).getBranchname());
 			instructions.setCellValue(transactionList.get(row - 1).getInstructions());
-			gmid.setCellValue(transactionList.get(row - 1).getGmid());
+			gmid.setCellValue(transactionList.get(row - 1).getCallid());
 			sascode.setCellValue(transactionList.get(row - 1).getSascode());
 			sastype.setCellValue(transactionList.get(row - 1).getSastype());
 			ownerid.setCellValue(transactionList.get(row - 1).getOwnerid());
 			oldprn.setCellValue(transactionList.get(row - 1).getOldprn());
+			date.setCellValue(transactionList.get(row - 1).getDate());
 
-			
+			discrepancyTag.setCellValue(transactionList.get(row - 1).getDiscrepancyTag());
+			remarksby1.setCellValue(transactionList.get(row - 1).getRemarks1());
+			reference.setCellValue(transactionList.get(row - 1).getReference());
+			subtypeteam.setCellValue(transactionList.get(row - 1).getSubtypeteam());
+			remarksby.setCellValue(transactionList.get(row - 1).getRemarksby1());
+			crossrefpolicy.setCellValue(transactionList.get(row - 1).getCrossrefpolicy());
+			applicationno.setCellValue(transactionList.get(row - 1).getApplicationno());
+			crossrefapplication.setCellValue(transactionList.get(row - 1).getCrossrefapplication());
+			spaarcpayinacno.setCellValue(transactionList.get(row - 1).getSpaarcpayinacno());
+
+			ifsccode1.setCellValue(transactionList.get(row - 1).getIfsccode1());
+			chequecopy.setCellValue(transactionList.get(row - 1).getChequecopy());
+			passbook.setCellValue(transactionList.get(row - 1).getPassbook1());
+			bankstatement.setCellValue(transactionList.get(row - 1).getBankstatement());
+
+			branchname.setCellValue(transactionList.get(row - 1).getBranchname());
+
 		}
-		
-		jdbctemplate.update("update LoanMasterFile set Modeupdate='5'  where nrenro='NRO' and Modeupdate is null and ifsc like '%ICICI%'");
-		jdbctemplate.update("update LoanMasterFile set Modeupdate='B'  where nrenro='NRO' and Modeupdate is null and ifsc not like '%ICICI%'");
-		jdbctemplate.update("update LoanMasterFile set Modeupdate='F'  where nrenro='NRE' and Modeupdate is null and ifsc like '%ICICI%'");
-		jdbctemplate.update("update LoanMasterFile set Modeupdate='G'  where nrenro='NRE' and Modeupdate is null and ifsc not like '%ICICI%'");
-		jdbctemplate.update("update a set a.clientNumber=b.clientnumber from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_payoutContractLevelBO] b where a.policyno=b.contractno and a.clientNumber is null");
-
 		
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -223,8 +299,7 @@ public class LoanDataEntryExport implements ExportProcessor {
 
 				"//192.168.6.211//upload/Loan Payout/Output/Loan Data Entry Output_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/Loan Payout/Output/Loan Data Entry Output_" + today
-					+ ".xlsx";
+			String fileName = "//192.168.6.211//upload/Loan Payout/Output/Loan Data Entry Output_" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

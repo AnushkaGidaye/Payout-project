@@ -18,8 +18,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.impl.LoanDataEntryServiceImpl;
-import com.prodata.Payoutprocess.model.Cheque;
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
@@ -195,18 +193,57 @@ public class LoanDataEntryController {
 			String insertdiscr = loanrepo.saveDis(loan);
 			return "redirect:/LoanDE/LoanCases";
 
+		} else {
+			String updateOneRupee = loanrepo.updateOneRupee(loan);
+			return "redirect:/LoanDE/LoanCases";
 		}
-		String updateOneRupee = loanrepo.updateOneRupee(loan);
-		return "redirect:/LoanDE/LoanCases";
+	}
 
-		/*
-		 * if (discrepancy.getDiscrepancyTag() == null) { String updateOneRupee =
-		 * loanrepo.updateOneRupee(loan); return "redirect:/LoanDE/LoanCases"; } else {
-		 * String insertdiscr=loanrepo.saveDis(loan); //String
-		 * insertdiscr=loanservice.saveDis(loan); return "redirect:/LoanDE/LoanCases";
-		 * 
-		 * }
-		 */
+	@PostMapping("/savenext")
+
+	public String savenextSuper(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute LoanReprocessingModel loan, Model m, HttpSession s,
+			RedirectAttributes attributes, @RequestParam("submit") String submit) {
+
+		if (loan.getDiscrepancyRemark() != null) {
+			loanrepo.saveDis(loan);
+
+		} else {
+			loanrepo.updateOneRupee(loan);
+		}
+		List<Loan> list = loanDataEntryCnc.loanCaseList(s);
+
+		if (list.isEmpty() || list == null) {
+
+			return "redirect:/LoanDE/LoanCases";
+		}
+		Loan loan1 = list.get(0);
+		List<LoanDataEntryModel> policylist = loanDataEntryCnc.fetchLoanPolicy(loan1.getPolicyno(), s,loan1.getCallid());
+
+		List<String> displaydata = loanDataEntryCnc.fetchdiscripancytag();
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		return "LoanDEPage";
+
+	}
+
+	@GetMapping("/allocateDataEntry")
+	public String allocateDataEntry(Model m, HttpSession s, RedirectAttributes attributes) {
+
+		List<UserModel> username = loanuplod.LoanfetchUserName();
+		m.addAttribute("username", username);
+
+		return "allocateLoan";
+
+	}
+
+	@GetMapping("/loanStatus")
+	public String loanStatus(Model m, HttpSession s, UserModel user, RedirectAttributes attributes) {
+
+		List<UserModel> username = loanuplod.LoanfetchUserName();
+		m.addAttribute("username", username);
+
+		return "LoanReport";
 
 	}
 }

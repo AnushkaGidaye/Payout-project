@@ -3,16 +3,17 @@ package com.prodata.Payoutprocess.model;
 public class Export_SamplingFile {
 
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
-			clientNumber, remarks, finalRemarks, processByName, processByDate, deuDate, bankproof;
+			clientNumber, remarks, finalRemarks,discrepancyReason, processByName, processByDate, deuDate, bankproof;
 
 	public Export_SamplingFile() {
 
 	}
 
+
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
 			String clientNumber, String remarks, String finalRemarks, String processByName, String processByDate,
-			String deuDate, String bankproof) {
+			String deuDate, String bankproof, String discrepancyReason) {
 		super();
 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
@@ -30,7 +31,33 @@ public class Export_SamplingFile {
 		this.processByDate = processByDate;
 		this.deuDate = deuDate;
 		this.bankproof = bankproof;
+		this.discrepancyReason = discrepancyReason;
+
 	}
+	
+	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
+			String clientNumber, String remarks, String finalRemarks,
+			 String discrepancyReason, String processByName, String processByDate) {
+		super();
+		this.contractNo = contractNo;
+		this.applicationNo = applicationNo;
+		this.paymentMode = paymentMode;
+		this.bankAccNo = bankAccNo;
+		this.ifscCode = ifscCode;
+		this.nmCode = nmCode;
+		this.bankName = bankName;
+		this.branchName = branchName;
+		this.custFullName = custFullName;
+		this.clientNumber = clientNumber;
+		this.remarks = remarks;
+		this.finalRemarks = finalRemarks;
+		this.discrepancyReason = discrepancyReason;
+		this.processByName = processByName;
+		this.processByDate = processByDate;
+
+	}
+
 
 	public String getContractNo() {
 		return contractNo;
@@ -160,6 +187,16 @@ public class Export_SamplingFile {
 		this.bankproof = bankproof;
 	}
 
+	public String getDiscrepancyReason() {
+		return discrepancyReason;
+	}
+
+
+	public void setDiscrepancyReason(String discrepancyReason) {
+		this.discrepancyReason = discrepancyReason;
+	}
+
+
 	@Override
 	public String toString() {
 		return "Export_SamplingFile [contractNo=" + contractNo + ", applicationNo=" + applicationNo + ", paymentMode="
@@ -167,7 +204,9 @@ public class Export_SamplingFile {
 				+ ", bankName=" + bankName + ", branchName=" + branchName + ", custFullName=" + custFullName
 				+ ", clientNumber=" + clientNumber + ", remarks=" + remarks + ", finalRemarks=" + finalRemarks
 				+ ", processByName=" + processByName + ", processByDate=" + processByDate + ", deuDate=" + deuDate
-				+ ", bankproof=" + bankproof + "]";
+				+ ", bankproof=" + bankproof + ", discrepancyReason=" + discrepancyReason + "]";
 	}
 
+
+	
 }

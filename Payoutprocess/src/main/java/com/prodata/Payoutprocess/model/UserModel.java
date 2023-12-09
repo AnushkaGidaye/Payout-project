@@ -51,7 +51,21 @@ public class UserModel {
 	public void setDate(String date) {
 		this.date = date;
 	}
+	
+	
 
+	public UserModel(String empid, String password, String activestatus, String username, String role, String date) {
+		super();
+		this.empid = empid;
+		this.password = password;
+		this.activestatus = activestatus;
+		this.username = username;
+		this.role = role;
+		this.date = date;
+	}
+	public UserModel() {
+		// TODO Auto-generated constructor stub
+	}
 	@Override
 	public String toString() {
 		return "User [empid=" + empid + ", password=" + password + ", activestatus=" + activestatus + ", username="

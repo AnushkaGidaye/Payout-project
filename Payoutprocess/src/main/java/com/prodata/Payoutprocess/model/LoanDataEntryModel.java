@@ -5,7 +5,17 @@ public class LoanDataEntryModel {
 	String callid, policyno, applicationno, subtype, CustomerFullName, custid, recvddatedateformat, Holdcallid,
 			holdflag, holdDate, holdsubtype, holdowner, location1, holdReason, callsource, sumAssured, stampDuty,
 			ContractSuspence_amount, test, Charges, drcode, MasterBankAccount, MasterIFSC, MasterNmCode, assigneeId,
-			assigneeName, oldIFSC, newIFSCCode, newNM, mergeIfsc, nmCode;
+			assigneeName, oldIFSC, newIFSCCode, newNM, mergeIfsc, nmCode,bankName;
+	
+	
+
+	public String getBankName() {
+		return bankName;
+	}
+
+	public void setBankName(String bankName) {
+		this.bankName = bankName;
+	}
 
 	public String getNmCode() {
 		return nmCode;
@@ -255,6 +265,8 @@ public class LoanDataEntryModel {
 		MasterNmCode = masterNmCode;
 	}
 
+	
+
 	@Override
 	public String toString() {
 		return "LoanDataEntryModel [callid=" + callid + ", policyno=" + policyno + ", applicationno=" + applicationno
@@ -267,7 +279,7 @@ public class LoanDataEntryModel {
 				+ ", MasterBankAccount=" + MasterBankAccount + ", MasterIFSC=" + MasterIFSC + ", MasterNmCode="
 				+ MasterNmCode + ", assigneeId=" + assigneeId + ", assigneeName=" + assigneeName + ", oldIFSC="
 				+ oldIFSC + ", newIFSCCode=" + newIFSCCode + ", newNM=" + newNM + ", mergeIfsc=" + mergeIfsc
-				+ ", nmCode=" + nmCode + "]";
+				+ ", nmCode=" + nmCode + ", bankName=" + bankName + "]";
 	}
 
 	public LoanDataEntryModel(String callid, String policyno, String applicationno, String subtype,

@@ -111,14 +111,16 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] SET custname = custfullname , onersname = rs1name where custname is NULL and onersname is NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set custname = LOWER(custname) , onersname = LOWER(onersname) where custname is NOT NULL and onersname is NOT NULL");
-			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs
-			// Not Found' where onersname is NULL");
+			// jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where onersname is NULL");
 
 			//=============================query added 30.11.2023===================================
 			//jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
 			
-			jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
+			jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO,a.onersifsc=b.IFSC_CODE,a.bank_status=b.CURRENT_STATUS,a.bank_remark=b.Remarks FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
 
+			//==============================Query added 06.12.2023=============================
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',flag='D',remark='Wrong Mode' where reqntype in ('1','9','A')");
+			//==============================End================================
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where sheet_BeneName is null and remark is null");
 			
@@ -177,6 +179,12 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',flag='D' where ifsccode like 'PMC%' and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
 					"update a set a.current_Status = 'DISCREPANCY POOL',a.discripancyreason='Wrong Mode',a.flag='D' from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.reqntype in ('1','8','A') and [accno remark] != 'No Mandate'");
+			
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE' where reqntype='F' and ifsccode like '%ICIC%'");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO' where reqntype='5' and ifsccode like '%ICIC%'");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE' where reqntype='G' and ifsccode not like '%ICIC%'");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO' where reqntype='B' and ifsccode not like '%ICIC%'");
+			//jdbctemplate.update("");
 
 		} else if (T_04Flag.equals("N")) {
 

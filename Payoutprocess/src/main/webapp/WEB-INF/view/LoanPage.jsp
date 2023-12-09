@@ -59,13 +59,13 @@
 						class="fa-solid fa-window-close "></i></span> <span class="title"
 					id="lef">Discrepancy Cases</span>
 			</a></li>
-			<li><a href="../Cheque/chequePrnPull"> <span class="icon"><i
+			<li><a href="../LoanDE/allocateDataEntry"> <span class="icon"><i
 						class="fa-solid fa-window-close "></i></span> <span class="title"
-					id="lef">PRN Pullout</span>
+					id="lef">Allocation</span>
 			</a></li>
-			<li><a href="../Cheque/ChequeReconcile"> <span class="icon"><i
+			<li><a href="../LoanDE/loanStatus"> <span class="icon"><i
 						class="fa-solid fa-window-close "></i></span> <span class="title"
-					id="lef">Cheque Reconciled</span>
+					id="lef">Loan Status</span>
 			</a></li>
 			<li><a href="../Cheque/chequeMWPAPull"> <span class="icon"><i
 						class="fa-solid fa-window-close "></i></span> <span class="title"
