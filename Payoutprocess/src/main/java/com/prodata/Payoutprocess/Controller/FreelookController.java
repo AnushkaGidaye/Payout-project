@@ -47,7 +47,6 @@ public class FreelookController {
 	
 	@GetMapping("/Export")
 	public String Export(Model m) {
-
 		return "Export";
 	}
 	
@@ -344,8 +343,7 @@ public class FreelookController {
  		
  		System.out.println("policy " + policyNo);
 		System.out.println("callId" + callID);
-		String currentdate = jdbctemplate.queryForObject(
-				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+		String currentdate = jdbctemplate.queryForObject("declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
 
 
@@ -358,7 +356,7 @@ public class FreelookController {
 		m.addAttribute("displaydata", displaydata);
 		s.setAttribute("currentdate", currentdate);
 
-		return "ReversalReprocessDE";
+		return "FreelookReversalReprocessDE";
 
 	}
 	
@@ -510,8 +508,8 @@ public class FreelookController {
 			return "redirect:/freelook/FreelookCases";
 		}
 		
-		}
-		
+	}
+//		
 		else if (freelook.getCurrent_Status().equals("RESERVE POOL")) {
 			
 			
