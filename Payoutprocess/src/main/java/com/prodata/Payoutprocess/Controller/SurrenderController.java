@@ -1,28 +1,10 @@
 package com.prodata.Payoutprocess.Controller;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.CellStyle;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
-import org.apache.poi.xssf.usermodel.XSSFCellStyle;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.InputStreamResource;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -474,6 +456,81 @@ public class SurrenderController {
 		m.addAttribute("count", list.size());
 
 		return "ToDoListSurrender";
+	}
+
+	@GetMapping("/SurrenderTOTReverseCases") // Discrpancy count
+	public String SurrenderTOTReverseCases(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		int count = surrenderService.surrenderTOTReversalCount(s);
+		List<SurrenderModel> list = surrenderService.surrenderReverseTOTCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "ReversalPoolSuToDoLIST";
+
+	}
+	
+	@GetMapping("/fetchTOTRevese") // database through fetch data UI with policy and call id
+	public String fetchTOTRevese(@RequestParam("policyno") String policyNo,
+			@RequestParam("callid") String callID, Model m, HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<SurrenderModel> policylist = surrenderService.fetchTOTReversePolicy(policyNo, s, callID);
+		List<String> displaydata = surrenderService.fetchdiscripancytag();
+		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
+
+		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("displaydatadisc", displaydatadisc);
+
+		return "ReservedPoolSurrender";
+	}
+
+	
+	@PostMapping("/saveTOTreversePool")
+	public String saveTOTreversePool(@ModelAttribute SurrenderDiscModel discrepancy,
+			@ModelAttribute SurrenderModel surrender, @RequestParam("policyno") String policyno,
+			@RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
+
+//		if (discrepancy.getDiscrepancyTag() == null ) {
+
+//		if (surrender.getReservedPool() != null || surrender.getReservedPool() !='') {
+
+		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
+
+			String updateReserved = surrenderRepo.updateReservedpool(surrender);
+			return "redirect:/surrender/SurrenderDiscCases";
+		}
+
+		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
+
+			String updateOneRupee = surrenderRepo.updateOneRupeetotReversepool(surrender);
+			return "redirect:/surrender/SurrenderDiscCases";
+		}
+
+		else {
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					discrepancy.getPolicyno());
+			String insertdiscr = surrenderRepo.savetotReverseDiscpool(discrepancy);
+
+			return "redirect:/surrender/SurrenderDiscCases";
+
+		}
+
 	}
 
 }

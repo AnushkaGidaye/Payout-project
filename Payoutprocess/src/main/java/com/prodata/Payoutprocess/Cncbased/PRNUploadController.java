@@ -45,9 +45,9 @@ public class PRNUploadController implements UploadProcessor {
 //				if (row.getCell(0) == null)
 //					break;
 				String prnNumber = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-//				Double assigneId = row.getCell(1).getNumericCellValue();
 				String policyNo = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 				String amount = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+
 
 				surrenderUploadService.insertPRNUpload(prnNumber, policyNo, amount, paramList);
 

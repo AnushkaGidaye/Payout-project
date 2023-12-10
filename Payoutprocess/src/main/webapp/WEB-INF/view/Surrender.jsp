@@ -100,6 +100,11 @@
 								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
 								class="title" id="lef">Reserved Pool</span>
 						</a></li>
+						
+						<li><a href="../surrender/SurrenderTOTReverseCases"> <span
+								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
+								class="title" id="lef">TOT Reversal Pool</span>
+						</a></li>
 
 					</ul>
 				</div>

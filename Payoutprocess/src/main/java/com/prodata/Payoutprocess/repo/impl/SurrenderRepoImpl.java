@@ -40,7 +40,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public List<String> fetchFileName() { // upload file
 		return jdbctemplate.queryForList(
-				"select [FileName] from [payout].[dbo].[Surrender_FileName] where flag = 'Y' and FileName in ('Cordys Case Status Report','Cordys Case Status Report PRN','BO Upload')",
+				"select [FileName] from [payout].[dbo].[Surrender_FileName] where flag = 'Y' and FileName in ('Cordys Case Status Report','Cordys Case Status Report PRN','Payout_Contract_Level_Prompt')",
 				String.class);
 	}
 
@@ -506,16 +506,28 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update tbl_surrender set Current_Status='Allocation pending', Mapp_Flag='Pending' where CordysStatus in ('ASSIGN TO ENTRY1','ASSIGN TO ENTRY2','ASSIGN TO MANAGER') and Mapp_Flag='Cordys_PRN_Y'");
 
 		jdbctemplate.update(
-				"update a set a.Disbursal_date=b.DisbursalDate, a.paymentDate=b.AuthDate, a.paymentreason=b.PaymentReason from tbl_surrender a, tbl_TotElectronic b where a.PRN_NUMBER=b.PRN");
+				"update a set a.Disbursal_date=b.DisbursalDate, a.paymentDate=b.AuthDate, a.paymentreason=b.PaymentReason , a.Final_decision=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.PRN_NUMBER=b.PRN");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Disbursal_date not in ('PENDING','Hold','PRN REVERSED')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='PAYMENT REVERSE' , Mapp_Flag='DiscrepancyY' where Disbursal_date='PRN REVERSED'");
+				"update tbl_surrender set Current_Status='Reverse pool' , Mapp_Flag='Reverse_Y' where Disbursal_date='PRN REVERSED'");
 
 		jdbctemplate.update(
 				"update a set a.Reversal_reason=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date='PRN REVERSED'");
+
+		jdbctemplate.update(
+				"update a set a.Disbursal_date=b.Dispatch_Date, a.Final_decision = b.Final_Decision from tbl_surrender a, Cheque_TOT b  where a.PRN_NUMBER=b.PRN");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Disbursal_date not in ('PENDING','Hold','PRN REVERSED', 'Reversed')");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Reverse pool' , Mapp_Flag='Reverse_Y' where Disbursal_date='Reversed'");
+
+		jdbctemplate.update(
+				"update a set a.Reversal_reason=b.Final_Decision from tbl_surrender a, Cheque_TOT b where a.Disbursal_date='Reversed'");
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
@@ -828,15 +840,27 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public int surrenderDiscrpancyCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-//				"SELECT count(*) FROM [payout].[dbo].[tbl_freelook] WHERE ContractPolicy_status  in( 'FL','CFL')",
 				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='DiscrepancyY'", Integer.class);
+		return count;
+	}
+
+	@Override
+	public int surrenderReservedPoolCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='Reserved_Y'", Integer.class);
+		return count;
+	}
+
+	@Override
+	public int surrenderTOTReversalCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='TOTreverse'", Integer.class);
 		return count;
 	}
 
 	@Override
 	public int surrenderAssigmentResolveCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-//				"SELECT count(*) FROM [payout].[dbo].[tbl_freelook] WHERE ContractPolicy_status  in( 'FL','CFL')",
 				" SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='AssigneeToMe'", Integer.class);
 		return count;
 	}
@@ -852,19 +876,21 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
-	public int surrenderReservedPoolCount(HttpSession s) {
-		int count = jdbctemplate.queryForObject(
-//				"SELECT count(*) FROM [payout].[dbo].[tbl_freelook] WHERE ContractPolicy_status  in( 'FL','CFL')",
-				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='Reserved_Y'", Integer.class);
-		return count;
-	}
-
-	@Override
 	public List<SurrenderModel> surrenderReservedPoolCaseList(HttpSession s) {// UI policy list show click on
 		// dataentry
 		List<SurrenderModel> l = jdbctemplate.query(
 
 				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_surrender] where  Mapp_Flag='Reserved_Y' ORDER BY srno ASC",
+				new surrenderCaseRowMapper());
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> surrenderReverseTOTCaseList(HttpSession s) {// UI policy list show click on
+		// dataentry
+		List<SurrenderModel> l = jdbctemplate.query(
+
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_surrender] where  Mapp_Flag='TOTreverse' ORDER BY srno ASC",
 				new surrenderCaseRowMapper());
 		return l;
 	}
@@ -1042,6 +1068,36 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public String updateOneRupeetotReversepool(SurrenderModel surrender) {
+
+		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting For 1rs Output', Mapp_Flag='Re1_flag_Y', "
+				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
+				+ "Branch_name=?, StandardRemark=?, [customer fullname]=?, BANK_ACCOUNT_NO=?, IFSC_CODE=?,BankName=?, nmcode=?, nro_Amount=?, nre_Amount=? where policyno=?";
+		jdbctemplate.update(sql, surrender.getNrenroind(), surrender.getPaymentMode(), surrender.getModeofdispatch(),
+				surrender.getInstructions(), surrender.getAgentid(), surrender.getAssignee(), surrender.getClientID(),
+				surrender.getMicrcode(), surrender.getBranchName(), surrender.getStandardremark(),
+				surrender.getCustomerFullName(), surrender.getAccountNumber(), surrender.getIfsc(),
+				surrender.getBankname(), surrender.getNmcode(), surrender.getNroAmount(), surrender.getNroAmount(),
+				surrender.getPolicyno());
+		return sql;
+	}
+
+	@Override
+	public String savetotReverseDiscpool(SurrenderDiscModel discrepancy) {
+
+		String sql = "update [payout].[dbo].[tbl_surrender] set   [customer fullname]=?,clientID=?,[StandardRemark]=? where policyno=?";
+		jdbctemplate.update(sql, discrepancy.getCustomerName(), discrepancy.getClientId(),
+				discrepancy.getDiscrepancyTag(), discrepancy.getPolicyno());
+
+		jdbctemplate.update(
+				"insert into [payout].[dbo].[tbl_discrepancyCases_surrender]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)",
+				discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientId(),
+				discrepancy.getDiscrepancyTag());
+
+		return null;
+	}
+
+	@Override
 	public List<SurrenderModel> SUBulkCallCloseExport(String startdate, String enddate) {
 
 		final String query = "\r\n"
@@ -1070,6 +1126,15 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 			}
 		});
 
+	}
+
+	@Override
+	public List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select top(1) * from [payout].[dbo].[tbl_surrender] where Mapp_Flag='Reverse_Y' and policyno=? and callid= ?",
+				new ToDoListintenalRowMapper2(), policyNo, callID);
+		return l;
 	}
 
 }

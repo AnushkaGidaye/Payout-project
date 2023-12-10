@@ -46,4 +46,10 @@ public interface SurrenderService {
 
 	List<SurrenderModel> fetchSurrenderResservedPolicy(String policyNo, HttpSession s, String callID);
 
+	int surrenderTOTReversalCount(HttpSession s);
+
+	List<SurrenderModel> surrenderReverseTOTCaseList(HttpSession s);
+
+	List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID);
+
 }

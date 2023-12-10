@@ -87,7 +87,9 @@ public class SurrenderReUploadController {
 
 			fileProcessor = context.getBean(AssignToFinopsUploadSurrender.class);
 
-		} else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
+		}
+
+		else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AssignToMeUploadSurrender.class);
 
@@ -97,12 +99,17 @@ public class SurrenderReUploadController {
 
 			fileProcessor = context.getBean(LppsfileuplSurrender.class);
 		}
-		
+
 		else if ("Repat File".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(RepatUploadSurrender.class);
 		}
-		
+
+		else if ("SPAARC Assignment Details".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SpaarcAssignmetDetailsSurrender.class);
+		}
+
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -119,7 +126,7 @@ public class SurrenderReUploadController {
 
 		}
 
-		if (response.equals("cordysreportsucessprn")) {
+		else if (response.equals("cordysreportsucessprn")) {
 
 			model.addAttribute("validationMessage", "Cordys Case Status Report PRN Sucessfully Uploaded ...!");
 
@@ -145,7 +152,7 @@ public class SurrenderReUploadController {
 			model.addAttribute("validationMessage", "Reserved Pool Sucessfully Uploaded ...!");
 		}
 
-		else if (response.equals("PRNSucess")) {
+		else if (response.equals("PRNsucess")) {
 
 			model.addAttribute("validationMessage", "Payment_Authorization_SE06 Sucessfully Uploaded ...!");
 
@@ -156,21 +163,32 @@ public class SurrenderReUploadController {
 			model.addAttribute("validationMessage", "Assign to Finops Sucessfully Uploaded ...!");
 
 		}
-		
+
 		else if (response.equals("assigntomesucess")) {
 
 			model.addAttribute("validationMessage", "Assign by me Sucessfully Uploaded ...!");
 
 		}
-		
+
 		else if (response.equals("lpps sucess")) {
 
 			model.addAttribute("validationMessage", "LPPS File Sucessfully Uploaded ...!");
 
 		}
 
+		else if (response.equals("spparcAssignementsuccess")) {
+
+			model.addAttribute("validationMessage", "SPAARC Assignment Details File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("RepatSucess")) {
+
+			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
+		}
+
 		List<String> uploadList = surrenderRepo.fetchFileName();
-		model.addAttribute("uploadList2", uploadList);
+		model.addAttribute("uploadList", uploadList);
 
 		int decount, disccount, re1count;
 		decount = surrenderRepo.getDeCount();

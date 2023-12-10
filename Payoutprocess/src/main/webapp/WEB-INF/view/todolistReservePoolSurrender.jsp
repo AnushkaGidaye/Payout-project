@@ -91,7 +91,7 @@
 								name="search">Search</button>
 							<br> <br>
 							<div align="center">
-								<button type="submit" formaction="../surrender/SurrenderCases"
+								<button type="submit" formaction="../surrender/SurrenderReservedPool"
 									name="back" style="margin-right: 45px;" formmethod="get">Back</button>
 								<button type="submit" formaction="../surrender/SurrenderCases"
 									name="reset" style="margin-right: 20px;" formmethod="get">Reset</button>

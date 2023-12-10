@@ -55,7 +55,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //		jdbctemplate.update("");
 //		jdbctemplate.update("");
 
-		return surrenderUploadRepo.insertcordysreport(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -180,7 +180,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 //		jdbctemplate.update("");
 
-		return surrenderUploadRepo.insertcordysreport(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -244,7 +244,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertthirdpartypayment(sql, paramList);
+		return rowAff.toString();
 	}
 
 //	
@@ -264,7 +264,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
 //			String receiptNumber, String panCard, String ckycNumber, String dateTime,
 //			List<MapSqlParameterSource> list) {
-//		// TODO Auto-generated method stub
+//		 //TODO Auto-generated method stub
 //		
 //	}
 //	
@@ -315,7 +315,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertsparrcAssignment(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -368,7 +368,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertpayoutcontract(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -403,7 +403,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertpayoutcollection(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -466,7 +466,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertassignmentmaster(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -497,7 +497,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertassignmentcreation(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -528,7 +528,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertassignmentcreation(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -563,7 +563,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertassignmentcreation(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -590,7 +590,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertSumAssured(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -715,7 +715,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //		jdbctemplate
 //				.update("update Cordys_Status_Allocation_PRN_Surrender set ctm_flag='Y' where status like '%Failed%'");
 
-		return surrenderUploadRepo.insertcordysreportprn(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -819,7 +819,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
-		return surrenderUploadRepo.insertcordysreportprn(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -884,7 +884,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insertpayoutcontract(sql, paramList);
+		return rowAff.toString();
 	}
 
 	// ================================================================================================================================================================================================
@@ -941,7 +941,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
-		return surrenderUploadRepo.insertSurrenderOneRs(sql, paramList);
+		return rowAff.toString();
 
 	}
 
@@ -1120,6 +1120,11 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
+		jdbctemplate.update("update assignment_CallClosed_Surrender set upldUser = ? where upldUser is null", username);
+
+		jdbctemplate.update(
+				"update assignment_CallClosed_Surrender  set UpldDate = CONVERT(nvarchar(10),GETDATE(),120) where [UpldDate] is null");
+
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='CALL CLOSE', a.Current_Status='Call Closed', a.owner='Closed', a.Remark='Call Closed' from tbl_surrender a, [assignment_CallClosed_Surrender] b where a.callid=b.callid");
 
@@ -1130,7 +1135,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //				+ " sentdt, recddt) " +
 //	             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-		return surrenderUploadRepo.insertpayoutcontractCL(sql, paramList);
+		return rowAff.toString();
 
 	}
 
@@ -1211,7 +1216,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.RepatStatus=b.Remark from tbl_surrender a, SurrenderRepatStatus b where a.policyno=b.PolicyNo");
 
-		return surrenderUploadRepo.insertRepatStatus(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -1249,7 +1254,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-		return surrenderUploadRepo.insert_payoutContractLevel(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -1289,7 +1294,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //		String sql = "insert into [payout].[dbo].[payout contract level BO](contractno,assigneeid,assigneename,clientnumber,policystatus,suspenseamount,custfullname,custindicator,dateofdeath,upl_date,upl_name) values "
 //				+ "(:contractno,:assigneId,:assigneName,:clientNumber,:policyStatus,:suspensAmt,:custFullName,:custIndicator,:dateOfDeath,'"
 //				+ today + "',('" + username + "'))";
-		return surrenderUploadRepo.insert_payoutContractLevel(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -1359,7 +1364,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update("update  ClientLevelChangesSurrender set upldUser = ? where upldUser is null", username);
 
-		return surrenderUploadRepo.insertclientID(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -1369,6 +1374,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		param.addValue("prnNumber", prnNumber);
 		param.addValue("policyNo", policyNo);
 		param.addValue("amount", amount);
+//		param.addValue("prn", prn);
+
 		paramList.add(param);
 	}
 
@@ -1418,7 +1425,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
-		return surrenderUploadRepo.insertPRNUpload(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -1497,7 +1504,38 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.AssignToFinopsUpload = b.subtype, a.Mapp_Flag='DiscrepancyY', a.Current_Status='Discrepancy Pool', a.assignMentDate =b.dateassign, a.assignmetRemark=b.[notes by assignor] from  tbl_surrender a, [assignebyfinops_surrender] b where a.policyno = b.policyno and a.callid=b.callid and Mapp_Flag is not null");
 
-		return surrenderUploadRepo.insertassigntome(sql, paramList);
+		jdbctemplate.update(
+				" update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch' where assignmetRemark is not null and callsource='Branch'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU' where assignmetRemark is not null and callsource in ('IT', 'CSU-Corres','CSU')");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where assignmetRemark is not null and callsource in ('SPC')");
+
+		jdbctemplate.update(
+				" update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
+		return rowAff.toString();
 	}
 
 	@Override
@@ -1568,7 +1606,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
-		return surrenderUploadRepo.insertassigntome(sql, paramList);
+		return rowAff.toString();
 	}
 
 	@Override
@@ -1614,7 +1652,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
+				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null and PRN_NUMBER is null");
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
@@ -1634,7 +1672,68 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
-		return surrenderUploadRepo.insertlppsfile(sql, paramList);
+		return rowAff.toString();
+	}
+
+	@Override
+	public void insertspparchAssignmentbo(String callid, String recddate, String assignedby, String dateassign,
+			String groupname, String assignee, String assigneenotes, String resolution, String dateresolv,
+			String comments, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callid", callid);
+		param.addValue("recddate", recddate);
+		param.addValue("assignedby", assignedby);
+		param.addValue("dateassign", dateassign);
+		param.addValue("groupname", groupname);
+		param.addValue("assignee", assignee);
+		param.addValue("assigneenotes", assigneenotes);
+		param.addValue("resolution", resolution);
+		param.addValue("dateresolv", dateresolv);
+		param.addValue("comments", comments);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertspparchAssignmentbo(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[SPAARCAssignmentDetailsSU]");
+
+		String sql = "insert into SPAARCAssignmentDetailsSU (Callid, Recddate, Assignedby, Dateassign, Groupname, Assignee, Assigneenotes,Resolution, Dateresolv, Comments, upl_date, upl_name) values (:callid, :recddate, :assignedby, :dateassign, :groupname, :assignee, :assigneenotes, :resolution, :dateresolv, :comments, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"UPDATE SPAARCAssignmentDetailsSU SET Comment2 = SUBSTRING(Comments, CHARINDEX('req raised on', Comments) + LEN('req raised on'), 10) WHERE Comments LIKE '%req raised on%'");
+
+		jdbctemplate.update(
+				"update a set a.emailOutDate=b.Comment2 from SPAARCAssignmentDetailsSU b, tbl_surrender a where a.Callid=b.callid");
+//
+//		jdbctemplate.update(
+//				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered' where lpps_amount is null ");
+//
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
+		return rowAff.toString();
 	}
 
 }
