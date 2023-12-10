@@ -1,5 +1,14 @@
 $(document).ready(function() {
 
+$("#mifscCode").attr("maxlength", 11);
+	
+ 		 
+				 
+				 
+				 
+	$("#vPoli").attr("maxlength", 8);
+	
+
 	$('#selectchoice').change(function() {
 		if ($(this).val() == "yes") {
 			$('#reasonsdis').fadeIn('slow');
@@ -205,6 +214,37 @@ $(document).ready(function() {
 					return false;
 				}
 			
+			
+			var rpolicy = $("#vPoli").val();
+				// alert("rpolicy = "+rpolicy);
+				
+			 	
+				if (policyempty.length != 8) {
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Policy Number should be 8 Digit!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+					return false;
+				}
+					if (rpolicy == rpolicyno) {
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Policy Number is Wrong!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+					return false;
+				}
 				
 				var discrepancyremark = $("#selectchoice").val();
 				if(discrepancyremark == "no"){
@@ -225,6 +265,26 @@ $(document).ready(function() {
 					return false; // Prevent further execution if the field is empty
 				}
 				
+				
+}
+				
+				/*---------------------------- //if v policy no field empty then show error  -----------------------------------*/
+
+				/*-------------------------- if v policy no not match with policy no then show error  -------------------------*/
+				
+				
+				/*-------------------------- //if v policy no not match with policy no then show error  -------------------------*/
+
+				/*
+				 * if(parseInt(policyempty) !=
+				 * parseInt(rpolicy)) {
+				 * alert("innnnnn"); $.confirm({ title:
+				 * 'Error!', content: 'Policy Number is
+				 * Wrong!!!', buttons: { OK: function () {
+				 * return true; } } }); return false; }
+				 */
+
+				
 				var chequeSelected = $("input[name='Cheque']:checked").length > 0;
 				var passbookSelected = $("input[name='Passbook']:checked").length > 0;
 				var bankSelected = $("input[name='Bank']:checked").length > 0;
@@ -239,50 +299,6 @@ $(document).ready(function() {
 							}
 						}
 					});
-					return false;
-				}
-}
-				
-				/*---------------------------- //if v policy no field empty then show error  -----------------------------------*/
-
-				/*-------------------------- if v policy no not match with policy no then show error  -------------------------*/
-				var rpolicy = $("#rpolicyno").val();
-				// alert("rpolicy = "+rpolicy);
-				if (policyempty.length != 8) {
-					$
-						.confirm({
-							title: 'Error!',
-							content: 'Policy Number should be 8 Digit!!!',
-							buttons: {
-								OK: function() {
-									return true;
-								}
-							}
-						});
-					return false;
-				}
-				/*-------------------------- //if v policy no not match with policy no then show error  -------------------------*/
-
-				/*
-				 * if(parseInt(policyempty) !=
-				 * parseInt(rpolicy)) {
-				 * alert("innnnnn"); $.confirm({ title:
-				 * 'Error!', content: 'Policy Number is
-				 * Wrong!!!', buttons: { OK: function () {
-				 * return true; } } }); return false; }
-				 */
-
-				if (policyempty != rpolicy) {
-					$
-						.confirm({
-							title: 'Error!',
-							content: 'Policy Number is Wrong!!!',
-							buttons: {
-								OK: function() {
-									return true;
-								}
-							}
-						});
 					return false;
 				}
 
@@ -366,7 +382,7 @@ $(document).ready(function() {
 
 				if ($("input[name='discrepancyTag']")
 					.is(":checked")
-					|| $("input[name='othercheck']")
+					|| $("input[name='othersreason']")
 						.is(":checked")) {
 					if ($('#selectchoice').val() == 'yes') {
 						// return true;
@@ -503,6 +519,9 @@ $(document).ready(function() {
 						&& $("#remarks").val() == 'Process'
 						&& !$("input[id='reverse']")
 							.is(":checked")) {
+								
+								
+								
 						alert("IFSC Code Should be 11 digit!!!");
 						document
 							.getElementById("mifscCode").value = "";
@@ -514,6 +533,11 @@ $(document).ready(function() {
 							.getElementById("mnmCode").value = "";
 						return false;
 					}
+					
+					
+					
+					
+					
 					return true;
 				}
 
