@@ -241,4 +241,10 @@ public interface SurrenderUploadService {
 
 	public String lppsfileuplaodSU(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertspparchAssignmentbo(String callid, String recddate, String assignedby, String dateassign,
+			String groupname, String assignee, String assigneenotes, String resolution, String dateresolv,
+			String comments, List<MapSqlParameterSource> paramList);
+
+	public String insertspparchAssignmentbo(List<MapSqlParameterSource> paramList, HttpSession s);
+
 }

@@ -52,4 +52,6 @@ public interface SurrenderUploadRepo {
 
 	public String insertlppsfile(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insertspparchAssignmentbo(String sql, List<MapSqlParameterSource> paramList);
+
 }

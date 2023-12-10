@@ -126,6 +126,16 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> SUBulkCallCloseExport(String startdate, String enddate);
 
+	int surrenderTOTReversalCount(HttpSession s);
+
+	List<SurrenderModel> surrenderReverseTOTCaseList(HttpSession s);
+
+	List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID);
+
+	String updateOneRupeetotReversepool(SurrenderModel surrender);
+
+	String savetotReverseDiscpool(SurrenderDiscModel discrepancy);
+
 
 	
 

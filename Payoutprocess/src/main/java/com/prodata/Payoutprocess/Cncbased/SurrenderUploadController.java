@@ -84,7 +84,7 @@ public class SurrenderUploadController {
 			fileProcessor = context.getBean(RepatUploadSurrender.class);
 		}
 
-		else if ("BO Upload".equalsIgnoreCase(dropdownfiles.trim())) {
+		else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(AssigneeIDSurrender.class);
 		}
@@ -109,17 +109,20 @@ public class SurrenderUploadController {
 
 			fileProcessor = context.getBean(AssignToFinopsUploadSurrender.class);
 
-		} else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
+		}
+
+		else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AssignToMeUploadSurrender.class);
 
 		}
 
+		else if ("SPAARC Assignment Details".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SpaarcAssignmetDetailsSurrender.class);
+		}
+
 		/////////////// ===============////////////////////////////////////////////
-//		else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
-//
-//			fileProcessor = context.getBean(PayoutContractLevelPromptSurrender.class);
-//		}
 
 		else if ("Assignment Master File".equalsIgnoreCase(dropdownfiles)) {
 
@@ -194,6 +197,12 @@ public class SurrenderUploadController {
 		else if (response.equals("assigntomesucess")) {
 
 			model.addAttribute("validationMessage", "Assign by me Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("spparcAssignementsuccess")) {
+
+			model.addAttribute("validationMessage", "SPAARC Assignment Details File Sucessfully Uploaded ...!");
 
 		}
 

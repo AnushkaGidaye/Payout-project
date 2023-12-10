@@ -119,4 +119,19 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return surrenderRepo.surrenderReservedPoolCaseList(s);
 		}
 
+	@Override	
+	public int surrenderTOTReversalCount(HttpSession s) {
+		return surrenderRepo.surrenderTOTReversalCount(s);
+		}
+
+	@Override
+	public List<SurrenderModel> surrenderReverseTOTCaseList(HttpSession s) {
+		return surrenderRepo.surrenderReverseTOTCaseList(s);
+		}
+
+	@Override
+	public List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID) {
+		return surrenderRepo.fetchTOTReversePolicy(policyNo, s, callID );
+		}
+
 }
