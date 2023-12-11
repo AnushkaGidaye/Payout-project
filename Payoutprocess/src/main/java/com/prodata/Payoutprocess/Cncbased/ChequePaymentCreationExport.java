@@ -221,6 +221,7 @@ public class ChequePaymentCreationExport implements ExportProcessor {
 			
 		}
 
+		
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);

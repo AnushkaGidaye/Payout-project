@@ -302,9 +302,9 @@ public class CentralFileUploadController {
 			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set upl_name = '" + userName + "'");
 
 			if (i == 1) {
-				m.addAttribute("validationMessage", "TOT Electronic File uploaded sucessfully");
+				m.addAttribute("validationMessage", "Cheque ToT File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "TOT Electronic File not uploaded sucessfully");
+				m.addAttribute("validationMessage", "Cheque TOT  File not uploaded sucessfully");
 			}
 
 		}

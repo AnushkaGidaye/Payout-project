@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.model.allocateTaskModel;
@@ -40,6 +41,18 @@ public class AllocationController {
 		//return "user/Success";
 	}
 	
-	
+	@PostMapping("/allocateCheque")
+	public String allocateCheque(HttpSession s,@ModelAttribute allocateTaskModel allocate,UserModel user,Model m,RedirectAttributes attributes) {
+
+		ChequeReprocessingModel Cheque=new ChequeReprocessingModel();
+		
+		int count=allocation.chequeAssignTask(allocate.getEmployee(), allocate.getAssignee(), allocate.gettransfer());
+		if (count!=0)
+			attributes.addAttribute("tastsuccess", "Task Allocated Successfully");
+		  else
+		attributes.addAttribute("tastsuccess", "No Task available to allocate");
+		return "redirect:/Cheque/allocate";
+	}
+
 	
 }

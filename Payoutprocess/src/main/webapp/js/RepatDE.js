@@ -275,7 +275,7 @@ $("#splitPyament").hide();
 		$("#paymentMode").val("Direct Credit");
 		$("#nrenroind").val("NRO");
 		$("#branchname").val("ICICI main");
-
+ //       $("#mifscCode1").prop("readonly", true); loan
 
 
 	});
@@ -376,6 +376,9 @@ function calculateResult() {
 
 	});
 	
+	
+		$("#mifscCode1").attr("maxlength", 11); //loan
+
 	$("#vPolicyNo").on('input', function() {
 
 						if ($("#vPolicyNo").val() == $("#rpolicyno").val()) {
@@ -408,13 +411,15 @@ $(document).ready(function() {
 				cache: false,
 				success: function(data) {
 					$("#mergeifsc").val(data.mergeIfsc),
-						$("#mnmCode").val(data.newNM)
+						$("#mnmCode").val(data.newNM),
+						$("#bankName").val(data.bankName)
 
 
 				},
 				error: function(e) {
 					$("#mergeifsc").val(''),
-						$("#mnmCode").val('')
+						$("#mnmCode").val(''),
+						$("#bankName").val('')
 
 					e
 				}
@@ -441,9 +446,9 @@ $(document).ready(function() {
 											$("#mmicrCode").val("");
 //											$("#bankName").val("");
 											// $("#paymentMode").val("");
-											$("#nrenroind").val("");
+//											$("#nrenroind").val("");
 //											$("#mnmCode").val("");
-											$("#assigneeId").val("");
+//											$("#assigneeId").val("");
 										}
 										/*---------------------------- if v policy no field empty then show error  ----------------------------------*/
 										var policyempty = $("#vPolicyNo").val();
@@ -463,7 +468,60 @@ $(document).ready(function() {
 													});
 											return false;
 										}
+										
 										/*---------------------------- //if v policy no field empty then show error  -----------------------------------*/
+
+var discrepancyremark = $(
+												"#selectchoice").val();   //loan
+										if (discrepancyremark == "no") {
+
+											var ifscempt = $("#mifscCode1")
+													.val(); // Fetch the value
+											// of the input
+											// field
+											
+											
+											if (ifscempt === "") {
+										 
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'IFSC Number Should Not Be Empty!!!',
+															buttons : {
+																OK : function() {
+
+																}
+															}
+														});
+												return false; // Prevent
+												// further
+												// execution if
+												// the field is
+												// empty
+											}
+											
+											
+											var chequeSelected = $("input[name='chequeCopy']:checked").length > 0;
+											var passbookSelected = $("input[name='passbook']:checked").length > 0;
+											var bankSelected = $("input[name='bankStatement']:checked").length > 0;
+
+											if (!chequeSelected
+													&& !passbookSelected
+													&& !bankSelected) {
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'Please select an option for Cheque Copy, Passbook, or Bank Statement!!!',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+										}				
+						
 
 										/*-------------------------- if v policy no not match with policy no then show error  -------------------------*/
 										var rpolicy = $("#rpolicyno").val();
@@ -675,6 +733,15 @@ $(document).ready(function() {
 											}
 											return true;
 										}
+										
+									if ($("#mAccountNumber").val() == '') {   //loan
+											alert("m account number/v account number should not be empty");
+											return false;
+										}
+									 	if ($("#vAccountNumber").val() == '') {  //loan
+											alert("m account number/v account number should not be empty");
+											return false;
+										}
 
 										if ($('#paymentMode').val() == "ECS") {
 											if ($("#mmicrCode").val() == ''
@@ -753,7 +820,7 @@ $(document).ready(function() {
 		$("#mergeifsc").val('');
 		//        $("bankName").val('');
 		$("#mnmCode").val('');
-		//        $("branchname").val('');
+		 $("branchname").val('');
 
 
 
@@ -937,6 +1004,30 @@ $(document).ready(function() {
 			$('#showtablenocRepat').fadeIn('slow');
 	});
 });
+
+
+$(document)        //loan
+		.ready(
+				function() {
+					$("#allocate").show();
+
+					$("#allocate")
+							.click(
+									function() {
+										if ($("#newassignee").val() == ''
+												|| $("#transfer").val() == ''
+												|| $("#employee").val() == '') {
+											alert("please enter all mandatory fields");
+											return false;
+										} else if ($("#newassignee").val() == $(
+												"#employee").val()) {
+											alert("Employee field & New Assignee field can't be same.");
+											return false;
+										} else {
+											$("#allocate").hide();
+										}
+									});
+				});
 
 
 

@@ -218,5 +218,11 @@ public interface BoUploadService {
 			,String callType,String subType,String owner ,String commitTAT ,String escDate ,String tracker ,String callSourceRef ,String state ,String aging ,String agingHHMM ,String HNI ,String prodCode
 			,String NRI,String applicationNo,String policyNo ,String channelDescription9,
 			List<MapSqlParameterSource> paramList);
+	// ========================================================================================================================
+		public String insertprnUpload(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		public void insertprnUpload(String policyNo, String callId, String prn,
+				List<MapSqlParameterSource> paramList);
+
 	
 }

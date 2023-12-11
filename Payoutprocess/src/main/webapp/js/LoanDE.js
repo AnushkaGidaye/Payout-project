@@ -89,7 +89,7 @@ $(document).ready(function() {
 	
 });
 
-function getmaccountnopass(x) {
+function getmaccountnopass(x) {  
 	x.type = "password";
 }
 

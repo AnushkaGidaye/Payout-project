@@ -271,8 +271,7 @@ public class ChequeController {
 		m.addAttribute("list", list);
 		return "ChequeMultiTrans";
 	}
-	
-	
+
 	@GetMapping("/cheqTotReversalPull")
 	public String cheqTotReversalPull(Model m, HttpSession s, UserModel user) {
 		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
@@ -286,7 +285,6 @@ public class ChequeController {
 		m.addAttribute("list", list);
 		return "ChequeReversalToList";
 	}
-
 
 	@GetMapping("/chequeMWPAPull")
 	public String chequeMWPAPull(Model m, HttpSession s, UserModel user) {
@@ -507,7 +505,7 @@ public class ChequeController {
 
 		return "ChequeMultiTransDE";
 	}
-	
+
 	@GetMapping("/TotReversalDE")
 	public String TotReversalDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
 			Model m, HttpSession s) {
@@ -559,6 +557,14 @@ public class ChequeController {
 
 		return "ChequeAssigneeResloveDE";
 
+	}
+
+	@GetMapping("/allocate")
+	public String allocate(Model m, HttpSession s, RedirectAttributes attributes) {
+
+		List<UserModel> username = chequeRepoImpl.ChequefetchUserName();
+		m.addAttribute("username", username);
+		return "allocateCheque";
 	}
 
 	@PostMapping("/saveReconsile")
@@ -616,20 +622,19 @@ public class ChequeController {
 			@RequestParam("policyNo") String policyNo, @RequestParam("callid") String callID, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 
-		if (discrepancy.getReservedPool() != null  && !discrepancy.getReservedPool().equals("")) {
+		if (discrepancy.getReservedPool() != null && !discrepancy.getReservedPool().equals("")) {
 
 			String updateReserved = chequeRepo.updateReserveDe(cheque);
-			
+
 			return "redirect:/Cheque/ChequeCases";
-		}
-		else if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().equals("")) {
+		} else if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().equals("")) {
 			String updateOneRupee = chequeRepo.updateOneRupee(cheque);
-			
+
 			return "redirect:/Cheque/ChequeCases?policyno=" + policyNo + "&callid=" + callID;
 		} else {
 //			String insertdiscr=chequeRepo.saveDis(discrepancy);
 			String insertdiscr = chequeRepo.saveDis(cheque);
-			
+
 			return "redirect:/Cheque/ChequeCases";
 
 		}
