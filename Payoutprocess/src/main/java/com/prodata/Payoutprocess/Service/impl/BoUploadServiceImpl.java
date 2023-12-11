@@ -744,6 +744,29 @@ public class BoUploadServiceImpl implements BoUploadService {
 
 	// ================================================================================================================================================================================================
 
+	
+	
+	@Override
+	public String insertprnUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		String sql = "insert into [payout].[dbo].[chequePRNUpload]([callid],[policyno],[prn],[upl_date],[upl_name]) values (:policyNo,:callId,:prn,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertPrnUpload(sql, paramList);
+	}
+
+	@Override
+	public void insertprnUpload(String policyNo, String callId, String prn, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyNo", policyNo);
+		param.addValue("callId", callId);
+		param.addValue("prn", prn);
+        paramList.add(param);
+		
+	}
+	// ================================================================================================================================================================================================
+
 	@Override
 	public String insertIPRUNameConfirmation(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
@@ -1069,5 +1092,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		paramList.add(param);
 
 	}
+
+	
 
 }

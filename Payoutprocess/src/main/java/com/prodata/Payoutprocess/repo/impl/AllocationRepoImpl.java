@@ -23,6 +23,15 @@ public class AllocationRepoImpl implements AllocationRepo {
 		return al;
 	}
 
+	@Override
+	public int chequeAssignTask(String employee, String assignee, int task) {
+		int  assign=JdbcTemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set assignTo=? where policyno in (select top " + task
+				+ " policyno from [payout].[dbo].[cheque_reprocessing_revalidation] where assignTo=? and DataEntryFlag is null) and DataEntryFlag is null",assignee,employee);
+			System.out.println(assign);
+         return assign;
+		
+	}
+
 //	@Override
 //	public String UserMap(UserModel user) {
 //

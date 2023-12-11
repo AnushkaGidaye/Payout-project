@@ -135,6 +135,9 @@ public class ChequeUploadController {
 		}  else if ("STOP Payment Responce".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChequeStopPaymentResponceController.class);
+		}else if ("PRN Upload".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChequePrnUploadController.class);
 		}
 
 		else {
@@ -221,6 +224,10 @@ public class ChequeUploadController {
 		}else if (response.equals("AssignTosucess")) {
 
 			model.addAttribute("validationMessage", "Assign To Me File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("PrnSucess")) {
+
+			model.addAttribute("validationMessage", "PRN Upload File Sucessfully Uploaded ...!");
 
 		}else if (response.equals("GokurSucess")) {
 

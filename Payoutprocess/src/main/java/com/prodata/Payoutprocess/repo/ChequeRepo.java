@@ -45,6 +45,7 @@ public interface ChequeRepo {
 	
 	List<Cheque>chequeReversalTotPullCases(HttpSession s);
 	
+	List<UserModel> ChequefetchUserName();
 	
 	List<UserModel> userlist(UserModel user, HttpSession s);
 

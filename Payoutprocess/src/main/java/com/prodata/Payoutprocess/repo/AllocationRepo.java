@@ -11,4 +11,6 @@ public interface AllocationRepo {
 
 	//String UserMap(UserModel user);
 
+	int chequeAssignTask(String employee, String assignee, int task);
+
 }
