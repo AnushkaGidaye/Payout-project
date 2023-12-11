@@ -23,6 +23,7 @@ import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.SruService;
 import com.prodata.Payoutprocess.Service.ValidationService;
 import com.prodata.Payoutprocess.model.Cheque;
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.SruUploadRepo;
@@ -279,7 +280,12 @@ public class SRU_Controller {
 
 				return "redirect:/SruProcess/toDoListOthers?status=" + status;
 
+			} else if (status.equals("others")) {
+
+				return "redirect:/SruProcess/sruWebEftResolve?status=" + status;
+
 			}
+
 
 		} catch (Exception e) {
 
@@ -363,6 +369,7 @@ public class SRU_Controller {
 				return "redirect:/SruProcess/toDoListOthers?status=" + status;
 
 			}
+			
 
 		} catch (Exception e) {
 
@@ -599,6 +606,24 @@ public class SRU_Controller {
 		return "redirect:/SruProcess/toDoListNameChecking";
 
 	}
+	
+	@GetMapping("/sruWebEftResolve")   //Web Eft count 
+	public String FreelookWebEftResolve(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = assignmentservice.userlist(user, s);
+		List<UserModel> loginuser = assignmentservice.loginusername(user, s);
+		int count = assignmentservice.SruWebEftResolveCount(s);
+		List<SruModel> list = assignmentservice.sruWebEftResolveList(s);
+ 
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistEftResolveCasesSru";
+
+	}
+
 
 	// ================================================================================================================================================================================================================
 

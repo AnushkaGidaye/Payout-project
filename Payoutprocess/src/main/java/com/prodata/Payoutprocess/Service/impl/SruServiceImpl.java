@@ -8,11 +8,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruService;
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.SruModel;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.SruRepo;
 
 @Service
 public class SruServiceImpl implements SruService {
+	
 
 	@Autowired
 	SruRepo assignmentbasedrepo;
@@ -110,6 +113,26 @@ public class SruServiceImpl implements SruService {
 	@Override
 	public String insertSplitPayment(SruModel assignment, HttpSession s) {
 		return assignmentbasedrepo.insertSplitPayment(assignment, s);
+	}
+
+	@Override
+	public List<UserModel> userlist(UserModel user, HttpSession s) {
+		return assignmentbasedrepo.userlist(user, s);
+	}
+	
+	@Override
+	public List<UserModel> loginusername(UserModel user, HttpSession s) {
+		return assignmentbasedrepo.loginusername(user, s);
+	}
+	
+	@Override
+	public int SruWebEftResolveCount(HttpSession s) {
+		return assignmentbasedrepo.sruWebEftResolveCount(s);	
+	}
+
+	@Override
+	public List<SruModel> sruWebEftResolveList(HttpSession s) {
+		return assignmentbasedrepo.sruWebEftResolveList(s);
 	}
 
 }

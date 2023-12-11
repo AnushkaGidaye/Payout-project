@@ -90,7 +90,7 @@
 										<td><b>Client Id </b></td>
 										<td style="padding-left: 10px; margin-top: 5px;"><input
 											type="text" value="${policylist.getClientid() }"
-											name="clientid" id="clientid" ></td>
+											name="clientid" id="clientid"></td>
 									</tr>
 
 									<tr>
@@ -133,7 +133,7 @@
 										<td><b>Policy Status </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="policystatus" id="policystatus"
-											value="${policylist.getPolicystatus() }" ></td>
+											value="${policylist.getPolicystatus() }"></td>
 									</tr>
 
 									<tr>
@@ -335,14 +335,15 @@
 												style="width: 30px">Yes <input style="width: 30px"
 												type="radio" id="noifsc" name="ifsc" value="No" checked>No</label></td>
 									</tr>
-									
+
 									<tr>
-										<td><b>Cheque Type<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											onblur="getIfscDetails(this)"
-											onkeypress="getIfscDetails(this)"
-											value="" autocomplete="off"
-											tabindex=5></td>
+
+
+										<td>Cheque Type :<span class="starmark"></span></td>
+										<td><input type="text" name="chequetype" value=""
+											id="chequeType" onblur="getchequeDetails(this)"
+											onkeypress="getchequeDetails(this)" onDrag="return false"
+											onDrop="return false" autocomplete="off"></td>
 									</tr>
 
 									<tr>
@@ -440,13 +441,11 @@
 											name="productcode" id="productcode" tabindex=7
 											class="readonly" readonly
 											value="${policylist.getProductcode() }" autocomplete="off">
-<!-- 											<label -->
-<!-- 											id="radiobtncode"><input type="radio" -->
-<!-- 												id="yesproductCode" name="radioProductCode" value="Yes" -->
-<!-- 												style="width: 30px">Yes <input style="width: 30px" -->
-<!-- 												type="radio" id="noproductCode" name="radioProductCode" -->
-<!-- 												value="No" checked>No</label> -->
-												</td>
+											<!-- 											<label --> <!-- 											id="radiobtncode"><input type="radio" -->
+											<!-- 												id="yesproductCode" name="radioProductCode" value="Yes" -->
+											<!-- 												style="width: 30px">Yes <input style="width: 30px" -->
+											<!-- 												type="radio" id="noproductCode" name="radioProductCode" -->
+											<!-- 												value="No" checked>No</label> --></td>
 									</tr>
 
 									<tr>
@@ -480,28 +479,37 @@
 
 												<c:if test="${ currentStatus != 'OTHERS POOL'}">
 													<option value="Assigne To SRU">---- Select ----</option>
+													<option value="Assigned to SRU for requirement"
+														id="assignedToSruForRequirement">Assigned to SRU
+														for requirement</option>
+													<option value="Sent for Re.1 authentication"
+														id="sentForRe1Authentication">Sent for Re.1
+														authentication</option>
 													<option value="Stop Payment" id="stopPayment">Stop
 														Payment</option>
-													<option value="Unclaim" id="unclaim">Unclaim</option>
+													<option value="Unclaim" id="unclaim">Unclaim
+														reversal</option>
 													<option value="Stale Reversal" id="staleReversal">Stale
 														Reversal</option>
 													<option value="Assigned to SRU for closure"
 														id="assignedToSruForClosure">Assigned to SRU for
 														closure</option>
-													<option value="Assigned to SRU for requirement"
-														id="assignedToSruForRequirement">Assigned to SRU
-														for requirement</option>
-													<option value="sent to stop payment" id="sentToStopPayment">sent
+
+													<option value="sent to stop payment" id="sentToStopPayment">Sent
 														to stop payment</option>
 													<option value="sent to unclaimed reinstatement"
-														id="sentToUnclaimedReinstatement">sent to
+														id="sentToUnclaimedReinstatement">Sent to
 														unclaimed reinstatement</option>
-													<option value="Sent for Re.1 authentication"
-														id="sentForRe1Authentication">Sent for Re.1
-														authentication</option>
 													<option value="Follow up with IPRU" id="followUpWithIpru">Follow
 														up with IPRU</option>
+
+													<option value="eft" id="eft">EFT</option>
+													<option value="wip" id="wip">WIP</option>
+													<option value="sendtorepat" id="sendtorepat">Send
+														to repat</option>
+
 													<option value="otherRemarks" id="otherRemarks">Others</option>
+
 												</c:if>
 
 												<c:if test="${ currentStatus == 'OTHERS POOL' }">
@@ -517,11 +525,15 @@
 										<td style="padding-left: 10px;"><select name="bankproof"
 											id="bankproof" style="width: 185px" tabindex=1>
 												<option value="select">---- Select ----</option>
-												<option value="Cheque Copy" id="cheqcopy">Cheque Copy</option>
+												<option value="Cheque Copy" id="cheqcopy">Cheque
+													Copy</option>
 												<option value="Passbook" id="passbook">Passbook</option>
-												<option value="Bank Statement" id="bankstatement">Bank Statement</option>
-												<option value="Pay in Account" id="bankstatement">Pay in Account</option>
-												<option value="Pay out Account" id="bankstatement">Pay out Account</option>
+												<option value="Bank Statement" id="bankstatement">Bank
+													Statement</option>
+												<option value="Pay in Account" id="bankstatement">Pay
+													in Account</option>
+												<option value="Pay out Account" id="bankstatement">Pay
+													out Account</option>
 										</select></td>
 									</tr>
 
@@ -753,8 +765,19 @@
 													onkeypress="getIfscDetails(this)" onDrag="return false"
 													onDrop="return false" autocomplete="off" tabindex=5></td>
 											</tr>
-											
-											
+
+											<tr>
+
+
+												<td>Cheque Type :<span class="starmark"></span></td>
+												<td><input type="text" name="chequetype" value=""
+													id="chequeType" onblur="getchequeDetails(this)"
+													onkeypress="getchequeDetails(this)" onDrag="return false"
+													onDrop="return false" autocomplete="off"></td>
+											</tr>
+
+
+
 											<tr>
 												<td><b>Merge IFSC code </b></td>
 												<td style="padding-left: 10px;"><input type="text"
@@ -824,7 +847,8 @@
 											<tr>
 												<td><b>Product Code<span class="starmark">*</span>
 												</b></td>
-												<td style="padding-left: 10px;"><input type="text" value="${policylist.getProductcode() }"
+												<td style="padding-left: 10px;"><input type="text"
+													value="${policylist.getProductcode() }"
 													name="splitProductCode" id="splitProductCode" tabindex=6
 													onDrag="return false" onDrop="return false"
 													autocomplete="off"></td>
@@ -854,15 +878,27 @@
 													style="width: 200px; height: 35px" name="splitRemarks"
 													id="splitRemarks" onchange="onChangeSplitDisc()"><option
 															value="Assigne To SRU">---- Select ----</option>
-														<option value="Stop Payment" id="stopPayment">Stop Payment</option>
+														<option value="Stop Payment" id="stopPayment">Stop
+															Payment</option>
 														<option value="Unclaim" id="unclaim">Unclaim</option>
-														<option value="Stale Reversal" id="staleReversal">Stale	Reversal</option>
-														<option value="Assigned to SRU for closure" id="assignedToSruForClosure">Assigned to SRU for closure</option>
-														<option value="Assigned to SRU for requirement" id="assignedToSruForRequirement">Assigned to SRU for requirement</option>
-														<option value="sent to stop payment" id="sentToStopPayment">sent to stop payment</option>
-														<option value="sent to unclaimed reinstatement" id="sentToUnclaimedReinstatement">sent to unclaimed reinstatement</option>
-														<option value="Sent for Re.1 authentication" id="sentForRe1Authentication">Sent for Re.1 authentication</option>
-														<option value="Follow up with IPRU" id="followUpWithIpru">Follow up with IPRU</option>
+														<option value="Stale Reversal" id="staleReversal">Stale
+															Reversal</option>
+														<option value="Assigned to SRU for closure"
+															id="assignedToSruForClosure">Assigned to SRU for
+															closure</option>
+														<option value="Assigned to SRU for requirement"
+															id="assignedToSruForRequirement">Assigned to SRU
+															for requirement</option>
+														<option value="sent to stop payment"
+															id="sentToStopPayment">sent to stop payment</option>
+														<option value="sent to unclaimed reinstatement"
+															id="sentToUnclaimedReinstatement">sent to
+															unclaimed reinstatement</option>
+														<option value="Sent for Re.1 authentication"
+															id="sentForRe1Authentication">Sent for Re.1
+															authentication</option>
+														<option value="Follow up with IPRU" id="followUpWithIpru">Follow
+															up with IPRU</option>
 														<option value="splitotherRemarks" id="splitotherRemarks">Others</option>
 
 												</select></td>
@@ -949,8 +985,8 @@
 						<div id="show4">
 							<dialog id="myFirstDialog4"> <img id="close"
 								src="../image/3.png" onclick="dialogbox4_hide()"> <label><b>Transaction
-									No.</b></label> <input type="text" id="SplitTransactionNo" name="SplitTransactionNo"
-								autocomplete="off"> </dialog>
+									No.</b></label> <input type="text" id="SplitTransactionNo"
+								name="SplitTransactionNo" autocomplete="off"> </dialog>
 
 						</div>
 

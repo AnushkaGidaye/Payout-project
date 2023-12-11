@@ -146,9 +146,13 @@ public class LoanUploadRepoImpl implements LoanRepo {
 
 		jdbctemplate.update(
 				"update a set a.amount=b.Amt from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_LoanAmount] b where a.policyno=b.policyno");
+		jdbctemplate.update("update a set a.NameCheckingflag='Y' from [payout].[dbo].[tbl_LoanNameCheckingStatus] a,[payout].[dbo].[LoanMasterFile] b where a.BANKACCKEY=b.accountNo and (a.Remark_DU='Ok To Process OneRS' or a.Remark_DU='Ok To Process')");
 		jdbctemplate.update("update a set a.NameCheckingflag='N' from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_SpaarcAssignmentReportDaily] b where (a.discrepancyRaised=null or a.discrepancyRaised='') and a.NameCheckingflag='Y' and a.callid=b.CallID");
+		jdbctemplate.update("update a set a.amount=b.Amt from [payout].[dbo].[tbl_LoanNameCheckingStatus] a,[payout].[dbo].[tbl_LoanAmount] b where a.CHDRNUM=b.policyno and a.amount is null");
+		
 
-		final String query = "select CHDRNUM,REQNTYPE,'01',BANKKEY,'',BANKACCKEY,'S',BRANCHDESC,'','LN','COURIER','','','00000000','LP','LT',CLNTNUM,'' from tbl_LoanNameCheckingStatus where NameCheckingflag='Y' and uplDate between '"
+		
+		final String query = "select CHDRNUM,REQNTYPE,'01',BANKKEY,'',BANKACCKEY,'S',BRANCHDESC,amount,'LN','COURIER','','','00000000','LP','LT',CLNTNUM,'' from tbl_LoanNameCheckingStatus where NameCheckingflag='Y' and uplDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
