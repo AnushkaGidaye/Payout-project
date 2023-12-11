@@ -119,6 +119,8 @@ function IsAlphaNumeric(e) {
 //-------------------------------------------------------------- Account Number Validation -------------------------------------------------------------
 
 $(document).ready(function(){
+	
+
 
 	$("#namePageremarks").hide();
 	$("#trId").hide();
@@ -1061,6 +1063,39 @@ $('#splitNreNro').change(function(){
 	
     
   });    
+         
+         
+         
+         
+         
+         
+         
+         
+     	$("#chequeType").blur(
+    			function() {
+    				var chequetype = $("#chequeType").val();
+    				var Str = { "chequetype": chequetype };   //name madhli value 
+    				$.ajax({
+    					type: "GET",
+    					dataType: 'json',
+    					url: "/Payoutprocess/freelook/getchequeDetails",
+    					data: Str,
+    					cache: false,
+    					success: function(data) {
+    						$("#gateway").val(data.gateway),
+    							$("#nmcode").val(data.nmcode)
+    	 				},
+    					error: function(e) {
+    						$("#gateway").val(''),
+    							$("#nmcode").val('')
+
+    						e
+    					}
+
+    				});
+    			});
+         
+         
   });
 
 function fetchlocation(){

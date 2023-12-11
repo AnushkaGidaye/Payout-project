@@ -745,7 +745,7 @@
 							<input type="submit" name="submit" formaction="../LoanDE/save" formmethod="post" value="Save" class="save"
 								id="save">
 								
-						<input type="submit" name="submit" formaction="../LoanDE/savenext" id="save" formmethod="post" value="Save and Next"
+						<input type="submit" name="submit" formaction="../LoanDE/savenext" id="savenext" formmethod="post" value="Save and Next"
 								class="save"> 		
 							<!-- <button>Save and Home</button> -->
 							<!-- 							<input type="submit" name="submit" value="Save and Next"class="save" id="sav1"> -->

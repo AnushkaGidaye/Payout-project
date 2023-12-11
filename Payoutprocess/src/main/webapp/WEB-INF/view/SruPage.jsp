@@ -65,6 +65,8 @@
 							href="../SruProcess/toDoListDiscrepancy?status=discrepancyPool">Discrepancy
 								Pool</a></li>
 						<li><a href="../SruProcess/toDoListOthers?status=others">Others</a></li>
+						<li><a href="../SruProcess/sruWebEftResolve?status=webeft">Web-EFT</a></li>
+						
 
 					</ul>
 				</li>

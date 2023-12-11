@@ -7,7 +7,7 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-
+	
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +28,8 @@ public class SruRepoImpl implements SruRepo {
 	@Override
 	public List<String> fetchdiscripancytag() {
 		return jdbctemplate.queryForList(
-				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'", String.class);
+				"select [disc_tag] from [payout].[dbo].[tbl_discripancytag] where processName is not null",
+				String.class);
 	}
 
 	@Override
@@ -204,18 +205,18 @@ public class SruRepoImpl implements SruRepo {
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ? , [reason] = ? , location1 = ? ,"
 								+ " assignegroup = ? , assigne = ? , subgroup = ? ,remarks = ? , [assignto] = ? ,  [processdate] = ? ,CurrentStatus='DISCREPANCY POOL', flag = 'N' , status = ?, clientid = ?, clientname = ?"
 								+ " where policyno = ? and callid = ? and ID = ?",
-						assignment.getMailredate(),assignment.getPolicystatus(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
-						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
-						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
-						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
-						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrnno(),
-						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getAdddiscr(), assignment.getLocation(), assignment.getGroupname(),
-						assignment.getAssignee(), assignment.getSubgroup(), assignment.getRemarks(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarkstatus(),
-						assignment.getClientid(), assignment.getCustname(), assignment.getPolicyno(),
-						assignment.getCallid(), assignment.getId());
+						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
+						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
+						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
+						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
+						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
+						assignment.getPrnno(), "SRU CALL ID - " + assignment.getCallid() + "",
+						assignment.getBankproof(), assignment.getAdddiscr(), assignment.getLocation(),
+						assignment.getGroupname(), assignment.getAssignee(), assignment.getSubgroup(),
+						assignment.getRemarks(), assignment.getRemarkby(), assignment.getRemarkdate(),
+						assignment.getRemarkstatus(), assignment.getClientid(), assignment.getCustname(),
+						assignment.getPolicyno(), assignment.getCallid(), assignment.getId());
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ? and ID = ?",
@@ -229,18 +230,18 @@ public class SruRepoImpl implements SruRepo {
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ? , [reason] = ? , location1 = ? ,"
 								+ " assignegroup = ? , assigne = ? , subgroup = ? ,remarks = ? , [assignto] = ? ,  [processdate] = ? , CurrentStatus='DISCREPANCY POOL', flag = 'N' , status = ?, clientid = ?, clientname = ?"
 								+ " where policyno = ? and callid = ? and ID = ?",
-						assignment.getMailredate(),assignment.getPolicystatus(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
-						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
-						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
-						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
-						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrnno(),
-						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getDiscripancytag(), assignment.getLocation(), assignment.getGroupname(),
-						assignment.getAssignee(), assignment.getSubgroup(), assignment.getRemarks(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarkstatus(),
-						assignment.getClientid(), assignment.getCustname(), assignment.getPolicyno(),
-						assignment.getCallid(), assignment.getId());
+						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
+						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
+						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
+						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
+						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
+						assignment.getPrnno(), "SRU CALL ID - " + assignment.getCallid() + "",
+						assignment.getBankproof(), assignment.getDiscripancytag(), assignment.getLocation(),
+						assignment.getGroupname(), assignment.getAssignee(), assignment.getSubgroup(),
+						assignment.getRemarks(), assignment.getRemarkby(), assignment.getRemarkdate(),
+						assignment.getRemarkstatus(), assignment.getClientid(), assignment.getCustname(),
+						assignment.getPolicyno(), assignment.getCallid(), assignment.getId());
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ? and ID = ?",
@@ -255,16 +256,16 @@ public class SruRepoImpl implements SruRepo {
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
 								+ " [processdate] = ? ,remarks = ? ,onersstatus = 'Web Payment',CurrentStatus='OK TO PROCESS',  flag = 'D' , status = ?, clientid = ?, clientname = ?  where policyno = ? and callid = ? and ID = ?",
-						assignment.getMailredate(),assignment.getPolicystatus(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
-						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
-						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
-						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
-						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrnno(),
-						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarks(),
-						assignment.getRemarkstatus(), assignment.getClientid(), assignment.getCustname(),assignment.getPolicyno(), assignment.getCallid(),
-						assignment.getId());
+						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
+						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
+						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
+						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
+						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
+						assignment.getPrnno(), "SRU CALL ID - " + assignment.getCallid() + "",
+						assignment.getBankproof(), assignment.getRemarkby(), assignment.getRemarkdate(),
+						assignment.getRemarks(), assignment.getRemarkstatus(), assignment.getClientid(),
+						assignment.getCustname(), assignment.getPolicyno(), assignment.getCallid(), assignment.getId());
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ? and ID = ?",
@@ -279,16 +280,16 @@ public class SruRepoImpl implements SruRepo {
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
 								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne POOL', onersstatus = 'Re1 Pending' , flag = 'N' , status = ?,clientid = ?, clientname = ?   where policyno = ? and callid = ? and ID = ?",
-						assignment.getMailredate(),assignment.getPolicystatus(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
-						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
-						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
-						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
-						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrnno(),
-						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getOtherRemarks(),
-						assignment.getRemarkstatus(), assignment.getClientid(), assignment.getCustname(), assignment.getPolicyno(), assignment.getCallid(),
-						assignment.getId());
+						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
+						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
+						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
+						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
+						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
+						assignment.getPrnno(), "SRU CALL ID - " + assignment.getCallid() + "",
+						assignment.getBankproof(), assignment.getRemarkby(), assignment.getRemarkdate(),
+						assignment.getOtherRemarks(), assignment.getRemarkstatus(), assignment.getClientid(),
+						assignment.getCustname(), assignment.getPolicyno(), assignment.getCallid(), assignment.getId());
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ? and ID = ?",
@@ -303,16 +304,16 @@ public class SruRepoImpl implements SruRepo {
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
 								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne POOL',onersstatus = 'Re1 Pending' ,  flag = 'N' , status = ?,clientid = ?, clientname = ?  where policyno = ? and callid = ? and ID = ?",
-						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
-						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
-						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
-						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
-						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrnno(),
-						"SRU CALL ID - " + assignment.getCallid() + "", assignment.getBankproof(),
-						assignment.getRemarkby(), assignment.getRemarkdate(), assignment.getRemarks(),
-						assignment.getRemarkstatus(), assignment.getClientid(), assignment.getCustname(), assignment.getPolicyno(), assignment.getCallid(),
-						assignment.getId());
+						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
+						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
+						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
+						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
+						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
+						assignment.getPrnno(), "SRU CALL ID - " + assignment.getCallid() + "",
+						assignment.getBankproof(), assignment.getRemarkby(), assignment.getRemarkdate(),
+						assignment.getRemarks(), assignment.getRemarkstatus(), assignment.getClientid(),
+						assignment.getCustname(), assignment.getPolicyno(), assignment.getCallid(), assignment.getId());
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[sru_masterfile] set sastype = (SUBSTRING (paymentype, 3, 6)) , sascode = (SUBSTRING (paymentype, 1, 2)) where policyno = ? and callid = ? and ID = ?",
@@ -766,5 +767,78 @@ public class SruRepoImpl implements SruRepo {
 				new serachRowMapper());
 		return l;
 	}
+
+	@Override
+	public List<UserModel> userlist(UserModel user, HttpSession s) {
+		UserModel loginuser1 = (UserModel) s.getAttribute("user");
+		String username = loginuser1.getEmpid();
+
+		List<UserModel> l = jdbctemplate.query("select [emp id] FROM [payout].[dbo].[tbl_user] where [emp id] != '"
+				+ username + "' and processName = 'SRU' ", new showlistofvalidationuser());
+		return l;
+	}
+
+	private static class showlistofvalidationuser implements RowMapper<UserModel> {
+		@Override
+		public UserModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			UserModel user = new UserModel();
+			user.setEmpid(rs.getString("emp id"));
+			return user;
+
+		}
+	}
+
+	@Override
+	public List<UserModel> loginusername(UserModel user, HttpSession s) {
+		UserModel loginuser1 = (UserModel) s.getAttribute("user");
+		String username = loginuser1.getEmpid();
+
+		List<UserModel> l = jdbctemplate.query(
+				"select [emp id] FROM [payout].[dbo].[tbl_user] where [emp id] = '" + username + "' ",
+				new showlistofloginuser());
+		return l;
+	}
+
+	private static class showlistofloginuser implements RowMapper<UserModel> {
+		@Override
+		public UserModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			UserModel user = new UserModel();
+			user.setEmpid(rs.getString("emp id"));
+			return user;
+		}
+	}
+
+	@Override
+	public int sruWebEftResolveCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				"SELECT count(*)  FROM [payout].[dbo].[sru_masterfile]", Integer.class);
+		return count;
+	}
+
+	@Override
+	public List<SruModel> sruWebEftResolveList(HttpSession s) {
+		List<SruModel> l = jdbctemplate.query(
+
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype from [payout].[dbo].[sru_masterfile]",
+				new SruCaseRowMapper());
+		return l;
+	}
+
+	private static class SruCaseRowMapper implements RowMapper<SruModel> {
+		@Override
+		public SruModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			SruModel sru = new SruModel();
+			sru.setSrno(rs.getString("srno"));
+			sru.setPolicyno(rs.getString("policyno"));
+			sru.setCallid(rs.getString("callid"));
+			sru.setSubtype(rs.getString("subtype"));
+//			sru.setAgeing(rs.getString("ageing"));
+
+			return sru;
+		}
+	}
+	
+
+
 
 }

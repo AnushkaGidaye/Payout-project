@@ -4,7 +4,9 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.SruModel;
+import com.prodata.Payoutprocess.model.UserModel;
 
 public interface SruRepo {
 
@@ -59,5 +61,21 @@ public interface SruRepo {
 	List<SruModel> searchNameChecking(HttpSession s, String policyno);
 
 	List<SruModel> searchOthers(HttpSession s, String policyno);
+	
+	//-----------------------------------------------------------------------------------------------------------------
+	
+	List<UserModel> userlist(UserModel user, HttpSession s);
+	
+	List<UserModel> loginusername(UserModel user, HttpSession s);
+	
+	int sruWebEftResolveCount(HttpSession s);
+	
+	List<SruModel> sruWebEftResolveList(HttpSession s);
+	
+//	/List<SruModel> sruWebEftResolveList(HttpSession s);
+
+
+
+
 
 }
