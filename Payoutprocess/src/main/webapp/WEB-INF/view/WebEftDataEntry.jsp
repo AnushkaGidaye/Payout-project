@@ -400,9 +400,7 @@
 													<tr>
 														<td>Client Type :</td>
 														<td><input type="text" id="clientType"
-															name="clientType" value=" " onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false"></td>
+															name="clientType" value=""></td>
 													</tr>
 
 													<tr>
@@ -414,14 +412,7 @@
 													<tr>
 														<td>Payment Mode :</td>
 														<td><select name="paymentMode" id="paymentMode">
-																<option value="Cheque" selected >Cheque</option>
-																<option value="NEFT" id="neft">NEFT</option>
-																<option value="Direct Credit" id="directcredit">Direct
-																	Credit</option>
-																<option value="Direct Credit-NRE" id="fmode">Direct
-																	Credit-NRE</option>
-																<option value="NEFT-NRE" id="gmode">NEFT-NRE</option>
-																<option value="Cheque" id="cheque">cheque</option>
+																<option value="A" selected >Web</option> 
 																</select></td>
 													</tr>
 													<tr>
@@ -433,9 +424,7 @@
 															value="${policylist.getMasterBankAccount()}"><input
 															type="text" id="mAccountNumber"
 															value="${policylist.getMasterBankAccount()}"
-															name="accountNumber" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false" autocomplete="off"></td>
+															name="accountNumber"></td>
 													</tr>
 													<tr>
 
@@ -444,9 +433,7 @@
 														<td><input type="text" id="vAccountNumber"
 															name="Vaccount" onkeypress="return IsAlphaNumeric(event)"
 															value="${policylist.getMasterBankAccount()}"
-															oninput="validatePassword()" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false" autocomplete="off"><input
+															oninput="validatePassword()" ><input
 															type="hidden" id="vAccount"
 															value="${policylist.getMasterBankAccount()}"></td>
 													</tr>
@@ -465,24 +452,20 @@
 														<td>Cheque Type :<span class="starmark"></span></td>
 														<td><input type="text" name="chequetype" value=""
 															id="chequeType" onblur="getchequeDetails(this)"
-															onkeypress="getchequeDetails(this)" onDrag="return false"
-															onDrop="return false" autocomplete="off"></td>
+															onkeypress="getchequeDetails(this)" 
+															 autocomplete="off"></td>
 													</tr>
 
 
 													<tr>
 														<td>Dispatched By :</td>
 														<td><input type="text" name="dispatchedBy" readonly
-															tabindex=-1 value=" " onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false"></td>
+															tabindex=-1 value="" ></td>
 													</tr>
 													<tr>
 														<td>Instructions :</td>
 														<td colspan=2><input type="text" name="instructions"
-															id="instructions" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false"></td>
+															id="instructions" ></td>
 													</tr>
 												</table>
 											</div>
@@ -566,17 +549,13 @@
 													<tr>
 														<td>V Policy No. :</td>
 														<td><input type="text" name="vPolicyNo" id="vPoli"
-															style="text-align: left;" onPaste="return false"
-															onDrag="return false" onDrop="return false"
-															autocomplete="off" /></td>
+															style="text-align: left;" /></td>
 													</tr>
 
 													<!-- &nbsp;&nbsp;  -->
 													<tr>
 														<td>Assignee Name :</td>
-														<td><input type="text" name="assigneename"
-															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false" value=""
+														<td><input type="text" name="assigneename" value=""
 															readonly></td>
 													</tr>
 
@@ -585,15 +564,13 @@
 														<td>Cust Name :</td>
 														<td><input type="text" name="custName" readonly
 															tabindex=-1 value="${policylist.getCustomerFullName() } "
-															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false"></td>
+															 ></td>
 													</tr>
 													<tr>
 														<td>Client Id :</td>
 														<td><input type="text" name="clientId1" readonly
 															tabindex=-1 value="${policylist.getClientId()}"
-															onCopy="return false" onDrag="return false"
-															onDrop="return false" onPaste="return false"></td>
+															 ></td>
 													</tr>
 
 													<tr>

@@ -110,6 +110,38 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 		return getData;
 	}
+	
+//	@Override
+//	public int getLatestCountDiscrepancy() {
+//
+//		return jdbctemplate.queryForObject ("select count(*) from [payout].[dbo].[payoutfile]  where discripancyreason is not null",Integer.class);
+//	}
+//
+//	
+//	@Override
+//	public BaseFile gett4Discrepancy(String empId) {
+//
+//		BaseFile getData = null;
+//
+//		try {
+//			int count = jdbctemplate.queryForObject(
+//					"select count(*) from payoutfile where discripancyreason is not null",
+//					Integer.class);
+//			 if (count > 0) {
+//				getData = jdbctemplate.queryForObject(
+//						" select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] \r\n"
+//						+ " where discripancyreason is not null order by maturitydate Asc",
+//						new BaseFileRowMapper());
+// 
+//			}
+//
+//		} catch (Exception e) {
+//			getData = null;
+//			e.printStackTrace();
+//		}
+//
+//		return getData;
+//	}
 
 	@Override
 	public int updateUserNtbc(String empId) {
@@ -381,5 +413,14 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			return mainCount;
 		}
 	}
+
+
+
+
+	
+
+
+
+	
 
 }

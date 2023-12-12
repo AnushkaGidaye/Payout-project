@@ -127,6 +127,7 @@ public class FreelookUploadController {
 
 			fileProcessor = context.getBean(NameCheckingFreelook.class);
 		}
+		 
 		
 
 		else {

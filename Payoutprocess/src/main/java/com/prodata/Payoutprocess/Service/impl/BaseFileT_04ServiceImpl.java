@@ -90,6 +90,18 @@ public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
 		return basefilerepo.countOfT04();
 	}
 
+	 
+//	@Override
+//	public BaseFile gett4Discrepancy(String empId) {
+//		return basefilerepo.gett4Discrepancy(empId);
+//	}
+//
+//	@Override
+//	public int getLatestCountDiscrepancy() {
+//		return basefilerepo.getLatestCountDiscrepancy();
+//	}
+	 
+
 	// ------------------------------------------------------------------------------------------------------------------------
 
 }

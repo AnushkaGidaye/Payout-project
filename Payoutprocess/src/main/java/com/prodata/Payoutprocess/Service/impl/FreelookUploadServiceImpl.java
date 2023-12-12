@@ -802,7 +802,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[Medical_Trigger_Cases_freelook]");
+	//	jdbctemplate.update("truncate table [payout].[dbo].[Medical_Trigger_Cases_freelook]");
 		String sql = "insert into [payout].[dbo].[Medical_Trigger_Cases_freelook] ([ContractNumber],[TransactionCode],[MedRecdAtBranchDt],[ZdoctorCode],[TotalSumInsured],[Call_ID],[upl_date],[upl_name]) values "
 				+ "(:contractNumber,:transactionCode,:medRecdBranch,:zdoctorCode,:totalSumInsured,:callID,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";

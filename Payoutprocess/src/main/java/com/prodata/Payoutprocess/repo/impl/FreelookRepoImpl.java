@@ -702,7 +702,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	
 	@Override
 	public List<FreelookModel> bulkAssCreationSPCfile(String startdate, String enddate) {
-		final String query = "   SELECT callid,CASE WHEN Remark in ('Policy cancellation not done') THEN 'CustomerService' END AS AssigneeGroup, \r\n"
+		final String query = "SELECT callid,CASE WHEN Remark in ('Policy cancellation not done') THEN 'CustomerService' END AS AssigneeGroup, \r\n"
 				+ "   CASE WHEN Remark in ('Policy cancellation not done') THEN 'SPC' \r\n"
 				+ " WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, \r\n"
 				+ " CASE WHEN Remark in ('Policy cancellation not done') THEN 'SPC' \r\n"
@@ -712,12 +712,10 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ " policyno  \r\n"
 				+ " FROM [payout].[dbo].[tbl_freelook] \r\n"
 				+ " WHERE Mapp_Flag='DiscrepancyY' and Current_Status = 'DISCREPANCY POOL'\r\n"
-				+ " and Remark='Policy cancellation not done'";
-		
+				+ " and Remark='Policy cancellation not done' and  upl_date between '"+ startdate + "' and ' " + enddate + "'";
+		 
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_freelook] set Current_Status='Assigned to SPC' ,  \r\n"
-				+ "  Current_Status='Assigned to SPC' where Mapp_Flag='DiscrepancyY' and  Current_Status = 'DISCREPANCY POOL'\r\n"
-				+ "  and Remark in ('Policy cancellation not done')");
+				"update [payout].[dbo].[tbl_freelook] set Current_Status='Assigned to SPC' where Mapp_Flag='DiscrepancyY' and  Current_Status = 'DISCREPANCY POOL' and Remark in ('Policy cancellation not done')");
 
 		
 
@@ -747,8 +745,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set SPAARCREMARKS = Discrepancy_Remark  where Discrepancy_Remark is not null and Discrepancy_Remark !=''");
 		
-		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts', Discrepancy_Remark,'PDR'from [payout].[dbo].[tbl_freelook] where \r\n"
-				+ "Mapp_Flag = 'DiscrepancyY' AND  Current_Status = 'DISCREPANCY POOL'";
+		final String query = " select callid,'COPS','Finops-Payouts','Finops-Payouts', Discrepancy_Remark,'PDR'from [payout].[dbo].[tbl_freelook] where  \r\n"
+				+ "	Mapp_Flag = 'DiscrepancyY' AND  Current_Status = 'DISCREPANCY POOL' and  upl_date between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
@@ -1215,7 +1213,10 @@ public class FreelookRepoImpl implements FreelookRepo {
  		 		+ "  from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Assignment_Master_File_freelook] b  \r\n"
  		 		+ " where a.location1=b.[LOCATION]");
  		 
- 		 jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set CollectionReceipt_Date = CONCAT(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'yyyy'), UPPER(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'MMM')), FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'dd'))");
+ 		 jdbctemplate.update("update [payout].[dbo].[tbl_freelook]\r\n"
+ 		 		+ "  set CollectionReceipt_Date = CONCAT(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'dd'),\r\n"
+ 		 		+ "  UPPER(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'MMM')), \r\n"
+ 		 		+ "  FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'yyyy'))");
  	 
  		 
  		 jdbctemplate.update(" update a set a.[callid]=b.CallID,a.spaarc_Cust_Type=b.CustType, a.spaarc_RecvdDate=b.RecvdDate, a.recvdtime=b.RecvdTime, a.DateAssign=b.DateAssign  \r\n"
