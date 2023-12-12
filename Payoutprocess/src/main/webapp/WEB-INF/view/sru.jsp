@@ -298,16 +298,20 @@
 
 									<tr>
 										<td><b>Account No<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											class="readonly" readonly id="accountnumber"
+										<td style="padding-left: 10px;">
+										<input type="text" class="readonly" readonly id="accountnumber"
 											onblur="getmaccountno(this)"
 											onkeypress="return IsAlphaNumeric(event)"
 											name="Accountnumber"
 											value="${policylist.getAccountnumber() }" autocomplete="off"
-											tabindex=3><label id="radiobtnacc"><input
-												type="radio" id="yesAcc" name="accNo" value="Yes"
+											tabindex=3/>
+											
+											<label id="radiobtnacc">
+											
+											<input type="radio" id="yesAcc" name="accNo" value="Yes"
 												style="width: 30px">Yes <input style="width: 30px"
-												type="radio" id="noAcc" name="accNo" value="No" checked>No</label></td>
+												type="radio" id="noAcc" name="accNo" value="No" checked />No</label>
+										</td>
 									</tr>
 
 									<tr>
@@ -340,8 +344,9 @@
 
 
 										<td>Cheque Type :<span class="starmark"></span></td>
-										<td><input type="text" name="chequetype" value=""
-											id="chequeType" onblur="getchequeDetails(this)"
+										<td style="padding-left: 10px;"><input type="text"
+											name="chequetype" value="" id="chequeType"
+											onblur="getchequeDetails(this)"
 											onkeypress="getchequeDetails(this)" onDrag="return false"
 											onDrop="return false" autocomplete="off"></td>
 									</tr>
