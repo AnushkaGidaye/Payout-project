@@ -270,7 +270,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate) {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and finalRemark='DISCREPANCY' and namediscripancy = 'Discripancy Case' and convert(date,processdate,105) between '"
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where flag='N' and status='Discrepancy' and convert(date,processdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
@@ -460,7 +460,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate) {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,setdiscrepancy,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate' and convert(date,processdate,105) between '"	+ startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate' and convert(date,processdate,105) between '"	+ startdate + "' and '" + enddate + "'";
 		jdbcTemplate.update("update [payoutfile] set setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {

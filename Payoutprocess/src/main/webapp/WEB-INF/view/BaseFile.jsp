@@ -161,6 +161,10 @@
 
 					<button formaction="../basefileprocess/exeQuery" formmethod="post"
 						class="exebtn">Execute Files</button>
+						
+					
+					<button formaction="../basefileprocess/updateRemark" formmethod="post"
+						class="exebtn">update remark</button>	
 				</form>
 			</div>
 			<br> <br>

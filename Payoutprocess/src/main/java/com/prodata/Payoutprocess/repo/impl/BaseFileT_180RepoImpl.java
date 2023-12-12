@@ -522,10 +522,10 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			if (coinitiated.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N', status = ? , finalRemark=? ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?  where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
+						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ? , [assignto] = ? , [processdate] = ? , finalRemark=?  ,  flag = 'N',  [current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?  where contractno = ? and remark='Need To Be Check' and [accno remark] != 'No Mandate'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
-						coinitiated.getRemarks(), coinitiated.getDiscripancytag(), coinitiated.getBankproof(),
+						coinitiated.getRemarks(), coinitiated.getBankproof(),
 						coinitiated.getPolicyno());
 
 				if (coinitiated.getDiscripancytag().equals("NRE BANK ACCOUNT HOLDER")) {

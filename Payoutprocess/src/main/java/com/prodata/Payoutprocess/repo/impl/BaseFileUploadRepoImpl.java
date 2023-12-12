@@ -120,9 +120,10 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public List<UserModel> fetchEmpId() {
 
-		List<UserModel> li = jdbctemplate.query(
-				"select username from [payout].[dbo].[tbl_user]  where processName = 'Sampling' order by username asc",
-				new UserDataRowMapper());
+//		List<UserModel> li = jdbctemplate.query("select username from [payout].[dbo].[tbl_user]  where processName = 'Sampling' order by username asc",	new UserDataRowMapper());
+		
+		List<UserModel> li = jdbctemplate.query("select username  from [UserManagement].[dbo].[ManageUser] where  processName='Sampling'",	new UserDataRowMapper());
+		
 		return li;
 	}
 
