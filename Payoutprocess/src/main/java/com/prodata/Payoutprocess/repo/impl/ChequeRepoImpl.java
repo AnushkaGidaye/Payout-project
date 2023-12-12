@@ -1309,8 +1309,17 @@ public class ChequeRepoImpl implements ChequeRepo {
 	
 	@Override  
 	public List<ChequeReprocessingModel> assignToCSU(String startdate, String enddate) {
-		final String query = "select callid,'CustomerService','CSU-Corres','Team Email',DiscrepancyTag,'J2' from [payout].[dbo].[cheque_reprocessing_revalidation] Where Discflag='Y' and callsource='CSU-Corres' and convert(date,currentdate,105) between '" + startdate + "' and '" + enddate + "'";
+		
+		
+//		final String query = "select callid,'CustomerService','CSU-Corres','Team Email',DiscrepancyTag,'J2' from [payout].[dbo].[cheque_reprocessing_revalidation] Where Discflag='Y' and callsource='CSU-Corres' and convert(date,currentdate,105) between '" + startdate + "' and '" + enddate + "'";
 
+	final String query="SELECT callid,'CustomerService' AS AssigneeGroup,'CSU-Corres' AS SubGroup,'Team Email' AS Assignee,\r\n"
+			+ "    CASE WHEN Discflag = 'Y' AND callsource = 'CSU-Corres' THEN DiscrepancyTag\r\n"
+			+ "        WHEN status = 'Call Closed' AND callsource = 'CSU-Corres' THEN CONCAT('Payment processed with PRN - ', baseprn, ' through ', '', paymentMode, '', ' mode and same has been successfully processed ', currentdate)\r\n"
+			+ "    END AS Message,'J2' AS Decision\r\n"
+			+ "FROM  [payout].[dbo].[cheque_reprocessing_revalidation]\r\n"
+			+ "WHERE (Discflag = 'Y' AND callsource = 'CSU-Corres') OR (status = 'Call Closed' AND callsource = 'CSU-Corres') AND convert(date,currentdate,105) between '" + startdate + "' and '" + enddate + "'";
+		
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
@@ -1417,7 +1426,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	
 	@Override
 	public List<ChequeReprocessingModel> bulkAssignmentCallClosure(String startdate, String enddate) {
-		final String query = "select callid,'','','' from [payout].[dbo].[cheque_reprocessing_revalidation] Where Discflag='Y' and callsource='CSU-Corres' and convert(date,currentdate,105) between '" + startdate + "' and '" + enddate + "'";
+		final String query = "select callid,CallCloseDesc,CallClosuretype,'' from [payout].[dbo].[cheque_reprocessing_revalidation] Where  callsource!='CSU-Corres' and status='Call Closed' and convert(date,currentdate,105) between '" + startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
@@ -1749,9 +1758,18 @@ public class ChequeRepoImpl implements ChequeRepo {
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Reqntype='1' where paymentMode='Cheque'");
 		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Payment Creation Pending', Ownershhip='PRODATA'  where OneRsCreditRemark='OK' and OneRsCheckingName='As per docs_Sarvesh' and holdflag='N' and Status2='Stale'");
 		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Policy on hold', Ownershhip='PRODATA'  where OneRsCreditRemark='OK' and OneRsCheckingName='As per docs_Sarvesh' and holdflag='Y'");
+		jdbctemplate.update("update a set a.DisbursalFinalStatus=b.DISBURSAL_FINAL_STATUS from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[ChequeDisbursal] b where a.BasePrn=b.REQNNO");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Call Closed'  where DisbursalFinalStatus='DISBURSED'");
+		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set CallCloseDesc=CONCAT('Payment processed with PRN -',baseprn,'through',paymentMode,'mode and same has been successfully processed',currentdate),CallClosuretype='Query Processed' where status='Call Closed'");
+		jdbctemplate.update("");
+		jdbctemplate.update("");
+		jdbctemplate.update("");
+		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		return false;
+		
+	
 	}
 
 	@Override
@@ -2046,6 +2064,87 @@ public class ChequeRepoImpl implements ChequeRepo {
 				});
 	}
 
+	@Override
+	public boolean uploadDisbursalSpool(String string) {
+	
+			try {
+				Connection con = dataSource.getConnection();
+				CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[SP_ChequeDisbursaSpool](?) }"); // store
+																														// procedure
+																														// name
+				cs.setString(1, string);
+				cs.execute();
+				cs.close();
+				con.close();
+			} catch (Exception e) {
+
+				e.printStackTrace();
+				return false;
+
+			}
+			return true;
+
+		}
+
+	@Override
+	public List<ChequeReprocessingModel> ReOneUpload(String startdate, String enddate) {
+
+		final String query = "";
+
+		System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+	@Override
+	public List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+//	@Override
+//	public List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate) {
+//
+//
+//		final String query = "";
+//
+//		System.out.println(" " + query);
+//
+//		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+//			@Override
+////			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+////				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+////				while (rs.next()) {
+////					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+////							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+////							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+////							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+////							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+////							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
+////							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32));
+////					studentList.add(student);
+////				}
+////				return studentList;
+////			}
+//		});
+//
+//	
+//	}
+
+	
+
 
 	
 
@@ -2058,3 +2157,4 @@ public class ChequeRepoImpl implements ChequeRepo {
 //	}
 
 }
+

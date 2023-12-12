@@ -275,7 +275,7 @@ $("#splitPyament").hide();
 		$("#paymentMode").val("Direct Credit");
 		$("#nrenroind").val("NRO");
 		$("#branchname").val("ICICI main");
- //       $("#mifscCode1").prop("readonly", true); loan
+        $("#mifscCode").prop("readonly", true);  //loan
 
 
 	});
@@ -377,7 +377,9 @@ function calculateResult() {
 	});
 	
 	
-		$("#mifscCode1").attr("maxlength", 11); //loan
+	
+	
+		$("#mifscCode").attr("maxlength", 11); //loan
 
 	$("#vPolicyNo").on('input', function() {
 
@@ -429,12 +431,12 @@ $(document).ready(function() {
 
 
 
-	
-	
-	
-		$(".save")
-							.click(
-									function() {
+						$("#savenext")
+					.click(
+							function() {	
+								
+								
+								
 									
 										
 									 
@@ -470,12 +472,16 @@ $(document).ready(function() {
 										}
 										
 										/*---------------------------- //if v policy no field empty then show error  -----------------------------------*/
-
+                           var mifscco = $("#mifscCode").val().length !== 11;   //loan
+								if (mifscco) {
+								    alert("IFSC should be 11 digits");
+								    return false;
+								}
 var discrepancyremark = $(
 												"#selectchoice").val();   //loan
 										if (discrepancyremark == "no") {
 
-											var ifscempt = $("#mifscCode1")
+											var ifscempt = $("#mifscCode")
 													.val(); // Fetch the value
 											// of the input
 											// field
@@ -781,11 +787,364 @@ var discrepancyremark = $(
 												return false;
 											}
 
-											if ($("#mifscCode").val().length != 11
+//											if ($("#mifscCode").val().length != 11
+//													&& $("#remarks").val() == 'Process'
+//													&& !$("input[id='reverse']")
+//															.is(":checked")) {
+//												alert("IFSC Code Should be 11 digit!!!");
+//												document
+//														.getElementById("mifscCode").value = "";
+//												document
+//														.getElementById("mmicrCode").value = "";
+//												document
+//														.getElementById("bankName").value = "";
+//												document
+//														.getElementById("mnmCode").value = "";
+//												return false;
+//											}
+											return true;
+										}
+
+										return true;
+							
+							
+							});
+					
+	
+	
+		$(".save")
+							.click(
+									function() {
+									
+										
+									 
+
+										if ($("#selectchoice").val() == 'yes') {
+//											$("#mAccountNumber").val("");
+//											$("#vAccountNumber").val("");
+//											$("#mifscCode").val("");
+											$("#mmicrCode").val("");
+//											$("#bankName").val("");
+											// $("#paymentMode").val("");
+//											$("#nrenroind").val("");
+//											$("#mnmCode").val("");
+//											$("#assigneeId").val("");
+										}
+										/*---------------------------- if v policy no field empty then show error  ----------------------------------*/
+										var policyempty = $("#vPolicyNo").val();
+										// alert("policyempty = "+policyempty);
+										if (policyempty == "") {
+											// alert("policy number should not
+											// be empty");
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Policy Number Should Not Be Empty!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+										
+										/*---------------------------- //if v policy no field empty then show error  -----------------------------------*/
+
+
+
+	var mifscco = $("#mifscCode1").val().length !== 11;   //loan
+										if (mifscco) {
+										    alert("IFSC should be 11 digits");
+										    return false;
+										}
+
+var discrepancyremark = $(
+												"#selectchoice").val();   //loan
+										if (discrepancyremark == "no") {
+
+											var ifscempt = $("#mifscCode")
+													.val(); // Fetch the value
+											// of the input
+											// field
+											
+											
+											if (ifscempt === "") {
+										 
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'IFSC Number Should Not Be Empty!!!',
+															buttons : {
+																OK : function() {
+
+																}
+															}
+														});
+												return false; // Prevent
+												// further
+												// execution if
+												// the field is
+												// empty
+											}
+											
+											
+											var chequeSelected = $("input[name='chequeCopy']:checked").length > 0;
+											var passbookSelected = $("input[name='passbook']:checked").length > 0;
+											var bankSelected = $("input[name='bankStatement']:checked").length > 0;
+
+											if (!chequeSelected
+													&& !passbookSelected
+													&& !bankSelected) {
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'Please select an option for Cheque Copy, Passbook, or Bank Statement!!!',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+										}				
+						
+
+										/*-------------------------- if v policy no not match with policy no then show error  -------------------------*/
+										var rpolicy = $("#rpolicyno").val();
+										// alert("rpolicy = "+rpolicy);
+										if (policyempty.length != 8) {
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Policy Number should be 8 Digit!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+										/*-------------------------- //if v policy no not match with policy no then show error  -------------------------*/
+
+										/*
+										 * if(parseInt(policyempty) !=
+										 * parseInt(rpolicy)) {
+										 * alert("innnnnn"); $.confirm({ title:
+										 * 'Error!', content: 'Policy Number is
+										 * Wrong!!!', buttons: { OK: function () {
+										 * return true; } } }); return false; }
+										 */
+
+										if (policyempty != rpolicy) {
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Policy Number is Wrong!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+											return false;
+										}
+
+										/*------------------------- SRU CASE ALERT VALIDATION ---------------------------*/
+
+										var prn = $('#prnNo').val();
+										// alert("prn" +prn );
+										$
+												.get(
+														"/spsv1/cheque/getSruCase",
+														{
+															"prnNo" : prn
+														},
+														function(data) {
+
+															var descr = (data.descr);
+															if (descr
+																	.match(/SRU CASE.*/)) {
+
+																alert(data.descr
+																		+ "Do you want to continue?");
+
+															}
+														});
+
+										/*------------------------- if discrepency yes then check discrepency checked or not ---------------------------*/
+										if ($('#selectchoice').val() == 'yes') {
+
+											if ($(
+													"input[name='discrepancyTag']")
+													.is(":checked")
+													|| $(
+															"input[name='DiscrepancyTag']")
+															.is(":checked")) {
+												// return true;
+											} else {
+												// alert("error");
+												alert("Please select Discrepancy");
+												return false;
+											}
+
+										}
+
+									/*	if ($("#remarks").val() == 'Process') {
+											if ($("input[id='Namechecked']")
+													.is(":checked")) {
+												if ($("#Reason").val() == "") {
+													alert("Reason cant be empty");
+													return false;
+												}
+
+											}
+										}
+
+										if ($("#remarks").val() == 'Process') {
+											if ($("input[id='reverse']").is(
+													":checked")) {
+												if ($("#newadddiscr").val() == "") {
+													alert("Reason cant be empty");
+													return false;
+												}
+
+											}
+										}*/
+
+										/*if ($("#remarks").val() == 'Process') {
+											if ($("input[name='checkName']")
+													.is(":checked")) {
+
+											} else {
+												// alert("error");
+												alert("Please select  checkbox");
+												return false;
+											}
+										}*/
+
+										if ($("input[name='discrepancyTag']")
+												.is(":checked")
+												|| $("input[name='othercheck']")
+														.is(":checked")) {
+											if ($('#selectchoice').val() == 'yes') {
+												// return true;
+											} else {
+												alert("select discrepancy indication");
+												return false;
+											}
+
+										}
+
+										/*
+										 * else
+										 * if($("input[name='othercheck']").is(":checked")){
+										 * if($('#selectchoice').val() ==
+										 * 'yes'){ return true; } else{
+										 * alert("select discrepancy
+										 * indication"); } return false; }
+										 */
+
+										/*------------------------- //if discrepency yes then check discrepency checked or not ---------------------------*/
+
+										/*---------------------------- if mAccountNo & vAccountNo not match then show error ------------------------------*/
+										var x = document
+												.getElementById("mAccountNumber");
+										var y = document
+												.getElementById("vAccountNumber");
+
+										if (!$("input[id='reverse']").is(
+												":checked")
+												&& $("#remarks").val() == 'Process') {
+											if (x.value == y.value) {
+
+												x.type = "password";
+											} else {
+
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'Account Number is not matched!!!',
+															buttons : {
+																OK : function() {
+																	// alert('Confirmed!');
+																	x.type = "text";
+																	// $("#mAccountNumber").val("");
+																	// $("#vAccountNumber").val("");
+																}
+															}
+														});
+												// x.type = "text";
+												return false;
+											}
+										}
+
+										/*---------------------------- //if mAccountNo & vAccountNo not match then show error ------------------------------*/
+										if ($("#remarks").val() == 'Process') {
+											/* alert("remarks in"); */
+											if ($("#paymentMode").val() == 'select') {
+												alert("payment mode should not be empty");
+												return false;
+											}
+											/*
+											 * if($("#mAccountNumber").val()==''){
+											 * alert("m account number/v account
+											 * number should not be empty");
+											 * return false; }
+											 */
+										}
+
+										if ($("#remarks").val() == 'Process'
+												&& $('#paymentMode').val() != '1'
+												&& !$("input[id='reverse']")
+														.is(":checked")) {
+											if ($("#mAccountNumber").val() == '') {
+												alert("m account number/v account number should not be empty");
+												return false;
+											}
+										}
+
+										if ($('#paymentMode').val() == "Direct Credit"
+												|| $('#paymentMode').val() == "F") {
+											if ($("#mAccountNumber").val().length != 12
 													&& $("#remarks").val() == 'Process'
 													&& !$("input[id='reverse']")
 															.is(":checked")) {
-												alert("IFSC Code Should be 11 digit!!!");
+												alert("Account No. must be 12 digit.");
+												document
+														.getElementById("mAccountNumber").value = "";
+												document
+														.getElementById("vAccountNumber").value = "";
+												return false;
+											}
+											return true;
+										}
+										
+									if ($("#mAccountNumber").val() == '') {   //loan
+											alert("m account number/v account number should not be empty");
+											return false;
+										}
+									 	if ($("#vAccountNumber").val() == '') {  //loan
+											alert("m account number/v account number should not be empty");
+											return false;
+										}
+
+										if ($('#paymentMode').val() == "ECS") {
+											if ($("#mmicrCode").val() == ''
+													&& $("#remarks").val() == 'Process'
+													&& !$("input[id='reverse']")
+															.is(":checked")) {
+												alert("M-MICR Code Should Not Be Empty!!!");
+												return false;
+											}
+											// if(!$("input[id='reverse']").is(":checked")){
+											if ($("#mmicrCode").val().length != 9
+													&& $("#remarks").val() == 'Process'
+													&& !$("input[id='reverse']")
+															.is(":checked")) {
+												alert("M-MICR Code Should be 9 digit!!!");
 												document
 														.getElementById("mifscCode").value = "";
 												document
@@ -796,6 +1155,35 @@ var discrepancyremark = $(
 														.getElementById("mnmCode").value = "";
 												return false;
 											}
+											return true;
+										}
+
+										if ($('#paymentMode').val() == "NEFT"
+												|| $('#paymentMode').val() == "G"
+												|| $('#paymentMode').val() == "RTGS") {
+											if ($("#mifscCode").val() == ''
+													&& $("#remarks").val() == 'Process'
+													&& !$("input[id='reverse']")
+															.is(":checked")) {
+												alert("IFSC Code Should Not Be Empty!!!");
+												return false;
+											}
+
+//											if ($("#mifscCode").val().length != 11
+//													&& $("#remarks").val() == 'Process'
+//													&& !$("input[id='reverse']")
+//															.is(":checked")) {
+//												alert("IFSC Code Should be 11 digit!!!");
+//												document
+//														.getElementById("mifscCode").value = "";
+//												document
+//														.getElementById("mmicrCode").value = "";
+//												document
+//														.getElementById("bankName").value = "";
+//												document
+//														.getElementById("mnmCode").value = "";
+//												return false;
+//											}
 											return true;
 										}
 
@@ -813,14 +1201,12 @@ var discrepancyremark = $(
 		$("#mnmCode").val('');
 		$("#paymentMode").val('');
 		$("#nrenroind").val('');
-		//        $("#branchname").val('');
+		$("#branchname").val('');
 		//        $("#assigneeId").val('');
 		//        $("assigneeName").val('');
 		//        $("clientId").val('');
 		$("#mergeifsc").val('');
-		//        $("bankName").val('');
 		$("#mnmCode").val('');
-		 $("branchname").val('');
 
 
 
@@ -841,7 +1227,7 @@ var discrepancyremark = $(
 		//        $("assigneeName").val('');
 		//        $("clientId").val('');
 //		$("#mergeifsc").val('');
-//		//        $("bankName").val('');
+//		        $("bankName").val('');
 //		$("#mnmCode").val('');
 //		//        $("branchname").val('');
      
@@ -904,6 +1290,8 @@ $(document).ready(function() {
 	$("#OtherBank").click(function() {
 		$("#nrenroind").val("NRO");
 		$("#paymentMode").val("NEFT");
+		$("#branchname").val('');
+		$("#mifscCode").prop("readonly", false);
 
 
 	});

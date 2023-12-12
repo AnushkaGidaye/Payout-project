@@ -133,11 +133,13 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 				+ "        WHEN TRY_CONVERT(DATE, [TillDate], 120) IS NOT NULL AND TRY_CONVERT(DATE, [ReprocessRequestDate], 120) IS NOT NULL \r\n"
 				+ "        THEN DATEDIFF(DAY, CONVERT(DATE, [TillDate], 120), CONVERT(DATE, [ReprocessRequestDate], 120))\r\n"
 				+ "        ELSE 0 \r\n" + "    END\r\n" + "");
+		
+		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set Ageing=DATEDIFF(day, CONVERT(DATE, ReprocessRequestDate, 103), CONVERT(DATE, TillDate, 103))");
 		jdbctemplate.update(
 				"update a set a.[Aging Tat] = b.AgingTat from [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[PayoutAging] b where a.Ageing=b.Aging");
-		jdbctemplate.update(
-				"update a set a.Vendor = b.vendor from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type");
-		jdbctemplate.update(
+//		jdbctemplate.update(
+//				"update a set a.Vendor = b.vendor from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type");
+    	jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA/CAMS' where PaymentType in ('SU','RP_SU','PW','RP_PW')");
 		jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA',OWNERSHIP='Akshata Labde' where DESCR  like '%MMT%' ");
@@ -197,9 +199,15 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS MUMBAI',OWNERSHIP='Vasant Chavan' where DESCR  like 'LAN#%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='Siddhant Baniya' where DESCR  like '%TOF%'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='Vilas Gad' where DESCR  like '%STALE%'");
 
 		jdbctemplate.update(
-				"update a set a.OWNERSHIP = b.ownership from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor='Prodata' and b.vendor='Prodata'");
+				"update a set a.Vendor = b.vendor from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor is null	");
+	
+		jdbctemplate.update(
+				"update a set a.OWNERSHIP = b.ownership from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor='Prodata' and b.vendor='Prodata' and a.OWNERSHIP is null");
+		
 		jdbctemplate.update(
 				"update  [payout].[dbo].[ReversalReprocess] set OWNERSHIP=Vendor where OWNERSHIP is null and Vendor !='PRODATA/CAMS'");
 		jdbctemplate.update(

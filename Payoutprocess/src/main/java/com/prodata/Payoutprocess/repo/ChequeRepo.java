@@ -42,7 +42,8 @@ public interface ChequeRepo {
 	
 	List<Cheque> chequeMultiTransCases(HttpSession s);
 
-	
+	boolean uploadDisbursalSpool(String string);
+
 	List<Cheque>chequeReversalTotPullCases(HttpSession s);
 	
 	List<UserModel> ChequefetchUserName();
@@ -181,7 +182,10 @@ public interface ChequeRepo {
 
 	List<ChequeReprocessingModel> bulkAssignmentClosure(String startdate, String enddate);
 
-	
+	List<ChequeReprocessingModel> ReOneUpload(String startdate, String enddate);
+
+	List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate);
+
 	List<ChequeReprocessingModel> bulkAssignmentCreation(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> bulkAssignmentCallClosure(String startdate, String enddate);

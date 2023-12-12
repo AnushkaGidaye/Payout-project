@@ -19,12 +19,17 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Controller.ChequeAssignToMeUploadController;
 import com.prodata.Payoutprocess.Controller.ChequeStopPaymentResponceController;
+import com.prodata.Payoutprocess.Service.ChequeService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.impl.ChequeServiceImpl;
 import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
 @Controller
 @RequestMapping("/UploadChequeFile")
 public class ChequeUploadController {
+	
+	@Autowired
+	ChequeServiceImpl chequeServiceImpl;
 
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
@@ -132,7 +137,8 @@ public class ChequeUploadController {
 			else if ("Assign To Me".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChequeAssignToMeUploadController.class);
-		}  else if ("STOP Payment Responce".equalsIgnoreCase(dropdownfiles.trim())) {
+	
+		}else if ("STOP Payment Responce".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChequeStopPaymentResponceController.class);
 		}else if ("PRN Upload".equalsIgnoreCase(dropdownfiles.trim())) {
