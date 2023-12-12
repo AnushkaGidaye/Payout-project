@@ -34,5 +34,9 @@ public interface BaseFileT_04Service {
 	public List<BaseFileStatus> baseFileStatusT04();
 
 	public List<BaseFileStatus> countOfT04();
+ 
+// 	BaseFile gett4Discrepancy(String empId);
+//
+//	int getLatestCountDiscrepancy();
 
 }

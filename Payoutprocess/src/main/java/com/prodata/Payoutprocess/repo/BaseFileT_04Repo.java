@@ -34,6 +34,10 @@ public interface BaseFileT_04Repo {
 	public List<BaseFileStatus> countOfT04();
 	
 	public BaseFile insertOneRsNotDone(BaseFile coinitiated, String policyno);
+
+//	BaseFile gett4Discrepancy(String empId);
+//
+//	int getLatestCountDiscrepancy();
 	
 	
 }
