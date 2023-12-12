@@ -1,10 +1,16 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.io.File;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ChequeService;
@@ -19,6 +25,9 @@ public class ChequeServiceImpl implements ChequeService {
 
 	@Autowired
 	ChequeRepo cheqReprocessingRepo;
+	
+	@Autowired
+	JdbcTemplate jdbcTemplate;
 
 	
 	
@@ -266,6 +275,53 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.chequeReversalTotPullCases(s);
 	}
 
+	
+	public String UploadDisbursalSpool() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = formatter.format(date);
+
+//		File directory = new File("//192.168.6.211/Upload/Exception automation file/input"); // path thevycha
+
+		File directory = new File("C:\\ChequeAutomation\\"); 
+
+		String[] n = directory.list();
+		File file = null;
+
+		String str = "";
+		for (String string : n) {
+			if (string.contains("DisbursalSpoolCases") && string.contains(today)) { // file name thevycha jo file
+																					// manager
+
+			//	jdbcTemplate.update("truncate table [payout].[dbo].[disbursalspoolcases]");
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+
+						cheqReprocessingRepo.uploadDisbursalSpool(string);
+						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
+								"select count(*) from [payout].[dbo].[disbursalspoolcases]", Integer.class);
+						if (count > 0) {
+							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
+							file.renameTo(fileRename);
+							str = "sucess_disbursalspool";
+						}
+
+					} catch (Exception e) {
+						e.printStackTrace();
+
+					}
+
+				}
+
+			} else if (string.contains("DisbursalSpoolCases") && string.contains("Uploaded")) {
+				System.out.println("Inside else if");
+				str = "wrong";
+			}
+		}
+		// ha controller la return hoto
+		return str;
+	}
 	
 	
 //	@Override

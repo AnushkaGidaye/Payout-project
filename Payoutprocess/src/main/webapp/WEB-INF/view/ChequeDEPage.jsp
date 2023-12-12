@@ -820,7 +820,7 @@
 								id="sav">
 							<!-- <button>Save and Home</button> -->
 							<input type="submit" name="submit" value="Save and Next"
-								class="save" id="sav1">
+								class="savenext" id="sav1">
 							<button type="reset">Reset</button>
 <!-- 							<button type="button"> -->
 <%-- 								<a href="/mainapp/${controller}/show">Back</a> --%>
