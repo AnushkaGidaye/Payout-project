@@ -84,7 +84,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.ifscCode from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.bankacc=b.NM_Code and a.[accno remark] != 'No Mandate'");
 			jdbctemplate.update(
-					"update a set a.nmcode = b.NM_Code from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.ifsccode=b.ifscCode and a.[accno remark] != 'No Mandate'");
+					"update a set a.nmcode = b.NM_Code from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.ifsccode=b.ifscCode and a.[accno remark] != 'No Mandate' and b.NM_Code like '%nm%'");
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[payoutfile] a,[payout].[dbo].[BankCredentials] b where a.bankacc=b.[Nm Code] and a.[accno remark] != 'No Mandate'");
 			jdbctemplate.update(

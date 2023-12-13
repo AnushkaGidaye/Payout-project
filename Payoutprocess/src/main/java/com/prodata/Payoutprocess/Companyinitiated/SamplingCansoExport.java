@@ -153,8 +153,8 @@ public class SamplingCansoExport implements ExportProcessor {
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
 			clientNumber.setCellValue(transactionList.get(row - 1).getClientNumber());
 			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
-			finalRemarks.setCellValue(transactionList.get(row - 1).getDiscrepancyReason());
-			discrepancyReason.setCellValue(transactionList.get(row - 1).getFinalRemarks());
+			finalRemarks.setCellValue(transactionList.get(row - 1).getSetdiscrepancy());
+			discrepancyReason.setCellValue(transactionList.get(row - 1).getDiscrepancyReason());
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
 

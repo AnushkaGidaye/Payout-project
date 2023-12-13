@@ -185,8 +185,8 @@
 							<option>Bulk call Creation File</option>
 							<option>180 Summary File</option>
 							<option>Base File Report</option>
-							<option>Sampling Productivity Report</option>
-							<option>Sampling Conso Report</option>
+							<option>180 Daily Status</option>
+							<option>180 Conso Report</option>
 							<option>Co-initiated Payoutfile</option>
 							<option>Co-initiated Epm Payoutfile</option>
 						</select>

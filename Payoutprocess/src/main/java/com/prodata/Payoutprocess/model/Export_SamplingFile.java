@@ -3,7 +3,7 @@ package com.prodata.Payoutprocess.model;
 public class Export_SamplingFile {
 
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
-			clientNumber, remarks, finalRemarks,discrepancyReason, processByName, processByDate, deuDate, bankproof;
+			clientNumber, remarks, finalRemarks,discrepancyReason, processByName, processByDate, deuDate, bankproof,setdiscrepancy;
 
 	public Export_SamplingFile() {
 
@@ -37,8 +37,8 @@ public class Export_SamplingFile {
 	
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
-			String clientNumber, String remarks, String finalRemarks,
-			 String discrepancyReason, String processByName, String processByDate) {
+			String clientNumber, String remarks, String discrepancyReason,String setdiscrepancy,
+			  String processByName, String processByDate) {
 		super();
 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
@@ -51,11 +51,23 @@ public class Export_SamplingFile {
 		this.custFullName = custFullName;
 		this.clientNumber = clientNumber;
 		this.remarks = remarks;
-		this.finalRemarks = finalRemarks;
 		this.discrepancyReason = discrepancyReason;
+		this.setdiscrepancy = setdiscrepancy;
 		this.processByName = processByName;
 		this.processByDate = processByDate;
 
+	}
+	
+	
+
+
+	public String getSetdiscrepancy() {
+		return setdiscrepancy;
+	}
+
+
+	public void setSetdiscrepancy(String setdiscrepancy) {
+		this.setdiscrepancy = setdiscrepancy;
 	}
 
 
@@ -203,8 +215,9 @@ public class Export_SamplingFile {
 				+ paymentMode + ", bankAccNo=" + bankAccNo + ", ifscCode=" + ifscCode + ", nmCode=" + nmCode
 				+ ", bankName=" + bankName + ", branchName=" + branchName + ", custFullName=" + custFullName
 				+ ", clientNumber=" + clientNumber + ", remarks=" + remarks + ", finalRemarks=" + finalRemarks
-				+ ", processByName=" + processByName + ", processByDate=" + processByDate + ", deuDate=" + deuDate
-				+ ", bankproof=" + bankproof + ", discrepancyReason=" + discrepancyReason + "]";
+				+ ", discrepancyReason=" + discrepancyReason + ", processByName=" + processByName + ", processByDate="
+				+ processByDate + ", deuDate=" + deuDate + ", bankproof=" + bankproof + ", setdiscrepancy="
+				+ setdiscrepancy + "]";
 	}
 
 
