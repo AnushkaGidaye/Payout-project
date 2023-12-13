@@ -33,7 +33,7 @@ import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 
 @Service
-public class ChqReOneUploadController implements ExportProcessor {
+public class ChqReOneExportController implements ExportProcessor {
 	
 	@Autowired
 	ChequeRepo chequeRepo;
@@ -117,12 +117,12 @@ public class ChqReOneUploadController implements ExportProcessor {
 			XSSFCell additionalRefNo = empDataRow.createCell(4);
 			XSSFCell paymentReason = empDataRow.createCell(5);
 			
-			policyNo.setCellValue(transactionList.get(row - 1).getCurrentDate());
-			beneficiaryName.setCellValue(transactionList.get(row - 1).getRecvdDate());   
-			beneAccountNo.setCellValue(transactionList.get(row - 1).getClientNumber());
-			ifscCode.setCellValue(transactionList.get(row - 1).getReqnNo());
-			additionalRefNo.setCellValue(transactionList.get(row - 1).getCheqNo());
-			paymentReason.setCellValue(transactionList.get(row - 1).getPayAmt());
+			policyNo.setCellValue(transactionList.get(row - 1).getPolicyNo());
+			beneficiaryName.setCellValue(transactionList.get(row - 1).getCustFullName());   
+			beneAccountNo.setCellValue(transactionList.get(row - 1).getAccountNo());
+			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
+			additionalRefNo.setCellValue(transactionList.get(row - 1).getClientNo());
+			paymentReason.setCellValue(transactionList.get(row - 1).getCurrentStatus());
 	
 			policyNo.setCellStyle(style1);
 			beneficiaryName.setCellStyle(style1);

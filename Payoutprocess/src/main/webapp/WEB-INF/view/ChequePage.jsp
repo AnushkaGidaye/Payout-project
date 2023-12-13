@@ -95,7 +95,7 @@
 			<li><a href="../Cheque/cheqTotReversalPull"> <span class="icon">&#128203;</span> <span class="title"
 					id="lef">TOT Reversal Pool</span>
 			</a></li>
-			<li><a href="../Cheque/cheqMultiTransPull"> <span class="icon">&#128203;</span> <span class="title"
+			<li><a href="../Cheque/cheqUnclaimCasesPull"> <span class="icon">&#128203;</span> <span class="title"
 					id="lef">Unclaim Cases</span>
 			</a></li>
 			<li><a href="../Cheque/allocate"> <span class="icon">&#128203;</span> <span class="title"

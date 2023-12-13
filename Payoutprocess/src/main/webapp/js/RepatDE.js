@@ -74,9 +74,19 @@ function checkROAmount() {
 }
 
 
+function getmaccountnopass(x) {  
+	x.type = "password";
+}
+
+function getmaccountnotest(x) {
+	x.type = "text";
+}
+
 $(document).ready(function() {
 	
-	
+	$('#mAccountNumber').change('click', function() {
+		$(this).attr('type', 'password');
+	});
 	
 					$("#mifscCode").attr('maxlength', '11');
 					$("#iFSC").attr('maxlength', '11');

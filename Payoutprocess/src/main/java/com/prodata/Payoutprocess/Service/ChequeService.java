@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
+import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
@@ -44,6 +45,10 @@ public interface ChequeService {
 	List<Cheque>chequeMulipTransPullCases(HttpSession s);
 
 	List<Cheque>chequeReversalTotPullCases(HttpSession s);
+	
+	List<Cheque> chequeUnclaimCases(HttpSession s);
+
+
 
 	
 	List<UserModel> userlist(UserModel user, HttpSession s);
@@ -71,6 +76,8 @@ public interface ChequeService {
 
 	int MultipleTranPullcount(HttpSession s);
 
+	int uncalimPullcount(HttpSession s);
+
     int chequeOneRsCount(HttpSession s);
     
     int chequeReversalTotCount(HttpSession s);
@@ -93,6 +100,9 @@ public interface ChequeService {
 	List<ChequeReprocessingModel> fetchChequeMultiTransDEPolicy(String policyNo, HttpSession s, String callId);
 
 	List<ChequeDataEntryModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeReprocessingModel> fetchChequeUnclaimDEPolicy(String policyNo, HttpSession s, String callId);
+
 	
 	List<ChequeDataEntryModel> fetchChequeAssigneeResolvedDEPolicy(String policyNo, HttpSession s, String callId);
 
