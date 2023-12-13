@@ -459,9 +459,10 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 	@Override
 	public List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate) {
-
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate' and convert(date,processdate,105) between '"	+ startdate + "' and '" + enddate + "'";
 		jdbcTemplate.update("update [payoutfile] set setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,discripancyreason,setdiscrepancy,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate' and convert(date,processdate,105) between '"	+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -524,7 +525,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> SamplingConsoReport() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate'";
+		//final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile]";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
