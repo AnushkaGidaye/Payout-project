@@ -276,6 +276,23 @@ public class ChequeServiceImpl implements ChequeService {
 	}
 
 	
+	@Override
+	public List<Cheque> chequeUnclaimCases(HttpSession s) {
+		return cheqReprocessingRepo.chequeUnclaimCases(s);
+	}
+
+	@Override
+	public int uncalimPullcount(HttpSession s) {
+		return cheqReprocessingRepo.uncalimPullcount(s);
+	}
+	
+	
+	@Override
+	public List<ChequeReprocessingModel> fetchChequeUnclaimDEPolicy(String policyNo, HttpSession s, String callId) {
+		return cheqReprocessingRepo.fetchChequeUnclaimDEPolicy(policyNo, s, callId);
+	}
+
+	
 	public String UploadDisbursalSpool() {
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -322,7 +339,10 @@ public class ChequeServiceImpl implements ChequeService {
 		// ha controller la return hoto
 		return str;
 	}
+
 	
+	
+
 	
 //	@Override
 //	public List<ChequeDataEntryModel> getifsccode(String ifscCode) {

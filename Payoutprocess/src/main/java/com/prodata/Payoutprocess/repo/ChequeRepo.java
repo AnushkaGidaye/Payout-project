@@ -38,6 +38,9 @@ public interface ChequeRepo {
 	
 	List<Cheque> chequeRepatPullCases(HttpSession s);
 	
+	List<Cheque> chequeUnclaimCases(HttpSession s);
+
+	
 	List<Cheque> chequeDEReserveList(HttpSession s);
 	
 	List<Cheque> chequeMultiTransCases(HttpSession s);
@@ -82,6 +85,8 @@ public interface ChequeRepo {
 	
 	String updateAssigneeResolveOneRuee(ChequeReprocessingModel chequede);
 
+	String updateUnclaimCase(ChequeReprocessingModel chequede);
+
 	
 	String saveDis(ChequeReprocessingModel cheque);
 	
@@ -107,6 +112,9 @@ public interface ChequeRepo {
 	int chequeOneRsCount(HttpSession s);
 	
 	int chequeDEReserveCount(HttpSession s);
+	
+	int uncalimPullcount(HttpSession s);
+
 
 
 	int cheqMultipleTransCount(HttpSession s);
@@ -137,6 +145,7 @@ public interface ChequeRepo {
 	
 	List<ChequeDataEntryModel> fetchChequeAssigneeResolvedDEPolicy(String policyNo, HttpSession s, String callId);
 
+	List<ChequeReprocessingModel> fetchChequeUnclaimDEPolicy(String policyNo, HttpSession s, String callId);
 
 	ChequeDataEntryModel getifsccode(String ifscCode);
 

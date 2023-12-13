@@ -6,8 +6,6 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,6 +19,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
 import com.prodata.Payoutprocess.Service.ChequeService;
+import com.prodata.Payoutprocess.Service.impl.ChequeServiceImpl;
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
@@ -36,6 +35,9 @@ public class ChequeController {
 
 	@Autowired
 	BaseFileT_180Service baseFileServices;
+
+	@Autowired
+	ChequeServiceImpl chequeDataEntryCnc;
 
 	@Autowired
 	ChqueUploadRepo chequeUploadRepo;
@@ -145,6 +147,13 @@ public class ChequeController {
 
 		return "redirect:/Cheque/ChequeAssigneeResolve";
 	}
+	
+	@PostMapping("/backUnclaim")
+	public String backUnclaim() {
+
+		return "redirect:/Cheque/cheqUnclaimCasesPull";
+	}
+
 
 	@GetMapping("/ChequeCases")
 	public String Cheque(Model m, HttpSession s, UserModel user) {
@@ -270,6 +279,20 @@ public class ChequeController {
 		m.addAttribute("count", count);
 		m.addAttribute("list", list);
 		return "ChequeMultiTrans";
+	}
+	
+	@GetMapping("/cheqUnclaimCasesPull")
+	public String cheqUnclaimCasesPull(Model m, HttpSession s, UserModel user) {
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		int count = checkReprocessingService.uncalimPullcount(s);
+		List<Cheque> list = checkReprocessingService.chequeUnclaimCases(s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		return "ChequeUnclaim";
 	}
 
 	@GetMapping("/cheqTotReversalPull")
@@ -505,6 +528,24 @@ public class ChequeController {
 
 		return "ChequeMultiTransDE";
 	}
+	
+	
+	
+	@GetMapping("/UnclaimCaseDE")
+	public String UnclaimCaseDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
+			Model m, HttpSession s) {
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+		List<ChequeReprocessingModel> unclaimlist = checkReprocessingService.fetchChequeUnclaimDEPolicy(policyNo,
+				s, callID);
+
+		m.addAttribute("unclaimlist", unclaimlist);
+		s.setAttribute("currentdate", currentdate);
+
+		return "ChequeUnclaimDE";
+	}
+
 
 	@GetMapping("/TotReversalDE")
 	public String TotReversalDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
@@ -601,6 +642,15 @@ public class ChequeController {
 
 	}
 
+	@PostMapping("/saveUnclaimCase")
+	public String saveUnclaimCase(@RequestParam("policyNo") String policyNo,
+			@ModelAttribute ChequeReprocessingModel chequePrn, Model m, RedirectAttributes attribute) {
+		
+		String updateUnclaimPage = chequeRepo.updateMultiTansaction(chequePrn);
+
+		return "redirect:/Cheque/cheqUnclaimCasesPull";
+	}
+	
 	@PostMapping("/saveDiscrpPull")
 	public String saveDiscrpPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute ChequeReprocessingModel Discrp, Model m,
@@ -615,6 +665,42 @@ public class ChequeController {
 
 		return "redirect:/Cheque/ChequeDiscrp";
 
+	}
+
+	@PostMapping("/savenext")
+	public String savenext(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute ChequeReprocessingModel cheque,
+			Model m, HttpSession s, RedirectAttributes attributes, @RequestParam("submit") String submit) {
+
+		if (discrepancy.getReservedPool() != null && !discrepancy.getReservedPool().equals("")) {
+
+			chequeRepo.updateReserveDe(cheque);
+
+		} else if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().equals("")) {
+
+			chequeRepo.updateOneRupee(cheque);
+
+		} else {
+			chequeRepo.saveDis(cheque);
+		}
+
+		List<Cheque> list = chequeDataEntryCnc.chequeCaseList(s);
+
+		if (list.isEmpty() || list == null) {
+
+			return "redirect:/Cheque/ChequeCases";
+		}
+
+		Cheque Cheque = list.get(0);
+
+		List<ChequeDataEntryModel> policylist = checkReprocessingService.fetchChequePolicy(Cheque.getPolicyno(), s,
+				Cheque.getCallid());
+
+		List<String> displaydata = chequeservice.fetchdiscripancytag();
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+
+		return "ChequeDEPage";
 	}
 
 	@PostMapping("/save")

@@ -85,8 +85,8 @@
 
 					<%-- 							<spring:url value="../freelook/save" var="FreelookSaveUrl" />
  --%>
-					<form action="../Cheque/save" method="post">
-
+<%-- 					<form action="../Cheque/save" method="post"> --%>
+<form>
 						<div>
 							<table id="POITable1" border="1">
 								<tr>
@@ -816,12 +816,15 @@
 
 
 						<div class="chequebtndiv" align="center">
-							<input type="submit" name="submit" value="Save" class="save"
+							<input type="submit" name="submit" formaction="../Cheque/save" formmethod="post" value="Save" class="save"
 								id="sav">
-							<!-- <button>Save and Home</button> -->
-							<input type="submit" name="submit" value="Save and Next"
-								class="savenext" id="sav1">
-							<button type="reset">Reset</button>
+								
+							<input type="submit" name="submit"  formaction="../Cheque/savenext" formmethod="post" value="Save and Next" 
+								class="save" id="savenext">	
+								
+							<!-- <button>save and Home</button> -->
+							
+<!-- 							<button type="reset">Reset</button> -->
 <!-- 							<button type="button"> -->
 <%-- 								<a href="/mainapp/${controller}/show">Back</a> --%>
 <!-- 							</button> -->

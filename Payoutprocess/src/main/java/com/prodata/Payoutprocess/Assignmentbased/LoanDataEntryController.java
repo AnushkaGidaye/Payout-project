@@ -200,8 +200,7 @@ public class LoanDataEntryController {
 	}
 
 	@PostMapping("/savenext")
-
-	public String savenextSuper(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute LoanReprocessingModel loan, Model m, HttpSession s,
+public String savenextSuper(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute LoanReprocessingModel loan, Model m, HttpSession s,
 			RedirectAttributes attributes, @RequestParam("submit") String submit) {
 
 		if (loan.getDiscrepancyRemark() != null) {
