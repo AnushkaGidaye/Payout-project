@@ -1,7 +1,7 @@
 $(document)
 		.ready(
 				function() {
-					
+
 					$("#executebtn").hide();
 
 					if ($("#dropdownfiles").length === '2') {
@@ -11,6 +11,7 @@ $(document)
 
 					$("#mifscCode").attr('maxlength', '11');
 					$("#iFSC").attr('maxlength', '11');
+					$("#vPolicyNo").attr('maxlength', '8');
 
 					$("#sav")
 							.click(
@@ -71,7 +72,22 @@ $(document)
 											return false;
 										}
 
-										else if ($("#nrenroind").val() == ""
+										else if ($("#vPolicyNo").val().length != 8
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please enter valid Policy No it should be 8 digit!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										} else if ($("#nrenroind").val() == ""
 												&& $("#selectchoice").val() == "no") {
 
 											$
@@ -125,6 +141,95 @@ $(document)
 													.confirm({
 														title : 'Error!',
 														content : 'Please Enter mifscCode!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+
+										else if ($("#mifscCode").val().length != 11
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please enter valid IFSC code it should be 11 digit!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+
+										else if (!$("#mifscCode").val()
+												&& $("#mifscCode").val() != '00000000000'
+												&& $("#selectchoice").val() == "no") {
+											$.confirm({
+												title : 'Error!',
+												content : 'Invalid IFSC Code!',
+												buttons : {
+													OK : function() {
+														return true;
+													}
+												}
+											});
+
+											return false;
+										}
+
+										else if ($("#vPolicyNo").val() != $(
+												"#rpolicyno").val()
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Policy number is Not Match !!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+
+										else if ($("#mAccountNumber").val() != $(
+												"#vAccountNumber").val()
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Account No. is Not Match !!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+
+										var ifscCode = $("#mifscCode").val();
+
+										// Check if the fifth character is not
+										// '0'
+										if (ifscCode.charAt(4) !== '0'
+												&& $("#selectchoice").val() == "no") {
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'IFSC Fifth letter should be ZERO !!',
 														buttons : {
 															OK : function() {
 																return true;

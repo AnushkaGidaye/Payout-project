@@ -267,7 +267,7 @@
 											<div class="col-sm-6 col-md-6 p-5 ">
 												<table class="fdetails">
 													<tr>
-														<td>Suspense Amount :</td>
+														<td>LPPS Amount :</td>
 														<td><input type="text" name="clientType"
 															id="lppsAmount" value="${policylist.getPayoutAmount()}"
 															onCopy="return false" onDrag="return false"
@@ -293,26 +293,8 @@
 																id="splitPyament">Split Payment</button></td>
 													</tr>
 
-													</tr>
 
-													<td><table class="table table-bordered border-primary"
-															id="showcharge" style="display: none;">
-															<thead>
-																<tr>
-																	<th style="text-align: center;">Dr.Code</th>
-																	<th style="text-align: center;">Test</th>
-																	<th style="text-align: center;">Charges</th>
-																</tr>
-															</thead>
-															<tbody>
-																<tr>
-																	<td style="text-align: left;">${policylist.getDrcode()}</td>
-																	<td style="text-align: left;">${policylist.getTest()}</td>
-																	<td style="text-align: left;">${policylist.getCharges()}</td>
-																</tr>
-															</tbody>
-														</table></td>
-													</tr>
+
 												</table>
 											</div>
 
@@ -550,9 +532,9 @@
 													<tr>
 														<td>Cust Name :</td>
 														<td><input type="text" name="custName" readonly
-															tabindex=-1 value="${policylist.getCustomerFullName() } " onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false"></td>
+															tabindex=-1 value="${policylist.getCustomerFullName() } "
+															onCopy="return false" onDrag="return false"
+															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Client Id :</td>
@@ -565,10 +547,10 @@
 														<td>M-MICR Code :</td>
 														<td><input type="text" name="mmicrCode"
 															id="mmicrCode" value=" " onblur="getMicrDetails(this)"
-															onkeypress="getMicrDetails(this)" readonly value="${policylist.getMicrcode()}"
-															onCopy="return false" onDrag="return false"
-															autocomplete="off" onDrop="return false"
-															onPaste="return false"></td>
+															onkeypress="getMicrDetails(this)" readonly
+															value="${policylist.getMicrcode()}" onCopy="return false"
+															onDrag="return false" autocomplete="off"
+															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Merge-IFSC code :</td>
@@ -930,7 +912,8 @@
 											<td><input type="text" name="assigneeId" id="assigneeId"
 												onblur="getAssigneeId(this)" onCopy="return false"
 												onDrag="return false" onDrop="return false"
-												onPaste="return false" value=" ${policylist.getAssigneeId()}" readonly></td>
+												onPaste="return false"
+												value=" ${policylist.getAssigneeId()}" readonly></td>
 
 
 
@@ -998,24 +981,24 @@
 											<td>Assignee Name :</td>
 											<td><input type="text" name="assigneename"
 												onCopy="return false" onDrag="return false"
-												onDrop="return false" onPaste="return false" value="${policylist.getAssigneename()}"
-												readonly></td>
+												onDrop="return false" onPaste="return false"
+												value="${policylist.getAssigneename()}" readonly></td>
 										</tr>
 
 
 										<tr>
 											<td>Cust Name :</td>
 											<td><input type="text" name="custName" readonly
-												tabindex=-1 value=" ${policylist.getCustomerFullName() }" onCopy="return false"
-												onDrag="return false" onDrop="return false"
-												onPaste="return false"></td>
+												tabindex=-1 value=" ${policylist.getCustomerFullName() }"
+												onCopy="return false" onDrag="return false"
+												onDrop="return false" onPaste="return false"></td>
 										</tr>
 										<tr>
 											<td>Client Id :</td>
 											<td><input type="text" name="clientId1" readonly
-												tabindex=-1 value=" ${policylist.getClientID()}" onCopy="return false"
-												onDrag="return false" onDrop="return false"
-												onPaste="return false"></td>
+												tabindex=-1 value=" ${policylist.getClientID()}"
+												onCopy="return false" onDrag="return false"
+												onDrop="return false" onPaste="return false"></td>
 										</tr>
 										<tr>
 											<td>M-MICR Code :</td>
