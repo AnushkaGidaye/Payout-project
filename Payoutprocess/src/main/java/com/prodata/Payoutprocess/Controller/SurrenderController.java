@@ -218,7 +218,46 @@ public class SurrenderController {
 			return "redirect:/surrender/SurrenderCases";
 		}
 
-		else if (discrepancy.getDiscrepancyTag() == null && discrepancy.getDiscrepancyTag().isEmpty()) {
+//		else if (discrepancy.getDiscrepancyTag() == null && discrepancy.getDiscrepancyTag().isEmpty()) {
+		
+		else if (discrepancy.getDiscrepancyTag().isEmpty() || discrepancy.getDiscrepancyTag() == null) {
+
+
+			String updateOneRupee = surrenderRepo.updateOneRupee(surrender);
+			return "redirect:/surrender/SurrenderCases";
+		}
+
+		else {
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					discrepancy.getPolicyno());
+			String insertdiscr = surrenderRepo.saveDis(discrepancy);
+
+			return "redirect:/surrender/SurrenderCases";
+
+		}
+
+	}
+	
+	@PostMapping("/saveandnext")
+	public String savenext(@ModelAttribute SurrenderDiscModel discrepancy, @ModelAttribute SurrenderModel surrender,
+			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
+			RedirectAttributes attributes) {
+
+//		if (discrepancy.getDiscrepancyTag() == null ) {
+
+//		if (surrender.getReservedPool() != null || surrender.getReservedPool() !='') {
+
+		if (surrender.getReservedPool() != null && !surrender.getReservedPool().equals("")) {
+
+			String updateReserved = surrenderRepo.updateReserved(surrender);
+			return "redirect:/surrender/SurrenderCases";
+		}
+
+//		else if (discrepancy.getDiscrepancyTag() == null && discrepancy.getDiscrepancyTag().isEmpty()) {
+		
+		else if (discrepancy.getDiscrepancyTag().isEmpty() || discrepancy.getDiscrepancyTag() == null) {
+
 
 			String updateOneRupee = surrenderRepo.updateOneRupee(surrender);
 			return "redirect:/surrender/SurrenderCases";
@@ -351,27 +390,7 @@ public class SurrenderController {
 
 	}
 
-	@PostMapping("/saveandnext")
-	public String savenext(@ModelAttribute SurrenderDiscModel discrepancy, @ModelAttribute SurrenderModel surrender,
-			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
-			RedirectAttributes attributes) {
-		List<SurrenderModel> list = surrenderService.surrenderCaseList(s);
-
-		if (discrepancy.getDiscrepancyTag() == null) {
-
-			String updateOneRupee = surrenderRepo.updateOneRupee(surrender);
-
-			return "redirect:/surrender/SurrenderCases";
-		}
-
-		else {
-			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' where [policyno] = ? ",
-					discrepancy.getPolicyno());
-			String insertdiscr = surrenderRepo.saveDis(discrepancy);
-			return "redirect:/surrender/SurrenderCases";
-		}
-	}
+	
 
 	@GetMapping("/OneRupeeCases") // count
 	public String OneRupee(Model m, HttpSession s, UserModel user) {
