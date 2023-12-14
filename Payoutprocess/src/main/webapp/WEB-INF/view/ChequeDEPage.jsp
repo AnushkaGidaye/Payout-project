@@ -819,7 +819,7 @@
 							<input type="submit" name="submit" formaction="../Cheque/save" formmethod="post" value="Save" class="save"
 								id="sav">
 								
-							<input type="submit" name="submit"  formaction="../Cheque/savenext" formmethod="post" value="Save and Next" 
+							<input type="submit" name="submit"  formaction="../Cheque/savenext" formmethod="post" value="save" 
 								class="save" id="savenext">	
 								
 							<!-- <button>save and Home</button> -->

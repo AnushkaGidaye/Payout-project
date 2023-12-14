@@ -187,8 +187,8 @@ public class SurrenderReUploadController {
 			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
 		}
 
-		List<String> uploadList = surrenderRepo.fetchFileName();
-		model.addAttribute("uploadList", uploadList);
+		List<String> uploadList2 = surrenderRepo.fetchFileNameRE();
+		model.addAttribute("uploadList2", uploadList2);
 
 		int decount, disccount, re1count;
 		decount = surrenderRepo.getDeCount();

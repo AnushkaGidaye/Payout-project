@@ -122,7 +122,7 @@
 
 											<div class="card-body p-4 p-lg-5 text-black">
 
-												<form action="/Payoutprocess/UploadsurrenderFile/uploadFile"
+												<form action="/Payoutprocess/UploadsurrenderFile/uploadFile1"
 													name="excel" enctype="multipart/form-data" method="get">
 
 													<div class="d-flex align-items-center mb-3 pb-1">
@@ -141,8 +141,8 @@
 															class="selectpicker show-menu-arrow form-control form-control-md ">
 
 															<option>--------select--------</option>
-															<c:forEach var="uploadList" items="${uploadList}">
-																<option value="${uploadList}">${uploadList}</option>
+															<c:forEach var="uploadList1" items="${uploadList1}">
+																<option value="${uploadList1}">${uploadList1}</option>
 															</c:forEach>
 														</select> <input type="submit" id="reUpload" class="upload"
 															formaction="../surrender/reUpload" value="Get Files"
@@ -295,8 +295,8 @@
 															class="selectpicker show-menu-arrow form-control-sm">
 
 															<option>--------select--------</option>
-															<c:forEach var="uploadList" items="${uploadList}">
-																<option value="${uploadList}">${uploadList}</option>
+															<c:forEach var="uploadList2" items="${uploadList2}">
+																<option value="${uploadList2}">${uploadList2}</option>
 															</c:forEach>
 														</select> <input type="submit" id="reUpload" class="upload"
 															formaction="../surrender/reUpload2" value="Get Files"

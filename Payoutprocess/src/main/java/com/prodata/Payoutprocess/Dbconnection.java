@@ -30,6 +30,8 @@ public class Dbconnection {
 
 		ds.setUsername("sa");
 	 ds.setPassword("pd@1234A");
+//		 ds.setPassword("root");
+
 
 		return ds;
 	}

@@ -39,7 +39,7 @@ public class SurrenderUploadController {
 		return "Surrender";
 	}
 
-	@PostMapping("/uploadFile")
+	@PostMapping("/uploadFile1")
 	public String freelookrefundupload(@RequestParam("file") MultipartFile file,
 			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
 			throws IOException, IndexOutOfBoundsException {
@@ -206,10 +206,12 @@ public class SurrenderUploadController {
 
 		}
 
-		List<String> uploadList = surrenderRepo.fetchFileName();
-		model.addAttribute("uploadList", uploadList);
 
 		int decount, disccount, re1count;
+		
+		List<String> uploadList1 = surrenderRepo.fetchFileName();
+		model.addAttribute("uploadList1", uploadList1);
+		
 		decount = surrenderRepo.getDeCount();
 		disccount = surrenderRepo.getDiscCount();
 		re1count = surrenderRepo.getRe1Count();
