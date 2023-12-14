@@ -19,9 +19,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Controller.ChequeAssignToMeUploadController;
 import com.prodata.Payoutprocess.Controller.ChequeStopPaymentResponceController;
-import com.prodata.Payoutprocess.Service.ChequeService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.Service.impl.ChequeServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChqueUploadRepo;
 
 @Controller
@@ -246,4 +246,32 @@ public class ChequeUploadController {
 		}
 		return "ChequePage";
 	}
+	
+	@PostMapping("/uplChequeDisbursal")
+	public String uplChequeDisbursal(Model m,@RequestParam("cheqdis") String cheqdis,HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+		
+		if(cheqdis.contains("cheqdis")) {
+			
+			int i;
+			i= chequeServiceImpl.upldischeq();
+			
+			jdbctemplate.update(
+					"update [payout].[dbo].[ChequeDisbursal] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbctemplate.update("update [payout].[dbo].[ChequeDisbursal] set upl_name = '" + userName + "'");
+			
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Cheque Disbural Spool File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Cheque Disbursal Spool File uploaded Unsucessfully");
+			}
+			
+		}
+			return "ChequePage";
+		
+			
+	}
+	
 }

@@ -293,54 +293,41 @@ public class ChequeServiceImpl implements ChequeService {
 	}
 
 	
-	public String UploadDisbursalSpool() {
-		Date date = Calendar.getInstance().getTime();
-		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
-		String today = formatter.format(date);
+	
+	public int upldischeq() {
 
-//		File directory = new File("//192.168.6.211/Upload/Exception automation file/input"); // path thevycha
-
-		File directory = new File("C:\\ChequeAutomation\\"); 
-
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
+
 		File file = null;
-
-		String str = "";
 		for (String string : n) {
-			if (string.contains("DisbursalSpoolCases") && string.contains(today)) { // file name thevycha jo file
-																					// manager
-
-			//	jdbcTemplate.update("truncate table [payout].[dbo].[disbursalspoolcases]");
+			if (string.contains("Cheque Disbursal Spool")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
+						boolean f = cheqReprocessingRepo.uploadDisbursalSpool(string);
 
-						cheqReprocessingRepo.uploadDisbursalSpool(string);
-						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
-								"select count(*) from [payout].[dbo].[disbursalspoolcases]", Integer.class);
-						if (count > 0) {
-							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
-							file.renameTo(fileRename);
-							str = "sucess_disbursalspool";
+						if (f == true) {
+
+							flag = 1;
+
 						}
-
-					} catch (Exception e) {
-						e.printStackTrace();
 
 					}
 
-				}
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
 
-			} else if (string.contains("DisbursalSpoolCases") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
-				str = "wrong";
+					}
+				}
 			}
 		}
-		// ha controller la return hoto
-		return str;
+		return flag;
 	}
 
-	
 	
 
 	
