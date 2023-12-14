@@ -506,6 +506,13 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update tbl_surrender set Current_Status='Allocation pending', Mapp_Flag='Pending' where CordysStatus in ('ASSIGN TO ENTRY1','ASSIGN TO ENTRY2','ASSIGN TO MANAGER') and Mapp_Flag='Cordys_PRN_Y'");
 
 		jdbctemplate.update(
+				"with cte as( select * from tbl_TotElectronic  t1 where t1.PRN = (select max(PRN) from tbl_TotElectronic t2 \r\n"
+						+ "				where t2.ContractNo = t1.ContractNo) )update cte set flag='Y'");
+
+		jdbctemplate.update(
+				"update a set a.PRN_NUMBER=b.PRN from tbl_surrender a, tbl_TotElectronic b where a.policyno=b.ContractNo and b.flag='Y'");
+
+		jdbctemplate.update(
 				"update a set a.Disbursal_date=b.DisbursalDate, a.paymentDate=b.AuthDate, a.paymentreason=b.PaymentReason , a.Final_decision=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.PRN_NUMBER=b.PRN");
 
 		jdbctemplate.update(
@@ -727,14 +734,12 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 			surrender.setLocation1(rs.getString("location1"));
 			surrender.setHoldReason(rs.getString("holdReason"));
 			surrender.setCallsource(rs.getString("callsource"));
-//			surrender.setSumAssured(sumAssured);(rs.getString("sumAssured"));
 
 			surrender.setStampDuty(rs.getString("stampDuty"));
 			surrender.setPayoutAmount(rs.getString("PAYOUTAMOUNT"));
 			surrender.setTest(rs.getString("test"));
 			surrender.setCharges(rs.getString("charges"));
-//			surrender.setDrcode(rs.getString("drcode"));
-			surrender.setMasterBankAccount(rs.getString("masterBankAccount"));
+			surrender.setMasterBankAccount(rs.getString("BANK_ACCOUNT_NO"));
 			surrender.setMasterIFSC(rs.getString("masterIFSC"));
 			surrender.setMasterNmCode(rs.getString("masterNmCode"));
 			surrender.setHoldflag(rs.getString("holdflag"));

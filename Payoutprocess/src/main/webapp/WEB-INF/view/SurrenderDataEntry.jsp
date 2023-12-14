@@ -147,7 +147,7 @@
 														<tr>
 															<!-- clientId in cheque reprocessing UI===custid in CNC file -->
 															<td>Client Id :</td>
-															<td><input type="text" name="callid" readonly
+															<td><input type="text" name="clientID" readonly
 																tabindex=-1 value="${policylist.getCustid()}"
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>

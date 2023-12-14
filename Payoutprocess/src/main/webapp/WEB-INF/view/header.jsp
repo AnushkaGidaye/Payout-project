@@ -641,7 +641,7 @@
 																<option>CNC</option>
 																<option>CNC I Bank</option>
 <!-- 																<option>Vendor Bifurcation</option> -->
-																<option>LPPS File</option>
+<!-- 																<option>LPPS File</option> -->
 <!-- 																<option>Assign By me</option> -->
 																<option>Hold File</option>
 <!-- 																<option>Assign to Finops</option> -->
