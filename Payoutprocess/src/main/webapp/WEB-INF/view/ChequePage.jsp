@@ -29,8 +29,11 @@
 <link rel="stylesheet" href="${ fontawesome }">
 
 
-<spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
-<script src="${ companyinitiatedjs }"></script>
+<%-- <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" /> --%>
+<%-- <script src="${ companyinitiatedjs }"></script> --%>
+
+<spring:url value="../js/RepatDE.js" var="repatDEjs" />
+<script src="${ repatDEjs }"></script>
 
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <!-- <link href="../css/style.css" rel='stylesheet' type='text/css' /> -->
@@ -142,17 +145,17 @@
 													<option value="${uploadList}">${uploadList}</option>
 												</c:forEach>
 											</select> <input type="submit" id="reUpload" class="upload"
-												formaction="../Cheque/chequePage" value="Get Files" style="">
+												formaction="../Cheque/chequePage" value="Get Files"  style="">
 
 										</div>
 
 										<div class="form-outline ">
 
-											<input type="file" name="file"
+											<input type="file" name="file"  id="choose"
 												class="file form-control form-control-md " /> <input
 												type="submit" class="mybutton2"
 												style="margin-left: 100px; margin-top: 45px;"
-												formmethod="post" formmethod="post" value="Upload Report">
+												formmethod="post"  id="upload" formmethod="post" value="Upload Report">
 										</div>
 
 
@@ -162,6 +165,11 @@
 
 
 									</form>
+									
+		                                            	<form action="../Cheque/uplChequeDisbursal" method="post">
+															<button id="cheqdisbtn" name="cheqdis" class="upload"
+																value="cheqdis">Upload File</button>
+														</form>
 
 								</div>
 

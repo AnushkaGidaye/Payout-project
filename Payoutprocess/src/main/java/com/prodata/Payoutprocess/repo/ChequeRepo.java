@@ -81,11 +81,12 @@ public interface ChequeRepo {
 
 	String updateMultiTansaction(ChequeReprocessingModel chequemulti);
 
+	String updateUnclaim(ChequeReprocessingModel chequeUnclaim);
+
 	String updateRepatOneRuee(ChequeReprocessingModel chequede);
 	
 	String updateAssigneeResolveOneRuee(ChequeReprocessingModel chequede);
 
-	String updateUnclaimCase(ChequeReprocessingModel chequede);
 
 	
 	String saveDis(ChequeReprocessingModel cheque);

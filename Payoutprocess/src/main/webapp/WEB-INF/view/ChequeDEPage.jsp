@@ -119,7 +119,7 @@
 														<tr>
 															<!-- clientId in cheque reprocessing UI===custid in CNC file -->
 															<td>Call Id :</td>
-															<td><input type="text" name="callId" readonly
+															<td><input type="text" name="callId" readonly  size="35"
 																tabindex=-1 value="${policylist.getCallid() }"
 										onDrop="return false" onPaste="return false"></td>
 														</tr>
@@ -127,7 +127,7 @@
 
 														<tr>
 															<td>Policy No :</td>
-															<td><input type="text" name="policyNo"
+															<td><input type="text" name="policyNo"  size="35"
 																id="rpolicyno" onDrag="return false"
 																onDrop="return false" readonly tabindex=-1
 																value="${policylist.getPolicyno()}"></td>
@@ -135,7 +135,7 @@
 
 														<tr>
 															<td>Cross Ref. Policy :</td>
-															<td><input type="text" name="crossRefPolicy"
+															<td><input type="text" name="crossRefPolicy"  size="35"
 																readonly tabindex=-1 value="" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
@@ -143,14 +143,14 @@
 														<tr>
 															<!-- clientId in cheque reprocessing UI===custid in CNC file -->
 															<td>Client Id :</td>
-															<td><input type="text" name="callid" readonly
+															<td><input type="text" name="callid" readonly  size="35"
 																tabindex=-1 value="${policylist.getCustid()}"
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
 														<tr>
-															<td>Cross Application No. :</td>
-															<td><input type="text" name="capplicationNo"
+															<td>Cross Application No. :</td>  
+															<td><input type="text" name="capplicationNo"  size="35"
 																value="${policylist.getApplicationno() }" readonly
 																tabindex=-1 onDrag="return false" onDrop="return false"
 																onPaste="return false"></td>
@@ -158,7 +158,7 @@
 
 														<tr>
 															<td>Call Received Date. :</td>
-															<td><input type="text" name="recvddatedateformat"
+															<td><input type="text" name="recvddatedateformat"  size="35"
 																value="${policylist.getRecvddatedateformat() }" readonly
 																tabindex=-1 onDrag="return false" onDrop="return false"
 																onPaste="return false"></td>
@@ -170,18 +170,20 @@
 												<div class="col-sm-6 col-md-6 p-5 ">
 													<table class="cncd">
 
-														<tr>
-															<td>Customer Name :</td>
-															<td><input type="text" 
-																name="CustomerName" readonly tabindex=-1
-																value="${policylist.getCustomerFullName() }"
-																onCopy="return false" onPaste="return false"></td>
-														</tr>
+
+													
 
 
+													<tr>
+														<td>Customer Name  :</td>
+														<td><input type="text"  size="35"
+															name="custFullName"  tabindex=-1 value="${policylist.getCustomerFullName() }"
+															onCopy="return false" onDrag="return false" 
+															onDrop="return false" onPaste="return false"></td>
+													</tr>
 														<tr>
 															<td>Subtype :</td>
-															<td><input type="text" name="holdsubtype"
+															<td><input type="text" name="holdsubtype"  size="35"
 																value="${policylist.getSubtype()}" readonly
 																tabindex=-1 onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
@@ -190,7 +192,7 @@
 
 														<tr>
 															<td>Call Source :</td>
-															<td><input type="text" name="callsource"
+															<td><input type="text" name="callsource"  size="35"
 																value="${policylist.getCallsource()}" readonly
 																tabindex=-1 onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
@@ -198,7 +200,7 @@
 											
 														<tr>
 															<td>Hold Flag :</td>
-															<td><input type="text" name="holdflag" readonly
+															<td><input type="text" name="holdflag" readonly  size="35"
 																tabindex=-1 value=" ${policylist.getHoldflag()}"
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
@@ -232,7 +234,7 @@
  
 														<tr>
 															<td>TAT :</td>
-															<td><input type="text" name="tat" readonly
+															<td><input type="text" name="tat" readonly size="35"
 																tabindex=-1 value="" onCopy="return false"
 																onDrag="return false" onDrop="return false"
 																onPaste="return false"></td>
@@ -264,7 +266,7 @@
 												<table class="fdetails">
 													<tr>
 														<td>Suspense Amount :</td>
-														<td><input type="text" name="clientType" value="${policylist.getContractSuspence_amount()}"
+														<td><input type="text" name="clientType"  size="35" value="${policylist.getContractSuspence_amount()}"
 															onCopy="return false" onDrag="return false" style="text-align: right;"
 															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
@@ -272,20 +274,20 @@
 													<tr>
 														<td>Sum Assured :</td>
 														<td><input type="text" name="SumAssured" id="SumAssured" style="text-align: right;" value="${policylist.getSumAssured()}"
-															onCopy="return false" onDrag="return false"
+															onCopy="return false" onDrag="return false" size="35"
 															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
   													<tr>
 														<td>StampDuty :</td>
 														<td><input type="text" name="StampDuty" style="text-align: right;" value="${policylist.getStampDuty()}"
-															id="StampDuty" onDrag="return false"
+															id="StampDuty" onDrag="return false" size="35"
 															onDrop="return false" autocomplete="off" readonly></td>
 													</tr>
 													<tr>
 														<td>Medical charges :</td>
 														<td>
   														 <input type="text" name="Medicalcharges" style="text-align: right;"
-															id="MedicalCharges" onDrag="return false"
+															id="MedicalCharges" onDrag="return false" size="35"
 															onDrop="return false" autocomplete="off">
  															<button type="button" class="btn btn-outline-secondary" onclick="myFunctioncharge()" >Charges</button>
 														</td>
@@ -355,12 +357,12 @@
 													<tr>
 														<td>Client Type :</td>
 														<td><input type="text" name="clientType" value=" "
-															onCopy="return false" onDrag="return false"
+															onCopy="return false" onDrag="return false" size="35"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>V Policy No. :</td>
- 														<td><input type="text" name="vPolicyNo"
+ 														<td><input type="text" name="vPolicyNo" size="35"
 															id="vPolicyNo" style="text-align: left;" onPaste="return false" onDrag="return false"
 															onDrop="return false" autocomplete="off" /></td>
 													</tr>
@@ -398,9 +400,9 @@
 													<input type="hidden" value="${policylist.getMasterBankAccount()}" >
 													
 														<td>M-account No. :<span class="starmark"></span></td>
-														<td><input type="text" id="mAccountNumber"
-														value=""
- 															name="accountNo" onCopy="return false"
+														<td><input type="text" id="mAccountNumber" size="35"
+														value=""  onblur="getmaccountnopass(this)"
+															onfocus="getmaccountnotest(this)"	name="accountNo" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false" autocomplete="off">
 															
@@ -410,7 +412,7 @@
 													
 													
 														<td>V-Account No. :<span class="starmark"></span></td>
-														<td><input type="text" id="vAccountNumber"
+														<td><input type="text" id="vAccountNumber" size="35"
 															name="Vaccount"
 															onkeypress="return IsAlphaNumeric(event)" value=""
 															 oninput="validatePassword()" onCopy="return false" onDrag="return false"
@@ -431,7 +433,7 @@
 													
 													
 														<td>M-IFSC code :</td>
-														<td><input type="text" name="ifscCode" value=""
+														<td><input type="text" name="ifscCode" value="" size="35"
 															id="mifscCode"  onkeypress="fn1()" onDrag="return false"
 															onDrop="return false" autocomplete="off">
 <!-- 															<input type="hidden" id="mifsc"  value="" > -->
@@ -442,14 +444,14 @@
 													<tr>
 														<td>Dispatched By :</td>
 														<td><input type="text" name="dispatchedBy" readonly
-															tabindex=-1 value=" " onCopy="return false"
+															tabindex=-1 value=" " onCopy="return false" size="35"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Instructions :</td>
 														<td colspan=2><input type="text" name="instructions"
-															id="instructions" onCopy="return false"
+															id="instructions" onCopy="return false" size="35"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
@@ -460,7 +462,7 @@
 													<tr>
 														<td>Assignee Id :</td>
 														<td><input type="text" name="assigneeId"
-															id="assigneeId" 
+															id="assigneeId"  size="35"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false" value="${policylist.getAssigneeId() }"
 															readonly>
@@ -528,7 +530,7 @@
 													<tr>
 														<td>Assignee Name :</td>
 														<td><input type="text" name="assigneeName" id="assigneeName"
-															onCopy="return false" onDrag="return false"
+															onCopy="return false" onDrag="return false" size="35"
 															onDrop="return false" onPaste="return false" value="${policylist.getAssigneeName() }"
 															readonly></td>
 													</tr>
@@ -536,21 +538,24 @@
 
 													<tr>
 														<td>Cust Name :</td>
-														<td><input type="text" 
+														<td><input type="text"  size="35"
 															name="custFullName"  tabindex=-1 value="${policylist.getCustomerFullName() }"
 															onCopy="return false" onDrag="return false" 
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
+
+												
+
 													<tr>
 														<td>Client Id :</td>
-														<td><input type="text" name="clientId1" id="clientId1" readonly
+														<td><input type="text" name="clientId1" id="clientId1" readonly size="35"
 															tabindex=-1 value="${policylist.getCustid()}" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>M-MICR Code :</td>
-														<td><input type="text" name="mmicrCode"
+														<td><input type="text" name="mmicrCode" size="35"
 															id="mmicrCode" value=" " onblur="getMicrDetails(this)"
 															onkeypress="getMicrDetails(this)" readonly value=""
 															onCopy="return false" onDrag="return false"
@@ -559,7 +564,7 @@
 													</tr>
 													<tr>
 														<td>Merge-IFSC code :</td>
-														<td><input type="text" name="mergeIfsc"
+														<td><input type="text" name="mergeIfsc" size="35"
 															id="mergeifsc" value="${policylist.getMergeIfsc()}" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false" autocomplete="off" readonly></td>
@@ -567,20 +572,20 @@
 													<tr>
 														<td>Bank Name :</td>
 														<td><input type="text" name="bankName" id="bankName"
-														    tabindex=-1 value="" onCopy="return false"
+														    tabindex=-1 value="" onCopy="return false" size="35"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>M-NM Code :</td>
-														<td><input type="text" name="nMCode" id="mnmCode"
+														<td><input type="text" name="nMCode" id="mnmCode" size="35"
 															value=" "  tabindex=-1 value="${policylist.getNewNM()}"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Branch Name :</td>
-														<td><input type="text" name="branchname"
+														<td><input type="text" name="branchname" size="35"
 															id="branchname"  tabindex=-1 value="${policylist.getLocation1()}"
 															value="" onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
@@ -723,7 +728,7 @@
                                                 </tr>
                                                  <tr>
 														<td>Reserved Pool :</td>
-														<td><input type="text" id="reservedPool"
+														<td><input type="text" id="reservedPool" size="35"
 															name="reservedPool" value="" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
@@ -773,13 +778,13 @@
 														<td>Remarks By :</td>
 														<td class="oremark"><input type="text" readonly
 															tabindex=-1 value="${user.getEmpid() }" name="remarksBy"
-															onCopy="return false" onDrag="return false"
+															onCopy="return false" onDrag="return false" size="35"
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Remarks :</td>
 														<!-- <td class="oremark"><textarea cols="40" rows="3" name="remarks"></textarea></td> -->
-														<td class="oremark"><input type="text" readonly
+														<td class="oremark"><input type="text" readonly size="35"
 															tabindex=-1 name="remarks" id="remarks" value="Process"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"></td>
@@ -794,14 +799,14 @@
 												<table class="cncd">
 													<tr>
 														<td>Remark Date :</td>
-														<td class="oremark"><input type="text" readonly
+														<td class="oremark"><input type="text" readonly size="35"
 															name="remarkDate" id="remarkDate" onCopy="return false" value="${currentdate}"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Reference :</td>
-														<td class="oremark"><input type="text"
+														<td class="oremark"><input type="text" size="35"
 															name="reference" autocomplete="off" onCopy="return false"
 															onDrag="return false" onDrop="return false"></td>
 													</tr>

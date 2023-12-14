@@ -636,6 +636,7 @@ public class ChequeController {
 	@PostMapping("/saveMultiTransPull")
 	public String saveMultiTransPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute ChequeReprocessingModel chequePrn, Model m, RedirectAttributes attribute) {
+		
 		String updateMultiTransPage = chequeRepo.updateMultiTansaction(chequePrn);
 
 		return "redirect:/Cheque/cheqMultiTransPull";
@@ -644,9 +645,9 @@ public class ChequeController {
 
 	@PostMapping("/saveUnclaimCase")
 	public String saveUnclaimCase(@RequestParam("policyNo") String policyNo,
-			@ModelAttribute ChequeReprocessingModel chequePrn, Model m, RedirectAttributes attribute) {
+			@ModelAttribute ChequeReprocessingModel chequeUnclaim, Model m, RedirectAttributes attribute) {
 		
-		String updateUnclaimPage = chequeRepo.updateMultiTansaction(chequePrn);
+		String updateUnclaimPage = chequeRepo.updateUnclaim(chequeUnclaim);
 
 		return "redirect:/Cheque/cheqUnclaimCasesPull";
 	}
