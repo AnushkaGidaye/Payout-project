@@ -323,7 +323,9 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 //		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where SPAARCREMARKS is not null and SPAARCREMARKS !='' and Mapp_Flag='DiscrepancyY'";
 
-		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where Mapp_Flag='DiscrepancyY'";
+//		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where Mapp_Flag='DiscrepancyY' and Mapp_Flag='Reverse_Y'";
+
+		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -345,6 +347,27 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public List<SurrenderModel> bulkAssCreationfile(String startdate, String enddate) {
 
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = 'Belong to CAMS' where SPAARCREMARKS is null OR SPAARCREMARKS ='' and Current_Status='Belong to CAMS'");
+
+		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' \r\n"
+				+ "WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CustomerService' \r\n"
+				+ "WHEN callsource IN ('Branch') THEN 'Branch' \r\n"
+				+ "WHEN callsource = 'SRU' THEN 'CustomerService' \r\n"
+				+ "WHEN callsource = 'CLAIMS' THEN 'Claims' \r\n"
+				+ "WHEN callsource = 'Central Misselling' THEN 'CustomerService' END AS AssigneeGroup, \r\n"
+				+ "CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, \r\n"
+				+ "CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email'\r\n"
+				+ "WHEN callsource IN ('Branch') THEN location1 ELSE callsource END AS Assignee,\r\n"
+				+ "SPAARCREMARKS , CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision\r\n"
+				+ "FROM tbl_surrender WHERE  Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') ";
+
 //		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' \r\n"
 //				+ "WHEN callsource IN ('CSU-Corres', 'IT','Branch') THEN 'CustomerService' \r\n"
 //				+ "WHEN callsource = 'SRU' THEN 'CustomerService' \r\n"
@@ -353,39 +376,19 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //				+ "CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, \r\n"
 //				+ "CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee, \r\n"
 //				+ "SPAARCREMARKS, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision,\r\n"
-//				+ "policyno FROM tbl_surrender WHERE Mapp_Flag='Pament_Done' AND Remark='Payment Process Done' \r\n"
-//				+ "and callsource in ('SPC', 'SRU','IGMS','IT','Branch','CSU-Corres') and SPAARCREMARKS is not null and SPAARCREMARKS !=''";
-
-		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' \r\n"
-				+ "WHEN callsource IN ('CSU-Corres', 'IT','Branch') THEN 'CustomerService' \r\n"
-				+ "WHEN callsource = 'SRU' THEN 'CustomerService' \r\n"
-				+ "WHEN callsource = 'CLAIMS' THEN 'Claims' \r\n"
-				+ "WHEN callsource = 'Central Misselling' THEN 'CustomerService' END AS AssigneeGroup, \r\n"
-				+ "CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, \r\n"
-				+ "CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee, \r\n"
-				+ "SPAARCREMARKS, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision,\r\n"
-				+ "policyno FROM tbl_surrender WHERE  Mapp_Flag='DiscrepancyY'";
-
-//		jdbctemplate.update(
-//				"update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch' where assignmetRemark is not null and callsource='Branch'");
-//
-//		jdbctemplate.update(
-//				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU' where assignmetRemark is not null and callsource in ('IT', 'CSU-Corres','CSU')");
-//
-//		jdbctemplate.update(
-//				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where assignmetRemark is not null and callsource in ('SPC')");
+//				+ "policyno FROM tbl_surrender WHERE  Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')";
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch' where Mapp_Flag='DiscrepancyY' and callsource='Branch'");
+				"update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch', Mapp_Flag='Assignement_done' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource='Branch'");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU' where Mapp_Flag='DiscrepancyY' and callsource in ('IT', 'CSU-Corres','CSU')");
+				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU', Mapp_Flag='Assignement_done' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('IT', 'CSU-Corres','CSU')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where Mapp_Flag='DiscrepancyY' and callsource in ('SPC')");
+				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC', Mapp_Flag='Assignement_done' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('SPC')");
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET Assignement_date = CONVERT(varchar, GETDATE(), 127) WHERE Assignement_date IS NULL and Mapp_Flag='DiscrepancyY'");
+				"UPDATE tbl_surrender SET Assignement_date = CONVERT(varchar, GETDATE(), 127) WHERE Assignement_date IS NULL and Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')");
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -488,16 +491,16 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 						+ " from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b where a.callid=b.CALL_ID");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS' where Vendor ='CAMS'");
+				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='DiscrepancyY' where Vendor ='CAMS'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone' where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus like '%Done%' and (PRN_NUMBER is not null or PRN_NUMBER !='')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus like '%FAILED%'");
+				"update tbl_surrender set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus like '%FAILED%' and SPAARCREMARKS is null and SPAARCREMARKS =''");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus ='Case on Hold, Cannot generate PRN'");
+				"update tbl_surrender set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus ='Case on Hold, Cannot generate PRN' and SPAARCREMARKS is null and SPAARCREMARKS =''");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' where Mapp_Flag='Cordys_PRN_Y'  and CordysStatus ='CLIENT MANDATE CREATION DONE'");
@@ -519,13 +522,22 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Disbursal_date not in ('PENDING','Hold','PRN REVERSED')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Reverse pool' , Mapp_Flag='Reverse_Y' where Disbursal_date='PRN REVERSED'");
+				"update tbl_surrender set Current_Status='Reverse' , Mapp_Flag='Reverse_Y' where Disbursal_date='PRN REVERSED'");
 
 		jdbctemplate.update(
 				"update a set a.Reversal_reason=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date='PRN REVERSED'");
 
 		jdbctemplate.update(
-				"update a set a.Disbursal_date=b.Dispatch_Date, a.Final_decision = b.Final_Decision from tbl_surrender a, Cheque_TOT b  where a.PRN_NUMBER=b.PRN");
+				"Update [dbo].tbl_totcheque  set AuthDate = FORMAT(CONVERT(date,AuthDate, 105), 'dd-MMM-yyyy') from [dbo].tbl_totcheque");
+
+		jdbctemplate.update(
+				"Update [dbo].tbl_surrender  set paymentDate = FORMAT(CONVERT(date,paymentDate, 105), 'dd-MMM-yyyy') from [dbo].tbl_surrender");
+
+		jdbctemplate.update(
+				"UPDATE a SET a.PRN_NUMBER = b.PRNNo, a.paymentDate = b.AuthDate FROM [dbo].tbl_surrender a JOIN [dbo].tbl_totcheque b ON a.policyno = b.contractNo and	(convert(date, REPLACE(a.paymentDate,'-',''),106) <= convert(date, REPLACE(b.AuthDate,'-',''),106) OR a.paymentDate is NULL)");
+
+		jdbctemplate.update(
+				"update a set a.Disbursal_date=b.DispatchDate, a.Final_decision = b.FinalDecision from tbl_surrender a, tbl_totcheque b  where a.PRN_NUMBER=b.PRNNo");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Disbursal_date not in ('PENDING','Hold','PRN REVERSED', 'Reversed')");
@@ -537,13 +549,19 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update a set a.Reversal_reason=b.Final_Decision from tbl_surrender a, Cheque_TOT b where a.Disbursal_date='Reversed'");
 
 		jdbctemplate.update(
-				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
+				"Update [dbo].tbl_totcheque  set AuthDate = FORMAT(CONVERT(date,AuthDate, 105), 'dd-MM-yyyy') from [dbo].tbl_totcheque");
+
+		jdbctemplate.update(
+				"Update [dbo].tbl_surrender  set paymentDate = FORMAT(CONVERT(date,paymentDate, 105), 'dd-MM-yyyy') from [dbo].tbl_surrender");
+
+		jdbctemplate.update(
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");
 
 //		jdbctemplate.update(
 //				"update tbl_surrender set Remark='Policy on Hold' , Current_Status='Policy on Hold' where holdReason != null");
 
 		jdbctemplate.update(
-				"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  a.holdflag= null, Current_Status='Hold Resolved', Remark='Hold Resolved' from tbl_surrender a , holdfile b where a.policyno != b.[contract no] and a.holdReason != null");
+				"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  a.holdflag= null, Current_Status='Hold_Release', Remark='Hold_Release', Mapp_Flag='Hold_Release' from tbl_surrender a , holdfile b where a.policyno != b.[contract no] and a.holdReason != null");
 
 //		jdbctemplate.update(
 //				"update tbl_surrender set Remark='Policy on Hold' , Current_Status='Policy on Hold' where holdReason != null");
@@ -859,7 +877,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public int surrenderTOTReversalCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='TOTreverse'", Integer.class);
+				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='Reverse_Y'", Integer.class);
 		return count;
 	}
 
@@ -895,7 +913,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		// dataentry
 		List<SurrenderModel> l = jdbctemplate.query(
 
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_surrender] where  Mapp_Flag='TOTreverse' ORDER BY srno ASC",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_surrender] where  Mapp_Flag='Reverse_Y' ORDER BY srno ASC",
 				new surrenderCaseRowMapper());
 		return l;
 	}
@@ -999,6 +1017,12 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //		jdbctemplate.update("");
 //		jdbctemplate.update("");
 //		jdbctemplate.update("");
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status, PRN_NUMBER,paymentDate,paymentreason, assignmetRemark , assignMentDate, emailOutDate, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, holdcallid, channel,clientChanges, nameCofirmation from tbl_surrender;";
 
@@ -1114,7 +1138,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				+ "";
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET call_CloseDate = CONVERT(varchar, GETDATE(), 127) WHERE call_CloseDate IS NULL   AND Mapp_Flag = 'Processed'   AND Current_Status = 'Payment Disbursed'   AND PRN_NUMBER != ''");
+				"UPDATE tbl_surrender SET call_CloseDate = CONVERT(varchar, GETDATE(), 127), Mapp_Flag='Call Closed' WHERE call_CloseDate IS NULL   AND Mapp_Flag = 'Processed'   AND Current_Status = 'Payment Disbursed'   AND PRN_NUMBER != ''");
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
