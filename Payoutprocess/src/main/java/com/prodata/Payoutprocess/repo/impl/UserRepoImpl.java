@@ -6,12 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.poi.util.StringUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-import org.springframework.util.StringUtils;
 
 import com.prodata.Payoutprocess.model.PasswordEncryption;
 import com.prodata.Payoutprocess.model.UserModel;
@@ -111,10 +111,16 @@ public class UserRepoImpl implements UserRepo {
  
 
 	@Override
-	public String passdate(UserModel user) {
-		String passDate = jdbcTemplate.queryForObject(
+	public String passdate(String empid) {
+		String passDate = null;
+		try {
+			passDate = jdbcTemplate.queryForObject(
 				"select passwordDate from [UserManagement].[dbo].[ManageUser] where employeeId=? ", String.class,
-				user.getEmpid());
+				empid);
+		} catch (EmptyResultDataAccessException e) {
+			return null;
+		}
+		
 		return passDate;
 	}
 

@@ -18,12 +18,15 @@ public interface UserRepo {
 	void updateAttempts(String empid, int updatedAttempts);
 
 
-	String passdate(UserModel user);
-
-
+	String passdate(String empid);
+ 
 	List<String> getPreviousPasswords(String empid);
 
 
 	String updatepassword(String password, String empid);
 
+
+ 
+
+ 
 }
