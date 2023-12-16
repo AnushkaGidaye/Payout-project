@@ -87,9 +87,18 @@ public class UserController {
 
 	@PostMapping("/login")
 	public String login(@ModelAttribute("user") UserModel user,@RequestParam("empid") String empid,@RequestParam("password") String password, Model m, HttpSession s) {
-
-		String passDate = userrepo.passdate(user);
+		
+	 
+		 
+		String passDate = userrepo.passdate(empid);
+		 
+		if(passDate == null) {
+			m.addAttribute("error", "Wrong Credential");
+			return "login";
+		}
+ 		 
 		LocalDate currentDate = LocalDate.now();
+		
 		LocalDate parsedPassDate = LocalDate.parse(passDate);
 
 		// Rest of your code remains unchanged
@@ -106,7 +115,7 @@ public class UserController {
 		}
 		
 		String result = userrepo.userLogin(user, password );
-		
+ 
 		
   		if ("login".equalsIgnoreCase(result)) {
 			s.setAttribute("user", user);
