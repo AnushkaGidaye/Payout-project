@@ -57,6 +57,20 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public List<String> exportDiscrepancy() {
+		return jdbctemplate.queryForList( // export file
+				"select [filename] from [payout].[dbo].[tbl_SurrenderExportFile] where flag = 'Y' and FileName in ('Discrepancy Pool')",
+				String.class);
+	}
+
+	@Override
+	public List<String> exportAssignment(HttpSession s) {
+		return jdbctemplate.queryForList( // export file
+				"select [filename] from [payout].[dbo].[tbl_SurrenderExportFile] where flag = 'Y'and FileName in ('Assignment Resolved')",
+				String.class);
+	}
+
+	@Override
 	public List<UserModel> userlist(UserModel user, HttpSession s) {
 		UserModel loginuser1 = (UserModel) s.getAttribute("user");
 		String username = loginuser1.getEmpid();
@@ -325,7 +339,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 //		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where Mapp_Flag='DiscrepancyY' and Mapp_Flag='Reverse_Y'";
 
-		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')";
+		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where  Current_Status in  ('DISCREPANCY POOL' , 'REVERSED')";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -366,7 +380,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				+ "CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email'\r\n"
 				+ "WHEN callsource IN ('Branch') THEN location1 ELSE callsource END AS Assignee,\r\n"
 				+ "SPAARCREMARKS , CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision\r\n"
-				+ "FROM tbl_surrender WHERE  Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') ";
+				+ "FROM tbl_surrender WHERE   Current_Status in  ('DISCREPANCY POOL' , 'REVERSED') ";
 
 //		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' \r\n"
 //				+ "WHEN callsource IN ('CSU-Corres', 'IT','Branch') THEN 'CustomerService' \r\n"
@@ -379,13 +393,13 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //				+ "policyno FROM tbl_surrender WHERE  Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')";
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch', Mapp_Flag='Assignement_done' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource='Branch'");
+				"update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource='Branch'");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU', Mapp_Flag='Assignement_done' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('IT', 'CSU-Corres','CSU')");
+				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('IT', 'CSU-Corres','CSU')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC', Mapp_Flag='Assignement_done' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('SPC')");
+				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('SPC')");
 
 		jdbctemplate.update(
 				"UPDATE tbl_surrender SET Assignement_date = CONVERT(varchar, GETDATE(), 127) WHERE Assignement_date IS NULL and Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')");
@@ -531,7 +545,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"Update [dbo].tbl_totcheque  set AuthDate = FORMAT(CONVERT(date,AuthDate, 105), 'dd-MMM-yyyy') from [dbo].tbl_totcheque");
 
 		jdbctemplate.update(
-				"Update [dbo].tbl_surrender  set paymentDate = FORMAT(CONVERT(date,paymentDate, 105), 'dd-MMM-yyyy') from [dbo].tbl_surrender");
+				"Update [dbo].tbl_surrender  set paymentDate = FORMAT(CONVERT(date,paymentDate, 105), 'dd-MMM-yyyy') from [dbo].tbl_surrender where paymentDate is not null and paymentDate !='-'");
 
 		jdbctemplate.update(
 				"UPDATE a SET a.PRN_NUMBER = b.PRNNo, a.paymentDate = b.AuthDate FROM [dbo].tbl_surrender a JOIN [dbo].tbl_totcheque b ON a.policyno = b.contractNo and	(convert(date, REPLACE(a.paymentDate,'-',''),106) <= convert(date, REPLACE(b.AuthDate,'-',''),106) OR a.paymentDate is NULL)");
@@ -889,6 +903,13 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public int surrenderOneRupeeCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				" SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='RE1 PENDING'", Integer.class);
+		return count;
+	}
+
+	@Override
 	public List<SurrenderModel> surrenderAssigmentResolveCaseList(HttpSession s) {// UI policy list show click on
 																					// dataentry
 		List<SurrenderModel> l = jdbctemplate.query(
@@ -919,6 +940,16 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public List<SurrenderModel> surrenderOneRupeeList(HttpSession s) {// UI policy list show click on
+		// dataentry
+		List<SurrenderModel> l = jdbctemplate.query(
+
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_surrender] where  Mapp_Flag='RE1 PENDING' ORDER BY srno ASC",
+				new surrenderCaseRowMapper());
+		return l;
+	}
+
+	@Override
 	public List<SurrenderModel> DiscrepancyFile() {
 
 		final String query = "select policyno,  [customer fullname], BANK_ACCOUNT_NO, IFSC_CODE, paymentMode from [payout].[dbo].tbl_surrender where Current_Status='DISCREPANCY POOL'";
@@ -944,7 +975,34 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	public List<SurrenderModel> searchCase(HttpSession s, String policyno) {
 
 		List<SurrenderModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].tbl_surrender where  policyno = ?",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].tbl_surrender where  policyno = ? and Mapp_Flag='de_flag_Y'",
+				new surrenderCaseRowMapper(), policyno);
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> searchDiscCase(HttpSession s, String policyno) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].tbl_surrender where  policyno = ? and Mapp_Flag='DiscrepancyY'",
+				new surrenderCaseRowMapper(), policyno);
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> searchAssignCase(HttpSession s, String policyno) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].tbl_surrender where  policyno = ? and Mapp_Flag='AssigneeToMe'",
+				new surrenderCaseRowMapper(), policyno);
+		return l;
+	}
+	
+	@Override
+	public List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].tbl_surrender where  policyno = ? and Mapp_Flag='Reverse_Y'",
 				new surrenderCaseRowMapper(), policyno);
 		return l;
 	}
@@ -1012,12 +1070,6 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public List<SurrenderModel> SurrenderExport() {
 
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
-
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
@@ -1025,6 +1077,70 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status, PRN_NUMBER,paymentDate,paymentreason, assignmetRemark , assignMentDate, emailOutDate, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, holdcallid, channel,clientChanges, nameCofirmation from tbl_surrender;";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
+			@Override
+			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<SurrenderModel> studentList = new ArrayList<SurrenderModel>();
+				while (rs.next()) {
+					SurrenderModel student = new SurrenderModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getDouble(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
+							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
+							rs.getString(29), rs.getString(30), rs.getString(31));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<SurrenderModel> SurrenderDiscExport() {
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status, PRN_NUMBER,paymentDate,paymentreason, assignmetRemark , assignMentDate, emailOutDate, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, holdcallid, channel,clientChanges, nameCofirmation from tbl_surrender where Mapp_Flag='DiscrepancyY'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
+			@Override
+			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<SurrenderModel> studentList = new ArrayList<SurrenderModel>();
+				while (rs.next()) {
+					SurrenderModel student = new SurrenderModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getDouble(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
+							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
+							rs.getString(29), rs.getString(30), rs.getString(31));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<SurrenderModel> SurrenderAssignmentExport() {
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbctemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status, PRN_NUMBER,paymentDate,paymentreason, assignmetRemark , assignMentDate, emailOutDate, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, holdcallid, channel,clientChanges, nameCofirmation from tbl_surrender where Mapp_Flag='AssigneeToMe';";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {

@@ -52,4 +52,10 @@ public interface SurrenderService {
 
 	List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID);
 
+	List<SurrenderModel> searchDiscCase(HttpSession s, String policyno);
+
+	List<SurrenderModel> searchAssignCase(HttpSession s, String policyno);
+
+	List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno);
+
 }

@@ -46,6 +46,9 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return surrenderRepo.surrenderCaseList(s);
 	}
 
+	
+
+
 	@Override
 	public List<SurrenderModel> fetchSurrenderPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderPolicy(policyNo, s, callID);
@@ -94,21 +97,35 @@ public class SurrenderServiceImpl implements SurrenderService {
 
 	@Override
 	public int surrenderOneRupeeCount(HttpSession s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+		return surrenderRepo.surrenderOneRupeeCount(s);
+		}
 
 	@Override
 	public List<SurrenderModel> surrenderOneRupeeList(HttpSession s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		return surrenderRepo.surrenderOneRupeeList(s);
+		}
 
 	@Override
 	public List<SurrenderModel> searchCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchCase(s, policyno);
 	}
+	
 
+	@Override
+	public List<SurrenderModel> searchDiscCase(HttpSession s, String policyno) {
+		return surrenderRepo.searchDiscCase( s,  policyno);
+		}
+	
+	@Override
+	public List<SurrenderModel> searchAssignCase(HttpSession s, String policyno) {
+		return surrenderRepo.searchAssignCase( s,  policyno);
+		}
+	
+	@Override
+	public List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno) {
+		return surrenderRepo.searchReprocessCase( s,  policyno);
+		}
+	
 	@Override
 	public int surrenderReservedPoolCount(HttpSession s) {
 		return surrenderRepo.surrenderReservedPoolCount(s);
@@ -133,5 +150,7 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchTOTReversePolicy(policyNo, s, callID );
 		}
+
+	
 
 }

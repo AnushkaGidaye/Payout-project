@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Surrender Refund</title>
+<title>Surrender Data List</title>
 
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
@@ -91,10 +91,9 @@
 								name="search">Search</button>
 							<br> <br>
 							<div align="center">
-								<button type="submit" formaction="../surrender/SurrenderCases"
-									name="back" style="margin-right: 45px;" formmethod="get">Back</button>
-								<button type="submit" formaction="../surrender/SurrenderCases"
-									name="reset" style="margin-right: 20px;" formmethod="get">Reset</button>
+								<button type="submit"
+									formaction="../surrender/surrenderhomepage" name="back"
+									style="margin-right: 45px;" formmethod="get">Back</button>
 							</div>
 						</div>
 					</div>

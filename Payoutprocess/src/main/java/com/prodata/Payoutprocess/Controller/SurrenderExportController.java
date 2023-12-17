@@ -19,6 +19,7 @@ import com.prodata.Payoutprocess.Cncbased.DiscrepancyFile_Surrender;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkAssignmentCreationExport;
 import com.prodata.Payoutprocess.Cncbased.FreelookBulkCallCloseExport;
+import com.prodata.Payoutprocess.Cncbased.FreelookDiscrepancyExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToBranchExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToCSUExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToSPCController;
@@ -90,6 +91,16 @@ public class SurrenderExportController {
 
 			else if ("Bulk Call Closure".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderBulkCallCloseExport.class);
+
+			}
+
+			else if ("Discrepancy Pool".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderDiscrepancyExport.class);
+
+			}
+
+			else if ("Assignment Resolved".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderAssignmentResolvedExport.class);
 
 			}
 

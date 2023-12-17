@@ -10,7 +10,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>SurrenderResolvedDataEntry</title>
+<title>Assignment Resolved Pool</title>
 
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
@@ -550,9 +550,9 @@
 													<tr>
 														<td>Cust Name :</td>
 														<td><input type="text" name="custName" readonly
-															tabindex=-1 value="${policylist.getCustomerFullName() } " onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false"></td>
+															tabindex=-1 value="${policylist.getCustomerFullName() } "
+															onCopy="return false" onDrag="return false"
+															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Client Id :</td>
@@ -565,10 +565,10 @@
 														<td>M-MICR Code :</td>
 														<td><input type="text" name="mmicrCode"
 															id="mmicrCode" value=" " onblur="getMicrDetails(this)"
-															onkeypress="getMicrDetails(this)" readonly value="${policylist.getMicrcode()}"
-															onCopy="return false" onDrag="return false"
-															autocomplete="off" onDrop="return false"
-															onPaste="return false"></td>
+															onkeypress="getMicrDetails(this)" readonly
+															value="${policylist.getMicrcode()}" onCopy="return false"
+															onDrag="return false" autocomplete="off"
+															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>
 														<td>Merge-IFSC code :</td>
@@ -930,7 +930,8 @@
 											<td><input type="text" name="assigneeId" id="assigneeId"
 												onblur="getAssigneeId(this)" onCopy="return false"
 												onDrag="return false" onDrop="return false"
-												onPaste="return false" value=" ${policylist.getAssigneeId()}" readonly></td>
+												onPaste="return false"
+												value=" ${policylist.getAssigneeId()}" readonly></td>
 
 
 
@@ -998,24 +999,24 @@
 											<td>Assignee Name :</td>
 											<td><input type="text" name="assigneename"
 												onCopy="return false" onDrag="return false"
-												onDrop="return false" onPaste="return false" value="${policylist.getAssigneename()}"
-												readonly></td>
+												onDrop="return false" onPaste="return false"
+												value="${policylist.getAssigneename()}" readonly></td>
 										</tr>
 
 
 										<tr>
 											<td>Cust Name :</td>
 											<td><input type="text" name="custName" readonly
-												tabindex=-1 value=" ${policylist.getCustomerFullName() }" onCopy="return false"
-												onDrag="return false" onDrop="return false"
-												onPaste="return false"></td>
+												tabindex=-1 value=" ${policylist.getCustomerFullName() }"
+												onCopy="return false" onDrag="return false"
+												onDrop="return false" onPaste="return false"></td>
 										</tr>
 										<tr>
 											<td>Client Id :</td>
 											<td><input type="text" name="clientId1" readonly
-												tabindex=-1 value=" ${policylist.getClientID()}" onCopy="return false"
-												onDrag="return false" onDrop="return false"
-												onPaste="return false"></td>
+												tabindex=-1 value=" ${policylist.getClientID()}"
+												onCopy="return false" onDrag="return false"
+												onDrop="return false" onPaste="return false"></td>
 										</tr>
 										<tr>
 											<td>M-MICR Code :</td>
