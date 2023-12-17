@@ -88,6 +88,41 @@ public class SurrenderController {
 		return "Surrender";
 	}
 
+	@GetMapping("/getDisFile")
+	public String getDiscrepancy(Model m, RedirectAttributes redirect, HttpSession s) {
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y'");
+		List<String> downloadlist = surrenderRepo.exportDiscrepancy();
+		List<SurrenderModel> list = surrenderService.surrenderDiscrpancyCaseList(s);
+		int count = surrenderService.surrenderDiscrpancyCount(s);
+
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		m.addAttribute("downloadlist", downloadlist);
+//		return "redirect:/surrender/SurrenderDiscCases";
+		return "SurrenderDiscrplist";
+	}
+
+	@GetMapping("/getAssigResolvFile")
+	public String getAssigResolvFile(Model m, HttpSession s) {
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y'");
+		List<String> downloadlist = surrenderRepo.exportAssignment(s);
+		List<SurrenderModel> list = surrenderService.surrenderAssigmentResolveCaseList(s);
+		int count = surrenderService.surrenderAssigmentResolveCount(s);
+
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		m.addAttribute("downloadlist", downloadlist);
+		return "ToDoListSurrenderAssignmentResol";
+	}
+
+//	@GetMapping("/getAssigResolvFile")
+//	public String getAssigResolvFile(Model m, RedirectAttributes redirect) {
+//		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y'");
+//		List<String> downloadlist = surrenderRepo.exportAssignment();
+//		m.addAttribute("downloadlist", downloadlist);
+//		return "redirect:/surrender/SurrenderAssignmentResolved";
+//	}
+
 	@GetMapping("/excuteQuery")
 	public String excuteQuery() {
 		surrenderRepo.exeQuery();
@@ -412,7 +447,7 @@ public class SurrenderController {
 		m.addAttribute("userlist", userlist);
 		m.addAttribute("loginuser", loginuser);
 
-		return "OneRupeeCaseList";
+		return "RsOneAuthSuList";
 
 	}
 
@@ -482,6 +517,55 @@ public class SurrenderController {
 		m.addAttribute("count", list.size());
 
 		return "ToDoListSurrender";
+	}
+
+	@PostMapping("/searchDiscCase")
+	public String searchDiscCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchDiscCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "SurrenderDiscrplist";
+	}
+
+	@PostMapping("/searchAssignementCase")
+	public String searchAssignementCase(@RequestParam("policyno") String policyno, HttpSession s, Model m,
+			UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchAssignCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "ToDoListSurrenderAssignmentResol";
+
+	}
+	
+	@PostMapping("/searchReversalTOTCase")
+	public String searchReversalTOTCase(@RequestParam("policyno") String policyno, HttpSession s, Model m,
+			UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchReprocessCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "ToDoListSurrenderAssignmentResol";
+
 	}
 
 	@GetMapping("/SurrenderTOTReverseCases") // Discrpancy count

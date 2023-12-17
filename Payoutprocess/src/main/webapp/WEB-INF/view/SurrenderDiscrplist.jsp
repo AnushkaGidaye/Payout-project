@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Surrender Refund</title>
+<title>Surrender Disc List</title>
 
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
@@ -49,6 +49,58 @@
 			</script>
 
 			<br>
+
+			<div class="nidiv1">
+				<div class="panel-heading" id="refont" align="center"
+					style="margin-top: -2rem !important;">
+					<b>:: Reassign Task ::</b>
+				</div>
+				<br>
+				<form action="#" method="post">
+					<div class="row task">
+
+
+						<div class="col-sm-6 col-md-6" style="text-align: center;">
+							<label><b>Policy No :</b></label> <input type="text"
+								name="policyno" id="policyno">
+							<button type="submit" formaction="../surrender/searchDiscCase"
+								name="search">Search</button>
+							<br> <br>
+							<div align="center">
+								<button type="submit"
+									formaction="../surrender/surrenderhomepage" name="back"
+									style="margin-right: 45px;" formmethod="get">Back</button>
+							</div>
+						</div>
+
+						<div class="col-sm-6 col-md-6" style="text-align: center;">
+							<div>
+								<label style="margin-left: 100px"><b>Export :</b></label> <select
+									name="surrenderdropdown" id="dropdownfiles">
+									<option>--select--</option>
+									<c:forEach var="downloadlist" items="${downloadlist}">
+										<option value="${downloadlist}">${downloadlist}</option>
+									</c:forEach>
+								</select> <br> <br> <label style="margin-left: 100px"></label>
+
+
+
+								<button type="submit" id="reUpload" class="upload"
+									formaction="../surrender/getDisFile" value="Get Files"
+									style="margin-right: 45px;" formmethod="get">get file</button>
+
+								<input type="hidden" name="startdate" id="form3Example1"
+									class="form-control" /> <input type="hidden" name="enddate"
+									class="form-control" />
+
+								<button type="submit" formmethod="post"
+									formaction="../exportsurrender/exportfile"
+									class="btn btn-outline-success" id="allocate" name="allocate">Download</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
 			<div class="nidiv1">
 				<div class="panel-group">
 					<div class="panel panel-primary">

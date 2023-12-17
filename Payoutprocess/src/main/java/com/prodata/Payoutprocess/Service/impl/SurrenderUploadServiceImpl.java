@@ -1502,19 +1502,19 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update(
-				"update a set a.AssignToFinopsUpload = b.subtype, a.Mapp_Flag='DiscrepancyY', a.Current_Status='Discrepancy Pool', a.assignMentDate =b.dateassign, a.assignmetRemark=b.[notes by assignor] from  tbl_surrender a, [assignebyfinops_surrender] b where a.policyno = b.policyno and a.callid=b.callid and Mapp_Flag is not null");
+				"update a set a.AssignToFinopsUpload = b.subtype, a.Mapp_Flag='DiscrepancyY', a.Current_Status='Discrepancy Pool', a.assignMentDate =b.dateassign, a.assignmetRemark=b.[notes by assignor] from  tbl_surrender a, [assignebyfinops_surrender] b where a.policyno = b.policyno and a.callid=b.callid and Mapp_Flag is not null and Current_Status not in ('Payment Disbursed','Payment Process done-Disbursal Pending')");
 
 		jdbctemplate.update(
-				" update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch', Mapp_Flag='Assignement_done' where assignmetRemark is not null and callsource='Branch'");
+				" update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch' where assignmetRemark is not null and callsource='Branch'");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU', Mapp_Flag='Assignement_done' where assignmetRemark is not null and callsource in ('IT', 'CSU-Corres','CSU')");
+				"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU' where assignmetRemark is not null and callsource in ('IT', 'CSU-Corres','CSU')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC', Mapp_Flag='Assignement_done' where assignmetRemark is not null and callsource in ('SPC')");
+				"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where assignmetRemark is not null and callsource in ('SPC')");
 
 		jdbctemplate.update(
-				" update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Assignement_done' where Vendor ='CAMS'");
+				" update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS' where Vendor ='CAMS'");
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no]");

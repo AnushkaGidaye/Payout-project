@@ -136,6 +136,25 @@ public interface SurrenderRepo {
 
 	String savetotReverseDiscpool(SurrenderDiscModel discrepancy);
 
+	int surrenderOneRupeeCount(HttpSession s);
+
+	List<SurrenderModel> surrenderOneRupeeList(HttpSession s);
+
+	List<SurrenderModel> searchDiscCase(HttpSession s, String policyno);
+
+	List<SurrenderModel> searchAssignCase(HttpSession s, String policyno);
+
+	List<String> exportDiscrepancy();
+
+
+	List<SurrenderModel> SurrenderDiscExport();
+
+	List<SurrenderModel> SurrenderAssignmentExport();
+
+	List<String> exportAssignment(HttpSession s);
+
+	List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno);
+
 
 	
 
