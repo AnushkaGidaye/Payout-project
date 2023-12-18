@@ -56,6 +56,9 @@ public interface ChequeRepo {
 	List<UserModel> loginusername(UserModel user, HttpSession s);
 
 	List<Cheque> searchCase(HttpSession s, String policyno);
+	
+	List<Cheque> searchCaseDataEntry(HttpSession s, String policyno);
+
 
 	boolean executquery();
 	

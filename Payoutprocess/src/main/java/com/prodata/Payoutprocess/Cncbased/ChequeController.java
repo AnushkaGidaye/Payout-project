@@ -370,6 +370,28 @@ public class ChequeController {
 		return "TodoListCheque";
 	}
 
+	@PostMapping("/searchCaseDataEntry")
+	public String searchCaseDataEntry(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
+		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
+		List<Cheque> list = checkReprocessingService.searchCaseDataEntry(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+//		m.addAttribute("count", list.size());
+
+		return "TodoListCheque";
+	}
+	
+	
+	@PostMapping("serachDE")
+	public String serachDE(@RequestParam("policyNo") String policyNo,Model m) {
+		return "TodoListCheque";
+	}
+
+	
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
 	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
