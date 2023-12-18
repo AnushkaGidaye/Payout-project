@@ -64,6 +64,12 @@ public class ChequeServiceImpl implements ChequeService {
 		return cheqReprocessingRepo.searchCase(s, policyno);
 	}
 
+	
+	@Override
+	public List<Cheque> searchCaseDataEntry(HttpSession s, String policyno) {
+		return cheqReprocessingRepo.searchCaseDataEntry(s, policyno);
+	}
+
 	@Override
 	public int chequeCount(HttpSession s) {
 		return cheqReprocessingRepo.chequeCount(s);
@@ -225,6 +231,8 @@ public class ChequeServiceImpl implements ChequeService {
 	public int chequeOneRsCount(HttpSession s) {
 		return cheqReprocessingRepo.chequeOneRsCount(s);
 	}
+	
+	
 
 	@Override
 	public int chequeNeedCheck(HttpSession s) {
@@ -327,6 +335,7 @@ public class ChequeServiceImpl implements ChequeService {
 		}
 		return flag;
 	}
+
 
 	
 

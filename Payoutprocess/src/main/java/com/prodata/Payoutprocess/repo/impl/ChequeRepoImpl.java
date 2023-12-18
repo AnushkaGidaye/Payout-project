@@ -98,10 +98,11 @@ public class ChequeRepoImpl implements ChequeRepo {
 //============================================
 	@Override
 	public int chequeCount(HttpSession s) {
+		UserModel loginuser1 = (UserModel) s.getAttribute("user");
 
 		int count = jdbctemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where callsource in ('CSU-Fin Tran','Branch','Call Center','CSU-Corres','IT','Finops') and DataEntryFlag is null",
-				Integer.class);
+				"select count(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where callsource in ('CSU-Fin Tran','Branch','Call Center','CSU-Corres','IT','Finops') and DataEntryFlag is null  and assignTo=?",
+				Integer.class,loginuser1.getEmpid());
 		return count;
 	}
 	// ============================================//cheque Reconcile//
@@ -428,6 +429,16 @@ public class ChequeRepoImpl implements ChequeRepo {
 				new chequeCaseRowMapper(), policyno);
 		return l;
 	}
+	
+	
+
+	@Override
+	public List<Cheque> searchCaseDataEntry(HttpSession s, String policyno) {
+     List<Cheque> l=jdbctemplate.query("select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,callsource from [payout].[dbo].[cheque_reprocessing_revalidation] where callsource in ('CSU-Fin Tran','Branch','Call Center','CSU-Corres','IT','Finops') and DataEntryFlag is null and policyno = ?", 
+    		 new chequeCaseRowMapper(), policyno);
+		 return l;
+	}
+
 
 	@Override
 	public List<ChequeDataEntryModel> fetchChequePolicy(String policyNo, HttpSession s, String callId) {
@@ -638,6 +649,10 @@ public class ChequeRepoImpl implements ChequeRepo {
 			cheque.setIfscCode(rs.getString("ifscCode"));
 			cheque.setnMCode(rs.getString("nMCode"));
 			cheque.setMergeIfsc(rs.getString("mergeIfsc"));
+			cheque.setDiscrepancyTag(rs.getString("DiscrepancyTag"));
+			cheque.setDiscrepancyRaised(rs.getString("DiscrepancyRaised"));
+
+		
 
 
 			return cheque;
@@ -1638,7 +1653,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "WHERE DataEntryFlag = 'Y'; \r\n"
 				+ "");
 
-		final String query = "select policyno,Mode,'NULL',NMCode,IFSCCode,AccountNo,'',[customer fullname],'NULL','NULL','NULL',Instructions,callid,SAScode,SAStype,clientNumber,prn,currentdate,DiscrepancyTag,Remarks,'NULL','CHQ',userName,'NULL',\r\n"
+		final String query = "select policyno,Mode,'NULL',LTRIM(RTRIM(NMCode)),IFSCCode,AccountNo,'NULL',[customer fullname],'NULL','NULL','NULL',Instructions,callid,SAScode,SAStype,clientNumber,prn,currentdate,DiscrepancyTag,Remarks,'NULL','CHQ',userName,'NULL',\r\n"
 				+ " 'NULL','NULL','NULL','NULL',ChequeCopy,Passbook,BankStatement,BranchName from [payout].[dbo].[cheque_reprocessing_revalidation] where DataEntryFlag='Y'  and  convert(date,currentdate,105)  between '" + startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
@@ -1885,7 +1900,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		
 		jdbctemplate.update("update a set a.subgroup=b.subgroup,a.assignee=b.assignee,a.groupname=b.groupname  from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[ChequeGokur] b where a.location1=b.location");
 		
-		jdbctemplate.update("update a set a.AssignmentResolveFlag='Y',a.Discflag='N'  from [payout].[dbo].[cheque_reprocessing_revalidation] a ,[payout].[dbo].[ChequeAssignToMe] b where a.policyno=b.PolicyNo and a.Discflag='Y'");
+		jdbctemplate.update("update a set a.AssignmentResolveFlag='Y',a.Discflag='N'  from [payout].[dbo].[cheque_reprocessing_revalidation] a ,[payout].[dbo].[ChequeAssignToMe] b where a.policyno=b.PolicyNo and a.Discflag='Y'");    //assign to me file 
 
 		jdbctemplate.update("update  [payout].[dbo].[cheque_reprocessing_revalidation] set status='Assigned to branch',Ownershhip='IPRU' where Discflag= 'Y' and callsource='BRANCH'");
 		

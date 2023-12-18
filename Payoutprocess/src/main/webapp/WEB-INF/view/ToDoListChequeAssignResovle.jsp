@@ -93,7 +93,7 @@
 			<div class="panel-group">
 				<div class="panel panel-primary">
 					<div class="panel-heading" id="refont" align="center">
-						<b>Discrepancy Cases (${count })</b>
+						<b>Assignment Resolve Cases (${count })</b>
 					</div>
 					<div class="panel-body">
 						<div class="row mainrow">

@@ -60,7 +60,7 @@
 					<div class="col-sm-12 col-md-12" style="text-align: center;">
 						<label><b>Policy No :</b></label> <input type="text"
 							name="policyno" id="policyno">
-						<button type="submit" formaction="../Cheque/searchCase"
+						<button type="submit" formaction="../Cheque/searchCaseDataEntry"
 							name="search" class="search searchData">Search</button>
 						<br> <br>
 						<div align="center">
