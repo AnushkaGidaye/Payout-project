@@ -820,11 +820,11 @@ public class SruRepoImpl implements SruRepo {
 		List<SruModel> l = jdbctemplate.query(
 
 				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype from [payout].[dbo].[sru_masterfile]",
-				new SruCaseRowMapper());
+				new SruCaseRowMapper1());
 		return l;
 	}
 
-	private static class SruCaseRowMapper implements RowMapper<SruModel> {
+	private static class SruCaseRowMapper1 implements RowMapper<SruModel> {
 		@Override
 		public SruModel mapRow(ResultSet rs, int rowNum) throws SQLException {
 			SruModel sru = new SruModel();

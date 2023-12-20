@@ -54,8 +54,12 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-			jdbctemplate.update(
-					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.modify_banckAccNo,a.mandatestatus=b.mandatestatus,a.nmcode=b.bankacc from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
+			//=============================Query created 18.12.2023===========================================
+			//jdbctemplate.update("update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.modify_banckAccNo,a.mandatestatus=b.mandatestatus,a.nmcode=b.bankacc from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
+						
+			jdbctemplate.update("update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.bankaccno=b.modify_banckAccNo,a.mandatestatus=b.mandatestatus from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
+			
+			//===================================================================================================
 			jdbctemplate.update(
 					"update a set a.mandaterefno = b.mandateref from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandaterefno is null");
 			jdbctemplate.update(
@@ -73,7 +77,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set [accno remark] = 'Epm Acc' where truefasle = 'True'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set [accno remark]='No Mandate' where bankaccno is null");
+					"update [payout].[dbo].[payoutfile] set [accno remark]='No Mandate',remark='No Mandate' where bankaccno is null");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set [accno remark] = 'Mandate Acc' where [accno remark] is null");
 
@@ -83,12 +87,26 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.rs1name=b.bankbenname,a.bank_remark=b.bankremarks,a.[bank_status]=b.bankstatus,a.onersifsc=b.ifsccode,a.onersaccno=b.accountno from [payout].[dbo].[payoutfile] a,[payout].[dbo].[onersconso] b where a.[bankaccno]=b.accountno and a.[accno remark] != 'No Mandate'");
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.ifscCode from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.bankacc=b.NM_Code and a.[accno remark] != 'No Mandate'");
-			jdbctemplate.update(
-					"update a set a.nmcode = b.NM_Code from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.ifsccode=b.ifscCode and a.[accno remark] != 'No Mandate' and b.NM_Code like '%nm%'");
+			
+			//--------------------------------------------------Query Created 18.12.2023------------------------------
+			
+			//jdbctemplate.update("update a set a.nmcode = b.NM_Code from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.ifsccode=b.ifscCode and a.[accno remark] != 'No Mandate' and b.NM_Code like '%nm%'");
+			
+			//--------------------------------------------------------------------------------------------------------------------------
+			
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[payoutfile] a,[payout].[dbo].[BankCredentials] b where a.bankacc=b.[Nm Code] and a.[accno remark] != 'No Mandate'");
-			jdbctemplate.update(
-					"update a set a.newifsc = b.newifsc,a.mergeifsc=b.newifsc,a.nmcode=b.newnmcode,a.bankname=b.bankname,a.branchname=b.branchname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[mergeifsc_nm_bankname] b where a.ifsccode=b.[oldifsc] and [accno remark]!='No Mandate'");
+			
+			//========================================Query Added 18.12.2023==============================
+			//jdbctemplate.update("update a set a.newifsc = b.newifsc,a.mergeifsc=b.newifsc,a.nmcode=b.newnmcode,a.bankname=b.bankname,a.branchname=b.branchname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[mergeifsc_nm_bankname] b where a.ifsccode=b.[oldifsc] and [accno remark]!='No Mandate'");
+			jdbctemplate.update("update a set a.newifsc = b.newifsc,a.mergeifsc=b.newifsc,a.bankname=b.bankname,a.branchname=b.branchname from [payout].[dbo].[payoutfile] a,[payout].[dbo].[mergeifsc_nm_bankname] b where a.ifsccode=b.[oldifsc] and [accno remark]!='No Mandate'");
+			
+			//============================================================================================
+			
+			//============================================Query Added 18.12.2023=====================================
+			jdbctemplate.update("update a set a.nmcode=b.nmCode from [payout].[dbo].[payoutfile] a,[payout].[dbo].[tbl_nm] b where a.ifsccode=b.ifsc");
+			//===================================================================================================
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set ifsccode = newifsc  where newifsc is not null and [accno remark] != 'No Mandate'");
 
@@ -116,22 +134,32 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			//=============================query added 30.11.2023===================================
 			//jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
 			
-			jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO,a.onersifsc=b.IFSC_CODE,a.bank_status=b.CURRENT_STATUS,a.bank_remark=b.Remarks FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
+			//jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO,a.onersifsc=b.IFSC_CODE,a.bank_status=b.CURRENT_STATUS,a.bank_remark=b.Remarks FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO");
+			
+			jdbctemplate.update("UPDATE a SET a.SheetUplDate = (select max(upldate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[payoutfile] a");
+			
+			jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO,a.onersifsc=b.IFSC_CODE,a.bank_status=b.CURRENT_STATUS,a.bank_remark=b.Remarks FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate");
 
 			//==============================Query added 06.12.2023=============================
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',flag='D',remark='Wrong Mode' where reqntype in ('1','9','A')");
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',flag='D',remark='Wrong Mode' where reqntype in ('1','9','A')");
 			//==============================End================================
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where sheet_BeneName is null and remark is null");
+			//=================================Query added 06.12.2023=======================
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where sheet_BeneName is null and remark is null");
+			
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where sheet_BeneName is null and remark is null and  [accno remark]!='No Mandate'");
 			
 			//=============================End=================================
 
-			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set custname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(custname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where custname is NOT NULL");
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set custname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(custname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where custname is NOT NULL");
+			
+			//====================================Query added 16.12.2023=======================
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set custname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(custname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''),'(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') ,'-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', ''),' ','') where custname is NOT NULL");
+			//=============================================================================
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set custname= replace(custname,' ', '') , onersname= replace(onersname,' ', '') where custname is NOT NULL and onersname is NOT NULL");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set onersname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(onersname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where onersname is NOT NULL");
+					"update [payout].[dbo].[payoutfile] set onersname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(onersname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', ''),' ','') where onersname is NOT NULL");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,4,LEN(onersname)-1) where (onersname like 'mrs%') and onersname is NOT NULL");
 			jdbctemplate.update(
@@ -140,9 +168,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			// =============================New query added(29.11.2023)===========================================
 			jdbctemplate.update("update payoutfile set rs1name=sheet_BeneName where rs1name is null");
+			//---------------------------------------------------------------------------------------------------
+			//jdbctemplate.update("UPDATE a SET a.finalRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process', a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND a.custname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name and a.remark is null;");
 			
-			jdbctemplate.update(
-					"UPDATE a SET a.finalRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process', a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND a.custname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name and a.remark is null;");
+			//------------------------------------Query added 18.12.2023------------------------------
+			jdbctemplate.update("UPDATE a SET a.finalRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process',a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND a.custname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.remark is null");
+			//------------------------------------------------------------------------------------------
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where sheet_BeneName='NA' and remark is null");
 			jdbctemplate.update(
@@ -168,23 +200,28 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].payoutfile set len_IfscCode = LEN(ifsccode) where len_IfscCode is NULL and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is Wrong',flag='D' where len_IfscCode <> '11' and [accno remark] != 'No Mandate'");
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is Wrong',flag='D',remark='Discrepancy',finalRemark=null where len_IfscCode <> '11' and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Account Number Less Than Five Digit',flag='D' where len_AccNo <= '5' and [accno remark] != 'No Mandate'");
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Account Number Less Than Five Digit',flag='D',remark='Discrepancy',finalRemark=null where len_AccNo <= '5' and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is NUll',flag='D' where ifsccode is null and [accno remark] != 'No Mandate'");
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is NUll',flag='D',remark='Discrepancy',finalRemark=null where ifsccode is null and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number',flag='D' where ifsccode like 'ICIC%' and len_AccNo <> '12' and  [accno remark] != 'No Mandate'");
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number',flag='D',remark='Discrepancy',finalRemark=null where ifsccode like 'ICIC%' and len_AccNo <> '12' and  [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',flag='D' where ifsccode like 'PMC%' and [accno remark] != 'No Mandate'");
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',flag='D',remark='Discrepancy',finalRemark=null where ifsccode like 'PMC%' and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
-					"update a set a.current_Status = 'DISCREPANCY POOL',a.discripancyreason='Wrong Mode',a.flag='D' from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.reqntype in ('1','8','A') and [accno remark] != 'No Mandate'");
+					"update a set a.current_Status = 'DISCREPANCY POOL',a.discripancyreason='Wrong Mode',a.flag='D',remark='Discrepancy',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and [accno remark] != 'No Mandate'");
 			
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE' where reqntype='F' and ifsccode like '%ICIC%'");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO' where reqntype='5' and ifsccode like '%ICIC%'");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE' where reqntype='G' and ifsccode not like '%ICIC%'");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO' where reqntype='B' and ifsccode not like '%ICIC%'");
-			//jdbctemplate.update("");
+
+
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE',reqntype='F' where ifsccode like '%ICIC%' and reqntype is null");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO',reqntype='5' where ifsccode like '%ICIC%' and reqntype is null");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE',reqntype='G' where ifsccode not like '%ICIC%' and reqntype is null");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO',reqntype='B' where ifsccode not like '%ICIC%' and reqntype is null");
 
 		} else if (T_04Flag.equals("N")) {
 

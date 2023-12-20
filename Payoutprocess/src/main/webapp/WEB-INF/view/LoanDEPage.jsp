@@ -168,7 +168,7 @@
 
 														<tr>
 															<td>Customer Name :</td>
-															<td><input type="text" name="CustomerName" readonly
+															<td><input type="text" name="CustomerName" readonly size=35
 																tabindex=-1 value="${policylist.getCustomerFullName() }"
 																onCopy="return false" onPaste="return false"></td>
 														</tr>
@@ -549,7 +549,7 @@
 														<td>Cust Name :</td>
 														<td><input type="text" name="CustomerName"
 															tabindex=-1 value="${policylist.getCustomerFullName() }"
-															onCopy="return false" onDrag="return false"
+															onCopy="return false" onDrag="return false" size=35
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>

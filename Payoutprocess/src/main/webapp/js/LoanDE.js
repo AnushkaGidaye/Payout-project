@@ -251,7 +251,7 @@ $(document)
 
 											var mifscco = $("#mifscCode1")
 													.val().length !== 11;
-											if (mifscco) {
+											if (mifscco && $('#selectchoice').val() == 'no') {
 												alert("IFSC should be 11 digits");
 												return false;
 											}
@@ -355,25 +355,25 @@ $(document)
 
 										/*------------------------- SRU CASE ALERT VALIDATION ---------------------------*/
 
-										var prn = $('#prnNo').val();
-										// alert("prn" +prn );
-										$
-												.get(
-														"/spsv1/cheque/getSruCase",
-														{
-															"prnNo" : prn
-														},
-														function(data) {
-
-															var descr = (data.descr);
-															if (descr
-																	.match(/SRU CASE.*/)) {
-
-																alert(data.descr
-																		+ "Do you want to continue?");
-
-															}
-														});
+//										var prn = $('#prnNo').val();
+//										// alert("prn" +prn );
+//										$
+//												.get(
+//														"/spsv1/cheque/getSruCase",
+//														{
+//															"prnNo" : prn
+//														},
+//														function(data) {
+//
+//															var descr = (data.descr);
+//															if (descr
+//																	.match(/SRU CASE.*/)) {
+//
+//																alert(data.descr
+//																		+ "Do you want to continue?");
+//
+//															}
+//														});
 
 										/*------------------------- if discrepency yes then check discrepency checked or not ---------------------------*/
 										if ($('#selectchoice').val() == 'yes') {
@@ -492,7 +492,7 @@ $(document)
 												&& $('#paymentMode').val() != '1'
 												&& !$("input[id='reverse']")
 														.is(":checked")) {
-											if ($("#mAccountNumber").val() == '') {
+											if ($("#mAccountNumber").val() == '' && $('#selectchoice').val() == 'no') {
 												alert("m account number/v account number should not be empty");
 												return false;
 											}
@@ -513,11 +513,11 @@ $(document)
 											}
 											return true;
 										}
-										if ($("#mAccountNumber").val() == '') {
+										if ($("#mAccountNumber").val() == '' && $('#selectchoice').val() == 'no') {
 											alert("m account number/v account number should not be empty");
 											return false;
 										}
-										if ($("#vAccountNumber").val() == '') {
+										if ($("#vAccountNumber").val() == '' && $('#selectchoice').val() == 'no') {
 											alert("m account number/v account number should not be empty");
 											return false;
 										}
@@ -629,7 +629,7 @@ $(document)
 
 											var mifscco = $("#mifscCode1")
 													.val().length !== 11;
-											if (mifscco) {
+											if (mifscco && $('#selectchoice').val() == 'no') {
 												alert("IFSC should be 11 digits");
 												return false;
 											}
@@ -870,7 +870,7 @@ $(document)
 												&& $('#paymentMode').val() != '1'
 												&& !$("input[id='reverse']")
 														.is(":checked")) {
-											if ($("#mAccountNumber").val() == '') {
+											if ($("#mAccountNumber").val() == '' && $('#selectchoice').val() == 'no') {
 												alert("m account number/v account number should not be empty");
 												return false;
 											}
@@ -891,11 +891,11 @@ $(document)
 											}
 											return true;
 										}
-										if ($("#mAccountNumber").val() == '') {
+										if ($("#mAccountNumber").val() == '' && $('#selectchoice').val() == 'no') {
 											alert("m account number/v account number should not be empty");
 											return false;
 										}
-										if ($("#vAccountNumber").val() == '') {
+										if ($("#vAccountNumber").val() == '' && $('#selectchoice').val() == 'no') {
 											alert("m account number/v account number should not be empty");
 											return false;
 										}
@@ -992,6 +992,7 @@ $(document).ready(function() {
 		$("#mnmCode").val("000229000");
 		$("#paymentMode").val("Direct Credit-NRE");
 		$("#nrenroind").val("NRE");
+		$("#branchname").val("ICICI main");
 	});
 
 	$("#refreshxyz").click(function() {
@@ -1065,6 +1066,8 @@ $(document).ready(function() {
 		$("#paymentMode").val("Direct Credit-NRE");
 		$("#nrenroind").val("NRE");
 		$("#mifscCode1").prop("readonly", true);
+		$("#branchname").val("ICICI main");
+
 
 	});
 
