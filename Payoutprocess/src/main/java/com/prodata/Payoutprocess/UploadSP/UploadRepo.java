@@ -15,4 +15,6 @@ public interface UploadRepo {
 
 	boolean upltotchequefile(String string);
 
+	boolean uplDisSpoolfile(String string);
+	
 }
