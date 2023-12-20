@@ -1454,6 +1454,9 @@ public class BaseFileStatus_Export {
 		XSSFCell headerCell12 = rowHeader.createCell(11);
 		XSSFCell headerCell13 = rowHeader.createCell(12);
 		XSSFCell headerCell14 = rowHeader.createCell(13);
+		XSSFCell headerCell15 = rowHeader.createCell(14);
+		XSSFCell headerCell16 = rowHeader.createCell(15);
+		XSSFCell headerCell17 = rowHeader.createCell(16);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -1497,21 +1500,30 @@ public class BaseFileStatus_Export {
 
 		headerCell9.setCellValue("Cust Full Name");
 		headerCell9.setCellStyle(style1);
-
-		headerCell10.setCellValue("Client Number");
+		
+		headerCell10.setCellValue("Bank Status");
 		headerCell10.setCellStyle(style1);
-
-		headerCell11.setCellValue("Remarks");
+		
+		headerCell11.setCellValue("Bank Remark");
 		headerCell11.setCellStyle(style1);
-
-		headerCell12.setCellValue("Final_Remarks");
+		
+		headerCell12.setCellValue("Re1 Customer Name");
 		headerCell12.setCellStyle(style1);
-
-		headerCell13.setCellValue("Sampler Name");
+		
+		headerCell13.setCellValue("Client Number");
 		headerCell13.setCellStyle(style1);
 
-		headerCell14.setCellValue("Sampling Date");
+		headerCell14.setCellValue("Remarks");
 		headerCell14.setCellStyle(style1);
+
+		headerCell15.setCellValue("Final_Remarks");
+		headerCell15.setCellStyle(style1);
+
+		headerCell16.setCellValue("Sampler Name");
+		headerCell16.setCellStyle(style1);
+
+		headerCell17.setCellValue("Sampling Date");
+		headerCell17.setCellStyle(style1);
 
 		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.SamplingConsoReport();
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -1526,11 +1538,14 @@ public class BaseFileStatus_Export {
 			XSSFCell bankName = empDataRow.createCell(6);
 			XSSFCell branchName = empDataRow.createCell(7);
 			XSSFCell custFullName = empDataRow.createCell(8);
-			XSSFCell clientNumber = empDataRow.createCell(9);
-			XSSFCell remarks = empDataRow.createCell(10);
-			XSSFCell finalRemarks = empDataRow.createCell(11);
-			XSSFCell processByName = empDataRow.createCell(12);
-			XSSFCell processByDate = empDataRow.createCell(13);
+			XSSFCell bankStatus = empDataRow.createCell(9);
+			XSSFCell bankRemark = empDataRow.createCell(10);
+			XSSFCell re1custname = empDataRow.createCell(11);
+			XSSFCell clientNumber = empDataRow.createCell(12);
+			XSSFCell remarks = empDataRow.createCell(13);
+			XSSFCell finalRemarks = empDataRow.createCell(14);
+			XSSFCell processByName = empDataRow.createCell(15);
+			XSSFCell processByDate = empDataRow.createCell(16);
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
 			applicationNo.setCellValue(transactionList.get(row - 1).getApplicationNo());
@@ -1541,6 +1556,9 @@ public class BaseFileStatus_Export {
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
+			bankStatus.setCellValue(transactionList.get(row - 1).getBankStatus());
+			bankRemark.setCellValue(transactionList.get(row - 1).getBankremark());
+			re1custname.setCellValue(transactionList.get(row - 1).getRe1custName());
 			clientNumber.setCellValue(transactionList.get(row - 1).getClientNumber());
 			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
 			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
@@ -1556,6 +1574,9 @@ public class BaseFileStatus_Export {
 			bankName.setCellStyle(style1);
 			branchName.setCellStyle(style1);
 			custFullName.setCellStyle(style1);
+			bankStatus.setCellStyle(style1);
+			bankRemark.setCellStyle(style1);
+			re1custname.setCellStyle(style1);
 			clientNumber.setCellStyle(style1);
 			remarks.setCellStyle(style1);
 			finalRemarks.setCellStyle(style1);

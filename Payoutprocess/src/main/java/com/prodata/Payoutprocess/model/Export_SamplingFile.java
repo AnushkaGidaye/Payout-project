@@ -3,12 +3,39 @@ package com.prodata.Payoutprocess.model;
 public class Export_SamplingFile {
 
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
-			clientNumber, remarks, finalRemarks,discrepancyReason, processByName, processByDate, deuDate, bankproof,setdiscrepancy;
+			clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
+			setdiscrepancy, bankStatus, bankremark, re1custName;
 
 	public Export_SamplingFile() {
 
 	}
 
+	// ---------------Sampling Conso report without Date--------------------------
+	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName, String bankStatus,
+			String bankremark, String re1custName, String clientNumber, String remarks, String finalRemarks,
+			String processByName, String processByDate, String discrepancyReason) {
+		super();
+		this.contractNo = contractNo;
+		this.applicationNo = applicationNo;
+		this.paymentMode = paymentMode;
+		this.bankAccNo = bankAccNo;
+		this.ifscCode = ifscCode;
+		this.nmCode = nmCode;
+		this.bankName = bankName;
+		this.branchName = branchName;
+		this.custFullName = custFullName;
+		this.bankStatus = bankStatus;
+		this.bankremark = bankremark;
+		this.re1custName = re1custName;
+		this.clientNumber = clientNumber;
+		this.remarks = remarks;
+		this.finalRemarks = finalRemarks;
+		this.processByName = processByName;
+		this.processByDate = processByDate;
+
+	}
+	// -------------------------------End------------------------------------------
 
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
@@ -34,11 +61,11 @@ public class Export_SamplingFile {
 		this.discrepancyReason = discrepancyReason;
 
 	}
-	
+
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
-			String clientNumber, String remarks, String discrepancyReason,String setdiscrepancy,
-			  String processByName, String processByDate) {
+			String clientNumber, String remarks, String discrepancyReason, String setdiscrepancy, String processByName,
+			String processByDate) {
 		super();
 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
@@ -57,19 +84,38 @@ public class Export_SamplingFile {
 		this.processByDate = processByDate;
 
 	}
-	
-	
 
+	public String getRe1custName() {
+		return re1custName;
+	}
+
+	public void setRe1custName(String re1custName) {
+		this.re1custName = re1custName;
+	}
+
+	public String getBankremark() {
+		return bankremark;
+	}
+
+	public void setBankremark(String bankremark) {
+		this.bankremark = bankremark;
+	}
+
+	public String getBankStatus() {
+		return bankStatus;
+	}
+
+	public void setBankStatus(String bankStatus) {
+		this.bankStatus = bankStatus;
+	}
 
 	public String getSetdiscrepancy() {
 		return setdiscrepancy;
 	}
 
-
 	public void setSetdiscrepancy(String setdiscrepancy) {
 		this.setdiscrepancy = setdiscrepancy;
 	}
-
 
 	public String getContractNo() {
 		return contractNo;
@@ -203,11 +249,9 @@ public class Export_SamplingFile {
 		return discrepancyReason;
 	}
 
-
 	public void setDiscrepancyReason(String discrepancyReason) {
 		this.discrepancyReason = discrepancyReason;
 	}
-
 
 	@Override
 	public String toString() {
@@ -217,9 +261,8 @@ public class Export_SamplingFile {
 				+ ", clientNumber=" + clientNumber + ", remarks=" + remarks + ", finalRemarks=" + finalRemarks
 				+ ", discrepancyReason=" + discrepancyReason + ", processByName=" + processByName + ", processByDate="
 				+ processByDate + ", deuDate=" + deuDate + ", bankproof=" + bankproof + ", setdiscrepancy="
-				+ setdiscrepancy + "]";
+				+ setdiscrepancy + ", bankStatus=" + bankStatus + ", bankremark=" + bankremark + ", re1custName="
+				+ re1custName + "]";
 	}
 
-
-	
 }
