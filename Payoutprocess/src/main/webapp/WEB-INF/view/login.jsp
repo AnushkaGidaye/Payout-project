@@ -30,6 +30,11 @@
 		<div class="forms-container">
 			<div class="signin-signup">
 
+				
+				
+				
+				
+				
 				<form action="../user/login" method="post" class="sign-in-form">
 					<h2 class="title">Payout</h2>
 					<h3 class="errormsg">${ error }</h3>
@@ -45,6 +50,16 @@
 					</div>
 					<input type="submit" value="Login" class="btn solid" id="login" />
 				</form>
+
+
+
+
+
+
+
+
+
+
 
 
 				<form action="#" class="sign-up-form" method="post">
