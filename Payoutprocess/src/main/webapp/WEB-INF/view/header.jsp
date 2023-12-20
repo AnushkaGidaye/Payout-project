@@ -92,14 +92,22 @@
 									<div class="border container-fluid">
 										<div class="row">
 
-											<div class="col-sm-6 col-md-6">
+											<div class="col-sm-4 col-md-4">
 
 												<a class="custom" href="../basefileprocess/basefile"
 													data-bs-auto-close="outside">SB-AM-FR</a>
 
 											</div>
+											
+											
+											<div class="col-sm-4 col-md-4">
 
-											<div class="col-sm-6 col-md-6">
+												<a class="custom" href="../Comapny/CoIniPage"
+													data-bs-auto-close="outside">Co Initiated MIS</a>
+
+											</div>
+
+											<div class="col-sm-4 col-md-4">
 
 												<a class="custom" href="../annuity/annuityPage"
 													data-bs-auto-close="outside">Annuity</a>
@@ -648,6 +656,7 @@
 																<option>TOT Cheque</option>
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
+																<option>Disbursal Spool</option>
 																<option>Ageing</option>
 																
 <!-- 															    <option>NatureOfRefund</option> -->
@@ -697,6 +706,10 @@
 		                                            	<form action="../Upload/upltotChequeFile" method="post">
 															<button id="totcheqbtn" name="cheqVal" class="upload"
 																value="cheqVal">Upload File</button>
+														</form>
+                                                        <form action="../Upload/upldisSpoolFile" method="post">
+															<button id="disbtn" name="disVal" class="upload"
+																value="disVal">Upload File</button>
 														</form>
 
 													</div>
