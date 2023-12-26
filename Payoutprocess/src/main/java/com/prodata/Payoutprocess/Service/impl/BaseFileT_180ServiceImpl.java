@@ -218,9 +218,9 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO' where reqntype='B' and ifsccode not like '%ICIC%'");
 
 
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE',reqntype='F' where ifsccode like '%ICIC%' and reqntype is null");
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE',reqntype='F' where ifsccode like '%ICIC%' and reqntype is null");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO',reqntype='5' where ifsccode like '%ICIC%' and reqntype is null");
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE',reqntype='G' where ifsccode not like '%ICIC%' and reqntype is null");
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE',reqntype='G' where ifsccode not like '%ICIC%' and reqntype is null");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO',reqntype='B' where ifsccode not like '%ICIC%' and reqntype is null");
 
 		} else if (T_04Flag.equals("N")) {

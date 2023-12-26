@@ -433,7 +433,7 @@
 
 														<td>M-IFSC code :<span class="starmark"></span></td>
 														<td><input type="text" name="ifsc"
-															value="${policylist.getMasterIFSC()}" id="mifscCode1"
+															 id="mifscCode1"
 															value="" onblur="getIfscDetails(this)"
 															 onDrag="return false"
 															onDrop="return false" autocomplete="off"><input

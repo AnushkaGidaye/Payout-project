@@ -247,7 +247,7 @@ $(document)
 
 										var branch = $("#branchname").val();
 
-										if (branch != 'ICICI main') {
+										if (branch != 'ICICI main' && $('#selectchoice').val() == 'no') {
 
 											var mifscco = $("#mifscCode1")
 													.val().length !== 11;
@@ -625,7 +625,7 @@ $(document)
 
 										var branch = $("#branchname").val();
 
-										if (branch != 'ICICI main') {
+										if (branch != 'ICICI main' && $('#selectchoice').val() == 'no') {
 
 											var mifscco = $("#mifscCode1")
 													.val().length !== 11;
