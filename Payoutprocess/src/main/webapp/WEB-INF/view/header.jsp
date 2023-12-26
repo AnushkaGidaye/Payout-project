@@ -350,8 +350,11 @@
 												<!-- 												</div> -->
 
 												<div class="col-sm-3 col-md-3">
-													<a class="nav-link dropdown-toggle" href="#"
-														data-bs-toggle="dropdown" data-bs-auto-close="outside">NBR</a>
+												
+												<a class="custom" href="../Nbr/Nbrpage"
+														data-bs-auto-close="outside">NBR</a>
+														
+													 
 													<div class="dropdown-menu shadow">
 														<div class="mega-content px-md-4">
 															<div class="container-fluid">
