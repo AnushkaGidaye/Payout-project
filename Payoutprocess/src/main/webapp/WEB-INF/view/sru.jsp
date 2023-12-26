@@ -60,7 +60,7 @@
 									<tr>
 										<td><b>Policy no </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="policyno" id="policyno" class="readonly" readonly
+											name="policyNo" id="policyno" class="readonly" readonly
 											value="${policylist.getPolicyno() }"></td>
 									</tr>
 
@@ -701,7 +701,8 @@
 
 		<div id="xyz">
 			<div id="popupContact1">
-				<form id="cvform" name="form">
+<!-- 				<form id="cvform" name="form"> -->
+<form action="../SruProcess/savesplit" id="cvform" method="post" name="form">
 					<img id="close1" src="../image/3.png" onclick="div_hide()">
 					<c:forEach var="policylist" items="${ policylist }">
 						<h2>Split Payment</h2>
@@ -719,7 +720,7 @@
 											<tr>
 												<td><b>Policy no </b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="policyno" id="policyno" class="readonly"
+													name="policyNo" id="policyno" class="readonly"
 													value="${policylist.getPolicyno() }" readonly></td>
 											</tr>
 
@@ -949,8 +950,8 @@
 
 										<lable id="Splitothersreason"> <b>Other Reason</b></lable>
 										&nbsp;&nbsp;<input type="checkbox" id="Splitothers"
-											name="Splitothers" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
-											type="text" name="Splitadddiscr" id="Splitadddiscr"
+											name="Splitothers" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+											<input type="text" name="Splitadddiscr" id="Splitadddiscr"
 											autocomplete="off" style="width: 650px;"> <br> <br>
 
 
@@ -1015,7 +1016,7 @@
 
 
 						<center>
-							<button class="buttonclass" id="vsavebtn" name="submitt"
+							<button class="buttonclass" id="vsavebtn" name="submit"
 								value="Save">Save</button>
 						</center>
 					</c:forEach>

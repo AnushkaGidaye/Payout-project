@@ -18,14 +18,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.SruService;
 import com.prodata.Payoutprocess.Service.ValidationService;
 import com.prodata.Payoutprocess.model.Cheque;
-import com.prodata.Payoutprocess.model.FreelookModel;
+import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.SruRepo;
 import com.prodata.Payoutprocess.repo.SruUploadRepo;
 
 @Controller
@@ -43,6 +45,9 @@ public class SRU_Controller {
 
 	@Autowired
 	ValidationService validationservices;
+
+	@Autowired
+	SruRepo srurepo;
 
 	// ================================================================================================================================================================================
 
@@ -83,7 +88,7 @@ public class SRU_Controller {
 			return null;
 		}
 	}
-	
+
 	@GetMapping("/getChequeType")
 	@ResponseBody
 	public Cheque getChequeType(@RequestParam("splitIfsc") String splitIfsc) {
@@ -106,40 +111,64 @@ public class SRU_Controller {
 	 * Split Data Insert
 	 */
 
-	@ResponseBody
-	@GetMapping("/insertSplitPayment")
-	public String saveApproverChecking(HttpSession s, Model m, @ModelAttribute SruModel assignment) {
+	// =========================Split Data Insert============================
+	@PostMapping("/savesplit")
+	public String split(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute SruModel sru,
+			@RequestParam("policyNo") String policyno, @RequestParam("Callid") String callId, Model m, HttpSession s,
+			RedirectAttributes attributes) {
 
-		String msg = null;
+		if (sru.getSplitadddiscr() != null && !sru.getSplitadddiscr().equals("")) {
 
-		try {
-
-			if (!ValidateSession.validateUser(s)) {
-
-				return "redirect:/user/validateUser";
-			}
-
-			String result = assignmentservice.insertSplitPayment(assignment, s);
-
-			if (result.equals("AlreadyInserted")) {
-
-				msg = "Record Alredy Present";
-
-			} else if (result.equals("AddedRecord")) {
-
-				msg = "Record Added Successfully...!!!";
-
-			} else {
-
-				msg = "Something Went Wrong...!!!";
-
-			}
-
-		} catch (Exception e) {
-			e.printStackTrace();
+			srurepo.updateSplitDiscrepancy(sru,s);
+			return "redirect:/SruProcess/policyDetailsSru?policyNo=" + policyno + "&Callid=" + callId;
 		}
-		return msg;
+		if (sru.getSplitadddiscr() == null || sru.getSplitadddiscr().equals("")) {
+
+			srurepo.updateSplitPayment(sru,s);
+			return "redirect:/SruProcess/policyDetailsSru?policyNo=" + policyno + "&Callid=" + callId;
+
+		}
+
+		return "redirect:/SruProcess/toDoListSru";
 	}
+
+	// ======================================================================
+
+//	@ResponseBody
+//	@GetMapping("/insertSplitPayment")
+//	public String saveApproverChecking(HttpSession s, Model m, @ModelAttribute SruModel assignment,
+//			@RequestParam("policyNo") String policyNo) {
+//
+//		String msg = null;
+//
+//		try {
+//
+//			if (!ValidateSession.validateUser(s)) {
+//
+//				return "redirect:/user/validateUser";
+//			}
+//
+//			String result = assignmentservice.insertSplitPayment(assignment, s);
+//
+//			if (result.equals("AlreadyInserted")) {
+//
+//				msg = "Record Alredy Present";
+//
+//			} else if (result.equals("AddedRecord")) {
+//
+//				msg = "Record Added Successfully...!!!";
+//
+//			} else {
+//
+//				msg = "Something Went Wrong...!!!";
+//
+//			}
+//
+//		} catch (Exception e) {
+//			e.printStackTrace();
+//		}
+//		return msg;
+//	}
 
 	// ================================================================================================================================================================================
 
@@ -286,7 +315,6 @@ public class SRU_Controller {
 
 			}
 
-
 		} catch (Exception e) {
 
 			e.printStackTrace();
@@ -315,13 +343,13 @@ public class SRU_Controller {
 
 				String currentStatus = jdbctemplate
 						.queryForObject("select CurrentStatus from [payout].[dbo].[sru_masterfile] where policyno='"
-								+ policyNo + "' and callid='"+callId+"' and splitpayment is NULL", String.class);
+								+ policyNo + "' and callid='" + callId + "' and splitpayment is NULL", String.class);
 
 				m.addAttribute("currentStatus", currentStatus);
 
 			}
 
-			//cheque
+			// cheque
 			String currentdate = jdbctemplate.queryForObject(
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
@@ -369,7 +397,6 @@ public class SRU_Controller {
 				return "redirect:/SruProcess/toDoListOthers?status=" + status;
 
 			}
-			
 
 		} catch (Exception e) {
 
@@ -606,15 +633,15 @@ public class SRU_Controller {
 		return "redirect:/SruProcess/toDoListNameChecking";
 
 	}
-	
-	@GetMapping("/sruWebEftResolve")   //Web Eft count 
+
+	@GetMapping("/sruWebEftResolve") // Web Eft count
 	public String FreelookWebEftResolve(Model m, HttpSession s, UserModel user) {
 
 		List<UserModel> userlist = assignmentservice.userlist(user, s);
 		List<UserModel> loginuser = assignmentservice.loginusername(user, s);
 		int count = assignmentservice.SruWebEftResolveCount(s);
 		List<SruModel> list = assignmentservice.sruWebEftResolveList(s);
- 
+
 		m.addAttribute("list", list);
 		m.addAttribute("count", count);
 		m.addAttribute("userlist", userlist);
@@ -623,7 +650,6 @@ public class SRU_Controller {
 		return "TodolistEftResolveCasesSru";
 
 	}
-
 
 	// ================================================================================================================================================================================================================
 

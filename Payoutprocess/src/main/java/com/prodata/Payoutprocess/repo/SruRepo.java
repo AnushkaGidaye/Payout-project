@@ -71,6 +71,10 @@ public interface SruRepo {
 	int sruWebEftResolveCount(HttpSession s);
 	
 	List<SruModel> sruWebEftResolveList(HttpSession s);
+
+	void updateSplitDiscrepancy(SruModel sru,HttpSession s);
+
+	void updateSplitPayment(SruModel sru,HttpSession s);
 	
 //	/List<SruModel> sruWebEftResolveList(HttpSession s);
 
