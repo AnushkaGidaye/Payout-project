@@ -184,7 +184,6 @@ public class CentralFileUploadController {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		System.out.println("userName" + userName);
 
 		if (btnVal.contains("btnVal")) {
 
@@ -269,6 +268,11 @@ public class CentralFileUploadController {
 
 			int i;
 			i = uplserviceimpl.upltotElec();
+			
+			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='Hold' where FinalRemark in ('HOLD FOR SAMPLING/EXCEPTION','HOLD FOR EXCEPTION','HOLD FOR SAMPLING','HOLD IN CORDYS','SAMPLING OK BUT TDS PENDING')");
+			
+			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='PENDING' where Final Remark='DISBURSAL_ELIGIBLE'");
+			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='PRN REVERSED'  where FinalRemark in ('BANK REJECTION','CORDYS REVERSAL','EXCEPTION REVERSAL','HOLD REVERSAL','Refund Reversal','SAMPLING REVERSAL')");
 
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
@@ -296,10 +300,19 @@ public class CentralFileUploadController {
 
 			int i;
 			i = uplserviceimpl.upltotcheq();
+			
+		
+//			Jdbctemplate.update("UPDATE [payout].[dbo].[tbl_totcheque] SET PrintingDate = FORMAT(CONVERT(datetime, PrintingDate,120),'dd-MM-yyyy') where PrintingDate !='Reverse'");
+//			Jdbctemplate.update("UPDATE [payout].[dbo].[tbl_totcheque] SET DispatchDate = FORMAT(CONVERT(datetime, DispatchDate), 'dd-MM-yyyy') where DispatchDate !='Reversed'");
+			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set DispatchDate='Reversed' ,ChequeNo='Not Print', PrintingDate='Reverse' where FinalDecision='Cordys Reversed'");
+			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set DispatchDate='Not Print' ,ChequeNo='Not Print', PrintingDate='DISBURSAL_ELIGIBLE' where FinalDecision='DISBURSAL_ELIGIBLE'");
 
+			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set DispatchDate='HOLD' ,ChequeNo='Not Print', PrintingDate='HOLD' where FinalDecision='EXCEPTION PENDING'");
+
+			
 			Jdbctemplate.update(
-					"update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
-			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set upl_name = '" + userName + "'");
+					"update [payout].[dbo].[tbl_totcheque] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set upl_name = '" + userName + "'");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Cheque ToT File uploaded sucessfully");
@@ -325,8 +338,8 @@ public class CentralFileUploadController {
 			i = uplserviceimpl.uplDisSpool();
 
 			Jdbctemplate.update(
-					"update [payout].[dbo].[disbursalspoolcases] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
-			Jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set upl_name = '" + userName + "'");
+					"update [payout].[dbo].[tbl_disbursalspool] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool] set upl_name = '" + userName + "'");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Disbursal Spool File uploaded sucessfully");

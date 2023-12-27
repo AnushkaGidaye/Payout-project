@@ -109,14 +109,6 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 						+ "WHERE StandardRemarks = '1 - PRN Reversed'\r\n" + "AND NOT EXISTS (\r\n"
 						+ "    SELECT 1 \r\n" + "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n"
 						+ "    WHERE rr.PRNNo = ttc.PRNNo\r\n" + ")");
-//		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocess] (\r\n"
-//				+ "    SpoolDate, CustomerName, PRNNo, mode, PolicyNo, Amount,\r\n"
-//				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR\r\n" + ") \r\n" + "SELECT \r\n"
-//				+ "    Date, CustomerName, PRN, ReqnType, contractNo, NetAmt,\r\n"
-//				+ "    ClientID,PaymentReason, Productcode, FinalRemark,DESCR FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
-//				+ "WHERE DisbursalDate = 'PRN REVERSED'\r\n" + "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n"
-//				+ "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
-//				+ ");\r\n" + "");
 
 		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocess] (\r\n"
 				+ "    SpoolDate, CustomerName, PRNNo, mode, PolicyNo, Amount,\r\n"
@@ -137,9 +129,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set Ageing=DATEDIFF(day, CONVERT(DATE, ReprocessRequestDate, 103), CONVERT(DATE, TillDate, 103))");
 		jdbctemplate.update(
 				"update a set a.[Aging Tat] = b.AgingTat from [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[PayoutAging] b where a.Ageing=b.Aging");
-//		jdbctemplate.update(
-//				"update a set a.Vendor = b.vendor from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type");
-    	jdbctemplate.update(
+     	jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA/CAMS' where PaymentType in ('SU','RP_SU','PW','RP_PW')");
 		jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA',OWNERSHIP='Akshata Labde' where DESCR  like '%MMT%' ");
@@ -229,18 +219,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set DecisionReason='Cordys Reversal' where Mode='1' and (DecisionReason is null  or DecisionReason='')");
 
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
+
 
 		return false;
 	}

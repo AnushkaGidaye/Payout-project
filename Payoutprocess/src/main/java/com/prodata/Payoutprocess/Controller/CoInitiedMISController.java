@@ -67,12 +67,12 @@ public class CoInitiedMISController {
 
 		}else if ("Product Code".equalsIgnoreCase(dropdownfiles.trim())) {
 
-			fileProcessor = context.getBean(CoInitiProdoctController.class);
+			fileProcessor = context.getBean(CoiniProductController.class);
 
 
 		}else if ("CPD_ELE".equalsIgnoreCase(dropdownfiles.trim())) {
 
-			fileProcessor = context.getBean(CoInitiProdoctController.class);
+			fileProcessor = context.getBean(CoInitiCPDELEController.class);
 
 
 		} else {
@@ -90,9 +90,14 @@ public class CoInitiedMISController {
 			model.addAttribute("validationMessage", "Base File  Sucessfully Uploaded ...!");
 
 		} 
-		else if (response.equals("ProductSucess")) {
+		else if (response.equals("ProSucess")) {
 
 			model.addAttribute("validationMessage", "Product Code File Sucessfully Uploaded ...!");
+
+		}
+		else if (response.equals("CPDSucess")) {
+
+			model.addAttribute("validationMessage", "CPD ELE File Sucessfully Uploaded ...!");
 
 		}
 	

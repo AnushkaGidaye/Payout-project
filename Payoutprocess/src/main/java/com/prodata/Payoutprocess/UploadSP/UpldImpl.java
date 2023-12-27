@@ -110,7 +110,7 @@ public class UpldImpl implements UploadRepo {
 	@Override
 	public boolean uplDisSpoolfile(String string) {
 		try(Connection con = datasource.getConnection()) {
-			CallableStatement cs = con.prepareCall("{ call [dbo].[SP_DisbursalSpoolCasesUpload](?) }");
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplCentralSpoolFile](?) }");
 			cs.setString(1, string);
 			cs.execute();
 			cs.close();

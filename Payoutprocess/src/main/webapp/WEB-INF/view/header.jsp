@@ -102,7 +102,7 @@
 											
 											<div class="col-sm-4 col-md-4">
 
-												<a class="custom" href="../Comapny/CoIniPage"
+												<a class="custom" href="../Comapny/coIniPage"
 													data-bs-auto-close="outside">Co Initiated MIS</a>
 
 											</div>
