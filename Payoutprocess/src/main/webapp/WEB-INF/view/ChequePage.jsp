@@ -49,6 +49,9 @@
 
 	<div class="navigationn" id="left">
 		<ul>
+		    <li><a href="../Cheque/allocate"> <span class="icon">&#128203;</span> <span class="title"
+					id="lef">Allocation</span>
+			</a></li>
 			<li><a href="../Cheque/ChequeCases"> <span class="icon">&#128187;</span> <span class="title" id="lef">Data
 						Entry</span>
 			</a></li>
@@ -101,9 +104,7 @@
 			<li><a href="../Cheque/cheqUnclaimCasesPull"> <span class="icon">&#128203;</span> <span class="title"
 					id="lef">Unclaim Cases</span>
 			</a></li>
-			<li><a href="../Cheque/allocate"> <span class="icon">&#128203;</span> <span class="title"
-					id="lef">Allocation</span>
-			</a></li>
+			
 			
 
 		</ul>

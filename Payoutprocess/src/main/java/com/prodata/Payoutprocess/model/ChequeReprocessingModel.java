@@ -3664,11 +3664,7 @@ public class ChequeReprocessingModel {
 		this.passbook = passbook;
 		this.bankStatement = bankStatement;
 		this.branchname = branchname;
-
-
-
-		
-
+}
 
 
 
@@ -3676,18 +3672,26 @@ public class ChequeReprocessingModel {
 
 
 
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource,String days, String ageing, 
+			String ownershhip,String status,String reason,String prn,String discrepancyRemark, String currentStatus,
+			String holdFlag, String unclaimRemarkBy, String unclaimRemarkDate) {
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.days = days;
+		this.ageing = ageing;
+		this.ownershhip = ownershhip;
+		this.status = status;
+		this.reason = reason;
+		this.prn = prn;
+	    this.discrepancyRemark = discrepancyRemark;
+		this.currentStatus = currentStatus;
+		this.holdFlag = holdFlag;
+		this.unclaimRemarkBy = unclaimRemarkBy;
+		this.unclaimRemarkDate = unclaimRemarkDate;
+	
 
-
-
-
-
-
-
-
-
-		
-
-		
 	}
 
 

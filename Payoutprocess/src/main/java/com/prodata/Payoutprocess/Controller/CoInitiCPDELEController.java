@@ -17,7 +17,7 @@ import com.prodata.Payoutprocess.Service.CoInitedService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
-public class CoInitiProdoctController implements UploadProcessor {
+public class CoInitiCPDELEController implements UploadProcessor {
 	
 	@Autowired 
 	CoInitedService coInitedService;
@@ -76,7 +76,7 @@ public class CoInitiProdoctController implements UploadProcessor {
 			e.printStackTrace();
 			return "column";
 		}
-		return "ProductSucess";
+		return "CPDSucess";
 	}
 
 }
