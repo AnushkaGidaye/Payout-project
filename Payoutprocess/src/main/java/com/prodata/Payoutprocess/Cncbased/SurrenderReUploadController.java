@@ -186,6 +186,11 @@ public class SurrenderReUploadController {
 
 			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
 		}
+		
+		else if (response.equals("column")) {
+
+			model.addAttribute("notvalidationMessage", "File Not Uploaded ! Please check Filename !");
+		}
 
 		List<String> uploadList2 = surrenderRepo.fetchFileNameRE();
 		model.addAttribute("uploadList2", uploadList2);

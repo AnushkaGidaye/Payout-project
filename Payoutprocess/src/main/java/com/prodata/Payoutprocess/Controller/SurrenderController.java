@@ -550,7 +550,7 @@ public class SurrenderController {
 		return "ToDoListSurrenderAssignmentResol";
 
 	}
-	
+
 	@PostMapping("/searchReversalTOTCase")
 	public String searchReversalTOTCase(@RequestParam("policyno") String policyno, HttpSession s, Model m,
 			UserModel user) {
