@@ -7,7 +7,7 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-	
+
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +15,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.SruRepo;
@@ -810,8 +811,7 @@ public class SruRepoImpl implements SruRepo {
 
 	@Override
 	public int sruWebEftResolveCount(HttpSession s) {
-		int count = jdbctemplate.queryForObject(
-				"SELECT count(*)  FROM [payout].[dbo].[sru_masterfile]", Integer.class);
+		int count = jdbctemplate.queryForObject("SELECT count(*)  FROM [payout].[dbo].[sru_masterfile]", Integer.class);
 		return count;
 	}
 
@@ -820,11 +820,11 @@ public class SruRepoImpl implements SruRepo {
 		List<SruModel> l = jdbctemplate.query(
 
 				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype from [payout].[dbo].[sru_masterfile]",
-				new SruCaseRowMapper());
+				new SruCaseRowMapper1());
 		return l;
 	}
 
-	private static class SruCaseRowMapper implements RowMapper<SruModel> {
+	private static class SruCaseRowMapper1 implements RowMapper<SruModel> {
 		@Override
 		public SruModel mapRow(ResultSet rs, int rowNum) throws SQLException {
 			SruModel sru = new SruModel();
@@ -837,8 +837,30 @@ public class SruRepoImpl implements SruRepo {
 			return sru;
 		}
 	}
-	
 
+	@Override
+	public void updateSplitDiscrepancy(SruModel sru, HttpSession s) {
+		
+	}
 
+	@Override
+	public void updateSplitPayment(SruModel sru,HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		jdbctemplate.update(
+				"insert into [payout].[dbo].[sru_masterfile] (policyno,callid,paymentmode,bankaccno,ifsc,finalamt,micrcode,mergeifsc,bankname,nmcode,branchname,productcode,paymentreason,paymentype,remarks,bankproof,onersstatus,CurrentStatus,flag,status,assignto,processdate,splitpayment) "
+						+ "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'Web Payment','OK TO PROCESS','D','Process','"
+						+ username + "','" + today + "','webPayment')",
+				sru.getSplitPolicyNO(), sru.getSplitCallId(), sru.getSplitPaymentMode(), sru.getSplitAccNo(),
+				sru.getSplitIfscCode(), sru.getSplitFinalAmt(), sru.getSplitMicrCode(), sru.getSplitMergeIfsc(),
+				sru.getSplitBankName(), sru.getSplitNmCode(), sru.getSplitBranchName(), sru.getSplitProductCode(),
+				sru.getSplitPaymentReason(), sru.getSplitPaymentType(), sru.getSplitRemarks(), sru.getSplitBankProof());
+	}
 
 }

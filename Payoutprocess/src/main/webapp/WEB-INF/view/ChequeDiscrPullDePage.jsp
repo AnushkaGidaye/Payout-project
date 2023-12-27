@@ -718,6 +718,8 @@
 											<div class="col-sm-8 col-md-8 p-5 ">
 												<table class="discdetails">
 													<tr>
+													
+													
 														<td width="18%">Discrepancy Raised Ind <span
 															style="color: red;">*</span> :
 														</td>
@@ -729,6 +731,10 @@
 																<option value="no"
 																	${discrplist.getDiscrepancyRaised()=='No'?'selected':''}>No</option>
 														</select></td>
+														
+														
+													
+													
 													</tr>
 													<tr>
 														<br>
@@ -737,16 +743,21 @@
 
 														<td>Discrepancy Tag :</td>
 														<td>
+														<div>
+														
+													
+														</div>
+														
 															<div class="disctag" id="reasonsdis">
 
-																<form:checkboxes var="displaydata" id="discripancytag"
-																	name="discrepancyTag" items="${ displaydata }"
-																	path="displaydata" />
-																</br> <input type="checkbox" name="discrepancyTag"
-																	id="othersreason" checked> <span id="others">OTHER</span>
-																<input type="text" name="discrepancyTag" id="adddiscr"
-																	value="${discrplist.getDiscrepancyTag()}"
-																	autocomplete="off">
+																
+																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyTag"
+																items="${displaydata}" path="displaydata" />   
+																</br> 
+																<input type="checkbox" name="discrepancyTag"
+																	 id="othersreason" checked > <span
+																	id="others"  >OTHER</span> <input type="text"
+																	name="discrepancyTag" id="adddiscr" value="${discrplist.getDiscrepancyTag()}" autocomplete="off">
 
 															</div>
 														</td>

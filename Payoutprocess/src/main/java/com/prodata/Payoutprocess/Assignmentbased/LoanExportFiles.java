@@ -73,6 +73,10 @@ public class LoanExportFiles {
 
 				export = context.getBean(LoanDataEntryExport.class);
 
+			} else if ("Re1 Authentication".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(LoanOneRsAuthenticationExport.class);
+
 			}
 
 			response = export.fileexport(startdate, enddate, s);

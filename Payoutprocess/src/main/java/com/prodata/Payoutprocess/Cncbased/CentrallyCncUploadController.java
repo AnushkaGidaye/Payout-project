@@ -32,7 +32,6 @@ public class CentrallyCncUploadController implements FileProcessor {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		System.out.println("userName" + userName);
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");

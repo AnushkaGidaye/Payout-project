@@ -1,0 +1,102 @@
+package com.prodata.Payoutprocess.Cncbased;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.prodata.Payoutprocess.Service.FreelookService;
+import com.prodata.Payoutprocess.Service.NbrService;
+import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.repo.FreelookRepo;
+import com.prodata.Payoutprocess.repo.NbrRepo;
+
+@Controller
+@RequestMapping("/UploadNbrFile")
+
+public class NbrUploadController {
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
+	@Autowired
+	NbrRepo nbrRepo;
+
+	@Autowired
+	NbrService nbrService;
+
+	@Autowired
+	ApplicationContext context;
+
+	List<String> allFiles = new ArrayList<>(); // Initialize with all available files
+
+	@GetMapping("/")
+	public String index(Model model) {
+		model.addAttribute("remainingFiles", allFiles);
+		return "freelook";
+	}
+
+	@PostMapping("/uploadFile")
+	public String freelookrefundupload(@RequestParam("file") MultipartFile file,
+			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
+			throws IOException, IndexOutOfBoundsException {
+
+		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
+			model.addAttribute("notvalidationMessage", "Please Select File...!");
+			return "column";
+		}
+
+		UploadProcessor fileProcessor = null;
+
+		// FileProcessor filePr= null;
+		System.out.println("file  " + dropdownfiles);
+
+		 if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(NbrPayoutContractLevelPrompt.class);
+
+		} else if ("Payout_Collection_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
+
+ 			fileProcessor = context.getBean(NbrPayoutCollectionPromptUpload.class);
+
+		}  		 
+  		else {
+
+			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
+
+			return "NewBusinessRefund";
+
+		}
+
+		String response = fileProcessor.processFile(file, s);
+
+		 if (response.equals("payoutcontractsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("payoutcollectionsucess")) {
+
+			model.addAttribute("validationMessage", "Payout Collection Prompt File Sucessfully Uploaded ...!");
+		} 
+ 
+		
+		List<String> uploadList = nbrRepo.fetchFileName();
+		model.addAttribute("uploadList", uploadList);
+
+		return "NewBusinessRefund";
+	}
+ 
+}

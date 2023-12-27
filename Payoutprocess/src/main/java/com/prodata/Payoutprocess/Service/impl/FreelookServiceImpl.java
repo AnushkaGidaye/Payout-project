@@ -37,6 +37,7 @@ public class FreelookServiceImpl  implements FreelookService {
 	@Override
 	public int freelookCount(HttpSession s) {
 		return freelookRepo.freelookCount(s);
+		
 
 	}
 

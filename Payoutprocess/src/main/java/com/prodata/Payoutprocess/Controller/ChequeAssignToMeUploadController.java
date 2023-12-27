@@ -82,6 +82,8 @@ public class ChequeAssignToMeUploadController implements UploadProcessor {
 
 			Bouploadservice.insertAssignToMefile(paramList, s);
 
+			jdbctemplate.update("update a set a.AssignmentResolveFlag='Y',a.Discflag='N',a.current_status='AssignmentResolve' from [payout].[dbo].[cheque_reprocessing_revalidation] a ,[payout].[dbo].[ChequeAssignToMe] b where a.policyno=b.PolicyNo and a.Discflag='Y'");
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";

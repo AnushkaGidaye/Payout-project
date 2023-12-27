@@ -690,28 +690,41 @@
 														</td>
 														<td><select id="selectchoice" name="discrepancyRaised">
 
-																<option value="yes" id="Discrepancy">Yes</option>
-																<option value="no" selected>No</option>
+																<option value="yes" id="Discrepancy" ${policylist.getDiscrepancyRaised()=='Yes'?'selected':''}>Yes</option>
+																<option value="no" ${policylist.getDiscrepancyRaised()=='No'?'selected':''}>No</option>
 														</select></td>
 													</tr>
 													<tr>
 													<tr>
 
-
-														<td>Discrepancy Tag :</td>
-														<td>
-															<div class="disctag" id="reasonsdis" style="display: none;" >
-
-																<form:checkboxes var="displaydata" id="discripancytag" name="discrepancyTag"
-																	items="${ displaydata }" path="displaydata" />
-																<!-- </br>  -->
-																<input type="checkbox" name="DiscrepancyTag"
-																	value="${ displaydata }" id="othersreason"> <span
-																	id="others">OTHER</span> <input type="text"
-																	name="discrepancyTag" id="adddiscr" autocomplete="off">
-
-															</div>
+<td>Discrepancy Tag :</td>
+       <td>
+	    <textarea rows="4"  id="discrepancyTag" name="discrepancyTag" cols="50"> "${policylist.getDiscrepancyTag()}"
+														
+														</textarea>
 														</td>
+<!-- 														<td>Discrepancy Tag :</td> -->
+<!-- 														<td> -->
+<!-- 															<div class="disctag" id="reasonsdis" -->
+<!-- 																style="display: none;"> -->
+
+<%-- 																<form:checkboxes var="displaydata" id="discripancytag" --%>
+<%-- 																	name="discrepancyTag" items="${ displaydata }" --%>
+<%-- 																	path="displaydata" /> --%>
+<!-- 																</br>  -->
+<!-- 																<input type="checkbox" name="DiscrepancyTag" -->
+<%-- 																	value="${ displaydata }" id="othersreason"> <span --%>
+<!-- 																	id="others">OTHER</span> <input type="text" -->
+<!-- 																	name="discrepancyTag" id="adddiscr" -->
+<%-- 																	value="${policylist.getDiscrepancyTag()}" --%>
+<!-- 																	autocomplete="off"> -->
+
+<!-- 															</div> -->
+
+														
+															
+														</td>
+														
 
 														<%-- 
 										 			<td>Discrepancy Tag :</td>

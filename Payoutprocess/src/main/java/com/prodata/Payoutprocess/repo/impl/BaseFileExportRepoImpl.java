@@ -472,7 +472,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13), rs.getString(14), rs.getString(15));
+							rs.getString(13), rs.getString(14), rs.getString(15),null,null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -526,7 +526,12 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<Export_SamplingFile> SamplingConsoReport() {
 
 		//final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate'";
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile]";
+		//final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile]";
+		//final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile]";
+		jdbcTemplate.update("update payoutfile set finaldisreason=finalRemark where finalRemark is not null");
+		jdbcTemplate.update("update payoutfile set finaldisreason=discripancyreason where discripancyreason is not null");
+		jdbcTemplate.update("update payoutfile set finaldisreason='No Mandate' where remark='No Mandate'");
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finaldisreason,assignto,processdate from [payout].[dbo].[payoutfile]";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -536,7 +541,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13), rs.getString(14), null, null,null);
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),rs.getString(17),null);
 					studentList.add(student);
 				}
 				return studentList;

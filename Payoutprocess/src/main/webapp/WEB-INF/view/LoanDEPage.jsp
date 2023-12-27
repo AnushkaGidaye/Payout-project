@@ -168,7 +168,7 @@
 
 														<tr>
 															<td>Customer Name :</td>
-															<td><input type="text" name="CustomerName" readonly
+															<td><input type="text" name="CustomerName" readonly size=35
 																tabindex=-1 value="${policylist.getCustomerFullName() }"
 																onCopy="return false" onPaste="return false"></td>
 														</tr>
@@ -433,7 +433,7 @@
 
 														<td>M-IFSC code :<span class="starmark"></span></td>
 														<td><input type="text" name="ifsc"
-															value="${policylist.getMasterIFSC()}" id="mifscCode1"
+															 id="mifscCode1"
 															value="" onblur="getIfscDetails(this)"
 															 onDrag="return false"
 															onDrop="return false" autocomplete="off"><input
@@ -549,7 +549,7 @@
 														<td>Cust Name :</td>
 														<td><input type="text" name="CustomerName"
 															tabindex=-1 value="${policylist.getCustomerFullName() }"
-															onCopy="return false" onDrag="return false"
+															onCopy="return false" onDrag="return false" size=35
 															onDrop="return false" onPaste="return false"></td>
 													</tr>
 													<tr>

@@ -311,5 +311,32 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
+	
+	
+	@PostMapping("/upldisSpoolFile")
+	public String upldisSpoolFile(Model m, @RequestParam("disVal") String disVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (disVal.contains("disVal")) {
+
+			int i;
+			i = uplserviceimpl.uplDisSpool();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[disbursalspoolcases] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set upl_name = '" + userName + "'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Disbursal Spool File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Disbursal Spool File uploaded Unsucessfully");
+			}
+
+		}
+
+		return "header";
+	}
 
 }
