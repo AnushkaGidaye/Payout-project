@@ -63,8 +63,7 @@ public class CentralFileUploadController {
 
 			fileProcessor = context.getBean(CentrallyIBankCNCUpload.class);
 
-		}
-		else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Hold File".equalsIgnoreCase(dropdownfiles)) {
 
 //			String j = "";
 //
@@ -103,7 +102,7 @@ public class CentralFileUploadController {
 
 			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
-		}else if ("Aging".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Aging".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(PayoutAgingController.class);
 
@@ -168,7 +167,7 @@ public class CentralFileUploadController {
 		} else if (response.equals("MergeFilesucess")) {
 			model.addAttribute("validationMessageass", "New Bank merge File Uploaded Sucessfully ...");
 
-		}else if (response.equals("Agingsucess")) {
+		} else if (response.equals("Agingsucess")) {
 			model.addAttribute("validationMessageass", "Aging  File Uploaded Sucessfully ...");
 
 		} else if (response.equals("column")) {
@@ -230,7 +229,7 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
+
 	@PostMapping("/uplcncFile")
 	public String uplcncFile(Model m, @RequestParam("cncVal") String cncVal, HttpSession s) {
 
@@ -256,7 +255,6 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
 
 	@PostMapping("/upltotElectrFile")
 	public String upltotElectrFile(Model m, @RequestParam("eleVal") String eleVal, HttpSession s) {
@@ -268,11 +266,15 @@ public class CentralFileUploadController {
 
 			int i;
 			i = uplserviceimpl.upltotElec();
-			
-			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='Hold' where FinalRemark in ('HOLD FOR SAMPLING/EXCEPTION','HOLD FOR EXCEPTION','HOLD FOR SAMPLING','HOLD IN CORDYS','SAMPLING OK BUT TDS PENDING')");
-			
-			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='PENDING' where Final Remark='DISBURSAL_ELIGIBLE'");
-			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='PRN REVERSED'  where FinalRemark in ('BANK REJECTION','CORDYS REVERSAL','EXCEPTION REVERSAL','HOLD REVERSAL','Refund Reversal','SAMPLING REVERSAL')");
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='Hold' where FinalRemark in ('HOLD FOR SAMPLING/EXCEPTION','HOLD FOR EXCEPTION','HOLD FOR SAMPLING','HOLD IN CORDYS','SAMPLING OK BUT TDS PENDING')");
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='PENDING' where FinalRemark='DISBURSAL_ELIGIBLE'");
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='PRN REVERSED'  where FinalRemark in ('BANK REJECTION','CORDYS REVERSAL','EXCEPTION REVERSAL','HOLD REVERSAL','Refund Reversal','SAMPLING REVERSAL')");
 
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
@@ -288,8 +290,7 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
-	
+
 	@PostMapping("/upltotChequeFile")
 	public String upltotChequeFile(Model m, @RequestParam("cheqVal") String cheqVal, HttpSession s) {
 
@@ -300,16 +301,17 @@ public class CentralFileUploadController {
 
 			int i;
 			i = uplserviceimpl.upltotcheq();
-			
-		
+
 //			Jdbctemplate.update("UPDATE [payout].[dbo].[tbl_totcheque] SET PrintingDate = FORMAT(CONVERT(datetime, PrintingDate,120),'dd-MM-yyyy') where PrintingDate !='Reverse'");
 //			Jdbctemplate.update("UPDATE [payout].[dbo].[tbl_totcheque] SET DispatchDate = FORMAT(CONVERT(datetime, DispatchDate), 'dd-MM-yyyy') where DispatchDate !='Reversed'");
-			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set DispatchDate='Reversed' ,ChequeNo='Not Print', PrintingDate='Reverse' where FinalDecision='Cordys Reversed'");
-			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set DispatchDate='Not Print' ,ChequeNo='Not Print', PrintingDate='DISBURSAL_ELIGIBLE' where FinalDecision='DISBURSAL_ELIGIBLE'");
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_totcheque] set DispatchDate='Reversed' ,ChequeNo='Not Print', PrintingDate='Reverse' where FinalDecision='Cordys Reversed'");
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_totcheque] set DispatchDate='Not Print' ,ChequeNo='Not Print', PrintingDate='DISBURSAL_ELIGIBLE' where FinalDecision='DISBURSAL_ELIGIBLE'");
 
-			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set DispatchDate='HOLD' ,ChequeNo='Not Print', PrintingDate='HOLD' where FinalDecision='EXCEPTION PENDING'");
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_totcheque] set DispatchDate='HOLD' ,ChequeNo='Not Print', PrintingDate='HOLD' where FinalDecision='EXCEPTION PENDING'");
 
-			
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_totcheque] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set upl_name = '" + userName + "'");
@@ -324,8 +326,7 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
-	
+
 	@PostMapping("/upldisSpoolFile")
 	public String upldisSpoolFile(Model m, @RequestParam("disVal") String disVal, HttpSession s) {
 
