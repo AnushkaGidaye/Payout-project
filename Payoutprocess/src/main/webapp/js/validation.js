@@ -104,6 +104,8 @@ $("#mifscCode").blur(
 			$("#totelcbtn").show();
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
+			$("#totcheqbtn").hide();
+
 		}
 		else if (selectedValue == 'TOT Cheque') {
 			$("#choose, #upload").hide();
@@ -129,6 +131,8 @@ $("#mifscCode").blur(
 			$("#totelcbtn").hide();
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
+			$("#totcheqbtn").hide();
+
 		}
 	});
 
