@@ -548,18 +548,28 @@
 																</td>
 																<td><select id="selectchoice">
 
-																		<option value="yes">Yes</option>
-																		<option value="no" selected>No</option>
+																		<option value="yes"
+																			${discrplist.getDiscrepancyRaised()=='Yes'?'selected':''}>Yes</option>
+																		<option value="no"
+																			${discrplist.getDiscrepancyRaised()=='No'?'selected':''}>No</option>
 																</select></td>
 															</tr>
 															<tr>
+															<tr>
+																<td>Discrepancy Remark :</td>
+																<td><input type="text" id="discPool"
+																	name="DiscrepancyTag"
+																	value="${policylist.getStandardremark()}"
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false"></td>
+															</tr>
+															<br>
 															<tr>
 
 
 																<td>Discrepancy Tag :</td>
 																<td>
-																	<div class="disctag" id="reasonsdis"
-																		style="display: none;">
+																	<div class="disctag" id="reasonsdis"">
 
 																		<form:checkboxes var="displaydata" id="discripancytag"
 																			name="DiscrepancyTag" items="${ displaydata }"
@@ -568,7 +578,9 @@
 																		<input type="checkbox" name="DiscrepancyTag"
 																			value="${ displaydata }" id="othersreason"> <span
 																			id="others">OTHER</span> <input type="text"
-																			name="otherdis" id="adddiscr" autocomplete="off">
+																			name="otherdis" id="adddiscr"
+																			value="${discrplist.getDiscrepancyTag()}"
+																			autocomplete="off">
 
 																	</div>
 																</td>
@@ -578,14 +590,18 @@
 
 
 															</tr>
-															
+
+
+
+															<br>
+
 															<tr>
-														<td>Reserved Pool :</td>
-														<td><input type="text" id="reservedPool"
-															name="reservedPool" value="" onCopy="return false"
-															onDrag="return false" onDrop="return false"
-															onPaste="return false"></td>
-													</tr>
+																<td>Reserved Pool :</td>
+																<td><input type="text" id="reservedPool"
+																	name="reservedPool" value="" onCopy="return false"
+																	onDrag="return false" onDrop="return false"
+																	onPaste="return false"></td>
+															</tr>
 
 
 
