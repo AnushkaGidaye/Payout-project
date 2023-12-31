@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Controller.ChequeAgingController;
 import com.prodata.Payoutprocess.Controller.ChequeAssignToMeUploadController;
 import com.prodata.Payoutprocess.Controller.ChequeStopPaymentResponceController;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
@@ -144,6 +145,9 @@ public class ChequeUploadController {
 		}else if ("PRN Upload".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChequePrnUploadController.class);
+		}else if ("Cheque Reprocessing Aging".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChequeAgingController.class);
 		}
 
 		else {
@@ -238,6 +242,10 @@ public class ChequeUploadController {
 		}else if (response.equals("GokurSucess")) {
 
 			model.addAttribute("validationMessage", "Gokur 	File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("AgeingSucess")) {
+
+			model.addAttribute("validationMessage", " Cheque Ageing File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("column")) {
 

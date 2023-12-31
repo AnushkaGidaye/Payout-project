@@ -17,4 +17,7 @@ public interface UploadRepo {
 
 	boolean uplDisSpoolfile(String string);
 	
+	boolean uplDisTotfile(String string);
+
+	
 }

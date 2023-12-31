@@ -351,5 +351,34 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
+	
+	
+	@PostMapping("/upldisTotFile")
+	public String upldisTotFile(Model m, @RequestParam("distotVal") String distotVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (distotVal.contains("distotVal")) {
+
+			int i;
+			i = uplserviceimpl.uplDisTotSpool();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_DisbursalTOTFile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update("update [payout].[dbo].[tbl_DisbursalTOTFile] set upl_name = '" + userName + "'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Disbursal TOT File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Disbursal TOT File uploaded Unsucessfully");
+			}
+
+		}
+
+		return "header";
+	}
+	
+	
 
 }

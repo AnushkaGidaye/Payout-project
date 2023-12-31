@@ -488,7 +488,9 @@ public class ChequeMisExport implements ExportProcessor {
 		headerCell44.setCellValue("Department");
 		headerCell44.setCellStyle(style);
 		
-		List<ChequeReprocessingModel> transactionList = chequeRepo.chequeMisfile(startdate, enddate);
+//		List<ChequeReprocessingModel> transactionList = chequeRepo.chequeMisfile(startdate, enddate);
+		List<ChequeReprocessingModel> transactionList = chequeRepo.chequeMisfile();
+
 		for (int row = 1; row <= transactionList.size(); row++) {
 
 			XSSFRow empDataRow = sheet.createRow(row);
@@ -563,7 +565,7 @@ public class ChequeMisExport implements ExportProcessor {
 			accountNo.setCellValue(transactionList.get(row - 1).getAccountNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
 			nMCode.setCellValue(transactionList.get(row - 1).getnMCode());
-			mode.setCellValue(transactionList.get(row - 1).getMode());
+			mode.setCellValue(transactionList.get(row - 1).getReqnType());
 			clientNo.setCellValue(transactionList.get(row - 1).getClientNumber());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
 			assigneeName.setCellValue(transactionList.get(row - 1).getAssigneeName());

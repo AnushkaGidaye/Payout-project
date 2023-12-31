@@ -59,10 +59,10 @@
 
 
                      <div class="col-sm-12 col-md-12" style="text-align: center;">
-						<label><b>Policy No :</b></label> <input type="text"
-							name="policyno" id="policyno">
-						<button type="submit" formaction="../Cheque/searchCase"
-							name="search"  class="search searchData">Search</button>
+<!-- 						<label><b>Policy No :</b></label> <input type="text" -->
+<!-- 							name="policyno" id="policyno"> -->
+<!-- 						<button type="submit" formaction="../Cheque/searchCase" -->
+<!-- 							name="search"  class="search searchData">Search</button> -->
 						<br> <br>
 						<div align="center">
 							<button type="submit" formaction="../Cheque/chequePage"
@@ -93,7 +93,7 @@
 			<div class="panel-group">
 				<div class="panel panel-primary">
 					<div class="panel-heading" id="refont" align="center">
-						<b>PRN Cases (${count })</b>
+						<b>Multi Trans Pull Cases (${count })</b>
 					</div>
 					<div class="panel-body">
 						<div class="row mainrow">

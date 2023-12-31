@@ -59,5 +59,6 @@ public interface BoUploadRepo {
 
 	public String insertAssignToMefile(String query, List<MapSqlParameterSource> params);
 
+	public String insertPayoutAgingfile(String query, List<MapSqlParameterSource> params);
 
 }

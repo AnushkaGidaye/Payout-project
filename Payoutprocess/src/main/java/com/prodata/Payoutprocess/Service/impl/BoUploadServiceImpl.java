@@ -750,7 +750,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 	public String insertprnUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
-		String sql = "insert into [payout].[dbo].[chequePRNUpload]([callid],[policyno],[prn],[upl_date],[upl_name]) values (:policyNo,:callId,:prn,(SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "insert into [payout].[dbo].[chequePRNUpload]([policyno],[callid],[prn],[upl_date],[upl_name]) values (:policyNo,:callId,:prn,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
 		return Bouplrepo.insertPrnUpload(sql, paramList);
@@ -1091,6 +1091,28 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("channelDescription9", channelDescription9);
 		paramList.add(param);
 
+	}
+
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertAging(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		String sql = "INSERT INTO [payout].[dbo].[ChequeAgeing] ([Ageing],[AgeingTat],[upl_date],[upl_name])VALUES (:aging, :agingTat, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertPayoutAgingfile(sql, paramList);
+
+	}
+
+	@Override
+	public void insertAging(String aging, String agingTat, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("aging", aging);
+		param.addValue("agingTat", agingTat);
+		paramList.add(param);
 	}
 
 	
