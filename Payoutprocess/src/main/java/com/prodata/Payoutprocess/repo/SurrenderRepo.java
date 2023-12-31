@@ -155,6 +155,12 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno);
 
+	String updateHoldStatus(SurrenderModel surrender);
+
+	List<SurrenderModel> searchoneCase(String policyno, HttpSession s);
+
+	List<String> exportOneRs(HttpSession s);
+
 
 	
 

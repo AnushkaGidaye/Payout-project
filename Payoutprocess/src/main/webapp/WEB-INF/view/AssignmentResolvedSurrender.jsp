@@ -41,8 +41,6 @@
 <spring:url value="../js/validation.js" var="validationjs" />
 <script src="${ validationjs }"></script>
 
-<spring:url value="../js/cheque.js" var="chequejs" />
-<script src="${ chequejs }"></script>
 
 <spring:url value="../js/surrender.js" var="dejs" />
 <script src="${ dejs }"></script>
@@ -262,12 +260,13 @@
 											class="btn btn-info btn-sm" onclick="myFunctionmed()">show
 											& hide</button>
 									</div>
+
 									<div class="panel-body" id="showshowmedical">
 										<div class="row readonlydata">
 											<div class="col-sm-6 col-md-6 p-5 ">
 												<table class="fdetails">
 													<tr>
-														<td>Suspense Amount :</td>
+														<td>LPPS Amount :</td>
 														<td><input type="text" name="clientType"
 															id="lppsAmount" value="${policylist.getPayoutAmount()}"
 															onCopy="return false" onDrag="return false"
@@ -633,24 +632,33 @@
 													</tr>
 													<tr>
 													<tr>
+															<tr>
+																<td>Discrepancy Remark :</td>
+																<td><input type="text" id="discPool" readonly
+																	name="DiscrepancyTag"
+																	value="<c:out value='${policylist.getStandardremark()}'/>"
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false"
+																	style="width: 700px;"></td>
+															</tr>
+													<br>
 
+													<td>Discrepancy Tag :</td>
+													<td>
+														<div class="disctag" id="reasonsdis"
+															style="display: none;">
 
-														<td>Discrepancy Tag :</td>
-														<td>
-															<div class="disctag" id="reasonsdis"
-																style="display: none;">
+															<form:checkboxes var="displaydata" id="discripancytag"
+																name="discrepancyTag" items="${ displaydata }"
+																path="displaydata" />
+															<!-- </br>  -->
+															<input type="checkbox" name="DiscrepancyTag"
+																value="${ displaydata }" id="othersreason"> <span
+																id="others">OTHER</span> <input type="text"
+																name="discrepancyTag" id="adddiscr" autocomplete="off">
 
-																<form:checkboxes var="displaydata" id="discripancytag"
-																	name="discrepancyTag" items="${ displaydata }"
-																	path="displaydata" />
-																<!-- </br>  -->
-																<input type="checkbox" name="DiscrepancyTag"
-																	value="${ displaydata }" id="othersreason"> <span
-																	id="others">OTHER</span> <input type="text"
-																	name="discrepancyTag" id="adddiscr" autocomplete="off">
-
-															</div>
-														</td>
+														</div>
+													</td>
 
 													</tr>
 
@@ -749,15 +757,16 @@
 
 
 						<div class="chequebtndiv" align="center">
-							<input type="submit" name="submit" value="Save" class="save"
-								id="sav">
+							<input type="submit" name="submit" value="Save"
+								class="savResolved" id="savResolved">
 							<!-- <button>Save and Home</button> -->
-							<input type="submit" name="submit" value="Save and Next"
-								class="save" id="sav1">
-							<button type="reset">Reset</button>
-							<button type="button">
-								<a href="/mainapp/${controller}/show">Back</a>
-							</button>
+							<!-- 							<input type="submit" name="submit" value="Save and Next" -->
+							<!-- 								class="save" id="sav1"> -->
+							<!-- 							<button type="reset">Reset</button> -->
+							<button type="submit"
+								formaction="../surrender/getAssigResolvFile" name="back"
+								style="margin-right: 45px;" formmethod="get">Back</button>
+							</>
 						</div>
 
 

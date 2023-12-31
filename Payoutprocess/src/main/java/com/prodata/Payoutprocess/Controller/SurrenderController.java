@@ -61,7 +61,7 @@ public class SurrenderController {
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
 
-		jdbctemplate.batchUpdate("update [payout].[dbo].[Surrender_FileName] set flag='Y'");
+		jdbctemplate.batchUpdate("update [payout].[dbo].[Surrender_FileName] set flag='Y' where flag='N'");
 		List<String> uploadList1 = surrenderRepo.fetchFileName();
 		m.addAttribute("uploadList1", uploadList1);
 
@@ -72,7 +72,7 @@ public class SurrenderController {
 	@GetMapping("/reUpload2")
 	public String reUpload2(Model m) {
 
-		jdbctemplate.batchUpdate("update [payout].[dbo].[Surrender_FileName] set flag='Y'");
+		jdbctemplate.batchUpdate("update [payout].[dbo].[Surrender_FileName] set flag='Y' where  flag='N'");
 		List<String> uploadList2 = surrenderRepo.fetchFileNameRE();
 		m.addAttribute("uploadList2", uploadList2);
 
@@ -82,7 +82,7 @@ public class SurrenderController {
 
 	@GetMapping("/getFile")
 	public String getFile(Model m) {
-		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y'");
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y' where  flag='N'");
 		List<String> downloadlist = surrenderRepo.exportFetchFileName();
 		m.addAttribute("downloadlist", downloadlist);
 		return "Surrender";
@@ -90,7 +90,7 @@ public class SurrenderController {
 
 	@GetMapping("/getDisFile")
 	public String getDiscrepancy(Model m, RedirectAttributes redirect, HttpSession s) {
-		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y'");
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y' where flag='N' ");
 		List<String> downloadlist = surrenderRepo.exportDiscrepancy();
 		List<SurrenderModel> list = surrenderService.surrenderDiscrpancyCaseList(s);
 		int count = surrenderService.surrenderDiscrpancyCount(s);
@@ -104,7 +104,7 @@ public class SurrenderController {
 
 	@GetMapping("/getAssigResolvFile")
 	public String getAssigResolvFile(Model m, HttpSession s) {
-		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y'");
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y' where flag='N'");
 		List<String> downloadlist = surrenderRepo.exportAssignment(s);
 		List<SurrenderModel> list = surrenderService.surrenderAssigmentResolveCaseList(s);
 		int count = surrenderService.surrenderAssigmentResolveCount(s);
@@ -113,6 +113,19 @@ public class SurrenderController {
 		m.addAttribute("list", list);
 		m.addAttribute("downloadlist", downloadlist);
 		return "ToDoListSurrenderAssignmentResol";
+	}
+	
+	@GetMapping("/getOnersFile")
+	public String getOnersFile(Model m, HttpSession s) {
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y' where flag='N'");
+		List<String> downloadlist = surrenderRepo.exportOneRs(s);
+		int count = surrenderService.surrenderOneRupeeCount(s);
+		List<SurrenderModel> list = surrenderService.surrenderOneRupeeList(s);
+
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		m.addAttribute("downloadlist", downloadlist);
+		return "RsOneAuthSuList";
 	}
 
 //	@GetMapping("/getAssigResolvFile")
@@ -171,16 +184,16 @@ public class SurrenderController {
 	}
 
 	@GetMapping("/fetchDiscData") // database through fetch data UI with policy and call id
-	public String fetchDiscData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID,
+	public String fetchDiscData(@RequestParam("policyno") String policyno, @RequestParam("callid") String callID,
 			Model m, HttpSession s) {
 
-		System.out.println("policy " + policyNo);
+		System.out.println("policy " + policyno);
 		System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
 
-		List<SurrenderModel> policylist = surrenderService.fetchSurrenderDiscPolicy(policyNo, s, callID);
+		List<SurrenderModel> policylist = surrenderService.fetchSurrenderDiscPolicy(policyno, s, callID);
 		List<String> displaydata = surrenderService.fetchdiscripancytag();
 
 		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
@@ -357,11 +370,20 @@ public class SurrenderController {
 			@ModelAttribute SurrenderModel surrender, @RequestParam("policyno") String policyno,
 			@RequestParam("callid") String callID, Model m, HttpSession s, RedirectAttributes attributes) {
 
+		String holdflag = surrender.getHoldflag();
+
 //		if (discrepancy.getDiscrepancyTag() == null ) {
 
 //		if (surrender.getReservedPool() != null || surrender.getReservedPool() !='') {
 
-		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
+		if (surrender.getHoldflag() == "Y" && discrepancy.getDiscrepancyTag() == null
+				|| discrepancy.getDiscrepancyTag().isEmpty()) {
+
+			String updateHold = surrenderRepo.updateHoldStatus(surrender);
+			return "redirect:/surrender/SurrenderAssignmentResolved";
+		}
+
+		else if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
 			String updateOneRupee = surrenderRepo.updateOneRupeeResolve(surrender);
 			return "redirect:/surrender/SurrenderAssignmentResolved";
@@ -548,6 +570,23 @@ public class SurrenderController {
 		m.addAttribute("count", list.size());
 
 		return "ToDoListSurrenderAssignmentResol";
+
+	}
+	
+	@PostMapping("/searchOnersCase")
+	public String searchOnersCase(@RequestParam("policyno") String policyno, HttpSession s, Model m,
+			UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchoneCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "RsOneAuthSuList";
 
 	}
 

@@ -9,8 +9,6 @@ import org.springframework.stereotype.Component;
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
-import com.prodata.Payoutprocess.model.DiscrepancyModel;
-import com.prodata.Payoutprocess.model.SpoolModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 @Component

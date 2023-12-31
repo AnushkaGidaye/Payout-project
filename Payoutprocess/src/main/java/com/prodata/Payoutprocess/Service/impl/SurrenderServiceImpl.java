@@ -55,8 +55,8 @@ public class SurrenderServiceImpl implements SurrenderService {
 	}
 
 	@Override
-	public List<SurrenderModel> fetchSurrenderDiscPolicy(String policyNo, HttpSession s, String callID) {
-		return surrenderRepo.fetchSurrenderDiscPolicy(policyNo, s, callID);
+	public List<SurrenderModel> fetchSurrenderDiscPolicy(String policyno, HttpSession s, String callID) {
+		return surrenderRepo.fetchSurrenderDiscPolicy(policyno, s, callID);
 	}
 
 	@Override
@@ -149,6 +149,11 @@ public class SurrenderServiceImpl implements SurrenderService {
 	@Override
 	public List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchTOTReversePolicy(policyNo, s, callID );
+		}
+
+	@Override
+	public List<SurrenderModel> searchoneCase(HttpSession s, String policyno) {
+		return surrenderRepo.searchoneCase(policyno, s );
 		}
 
 	

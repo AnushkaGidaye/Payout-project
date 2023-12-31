@@ -58,4 +58,6 @@ public interface SurrenderService {
 
 	List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno);
 
+	List<SurrenderModel> searchoneCase(HttpSession s, String policyno);
+
 }

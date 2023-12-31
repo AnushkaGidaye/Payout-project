@@ -734,12 +734,11 @@
 							<input type="submit" name="submit" value="Save" class="save"
 								id="sav">
 							<!-- <button>Save and Home</button> -->
-							<input type="submit" name="submit" value="Save and Next"
-								class="save" id="sav1">
-							<button type="reset">Reset</button>
-							<button type="button">
-								<a href="/mainapp/${controller}/show">Back</a>
-							</button>
+							<!-- 							<input type="submit" name="submit" value="Save and Next" -->
+							<!-- 								class="save" id="sav1"> -->
+							<!-- 							<button type="reset">Reset</button> -->
+							<button type="submit" formaction="../surrender/SurrenderCases"
+										name="back" style="margin-right: 45px;" formmethod="get">Back</button>
 						</div>
 
 

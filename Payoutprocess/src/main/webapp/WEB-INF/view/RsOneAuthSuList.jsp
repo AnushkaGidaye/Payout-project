@@ -33,6 +33,7 @@
 </head>
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <body>
+
 	<div class="mainborder">
 
 		<br>
@@ -45,47 +46,53 @@
 			<br>
 			<form action="#" method="post">
 				<div class="row task">
-					<div class="col-sm-4 col-md-4">
-						<div align="center">
-							<label style="margin-left: 100px"><b>Employee:</b></label> <select
-								name="dropdownuser" id="dropdownuser">
-								<option>--select--</option>
-								<c:forEach var="loginuser" items="${loginuser }">
-									<option value="${loginuser.getEmpid() }">${loginuser.getEmpid() }</option>
-								</c:forEach>
-							</select> <br> <br> <label style="margin-left: 100px"></label> <input
-								type="text" name="noofcases"
-								placeholder="Enter Number to allocate">
-						</div>
-					</div>
-					<div class="col-sm-4 col-md-4">
-						<div align="center">
-							<label><b>New Assignee:</b></label> <select name="newuser"
-								id="newuser">
-								<option>--select--</option>
-								<c:forEach var="userlist" items="${userlist }">
-									<option value="${userlist.getEmpid() }">${userlist.getEmpid() }</option>
-								</c:forEach>
-							</select> <br> <br>
-							<button type="submit" class="btn btn-outline-success"
-								id="allocate" name="allocate">Allocate</button>
-						</div>
-					</div>
-					<div class="col-sm-4 col-md-4">
+
+
+
+					<div class="col-sm-6 col-md-6" style="text-align: center;">
 						<label><b>Policy No :</b></label> <input type="text"
 							name="policyno" id="policyno">
-						<button type="submit" formaction="../surrender/searchCase"
+						<button type="submit" formaction="../surrender/searchOnersCase"
 							name="search">Search</button>
 						<br> <br>
-					<div align="center">
-								<button type="submit"
-									formaction="../surrender/surrenderhomepage" name="back"
-									style="margin-right: 45px;" formmethod="get">Back</button>
-							</div>	
+						<div align="center">
+							<button type="submit" formaction="../surrender/surrenderhomepage"
+								name="back" style="margin-right: 45px;" formmethod="get">Back</button>
+
+						</div>
+					</div>
+
+					<div class="col-sm-6 col-md-6" style="text-align: center;">
+						<div>
+							<label style="margin-left: 100px"><b>Export :</b></label> <select
+								name="surrenderdropdown" id="dropdownfiles">
+								<option>--select--</option>
+								<c:forEach var="downloadlist" items="${downloadlist}">
+									<option value="${downloadlist}">${downloadlist}</option>
+								</c:forEach>
+							</select> <br> <br> <label style="margin-left: 100px"></label>
+
+							<button type="submit" id="reUpload" class="upload"
+								formaction="../surrender/getOnersFile" value="Get Files"
+								style="margin-right: 45px;" formmethod="get">get file</button>
+
+
+							<input type="hidden" name="startdate" id="form3Example1"
+								class="form-control" /> <input type="hidden" name="enddate"
+								class="form-control" />
+
+
+
+							<button type="submit" formmethod="post"
+								formaction="../exportsurrender/exportfile"
+								class="btn btn-outline-success" id="allocate" name="allocate">Download</button>
+						</div>
 					</div>
 				</div>
 			</form>
 		</div>
+
+
 		<div class="nidiv1">
 			<div class="panel-group">
 				<div class="panel panel-primary">
@@ -110,7 +117,7 @@
 									<c:forEach var="list" items="${ list }">
 										<tr align="center" id="myUL">
 											<td>${list.getSrno() }</td>
-											<td><b>Policy No :</b> <a
+											<td><a
 												href="/Payoutprocess/surrender/fetchData?policyNo=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>

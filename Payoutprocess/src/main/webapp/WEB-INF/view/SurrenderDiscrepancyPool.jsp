@@ -1,3 +1,4 @@
+
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 
@@ -41,10 +42,7 @@
 <spring:url value="../js/validation.js" var="validationjs" />
 <script src="${ validationjs }"></script>
 
-<spring:url value="../js/cheque.js" var="chequejs" />
-<script src="${ chequejs }"></script>
-
-<spring:url value="../js/DE.js" var="dejs" />
+<spring:url value="../js/surrender.js" var="dejs" />
 <script src="${ dejs }"></script>
 
 
@@ -266,8 +264,71 @@
 
 
 
-										<!-- Validation to EPM details -->
+										<div class="panel panel-primary">
+											<div class="panel-heading" align="center"
+												style="color: white; margin-top: 10px; background-color: #337ab7; padding: 13px;">
+												LPPS Amount
+												<button id="hideshow" type="button"
+													class="btn btn-info btn-sm" onclick="myFunctionmed()">show
+													& hide</button>
+											</div>
 
+											<div class="panel-body" id="showshowmedical">
+												<div class="row readonlydata">
+													<div class="col-sm-6 col-md-6 p-5 ">
+														<table class="fdetails">
+															<tr>
+																<td>LPPS Amount :</td>
+																<td><input type="text" name="clientType"
+																	id="lppsAmount" value="${policylist.getPayoutAmount()}"
+																	onCopy="return false" onDrag="return false"
+																	style="text-align: right;" onDrop="return false"
+																	onPaste="return false" readonly></td>
+															</tr>
+
+															<tr>
+																<td>NRE Amount:</td>
+																<td class="oremark"><input type="text"
+																	id="nREAmountss" tabindex=-1 name="nreAmount"
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false"></td>
+															</tr>
+
+															<tr>
+																<td>NRO Amount :</td>
+																<td class="oremark"><input type="text"
+																	id="nROAmountss" tabindex=-1 name="nroAmount" readonly
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false">
+																	<button type="button" class="btn btn-outline-secondary"
+																		id="splitPyament">Split Payment</button></td>
+															</tr>
+
+
+															<td><table
+																	class="table table-bordered border-primary"
+																	id="showcharge" style="display: none;">
+																	<thead>
+																		<tr>
+																			<th style="text-align: center;">Dr.Code</th>
+																			<th style="text-align: center;">Test</th>
+																			<th style="text-align: center;">Charges</th>
+																		</tr>
+																	</thead>
+																	<tbody>
+																		<tr>
+																			<td style="text-align: left;">${policylist.getDrcode()}</td>
+																			<td style="text-align: left;">${policylist.getTest()}</td>
+																			<td style="text-align: left;">${policylist.getCharges()}</td>
+																		</tr>
+																	</tbody>
+																</table></td>
+														</table>
+													</div>
+
+												</div>
+											</div>
+										</div>
 
 
 
@@ -281,31 +342,35 @@
 													& hide</button>
 											</div>
 
-											<div class="example-button container wrap"
-												style="text-align: center; margin-top: 14px;">
 
-												<a class="btn btn-rounded btn-primary" id="ICICIBank">ICICI
-													Bank</a> <a class="btn btn-rounded btn-primary"
-													id="ICICIBankNRE">ICICI Bank - NRE</a> <a
-													class="btn btn-rounded btn-primary" id="OtherBank"
-													style="margin-left: 50px;">Other Bank</a> <a
-													class="btn btn-rounded btn-primary" id="OtherBankNRE">Other
-													Bank - NRE</a> <a class="btn btn-rounded btn-primary"
-													id="refresh">Refresh</a>
-
-											</div>
 
 											<div class="panel-body" id="showemp">
+
+												<div class="example-button container wrap"
+													style="text-align: center; margin-top: 14px;">
+
+													<a class="btn btn-rounded btn-primary" id="ICICIBank">ICICI
+														Bank</a> <a class="btn btn-rounded btn-primary"
+														id="ICICIBankNRE">ICICI Bank - NRE</a> <a
+														class="btn btn-rounded btn-primary" id="OtherBank"
+														style="margin-left: 50px;">Other Bank</a> <a
+														class="btn btn-rounded btn-primary" id="OtherBankNRE">Other
+														Bank - NRE</a> <a class="btn btn-rounded btn-primary"
+														id="refresh">Refresh</a>
+
+												</div>
+
 												<div class="row readonlydata">
 													<div class="col-sm-6 col-md-6 p-5 ">
 														<table class="fdetails">
+
 															<tr>
 																<br>
 																<td>Client Type :</td>
 																<td><input type="text" id="clientType"
-																	name="clientType" value=" " onCopy="return false"
-																	onDrag="return false" onDrop="return false"
-																	onPaste="return false"></td>
+																	name="clientType" value="${policylist.getCalltype()} "
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false"></td>
 															</tr>
 															<tr>
 																<td>V Policy No. :</td>
@@ -314,6 +379,10 @@
 																	onPaste="return false" onDrag="return false"
 																	onDrop="return false" autocomplete="off" /></td>
 															</tr>
+															<td><small id="policyMsg" class="text-danger"></small>
+																<small id="success" style="color: green;"></small></td>
+															</tr>
+
 															<tr>
 																<td>NRE/NRO Indication :</td>
 																<td><select name="nrenroind" id="nrenroind">
@@ -378,6 +447,7 @@
 																<td><input type="text" name="ifsc"
 																	value="${policylist.getMasterIFSC()}" id="mifscCode"
 																	value="" onblur="getIfscDetails(this)"
+																	oninput="this.value=this.value.toUpperCase()"
 																	onkeypress="getIfscDetails(this)" onDrag="return false"
 																	onDrop="return false" autocomplete="off"><input
 																	type="hidden" id="mifsc"
@@ -408,8 +478,8 @@
 																<td><input type="text" name="assigneeId"
 																	id="assigneeId" onblur="getAssigneeId(this)"
 																	onCopy="return false" onDrag="return false"
-																	onDrop="return false" onPaste="return false" value=" "
-																	readonly></td>
+																	onDrop="return false" onPaste="return false"
+																	value="${policylist.getAssigneeId()}" readonly></td>
 
 
 
@@ -437,6 +507,25 @@
 																		</tbody>
 																	</table></td>
 
+																</td>
+
+
+
+
+
+																<td><table
+																		class="table table-bordered border-primary"
+																		id="showNOC" style="display: none;">
+																		<tbody>
+																			<tr>
+																				<td style="text-align: left;"><input
+																					type="text" id="lanno" /> <span>Lan No.</span></td>
+																				<td style="text-align: left;"><input
+																					type="date" id="nocDate" name="nocDate"><span>Noc
+																						Date</span></td>
+																			</tr>
+																		</tbody>
+																	</table></td>
 
 															</tr>
 
@@ -458,35 +547,36 @@
 
 
 
-															<!-- &nbsp;&nbsp;  -->
 															<tr>
 																<td>Assignee Name :</td>
 																<td><input type="text" name="assigneename"
 																	onCopy="return false" onDrag="return false"
-																	onDrop="return false" onPaste="return false" value=""
-																	readonly></td>
+																	onDrop="return false" onPaste="return false"
+																	value="${policylist.getAssigneename()}" readonly></td>
 															</tr>
 
 
 															<tr>
 																<td>Cust Name :</td>
 																<td><input type="text" name="custName" readonly
-																	tabindex=-1 value=" " onCopy="return false"
-																	onDrag="return false" onDrop="return false"
-																	onPaste="return false"></td>
+																	tabindex=-1
+																	value="${policylist.getCustomerFullName() } "
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false"></td>
 															</tr>
 															<tr>
 																<td>Client Id :</td>
 																<td><input type="text" name="clientId1" readonly
-																	tabindex=-1 value=" " onCopy="return false"
-																	onDrag="return false" onDrop="return false"
-																	onPaste="return false"></td>
+																	tabindex=-1 value="${policylist.getClientID()} "
+																	onCopy="return false" onDrag="return false"
+																	onDrop="return false" onPaste="return false"></td>
 															</tr>
 															<tr>
 																<td>M-MICR Code :</td>
 																<td><input type="text" name="mmicrCode"
 																	id="mmicrCode" value=" " onblur="getMicrDetails(this)"
-																	onkeypress="getMicrDetails(this)" readonly value=""
+																	onkeypress="getMicrDetails(this)" readonly
+																	value="${policylist.getMicrcode()}"
 																	onCopy="return false" onDrag="return false"
 																	autocomplete="off" onDrop="return false"
 																	onPaste="return false"></td>
@@ -500,8 +590,8 @@
 															</tr>
 															<tr>
 																<td>Bank Name :</td>
-																<td><input type="text" name="bankName"
-																	id="bankName" readonly tabindex=-1 value=""
+																<td><input type="text" name="bankname"
+																	id="bankname" readonly tabindex=-1 value=""
 																	onCopy="return false" onDrag="return false"
 																	onDrop="return false" onPaste="return false"></td>
 															</tr>
@@ -515,7 +605,7 @@
 															</tr>
 															<tr>
 																<td>Branch Name :</td>
-																<td><input type="text" name="branchname"
+																<td><input type="text" name="branchName"
 																	id="branchname" readonly tabindex=-1 value=""
 																	onCopy="return false" onDrag="return false"
 																	onDrop="return false" onPaste="return false"></td>
@@ -530,9 +620,10 @@
 
 
 
+
 										<div class="panel panel-primary">
 											<div class="panel-heading" align="center"
-												style="color: white; margin-top: 25px; margin-bottom: 10px; background-color: #337ab7; padding: 13px;">
+												style="color: white; margin-top: 10px; margin-bottom: 10px; background-color: #337ab7; padding: 13px;">
 												Discrepancy Details
 												<button id="hideshow" type="button"
 													class="btn btn-info btn-sm" onclick="myFunctiondis()">show
@@ -557,11 +648,12 @@
 															<tr>
 															<tr>
 																<td>Discrepancy Remark :</td>
-																<td><input type="text" id="discPool"
+																<td><input type="text" id="discPool" readonly
 																	name="DiscrepancyTag"
-																	value="${policylist.getStandardremark()}"
+																	value="<c:out value='${policylist.getStandardremark()}'/>"
 																	onCopy="return false" onDrag="return false"
-																	onDrop="return false" onPaste="return false"></td>
+																	onDrop="return false" onPaste="return false"
+																	style="width: 700px;"></td>
 															</tr>
 															<br>
 															<tr>
@@ -635,6 +727,7 @@
 												</div>
 											</div>
 										</div>
+
 										<div class="panel panel-primary">
 											<div class="panel-heading" align="center"
 												style="color: white; background-color: #337ab7; padding: 13px;">Other
@@ -686,7 +779,6 @@
 											</div>
 										</div>
 									</div>
-
 								</c:forEach>
 
 
@@ -694,12 +786,11 @@
 									<input type="submit" name="submit" value="Save" class="save"
 										id="sav">
 									<!-- <button>Save and Home</button> -->
-									<input type="submit" name="submit" value="Save and Next"
-										class="save" id="sav1">
-									<button type="reset">Reset</button>
-									<button type="button">
-										<a href="/mainapp/${controller}/show">Back</a>
-									</button>
+									<!-- 									<input type="submit" name="submit" value="Save and Next" -->
+									<!-- 										class="save" id="sav1"> -->
+									<!-- 									<button type="reset">Reset</button> -->
+									<button type="submit" formaction="../surrender/getDisFile"
+										name="back" style="margin-right: 45px;" formmethod="get">Back</button>
 								</div>
 
 							</form>
