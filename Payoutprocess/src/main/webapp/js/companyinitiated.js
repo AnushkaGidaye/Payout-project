@@ -6,6 +6,19 @@ $(document).ready(function() {
 //        }
 	
 	
+	$("#coinidisbtn").hide();
+	$("#dropdownfiles").change(function() {
+		var selectedValue = $("#dropdownfiles").val();
+          
+          if (selectedValue == 'SamplingStatus') {
+			$("#choose, #upload").hide();
+			$("#coinidisbtn").show();
+
+	}
+   
+		
+});
+	
 	var mainpaymentmode = $("#mainpaymentmode").val();
 
 	if (mainpaymentmode === '5') {

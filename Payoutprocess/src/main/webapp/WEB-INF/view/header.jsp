@@ -660,7 +660,7 @@
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
 																<option>Disbursal Spool</option>
-																<option>Ageing</option>
+															     <option>DisbursalTotFile</option>
 																
 <!-- 															    <option>NatureOfRefund</option> -->
 																																
@@ -713,6 +713,10 @@
                                                         <form action="../Upload/upldisSpoolFile" method="post">
 															<button id="disbtn" name="disVal" class="upload"
 																value="disVal">Upload File</button>
+														</form>
+														  <form action="../Upload/upldisTotFile" method="post">
+															<button id="distotbtn" name="distotVal" class="upload"
+																value="distotVal">Upload File</button>
 														</form>
 
 													</div>

@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.io.File;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -106,9 +107,44 @@ public class CoInitedServiceImpl implements CoInitedService {
 		paramList.add(param);
 	}
 
+	// ================================================================================================================================================================================================
+
+
+
+	public int uplSamplingStatus() {
+
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("SamplingStatus")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = coInitedRepo.uploadSamplingStatus(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
 	
-
-
 
 
 

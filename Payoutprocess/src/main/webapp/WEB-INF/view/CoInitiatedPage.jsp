@@ -29,8 +29,8 @@
 <link rel="stylesheet" href="${ fontawesome }">
 
 
-<%-- <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" /> --%>
-<%-- <script src="${ companyinitiatedjs }"></script> --%>
+<spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
+<script src="${ companyinitiatedjs }"></script>
 
 <spring:url value="../js/Reversal.js" var="Reversaljs" />
 <script src="${ Reversaljs }"></script>
@@ -77,7 +77,7 @@
 										<select name="dropdownfiles" id="dropdownfiles"
 											class="selectpicker show-menu-arrow form-control form-control-md ">
 
-											<option>--------select--------</option>
+											<option>--------select-------- </option>
 											<c:forEach var="uploadList" items="${uploadList}">
 												<option value="${uploadList}">${uploadList}</option>
 											</c:forEach>
@@ -89,13 +89,13 @@
 
 									<div class="form-outline ">
 										<input type="file" name="file"
-											class="file form-control form-control-md " />
+											class="file form-control form-control-md " id="choose" />
 									</div>
 
 									<div class="row">
 										<div class="col-md-6 mb-4">
 											<div class="form-outline">
-												<input type="submit" class="mybutton2"
+												<input type="submit" class="mybutton2" id="upload"
 													style="margin-left: 20px; margin-top: 45px;"
 													formmethod="post" formmethod="post" value="Upload Report">
 											</div>
@@ -118,6 +118,11 @@
 
 
 								</form>
+								
+								<form action="../Comapny/uplsampling" method="post">
+															<button id="coinidisbtn" name="coinidisbtn" class="upload"
+																value="coinidisbtn">Upload File</button>
+														</form>
 
 							</div>
 
@@ -138,7 +143,7 @@
 
 									<div class="form-outline" style="margin-bottom: 20px;">
 
-										<select name="chequeddropdown" id="selectchoice"
+										<select name="conInidropdown" id="selectchoice"
 											class="selectpicker show-menu-arrow form-control form-control-md ">
 
 											<option>--------select--------</option>
@@ -146,7 +151,7 @@
 												<option value="${downloadfile}">${downloadfile}</option>
 											</c:forEach>
 										</select> <input type="submit" id="reUpload" class="upload"
-											formaction="../Reversal/exportfile" value="Get Files"
+											formaction="../Comapny/exportfileName" value="Get Files"
 											style="">
 
 									</div>

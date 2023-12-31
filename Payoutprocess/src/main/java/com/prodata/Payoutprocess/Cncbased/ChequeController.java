@@ -482,6 +482,7 @@ public class ChequeController {
 		s.setAttribute("currentdate", currentdate);
 		m.addAttribute("reconsilelist", reconsilelist);
 		m.addAttribute("displayReconsile", displayReconsile);
+		
 		return "ChequeReconciledDE";
 
 	}

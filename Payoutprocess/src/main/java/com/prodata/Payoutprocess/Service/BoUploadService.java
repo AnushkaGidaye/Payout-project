@@ -224,5 +224,11 @@ public interface BoUploadService {
 		public void insertprnUpload(String policyNo, String callId, String prn,
 				List<MapSqlParameterSource> paramList);
 
+		//===============================================
+		public String insertAging(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		public void insertAging(String aging, String agingTat, 
+				List<MapSqlParameterSource> paramList);
+
 	
 }

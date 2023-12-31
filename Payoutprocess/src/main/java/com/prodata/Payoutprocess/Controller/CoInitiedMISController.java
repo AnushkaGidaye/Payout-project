@@ -5,8 +5,11 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import org.springframework.context.ApplicationContext;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -16,7 +19,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Service.CoInitedService;
+import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.impl.CoInitedServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.CoInitedRepo;
 
 @Controller
@@ -29,6 +36,17 @@ public class CoInitiedMISController {
 	@Autowired
 	CoInitedRepo CoRepo;
 	
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+	
+	
+	@Autowired
+	CoInitedService coInitedService;
+	
+	@Autowired
+	CoInitedServiceImpl coInitedServiceImpl;
+	
+	
 	@GetMapping("/coIniPage")
 	public String  coIniPage(Model m) {
 		
@@ -38,6 +56,13 @@ public class CoInitiedMISController {
 		
 	}
 	
+	@GetMapping("/exportfileName")
+	public String exportfile(Model m) {
+		
+		List<String> downloadfile = CoRepo.exportFetchFileName();
+		m.addAttribute("downloadfile", downloadfile);
+		return "CoInitiatedPage";
+	}
 	
 	@GetMapping("/executeQuery")
 	public String executeQuery() {
@@ -75,7 +100,23 @@ public class CoInitiedMISController {
 			fileProcessor = context.getBean(CoInitiCPDELEController.class);
 
 
-		} else {
+		}
+//		else if ("SamplingStatus".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			int i;
+//
+//			UserModel user = (UserModel) s.getAttribute("user");
+//			String userName = user.getEmpid();
+//			System.out.println("userName" + userName);
+//			i=coInitedServiceImpl.uplSamplingStatus();
+//			
+//			if (i == 1) {
+//				model.addAttribute("validationMessageass", "Sampling Status  File Uploaded Sucessfully ...");
+//			} else  {
+//				model.addAttribute("notvalidationMessageass", "Please Check File and Column");
+//			}
+//
+		 else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
 
@@ -107,6 +148,66 @@ public class CoInitiedMISController {
 
 		}
 		return "CoInitiatedPage";
+	}
+	
+	
+	
+	
+	@PostMapping("/uplsampling")
+	public String uplsampling(Model m,@RequestParam("coinidisbtn") String coinidisbtn,HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+		
+		if(coinidisbtn.contains("coinidisbtn")) {
+			
+			int i;
+			i= coInitedServiceImpl.uplSamplingStatus();
+			
+			jdbcTemplate.update(
+					"update [payout].[dbo].[ChequeDisbursal] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbcTemplate.update("update [payout].[dbo].[ChequeDisbursal] set upl_name = '" + userName + "'");
+			
+			if (i == 1) {
+				m.addAttribute("validationMessageass", "Sampling Status  File Uploaded Sucessfully ...");
+			} else  {
+				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+			}
+		}
+			return "CoInitiatedPage";
+		
+			
+	}
+	
+	
+	@PostMapping("/exportfile")
+	public ResponseEntity<InputStreamResource> Exportfile(
+			@RequestParam("conInidropdown") String conInidropdown, Model model,
+			@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate, HttpSession s)
+			throws IOException, IndexOutOfBoundsException {
+
+
+		ResponseEntity<InputStreamResource> response = null;
+		try {
+
+			
+			ExportProcessor export = null;
+		
+			if ("CoInitiatedMIS".equalsIgnoreCase(conInidropdown)) {   // done
+
+				export = context.getBean(UnclaimReinstatementChequeExport.class);
+
+			} 
+
+		
+			
+			response = export.fileexport(startdate, enddate, s);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+		return response;
 	}
 
 }
