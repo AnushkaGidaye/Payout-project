@@ -49,6 +49,10 @@
 
 <link href="../css/leftnav.css" rel='stylesheet' type='text/css' />
 
+<spring:url value="../js/surrender.js" var="dejs" />
+<script src="${ dejs }"></script>
+
+
 
 
 </head>
@@ -95,12 +99,12 @@
 								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
 								class="title" id="lef">Assignment Resolved</span>
 						</a></li>
-						
-						<li><a href="../surrender/SurrenderReservedPool"> <span
-								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
-								class="title" id="lef">Reserved Pool</span>
-						</a></li>
-						
+
+						<!-- 						<li><a href="../surrender/SurrenderReservedPool"> <span -->
+						<!-- 								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span -->
+						<!-- 								class="title" id="lef">Reserved Pool</span> -->
+						<!-- 						</a></li> -->
+
 						<li><a href="../surrender/SurrenderTOTReverseCases"> <span
 								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
 								class="title" id="lef">TOT Reversal Pool</span>
@@ -122,7 +126,8 @@
 
 											<div class="card-body p-4 p-lg-5 text-black">
 
-												<form action="/Payoutprocess/UploadsurrenderFile/uploadFile1"
+												<form
+													action="/Payoutprocess/UploadsurrenderFile/uploadFile1"
 													name="excel" enctype="multipart/form-data" method="get">
 
 													<div class="d-flex align-items-center mb-3 pb-1">
@@ -274,8 +279,10 @@
 
 											<div class="card-body p-4 p-lg-5 text-black">
 
-												<form action="/Payoutprocess/ReUploadsurrenderFile/uploadFile"
-													name="excel" enctype="multipart/form-data" method="get">
+												<form
+													action="/Payoutprocess/ReUploadsurrenderFile/uploadFile"
+													name="excel" enctype="multipart/form-data" method="get"
+													style="text-align: center;">
 
 													<div class=" align-items-center pb-1"
 														style="text-align: center;">
@@ -291,10 +298,11 @@
 													<div class="form-outline mb-4"
 														style="margin-bottom: 20px; text-align: center;">
 
-														<select name="dropdownfiles" id="dropdownfiles"
+														<select name="dropdownfiles" id="dropdownfilesRe"
 															class="selectpicker show-menu-arrow form-control-sm">
 
 															<option>--------select--------</option>
+
 															<c:forEach var="uploadList2" items="${uploadList2}">
 																<option value="${uploadList2}">${uploadList2}</option>
 															</c:forEach>
@@ -302,22 +310,36 @@
 															formaction="../surrender/reUpload2" value="Get Files"
 															style="">
 													</div>
-													<div class="row">
+													<div class="row" id="hide">
 														<div class="form-outline"
 															style="text-align: center; margin-top: -20px;">
 
-															<input type="file" name="file"
+															<input type="file" name="file" id="choose"
 																class="file form-control-md  " /> <input type="submit"
 																class="mybutton2"
 																style="margin-left: 10px; margin-top: 35px;"
 																formmethod="post" formmethod="post"
-																value="Upload Report">
+																value="Upload Report" id="uploadRE">
 														</div>
 
 													</div>
 
 
+
+													<button id="spoolbtn" name="spoolbtn" class="upload"
+														style="text-align: center;" formmethod="post"
+														formaction="../ReUploadsurrenderFile/uplSpoolDisbursal"
+														value="spoolbtn">Upload File</button>
+
+
+													<button id="clientbtn" name="btnclientVal" class="upload"
+														formaction="../ReUploadsurrenderFile/uplClientLevel"
+														formmethod="post" value="btnclientVal"
+														style="text-align: center;">Upload File</button>
+
+
 												</form>
+
 
 											</div>
 

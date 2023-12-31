@@ -2,12 +2,51 @@ $(document)
 		.ready(
 				function() {
 
-					$("#executebtn").hide();
+					// $("#executebtn").hide();
+					//
+					// if ($("#dropdownfiles").length === '2') {
+					// $("#executebtn").show();
+					//
+					// }
 
-					if ($("#dropdownfiles").length === '2') {
-						$("#executebtn").show();
+				
 
-					}
+					$("#spoolbtn").hide();
+					$("#clientbtn").hide();
+
+					$("#dropdownfilesRe")
+							.change(
+									function() {
+
+										var selectedValue = $(
+												"#dropdownfilesRe").val();
+
+										if (selectedValue == 'Disbursal Spool') {
+											$("#uploadRE").hide();
+											$("#choose").hide();
+											$("#hide").hide();
+											$("#clientbtn").hide();
+											$("#spoolbtn").show();
+										}
+
+										else if (selectedValue == 'Client Level Changes data') {
+											$("#uploadRE").hide();
+											$("#choose").hide();
+											$("#hide").hide();
+											$("#spoolbtn").hide();
+											$("#clientbtn").show();
+										}
+
+										else if (selectedValue !== 'Client Level Changes data'
+												&& selectedValue !== 'Disbursal Spool') {
+											$("#uploadRE").show();
+											$("#choose").show();
+											$("#hide").show();
+											$("#spoolbtn").hide();
+											$("#clientbtn").hide();
+										}
+
+									});
 
 					$("#mifscCode").attr('maxlength', '11');
 					$("#iFSC").attr('maxlength', '11');
@@ -773,8 +812,10 @@ $(document)
 
 					$("#showcnc").hide();
 					$("#showshowmedical").hide();
+					$("#showemp").hide();
+
 					$("#showOneRupee").hide();
-					$("#showdis").hide();
+//					$("#showdis").hide();
 					$("#showdisxyz").hide();
 
 					$("#newadddiscr").hide();
@@ -934,6 +975,8 @@ $(document)
 							$("#splitPyament").show();
 						}
 					});
+
+					// ////////////////////////////////////////////////////
 
 				});
 

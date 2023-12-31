@@ -1,6 +1,10 @@
 package com.prodata.Payoutprocess.repo.impl;
 
+import java.sql.CallableStatement;
+import java.sql.Connection;
 import java.util.List;
+
+import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -15,6 +19,9 @@ public class SurrenderUploadRepoImpl implements SurrenderUploadRepo {
 
 	@Autowired
 	NamedParameterJdbcTemplate jdbcTemplate;
+
+	@Autowired
+	private DataSource dataSource;
 
 	@Override
 	public String insertcordysreport(String query, List<MapSqlParameterSource> params) {
@@ -153,5 +160,28 @@ public class SurrenderUploadRepoImpl implements SurrenderUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 		return null;
 	}
+
+	@Override
+	public boolean upldisbSpool(String string) {
+		try(Connection con = dataSource.getConnection()) {
+			CallableStatement cs = con.prepareCall("{ call [dbo].[SP_SurrenderDisbursaSpool](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+
+			con.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+	}
+
+//	@Override
+//	public boolean uplDisbursalSpoolfile(String string) {
+//		// TODO Auto-generated method stub
+//		return false;
+//	}
 
 }

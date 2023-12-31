@@ -175,4 +175,10 @@ public interface SurrenderUploadService {
 
 	public String insertspparchAssignmentbo(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertTOFprn(String policyno, String callid, String prnno, List<MapSqlParameterSource> paramList);
+
+	public String insertTOFprn(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	
+
 }

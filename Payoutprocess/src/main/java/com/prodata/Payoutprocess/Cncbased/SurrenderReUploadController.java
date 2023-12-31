@@ -8,6 +8,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -18,6 +19,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.impl.SurrenderUploadServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.SurrenderRepo;
 
 @Controller
@@ -26,9 +29,17 @@ public class SurrenderReUploadController {
 
 	@Autowired
 	ApplicationContext context;
-
 	@Autowired
 	SurrenderRepo surrenderRepo;
+
+	@Autowired
+	SurrenderUploadServiceImpl surrenderUploadServiceImpl;
+
+	@Autowired
+	ClientLevelDataFile clientLevelDataFile;
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	List<String> allFiles = new ArrayList<>(); // Initialize with all available files
 
@@ -89,7 +100,7 @@ public class SurrenderReUploadController {
 
 		}
 
-		else if ("Assign by me".equalsIgnoreCase(dropdownfiles)) {
+		else if ("Assign to me".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AssignToMeUploadSurrender.class);
 
@@ -105,9 +116,26 @@ public class SurrenderReUploadController {
 			fileProcessor = context.getBean(RepatUploadSurrender.class);
 		}
 
+//		else if ("Disbursal Spool".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			fileProcessor = context.getBean(DisbursalSpoolUplSurrender.class);
+//		}
+
 		else if ("SPAARC Assignment Details".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(SpaarcAssignmetDetailsSurrender.class);
+		}
+
+		else if ("Client Level Changes data".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ClientLevelDataFile.class);
+
+		}
+
+		else if ("TOF PRN".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(TOFPRNDataFile.class);
+
 		}
 
 		else {
@@ -186,10 +214,19 @@ public class SurrenderReUploadController {
 
 			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
 		}
-		
+
+		else if (response.equals("Disbursal sucess")) {
+
+			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
+		}
+
 		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "File Not Uploaded ! Please check Filename !");
+		}
+
+		else if (response.equals("TOFSuccess")) {
+			model.addAttribute("validationMessage", "TOF PRN File Uploaded...!");
 		}
 
 		List<String> uploadList2 = surrenderRepo.fetchFileNameRE();
@@ -206,4 +243,91 @@ public class SurrenderReUploadController {
 
 		return "Surrender";
 	}
+
+	@PostMapping("/uplClientLevel")
+	public String uplClientLevel(Model m, @RequestParam("btnclientVal") String btnclientVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (btnclientVal.contains("btnclientVal")) {
+
+			int i;
+			i = clientLevelDataFile.uplclientLevel();
+
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[cncfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+//			jdbctemplate.update("update [payout].[dbo].[cncfile] set upl_name = '" + userName + "'");
+
+			jdbctemplate.update(
+					"update ClientLevelChangesSurrender  set [upldate] = CONVERT(nvarchar(10),GETDATE(),120) where [upldate] is null");
+
+			jdbctemplate.update("update  ClientLevelChangesSurrender set upldUser = ? where upldUser is null",
+					userName);
+
+			jdbctemplate.update("update tbl_surrender set clientChanges=null");
+
+			jdbctemplate.update(
+					"update a set a.clientChanges='YES' from tbl_surrender a, ClientLevelChangesSurrender b where a.policyno=b.Policyno");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Client Level Changes data uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Client Level Changes data not uploaded sucessfully");
+			}
+
+		}
+
+		return "Surrender";
+	}
+
+	@PostMapping("/uplSpoolDisbursal")
+	public String uplSpoolDisbursal(Model m, @RequestParam("spoolbtn") String spoolbtn, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (spoolbtn.contains("spoolbtn")) {
+
+			int i;
+			i = clientLevelDataFile.uplDisbrSpool();
+
+			jdbctemplate.update(
+					"update SurrenderDisbursalSpool  set upl_date = CONVERT(nvarchar(10),GETDATE(),120) where upl_date is null");
+
+			jdbctemplate.update("update  SurrenderDisbursalSpool set upl_name = ? where upl_name is null", userName);
+
+			jdbctemplate.update(
+					"with cte as( select * from SurrenderDisbursalSpool  t1 where t1.REQNNO = (select max(REQNNO) from SurrenderDisbursalSpool t2 where t2.CHDRNUM = t1.CHDRNUM and t1.PYMTSURC in ('SU','PW','RP_SU','RP_PW')) )update cte set flag='Y'");
+
+			jdbctemplate.update(
+					"update a set a.PRN_NUMBER=b.REQNNO from tbl_surrender a, SurrenderDisbursalSpool b where a.policyno=b.CHDRNUM and b.flag='Y' and a.Current_Status not in ('Belong to CAMS')");
+
+			jdbctemplate.update(
+					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC from tbl_surrender a, SurrenderDisbursalSpool b where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to CAMS')");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Final_decision in ('DISBURSED') and Current_Status not in ('Belong to CAMS')");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' where Final_decision in ('DISBURSAL_ELIGIBLE','CONFIRMATION','AUTO_SAMPLING_FAILED', 'MANUAL_CONFIRMATION') and Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Close', 'Payment Disbursed')");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y',Remark='Reversed' where Final_decision in ('Hold','REVERSED','REVERSAL_FAILED') and Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Close', 'Payment Disbursed')");
+//
+//			jdbctemplate.update("");
+//
+//			jdbctemplate.update("");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Disbursal Spool uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Disbursal Spool not uploaded sucessfully");
+			}
+
+		}
+
+		return "Surrender";
+	}
+
 }

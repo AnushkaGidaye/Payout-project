@@ -54,4 +54,6 @@ public interface SurrenderUploadRepo {
 
 	public String insertspparchAssignmentbo(String sql, List<MapSqlParameterSource> paramList);
 
+	public boolean upldisbSpool(String string);
+
 }
