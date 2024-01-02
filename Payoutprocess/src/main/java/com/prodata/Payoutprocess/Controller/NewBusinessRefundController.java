@@ -17,7 +17,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.NbrService;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
-import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.NbrModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.NbrRepo;
@@ -49,6 +48,7 @@ public class NewBusinessRefundController {
 		return "NewBusinessRefund";
 
 	}
+	
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
 		
@@ -56,8 +56,7 @@ public class NewBusinessRefundController {
 		jdbctemplate.batchUpdate("update [payout].[dbo].[freelook_FileName] set flag='Y'");
 		List<String> uploadList = NbrRepo.fetchFileName();
 		m.addAttribute("uploadList", uploadList);
-
-		return "NewBusinessRefund";
+ 		return "NewBusinessRefund";
 
 	}
 
@@ -78,6 +77,175 @@ public class NewBusinessRefundController {
 
 	}
 
+	
+	
+	
+	
+	@GetMapping("/OneRupeeCases") // count
+	public String OneRupee(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = NbrService.userlist(user, s);
+		List<UserModel> loginuser = NbrService.loginusername(user, s);
+		int count = NbrService.OneCount(s);
+		List<NbrModel> list = NbrService.OneRupeeCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistNbrOneRupee";
+
+	}
+	
+	@GetMapping("/TppCases") // count
+	public String TppCases(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = NbrService.userlist(user, s);
+		List<UserModel> loginuser = NbrService.loginusername(user, s);
+		int count = NbrService.TppCount(s);
+		List<NbrModel> list = NbrService.TppCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistNbrTppCases";
+
+	}
+	
+	@GetMapping("/TppDE") // database through fetch data UI with policy and call id
+	public String TppDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<NbrModel> policylist = NbrService.fetchTppDE(policyNo, s, callID);
+		List<String> displaydata = NbrService.fetchdiscripancytag();
+
+		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "NbrTppDataEntry";
+	}
+
+	
+	
+	
+	
+	@GetMapping("/ReversalReprocess") // count
+	public String ReversalReprocess(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = NbrService.userlist(user, s);
+		List<UserModel> loginuser = NbrService.loginusername(user, s);
+		int count = NbrService.ReversalReprocessCount(s);
+		List<NbrModel> list = NbrService.ReversalReprocessCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistNbrReversalReprocess";
+
+	}
+
+	
+	
+	@GetMapping("/ReversalReprocessDE") // database through fetch data UI with policy and call id
+	public String ReversalReprocessDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<NbrModel> policylist = NbrService.fetchReversalReprocessDE(policyNo, s, callID);
+		List<String> displaydata = NbrService.fetchdiscripancytag();
+
+		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "NbrReversalReprocessDEDataEntry";
+	}
+	
+	
+	@GetMapping("/OneRupeeDE") // database through fetch data UI with policy and call id
+	public String OneRupeeDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<NbrModel> policylist = NbrService.fetchOneRupeeDE(policyNo, s, callID);
+		List<String> displaydata = NbrService.fetchdiscripancytag();
+
+		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "NbrOneRupeeDataEntry";
+	}
+	
+
+	@GetMapping("/DiscrepancyCases") // count
+	public String DiscrepancyCases(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = NbrService.userlist(user, s);
+		List<UserModel> loginuser = NbrService.loginusername(user, s);
+		int count = NbrService.DiscrepancyCount(s);
+		List<NbrModel> list = NbrService.DiscrepancyCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistNbrDiscrepancy";
+
+	}
+	
+ 
+	@GetMapping("/DiscrepancyDE") // database through fetch data UI with policy and call id
+	public String DiscrepancyDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<NbrModel> policylist = NbrService.fetchDiscrepancyDE(policyNo, s, callID);
+		List<String> displaydata = NbrService.fetchdiscripancytag();
+
+		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "NbrDiscrepancyDataEntry";
+	}
+	
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
 	public String fetchData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
@@ -99,11 +267,57 @@ public class NewBusinessRefundController {
 
 		return "NbrDataEntry";
 	}
+	
+	
+	@GetMapping("/WebDataEntryCases") // count
+	public String WebDataEntry(Model m, HttpSession s, UserModel user) {
 
+		List<UserModel> userlist = NbrService.userlist(user, s);
+		List<UserModel> loginuser = NbrService.loginusername(user, s);
+		int count = NbrService.WebDataEntryCount(s);
+		List<NbrModel> list = NbrService.WebDataEntryCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistNbrDataEntry";
+
+	}
+	
+	
+
+	@GetMapping("/nbrwebDE") // database through fetch data UI with policy and call id
+	public String webeftDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+
+		List<NbrModel> policylist = NbrService.fetchWebEftDE(policyNo, s, callID);
+		List<String> displaydata = NbrService.fetchdiscripancytag();
+		List<String> displaydatadisc = NbrService.fetchdiscripancytag();
+
+		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("displaydatadisc", displaydatadisc);
+
+
+
+		return "NbrWeb-EftDE";
+	}
  
 
 	@PostMapping("/save")
-
+	
 	public String save(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute NbrModel nbr, 
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, 
 			HttpSession s, RedirectAttributes attributes) 
@@ -112,10 +326,9 @@ public class NewBusinessRefundController {
 		if(nbr.getReserve() != null && !nbr.getReserve().equals("")) {
 			
 			NbrRepo.moveReservePool(nbr);
-			return "redirect:/nbr/DataEntryCases";
+			return "redirect:/Nbr/DataEntryCases";
 		}
 		if(nbr.getRemark().equals("Process")) {
- 		
 			NbrRepo.updateOneRupee(nbr);
 			return "redirect:/Nbr/DataEntryCases";
 	 	 		

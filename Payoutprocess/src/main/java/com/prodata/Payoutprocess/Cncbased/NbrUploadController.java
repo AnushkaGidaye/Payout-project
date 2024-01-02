@@ -46,7 +46,7 @@ public class NbrUploadController {
 	@GetMapping("/")
 	public String index(Model model) {
 		model.addAttribute("remainingFiles", allFiles);
-		return "freelook";
+		return "Nbr";
 	}
 
 	@PostMapping("/uploadFile")
@@ -91,6 +91,12 @@ public class NbrUploadController {
 
 			model.addAttribute("validationMessage", "Payout Collection Prompt File Sucessfully Uploaded ...!");
 		} 
+		 else if (response.equals("column")) {
+
+				model.addAttribute("notvalidationMessage", "Please Check File and Column");
+
+			}
+	 
  
 		
 		List<String> uploadList = nbrRepo.fetchFileName();

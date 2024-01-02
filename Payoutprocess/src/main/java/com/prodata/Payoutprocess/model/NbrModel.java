@@ -2,9 +2,26 @@ package com.prodata.Payoutprocess.model;
 
 public class NbrModel {
 
-	String srno, callid, policyno, subtype, ageing, applicationno,customerFullName,custid,recvddatedateformat,holdcallid,holdflag,holdsubtype,holdowner,location1,holdReason,callsource,contractSuspence_amount,masterIFSC,masterNmCode,clientId,mICRCode,collectionReceipt_Number,collectionReceipt_Date,pAY_TYPE,collectionOrig_Amount,collection_cheque_date,collection_cheque_number,collectionCheque_Type,assignid,assigneeName,statusDecision,current_Status,holdDate,remark,reserve,accountNumber,ifsc,bankname,paymentMode,nmcode,BranchName,instruction,DiscrepancyTag;
+	String srno, callid, policyno, subtype, ageing, applicationno,customerFullName,custid,recvddatedateformat,holdcallid,holdflag,holdsubtype,holdowner,location1,holdReason,callsource,contractSuspence_amount,masterIFSC,masterNmCode,clientId,mICRCode,collectionReceipt_Number,collectionReceipt_Date,pAY_TYPE,collectionOrig_Amount,collection_cheque_date,collection_cheque_number,collectionCheque_Type,assignid,assigneeName,statusDecision,current_Status,holdDate,remark,reserve,accountNumber,ifsc,bankname,paymentMode,nmcode,BranchName,instruction,DiscrepancyTag,remarkDate,checkerId;
 	
  
+	
+
+	public String getRemarkDate() {
+		return remarkDate;
+	}
+
+	public void setRemarkDate(String remarkDate) {
+		this.remarkDate = remarkDate;
+	}
+
+	public String getCheckerId() {
+		return checkerId;
+	}
+
+	public void setCheckerId(String checkerId) {
+		this.checkerId = checkerId;
+	}
 
 	public String getSrno() {
 		return srno;
@@ -372,7 +389,8 @@ public class NbrModel {
 				+ ", current_Status=" + current_Status + ", holdDate=" + holdDate + ", remark=" + remark + ", reserve="
 				+ reserve + ", accountNumber=" + accountNumber + ", ifsc=" + ifsc + ", bankname=" + bankname
 				+ ", paymentMode=" + paymentMode + ", nmcode=" + nmcode + ", BranchName=" + BranchName
-				+ ", instruction=" + instruction + ", DiscrepancyTag=" + DiscrepancyTag + "]";
+				+ ", instruction=" + instruction + ", DiscrepancyTag=" + DiscrepancyTag + ", remarkDate=" + remarkDate
+				+ ", checkerId=" + checkerId + "]";
 	}
 
 }

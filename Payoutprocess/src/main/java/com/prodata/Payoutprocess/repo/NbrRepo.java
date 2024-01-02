@@ -37,5 +37,35 @@ public interface NbrRepo {
 	String saveDis(DiscrepancyModel discrepancy);
 
 	List<String> fetchFileName();
+
+	List<NbrModel> fetchWebEftDE(String policyNo, HttpSession s, String callID);
+
+	int WebDataEntryCount(HttpSession s);
+
+	List<NbrModel> WebDataEntryCaseList(HttpSession s);
+
+	int OneCount(HttpSession s);
+
+	List<NbrModel> OneRupeeCaseList(HttpSession s);
+
+	List<NbrModel> fetchOneRupeeDE(String policyNo, HttpSession s, String callID);
+
+	int DiscrepancyCount(HttpSession s);
+
+	List<NbrModel> DiscrepancyCaseList(HttpSession s);
+
+	List<NbrModel> fetchDiscrepancyDE(String policyNo, HttpSession s, String callID);
+
+	int ReversalReprocessCount(HttpSession s);
+
+	List<NbrModel> ReversalReprocessCaseList(HttpSession s);
+
+	List<NbrModel> fetchReversalReprocessDE(String policyNo, HttpSession s, String callID);
+
+	List<NbrModel> TppCaseList(HttpSession s);
+
+	List<NbrModel> fetchTppDE(String policyNo, HttpSession s, String callID);
+
+	int TppCount(HttpSession s);
  
 }
