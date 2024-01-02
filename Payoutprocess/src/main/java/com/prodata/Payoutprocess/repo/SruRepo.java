@@ -72,9 +72,9 @@ public interface SruRepo {
 	
 	List<SruModel> sruWebEftResolveList(HttpSession s);
 
-	void updateSplitDiscrepancy(SruModel sru,HttpSession s);
+	String updateSplitDiscrepancy(SruModel sru,HttpSession s);
 
-	void updateSplitPayment(SruModel sru,HttpSession s);
+	String updateSplitPayment(SruModel sru,HttpSession s);
 	
 //	/List<SruModel> sruWebEftResolveList(HttpSession s);
 

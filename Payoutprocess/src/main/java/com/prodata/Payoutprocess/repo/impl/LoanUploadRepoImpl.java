@@ -230,7 +230,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 	@Override
 	public List<LoanReprocessingModel> SpcAssignment(String startdate, String enddate) {
 
-		final String query = "select callid,'CustomerService','SPC','SPC',discrepancyRemark,'',policyno from [LoanMasterFile] where OneRsflag='Y' and upl_date between '"
+		final String query = "select callid,'CustomerService','SPC','SPC',discrepancyRemark,'',policyno from [LoanMasterFile] where disremarks='Discrepancy' and upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
@@ -356,7 +356,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 	public List<LoanReprocessingModel> rsAuthenticationfile(String startdate, String enddate) {
 
 
-		final String query = "select upl_date,upl_date,clientNumber,'000000000','','0',Mode,policyno,'','',[customer fullname],'','','','','','','','000000','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','LOAN','','','','','','','','','','','','',AccountNo,ifsc,NMCode,'',[customer fullname],'','','','0.000000000000000','005','','','','','','','','','','','','','','','','','','','' from [payout].[dbo].[LoanMasterFile] where  DataEntryFlag='Y' and (discrepancyRemark is null or discrepancyRemark='') and dataEntryDate between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),clientNumber,'000000000','','0',Modeupdate,policyno,'','',[customer fullname],'','','','','','','','000000','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','LOAN','','','','','','','','','','','','',AccountNo,ifsc,NMCode,'',[customer fullname],'','','','0.000000000000000','005','','','','','','','','','','','','','','','','','','','' from [payout].[dbo].[LoanMasterFile] where  DataEntryFlag='Y' and (discrepancyRemark is null or discrepancyRemark='') and dataEntryDate between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {

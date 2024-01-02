@@ -91,7 +91,7 @@
 										<tr align="left" id="myUL">
 											<td>${list.getSrno() }</td>
 											<td><a
-												href="/Payoutprocess/SruProcess/policyDetailsSru?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}&Id=${list.getId()}&split=${list.getSplitPayment()}">${list.getPolicyno() }</a>
+												href="/Payoutprocess/SruProcess/policyDetailsSru?policyno=${list.getPolicyno()}&callid=${list.getCallid()}&Id=${list.getId()}&split=${list.getSplitPayment()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
 											<td>${list.getRemarks() }</td>
