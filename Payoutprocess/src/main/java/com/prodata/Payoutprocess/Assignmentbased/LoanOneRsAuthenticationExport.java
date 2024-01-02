@@ -642,8 +642,8 @@ public class LoanOneRsAuthenticationExport implements ExportProcessor {
 			recDate.setCellValue(transactionList.get(row - 1).getRecDate());
 			authCode.setCellValue(transactionList.get(row - 1).getAuthCode());
 			collAmt.setCellValue(transactionList.get(row - 1).getCollAmt());
-			statCode.setCellValue(transactionList.get(row - 1).getClientNumber());
-			cownNum.setCellValue(transactionList.get(row - 1).getCownNum());
+			statCode.setCellValue(transactionList.get(row - 1).getStatCode());
+			cownNum.setCellValue(transactionList.get(row - 1).getClientNumber());
 			asgnNum.setCellValue(transactionList.get(row - 1).getAsgnNum());
 			bnyClt.setCellValue(transactionList.get(row - 1).getBnyClt());
 			prmDetails.setCellValue(transactionList.get(row - 1).getPrmDetails());

@@ -83,8 +83,12 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 			// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-			jdbctemplate.update(
-					"update a set a.rs1name=b.bankbenname,a.bank_remark=b.bankremarks,a.[bank_status]=b.bankstatus,a.onersifsc=b.ifsccode,a.onersaccno=b.accountno from [payout].[dbo].[payoutfile] a,[payout].[dbo].[onersconso] b where a.[bankaccno]=b.accountno and a.[accno remark] != 'No Mandate'");
+			//---------------------------27.12.2023------------------------------------
+			//jdbctemplate.update("update a set a.rs1name=b.bankbenname,a.bank_remark=b.bankremarks,a.[bank_status]=b.bankstatus,a.onersifsc=b.ifsccode,a.onersaccno=b.accountno from [payout].[dbo].[payoutfile] a,[payout].[dbo].[onersconso] b where a.[bankaccno]=b.accountno and a.[accno remark] != 'No Mandate'");
+			jdbctemplate.update("update a set a.bank_remark=b.bankremarks,a.[bank_status]=b.bankstatus,a.onersifsc=b.ifsccode,a.onersaccno=b.accountno from [payout].[dbo].[payoutfile] a,[payout].[dbo].[onersconso] b where a.[bankaccno]=b.accountno and a.[accno remark] != 'No Mandate'");
+			
+			//------------------------------end---------------------------------------
+			
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.ifscCode from [payout].[dbo].[payoutfile] a,[payout].[dbo].[NM_Code_List] b where a.bankacc=b.NM_Code and a.[accno remark] != 'No Mandate'");
 			
@@ -201,6 +205,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].payoutfile set len_IfscCode = LEN(ifsccode) where len_IfscCode is NULL and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is Wrong',flag='D',remark='Discrepancy',finalRemark=null where len_IfscCode <> '11' and [accno remark] != 'No Mandate'");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Wrong Ifsc Code',flag='D',remark='Discrepancy',finalRemark=null where ifsccode != onersifsc and [accno remark] != 'No Mandate'");
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Account Number Less Than Five Digit',flag='D',remark='Discrepancy',finalRemark=null where len_AccNo <= '5' and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(

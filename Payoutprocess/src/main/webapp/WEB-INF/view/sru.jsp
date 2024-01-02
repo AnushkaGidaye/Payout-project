@@ -60,10 +60,11 @@
 									<tr>
 										<td><b>Policy no </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="policyNo" id="policyno" class="readonly" readonly
+											name="policyno" id="policyno" class="readonly" readonly
 											value="${policylist.getPolicyno() }"></td>
 									</tr>
-
+									<input type="hidden" name="id" id="id" class="readonly"
+										value="${policylist.getId() }">
 									<tr>
 										<td><b>Call Id </b></td>
 										<td style="padding-left: 10px;"><input type="text"
@@ -298,20 +299,17 @@
 
 									<tr>
 										<td><b>Account No<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;">
-										<input type="text" class="readonly" readonly id="accountnumber"
+										<td style="padding-left: 10px;"><input type="text"
+											class="readonly" readonly id="accountnumber"
 											onblur="getmaccountno(this)"
 											onkeypress="return IsAlphaNumeric(event)"
 											name="Accountnumber"
 											value="${policylist.getAccountnumber() }" autocomplete="off"
-											tabindex=3/>
-											
-											<label id="radiobtnacc">
-											
-											<input type="radio" id="yesAcc" name="accNo" value="Yes"
+											tabindex=3 /> <label id="radiobtnacc"> <input
+												type="radio" id="yesAcc" name="accNo" value="Yes"
 												style="width: 30px">Yes <input style="width: 30px"
-												type="radio" id="noAcc" name="accNo" value="No" checked />No</label>
-										</td>
+												type="radio" id="noAcc" name="accNo" value="No" checked />No
+										</label></td>
 									</tr>
 
 									<tr>
@@ -701,13 +699,18 @@
 
 		<div id="xyz">
 			<div id="popupContact1">
-<!-- 				<form id="cvform" name="form"> -->
-<form action="../SruProcess/savesplit" id="cvform" method="post" name="form">
+				<!-- 				<form id="cvform" name="form"> -->
+				<form action="../SruProcess/savesplit" id="cvform" method="post"
+					name="form">
 					<img id="close1" src="../image/3.png" onclick="div_hide()">
 					<c:forEach var="policylist" items="${ policylist }">
 						<h2>Split Payment</h2>
 						<hr>
 						<div class="panel panel-primary">
+
+							<input type="hidden" name="id" id="id" class="readonly"
+								value="${policylist.getId() }">
+
 
 							<div class="panel-body" id="border">
 								<div class="panel-heading" align="center">
@@ -720,7 +723,7 @@
 											<tr>
 												<td><b>Policy no </b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="policyNo" id="policyno" class="readonly"
+													name="policyno" id="policyno" class="readonly"
 													value="${policylist.getPolicyno() }" readonly></td>
 											</tr>
 
@@ -750,7 +753,7 @@
 											<tr>
 												<td><b>Account No<span class="starmark">*</span></b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													id="splitAccNo" name="splitAccNo" onDrag="return false"
+													id="splitAccNo" name="accountnumber" onDrag="return false"
 													onDrop="return false" autocomplete="off" tabindex=3></td>
 											</tr>
 
@@ -951,7 +954,7 @@
 										<lable id="Splitothersreason"> <b>Other Reason</b></lable>
 										&nbsp;&nbsp;<input type="checkbox" id="Splitothers"
 											name="Splitothers" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-											<input type="text" name="Splitadddiscr" id="Splitadddiscr"
+										<input type="text" name="Splitadddiscr" id="Splitadddiscr"
 											autocomplete="off" style="width: 650px;"> <br> <br>
 
 

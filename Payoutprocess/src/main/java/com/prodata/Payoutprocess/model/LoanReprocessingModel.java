@@ -306,7 +306,7 @@ public class LoanReprocessingModel {
 			String adsc03, String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09,
 			String adsc10, String forAttOf, String netAmt, String bankAccKey, String ifsc, String bankKey,
 			String bankDesc, String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode,
-			String collAmt, String statCode, String cownNum, String asgnNum, String bnyClt, String prmDetails,
+			String collAmt, String cownNum, String statCode, String asgnNum, String bnyClt, String prmDetails,
 			String mlResInd, String chdrStcdE, String noteLine01, String noteLine02, String noteLine03,
 			String noteLine04, String noteLine05, String zisolName, String descr, String tdstot, String gross,
 			String agclntNum, String zmastrcd) { // one rs constructor
@@ -388,8 +388,8 @@ public class LoanReprocessingModel {
 		this.recDate = recDate;
 		this.authCode = authCode;
 		this.collAmt = collAmt;
-		this.statCode = statCode;
 		this.cownNum = cownNum;
+		this.statCode = statCode;
 		this.asgnNum = asgnNum;
 		this.bnyClt = bnyClt;
 		this.prmDetails = prmDetails;
