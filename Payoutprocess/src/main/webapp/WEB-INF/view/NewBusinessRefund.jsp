@@ -59,6 +59,29 @@
 						Entry</span>
 			</a></li>
 			
+			<li><a href="../Nbr/OneRupeeCases"> <span class="icon"><i
+						class="fa-solid fa-desktop"></i></span> <span class="title" id="lef">1rs
+						Authentication</span>
+				</a></li>
+			
+			
+			<li><a href="../Nbr/DiscrepancyCases"> <span
+					class="icon"><i class="fa-solid fa-window-close "></i></span> <span
+					class="title" id="lef">Discrepancy Cases</span>
+			</a></li>
+			
+			<li><a href="../Nbr/WebDataEntryCases"> <span class="icon"><i
+						class="fa-solid fa-desktop"></i></span> <span class="title" id="lef">WEB-EFT</span>
+			</a></li>
+			
+				<li><a href="../Nbr/ReversalReprocess"> <span class="icon"><i
+						class="fa fa-arrows-alt"></i></span> <span class="title"
+					id="lef">Reversal Reprocess</span>
+			</a></li>
+			<li><a href="../Nbr/TppCases"> <span class="icon"><i
+						class="fa-solid fa-external-link"></i></span> <span class="title"
+					id="lef">TPP Cases</span>
+			</a></li>
 			 
 
 <!-- 			<li><a href="../freelook/FreelookMedicalTab"> <span -->
@@ -137,6 +160,7 @@
 										</div>
 
 
+										
 										<h4 class="successmsg">${validationMessage }</h4>
 										<h4 class="notsuccessmsg">${notvalidationMessage }</h4>
 

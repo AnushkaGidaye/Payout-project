@@ -26,7 +26,7 @@ public class PasswordEncryption {
 		 */
       public static String decryptPassword(String encryptedPassword) {
   //      String prefix = encryptedPassword.substring(0, 5);
-        String encryptedPart = encryptedPassword.substring(5);
+        String encryptedPart = encryptedPassword.substring(0);
 
         StringBuilder decryptedPassword = new StringBuilder();
 

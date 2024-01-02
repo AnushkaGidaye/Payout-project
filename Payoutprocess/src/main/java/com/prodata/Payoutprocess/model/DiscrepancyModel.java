@@ -2,10 +2,26 @@ package com.prodata.Payoutprocess.model;
 
 public class DiscrepancyModel {
 	
-	String policyno,CustomerName,ClientID,discrepancyTag,callid,dENroDiscrepancyTag,CallID,remarks,reservedPool;
+	String policyno,CustomerName,ClientID,discrepancyTag,callid,dENroDiscrepancyTag,CallID,remarks,reservedPool,remarkDate,checkerId;
 
 	
 	
+	public String getRemarkDate() {
+		return remarkDate;
+	}
+
+	public void setRemarkDate(String remarkDate) {
+		this.remarkDate = remarkDate;
+	}
+
+	public String getCheckerId() {
+		return checkerId;
+	}
+
+	public void setCheckerId(String checkerId) {
+		this.checkerId = checkerId;
+	}
+
 	public String getReservedPool() {
 		return reservedPool;
 	}
@@ -87,7 +103,7 @@ public class DiscrepancyModel {
 		return "DiscrepancyModel [policyno=" + policyno + ", CustomerName=" + CustomerName + ", ClientID=" + ClientID
 				+ ", discrepancyTag=" + discrepancyTag + ", callid=" + callid + ", dENroDiscrepancyTag="
 				+ dENroDiscrepancyTag + ", CallID=" + CallID + ", remarks=" + remarks + ", reservedPool=" + reservedPool
-				+ "]";
+				+ ", remarkDate=" + remarkDate + ", checkerId=" + checkerId + "]";
 	}
 
 	public DiscrepancyModel(String policyno, String customerName, String clientID, String discrepancyTag, String callid,
