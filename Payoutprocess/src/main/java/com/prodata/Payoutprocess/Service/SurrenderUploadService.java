@@ -179,6 +179,30 @@ public interface SurrenderUploadService {
 
 	public String insertTOFprn(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertApprovalName(String policyno, String callid, String remark,
+			List<MapSqlParameterSource> paramList);
+
+	public String insertApprovalName(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertmwpaqueryOne(String col1, List<MapSqlParameterSource> paramList1);
+
+	public String insertmwpaqueryOne(List<MapSqlParameterSource> paramList1, HttpSession s);
+
+	public void insertmwpaReport5query(String chdrnum, String role, String clntnum,
+			List<MapSqlParameterSource> paramList3);
+
+	public void insertmwpaReport5query(List<MapSqlParameterSource> paramList3, HttpSession s);
+
+	public void insertmwpaReport6query(String clientNumber, String custFullName,
+			List<MapSqlParameterSource> paramList4);
+
+	public void insertmwpaReport6query(List<MapSqlParameterSource> paramList4, HttpSession s);
+
+	public void insertmwpaquery(String contract, String productCode, String statCode, String custIndicator,
+			String deathDate, String srcebus, List<MapSqlParameterSource> paramList2);
+
+	public String insertmwpaquery(List<MapSqlParameterSource> paramList2, HttpSession s);
+
 	
 
 }

@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -23,6 +24,9 @@ public class AssignToFinopsUploadSurrender implements UploadProcessor {
 
 	@Autowired
 	SurrenderUploadService surrenderUploadService;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	String fileHeaders[] = { "CallID", "CustType", "RecvdDate", "RecvdTime", "RecvdBy", "DateAssign", "TimeAssign",
 			"GroupName", "Assignee" };
@@ -83,6 +87,11 @@ public class AssignToFinopsUploadSurrender implements UploadProcessor {
 						prodcode, nri, applicationno, policyno, notesbyassignor, paramList);
 			}
 			surrenderUploadService.insertassigntofinops(paramList, s);
+			
+
+			jdbctemplate
+					.update("update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Assign to Finops'");
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
