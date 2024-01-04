@@ -47,18 +47,18 @@ public class TOFPRNDataFile implements UploadProcessor {
 //					if (row.getCell(0) == null)
 //						break;
 
-				String policyno = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
-				String callid = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String prnno = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+				String callid = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+				String policyno = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+				String prn = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 
-				surrenderUploadService.insertTOFprn(policyno, callid, prnno, paramList);
+				surrenderUploadService.insertTOFprn(callid, policyno, prn, paramList);
 
 			}
 
 			surrenderUploadService.insertTOFprn(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='TOF PRN'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Name Mismatch Approval'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

@@ -268,6 +268,11 @@
 							</div>
 
 						</div>
+						<h4 class="successmsg"
+							style="margin-left: 500px; margin-top: 10px;">${validationMessage }
+						</h4>
+						<h4 class="notsuccessmsg"
+							style="margin-left: 500px; margin-top: 10px;">${notvalidationMessage }</h4>
 
 						<div
 							class="row d-flex justify-content-center align-items-center h-80">
@@ -360,10 +365,10 @@
 					</div>
 
 				</section>
-				<h4 class="successmsg" style="margin-left: 500px; margin-top: 10px;">${validationMessage }
-				</h4>
-				<h4 class="notsuccessmsg"
-					style="margin-left: 500px; margin-top: 10px;">${notvalidationMessage }</h4>
+<%-- 				<h4 class="successmsg" style="margin-left: 500px; margin-top: 10px;">${validationMessage } --%>
+<!-- 				</h4> -->
+<!-- 				<h4 class="notsuccessmsg" -->
+<%-- 					style="margin-left: 500px; margin-top: 10px;">${notvalidationMessage }</h4> --%>
 
 
 			</div>

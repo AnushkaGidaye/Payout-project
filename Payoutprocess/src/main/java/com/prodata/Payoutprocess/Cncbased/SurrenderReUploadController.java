@@ -137,6 +137,18 @@ public class SurrenderReUploadController {
 			fileProcessor = context.getBean(TOFPRNDataFile.class);
 
 		}
+		
+		else if ("Name Mismatch Approval".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(NameMismatchFile.class);
+
+		}
+		
+		else if ("MWPA Query".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(MWPAQueryUploadSurrender.class);
+
+		}
 
 		else {
 
@@ -177,7 +189,7 @@ public class SurrenderReUploadController {
 
 		else if (response.equals("Reservedsucess")) {
 
-			model.addAttribute("validationMessage", "Reserved Pool Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Reserved Pool Sucessfully Uploaded Sucessfully...!");
 		}
 
 		else if (response.equals("PRNsucess")) {
@@ -188,19 +200,19 @@ public class SurrenderReUploadController {
 
 		else if (response.equals("assigntofinopssucess")) {
 
-			model.addAttribute("validationMessage", "Assign to Finops Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Assign to Finops Sucessfully Uploaded Sucessfully...!");
 
 		}
 
 		else if (response.equals("assigntomesucess")) {
 
-			model.addAttribute("validationMessage", "Assign by me Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Assign by me Sucessfully Uploaded Sucessfully ...!");
 
 		}
 
 		else if (response.equals("lpps sucess")) {
 
-			model.addAttribute("validationMessage", "LPPS File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "LPPS File Sucessfully Uploaded Sucessfully...!");
 
 		}
 
@@ -212,12 +224,12 @@ public class SurrenderReUploadController {
 
 		else if (response.equals("RepatSucess")) {
 
-			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded Sucessfully...!");
 		}
 
 		else if (response.equals("Disbursal sucess")) {
 
-			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Repat File Sucessfully Uploaded Sucessfully...!");
 		}
 
 		else if (response.equals("column")) {
@@ -226,7 +238,16 @@ public class SurrenderReUploadController {
 		}
 
 		else if (response.equals("TOFSuccess")) {
-			model.addAttribute("validationMessage", "TOF PRN File Uploaded...!");
+			model.addAttribute("validationMessage", "TOF PRN File Uploaded Sucessfully...!");
+		}
+
+		else if (response.equals("ApprovalSuccess")) {
+			model.addAttribute("validationMessage", "Name Mismatch Approval File Uploaded Sucessfully...!");
+		}
+		
+
+		else if (response.equals("mwpaquerysucess")) {
+			model.addAttribute("validationMessage", "MWPA Query File Uploaded Sucessfully...!");
 		}
 
 		List<String> uploadList2 = surrenderRepo.fetchFileNameRE();
@@ -301,19 +322,19 @@ public class SurrenderReUploadController {
 					"with cte as( select * from SurrenderDisbursalSpool  t1 where t1.REQNNO = (select max(REQNNO) from SurrenderDisbursalSpool t2 where t2.CHDRNUM = t1.CHDRNUM and t1.PYMTSURC in ('SU','PW','RP_SU','RP_PW')) )update cte set flag='Y'");
 
 			jdbctemplate.update(
-					"update a set a.PRN_NUMBER=b.REQNNO from tbl_surrender a, SurrenderDisbursalSpool b where a.policyno=b.CHDRNUM and b.flag='Y' and a.Current_Status not in ('Belong to CAMS')");
+					"update a set a.PRN_NUMBER=b.REQNNO from tbl_surrender a, SurrenderDisbursalSpool b where a.policyno=b.CHDRNUM and b.flag='Y' and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
 
 			jdbctemplate.update(
-					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC from tbl_surrender a, SurrenderDisbursalSpool b where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to CAMS')");
+					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC from tbl_surrender a, SurrenderDisbursalSpool b where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and b.flag='Y'");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Final_decision in ('DISBURSED') and Current_Status not in ('Belong to CAMS')");
+					"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Final_decision in ('DISBURSED') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' where Final_decision in ('DISBURSAL_ELIGIBLE','CONFIRMATION','AUTO_SAMPLING_FAILED', 'MANUAL_CONFIRMATION') and Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Close', 'Payment Disbursed')");
+					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' where Final_decision in ('DISBURSAL_ELIGIBLE','CONFIRMATION','AUTO_SAMPLING_FAILED', 'MANUAL_CONFIRMATION') and Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Closed', 'Payment Disbursed', 'Transaction not triggered')");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y',Remark='Reversed' where Final_decision in ('Hold','REVERSED','REVERSAL_FAILED') and Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Close', 'Payment Disbursed')");
+					"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y',Remark='Reversed' where Final_decision in ('Hold','REVERSED','REVERSAL_FAILED') and Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed')");
 //
 //			jdbctemplate.update("");
 //
