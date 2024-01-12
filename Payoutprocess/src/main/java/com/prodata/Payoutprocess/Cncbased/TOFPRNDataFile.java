@@ -58,7 +58,7 @@ public class TOFPRNDataFile implements UploadProcessor {
 			surrenderUploadService.insertTOFprn(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Name Mismatch Approval'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='TOF PRN'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

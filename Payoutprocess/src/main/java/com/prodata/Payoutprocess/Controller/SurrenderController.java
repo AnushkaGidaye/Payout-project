@@ -114,7 +114,7 @@ public class SurrenderController {
 		m.addAttribute("downloadlist", downloadlist);
 		return "ToDoListSurrenderAssignmentResol";
 	}
-	
+
 	@GetMapping("/getOnersFile")
 	public String getOnersFile(Model m, HttpSession s) {
 		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y' where flag='N'");
@@ -376,8 +376,8 @@ public class SurrenderController {
 
 //		if (surrender.getReservedPool() != null || surrender.getReservedPool() !='') {
 
-		if (surrender.getHoldflag() == "Y" && discrepancy.getDiscrepancyTag() == null
-				|| discrepancy.getDiscrepancyTag().isEmpty()) {
+		if (surrender.getHoldflag() == "Y" && discrepancy.getDiscrepancyTag().isEmpty()
+				|| discrepancy.getDiscrepancyTag() == null) {
 
 			String updateHold = surrenderRepo.updateHoldStatus(surrender);
 			return "redirect:/surrender/SurrenderAssignmentResolved";
@@ -572,10 +572,9 @@ public class SurrenderController {
 		return "ToDoListSurrenderAssignmentResol";
 
 	}
-	
+
 	@PostMapping("/searchOnersCase")
-	public String searchOnersCase(@RequestParam("policyno") String policyno, HttpSession s, Model m,
-			UserModel user) {
+	public String searchOnersCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
 
 		List<UserModel> userlist = surrenderService.userlist(user, s);
 		List<UserModel> loginuser = surrenderService.loginusername(user, s);
