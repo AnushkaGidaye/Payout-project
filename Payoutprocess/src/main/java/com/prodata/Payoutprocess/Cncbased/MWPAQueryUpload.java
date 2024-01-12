@@ -32,7 +32,6 @@ public class MWPAQueryUpload implements UploadProcessor {
 			XSSFSheet report1Sheet = workbook.getSheet("Report 1"); // Replace "Report 1" with the actual name of your
 																	// sheet
 
-			System.out.println("Mwpa in");
 			if (report1Sheet != null) {
 				List<String> excelColumns1 = new ArrayList<String>();
 				XSSFRow headerRow1 = report1Sheet.getRow(0);

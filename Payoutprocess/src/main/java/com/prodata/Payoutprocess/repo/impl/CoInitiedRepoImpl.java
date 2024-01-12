@@ -2,8 +2,11 @@ package com.prodata.Payoutprocess.repo.impl;
 
 import java.sql.CallableStatement;
 import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -11,7 +14,9 @@ import java.util.List;
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
@@ -27,7 +32,7 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
-	
+
 	@Autowired
 	private DataSource datasource;
 
@@ -57,7 +62,7 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[tbl_CoInitiatedMis] (AuthDate,PolicyNo,AppNo,ClientNo,OwnerBeneficiaryName,\r\n"
 						+ "Amount,Mode,Type,ProductCode,PRN,PayeeName,AccountNo,IFSC)select AUTHDATE,CHDRNUM,TTMPRCNO\r\n"
-						+ ",CLNTNUM,SAP_NAME,AMOUNT,REMARK,PYMTSURC,CNTTYPE,REQNNO,SAP_NAME,BANKKEY,IFSC from [payout].[dbo].[tbl_CoiniCpdEle]\r\n"
+						+ ",CLNTNUM,SAP_NAME,AMOUNT,REMARK,PYMTSURC,CNTTYPE,REQNNO,SAP_NAME,BANKACCKEY,IFSC from [payout].[dbo].[tbl_CoiniCpdEle]\r\n"
 						+ "WHERE REQNNO NOT IN (SELECT REQNNO FROM [payout].[dbo].[tbl_CoInitiatedMis])");
 		jdbctemplate.update(
 				"update a set a.DueDate=b.[Date] from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoinitiedbaseFile] b where a.PolicyNo=b.[Contract]");
@@ -65,19 +70,32 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 				.update("update [payout].[dbo].[tbl_CoInitiatedMis] set Bifurcation='BASE' where DueDate is not null");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_CoInitiatedMis] set DueDate='NA' , Bifurcation='NON BASE' where DueDate is null");
-		jdbctemplate.update("update a set a.ProductName=b.ProductName from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoinitiedProductFile] b where a.ProductCode=b.ProductCode");
-		jdbctemplate.update("update a set a.HoldReason=b.[source] from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[holdfile] b where a.PolicyNo=b.[contract no]");
+				"update [payout].[dbo].[tbl_CoInitiatedMis] set DueDate='NA',Bifurcation='NON BASE' where DueDate is null");
+		jdbctemplate.update(
+				"update a set a.ProductName=b.ProductName from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoinitiedProductFile] b where a.ProductCode=b.ProductCode");
+		jdbctemplate.update(
+				"update a set a.HoldReason=b.[source] from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[holdfile] b where a.PolicyNo=b.[contract no]");
+		jdbctemplate.update(
+				"update a set a.FinalRemark=DISBURSAL_FINAL_STATUS from [payout].[dbo].[tbl_CoInitiatedMis] a ,[payout].[dbo].[tbl_DisbursalTOTFile] b where  a.PRN=b.REQNNO");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='REVERSED' where HoldReason is not null");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='Processed' where FinalRemark!='REVERSED'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_CoInitiatedMis] set AuthDate = FORMAT(cast(AuthDate as date),'dd-MM-yyyy')");
+		jdbctemplate.update(
+				"update a set a.BeneficiaryNameAsPerBank=b.RS1_Name,a.OneRsStatus=b.RemarkOners,a.FinRemOnersSampling=b.finalremarkoners from  [payout].[dbo].[tbl_CoInitiatedMis]  a ,[payout].[dbo].[tbl_coiniSamplingStatus] b where a.AccountNo=b.BANKACCKEY and  b.PYMTSURC in ('GCB','EO','FRULIP','IA','MU','SB')");
 
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
+		
+		jdbctemplate.update(
+				"update a set a.AssigneeName=b.AssigneeName from  [payout].[dbo].[tbl_CoInitiatedMis]  a, [payout].[dbo].[tbl_CoIniContractBO] b where a.PolicyNo=b.contractno");
 
-		jdbctemplate.update("");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
+		jdbctemplate.update("update a set a.ReprocessPRN=b.ReprocessPRN,a.Reason=b.DelayRemark from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoiniReversalReprocess] b where a.PolicyNo=b.CHDRNUM");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_CoInitiatedMis]  set Status='Success' , Remark='Matched' where FinRemOnersSampling='Ok To Process OneRS'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_CoInitiatedMis]  set Status='Failed' , Remark='Mismatched' where FinRemOnersSampling!='Ok To Process OneRS'");
 
-		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
@@ -121,14 +139,49 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 	}
 
 	@Override
+	public String insert_payoutContractLevel(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertReversalReprocess(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	
+	@Override
 	public List<CoIniModel> coIniMISExportfile(String startdate, String enddate) {
-		// TODO Auto-generated method stub
-		return null;
+
+		final String query = "select AuthDate,DueDate,PolicyNo,AppNo,ClientNo,OwnerBeneficiaryName,AssigneeName,Amount,Mode,Type,Bifurcation,ProductCode,ProductName,PRN,PayeeName,ReprocessPRN,Reason,PayeeName,\r\n"
+				+ "AccountNo,IFSC,BeneficiaryNameAsPerBank,OneRsStatus,Remark,Status,FinalRemark,HoldReason,'PRODATA' from  [payout].[dbo].[tbl_CoInitiatedMis] where  convert(date,AuthDate,105)  between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<CoIniModel>>() {
+			@Override
+			public List<CoIniModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<CoIniModel> studentList = new ArrayList<CoIniModel>();
+				while (rs.next()) {
+					CoIniModel student = new CoIniModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
+							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
 	}
 
 	@Override
 	public boolean uploadSamplingStatus(String string) {
-		try(Connection con = datasource.getConnection()) {
+		try (Connection con = datasource.getConnection()) {
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplSamplingFile](?) }");
 			cs.setString(1, string);
 			cs.execute();
@@ -142,5 +195,6 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 		}
 		return true;
 	}
+
 
 }

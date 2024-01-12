@@ -19,6 +19,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Companyinitiated.CoIniContractBoUpload;
+import com.prodata.Payoutprocess.Companyinitiated.CoIniMISExport;
+import com.prodata.Payoutprocess.Companyinitiated.CoIniReversalUploadContro;
 import com.prodata.Payoutprocess.Service.CoInitedService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
@@ -29,47 +32,45 @@ import com.prodata.Payoutprocess.repo.CoInitedRepo;
 @Controller
 @RequestMapping("/Comapny")
 public class CoInitiedMISController {
-	
+
 	@Autowired
 	ApplicationContext context;
-	
+
 	@Autowired
 	CoInitedRepo CoRepo;
-	
+
 	@Autowired
 	JdbcTemplate jdbcTemplate;
-	
-	
+
 	@Autowired
 	CoInitedService coInitedService;
-	
+
 	@Autowired
 	CoInitedServiceImpl coInitedServiceImpl;
-	
-	
+
 	@GetMapping("/coIniPage")
-	public String  coIniPage(Model m) {
-		
-		List<String> uploadList=CoRepo.fetchFileName();
+	public String coIniPage(Model m) {
+
+		List<String> uploadList = CoRepo.fetchFileName();
 		m.addAttribute("uploadList", uploadList);
 		return "CoInitiatedPage";
-		
+
 	}
-	
+
 	@GetMapping("/exportfileName")
 	public String exportfile(Model m) {
-		
+
 		List<String> downloadfile = CoRepo.exportFetchFileName();
 		m.addAttribute("downloadfile", downloadfile);
 		return "CoInitiatedPage";
 	}
-	
+
 	@GetMapping("/executeQuery")
 	public String executeQuery() {
-	CoRepo.executquery();
-	return "CoInitiatedPage";
-}
-	
+		CoRepo.executquery();
+		return "CoInitiatedPage";
+	}
+
 	@PostMapping("/uploadFile")
 	public String cncupload1(@RequestParam("file") MultipartFile file,
 			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
@@ -82,23 +83,27 @@ public class CoInitiedMISController {
 
 		UploadProcessor fileProcessor = null;
 
-
 		System.out.println("file  " + dropdownfiles);
 
 		if ("Base File".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(CoinitBasefileController.class);
 
-
-		}else if ("Product Code".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Product Code".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(CoiniProductController.class);
 
-
-		}else if ("CPD_ELE".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("CPD_ELE".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(CoInitiCPDELEController.class);
 
+		}else if ("ContractBo".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(CoIniContractBoUpload.class);
+
+		}else if ("Reversal cases".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(CoIniReversalUploadContro.class);
 
 		}
 //		else if ("SamplingStatus".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -116,7 +121,7 @@ public class CoInitiedMISController {
 //				model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 //			}
 //
-		 else {
+		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
 
@@ -130,18 +135,24 @@ public class CoInitiedMISController {
 
 			model.addAttribute("validationMessage", "Base File  Sucessfully Uploaded ...!");
 
-		} 
-		else if (response.equals("ProSucess")) {
+		} else if (response.equals("ProSucess")) {
 
 			model.addAttribute("validationMessage", "Product Code File Sucessfully Uploaded ...!");
 
-		}
-		else if (response.equals("CPDSucess")) {
+		} else if (response.equals("CPDSucess")) {
 
 			model.addAttribute("validationMessage", "CPD ELE File Sucessfully Uploaded ...!");
 
+		} else if (response.equals("BoSucess")) {
+
+			model.addAttribute("validationMessage", "Contract Bo File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("RevSucess")) {
+
+			model.addAttribute("validationMessage", "Reversal Reprocess File Sucessfully Uploaded ...!");
+
 		}
-	
+
 		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
@@ -149,58 +160,48 @@ public class CoInitiedMISController {
 		}
 		return "CoInitiatedPage";
 	}
-	
-	
-	
-	
+
 	@PostMapping("/uplsampling")
-	public String uplsampling(Model m,@RequestParam("coinidisbtn") String coinidisbtn,HttpSession s) {
+	public String uplsampling(Model m, @RequestParam("coinidisbtn") String coinidisbtn, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		
-		if(coinidisbtn.contains("coinidisbtn")) {
-			
+
+		if (coinidisbtn.contains("coinidisbtn")) {
+
 			int i;
-			i= coInitedServiceImpl.uplSamplingStatus();
-			
+			i = coInitedServiceImpl.uplSamplingStatus();
+
 			jdbcTemplate.update(
-					"update [payout].[dbo].[ChequeDisbursal] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
-			jdbcTemplate.update("update [payout].[dbo].[ChequeDisbursal] set upl_name = '" + userName + "'");
-			
+					"update [payout].[dbo].[tbl_coiniSamplingStatus] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbcTemplate.update("update [payout].[dbo].[tbl_coiniSamplingStatus] set upl_name = '" + userName + "'");
+
 			if (i == 1) {
 				m.addAttribute("validationMessageass", "Sampling Status  File Uploaded Sucessfully ...");
-			} else  {
+			} else {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
 			}
 		}
-			return "CoInitiatedPage";
-		
-			
-	}
-	
-	
-	@PostMapping("/exportfile")
-	public ResponseEntity<InputStreamResource> Exportfile(
-			@RequestParam("conInidropdown") String conInidropdown, Model model,
-			@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate, HttpSession s)
-			throws IOException, IndexOutOfBoundsException {
+		return "CoInitiatedPage";
 
+	}
+
+	@PostMapping("/exportfile")
+	public ResponseEntity<InputStreamResource> Exportfile(@RequestParam("conInidropdown") String conInidropdown,
+			Model model, @RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate,
+			HttpSession s) throws IOException, IndexOutOfBoundsException {
 
 		ResponseEntity<InputStreamResource> response = null;
 		try {
 
-			
 			ExportProcessor export = null;
-		
-			if ("CoInitiatedMIS".equalsIgnoreCase(conInidropdown)) {   // done
 
-				export = context.getBean(UnclaimReinstatementChequeExport.class);
+			if ("CoInitiatedMIS".equalsIgnoreCase(conInidropdown)) { // done
 
-			} 
+				export = context.getBean(CoIniMISExport.class);
 
-		
-			
+			}
+
 			response = export.fileexport(startdate, enddate, s);
 
 		} catch (Exception e) {
@@ -211,5 +212,3 @@ public class CoInitiedMISController {
 	}
 
 }
-
-

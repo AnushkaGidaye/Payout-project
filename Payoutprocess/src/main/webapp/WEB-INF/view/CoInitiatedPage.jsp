@@ -105,7 +105,7 @@
 											<div class="form-outline">
 												<input type="submit" class="mybutton2"
 													style="background-color: dodgerblue; margin-top: 45px;"
-													formaction="../Reversal/excuteQuery" formmethod="get"
+													formaction="../Comapny/executeQuery" formmethod="get"
 													value="Execute Report">
 											</div>
 
@@ -130,7 +130,7 @@
 						<div class="col-md-6 col-lg-6 d-flex align-items-center">
 							<div class="card-body p-4 p-lg-5 text-black">
 
-								<form action="../exportReversal/exportfile" name="excel"
+								<form action="../Comapny/exportfile" name="excel"
 									enctype="multipart/form-data" method="get">
 
 									<div class="d-flex align-items-center mb-3 pb-1">

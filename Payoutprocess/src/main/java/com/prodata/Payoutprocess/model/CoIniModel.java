@@ -3,7 +3,7 @@ package com.prodata.Payoutprocess.model;
 public class CoIniModel {
 
 	String authDate, dueDate, policyNo, appNo, clientNo, ownerBeneficiaryName, assigneeName, amount, mode, type,
-			bifurcation, productCode, productName, prn, payeeName, reprocessPrn, reason, accountNo, ifsc,
+			bifurcation, productCode, productName, prn, payeeName, reprocessPrn, reason, PayeeName2,accountNo, ifsc,
 			beneficiaryNameAsPerBank, rsStatus, remark, status, finalRemark, holdReason, actionedBy;
 
 	public String getAuthDate() {
@@ -142,6 +142,14 @@ public class CoIniModel {
 		this.reason = reason;
 	}
 
+	public String getPayeeName2() {
+		return PayeeName2;
+	}
+
+	public void setPayeeName2(String payeeName2) {
+		PayeeName2 = payeeName2;
+	}
+
 	public String getAccountNo() {
 		return accountNo;
 	}
@@ -221,16 +229,18 @@ public class CoIniModel {
 				+ ", assigneeName=" + assigneeName + ", amount=" + amount + ", mode=" + mode + ", type=" + type
 				+ ", bifurcation=" + bifurcation + ", productCode=" + productCode + ", productName=" + productName
 				+ ", prn=" + prn + ", payeeName=" + payeeName + ", reprocessPrn=" + reprocessPrn + ", reason=" + reason
-				+ ", accountNo=" + accountNo + ", ifsc=" + ifsc + ", beneficiaryNameAsPerBank="
-				+ beneficiaryNameAsPerBank + ", rsStatus=" + rsStatus + ", remark=" + remark + ", status=" + status
-				+ ", finalRemark=" + finalRemark + ", holdReason=" + holdReason + ", actionedBy=" + actionedBy + "]";
+				+ ", PayeeName2=" + PayeeName2 + ", accountNo=" + accountNo + ", ifsc=" + ifsc
+				+ ", beneficiaryNameAsPerBank=" + beneficiaryNameAsPerBank + ", rsStatus=" + rsStatus + ", remark="
+				+ remark + ", status=" + status + ", finalRemark=" + finalRemark + ", holdReason=" + holdReason
+				+ ", actionedBy=" + actionedBy + "]";
 	}
 
 	public CoIniModel(String authDate, String dueDate, String policyNo, String appNo, String clientNo,
 			String ownerBeneficiaryName, String assigneeName, String amount, String mode, String type,
 			String bifurcation, String productCode, String productName, String prn, String payeeName,
-			String reprocessPrn, String reason, String accountNo, String ifsc, String beneficiaryNameAsPerBank,
-			String rsStatus, String remark, String status, String finalRemark, String holdReason, String actionedBy) {
+			String reprocessPrn, String reason, String payeeName2, String accountNo, String ifsc,
+			String beneficiaryNameAsPerBank, String rsStatus, String remark, String status, String finalRemark,
+			String holdReason, String actionedBy) {
 		super();
 		this.authDate = authDate;
 		this.dueDate = dueDate;
@@ -249,6 +259,7 @@ public class CoIniModel {
 		this.payeeName = payeeName;
 		this.reprocessPrn = reprocessPrn;
 		this.reason = reason;
+		PayeeName2 = payeeName2;
 		this.accountNo = accountNo;
 		this.ifsc = ifsc;
 		this.beneficiaryNameAsPerBank = beneficiaryNameAsPerBank;
@@ -265,4 +276,6 @@ public class CoIniModel {
 		// TODO Auto-generated constructor stub
 	}
 
+	
+	
 }
