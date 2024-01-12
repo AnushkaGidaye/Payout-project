@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
@@ -36,11 +37,13 @@ import com.prodata.Payoutprocess.repo.SurrenderRepo;
 
 @Service
 public class SurrenderBulkCallCloseExport implements ExportProcessor {
-	
 
 	@Autowired
 	SurrenderRepo surrenderRepo;
-	
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException {
@@ -52,7 +55,7 @@ public class SurrenderBulkCallCloseExport implements ExportProcessor {
 		XSSFCell headerCell2 = rowHeader.createCell(1);
 		XSSFCell headerCell3 = rowHeader.createCell(2);
 		XSSFCell headerCell4 = rowHeader.createCell(3);
-		 
+
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
 		font.setFontHeightInPoints((short) 11);
@@ -86,7 +89,6 @@ public class SurrenderBulkCallCloseExport implements ExportProcessor {
 		style1.setBorderRight(BorderStyle.THIN);
 		style1.setBorderLeft(BorderStyle.THIN);
 
-
 		headerCell1.setCellValue("call id");
 		headerCell1.setCellStyle(style);
 
@@ -99,29 +101,26 @@ public class SurrenderBulkCallCloseExport implements ExportProcessor {
 		headerCell4.setCellValue("Defect Reason");
 		headerCell4.setCellStyle(style);
 
-		 
 		List<SurrenderModel> transactionList = surrenderRepo.SUBulkCallCloseExport(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
-			
 			XSSFCell callid = empDataRow.createCell(0);
 			XSSFCell closedesc = empDataRow.createCell(1);
 			XSSFCell closuretype = empDataRow.createCell(2);
 			XSSFCell defectReason = empDataRow.createCell(3);
- 			 
+
 			callid.setCellValue(transactionList.get(row - 1).getCallid());
 			closedesc.setCellValue(transactionList.get(row - 1).getCloseDesc());
 			closuretype.setCellValue(transactionList.get(row - 1).getClosureType());
 			defectReason.setCellValue(transactionList.get(row - 1).getDefectReason());
- 
-		 	callid.setCellStyle(style1);
-		 	closedesc.setCellStyle(style1);
-		 	closuretype.setCellStyle(style1);
-		 	defectReason.setCellStyle(style1);
-		 	 
-		  	}
-		
+
+			callid.setCellStyle(style1);
+			closedesc.setCellStyle(style1);
+			closuretype.setCellStyle(style1);
+			defectReason.setCellStyle(style1);
+
+		}
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -130,7 +129,7 @@ public class SurrenderBulkCallCloseExport implements ExportProcessor {
 		try (FileOutputStream outputStream = new FileOutputStream(
 
 				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/Bulk Call Closure" + today + ".xlsx")) {
-		
+
 			workbook.write(outputStream);
 			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/Bulk Call Closure" + today
 					+ ".xlsx";
@@ -141,11 +140,15 @@ public class SurrenderBulkCallCloseExport implements ExportProcessor {
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
+
+			jdbctemplate.update(
+					"UPDATE tbl_surrender SET call_CloseDate = CONVERT(varchar, GETDATE(), 127), Mapp_Flag='Call Closed', Remark='Call Closed', Current_Status='Call Closed' WHERE call_CloseDate IS NULL   AND Mapp_Flag = 'Processed'   AND Current_Status = 'Payment Disbursed'   AND (PRN_NUMBER != '' or PRN_NUMBER is not null)");
+
 			return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment;filename=" + file.getName())
 					.contentLength(file.length()).body(resource);
+
 		}
 
 	}
-
 
 }

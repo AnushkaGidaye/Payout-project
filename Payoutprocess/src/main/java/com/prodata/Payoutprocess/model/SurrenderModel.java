@@ -12,10 +12,18 @@ public class SurrenderModel {
 			closeDesc, closureType, defectReason, Collection_Ageing, test, charges, drcode, ifsc, accountNumber,
 			MasterBankAccount, MasterIFSC, MasterNmCode, holdflag, bankname, paymentMode, nmcode, Vaccount, branchName,
 			mergeIfsc, atandardRemark, instructions, clientID, micrcode, standardremark, cops, finops1, finops2, remark,
-			pdr, payoutAmount, nreAmount, nroAmount, nrenroind, reservedPool, assigneeId, assigneename,
-			vendor, ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
-			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation;
+			pdr, payoutAmount, nreAmount, nroAmount, nrenroind, reservedPool, assigneeId, assigneename, vendor,
+			ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
+			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason;
 	Double lpps_amount;
+
+	public String getReversalReason() {
+		return reversalReason;
+	}
+
+	public void setReversalReason(String reversalReason) {
+		this.reversalReason = reversalReason;
+	}
 
 	public String getVendor() {
 		return vendor;
@@ -911,14 +919,14 @@ public class SurrenderModel {
 				+ mergeIfsc + ", atandardRemark=" + atandardRemark + ", instructions=" + instructions + ", clientID="
 				+ clientID + ", micrcode=" + micrcode + ", standardremark=" + standardremark + ", cops=" + cops
 				+ ", finops1=" + finops1 + ", finops2=" + finops2 + ", remark=" + remark + ", pdr=" + pdr
-				+ ", lpps_amount=" + lpps_amount + ", payoutAmount=" + payoutAmount + ", nreAmount=" + nreAmount
-				+ ", nroAmount=" + nroAmount + ", nrenroind=" + nrenroind + ", reservedPool=" + reservedPool
-				+ ", assigneeId=" + assigneeId + ", assigneename=" + assigneename + ", vendor=" + vendor
-				+ ", ownership=" + ownership + ", prn=" + prn + ", patmentDate=" + patmentDate + ", paymentReason="
-				+ paymentReason + ", assignmentremark=" + assignmentremark + ", assignmentdate=" + assignmentdate
-				+ ", emailoutdate=" + emailoutdate + ", tofprn=" + tofprn + ", onersstatus=" + onersstatus
-				+ ", repatstatus=" + repatstatus + ", mwpa=" + mwpa + ", channel=" + channel + ", clientchanges="
-				+ clientchanges + ", nameconfirmation=" + nameconfirmation + "]";
+				+ ", payoutAmount=" + payoutAmount + ", nreAmount=" + nreAmount + ", nroAmount=" + nroAmount
+				+ ", nrenroind=" + nrenroind + ", reservedPool=" + reservedPool + ", assigneeId=" + assigneeId
+				+ ", assigneename=" + assigneename + ", vendor=" + vendor + ", ownership=" + ownership + ", prn=" + prn
+				+ ", patmentDate=" + patmentDate + ", paymentReason=" + paymentReason + ", assignmentremark="
+				+ assignmentremark + ", assignmentdate=" + assignmentdate + ", emailoutdate=" + emailoutdate
+				+ ", tofprn=" + tofprn + ", onersstatus=" + onersstatus + ", repatstatus=" + repatstatus + ", mwpa="
+				+ mwpa + ", channel=" + channel + ", clientchanges=" + clientchanges + ", nameconfirmation="
+				+ nameconfirmation + ", reversalReason=" + reversalReason + ", lpps_amount=" + lpps_amount + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -1068,10 +1076,11 @@ public class SurrenderModel {
 
 	public SurrenderModel(String todaydate, String recvddatedateformat, String subtype, String callcategory,
 			String callid, String policyno, String callsource, String location1, String applicationno, String days,
-			String ageing, String prodcode, Double lpps_amount, String vendor, String owner, String remark,
-			String prn, String patmentDate, String paymentReason, String assignmentremark, String assignmentdate,
-			String emailoutdate, String tofprn, String onersstatus, String repatstatus, String mwpa, String holdsubtype,
-			String holdcallid, String channel, String clientchanges, String nameconfirmation) {
+			String ageing, String prodcode, Double lpps_amount, String vendor, String owner, String remark, String prn,
+			String patmentDate, String paymentReason, String reversalReason, String assignmentremark,
+			String assignmentdate, String emailoutdate, String tofprn, String onersstatus, String repatstatus,
+			String mwpa, String holdsubtype, String holdcallid, String channel, String clientchanges,
+			String nameconfirmation) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -1094,6 +1103,8 @@ public class SurrenderModel {
 		this.prn = prn;
 		this.patmentDate = patmentDate;
 		this.paymentReason = paymentReason;
+
+		this.reversalReason = reversalReason;
 		this.assignmentremark = assignmentremark;
 		this.assignmentdate = assignmentdate;
 		this.emailoutdate = emailoutdate;

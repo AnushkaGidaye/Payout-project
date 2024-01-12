@@ -18,11 +18,11 @@ import com.prodata.Payoutprocess.Service.SurrenderUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
-public class LppsfileuplSurrender  implements UploadProcessor{
+public class LppsfileuplSurrender implements UploadProcessor {
 
 	@Autowired
 	SurrenderUploadService surrenderUploadService;
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
@@ -47,31 +47,40 @@ public class LppsfileuplSurrender  implements UploadProcessor{
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
-				String rldgcoy = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
-				String sacscode = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
-				String rldgpfx = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
-				String rldgacct = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
-				String origcurr = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
-				String sacstyp = row.getCell(5).getStringCellValue().equals("null") ? "" : row.getCell(5).getStringCellValue();
+				String rldgcoy = row.getCell(0).getStringCellValue().equals("null") ? ""
+						: row.getCell(0).getStringCellValue();
+				String sacscode = row.getCell(1).getStringCellValue().equals("null") ? ""
+						: row.getCell(1).getStringCellValue();
+				String rldgpfx = row.getCell(2).getStringCellValue().equals("null") ? ""
+						: row.getCell(2).getStringCellValue();
+				String rldgacct = row.getCell(3).getStringCellValue().equals("null") ? ""
+						: row.getCell(3).getStringCellValue();
+				String origcurr = row.getCell(4).getStringCellValue().equals("null") ? ""
+						: row.getCell(4).getStringCellValue();
+				String sacstyp = row.getCell(5).getStringCellValue().equals("null") ? ""
+						: row.getCell(5).getStringCellValue();
 				Double sacscurbal = row.getCell(6).getNumericCellValue();
-				String userprofile = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
-				String jobname = row.getCell(8).getStringCellValue().equals("null") ? "" : row.getCell(8).getStringCellValue();
+				String userprofile = row.getCell(7).getStringCellValue().equals("null") ? ""
+						: row.getCell(7).getStringCellValue();
+				String jobname = row.getCell(8).getStringCellValue().equals("null") ? ""
+						: row.getCell(8).getStringCellValue();
 				String datime = row.getCell(9).getStringCellValue();
-				String statcode = row.getCell(10).getStringCellValue().equals("null") ? "" : row.getCell(10).getStringCellValue();
+				String statcode = row.getCell(10).getStringCellValue().equals("null") ? ""
+						: row.getCell(10).getStringCellValue();
 
-				surrenderUploadService.lppsfileuplaodSU(rldgcoy, sacscode, rldgpfx, rldgacct, origcurr, sacstyp, sacscurbal,
-						userprofile, jobname, datime,  statcode,  paramList);
+				surrenderUploadService.lppsfileuplaodSU(rldgcoy, sacscode, rldgpfx, rldgacct, origcurr, sacstyp,
+						sacscurbal, userprofile, jobname, datime, statcode, paramList);
 			}
 			surrenderUploadService.lppsfileuplaodSU(paramList, s);
-			
-			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='LPPS File'");
+
+			jdbctemplate.update("update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='LPPS File'");
 
 //			cncbaseduplservice.query();
-		
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
 		return "lpps sucess";
-	}}
+	}
+}

@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
@@ -39,6 +40,9 @@ public class SurrenderBulkAssignmentCreationExport implements ExportProcessor {
 
 	@Autowired
 	SurrenderRepo surrenderRepo;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
@@ -149,10 +153,29 @@ public class SurrenderBulkAssignmentCreationExport implements ExportProcessor {
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
+			
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Assigned to Branch' , Current_Status='Assigned to Branch' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource='Branch'");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Assigned to CSU' , Current_Status='Assigned to CSU' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('IT', 'CSU-Corres','CSU')");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y') and callsource in ('SPC')");
+
+			jdbctemplate.update(
+					"UPDATE tbl_surrender SET Assignement_date = CONVERT(varchar, GETDATE(), 127) WHERE Assignement_date IS NULL and Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')");
+
+			
 			return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment;filename=" + file.getName())
 					.contentLength(file.length()).body(resource);
 		}
 
+		
 	}
+	
+	
 
 }
+
+
