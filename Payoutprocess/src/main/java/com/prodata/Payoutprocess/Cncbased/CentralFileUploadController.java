@@ -222,7 +222,7 @@ public class CentralFileUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "CNC I Bank File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "CNC I Bank File not uploaded sucessfully");
+				m.addAttribute("validationMessage", "CNC I Bank File  uploaded unsucessfully");
 			}
 
 		}
@@ -283,7 +283,7 @@ public class CentralFileUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "TOT Electronic File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "TOT Electronic File not uploaded sucessfully");
+				m.addAttribute("validationMessage", "TOT Electronic File Unsucessfully");
 			}
 
 		}
@@ -319,7 +319,7 @@ public class CentralFileUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Cheque ToT File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Cheque TOT  File not uploaded sucessfully");
+				m.addAttribute("validationMessage", "Cheque TOT  File Unsucessfully");
 			}
 
 		}

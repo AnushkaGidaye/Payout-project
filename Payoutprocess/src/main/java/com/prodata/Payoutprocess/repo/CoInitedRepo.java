@@ -25,6 +25,11 @@ public interface CoInitedRepo {
 
 	public String insertProCode(String query, List<MapSqlParameterSource> params); 
 
+	public String insert_payoutContractLevel(String query, List<MapSqlParameterSource> params); 
+	
+	public String insertReversalReprocess(String query, List<MapSqlParameterSource> params); 
+
+
 	//=====================Export============================
 	
 	List<CoIniModel> coIniMISExportfile(String startdate, String enddate);

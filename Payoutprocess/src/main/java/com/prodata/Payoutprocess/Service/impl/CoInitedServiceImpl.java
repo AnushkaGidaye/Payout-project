@@ -109,7 +109,110 @@ public class CoInitedServiceImpl implements CoInitedService {
 
 	// ================================================================================================================================================================================================
 
+	@Override
+	public String insert_payoutContractLevel(List<MapSqlParameterSource> paramList, HttpSession s) {
+	
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+		String sql = "insert into [payout].[dbo].[tbl_CoIniContractBO](contractno,assigneeid,assigneename,clientnumber,policystatus,suspenseamount,custfullname,custindicator,dateofdeath,upl_date,upl_name) values "
+				+ "(:contractno,:assigneId,:assigneName,:clientNumber,:policyStatus,:suspensAmt,:custFullName,:custIndicator,:dateOfDeath,(SELECT CAST( GETDATE() AS Date )),('"
+				 + username + "'))";
+		return coInitedRepo.insert_payoutContractLevel(sql, paramList);
+	}
 
+	@Override
+	public void insert_payoutContractLevel(String contractno, String assigneId, String assigneName, String clientNumber,
+			String policyStatus, Double suspensAmt, String custFullName, String custIndicator, String dateOfDeath,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("assigneId", assigneId);
+		param.addValue("assigneName", assigneName);
+		param.addValue("clientNumber", clientNumber);
+		param.addValue("policyStatus", policyStatus);
+		param.addValue("suspensAmt", suspensAmt);
+		param.addValue("custFullName", custFullName);
+		param.addValue("custIndicator", custIndicator);
+		param.addValue("dateOfDeath", dateOfDeath);
+		paramList.add(param);
+		
+	}
+	
+	
+	// ================================================================================================================================================================================================
+
+	
+	@Override
+	public String insertReversal(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		String sql = "insert into [payout].[dbo].[tbl_CoiniReversalReprocess]([CLNTNUM],[REQNNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[PYMTSURC],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[CustomerName],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[SAMPLING],[Checker],[EPMDate],[EPMCallDIS],[AssigneeDetails],[PaymentType],[Reason],[ApprovalbyIPRU],[NewACNo],[NewIFSCCode],[NMCode],[Rs1Name],[Remark],[Rs1Status],[PaymentCreationDate],[FinalRemark],[DelayRemark],[ReprocessPRN],[upl_date],[upl_name]) values "
+				+ "(:clntnum,:reqnno,:payamt,:reqntype,:chdrnum,:ttmprcno,:pymtsurc,:netamt,:bankacckey,:ifsc,:bankkey,"
+				+ ":bankdesc,:branchdesc,:bankaccdsc,:CustomerName,:SpoolName,:AccountNo,:IFSCCode,:RS1Name,:oStatus,:RemarkOners,:sampling,"
+				+ ":checker,:EPMDate,:EPMCallDIS,:assigneeDetails,:paymentType,:reason,:approvalbyIPRU,:newACNo,:newIFSCCode,:nMCode,:oneRsName,:remark,:oneRsStatus,"
+				+ ":paymentCreatioinDate,:finalRemark,:delayRemark,:reprocessPRN,(SELECT CAST( GETDATE() AS Date )),('"
+				 + username + "'))";
+		return coInitedRepo.insertReversalReprocess(sql, paramList);
+	}
+
+	@Override
+	public void insertReversal(String clntnum, String reqnno, String payamt, String reqntype, String chdrnum,
+			String ttmprcno, String pymtsurc, String netamt, String bankacckey, String ifsc, String bankkey,
+			String bankdesc, String branchdesc, String bankaccdsc, String CustomerName, String SpoolName,
+			String AccountNo, String IFSCCode, String RS1Name, String oStatus, String RemarkOners, String sampling,
+			String checker, String EPMDate, String EPMCallDIS, String assigneeDetails, String paymentType,
+			String reason, String approvalbyIPRU, String newACNo, String newIFSCCode, String nMCode, String oneRsName,
+			String remark, String oneRsStatus, String paymentCreatioinDate, String finalRemark, String delayRemark,
+			String reprocessPRN, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("clntnum", clntnum);
+		param.addValue("reqnno", reqnno);
+		param.addValue("payamt", payamt);
+		param.addValue("reqntype", reqntype);
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("ttmprcno", ttmprcno);
+		param.addValue("pymtsurc", pymtsurc);
+		param.addValue("netamt", netamt);
+		param.addValue("bankacckey", bankacckey);
+		param.addValue("ifsc", ifsc);
+		param.addValue("bankkey", bankkey);
+		param.addValue("bankdesc",bankdesc);
+		param.addValue("branchdesc", branchdesc);
+        param.addValue("bankaccdsc", bankaccdsc);
+		param.addValue("CustomerName", CustomerName);
+		param.addValue("SpoolName", SpoolName);
+		param.addValue("AccountNo", IFSCCode);
+		param.addValue("IFSCCode", IFSCCode);
+		param.addValue("RS1Name", RS1Name);
+		param.addValue("oStatus", oStatus);
+		param.addValue("RemarkOners", RemarkOners);
+		param.addValue("sampling", sampling);
+		param.addValue("checker", checker);
+		param.addValue("EPMDate", EPMDate);
+		param.addValue("EPMCallDIS", EPMCallDIS);
+		param.addValue("assigneeDetails", assigneeDetails);
+		param.addValue("paymentType", paymentType);
+		param.addValue("reason", reason);
+		param.addValue("approvalbyIPRU", approvalbyIPRU);
+		param.addValue("newACNo", newACNo);
+		param.addValue("newIFSCCode", newIFSCCode);
+		param.addValue("nMCode", nMCode);
+		param.addValue("oneRsName", oneRsName);
+		param.addValue("remark", remark);
+		param.addValue("oneRsStatus", oneRsStatus);
+		param.addValue("paymentCreatioinDate", paymentCreatioinDate);
+		param.addValue("finalRemark", finalRemark);
+		param.addValue("delayRemark", delayRemark);
+		param.addValue("reprocessPRN", reprocessPRN);
+		paramList.add(param);
+		
+
+		
+	}
+
+	
+	// ================================================================================================================================================================================================
 
 	public int uplSamplingStatus() {
 
@@ -144,7 +247,9 @@ public class CoInitedServiceImpl implements CoInitedService {
 		}
 		return flag;
 	}
-	
+
+
+
 
 
 
