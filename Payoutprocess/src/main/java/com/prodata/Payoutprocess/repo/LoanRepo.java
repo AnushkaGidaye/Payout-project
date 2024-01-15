@@ -1,11 +1,9 @@
 package com.prodata.Payoutprocess.repo;
 
 import java.util.List;
-
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
-
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
+import com.prodata.Payoutprocess.model.LoanReportModel;
 import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
@@ -51,6 +49,10 @@ public interface LoanRepo {
 	List<LoanReprocessingModel> loanDataEntryExport(String startdate, String enddate);
 	
 	List<LoanReprocessingModel> rsAuthenticationfile(String startdate, String enddate);
+
+	List<UserModel> getUserData();
+	
+	public List<LoanReportModel> getReport(String sdate,String edate,String employee);
 
 	
 	boolean executquery();
