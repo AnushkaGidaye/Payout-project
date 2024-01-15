@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Assignmentbased;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -21,6 +22,7 @@ import com.prodata.Payoutprocess.Service.impl.LoanDataEntryServiceImpl;
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
 import com.prodata.Payoutprocess.model.Loan;
 import com.prodata.Payoutprocess.model.LoanDataEntryModel;
+import com.prodata.Payoutprocess.model.LoanReportModel;
 import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.LoanRepo;
@@ -200,8 +202,9 @@ public class LoanDataEntryController {
 	}
 
 	@PostMapping("/savenext")
-public String savenextSuper(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute LoanReprocessingModel loan, Model m, HttpSession s,
-			RedirectAttributes attributes, @RequestParam("submit") String submit) {
+	public String savenextSuper(@ModelAttribute DiscrepancyModel discrepancy,
+			@ModelAttribute LoanReprocessingModel loan, Model m, HttpSession s, RedirectAttributes attributes,
+			@RequestParam("submit") String submit) {
 
 		if (loan.getDiscrepancyRemark() != null) {
 			loanrepo.saveDis(loan);
@@ -216,7 +219,8 @@ public String savenextSuper(@ModelAttribute DiscrepancyModel discrepancy, @Model
 			return "redirect:/LoanDE/LoanCases";
 		}
 		Loan loan1 = list.get(0);
-		List<LoanDataEntryModel> policylist = loanDataEntryCnc.fetchLoanPolicy(loan1.getPolicyno(), s,loan1.getCallid());
+		List<LoanDataEntryModel> policylist = loanDataEntryCnc.fetchLoanPolicy(loan1.getPolicyno(), s,
+				loan1.getCallid());
 
 		List<String> displaydata = loanDataEntryCnc.fetchdiscripancytag();
 
@@ -237,10 +241,67 @@ public String savenextSuper(@ModelAttribute DiscrepancyModel discrepancy, @Model
 	}
 
 	@GetMapping("/loanStatus")
-	public String loanStatus(Model m, HttpSession s, UserModel user, RedirectAttributes attributes) {
+	public String showReport(Model m, HttpSession s) {
+		UserModel u = (UserModel) s.getAttribute("user");
+		List<UserModel> ulist = loanuplod.getUserData();
 
-		List<UserModel> username = loanuplod.LoanfetchUserName();
-		m.addAttribute("username", username);
+		m.addAttribute("processname", "Status of Sampling");
+		m.addAttribute("ulist", ulist);
+		return "LoanReport";
+	}
+
+	@PostMapping("/loanStatus")
+	public String loanStatus(Model m, @RequestParam("sdate") String sdate, @RequestParam String edate,
+			@RequestParam String employee, HttpSession s) {
+		UserModel u = (UserModel) s.getAttribute("user");
+		List<UserModel> ulist = loanuplod.getUserData();
+		List<LoanReportModel> reportlist = new ArrayList<LoanReportModel>();
+		List<LoanReportModel> reportlist1 = new ArrayList<LoanReportModel>();
+		LoanReportModel p = new LoanReportModel();
+		if (employee.equals("all")) {
+
+			System.out.println("ulist size value............... " + ulist.size());
+			for (int i = 0; i < ulist.size(); i++) {
+				UserModel u1 = ulist.get(i);
+				// String uname = u1.getUsername();
+				String uname = u1.getEmpid();
+				System.out.println("employee value............... " + uname);
+				reportlist = loanuplod.getReport(sdate, edate, uname);
+				for (int j = 0; j < reportlist.size(); j++) {
+					p = reportlist.get(j);
+					if (p.getUsername() != null) {
+						reportlist1.add(p);
+						System.out.println("reportlist1.add(p)............" + reportlist1);
+					}
+				}
+
+			}
+			System.out.println("reportlist:all............ " + reportlist);
+			m.addAttribute("report", reportlist1);
+			m.addAttribute("ulist", ulist);
+
+			System.out.println("all list" + reportlist1);
+		} else {
+			reportlist = loanuplod.getReport(sdate, edate, employee);
+			try {
+				p = reportlist.get(0);
+			} catch (Exception e) {
+				m.addAttribute("error", "No Task Allocated for " + employee);
+				m.addAttribute("ulist", ulist);
+
+			}
+
+			if (p.getUsername() == null) {
+				m.addAttribute("error", "No Task Allocated for " + employee);
+				m.addAttribute("ulist", ulist);
+
+			} else {
+				m.addAttribute("report", reportlist);
+				m.addAttribute("ulist", ulist);
+
+			}
+
+		}
 
 		return "LoanReport";
 

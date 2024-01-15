@@ -9,12 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
+import com.prodata.Payoutprocess.model.LoanReportModel;
 import com.prodata.Payoutprocess.model.LoanReprocessingModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.LoanRepo;
@@ -65,9 +66,11 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		String sql = "update [payout].[dbo].[LoanMasterFile] set dataEntryDate=convert(varchar, getdate(), 23),DataEntryFlag='Y',NmCode=?,accountNo=?,ifsc=?,DiscrepancyRaised=?,Remarks=?,RemarksBY=?,RemarkDate=?,ChequeCopy=?,Passbook=?,BankStatement=?,discrepancyRemark=?,nrenro=?,instruction=? where policyno=?";
 		jdbctemplate.update(sql, loan.getnMCode(), loan.getAccountNo(), loan.getIfsc(), loan.getDiscrepancyRaised(),
 				loan.getRemarks(), loan.getRemarksBY(), loan.getRemarkDate(), loan.getChequeCopy(), loan.getPassbook(),
-				loan.getBankStatement(), loan.getDiscrepancyRemark(), loan.getNreNroIndication(),loan.getInstructions(), loan.getPolicyno());
-		
-		jdbctemplate.update("update [payout].[dbo].[LoanMasterFile] set ifsc='ICIC0000001' where NmCode='000229000' and (ifsc is null or ifsc='')");
+				loan.getBankStatement(), loan.getDiscrepancyRemark(), loan.getNreNroIndication(),
+				loan.getInstructions(), loan.getPolicyno());
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[LoanMasterFile] set ifsc='ICIC0000001' where NmCode='000229000' and (ifsc is null or ifsc='')");
 
 		return sql;
 	}
@@ -79,11 +82,11 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		jdbctemplate.update(sql, loande.getAccountNo(), loande.getIfsc(), loande.getDiscrepancyRaised(),
 				loande.getRemarks(), loande.getRemarksBY(), loande.getRemarkDate(), loande.getChequeCopy(),
 				loande.getPassbook(), loande.getBankStatement(), loande.getDiscrepancyRemark(), loande.getnMCode(),
-				loande.getNreNroIndication(),loande.getInstructions(), loande.getPolicyno());
-		
-		jdbctemplate.update("update [payout].[dbo].[LoanMasterFile] set ifsc='ICIC0000001' where NmCode='000229000' and (ifsc is null or ifsc='')");
+				loande.getNreNroIndication(), loande.getInstructions(), loande.getPolicyno());
 
-		
+		jdbctemplate.update(
+				"update [payout].[dbo].[LoanMasterFile] set ifsc='ICIC0000001' where NmCode='000229000' and (ifsc is null or ifsc='')");
+
 		return sql;
 	}
 
@@ -154,9 +157,12 @@ public class LoanUploadRepoImpl implements LoanRepo {
 				"update a set a.NameCheckingflag='N' from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_SpaarcAssignmentReportDaily] b where (a.discrepancyRaised=null or a.discrepancyRaised='') and a.NameCheckingflag='Y' and a.callid=b.CallID");
 		jdbctemplate.update(
 				"update a set a.amount=b.Amt from [payout].[dbo].[tbl_LoanNameCheckingStatus] a,[payout].[dbo].[tbl_LoanAmount] b where a.CHDRNUM=b.policyno and a.amount is null");
-		//jdbctemplate.update("update a set a.callid=b.CallID from tbl_LoanNameCheckingStatus a,tbl_SpaarcAssignmentReportDaily b where a.CHDRNUM=b.PolicyNo");
-		jdbctemplate.update("update a set a.callid=b.callid from tbl_LoanNameCheckingStatus a,LoanMasterFile b where a.CHDRNUM=b.PolicyNo");
-		
+		// jdbctemplate.update("update a set a.callid=b.CallID from
+		// tbl_LoanNameCheckingStatus a,tbl_SpaarcAssignmentReportDaily b where
+		// a.CHDRNUM=b.PolicyNo");
+		jdbctemplate.update(
+				"update a set a.callid=b.callid from tbl_LoanNameCheckingStatus a,LoanMasterFile b where a.CHDRNUM=b.PolicyNo");
+
 		final String query = "select CHDRNUM,REQNTYPE,'01',BANKKEY,'',BANKACCKEY,'S',BRANCHDESC,amount,'LN','COURIER','',concat('CALL ID-',callid),'00000000','LP','LT',CLNTNUM,'' from tbl_LoanNameCheckingStatus where NameCheckingflag='Y' and amount is not null and uplDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
@@ -205,7 +211,6 @@ public class LoanUploadRepoImpl implements LoanRepo {
 
 	@Override
 	public List<LoanReprocessingModel> Re1UploadSampleFile(String startdate, String enddate) {
-		
 
 		final String query = "select policyno,[customer fullname],accountNo,ifsc,custid,concat('Loan_PRODATA_',dataEntryDate) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is not null and (discrepancyRemark is null or discrepancyRemark='') and dataEntryDate between '"
 				+ startdate + "' and '" + enddate + "'";
@@ -274,10 +279,16 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		System.out.println("inn query");
 //		jdbctemplate.update("update a set a.Loanflag='Y' from [payout].[dbo].[cncfile] a,[tbl_SpaarcAssignmentReportDaily] b where a.callid=b.CallID and  a.subtype='Loan Issuance'");
 		jdbctemplate.update("update [payout].[dbo].[cncfile] set Loanflag='Y' where subtype='Loan Issuance'");
-		//jdbctemplate.update("insert into [payout].[dbo].[LoanMasterFile]  ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy]) (select [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy] from [payout].[dbo].[cncfile] where subtype='Loan Issuance' and Loanflag='Y')");
-		
-		jdbctemplate.update("INSERT INTO [payout].[dbo].[LoanMasterFile] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode], [nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy]) SELECT [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date], [upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy] FROM [payout].[dbo].[cncfile] c WHERE c.subtype = 'Loan Issuance' AND c.Loanflag = 'Y' AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[LoanMasterFile] lmf WHERE lmf.callid = c.callid);");
-		
+		// jdbctemplate.update("insert into [payout].[dbo].[LoanMasterFile]
+		// ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name],[customer
+		// fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy]) (select
+		// [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name],[customer
+		// fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy] from
+		// [payout].[dbo].[cncfile] where subtype='Loan Issuance' and Loanflag='Y')");
+
+		jdbctemplate.update(
+				"INSERT INTO [payout].[dbo].[LoanMasterFile] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode], [nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy]) SELECT [callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date], [upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag],[ContactedBy] FROM [payout].[dbo].[cncfile] c WHERE c.subtype = 'Loan Issuance' AND c.Loanflag = 'Y' AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[LoanMasterFile] lmf WHERE lmf.callid = c.callid);");
+
 		jdbctemplate.update(
 				"update a set a.[customer fullname]=b.custfullname from [payout].[dbo].[LoanMasterFile] a, [payout].[dbo].[tbl_payoutContractLevelBO] b where a.policyno=b.contractno");
 		jdbctemplate.update(
@@ -306,8 +317,9 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		jdbctemplate.update(
 				"update a set a.RemarksBY=b.username from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_user] b where a.RemarksBY=b.[emp id] and a.dataEntryflag is not null");
 
-		jdbctemplate.update("update [payout].[dbo].[LoanMasterFile] set Modeupdate='#N/A' where disremarks='Discrepancy'");
-		
+		jdbctemplate
+				.update("update [payout].[dbo].[LoanMasterFile] set Modeupdate='#N/A' where disremarks='Discrepancy'");
+
 		final String query = "select policyno,Modeupdate,'01',NmCode,ifsc,accountNo,'S',[customer fullname],'','','',instruction,callid,'','',clientNumber,'',dataEntryDate,discrepancyRemark,disremarks,'','Loan',RemarksBY,'','','','','',ChequeCopy,Passbook,BankStatement,'' from LoanMasterFile where dataEntryflag='Y' and dataEntryDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
@@ -355,8 +367,8 @@ public class LoanUploadRepoImpl implements LoanRepo {
 	@Override
 	public List<LoanReprocessingModel> rsAuthenticationfile(String startdate, String enddate) {
 
-
-		final String query = "select FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),clientNumber,'000000000','','0',Modeupdate,policyno,'','',[customer fullname],'','','','','','','','000000','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','LOAN','','','','','','','','','','','','',AccountNo,ifsc,NMCode,'',[customer fullname],'','','','0.000000000000000','005','','','','','','','','','','','','','','','','','','','' from [payout].[dbo].[LoanMasterFile] where  DataEntryFlag='Y' and (discrepancyRemark is null or discrepancyRemark='') and dataEntryDate between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),clientNumber,'000000000','','0',Modeupdate,policyno,'','',[customer fullname],'','','','','','','','000000','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','LOAN','','','','','','','','','','','','',AccountNo,ifsc,NMCode,'',[customer fullname],'','','','0.000000000000000','005','','','','','','','','','','','','','','','','','','','' from [payout].[dbo].[LoanMasterFile] where  DataEntryFlag='Y' and (discrepancyRemark is null or discrepancyRemark='') and dataEntryDate between '"
+				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
@@ -390,6 +402,70 @@ public class LoanUploadRepoImpl implements LoanRepo {
 			}
 		});
 
+	}
+
+	@Override
+	public List<UserModel> getUserData() {
+		List<UserModel> li = jdbcTemplate.query(
+				"select [employeeId],[userName] from [UserManagement].[dbo].[ManageUser] where processName='Sampling'",
+				new UserDataRowMapper());
+		return li;
+	}
+
+	private static class UserDataRowMapper implements RowMapper<UserModel> {
+		@Override
+		public UserModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			UserModel user = new UserModel();
+			user.setEmpid(rs.getString("employeeId"));
+			user.setUsername(rs.getString("username"));
+
+			return user;
+		}
+	}
+
+	@Override
+	public List<LoanReportModel> getReport(String sdate, String edate, String employee) {
+
+		/*
+		 * double countAllocatedTask = jdbctemplate.queryForObject(
+		 * "select count(*) as count from LoanMasterFile where dataEntryDate between ? AND ? and assignTo = ?"
+		 * , Integer.class, sdate, edate, employee);
+		 * 
+		 * double countPendingTask = jdbctemplate.queryForObject(
+		 * "select count(*) as count from LoanMasterFile where dataEntryDate between ? AND ? and assignTo = ? and dataEntryflag != 'Y'"
+		 * , Integer.class, sdate, edate, employee);
+		 * 
+		 * double completedTask = jdbctemplate.queryForObject(
+		 * "select count(*) as count from LoanMasterFile where dataEntryDate between ? AND ? and assignTo = ? and dataEntryflag = 'Y'"
+		 * , Integer.class, sdate, edate, employee);
+		 */
+
+		//return jdbctemplate.query("select distinct (select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ?) as completedTask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and (dataEntryflag is null or dataEntryflag='')) as pendingtask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and dataEntryflag='Y') as completedTask,(select distinct assignTo from LoanMasterFile where upl_date BETWEEN ? AND ? and assignTo=?) as username",new reportRowMapper(), sdate, edate, employee, sdate, edate, employee, sdate, edate, employee, sdate, edate, employee);
+		return jdbctemplate.query("select distinct (select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ?) as completedTask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and (dataEntryflag is null or dataEntryflag='')) as pendingtask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and dataEntryflag='Y') as completedTask,(select distinct userName from LoanMasterFile lm inner join [UserManagement].[dbo].[ManageUser] master on lm.assignTo=master.employeeId where upl_date BETWEEN ? AND ? and assignTo=?) as username",new reportRowMapper(), sdate, edate, employee, sdate, edate, employee, sdate, edate, employee, sdate, edate, employee);
+
+//		System.out.println("getReport" + employee);
+//		return jdbcTemplate.query(
+//				"select distinct (select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='Y' and FinalRemarkOners='Partial Ok') as partialpending,(select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='Y' and FinalRemarkOners='Need To Check') as needtobecheckpending,(select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='N' and FinalRemarkOners='Partial Ok') as partialDone,(select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='N' and FinalRemarkOners='Need To Check') as needtobecheckdone,(select distinct assign_to from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=?) as username,"
+//						+ addtotalcount + " from tbl_samplingInput",
+//				new reportRowMapper(), sdate, edate, employee, sdate, edate, employee, sdate, edate, employee, sdate,
+//				edate, employee, sdate, edate, employee);
+
+	}
+
+	private static class reportRowMapper implements RowMapper<LoanReportModel> {
+		@Override
+		public LoanReportModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			LoanReportModel pd = new LoanReportModel();
+
+			pd.setAllocateTask(rs.getString(1));
+			pd.setPendingTask(rs.getString(2));
+			pd.setCompletedTask(rs.getString(3));
+			pd.setUsername(rs.getString(4));
+
+
+			System.out.println("productivity report:get report" + pd);
+			return pd;
+		}
 	}
 
 }
