@@ -434,8 +434,8 @@
 													<tr>
 
 
-														<input type="hidden" id="currentstatus"
-															name="Current_Status" value=" ">
+															<input type="hidden" id="currentstatus"
+															name="current_Status" value=" ">
 
 
 

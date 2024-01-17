@@ -72,7 +72,10 @@ public class NbrUploadController {
 
  			fileProcessor = context.getBean(NbrPayoutCollectionPromptUpload.class);
 
-		}  		 
+		}  	else if ("Spaarc Assignment Report-Daily".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(NbrSpaarcAssignmentReportUpload.class);
+		}	 
   		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -90,7 +93,12 @@ public class NbrUploadController {
 		} else if (response.equals("payoutcollectionsucess")) {
 
 			model.addAttribute("validationMessage", "Payout Collection Prompt File Sucessfully Uploaded ...!");
+		} else if (response.equals("Sparrcsucess")) {
+
+			model.addAttribute("validationMessage", "Spaarc Assignment Report File Sucessfully Uploaded ...!");
 		} 
+		
+		 
 		 else if (response.equals("column")) {
 
 				model.addAttribute("notvalidationMessage", "Please Check File and Column");

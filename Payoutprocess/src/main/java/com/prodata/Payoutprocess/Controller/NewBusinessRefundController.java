@@ -36,7 +36,7 @@ public class NewBusinessRefundController {
 	NbrRepo NbrRepo;
 
 	@GetMapping("/Nbrpage")
-	public String freelook(Model m) {
+	public String Nbr(Model m) {
 		return "NewBusinessRefund";
 	}
 
@@ -59,6 +59,15 @@ public class NewBusinessRefundController {
  		return "NewBusinessRefund";
 
 	}
+	
+	@GetMapping("/getFile")
+	public String  getFile(Model m) {
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_NBRExportFile] set flag='Y'");
+		List<String> downloadlist = NbrRepo.exportFetchFileName();
+		m.addAttribute("downloadlist", downloadlist);
+		return "NewBusinessRefund";
+	}
+	
 
 	@GetMapping("/DataEntryCases") // count
 	public String DataEntry(Model m, HttpSession s, UserModel user) {
@@ -282,7 +291,7 @@ public class NewBusinessRefundController {
 		m.addAttribute("userlist", userlist);
 		m.addAttribute("loginuser", loginuser);
 
-		return "TodolistNbrDataEntry";
+		return "TodolistNbrWeb-EftCases";
 
 	}
 	
@@ -322,6 +331,8 @@ public class NewBusinessRefundController {
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, 
 			HttpSession s, RedirectAttributes attributes) 
 	{
+		
+		if(nbr.getCurrent_Status().equals("DATAENTRY POOL")) {
   		
 		if(nbr.getReserve() != null && !nbr.getReserve().equals("")) {
 			
@@ -338,6 +349,74 @@ public class NewBusinessRefundController {
 			NbrRepo.saveDis(discrepancy);
 			return "redirect:/Nbr/DataEntryCases";
 		}
+		
+		}
+		
+		
+
+		if(nbr.getCurrent_Status().equals("RE1_PENDING")) {
+	  		
+			if(nbr.getReserve() != null && !nbr.getReserve().equals("")) {
+				
+				NbrRepo.moveReservePool(nbr);
+				return "redirect:/Nbr/DataEntryCases";
+			}
+			if(nbr.getRemark().equals("Process")) {
+				NbrRepo.updateOneRupeePayment(nbr);
+				return "redirect:/Nbr/DataEntryCases";
+		 	 		
+			}
+			if (nbr.getRemark().equals("Discrepancy")) {
+				NbrRepo.saveDiscrepancy(nbr);
+				NbrRepo.saveDis(discrepancy);
+				return "redirect:/Nbr/DataEntryCases";
+			}
+			
+			}
+			
+		
+				
+		
+		else if(nbr.getCurrent_Status().equals("DISCREPANCY POOL")) {
+	  		
+			if(nbr.getReserve() != null && !nbr.getReserve().equals("")) {
+				
+				NbrRepo.moveReservePool(nbr);
+				return "redirect:/Nbr/DiscrepancyCases";
+			}
+			if(nbr.getRemark().equals("Process")) {
+				NbrRepo.updateOneRupee(nbr);
+				return "redirect:/Nbr/DiscrepancyCases";
+		 	 		
+			}
+			if (nbr.getRemark().equals("Discrepancy")) {
+				NbrRepo.saveDiscrepancy(nbr);
+				NbrRepo.saveDis(discrepancy);
+				return "redirect:/Nbr/DiscrepancyCases";
+			}
+			
+			}
+
+		else if (nbr.getCurrent_Status().equals("WEB EFT POOL")) {
+
+				if (nbr.getReserve() != null && !nbr.getReserve().equals("")) {
+
+					NbrRepo.moveReservePool(nbr);
+					return "redirect:/Nbr/WebDataEntryCases";
+				}
+				if (nbr.getRemark().equals("Process")) {
+					NbrRepo.updateWebPool(nbr);
+					return "redirect:/Nbr/WebDataEntryCases";
+
+				}
+				if (nbr.getRemark().equals("Discrepancy")) {
+					NbrRepo.saveDiscrepancy(nbr);
+					NbrRepo.saveDis(discrepancy);
+					return "redirect:/Nbr/WebDataEntryCases";
+				}
+
+			}
+		
 
 		return"redirect:/Nbr/Nbrpage";		
 	}

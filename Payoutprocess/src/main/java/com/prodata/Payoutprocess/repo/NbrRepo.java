@@ -67,5 +67,21 @@ public interface NbrRepo {
 	List<NbrModel> fetchTppDE(String policyNo, HttpSession s, String callID);
 
 	int TppCount(HttpSession s);
+
+	String updateWebPool(NbrModel nbr);
+
+	String updateOneRupeePayment(NbrModel nbr);
+
+	List<String> exportFetchFileName();
+
+	List<NbrModel> MISExport(String startdate, String enddate);
+
+	List<NbrModel> bulkAssCreationfile(String startdate, String enddate);
+
+	List<NbrModel> bulkAssClosurefile(String startdate, String enddate);
+
+	List<NbrModel> BulkCallCloseExport(String startdate, String enddate);
+
  
+  
 }

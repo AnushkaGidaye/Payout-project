@@ -69,7 +69,7 @@ public class SpaarcAssignmentReportUpload implements UploadProcessor {
 				String tracker = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
 				String callSourceRef = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
 				String state = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
-				String aging_HHMM = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
+				String aging = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
 				String agingHHMM = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String hni = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
 				String prodCode = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
@@ -80,7 +80,7 @@ public class SpaarcAssignmentReportUpload implements UploadProcessor {
 
 				freelookUploadService.insertsparrcassignment(callID, custType, recvdDate, recvdTime, dateAssign,
 						timeAssign, assignedBy, callCategory, masterCallType, callType, subType, owner, commitTAT,
-						escDate, tracker, callSourceRef, state, aging_HHMM, agingHHMM, hni, prodCode, nri,
+						escDate, tracker, callSourceRef, state, aging, agingHHMM, hni, prodCode, nri,
 						applicationNo, policyNo, channelDescription9, paramList);
 
 			}

@@ -178,7 +178,7 @@
 							<div class="col-md-6 col-lg-6 d-flex align-items-center">
 								<div class="card-body p-4 p-lg-5 text-black">
 
-									<form action="../exportfreelook/exportfile" name="excel"
+									<form action="../exportNbr/exportfile" name="excel"
 										enctype="multipart/form-data" method="get">
 
 										<div class="d-flex align-items-center mb-3 pb-1">
@@ -199,7 +199,7 @@
 													<option value="${downloadlist}">${downloadlist}</option>
 												</c:forEach>
 											</select> <input type="submit" id="reUpload" class="upload"
-												formaction="../freelook/getFile" value="Get Files" style="">
+												formaction="../Nbr/getFile" value="Get Files" style="">
 											<!--                     <input type="email" id="form2Example17" class="form-control form-control-md" />
  -->
 										</div>
