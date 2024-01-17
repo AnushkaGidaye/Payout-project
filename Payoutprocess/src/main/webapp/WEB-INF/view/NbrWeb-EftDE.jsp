@@ -11,7 +11,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>DataEntry</title>
+<title>Web Data Entry</title>
 
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
@@ -178,7 +178,7 @@
 														<tr>
 															<td>Subtype :</td>
 															<td><input type="text" name="holdsubtype"
-																value="${policylist.getSubtype()}" readonly tabindex=-1
+																value=" " readonly tabindex=-1
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
@@ -187,7 +187,7 @@
 														<tr>
 															<td>Call Source :</td>
 															<td><input type="text" name="callsource"
-																value="${policylist.getCallsource()}" readonly
+																value=" " readonly
 																tabindex=-1 onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
@@ -202,14 +202,14 @@
 														<tr>
 															<td>Hold Reason :</td>
 															<td><input type="text" name="holdreason" readonly
-																tabindex=-1 value=" ${policylist.getHoldReason()}"
+																tabindex=-1 value=" "
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
 														<tr>
 															<td>Hold Flag :</td>
 															<td><input type="text" name="holdflag" readonly
-																tabindex=-1 value=" ${policylist.getHoldflag()}"
+																tabindex=-1 value=""
 																onCopy="return false" onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
@@ -232,9 +232,9 @@
 																	</thead>
 																	<tbody>
 																		<tr>
-																			<td style="text-align: left;">${policylist.getHoldcallid()}</td>
-																			<td style="text-align: left;">${policylist.getHoldReason()}</td>
-																			<td style="text-align: left;">${policylist.getHoldowner()}</td>
+																			<td style="text-align: left;"> </td>
+																			<td style="text-align: left;"> </td>
+																			<td style="text-align: left;"> </td>
 																		</tr>
 																	</tbody>
 																</table></td>
@@ -275,7 +275,7 @@
 													<tr>
 														<td>Suspense Amount :</td>
 														<td><input type="text" name="contractSuspence_amount"
-															value="${policylist.getContractSuspence_amount()}"
+															value=" "
 															onCopy="return false" onDrag="return false"
 															style="text-align: right;" onDrop="return false"
 															onPaste="return false" readonly></td>
@@ -285,7 +285,7 @@
 														<td>Sum Assured :</td>
 														<td><input type="text" name="sumAssured"
 															id="vPolicyNo" style="text-align: right;"
-															value="${policylist.getSumAssured()}"
+															value=""
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false" readonly></td>
 													</tr>
@@ -293,7 +293,7 @@
 														<td>StampDuty :</td>
 														<td><input type="text" name="vPolicyNo"
 															style="text-align: right;"
-															value="${policylist.getStampDuty()}" id="vPolicyNo"
+															value=" " id="vPolicyNo"
 															onDrag="return false" onDrop="return false"
 															autocomplete="off" readonly>
 															<button type="button" class="btn btn-outline-secondary"
@@ -327,9 +327,9 @@
 															</thead>
 															<tbody>
 																<tr>
-																	<td style="text-align: left;">${policylist.getDrcode()}</td>
-																	<td style="text-align: left;">${policylist.getTest()}</td>
-																	<td style="text-align: left;">${policylist.getCharges()}</td>
+																	<td style="text-align: left;"> </td>
+																	<td style="text-align: left;"> </td>
+																	<td style="text-align: left;"> </td>
 																</tr>
 															</tbody>
 														</table></td>
@@ -382,12 +382,12 @@
 													<tr>
 														<td>${policylist.getPolicyno()}</td>
 														<td>${policylist.getCollectionReceipt_Number()}</td>
-														<td>${policylist.getPAY_TYPE()}</td>
-														<td>${policylist.getCollectionReceipt_Date()}</td>
-														<td>${policylist.getCollectionOrig_Amount()}</td>
-														<td>${policylist.getCollection_cheque_number()}</td>
-														<td>${policylist.getCollection_cheque_date()}</td>
-														<td>${policylist.getCollectionCheque_Type()}</td>
+<%-- 														<td>${policylist.getPAY_TYPE()}</td> --%>
+<%-- 														<td>${policylist.getCollectionReceipt_Date()}</td> --%>
+<%-- 														<td>${policylist.getCollectionOrig_Amount()}</td> --%>
+<%-- 														<td>${policylist.getCollection_cheque_number()}</td> --%>
+<%-- 														<td>${policylist.getCollection_cheque_date()}</td> --%>
+<%-- 														<td>${policylist.getCollectionCheque_Type()}</td> --%>
 													</tr>
 
 												</tbody>
@@ -421,9 +421,9 @@
 
 														<td>M-account No. :<span class="starmark"></span></td>
 														<td><input type="hidden" id="mAccount"
-															value="${policylist.getMasterBankAccount()}"><input
+															value=" "><input
 															type="text" id="mAccountNumber"
-															value="${policylist.getMasterBankAccount()}"
+															value=" "
 															name="accountNumber"></td>
 													</tr>
 													<tr>
@@ -432,11 +432,15 @@
 														<td>V-Account No. :<span class="starmark"></span></td>
 														<td><input type="text" id="vAccountNumber"
 															name="Vaccount" onkeypress="return IsAlphaNumeric(event)"
-															value="${policylist.getMasterBankAccount()}"
+															value=" "
 															oninput="validatePassword()" ><input
 															type="hidden" id="vAccount"
-															value="${policylist.getMasterBankAccount()}"></td>
+															value=" "></td>
 													</tr>
+
+													<input type="hidden" id="currentstatus"
+														name="current_Status" value=" ">
+
 
 													<tr>
 
@@ -469,6 +473,8 @@
 													</tr>
 												</table>
 											</div>
+											
+											
 											<div class="col-sm-6 col-md-6 p-5 ">
 												<table class="fdetails">
 													<tr>
@@ -563,20 +569,20 @@
 													<tr>
 														<td>Cust Name :</td>
 														<td><input type="text" name="custName" readonly
-															tabindex=-1 value="${policylist.getCustomerFullName() } "
+															tabindex=-1 value=" "
 															 ></td>
 													</tr>
 													<tr>
 														<td>Client Id :</td>
 														<td><input type="text" name="clientId1" readonly
-															tabindex=-1 value="${policylist.getClientId()}"
+															tabindex=-1 value=" "
 															 ></td>
 													</tr>
 
 													<tr>
 														<td>M-MICR Code :</td>
 														<td><input type="text" name="mmicrCode"
-															id="mmicrCode" value="${policylist.getMICRCode()}"
+															id="mmicrCode" value=" "
 															onblur="getMicrDetails(this)"
 															onkeypress="getMicrDetails(this)" readonly value=""
 															onCopy="return false" onDrag="return false"
@@ -619,87 +625,7 @@
 								</div>
 
 
-								<!-- 								<div class="panel panel-primary"> -->
-								<!-- 									<div class="panel-heading" align="center" -->
-								<!-- 										style="color: white; margin-top: 10px; background-color: #337ab7; padding: 13px;"> -->
-								<!-- 										One Rupee Credit -->
-								<!-- 										<button id="hideshow" type="button" -->
-								<!-- 											class="btn btn-info btn-sm" onclick="myFunctionOne()">show -->
-								<!-- 											& hide</button> -->
-								<!-- 									</div> -->
-								<!-- 									<div class="panel-body" id="showOneRupee"> -->
-								<!-- 										<div class="row readonlydata"> -->
-								<!-- 											<div class="col-sm-6 col-md-6"> -->
-								<!-- 												<table class="fdetails"> -->
-
-								<!-- 													<tr> -->
-								<!-- 														<td>Customer Name :</td> -->
-								<!-- 														<td><input type="text" name="name1" readonly -->
-								<%-- 															tabindex=-1 value="${policylist.getCustomerFullName() }" --%>
-								<!-- 															onCopy="return false" onPaste="return false" -->
-								<!-- 															style="width: 380px"></td> -->
-								<!-- 													</tr> -->
-
-								<!-- 													<tr> -->
-								<!-- 														<td>Rupee one Account Number :</td> -->
-								<!-- 														<td><input type="text" id="onersAccountNumber" -->
-								<%-- 															readonly value="${ cheque.getmAccountNumber()}" --%>
-								<!-- 															name="onersAccountNumber" onCopy="return false" -->
-								<!-- 															onDrag="return false" onDrop="return false" -->
-								<!-- 															onPaste="return false" autocomplete="off"></td> -->
-								<!-- 													</tr> -->
-
-								<!-- 													<tr> -->
-								<!-- 														<td>Name matched <input type="radio" name="checkName" -->
-								<!-- 															id="Namechecked" value="OkToProcess" class="fakeradio"> -->
-								<!-- 														</td> -->
-
-								<!-- 														<td><input type="text" name="reason" id="Reason" -->
-								<!-- 															tabindex=-1 value="" autocomplete="off" -->
-								<!-- 															style="width: 360px"></td> -->
-
-
-								<!-- 													</tr> -->
-
-
-								<!-- 													<tr> -->
-								<!-- 														<td>Reverse <input type="radio" name="checkName" -->
-								<!-- 															id="reverse" value="reverse" class="fakeradio"></td> -->
-
-
-								<!-- 														<td><input type="text" name="adddiscr" -->
-								<!-- 															id="newadddiscr" tabindex=-1 autocomplete="off" value="" -->
-								<!-- 															style="width: 360px"></td> -->
-
-
-								<!-- 													</tr> -->
-								<!-- 												</table> -->
-								<!-- 											</div> -->
-								<!-- 											<div class="col-sm-6 col-md-6"> -->
-								<!-- 												<table class="fdetails"> -->
-								<!-- 													<tr> -->
-								<!-- 														<td>One Rs Name :</td> -->
-								<!-- 														<td class="nameradio"><input type="text" -->
-								<!-- 															name="oneRsName" readonly tabindex=-1 -->
-								<%-- 															value="${cheque.getOneRsName()}" onCopy="return false" --%>
-								<!-- 															onPaste="return false" style="width: 360px"></td> -->
-								<!-- 													</tr> -->
-
-
-								<!-- 													<tr> -->
-								<!-- 														<td>IFSC code :</td> -->
-								<!-- 														<td><input type="text" name="onersifscCode" -->
-								<!-- 															id="onersifscCode" readonly -->
-								<%-- 															value="${cheque.getIfscCode()}" onCopy="return false" --%>
-								<!-- 															onDrag="return false" onDrop="return false" -->
-								<!-- 															onPaste="return false" autocomplete="off"></td> -->
-								<!-- 													</tr> -->
-								<!-- 												</table> -->
-								<!-- 											</div> -->
-								<!-- 										</div> -->
-								<!-- 									</div> -->
-								<!-- 								</div> -->
-
+					 
 
 								<div class="panel panel-primary">
 									<div class="panel-heading" align="center"
@@ -744,31 +670,7 @@
 															</div>
 														</td>
 
-														<%-- 
-										 			<td>Discrepancy Tag :</td>
-													<td>
-														<div>
-														 <select name="discripancytag" id="discripancytag">
-									<option value="">----select Discrepancy----</option>
-									<c:forEach var="displaydata" items="${displaydata }">
-										<option value="${displaydata}">${displaydata}</option>
-									</c:forEach> 
-									</select><br> <br>
-									
-									<lable id="othersreason"> <b>Other Reason</b></lable>
-								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
-									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
-									type="text" name="adddiscr" id="adddiscr" autocomplete="off"
-									style="width: 650px;"> <br> <br>
-									
-									
-									
-									
-									</div>
-													</td>  --%>
-
-
-
+												  
 													</tr>
 
 
@@ -931,7 +833,7 @@
 											<br>
 											<td>Client Type :</td>
 											<td><input type="text" id="clientType"
-												name="splitclientType" value="${policylist.getCalltype()} "
+												name="splitclientType" value=" "
 												onCopy="return false" onDrag="return false"
 												onDrop="return false" onPaste="return false"></td>
 										</tr>
@@ -973,8 +875,8 @@
 
 											<td>M-account No. :<span class="starmark"></span></td>
 											<td><input type="hidden" id="mAccountxyz"
-												value="${policylist.getMasterBankAccount()}"><input
-												type="text" value="${policylist.getMasterBankAccount()}"
+												value=" "><input
+												type="text" value=" "
 												name="splitaccountNumber" onCopy="return false"
 												onDrag="return false" onDrop="return false"
 												onPaste="return false" autocomplete="off"></td>
@@ -986,12 +888,12 @@
 											<td><input type="text" id="vAccountNumberxyz"
 												name="splitVaccount"
 												onkeypress="return IsAlphaNumeric(event)"
-												value="${policylist.getMasterBankAccount()}"
+												value=" "
 												oninput="validatePassword()" onCopy="return false"
 												onDrag="return false" onDrop="return false"
 												onPaste="return false" autocomplete="off"><input
 												type="hidden" id="vAccount"
-												value="${policylist.getMasterBankAccount()}"></td>
+												value=" "></td>
 										</tr>
 
 										<tr>
@@ -1007,13 +909,13 @@
 
 											<td>M-IFSC code :<span class="starmark"></span></td>
 											<td><input type="text" name="splitifsc"
-												value="${policylist.getMasterIFSC()}" id="mifscCodexyz"
+												value=" " id="mifscCodexyz"
 												value="" onblur="getIfscDetails(this)"
 												oninput="this.value=this.value.toUpperCase()"
 												onkeypress="getIfscDetails(this)" onDrag="return false"
 												onDrop="return false" autocomplete="off"><input
 												type="hidden" id="mifsc"
-												value="${policylist.getMasterIFSC()}"></td>
+												value=" "></td>
 										</tr>
 
 

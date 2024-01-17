@@ -72,7 +72,7 @@
 
 
 	<div class="main">
-		<nav class="navbar navbar-expand-lg">
+		<nav class="navbar navbar-expand-lg" style="margin-left: -522px;">
 			<div class="container">
 				<button class="navbar-toggler collapsed" type="button"
 					data-bs-toggle="collapse" data-bs-target="#navbar-content">
@@ -82,6 +82,28 @@
 				<div class="collapse navbar-collapse" id="navbar-content">
 					<ul class="navbar-nav mx-auto mb-2 mb-lg-0">
 
+
+						<li class="nav-item dropdown dropdown-mega position-static">
+							<a class="nav-link1 dropdown-toggle" href="#"
+							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
+								<b>Branch</b>
+						</a>
+							<div class="dropdown-menu shadow" style="margin-left: 500px;width: -webkit-fill-available;">
+								<div class="border container-fluid">
+									<div class="row">
+										<div class="col-sm-4 col-md-4">
+
+											<a class="custom" href="../branch/ExportReport"
+												data-bs-auto-close="outside">Export</a>
+
+										</div>
+
+
+									</div>
+								</div>
+							</div>
+						</li>
+
 						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
@@ -89,7 +111,7 @@
 						</a>
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
-									<div class="border container-fluid">
+									<div class="border container-fluid" style="margin-left: 486px;">
 										<div class="row">
 
 											<div class="col-sm-4 col-md-4">
@@ -98,8 +120,8 @@
 													data-bs-auto-close="outside">SB-AM-FR</a>
 
 											</div>
-											
-											
+
+
 											<div class="col-sm-4 col-md-4">
 
 												<a class="custom" href="../Comapny/coIniPage"
@@ -130,7 +152,7 @@
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
 									<div class="container-fluid">
-										<div class="border">
+										<div class="border" style="margin-left: 471px;">
 											<div class="row">
 
 												<div class="col-sm-3 col-md-3">
@@ -139,7 +161,7 @@
 														data-bs-auto-close="outside">SRU</a>
 
 												</div>
-												
+
 												<div class="col-sm-3 col-md-3">
 
 													<a class="custom" href="../LoanProcess/LoanPage"
@@ -164,7 +186,7 @@
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
 								<b>CNC Based</b>
 						</a>
-							<div class="dropdown-menu shadow">
+							<div class="dropdown-menu shadow" style="margin-left: 500px;">
 								<div class="mega-content px-md-4">
 									<div class="container-fluid">
 										<div class="border">
@@ -172,7 +194,7 @@
 
 												<div class="col-sm-3 col-md-3">
 
-<!-- 													<a class="custom" href="../Cheque/Export" -->
+													<!-- 													<a class="custom" href="../Cheque/Export" -->
 													<a class="custom" href="../Cheque/chequePage"
 														data-bs-auto-close="outside">Cheque Reprocessing</a>
 
@@ -227,60 +249,60 @@
 
 
 
-<!-- 												<div class="col-sm-3 col-md-3"> -->
-<!-- 													<a class="nav-link dropdown-toggle" href="#" -->
-<!-- 														data-bs-toggle="dropdown" data-bs-auto-close="outside">SUPW</a> -->
-<!-- 													<div class="dropdown-menu shadow"> -->
-<!-- 														<div class="mega-content px-md-4"> -->
-<!-- 															<div class="container-fluid"> -->
-<!-- 																<div class="border"> -->
-<!-- 																	<div class="row"> -->
-<!-- 																		<div class="col-sm-6 col-md-6"> -->
-<%-- 																			<form action="../supw/Cncsupw" method="post"> --%>
-<!-- 																				<div class="list-group"> -->
-<!-- 																					<a class="list-group-item" href="#"><input -->
-<!-- 																						type="checkbox" id="partialwithdraw" name="supw" -->
-<!-- 																						class="largerCheckbox" value="Partial Withdrawal">&nbsp;&nbsp;<b>Partial -->
-<!-- 																							Withdrawal</b></a> <a class="list-group-item" href="#"><input -->
-<!-- 																						type="checkbox" id="Surrender" name="supw" -->
-<!-- 																						class="largerCheckbox" value="Surrender">&nbsp;&nbsp;<b>Surrender</b></a> -->
-<!-- 																					<a class="list-group-item" href="#"><input -->
-<!-- 																						type="checkbox" id="Surrenderreinstatement" -->
-<!-- 																						name="supw" class="largerCheckbox" -->
-<!-- 																						value="Surrender Reinstatement">&nbsp;&nbsp;<b>Surrender -->
-<!-- 																							Reinstatement</b></a> <a class="list-group-item" href="#"><input -->
-<!-- 																						type="checkbox" id="supwreversal" name="supw" -->
-<!-- 																						class="largerCheckbox" value="SU / PW Reversal">&nbsp;&nbsp;<b>SU -->
-<!-- 																							/ PW Reversal</b></a> -->
-<!-- 																				</div> -->
-<!-- 																				<br> -->
-<!-- 																				<button class="mybutton2">Download Report</button> -->
-<%-- 																			</form> --%>
-<!-- 																		</div> -->
-<!-- 																		<div class="col-sm-6 col-md-6"> -->
-<%-- 																			<form action="../Upload/uploadfile" name="excel" --%>
-<%-- 																				enctype="multipart/form-data"> --%>
+												<!-- 												<div class="col-sm-3 col-md-3"> -->
+												<!-- 													<a class="nav-link dropdown-toggle" href="#" -->
+												<!-- 														data-bs-toggle="dropdown" data-bs-auto-close="outside">SUPW</a> -->
+												<!-- 													<div class="dropdown-menu shadow"> -->
+												<!-- 														<div class="mega-content px-md-4"> -->
+												<!-- 															<div class="container-fluid"> -->
+												<!-- 																<div class="border"> -->
+												<!-- 																	<div class="row"> -->
+												<!-- 																		<div class="col-sm-6 col-md-6"> -->
+												<%-- 																			<form action="../supw/Cncsupw" method="post"> --%>
+												<!-- 																				<div class="list-group"> -->
+												<!-- 																					<a class="list-group-item" href="#"><input -->
+												<!-- 																						type="checkbox" id="partialwithdraw" name="supw" -->
+												<!-- 																						class="largerCheckbox" value="Partial Withdrawal">&nbsp;&nbsp;<b>Partial -->
+												<!-- 																							Withdrawal</b></a> <a class="list-group-item" href="#"><input -->
+												<!-- 																						type="checkbox" id="Surrender" name="supw" -->
+												<!-- 																						class="largerCheckbox" value="Surrender">&nbsp;&nbsp;<b>Surrender</b></a> -->
+												<!-- 																					<a class="list-group-item" href="#"><input -->
+												<!-- 																						type="checkbox" id="Surrenderreinstatement" -->
+												<!-- 																						name="supw" class="largerCheckbox" -->
+												<!-- 																						value="Surrender Reinstatement">&nbsp;&nbsp;<b>Surrender -->
+												<!-- 																							Reinstatement</b></a> <a class="list-group-item" href="#"><input -->
+												<!-- 																						type="checkbox" id="supwreversal" name="supw" -->
+												<!-- 																						class="largerCheckbox" value="SU / PW Reversal">&nbsp;&nbsp;<b>SU -->
+												<!-- 																							/ PW Reversal</b></a> -->
+												<!-- 																				</div> -->
+												<!-- 																				<br> -->
+												<!-- 																				<button class="mybutton2">Download Report</button> -->
+												<%-- 																			</form> --%>
+												<!-- 																		</div> -->
+												<!-- 																		<div class="col-sm-6 col-md-6"> -->
+												<%-- 																			<form action="../Upload/uploadfile" name="excel" --%>
+												<%-- 																				enctype="multipart/form-data"> --%>
 
-<!-- 																				<div class="list-gro'up"> -->
-<!-- 																					<table> -->
-<!-- 																						<tr> -->
-<!-- 																							<td><b><input type="file" name="file" -->
-<!-- 																									class="subfile" /></b></td> -->
-<!-- 																							<td class="mytest"><b> <input -->
-<!-- 																									type="submit" class="subupload" -->
-<!-- 																									formmethod="post" value="Upload File"></b></td> -->
-<!-- 																						</tr> -->
-<!-- 																					</table> -->
-<!-- 																				</div> -->
+												<!-- 																				<div class="list-gro'up"> -->
+												<!-- 																					<table> -->
+												<!-- 																						<tr> -->
+												<!-- 																							<td><b><input type="file" name="file" -->
+												<!-- 																									class="subfile" /></b></td> -->
+												<!-- 																							<td class="mytest"><b> <input -->
+												<!-- 																									type="submit" class="subupload" -->
+												<!-- 																									formmethod="post" value="Upload File"></b></td> -->
+												<!-- 																						</tr> -->
+												<!-- 																					</table> -->
+												<!-- 																				</div> -->
 
-<%-- 																			</form> --%>
-<!-- 																		</div> -->
-<!-- 																	</div> -->
-<!-- 																</div> -->
-<!-- 															</div> -->
-<!-- 														</div> -->
-<!-- 													</div> -->
-<!-- 												</div> -->
+												<%-- 																			</form> --%>
+												<!-- 																		</div> -->
+												<!-- 																	</div> -->
+												<!-- 																</div> -->
+												<!-- 															</div> -->
+												<!-- 														</div> -->
+												<!-- 													</div> -->
+												<!-- 												</div> -->
 
 
 
@@ -350,11 +372,11 @@
 												<!-- 												</div> -->
 
 												<div class="col-sm-3 col-md-3">
-												
-												<a class="custom" href="../Nbr/Nbrpage"
+
+													<a class="custom" href="../Nbr/Nbrpage"
 														data-bs-auto-close="outside">NBR</a>
-														
-													 
+
+
 													<div class="dropdown-menu shadow">
 														<div class="mega-content px-md-4">
 															<div class="container-fluid">
@@ -651,22 +673,22 @@
 																<option>select</option>
 																<option>CNC</option>
 																<option>CNC I Bank</option>
-<!-- 																<option>Vendor Bifurcation</option> -->
-<!-- 																<option>LPPS File</option> -->
-<!-- 																<option>Assign By me</option> -->
+																<!-- 																<option>Vendor Bifurcation</option> -->
+																<!-- 																<option>LPPS File</option> -->
+																<!-- 																<option>Assign By me</option> -->
 																<option>Hold File</option>
-<!-- 																<option>Assign to Finops</option> -->
+																<!-- 																<option>Assign to Finops</option> -->
 																<option>TOT Cheque</option>
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
 																<option>Disbursal Spool</option>
-															     <option>DisbursalTotFile</option>
-																
-<!-- 															    <option>NatureOfRefund</option> -->
-																																
-																
- 
-															
+																<option>DisbursalTotFile</option>
+
+																<!-- 															    <option>NatureOfRefund</option> -->
+
+
+
+
 															</select>
 
 
@@ -676,8 +698,7 @@
 																	<td><b><input type="file" name="file"
 																			class="file" id="choose" /></b></td>
 
-																	<td><b>
-																			<!-- <input type="submit"  name="file" 
+																	<td><b> <!-- <input type="submit"  name="file" 
         																class="file" /> -->
 																	</b></td>
 																	<td class="mytest"><b> <input type="submit"
@@ -695,26 +716,26 @@
 															<button id="cncbtn" name="cncVal" class="upload"
 																value="cncVal">Upload File</button>
 														</form>
-														
+
 														<form action="../Upload/uplIBankcncFile" method="post">
-															<button id="IBankcncbtn" name="IBankcncVal" class="upload"
-																value="IBankcncVal">Upload File</button>
-														</form> 
-                            
+															<button id="IBankcncbtn" name="IBankcncVal"
+																class="upload" value="IBankcncVal">Upload File</button>
+														</form>
+
 														<form action="../Upload/upltotElectrFile" method="post">
 															<button id="totelcbtn" name="eleVal" class="upload"
 																value="eleVal">Upload File</button>
 														</form>
 
-		                                            	<form action="../Upload/upltotChequeFile" method="post">
+														<form action="../Upload/upltotChequeFile" method="post">
 															<button id="totcheqbtn" name="cheqVal" class="upload"
 																value="cheqVal">Upload File</button>
 														</form>
-                                                        <form action="../Upload/upldisSpoolFile" method="post">
+														<form action="../Upload/upldisSpoolFile" method="post">
 															<button id="disbtn" name="disVal" class="upload"
 																value="disVal">Upload File</button>
 														</form>
-														  <form action="../Upload/upldisTotFile" method="post">
+														<form action="../Upload/upldisTotFile" method="post">
 															<button id="distotbtn" name="distotVal" class="upload"
 																value="distotVal">Upload File</button>
 														</form>
@@ -737,7 +758,7 @@
 						</a>
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
-									<div class="border container-fluid">
+									<div class="border container-fluid" style="margin-left: 479px;">
 										<div class="row">
 
 											<div class="col-sm-6 col-md-6">
@@ -772,7 +793,7 @@
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
 									<div class="container-fluid">
-										<div class="border">
+										<div class="border" style="margin-left: 474px;">
 											<div class="row">
 
 
@@ -838,30 +859,29 @@
 								</div>
 							</div>
 						</li>
-<li class="nav-item dropdown dropdown-mega position-static">
+						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
 								<b>Reprocess Reversal</b>
 						</a>
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
-									<div class="border container-fluid">
+									<div class="border container-fluid" style="margin-left: 469px;width: fit-content;">
 										<div class="row">
 
 											<div class="col-sm-6 col-md-6">
 
-												<a class="custom"
-													href="../Reversal/ReprocessPage"
+												<a class="custom" href="../Reversal/ReprocessPage"
 													data-bs-auto-close="outside">Reprocess Reversal</a>
 
 											</div>
 
-<!-- 											<div class="col-sm-6 col-md-6"> -->
+											<!-- 											<div class="col-sm-6 col-md-6"> -->
 
-<!-- 												<a class="custom" href="../reOneAuthentication/RsOneStatus" -->
-<!-- 													data-bs-auto-close="outside">&#8377 1 Status</a> -->
+											<!-- 												<a class="custom" href="../reOneAuthentication/RsOneStatus" -->
+											<!-- 													data-bs-auto-close="outside">&#8377 1 Status</a> -->
 
-<!-- 											</div> -->
+											<!-- 											</div> -->
 
 
 										</div>

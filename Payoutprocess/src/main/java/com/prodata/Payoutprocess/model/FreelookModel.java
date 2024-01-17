@@ -1249,7 +1249,8 @@ public class FreelookModel {
 		this.remark = remark;
 	}
 
-	public FreelookModel(String callid,  String cops, String finops1, String finops2, String remark,String pdr) {
+	public FreelookModel(String callid,  String cops, String finops1, 
+			String finops2, String remark,String pdr) {
  			this.callid = callid;
  			this.cops = cops;
 			this.finops1 = finops1;
@@ -1460,16 +1461,18 @@ public class FreelookModel {
 	 
 
 	public FreelookModel(String recvddatedateformat, String callLogDate ,String calltype,  String subtype, 
-			String callcategory, String callid, String policyno, String owner, String callsource, String location1, 
-			String state, String custid, String applicationno,String expectedclosuredatetime, String days, String dayAgeing,String ageing, String escage, 
-			String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,String customerFullName,
-			String CollectionCheque_Type, String ContractPolicy_status, String sumAssured, String holdReason,
-			String holdDate, String contractSuspence_amount, String stampDuty, String medicalCharges,
-			String CollectionOrig_Amount, String prn, String prnCreatedDate, String prnauthDate, String disbursalDT,
-			String reprocessPrn, String reprocessPrnCreationDate, String authDate, String disbursalDate, 
-			String assignmentRemark,String remark, String callCloseDate,String cordyHoldCase,String assignmentDate,String holdcallid,
-			String holdowner, 
-			String disbursalStatus, String channel) {
+			String callcategory, String callid, String policyno, String owner, String callsource,
+			String location1, String state, String custid, String applicationno,
+			String expectedclosuredatetime, String days, String dayAgeing,String ageing, String escage, 
+			String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,
+			String customerFullName, String CollectionCheque_Type, String ContractPolicy_status,
+			String sumAssured, String holdReason, String holdDate, String contractSuspence_amount, 
+			String stampDuty, String medicalCharges, String CollectionOrig_Amount, String prn, 
+			String prnCreatedDate, String prnauthDate, String disbursalDT, String reprocessPrn,
+			String reprocessPrnCreationDate, String authDate, String disbursalDate, 
+			String assignmentRemark,String remark, String callCloseDate,
+			String cordyHoldCase,String assignmentDate,String holdcallid,
+			String holdowner, String disbursalStatus, String channel) {
 		this.recvddatedateformat = recvddatedateformat;
 		this.callLogDate = callLogDate;
 		this.calltype = calltype;

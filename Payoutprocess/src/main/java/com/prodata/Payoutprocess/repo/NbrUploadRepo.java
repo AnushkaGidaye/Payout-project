@@ -12,4 +12,5 @@ public interface NbrUploadRepo {
 
 	public String insertpayoutcollection(String query, List<MapSqlParameterSource> params);
 
+	public String  insertsparrcAssignment(String query, List<MapSqlParameterSource> params);
 }

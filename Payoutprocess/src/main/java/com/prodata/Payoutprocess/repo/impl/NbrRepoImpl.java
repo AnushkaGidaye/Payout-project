@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -11,11 +12,14 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.NbrModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.NbrRepo;
@@ -25,9 +29,7 @@ public class NbrRepoImpl implements NbrRepo {
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
-	
-	
-	
+ 
 //	===============================================================================================================
 //	==============================================	Login User Details	===========================================
 //	===============================================================================================================
@@ -110,7 +112,22 @@ public class NbrRepoImpl implements NbrRepo {
 		return null;
 	}
 	
+	@Override
+	public String updateWebPool(NbrModel nbr) {
+		String sql ="update [payout].[dbo].[tbl_Nbr] set Mapp_Flag='EftResolvePool', Current_Status='EFT RESOLVE POOL', [customer fullname]=?,BANK_ACCOUNT_NO=?,IFSC_CODE=?,BankName=?,paymentMode=?,nmcode=?,BranchName = ? where policyno=?";
+		  jdbctemplate.update(sql,nbr.getCustomerFullName(),nbr.getAccountNumber(),nbr.getIfsc(),nbr.getBankname(),nbr.getPaymentMode(),nbr.getNmcode(), nbr.getBranchName(),nbr.getPolicyno());
+		return sql;
+	}
 	
+	@Override
+	public String updateOneRupeePayment(NbrModel nbr) {
+		String sql ="update [payout].[dbo].[tbl_Nbr] set Mapp_Flag='PaymentDone', Current_Status='PAYMENT PROCESS DONE', [customer fullname]=?,BANK_ACCOUNT_NO=?,IFSC_CODE=?,BankName=?,paymentMode=?,nmcode=?,BranchName = ? where policyno=?";
+		  jdbctemplate.update(sql,nbr.getCustomerFullName(),nbr.getAccountNumber(),nbr.getIfsc(),nbr.getBankname(),nbr.getPaymentMode(),nbr.getNmcode(), nbr.getBranchName(),nbr.getPolicyno());
+		return sql;
+	}
+
+	
+
 	
 //	===============================================================================================================
 //	==============================================	Data Entry Cases	===========================================
@@ -359,7 +376,7 @@ public class NbrRepoImpl implements NbrRepo {
 //			nbr.setAssignid(rs.getString("assign id"));
 //			nbr.setAssigneeName(rs.getString("assign name"));
 //			nbr.setStatusDecision(rs.getString("StatusDecision"));
-//			nbr.setCurrent_Status(rs.getString("Current_Status"));
+			nbr.setCurrent_Status(rs.getString("current_status"));
 
 			return nbr;
 		}
@@ -378,7 +395,7 @@ public class NbrRepoImpl implements NbrRepo {
 
 	@Override
 	public List<String> fetchFileName() {
-		return jdbctemplate.queryForList("select [FileName] from [payout].[dbo].[freelook_FileName] where flag = 'Y' and NbrFileFlag = 'Y' ",
+		return jdbctemplate.queryForList("select [FileName] from [payout].[dbo].[Nbr_FileName] where flag = 'Y' ",
 				String.class);
 
 	}
@@ -443,6 +460,10 @@ public class NbrRepoImpl implements NbrRepo {
 						+ "a.ContractCust_indicator=b.custindicator,a.ContractDate_of_death=b.dateofdeath,a.prodcode=b.ProductCode, \r\n"
 						+ "a.ContractStat_Code=b.StatCod,a.Mapp_Flag='DATAENTRY' , a.Current_Status='DATAENTRY POOL' from  [payout].[dbo].[tbl_Nbr] a,  [Nbr_payout_contract_level_BO] b  \r\n"
 						+ "where a.policyno = b.contractno and b.policystatus in ('DC','PO','PS','WD')");
+		
+//		new logics = jrr suspenseamount 0 aasel trr 'Amount Zero' Reamrk madhe havi
+//		If Policy Status column is “IF” - Remark Column will be updated as “Inforce”			
+//		policystatus in ('HF','NL','DC','CL','NPS') hya nastil trr tya directly call
  
 //		 policystatus in ('DC','PO','PS','WD') hya nastil trr tya directly call
 //		 CSU Asel tr culk assignment cloxure and bulk assignment creation 
@@ -453,27 +474,166 @@ public class NbrRepoImpl implements NbrRepo {
 				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type \r\n"
 						+ " , a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,  \r\n"
 						+ " a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],  \r\n"
-						+ " a.Mapp_Flag='Web-Eft', a.current_status='WEB EFT POOL' from [payout].[dbo].[tbl_nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b where a.policyno=b.Contract_Number and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date > FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd')");
+						+ " a.Mapp_Flag='Web-Eft', a.current_status='WEB EFT POOL' from [payout].[dbo].[tbl_nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b where a.policyno=b.Contract_Number"
+						+ " and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date >= FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and Receipt_Date <  GETDATE() and b.Cheque_Type not in ('ICICI-HF','MRTL-NL', 'MRTL-DC', 'MRTL-CL') and b.Cheque_Type not like '%NPS%'");
 
 		jdbctemplate.update(
-				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type \r\n"
-						+ " , a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,   \r\n"
-						+ "	 a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],   \r\n"
-						+ "	 a.Remark='Receipt Date <150 days' from [payout].[dbo].[tbl_Nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b where a.policyno=b.Contract_Number and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date < FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd')\r\n"
-						+ "");
+				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type\r\n"
+				+ ", a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,\r\n"
+				+ "a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],\r\n"
+				+ "a.Remark='Omni Check / Proof' from [payout].[dbo].[tbl_Nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b where a.policyno=b.Contract_Number and \r\n"
+				+ "b.Pay_Type in ('3','7','6','B','C') and Receipt_Date < FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and b.Cheque_Type not in ('ICICI-HF','MRTL-NL', 'MRTL-DC', 'MRTL-CL') and b.Cheque_Type not like '%NPS%' ");
 
+//		21. If PayType has (C,3,6,7,B) Remarks will be updated to “Web Case-EFT PAYMENT”. and other than those mentioned will be updated as “Omni Check / Proof”
 		
-		jdbctemplate.update("update a set a.tot_Ele_DisbursalDate=b.DisbursalDate, a.authDate=b.AuthDate, a.PaymentReason=b.PaymentReason,a.StatusDecision=b.StatusDecision \r\n"
-				+ "from tbl_Nbr a, tbl_TotElectronic b  \r\n"
-				+ "where a.PRN_NUMBER=b.PRN");
 		
-		jdbctemplate.update("update a set a.Mapp_Flag = 'ReversalY',a.Current_Status = 'REVERSAL REPROCESS POOL' from tbl_Nbr a, tbl_TotElectronic b where a.PRN_NUMBER = b.PRN and b.Remarks in ('PRN REVERSED')");
+		jdbctemplate.update("update a set a.tot_Ele_DisbursalDate=b.DisbursalDate, a.authDate=b.AuthDate, \r\n"
+				+ "a.PaymentReason=b.PaymentReason,a.StatusDecision=b.StatusDecision ,a.PRN_NUMBER = b.PRN\r\n"
+				+ "from tbl_Nbr a, tbl_TotElectronic b\r\n"
+				+ "where  b.AuthDate = (SELECT MAX(AuthDate) FROM tbl_TotElectronic) and a.policyno = b.ContractNo ");
+ 
+		jdbctemplate.update(" update tbl_Nbr set Mapp_Flag = 'ReversalY' , Current_Status = 'REVERSAL REPROCESS POOL' where tot_Ele_DisbursalDate = 'PRN REVERSED'");
 
 		
 		
 		return false;
 	}
-	
+
+	@Override
+	public List<String> exportFetchFileName() {
+		return jdbctemplate.queryForList(        //export file
+				"select [filename] from [payout].[dbo].[tbl_NBRExportFile] where flag = 'Y' order by filename", String.class);
+	}
+
+	@Override
+	public List<NbrModel> MISExport(String startdate, String enddate) {
+		final String query = " select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory, \r\n"
+				+ " callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime, \r\n"
+				+ " days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname], \r\n"
+				+ " CollectionCheque_Type,ContractPolicy_status,holdReason,holdDate, PRN_NUMBER,tot_Ele_PayDate,authDate, \r\n"
+				+ " tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate, \r\n"
+				+ " tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date', \r\n"
+				+ " holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel', * from [payout].[dbo].[tbl_Nbr]\r\n"
+				+ "";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
+			@Override
+			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<NbrModel> studentList = new ArrayList<NbrModel>();
+				while (rs.next()) {
+					NbrModel student = new NbrModel( 
+							rs.getString(1), rs.getString(2), rs.getString(3),
+						    rs.getString(4), rs.getString(5), rs.getString(6),
+						    rs.getString(7), rs.getString(8), rs.getString(9),
+						    rs.getString(10), rs.getString(11), rs.getString(12),
+						    rs.getString(13), rs.getString(14), rs.getString(15),
+						    rs.getString(16), rs.getString(17), rs.getString(18),
+						    rs.getString(19), rs.getString(20), rs.getString(21),
+						    rs.getString(22), rs.getString(23), rs.getString(24),
+						    rs.getString(25), rs.getString(26), rs.getString(27),
+						    rs.getString(28), rs.getString(29), rs.getString(30),
+						    rs.getString(31), rs.getString(32), rs.getString(33),
+						    rs.getString(34), rs.getString(35), rs.getString(36),
+						    rs.getString(37), rs.getString(38), rs.getString(39),
+						    rs.getString(40), rs.getString(41), rs.getString(42),
+						    rs.getString(43));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<NbrModel> bulkAssCreationfile(String startdate, String enddate) {
+ 
+		final String query ="SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService'  \r\n"
+				+ "  WHEN callsource IN ('CSU-Corres', 'IT','Branch') THEN 'CustomerService' \r\n"
+				+ "  WHEN callsource = 'SRU' THEN 'CustomerService' \r\n"
+				+ "  WHEN callsource = 'CLAIMS' THEN 'Claims' \r\n"
+				+ "  WHEN callsource = 'Central Misselling' THEN 'CustomerService' END AS AssigneeGroup, \r\n"
+				+ "  CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup,\r\n"
+				+ "  CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee,\r\n"
+				+ "  SPAARCREMARKS, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision,\r\n"
+				+ "  policyno FROM [payout].[dbo].[tbl_Nbr] WHERE Mapp_Flag='DiscrepancyY' \r\n"
+				+ "  and callsource in ('SPC', 'SRU','IGMS','IT','Branch','CSU-Corres','Central Misselling')";
+
+		
+		
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
+			@Override
+			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<NbrModel> studentList = new ArrayList<NbrModel>();
+				while (rs.next()) {
+					NbrModel student = new NbrModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6),rs.getString(7));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+	@Override
+	public List<NbrModel> bulkAssClosurefile(String startdate, String enddate) {
+
+		
+		
+		jdbctemplate.update(" update [payout].[dbo].[tbl_Nbr] \r\n"
+				+ " set SPAARCREMARKS = Discrepancy_Remark  where Discrepancy_Remark is not null and Discrepancy_Remark !=''");
+		
+		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts', Discrepancy_Remark,'PDR'from [payout].[dbo].[tbl_Nbr] where  \r\n"
+				+ "  Mapp_Flag = 'DiscrepancyY' AND  Current_Status = 'DISCREPANCY POOL' and  upl_date between '"+ startdate + "' and '" + enddate + "'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
+			@Override
+			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<NbrModel> ExportList = new ArrayList<NbrModel>();
+				while (rs.next()) {
+					NbrModel student = new NbrModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6));
+
+					ExportList.add(student);
+				}
+				return ExportList;
+			}
+		});
+
+	}
+
+	@Override
+	public List<NbrModel> BulkCallCloseExport(String startdate, String enddate) {
+ 
+		final String query = "SELECT callid, \r\n"
+				+ " CASE WHEN tot_Ele_DisbursalDate is not null and tot_Ele_DisbursalDate !='PRN REVERSED' \r\n"
+				+ " THEN CONCAT('Payment processed with PRN ',PRN_NUMBER , ' through ', PAY_TYPE,' mode and same has been successfully processed on ',tot_Ele_DisbursalDate ) END AS CloseDesc,\r\n"
+				+ " CASE WHEN tot_Ele_DisbursalDate is not null and tot_Ele_DisbursalDate !='PRN REVERSED' THEN 'Query Processed' END AS ClosureType,\r\n"
+				+ " CASE WHEN days > '10' THEN 'Delay in Assignment closure' else '' END AS DefectReason \r\n"
+				+ " FROM tbl_Nbr WHERE tot_Ele_DisbursalDate is not null and tot_Ele_DisbursalDate !='PRN REVERSED' and PRN_NUMBER != '' ";
+		
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
+			@Override
+			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<NbrModel> studentList = new ArrayList<NbrModel>();
+				while (rs.next()) {
+					NbrModel student = new NbrModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+ 
 	 
 	
 	

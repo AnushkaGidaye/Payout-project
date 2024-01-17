@@ -95,15 +95,12 @@ public class ChequeController {
 
 	@PostMapping("/back")
 	public String back() {
-
-		return "redirect:/Cheque/chequePage";
-
-	}
+ 		return "redirect:/Cheque/chequePage";
+ 	}
 
 	@PostMapping("/backMwpa")
 	public String backMwpa() {
-
-		return "redirect:/Cheque/chequeMWPAPull";
+ 		return "redirect:/Cheque/chequeMWPAPull";
 	}
 
 	@PostMapping("/backReconsile")

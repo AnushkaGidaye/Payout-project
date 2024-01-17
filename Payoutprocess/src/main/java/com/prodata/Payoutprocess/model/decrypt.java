@@ -3,7 +3,7 @@ package com.prodata.Payoutprocess.model;
 public class decrypt {
 
 	 	    public static void main(String[] args) {
-	        String encryptedPassword = "PDEttVkulpdqwC5356";
+	        String encryptedPassword = "b6PRaiheC5356";
 
  	        String decryptedPassword = PasswordEncryption.decryptPassword(encryptedPassword);
 

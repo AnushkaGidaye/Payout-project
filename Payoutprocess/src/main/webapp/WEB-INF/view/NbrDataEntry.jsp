@@ -435,7 +435,7 @@
 
 
 														<input type="hidden" id="currentstatus"
-															name="Current_Status" value=" ">
+															name="current_Status" value=" ">
 
 
 

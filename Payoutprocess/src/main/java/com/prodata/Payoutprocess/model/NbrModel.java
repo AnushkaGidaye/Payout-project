@@ -2,10 +2,385 @@ package com.prodata.Payoutprocess.model;
 
 public class NbrModel {
 
-	String srno, callid, policyno, subtype, ageing, applicationno,customerFullName,custid,recvddatedateformat,holdcallid,holdflag,holdsubtype,holdowner,location1,holdReason,callsource,contractSuspence_amount,masterIFSC,masterNmCode,clientId,mICRCode,collectionReceipt_Number,collectionReceipt_Date,pAY_TYPE,collectionOrig_Amount,collection_cheque_date,collection_cheque_number,collectionCheque_Type,assignid,assigneeName,statusDecision,current_Status,holdDate,remark,reserve,accountNumber,ifsc,bankname,paymentMode,nmcode,BranchName,instruction,DiscrepancyTag,remarkDate,checkerId;
+	String srno, callid, policyno, subtype, ageing, applicationno, customerFullName, custid, recvddatedateformat,
+			holdcallid, holdflag, holdsubtype, holdowner, location1, holdReason, callsource, contractSuspence_amount,
+			masterIFSC, masterNmCode, clientId, mICRCode, collectionReceipt_Number, collectionReceipt_Date, pAY_TYPE,
+			collectionOrig_Amount, collection_cheque_date, collection_cheque_number, collectionCheque_Type, assignid,
+			assigneeName, statusDecision, current_Status, holdDate, remark, reserve, accountNumber, ifsc, bankname,
+			paymentMode, nmcode, BranchName, instruction, DiscrepancyTag, remarkDate, checkerId, callLogDate, calltype,
+			callcategory, owner, state, expectedclosuredatetime, days, dayAgeing, escage, tatstatus, recvdby,
+			callsourceref, prodcode, nri, ContractPolicy_status, prn, prnCreatedDate, prnauthDate, disbursalDT,
+			ReprocessPrn, reprocessPrnCreationDate, authDate, disbursalDate, assignmentRemark, finalRemarkDate,
+			CallCloseDate, assignmentDate, channel ,blank,assigneeGroup,subGroup,Assignee,decision,cops,finops1,
+			finops2,pdr,closeDesc,closureType,defectReason;
+
+	/**
+	 * 
+	 */
 	
- 
 	
+	
+	public NbrModel() {
+		super();
+	}
+
+	
+	
+	public String getCloseDesc() {
+		return closeDesc;
+	}
+
+
+
+	public void setCloseDesc(String closeDesc) {
+		this.closeDesc = closeDesc;
+	}
+
+
+
+	public String getClosureType() {
+		return closureType;
+	}
+
+
+
+	public void setClosureType(String closureType) {
+		this.closureType = closureType;
+	}
+
+
+
+	public String getDefectReason() {
+		return defectReason;
+	}
+
+
+
+	public void setDefectReason(String defectReason) {
+		this.defectReason = defectReason;
+	}
+
+
+
+	public String getCops() {
+		return cops;
+	}
+
+
+
+	public void setCops(String cops) {
+		this.cops = cops;
+	}
+
+
+
+	public String getFinops1() {
+		return finops1;
+	}
+
+
+
+	public void setFinops1(String finops1) {
+		this.finops1 = finops1;
+	}
+
+
+
+	public String getFinops2() {
+		return finops2;
+	}
+
+
+
+	public void setFinops2(String finops2) {
+		this.finops2 = finops2;
+	}
+
+
+
+	public String getPdr() {
+		return pdr;
+	}
+
+
+
+	public void setPdr(String pdr) {
+		this.pdr = pdr;
+	}
+
+
+
+	public String getAssigneeGroup() {
+		return assigneeGroup;
+	}
+
+
+
+	public void setAssigneeGroup(String assigneeGroup) {
+		this.assigneeGroup = assigneeGroup;
+	}
+
+
+
+	public String getSubGroup() {
+		return subGroup;
+	}
+
+
+
+	public void setSubGroup(String subGroup) {
+		this.subGroup = subGroup;
+	}
+
+
+
+	public String getAssignee() {
+		return Assignee;
+	}
+
+
+
+	public void setAssignee(String assignee) {
+		Assignee = assignee;
+	}
+
+
+
+	public String getDecision() {
+		return decision;
+	}
+
+
+
+	public void setDecision(String decision) {
+		this.decision = decision;
+	}
+
+
+
+	public String getAssignmentRemark() {
+		return assignmentRemark;
+	}
+
+	public void setAssignmentRemark(String assignmentRemark) {
+		this.assignmentRemark = assignmentRemark;
+	}
+
+	public String getFinalRemarkDate() {
+		return finalRemarkDate;
+	}
+
+	public void setFinalRemarkDate(String finalRemarkDate) {
+		this.finalRemarkDate = finalRemarkDate;
+	}
+
+	public String getCallCloseDate() {
+		return CallCloseDate;
+	}
+
+	public void setCallCloseDate(String callCloseDate) {
+		CallCloseDate = callCloseDate;
+	}
+
+	public String getAssignmentDate() {
+		return assignmentDate;
+	}
+
+	public void setAssignmentDate(String assignmentDate) {
+		this.assignmentDate = assignmentDate;
+	}
+
+	public String getChannel() {
+		return channel;
+	}
+
+	public void setChannel(String channel) {
+		this.channel = channel;
+	}
+
+	public String getCallLogDate() {
+		return callLogDate;
+	}
+
+	public void setCallLogDate(String callLogDate) {
+		this.callLogDate = callLogDate;
+	}
+
+	public String getCalltype() {
+		return calltype;
+	}
+
+	public void setCalltype(String calltype) {
+		this.calltype = calltype;
+	}
+
+	public String getCallcategory() {
+		return callcategory;
+	}
+
+	public void setCallcategory(String callcategory) {
+		this.callcategory = callcategory;
+	}
+
+	public String getOwner() {
+		return owner;
+	}
+
+	public void setOwner(String owner) {
+		this.owner = owner;
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
+	}
+
+	public String getExpectedclosuredatetime() {
+		return expectedclosuredatetime;
+	}
+
+	public void setExpectedclosuredatetime(String expectedclosuredatetime) {
+		this.expectedclosuredatetime = expectedclosuredatetime;
+	}
+
+	public String getDays() {
+		return days;
+	}
+
+	public void setDays(String days) {
+		this.days = days;
+	}
+
+	public String getDayAgeing() {
+		return dayAgeing;
+	}
+
+	public void setDayAgeing(String dayAgeing) {
+		this.dayAgeing = dayAgeing;
+	}
+
+	public String getEscage() {
+		return escage;
+	}
+
+	public void setEscage(String escage) {
+		this.escage = escage;
+	}
+
+	public String getTatstatus() {
+		return tatstatus;
+	}
+
+	public void setTatstatus(String tatstatus) {
+		this.tatstatus = tatstatus;
+	}
+
+	public String getRecvdby() {
+		return recvdby;
+	}
+
+	public void setRecvdby(String recvdby) {
+		this.recvdby = recvdby;
+	}
+
+	public String getCallsourceref() {
+		return callsourceref;
+	}
+
+	public void setCallsourceref(String callsourceref) {
+		this.callsourceref = callsourceref;
+	}
+
+	public String getProdcode() {
+		return prodcode;
+	}
+
+	public void setProdcode(String prodcode) {
+		this.prodcode = prodcode;
+	}
+
+	public String getNri() {
+		return nri;
+	}
+
+	public void setNri(String nri) {
+		this.nri = nri;
+	}
+
+	public String getContractPolicy_status() {
+		return ContractPolicy_status;
+	}
+
+	public void setContractPolicy_status(String contractPolicy_status) {
+		ContractPolicy_status = contractPolicy_status;
+	}
+
+	public String getPrn() {
+		return prn;
+	}
+
+	public void setPrn(String prn) {
+		this.prn = prn;
+	}
+
+	public String getPrnCreatedDate() {
+		return prnCreatedDate;
+	}
+
+	public void setPrnCreatedDate(String prnCreatedDate) {
+		this.prnCreatedDate = prnCreatedDate;
+	}
+
+	public String getPrnauthDate() {
+		return prnauthDate;
+	}
+
+	public void setPrnauthDate(String prnauthDate) {
+		this.prnauthDate = prnauthDate;
+	}
+
+	public String getDisbursalDT() {
+		return disbursalDT;
+	}
+
+	public void setDisbursalDT(String disbursalDT) {
+		this.disbursalDT = disbursalDT;
+	}
+
+	public String getReprocessPrn() {
+		return ReprocessPrn;
+	}
+
+	public void setReprocessPrn(String reprocessPrn) {
+		ReprocessPrn = reprocessPrn;
+	}
+
+	public String getReprocessPrnCreationDate() {
+		return reprocessPrnCreationDate;
+	}
+
+	public void setReprocessPrnCreationDate(String reprocessPrnCreationDate) {
+		this.reprocessPrnCreationDate = reprocessPrnCreationDate;
+	}
+
+	public String getAuthDate() {
+		return authDate;
+	}
+
+	public void setAuthDate(String authDate) {
+		this.authDate = authDate;
+	}
+
+	public String getDisbursalDate() {
+		return disbursalDate;
+	}
+
+	public void setDisbursalDate(String disbursalDate) {
+		this.disbursalDate = disbursalDate;
+	}
 
 	public String getRemarkDate() {
 		return remarkDate;
@@ -63,7 +438,6 @@ public class NbrModel {
 		this.ageing = ageing;
 	}
 
-	 
 	public String getApplicationno() {
 		return applicationno;
 	}
@@ -279,7 +653,6 @@ public class NbrModel {
 	public void setCurrent_Status(String current_Status) {
 		this.current_Status = current_Status;
 	}
-	
 
 	public String getHoldDate() {
 		return holdDate;
@@ -289,7 +662,6 @@ public class NbrModel {
 		this.holdDate = holdDate;
 	}
 
-	
 	public String getRemark() {
 		return remark;
 	}
@@ -353,8 +725,7 @@ public class NbrModel {
 	public void setBranchName(String branchName) {
 		BranchName = branchName;
 	}
-	
-	
+
 	public String getInstruction() {
 		return instruction;
 	}
@@ -362,7 +733,6 @@ public class NbrModel {
 	public void setInstruction(String instruction) {
 		this.instruction = instruction;
 	}
-	
 
 	public String getDiscrepancyTag() {
 		return DiscrepancyTag;
@@ -370,6 +740,15 @@ public class NbrModel {
 
 	public void setDiscrepancyTag(String discrepancyTag) {
 		DiscrepancyTag = discrepancyTag;
+	}
+	
+
+	public String getBlank() {
+		return blank;
+	}
+
+	public void setBlank(String blank) {
+		this.blank = blank;
 	}
 
 	@Override
@@ -390,7 +769,192 @@ public class NbrModel {
 				+ reserve + ", accountNumber=" + accountNumber + ", ifsc=" + ifsc + ", bankname=" + bankname
 				+ ", paymentMode=" + paymentMode + ", nmcode=" + nmcode + ", BranchName=" + BranchName
 				+ ", instruction=" + instruction + ", DiscrepancyTag=" + DiscrepancyTag + ", remarkDate=" + remarkDate
-				+ ", checkerId=" + checkerId + "]";
+				+ ", checkerId=" + checkerId + ", callLogDate=" + callLogDate + ", calltype=" + calltype
+				+ ", callcategory=" + callcategory + ", owner=" + owner + ", state=" + state
+				+ ", expectedclosuredatetime=" + expectedclosuredatetime + ", days=" + days + ", dayAgeing=" + dayAgeing
+				+ ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby=" + recvdby + ", callsourceref="
+				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", ContractPolicy_status="
+				+ ContractPolicy_status + ", prn=" + prn + ", prnCreatedDate=" + prnCreatedDate + ", prnauthDate="
+				+ prnauthDate + ", disbursalDT=" + disbursalDT + ", ReprocessPrn=" + ReprocessPrn
+				+ ", reprocessPrnCreationDate=" + reprocessPrnCreationDate + ", authDate=" + authDate
+				+ ", disbursalDate=" + disbursalDate + ", assignmentRemark=" + assignmentRemark + ", finalRemarkDate="
+				+ finalRemarkDate + ", CallCloseDate=" + CallCloseDate + ", assignmentDate=" + assignmentDate
+				+ ", channel=" + channel + ", blank=" + blank + ", assigneeGroup=" + assigneeGroup + ", subGroup="
+				+ subGroup + ", Assignee=" + Assignee + ", decision=" + decision + ", cops=" + cops + ", finops1="
+				+ finops1 + ", finops2=" + finops2 + ", pdr=" + pdr + ", closeDesc=" + closeDesc + ", closureType="
+				+ closureType + ", defectReason=" + defectReason + "]";
 	}
+
+	/**
+	 * @param callid
+	 * @param policyno
+	 * @param subtype
+	 * @param ageing
+	 * @param applicationno
+	 * @param customerFullName
+	 * @param custid
+	 * @param recvddatedateformat
+	 * @param holdcallid
+	 * @param holdowner
+	 * @param location1
+	 * @param holdReason
+	 * @param callsource
+	 * @param collectionCheque_Type
+	 * @param holdDate
+	 * @param callLogDate
+	 * @param calltype
+	 * @param callcategory
+	 * @param owner
+	 * @param state
+	 * @param expectedclosuredatetime
+	 * @param days
+	 * @param dayAgeing
+	 * @param escage
+	 * @param tatstatus
+	 * @param recvdby
+	 * @param callsourceref
+	 * @param prodcode
+	 * @param nri
+	 * @param contractPolicy_status
+	 * @param prn
+	 * @param prnCreatedDate
+	 * @param prnauthDate
+	 * @param disbursalDT
+	 * @param reprocessPrn
+	 * @param reprocessPrnCreationDate
+	 * @param authDate
+	 * @param disbursalDate
+	 * @param assignmentRemark
+	 * @param callCloseDate
+	 * @param assignmentDate
+	 * @param channel
+	 */
+	
+	
+	public NbrModel(String recvddatedateformat, String callLogDate, String calltype, String subtype,
+			String callcategory, String callid, String policyno, String owner, String callsource, String location1,
+			String state, String custid, String applicationno, String expectedclosuredatetime, String days,
+			String dayAgeing, String ageing, String escage, String tatstatus, String recvdby, String callsourceref,
+			String prodcode, String nri, String customerFullName, String collectionCheque_Type,
+			String contractPolicy_status, String blank ,String holdReason, String holdDate, String holdcallid, String holdowner,
+			String prn, String prnCreatedDate, String prnauthDate, String disbursalDT, String reprocessPrn,
+			String reprocessPrnCreationDate, String authDate, String disbursalDate, String assignmentRemark,
+			String callCloseDate, String assignmentDate, String channel) {
+		this.recvddatedateformat = recvddatedateformat;
+		this.callLogDate = callLogDate;
+		this.calltype = calltype;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.callid = callid;
+		this.policyno = policyno;
+		this.owner = owner;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.state = state;
+		this.custid = custid;
+		this.applicationno = applicationno;
+		this.expectedclosuredatetime = expectedclosuredatetime;
+		this.days = days;
+		this.dayAgeing = dayAgeing;
+		this.ageing = ageing;
+		this.escage = escage;
+		this.tatstatus = tatstatus;
+		this.recvdby = recvdby;
+		this.callsourceref = callsourceref;
+		this.prodcode = prodcode;
+		this.nri = nri;
+		this.customerFullName = customerFullName;
+		this.collectionCheque_Type = collectionCheque_Type;
+		ContractPolicy_status = contractPolicy_status;
+		this.blank = blank;
+		this.holdReason = holdReason;
+		this.holdDate = holdDate;
+		this.holdcallid = holdcallid;
+		this.holdowner = holdowner;
+		this.prn = prn;
+		this.prnCreatedDate = prnCreatedDate;
+		this.prnauthDate = prnauthDate;
+		this.disbursalDT = disbursalDT;
+		ReprocessPrn = reprocessPrn;
+		this.reprocessPrnCreationDate = reprocessPrnCreationDate;
+		this.authDate = authDate;
+		this.disbursalDate = disbursalDate;
+		this.assignmentRemark = assignmentRemark;
+		CallCloseDate = callCloseDate;
+		this.assignmentDate = assignmentDate;
+		this.channel = channel;
+	}
+
+
+
+	/**
+	 * @param callid
+	 * @param policyno
+	 * @param remark
+	 * @param assigneeGroup
+	 * @param subGroup
+	 * @param assignee
+	 * @param decision
+	 */
+	public NbrModel(String callid, String assigneeGroup ,
+			String subGroup, String remark , String assignee, 
+			String decision, String policyno ) {
+		super();
+		this.callid = callid;
+		this.assigneeGroup = assigneeGroup;
+		this.subGroup = subGroup;
+		Assignee = assignee;
+		this.remark = remark;
+		this.decision = decision;
+		this.policyno = policyno;
+	}
+
+
+
+	/**
+	 * @param callid
+	 * @param remark
+	 * @param cops
+	 * @param finops1
+	 * @param finops2
+	 * @param pdr
+	 */
+	public NbrModel(String callid, String cops,
+			String finops1, String finops2, String remark, String pdr) {
+		super();
+		this.callid = callid;
+		this.cops = cops;
+		this.finops1 = finops1;
+		this.finops2 = finops2;
+		this.remark = remark;
+		this.pdr = pdr;
+	}
+
+
+
+	/**
+	 * @param callid
+	 * @param closeDesc
+	 * @param closureType
+	 * @param defectReason
+	 */
+	public NbrModel(String callid, String closeDesc, String closureType, String defectReason) {
+ 		this.callid = callid;
+		this.closeDesc = closeDesc;
+		this.closureType = closureType;
+		this.defectReason = defectReason;
+	}
+	
+	
+
+	
+	
+	/**
+	 * @param blank
+	 */
+	 
+	
+	
+	
 
 }
