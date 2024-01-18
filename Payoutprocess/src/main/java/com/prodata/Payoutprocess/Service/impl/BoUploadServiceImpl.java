@@ -806,7 +806,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[payout].[dbo].[tbl_ReconTeamReplyCheque]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_ReconTeamReplyCheque]");
 		String sql = "insert into [payout].[dbo].[tbl_ReconTeamReplyCheque]([Date],[callId],[PaymentRequestNoPRN],[ChequeDate],[ChequeNo],[ChequeDateF],[CustomerName],[ClientID],[Amt],[ReconStatus],[upl_date],[upl_name]) values (:date,:callId,:paymentRequestNo,:chequeDate,:chequeNo,:chequeDateF,:customerName,:clientID,:amt,:reconStatus, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
