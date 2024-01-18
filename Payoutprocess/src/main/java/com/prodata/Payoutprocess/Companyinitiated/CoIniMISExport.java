@@ -4,7 +4,9 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.math.RoundingMode;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -50,154 +52,333 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFWorkbook workbook = new XSSFWorkbook();
 		
 		
-//		String MU=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU'  and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",String.class);
+		String duedate=jdbcTemplate.queryForObject("select distinct TOP 1 authdate  from [payout].[dbo].[tbl_CoInitiatedMis]", String.class);
 	
-		int MU=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU'  and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int MU=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU'  and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+         
 
-		int EO=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int GCB=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int FRULIP=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int IA=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 		
-        int totaltype=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA') and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+		int EO=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and  upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 		
 		
-		int Smu=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int GCB=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int FRULIP=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int IA=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+        int totaltype=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA') and upl_date  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+		
+		
+        
+		int Smu=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		int Seo=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int Sgcb=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int Sfrulip=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int Sia=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		float decmu= (float)(Smu)/(1000000);
+		float deceo=(float)(Seo)/(1000000);
+		float decgcb=(float)(Sgcb)/(1000000);
+		float decfrulip=(float)(Sfrulip)/(1000000);
+		float decia=(float)(Sia)/(1000000);
+		float totType=(decmu+deceo+decgcb+decfrulip+decia);
+		
+		
+		DecimalFormat format = new DecimalFormat();
+		format.setMaximumFractionDigits(1);
+		format.setRoundingMode(RoundingMode.DOWN);
+		String decSmu = format.format(decmu);
+		String decSeo = format.format(deceo);
+		String decSgcb = format.format(decgcb);
+		String decSfrulip = format.format(decfrulip);
+		String decSia =format.format(decia);
+		String totValType =format.format(totType);
+
+		
+		
+		
+		
+		
+		
+		
+		int MUpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Processed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 	
-		int Seo=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int EOpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Processed' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int Sgcb=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int GCBpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Processed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int Sfrulip=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int FRULIPpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Processed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int Sia=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-		
-		float decSmu=(Smu)/(1000000);
-		float decSeo=(Seo)/(1000000);
-		float decSgcb=(Sgcb)/(1000000);
-		float decSfrulip=(Sfrulip)/(1000000);
-		float decSia=(Sia)/(1000000);
-
-		
-		
-		
-		
-		
-		int MUpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Processed' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int IApro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Processed' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
 	
-		int EOpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+        int totalpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and FinalRemark='Processed' and upl_date  between '" + startdate + "' and '" + enddate + "'", Integer.class);
 
-		int GCBpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		
+		
+		int MUproS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Processed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		int EOproS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Processed' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int FRULIPpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int GCBproS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Processed' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int IApro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int FRULIPproS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Processed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int IAproS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Processed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+
+		
+		float decmupro= (float)(MUproS)/(1000000);
+		float deceopro=(float)(EOproS)/(1000000);
+		float decgcbpro=(float)(GCBproS)/(1000000);
+		float decfrulippro=(float)(FRULIPproS)/(1000000);
+		float deciapro=(float)(IAproS)/(1000000);
+		float totValdecpro=(decmupro+deceopro+decgcbpro+decfrulippro+deciapro);
+
+		
+		
+		String sMUpro = format.format(decmupro);
+		String sEOpro = format.format(deceopro);
+		String sGCBpro = format.format(decgcbpro);
+		String sFRULIPpro = format.format(decfrulippro);
+		String sIApro =format.format(deciapro);
+		String totdecpro =format.format(totValdecpro);
+
+		
+		int MUrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		int EOrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int GCBrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int FRULIPrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int IArev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 	
-        int totalpro=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+        int totalrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and FinalRemark='Reversed' and upl_date between '" + startdate + "' and '" + enddate + "'", Integer.class);
 
 		
 		
+		int MUrevS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Reversed' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
 		
-		int sMUpro=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-		
-		int sEOpro=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int EOrevS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int sGCBpro=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int GCBrevS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int sFRULIPpro=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int FRULIPrevS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int sIApro=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Processed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int IArevS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Reversed' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 		
 
-		
-		
-		int MUrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Reversed' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-		
-		int EOrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int GCBrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int FRULIPrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int IArev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-	
-        int totalrev=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+		float decmurev= (float)(MUrevS)/(1000000);
+		float deceorev=(float)(EOrevS)/(1000000);
+		float decgcbrev=(float)(GCBrevS)/(1000000);
+		float decfruliprev=(float)(FRULIPrevS)/(1000000);
+		float deciaprev=(float)(IArevS)/(1000000);
+		float totValdecrev=(decmurev+deceorev+decgcbrev+decfruliprev+deciaprev);
 
 		
 		
-		int sMUrev=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-		
-		int sEOrev=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int sGCBrev=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int sFRULIPrev=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and FinalRemark='Reversed' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-
-		int sIArev=jdbcTemplate.queryForObject("select SUM(Amount)  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and FinalRemark='Reversed' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
-		
+		String sMUrev = format.format(decmurev);
+		String sEOrev = format.format(deceorev);
+		String sGCBrev = format.format(decgcbrev);
+		String sFRULIPrev = format.format(decfruliprev);
+		String sIArev = format.format(deciaprev);
+		String totvalrev = format.format(totValdecrev);
 
 		
 		
-		int MUelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and Mode='Electronic'  and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int MUelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and Mode='Electronic'  and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 		
-		int EOelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and Mode='Electronic' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int EOelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and Mode='Electronic' and  upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int GCBelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and Mode='Electronic' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int GCBelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and Mode='Electronic' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int FRULIPelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and Mode='Electronic' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int FRULIPelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and Mode='Electronic' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int IAelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and Mode='Electronic' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int IAelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and Mode='Electronic' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
        
-		int totalelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and Mode='Electronic' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+		int totalelec=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and Mode='Electronic' and upl_date between '" + startdate + "' and '" + enddate + "'", Integer.class);
 	
       
 		
-		int MUchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and Mode='Cheque'  and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int MUchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and Mode='Cheque'  and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 		
-		int EOchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and Mode='Cheque' and  convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int EOchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and Mode='Cheque' and  upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int GCBchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and Mode='Cheque' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int GCBchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and Mode='Cheque' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int FRULIPchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and Mode='Cheque' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int FRULIPchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and Mode='Cheque' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 
-		int IAchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and Mode='Cheque' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		int IAchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and Mode='Cheque' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
 		
-		int totalchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and Mode='Cheque' and convert(date,AuthDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+		int totalchq=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and Mode='Cheque' and upl_date  between '" + startdate + "' and '" + enddate + "'", Integer.class);
 
 	
 		
-     	double PerModMu=((MUelec)/(MU)*100);
-//     	double PerModMu=(Integer.parseInt(MUelec)/Integer.parseInt(MU))*100;
-     	double PerModEO=((EOelec)/(EO)*100);
-     	double PerModGCB=((GCBelec)/(GCB)*100);
-     	double PerModFRULIP=((FRULIPelec)/(FRULIP)*100);
-     	double PerModIA=((IAelec)/(IA)*100);
+     	double PerModMudec=((double)(MUelec)/(MU)*100);
+     	double PerModEOdec=((double)(EOelec)/(EO)*100);
+     	double PerModGCBdec=((double)(GCBelec)/(GCB)*100);
+     	double PerModFRULIPdec=((double)(FRULIPelec)/(FRULIP)*100);
+     	double PerModIAdec=((double)(IAelec)/(IA)*100);
+     	double totmodelec=((double)(totalelec)/(totaltype)*100);
+
+//     	double totmodelec=(PerModMudec+PerModEOdec+PerModGCBdec+PerModFRULIPdec+PerModIAdec);
+
      	
-     	double PerChqMu=((MUelec)/(MU)*100);
-     	double PerChqEO=((EOchq)/(EO))*100;
-     	double PerChqGCB=((GCBchq)/(GCB))*100;
-     	double PerChqFRULIP=((FRULIPchq)/(FRULIP))*100;
-     	double PerChqIA=((IAchq)/(IA))*100;
+    	
+		String PerModMu = format.format(PerModMudec);
+		String PerModEO = format.format(PerModEOdec);
+		String PerModGCB = format.format(PerModGCBdec);
+		String PerModFRULIP = format.format(PerModFRULIPdec);
+		String PerModIA = format.format(PerModIAdec);
+		String totValmodelec = format.format(totmodelec);
 
 
-     	double PerTATMu=((MUelec)/(MU)*100);
-     	double PerTATEO=((EOpro)/(EO)*100);
-     	double PerTATGCB=((GCBpro)/(GCB)*100);
-     	double PerTATFRULIP=((FRULIPpro)/(FRULIP)*100);
-     	double PerTATIA=((IApro)/(IA)*100);
      	
+     	
+     	double PerChqMudec=((double)(MUchq)/(MU)*100);
+     	double PerChqEOdec=((double)(EOchq)/(EO))*100;
+     	double PerChqGCBdec=((double)(GCBchq)/(GCB))*100;
+     	double PerChqFRULIPdec=((double)(FRULIPchq)/(FRULIP))*100;
+     	double PerChqIAdec=((double)(IAchq)/(IA))*100;
+     	double totmodechq=((double)(totalchq)/(totaltype)*100);
 
-     	double PerTATValMu=((sMUpro)/(MU)*100);
-     	double PerTATValEO=((sEOpro)/(EO)*100);
-     	double PerTATValGCB=((sGCBpro)/(GCB)*100);
-     	double PerTATValFRULIP=((sFRULIPpro)/(FRULIP)*100);
-     	double PerTATValIA=((sIApro)/(IA)*100);
-  	
+//     	double totmodechq=(PerChqMudec+PerChqEOdec+PerChqGCBdec+PerChqFRULIPdec+PerChqIAdec);
+
+
+     	String PerChqMu = format.format(PerChqMudec);
+		String PerChqEO = format.format(PerChqEOdec);
+		String PerChqGCB = format.format(PerChqGCBdec);
+		String PerChqFRULIP = format.format(PerChqFRULIPdec);
+		String PerChqIA = format.format(PerChqIAdec);
+		String totValmodechq = format.format(totmodechq);
 
 		
+		
+     	double PerTATMudec=((double)(MUelec)/(MU)*100);
+     	double PerTATEOdec=((double)(EOpro)/(EO)*100);
+     	double PerTATGCBdec=((double)(GCBpro)/(GCB)*100);
+     	double PerTATFRULIPdec=((double)(FRULIPpro)/(FRULIP)*100);
+     	double PerTATIAdec=((double)(IApro)/(IA)*100);
+     	double totTAT=((double)(totalpro)/(totaltype)*100);
+
+//     	double totTAT=(PerTATMudec+PerTATEOdec+PerTATGCBdec+PerTATFRULIPdec+PerTATIAdec);
+
+     	
+      	String PerTATMu = format.format(PerTATMudec);
+    	String PerTATEO = format.format(PerTATEOdec);
+    	String PerTATGCB = format.format(PerTATGCBdec);
+    	String PerTATFRULIP = format.format(PerTATFRULIPdec);
+    	String PerTATIA = format.format(PerTATIAdec);
+		String totValTAT = format.format(totTAT);
+
+
+     	double PerTATValMu=((double)(MUproS)/(Smu)*100);
+     	double PerTATValEO=((double)(EOproS)/(Seo)*100);
+     	double PerTATValGCB=((double)(GCBproS)/(Sgcb)*100);
+     	double PerTATValFRULIP=((double)(FRULIPproS)/(Sfrulip)*100);
+     	double PerTATValIA=((double)(IAproS)/(Sia)*100);
+     	double totDecProDouble = Double.parseDouble(totdecpro);
+     	double totValTypeDouble = Double.parseDouble(totValType);
+     	double totTATval=((totDecProDouble)/(totValTypeDouble)*100);
+
+//     	double totTATval=(PerTATValMu+PerTATValEO+PerTATValGCB+PerTATValFRULIP+PerTATValIA);
+
+
+     	
+     	String PerTATvalMu = format.format(PerTATValMu);
+    	String PerTATvalEO = format.format(PerTATValEO);
+    	String PerTATvalGCB = format.format(PerTATValGCB);
+    	String PerTATvalFRULIP = format.format(PerTATValFRULIP);
+    	String PerTATvalIA = format.format(PerTATValIA);
+		String totValueTAT = format.format(totTATval);
+		
+		
+		  int muTday=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and HoldReason is  null  and FinalRemark='REVERSED' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+			
+			int EOTday=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and HoldReason is  null  and FinalRemark='REVERSED' and  upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+			int GCBTday=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and HoldReason is  null  and FinalRemark='REVERSED' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+			int FRULIPTday=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and HoldReason is  null and FinalRemark='REVERSED' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+			int IATday=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and HoldReason is  null and FinalRemark='REVERSED' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+			
+			int totalTday=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and HoldReason is  null and FinalRemark='REVERSED' and upl_date  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+
+		 
+			int MUTdayS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and HoldReason is  null and FinalRemark='REVERSED' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+			
+			int EOTdayS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and HoldReason is  null and FinalRemark='REVERSED' and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+			int GCBTdayS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 ) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and HoldReason is  null and FinalRemark='REVERSED' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+			int FRULIPTdayS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and HoldReason is  null and FinalRemark='REVERSED' and  upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+			int IATdayS=jdbcTemplate.queryForObject("select  coalesce( SUM(Amount),0 )  from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and HoldReason is  null and FinalRemark='REVERSED' and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+			
+			float decmuday= (float)(MUTdayS)/(1000000);
+			float deceoday=(float)(EOTdayS)/(1000000);
+			float decgcbday=(float)(GCBTdayS)/(1000000);
+			float decfrulipday=(float)(FRULIPTdayS)/(1000000);
+			float deciaday=(float)(IATdayS)/(1000000);
+			float totTday=(decmuday+deceoday+decgcbday+decfrulipday+deciaday);
+
+			
+			
+			String sumTdayMUrev = format.format(decmuday);
+			String sumTdayEOrev = format.format(deceoday);
+			String sumTdayGCBrev = format.format(decgcbday);
+			String sumTdayFRULIPrev = format.format(decfrulipday);
+			String sumTdayIArev =format.format(deciaday);
+			String totsumTdayrev =format.format(totTday);
+
+		
+		int MUhld=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and HoldReason is not null  and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		int EOhld=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and HoldReason is not null and  upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int GCBhld=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and HoldReason is not null and upl_date between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int FRULIPhld=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and HoldReason is not null and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int IAhld=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and HoldReason is not null and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		int totalhld=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_CoInitiatedMis] where Type in ('Mu','EO','GCB','FRULIP','IA')  and HoldReason is not null and upl_date  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+
+	  
+		
+		int MUholdS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='MU' and HoldReason is not null and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+		
+		int EOholdS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='EO' and HoldReason is not null and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int GCBholdS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='GCB' and HoldReason is not null and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int FRULIPholdS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='FRULIP' and HoldReason is not null and  upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		int IAhldholdS=jdbcTemplate.queryForObject("select coalesce( SUM(Amount),0 )   from [payout].[dbo].[tbl_CoInitiatedMis] where Type='IA' and HoldReason is not null and upl_date  between '" + startdate + "' and '" + enddate + "'",Integer.class);
+
+		float decmuhld= (float)(MUholdS)/(1000000);
+		float deceohld=(float)(EOholdS)/(1000000);
+		float decgcbhld=(float)(GCBholdS)/(1000000);
+		float decfruliphld=(float)(FRULIPholdS)/(1000000);
+		float deciahld=(float)(IAhldholdS)/(1000000);
+		float tothold=(decmuhld+deceohld+decgcbhld+decfruliphld+deciahld);
+
+		String MUhldS = format.format(decmuhld);
+		String EOhldS = format.format(deceohld);
+		String GCBhldS = format.format(decgcbhld);
+		String FRULIPhldS = format.format(decfruliphld);
+		String IAhldS =format.format(deciahld);
+		String totValhold = format.format(tothold);
+
+
 	
 		XSSFSheet sheet1 = workbook.createSheet("Summery");
 		XSSFRow rowHeader01 = sheet1.createRow(3);
@@ -224,9 +405,12 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCell032 = rowHeader02.createCell(11);
 		XSSFCell headerCell033 = rowHeader02.createCell(12);
 		XSSFCell headerCell034 = rowHeader02.createCell(13);
+		XSSFCell headerCell100 = rowHeader02.createCell(14);
+
 	
 		XSSFRow rowHeader03 = sheet1.createRow(5);
-		XSSFCell headerCell035 = rowHeader03.createCell(1);
+		XSSFCell headerCell200 = rowHeader03.createCell(0);
+        XSSFCell headerCell035 = rowHeader03.createCell(1);
 		XSSFCell headerCellv1 = rowHeader03.createCell(2);
 		XSSFCell headerCellv6 = rowHeader03.createCell(3);
 		XSSFCell headerCellv11 = rowHeader03.createCell(4);
@@ -239,6 +423,7 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCellv46 = rowHeader03.createCell(11);
 		XSSFCell headerCellv51 = rowHeader03.createCell(12);
 		XSSFCell headerCellv56 = rowHeader03.createCell(13);
+		XSSFCell headerCell101 = rowHeader03.createCell(14);
 
 
 		
@@ -256,6 +441,7 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCellv47 = rowHeader04.createCell(11);
 		XSSFCell headerCellv52 = rowHeader04.createCell(12);
 		XSSFCell headerCellv57 = rowHeader04.createCell(13);
+		XSSFCell headerCell102 = rowHeader04.createCell(14);
 
 
 
@@ -274,6 +460,7 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCellv48 = rowHeader05.createCell(11);
 		XSSFCell headerCellv53 = rowHeader05.createCell(12);
 		XSSFCell headerCellv58 = rowHeader05.createCell(13);
+		XSSFCell headerCell103 = rowHeader05.createCell(14);
 
 		
 		
@@ -291,6 +478,8 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCellv49 = rowHeader06.createCell(11);
 		XSSFCell headerCellv54 = rowHeader06.createCell(12);
 		XSSFCell headerCellv59 = rowHeader06.createCell(13);
+		XSSFCell headerCell104 = rowHeader06.createCell(14);
+
 
 		
 		
@@ -308,6 +497,7 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCellv50 = rowHeader07.createCell(11);
 		XSSFCell headerCellv55 = rowHeader07.createCell(12);
 		XSSFCell headerCellv60 = rowHeader07.createCell(13);
+		XSSFCell headerCell105 = rowHeader07.createCell(14);
 
 		
 
@@ -329,16 +519,16 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCelltot11 = rowHeader08.createCell(12);
 		XSSFCell headerCelltot12 = rowHeader08.createCell(13);
 		XSSFCell headerCelltot13 = rowHeader08.createCell(14);
-	
+
 		
 		
 		XSSFRow rowHeader09 = sheet1.createRow(12);
 		XSSFCell headerCell041 = rowHeader09.createCell(0);
 		XSSFCell headerCell042 = rowHeader09.createCell(1);
 		XSSFCell headerCell043 = rowHeader09.createCell(2);
-		XSSFCell headerCell044 = rowHeader09.createCell(4);
-		XSSFCell headerCell045 = rowHeader09.createCell(6);
-		XSSFCell headerCell046 = rowHeader09.createCell(8);
+        XSSFCell headerCell044 = rowHeader09.createCell(4);
+       	XSSFCell headerCell045 = rowHeader09.createCell(6);
+        XSSFCell headerCell046 = rowHeader09.createCell(8);
 		
 		
 
@@ -353,7 +543,8 @@ public class CoIniMISExport implements ExportProcessor {
 		XSSFCell headerCell054= rowHeader010.createCell(9);
 		
 		XSSFRow rowHeader011 = sheet1.createRow(14);
-		XSSFCell headerCell055 = rowHeader011.createCell(1);
+		XSSFCell headerCell201 = rowHeader011.createCell(0);
+        XSSFCell headerCell055 = rowHeader011.createCell(1);
 		XSSFCell headerCellv61 = rowHeader011.createCell(2);
 		XSSFCell headerCellv66 = rowHeader011.createCell(3);
 		XSSFCell headerCellv71 = rowHeader011.createCell(4);
@@ -415,6 +606,15 @@ public class CoIniMISExport implements ExportProcessor {
 		
 		XSSFRow rowHeader016 = sheet1.createRow(19);
 		XSSFCell headerCell060 = rowHeader016.createCell(1);
+		XSSFCell headerCelltot20 = rowHeader016.createCell(2);
+		XSSFCell headerCelltot21 = rowHeader016.createCell(3);
+		XSSFCell headerCelltot22 = rowHeader016.createCell(4);
+		XSSFCell headerCelltot23 = rowHeader016.createCell(5);
+		XSSFCell headerCelltot24 = rowHeader016.createCell(6);
+		XSSFCell headerCelltot25 = rowHeader016.createCell(7);	
+		XSSFCell headerCelltot26 = rowHeader016.createCell(8);
+		XSSFCell headerCelltot27 = rowHeader016.createCell(9);
+
 
 		
 		XSSFFont font30 = workbook.createFont();
@@ -451,7 +651,7 @@ public class CoIniMISExport implements ExportProcessor {
 		style30.setBorderLeft(BorderStyle.THIN);
 		sheet1.addMergedRegion(CellRangeAddress.valueOf("A4:A5"));
 		sheet1.addMergedRegion(CellRangeAddress.valueOf("B4:B5"));
-		sheet1.addMergedRegion(CellRangeAddress.valueOf("O4:O5"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("O4:O5"));
         sheet1.addMergedRegion(CellRangeAddress.valueOf("C4:D4"));
         sheet1.addMergedRegion(CellRangeAddress.valueOf("E4:F4"));
 		sheet1.addMergedRegion(CellRangeAddress.valueOf("G4:H4"));
@@ -473,10 +673,14 @@ public class CoIniMISExport implements ExportProcessor {
 		style32.setBorderRight(BorderStyle.THIN);
 		style32.setBorderLeft(BorderStyle.THIN);		
 		
+		
 	
 		headerCell01.setCellValue("Due Date");
 		headerCell01.setCellStyle(style30);
 		
+
+		headerCell200.setCellValue(duedate);
+		headerCell200.setCellStyle(style32);
 
 		headerCell02.setCellValue("Payout Type");
 		headerCell02.setCellStyle(style30);
@@ -541,7 +745,10 @@ public class CoIniMISExport implements ExportProcessor {
 
 		headerCell034.setCellValue("Value wise");
 		headerCell034.setCellStyle(style30);
-
+		
+		headerCell100.setCellValue(" ");
+		headerCell100.setCellStyle(style30);
+		
 		headerCell035.setCellValue("Maturity");
 		headerCell035.setCellStyle(style32);
 		
@@ -551,7 +758,7 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCellv6.setCellValue(decSmu);   
 		headerCellv6.setCellStyle(style32);
 		
-		headerCellv11.setCellValue(MUpro);  //correct or not
+		headerCellv11.setCellValue(MUpro); 
 		headerCellv11.setCellStyle(style32);
 
 		
@@ -585,13 +792,14 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCellv51.setCellValue(PerTATMu);
 		headerCellv51.setCellStyle(style32);
 
-		
-		headerCellv56.setCellValue(PerTATValMu);
+	
+		headerCellv56.setCellValue(PerTATvalMu);
 		headerCellv56.setCellStyle(style32);
 		
 		
 	
-		
+		headerCell101.setCellValue(" ");
+		headerCell101.setCellStyle(style32);
 		
 		
 		headerCell036.setCellValue("Survival Benefit");
@@ -633,9 +841,12 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCellv52.setCellValue(PerTATEO);
 		headerCellv52.setCellStyle(style32);
 		
-		headerCellv57.setCellValue(PerTATValEO);
+		headerCellv57.setCellValue(PerTATvalEO);
 		headerCellv57.setCellStyle(style32);
-		
+	
+		headerCell102.setCellValue(" ");
+		headerCell102.setCellStyle(style32);
+	
 	
 		
 
@@ -678,8 +889,12 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCellv53.setCellValue(PerTATGCB);
 		headerCellv53.setCellStyle(style32);
 
-		headerCellv58.setCellValue(PerTATValGCB);
+		headerCellv58.setCellValue(PerTATvalGCB);
 		headerCellv58.setCellStyle(style32);
+		
+
+		headerCell103.setCellValue(" ");
+		headerCell103.setCellStyle(style32);
 		
 		
 		headerCell038.setCellValue("Foreclosure");
@@ -723,8 +938,11 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCellv54.setCellValue(PerTATFRULIP);
 		headerCellv54.setCellStyle(style32);
 		
-		headerCellv59.setCellValue(PerTATValFRULIP);
+		headerCellv59.setCellValue(PerTATvalFRULIP);
 		headerCellv59.setCellStyle(style32);
+		
+		headerCell104.setCellValue(" ");
+		headerCell104.setCellStyle(style32);
 		
 		headerCell039.setCellValue("Immediate Annuity");
 		headerCell039.setCellStyle(style32);
@@ -767,10 +985,11 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCellv55.setCellValue(PerTATIA);
 		headerCellv55.setCellStyle(style32);
 		
-		headerCellv60.setCellValue(PerTATValIA);
+		headerCellv60.setCellValue(PerTATvalIA);
 		headerCellv60.setCellStyle(style32);
 	
-		
+		headerCell105.setCellValue(" ");
+		headerCell105.setCellStyle(style32);
 		
 		
 		headerCell040.setCellValue("Total");
@@ -780,13 +999,21 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCelltot1.setCellValue(totaltype);
 		headerCelltot1.setCellStyle(style30);
 		
-	
+		headerCelltot2.setCellValue(totValType);
+		headerCelltot2.setCellStyle(style30);
+		
 		
 		headerCelltot3.setCellValue(totalpro);
 		headerCelltot3.setCellStyle(style30);
 		
+		headerCelltot4.setCellValue(totdecpro);
+		headerCelltot4.setCellStyle(style30);
+		
 		headerCelltot5.setCellValue(totalrev);
 		headerCelltot5.setCellStyle(style30);
+		
+		headerCelltot6.setCellValue(totvalrev);
+		headerCelltot6.setCellStyle(style30);
 		
 
 		headerCelltot7.setCellValue(totalelec);
@@ -796,8 +1023,29 @@ public class CoIniMISExport implements ExportProcessor {
 		headerCelltot8.setCellValue(totalchq);
 		headerCelltot8.setCellStyle(style30);
 		
+
+		headerCelltot9.setCellValue(totValmodelec);
+		headerCelltot9.setCellStyle(style30);
+
+		headerCelltot10.setCellValue(totValmodechq);
+		headerCelltot10.setCellStyle(style30);
+
+		headerCelltot11.setCellValue(totValTAT);
+		headerCelltot11.setCellStyle(style30);
+		
+
+		headerCelltot12.setCellValue(totValueTAT);
+		headerCelltot12.setCellStyle(style30);
+		
+		headerCelltot13.setCellValue("0");
+		headerCelltot13.setCellStyle(style30);
+		
 		headerCell041.setCellValue("Due Date");
 		headerCell041.setCellStyle(style30);
+		
+		headerCell201.setCellValue(duedate);
+		headerCell201.setCellStyle(style32);
+		
 		
 		headerCell042.setCellValue("Payout Type");
 		headerCell042.setCellStyle(style30);
@@ -852,6 +1100,26 @@ public class CoIniMISExport implements ExportProcessor {
 		
 		headerCellv66.setCellValue(sMUrev);	
 		headerCellv66.setCellStyle(style32);
+		
+		headerCellv71.setCellValue(muTday);	
+		headerCellv71.setCellStyle(style32);
+		
+		headerCellv76.setCellValue(sumTdayMUrev);	
+		headerCellv76.setCellStyle(style32);
+
+		headerCellv81.setCellValue(MUhld);	
+		headerCellv81.setCellStyle(style32);
+		
+		headerCellv86.setCellValue(MUhldS);	
+		headerCellv86.setCellStyle(style32);
+
+
+		headerCellv91.setCellValue(MUhld);	
+		headerCellv91.setCellStyle(style32);
+
+		
+		headerCellv96.setCellValue(MUhldS);	
+		headerCellv96.setCellStyle(style32);
 
 		
 		headerCell056.setCellValue("Survival Benefit");
@@ -863,6 +1131,26 @@ public class CoIniMISExport implements ExportProcessor {
 		
 		headerCellv67.setCellValue(sEOrev);	
 		headerCellv67.setCellStyle(style32);
+		
+		headerCellv72.setCellValue(EOTday);	
+		headerCellv72.setCellStyle(style32);
+		
+		headerCellv77.setCellValue(sumTdayEOrev);	
+		headerCellv77.setCellStyle(style32);
+
+		headerCellv82.setCellValue(EOhld);	
+		headerCellv82.setCellStyle(style32);
+		
+		headerCellv87.setCellValue(EOhldS);	
+		headerCellv87.setCellStyle(style32);
+		
+		headerCellv92.setCellValue(EOhld);	
+		headerCellv92.setCellStyle(style32);
+
+		
+		headerCellv97.setCellValue(EOhldS);	
+		headerCellv97.setCellStyle(style32);
+
 
 
 		headerCell057.setCellValue("Guaranteed Cash Benefit");
@@ -874,6 +1162,26 @@ public class CoIniMISExport implements ExportProcessor {
 		
 		headerCellv68.setCellValue(sGCBrev);	
 		headerCellv68.setCellStyle(style32);
+		
+		headerCellv73.setCellValue(GCBTday);	
+		headerCellv73.setCellStyle(style32);
+		
+		headerCellv78.setCellValue(sumTdayGCBrev);	
+		headerCellv78.setCellStyle(style32);
+
+		headerCellv83.setCellValue(GCBhld);	
+		headerCellv83.setCellStyle(style32);
+		
+		headerCellv88.setCellValue(GCBhldS);	
+		headerCellv88.setCellStyle(style32);
+		
+		headerCellv93.setCellValue(GCBhld);	
+		headerCellv93.setCellStyle(style32);
+
+		
+		headerCellv98.setCellValue(GCBhldS);	
+		headerCellv98.setCellStyle(style32);
+
 
 		headerCell058.setCellValue("Foreclosure");
 		headerCell058.setCellStyle(style32);
@@ -885,6 +1193,26 @@ public class CoIniMISExport implements ExportProcessor {
 		
 		headerCellv69.setCellValue(sFRULIPrev);	
 		headerCellv69.setCellStyle(style32);
+		
+		headerCellv74.setCellValue(FRULIPTday);	
+		headerCellv74.setCellStyle(style32);
+		
+		headerCellv79.setCellValue(sumTdayFRULIPrev);	
+		headerCellv79.setCellStyle(style32);
+
+		headerCellv84.setCellValue(FRULIPhld);	
+		headerCellv84.setCellStyle(style32);
+		
+		headerCellv89.setCellValue(FRULIPhldS);	
+		headerCellv89.setCellStyle(style32);
+		
+		
+        headerCellv94.setCellValue(FRULIPhld);	
+		headerCellv94.setCellStyle(style32);
+
+		
+		headerCellv99.setCellValue(FRULIPhldS);	
+		headerCellv99.setCellStyle(style32);
 
 
 		headerCell059.setCellValue("Immediate Annuity");
@@ -896,10 +1224,57 @@ public class CoIniMISExport implements ExportProcessor {
 		
 		headerCellv70.setCellValue(sIArev);	
 		headerCellv70.setCellStyle(style32);
+		
+		
+		headerCellv75.setCellValue(IATday);	
+		headerCellv75.setCellStyle(style32);
+		
+		headerCellv80.setCellValue(sumTdayIArev);	
+		headerCellv80.setCellStyle(style32);
+
+		headerCellv85.setCellValue(IAhld);	
+		headerCellv85.setCellStyle(style32);
+		
+		headerCellv90.setCellValue(IAhldS);	
+		headerCellv90.setCellStyle(style32);
+
+		headerCellv95.setCellValue(IAhld);	
+		headerCellv95.setCellStyle(style32);
+		
+		headerCellv100.setCellValue(IAhldS);	
+		headerCellv100.setCellStyle(style32);
 
 		
 		headerCell060.setCellValue("Total");
 		headerCell060.setCellStyle(style30);
+		
+		headerCelltot20.setCellValue(totalrev);
+		headerCelltot20.setCellStyle(style30);
+		
+		headerCelltot21.setCellValue(totvalrev);
+		headerCelltot21.setCellStyle(style30);
+		
+		headerCelltot22.setCellValue(totalTday);
+		headerCelltot22.setCellStyle(style30);
+		
+		headerCelltot23.setCellValue(totsumTdayrev);
+		headerCelltot23.setCellStyle(style30);
+		
+		headerCelltot24.setCellValue(totalhld);
+		headerCelltot24.setCellStyle(style30);
+		
+		headerCelltot25.setCellValue(totValhold);
+		headerCelltot25.setCellStyle(style30);
+		
+		headerCelltot26.setCellValue(totalhld);
+		headerCelltot26.setCellStyle(style30);
+		
+
+		headerCelltot27.setCellValue(totValhold);
+		headerCelltot27.setCellStyle(style30);
+		
+	
+		
 		
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);

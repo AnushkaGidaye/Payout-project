@@ -30,7 +30,7 @@ public class CoInitedServiceImpl implements CoInitedService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 	
-	//	jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoinitiedbaseFile]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoinitiedbaseFile]");
 		String sql = "insert into [payout].[dbo].[tbl_CoinitiedbaseFile] ([Contract],[DATE],[Type],[upl_date],[upl_name]) values (:contractNumber,:date,:type,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return coInitedRepo.insertCoInibase(sql, paramList);
@@ -51,7 +51,7 @@ public class CoInitedServiceImpl implements CoInitedService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 	
-	//	jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoinitiedbaseFile]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoiniCpdEle]");
 		String sql = "insert into [payout].[dbo].[tbl_CoiniCpdEle] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[AMOUNT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SAP_NAME],[CNTTYPE],[PYMTSURC],[BANKACCKEY],[IFSC],[BANKDESC],[BANKKEY],[REMARK],[upl_date],[upl_name]) values"
 				+ " (:payDate,:authDate,:clntNum,:reqnNo,:amount,:reqnType,:chdrNum,:ttmprcNo,:sapName,:cntType,:pymtSurc,:bankAccKey,:ifsc,:bankDesc,:bankKey,:remark,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
@@ -115,6 +115,8 @@ public class CoInitedServiceImpl implements CoInitedService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 		
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoIniContractBO]");
+
 		String sql = "insert into [payout].[dbo].[tbl_CoIniContractBO](contractno,assigneeid,assigneename,clientnumber,policystatus,suspenseamount,custfullname,custindicator,dateofdeath,upl_date,upl_name) values "
 				+ "(:contractno,:assigneId,:assigneName,:clientNumber,:policyStatus,:suspensAmt,:custFullName,:custIndicator,:dateOfDeath,(SELECT CAST( GETDATE() AS Date )),('"
 				 + username + "'))";
@@ -147,7 +149,8 @@ public class CoInitedServiceImpl implements CoInitedService {
 	public String insertReversal(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
-		String sql = "insert into [payout].[dbo].[tbl_CoiniReversalReprocess]([CLNTNUM],[REQNNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[PYMTSURC],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[CustomerName],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[SAMPLING],[Checker],[EPMDate],[EPMCallDIS],[AssigneeDetails],[PaymentType],[Reason],[ApprovalbyIPRU],[NewACNo],[NewIFSCCode],[NMCode],[Rs1Name],[Remark],[Rs1Status],[PaymentCreationDate],[FinalRemark],[DelayRemark],[ReprocessPRN],[upl_date],[upl_name]) values "
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoiniReversalReprocess]");
+        String sql = "insert into [payout].[dbo].[tbl_CoiniReversalReprocess]([CLNTNUM],[REQNNO],[PAYAMT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[PYMTSURC],[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[BRANCHDESC],[BANKACCDSC],[CustomerName],[Spool_Name],[AccountNo],[IFSC_Code],[RS1_Name],[oStatus],[RemarkOners],[SAMPLING],[Checker],[EPMDate],[EPMCallDIS],[AssigneeDetails],[PaymentType],[Reason],[ApprovalbyIPRU],[NewACNo],[NewIFSCCode],[NMCode],[Rs1Name],[Remark],[Rs1Status],[PaymentCreationDate],[FinalRemark],[DelayRemark],[ReprocessPRN],[upl_date],[upl_name]) values "
 				+ "(:clntnum,:reqnno,:payamt,:reqntype,:chdrnum,:ttmprcno,:pymtsurc,:netamt,:bankacckey,:ifsc,:bankkey,"
 				+ ":bankdesc,:branchdesc,:bankaccdsc,:CustomerName,:SpoolName,:AccountNo,:IFSCCode,:RS1Name,:oStatus,:RemarkOners,:sampling,"
 				+ ":checker,:EPMDate,:EPMCallDIS,:assigneeDetails,:paymentType,:reason,:approvalbyIPRU,:newACNo,:newIFSCCode,:nMCode,:oneRsName,:remark,:oneRsStatus,"

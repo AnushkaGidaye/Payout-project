@@ -27,7 +27,7 @@ public class CoInitiCPDELEController implements UploadProcessor {
 		try {
 
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(0);
+			XSSFSheet sheet = workbook.getSheetAt(1);
 //			List<String> excelColums = new ArrayList<String>();
 //			XSSFRow headerRow = sheet.getRow(0);
 //			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {

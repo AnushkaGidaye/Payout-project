@@ -1563,7 +1563,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	public List<ChequeReprocessingModel> ReOneUpload(String startdate, String enddate) {
 
 		final String query = "select policyno,[customer fullname],AccountNo,IFSCCode,clientNumber,concat('CHQ Prodata_',currentdate) from [payout].[dbo].[cheque_reprocessing_revalidation] "
-				+ "where DataEntryFlag='Y' and Discflag='N'  and convert(date,currentdate,105)  between '"
+				+ "where DataEntryFlag='Y' and Discflag='N'  and convert(date,RemarkDate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
@@ -1667,7 +1667,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "    END\r\n" + "WHERE DataEntryFlag = 'Y'; \r\n" + "");
 
 		final String query = "select policyno,Mode,'NULL',LTRIM(RTRIM(NMCode)),IFSCCode,AccountNo,'NULL',[customer fullname],'NULL','NULL','NULL',Instructions,callid,SAScode,SAStype,clientNumber,prn,currentdate,DiscrepancyTag,Remarks,'NULL','CHQ',userName,'NULL',\r\n"
-				+ " 'NULL','NULL','NULL','NULL',ChequeCopy,Passbook,BankStatement,BranchName from [payout].[dbo].[cheque_reprocessing_revalidation] where DataEntryFlag='Y'  and  convert(date,currentdate,105)  between '"
+				+ " 'NULL','NULL','NULL','NULL',ChequeCopy,Passbook,BankStatement,BranchName from [payout].[dbo].[cheque_reprocessing_revalidation] where DataEntryFlag='Y'  and  convert(date,RemarkDate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
@@ -1841,7 +1841,10 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set Status2='SCWF', Status='Irisk Decision Pending',current_status='Irisk Decision Pending' ,Ownershhip='IPRU' where ScwfFlag='Y' and (multiTransflag is  null or multiTransflag='N') and OneRupeeFlag='Y' and holdflag='N' and Amount>=5000 ");
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Remarks='Only send for unclaimed Reinstatment', Status2='Unclaim' where UnclaimFlag='Y' and (multiTransflag is  null or multiTransflag='N')  and Amount <=25000");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Only send for unclaimed Reinstatment', Status2='Unclaim' where UnclaimFlag='Y' and (multiTransflag is  null or multiTransflag='N')  and Amount <=25000");
+		jdbctemplate.update(
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Only send for unclaimed Reinstatment', Status2='Unclaim' where UnclaimFlag='Y' and (multiTransflag is  null or multiTransflag='N') and callsource in ('Claims','Cops NB')");
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Awaiting drisk decision',Ownershhip='IPRU' ,Status2='Unclaim' where UnclaimFlag='Y' and (multiTransflag is  null or multiTransflag='N')   and trn_No1!='' and Amount >=25000 and days<=4 and holdflag='N' and OneRupeeFlag='Y'");
 
