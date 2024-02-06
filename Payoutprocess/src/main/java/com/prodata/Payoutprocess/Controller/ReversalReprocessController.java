@@ -123,11 +123,7 @@ public class ReversalReprocessController {
 			model.addAttribute("validationMessage", "Reprocess upload File Sucessfully Uploaded ...!");
 
 		} 
-//		else if (response.equals("prnrequire sucess")) {
-//
-//			model.addAttribute("validationMessage", "PRN req File Sucessfully Uploaded ...!");
-//
-//		}
+
 		
 		else if (response.equals("column")) {
 

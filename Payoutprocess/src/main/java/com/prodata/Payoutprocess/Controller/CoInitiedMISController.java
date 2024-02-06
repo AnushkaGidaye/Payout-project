@@ -106,21 +106,7 @@ public class CoInitiedMISController {
 			fileProcessor = context.getBean(CoIniReversalUploadContro.class);
 
 		}
-//		else if ("SamplingStatus".equalsIgnoreCase(dropdownfiles.trim())) {
-//
-//			int i;
-//
-//			UserModel user = (UserModel) s.getAttribute("user");
-//			String userName = user.getEmpid();
-//			System.out.println("userName" + userName);
-//			i=coInitedServiceImpl.uplSamplingStatus();
-//			
-//			if (i == 1) {
-//				model.addAttribute("validationMessageass", "Sampling Status  File Uploaded Sucessfully ...");
-//			} else  {
-//				model.addAttribute("notvalidationMessageass", "Please Check File and Column");
-//			}
-//
+
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -171,6 +157,9 @@ public class CoInitiedMISController {
 
 			int i;
 			i = coInitedServiceImpl.uplSamplingStatus();
+			
+			jdbcTemplate.update(
+					"Truncate table [payout].[dbo].[tbl_coiniSamplingStatus]");
 
 			jdbcTemplate.update(
 					"update [payout].[dbo].[tbl_coiniSamplingStatus] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");

@@ -61,4 +61,6 @@ public interface BoUploadRepo {
 
 	public String insertPayoutAgingfile(String query, List<MapSqlParameterSource> params);
 
+	public String insertRiskDeclineChq(String query, List<MapSqlParameterSource> params);
+
 }

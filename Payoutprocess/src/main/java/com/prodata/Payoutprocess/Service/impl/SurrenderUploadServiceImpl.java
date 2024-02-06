@@ -1312,24 +1312,6 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.AssignToMeUpload=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved', Remark='Assignement Resolved'  from  tbl_surrender a, [assignebyme_Surrender] b where a.policyno = b.policyno and a.callid=b.callid and Current_Status in ('Discrepancy Pool', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC', 'Reversed', 'Policy on Hold', 'Payment Creation pending')");
 
-//		jdbctemplate.update(
-//				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
-//
-//		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
-//				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
-//				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
-//				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
 
 		return rowAff.toString();
 	}

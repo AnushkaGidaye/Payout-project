@@ -1,5 +1,7 @@
 package com.prodata.Payoutprocess.Service;
 
+import java.math.BigInteger;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -74,7 +76,7 @@ public interface BoUploadService {
 
 	public String insertsparcdetails(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertsparcdetails(String interactionID, String policyNo, String paymentMethod, String amount,
+	public void insertsparcdetails(String interactionID, BigInteger policyNo, String paymentMethod, String amount,
 			String bankAccountNo, String accountType, String bankName, String branchName, String micrCode, String ifsc,
 			String payoutHoldTillDate, String payoutReason, String surrenderValue, String prnNo, String mReprocessing,
 			String loanAccountNo, List<MapSqlParameterSource> paramList);
@@ -181,8 +183,12 @@ public interface BoUploadService {
 
 	public String insertReconTeamReply(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertReconTeamReply(String date, String callId, String paymentRequestNo, String chequeDate,
-			String chequeNo, String chequeDateF, String customerName, String clientID, String amt, String reconStatus,
+//	public void insertReconTeamReply(String date, String callId, String paymentRequestNo, String chequeDate,
+//			String chequeNo, String chequeDateF, String customerName, String clientID, String amt, String reconStatus,
+//			List<MapSqlParameterSource> paramList);
+	
+	public void insertReconTeamReply(Date date, String callId, BigInteger paymentRequestNo, Date chequeDate,
+			BigInteger chequeNo, Date chequeDateF, String customerName, BigInteger clientID, Double amt, String reconStatus,
 			List<MapSqlParameterSource> paramList);
 	// ========================================================================================================================
 
@@ -230,5 +236,10 @@ public interface BoUploadService {
 		public void insertAging(String aging, String agingTat, 
 				List<MapSqlParameterSource> paramList);
 
-	
+		//===============================================
+
+		public String insertRiskDeclineChq(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		public void insertRiskDeclineChq(String inwarddate,String recvddate,String callid,String policyno,String callsource,String remark,String reason,String hold,String holdcallid
+				,String callid1,String calldescno,String department,List<MapSqlParameterSource> paramList);
 }

@@ -3350,7 +3350,6 @@ public class ChequeReprocessingModel {
 		this.indicator = indicator;
 		this.holdReason = holdReason;
 		this.holdCallid = holdCallid;
-	    this.recDate = recDate;
 	}
 
 
@@ -3692,6 +3691,31 @@ public class ChequeReprocessingModel {
 		this.unclaimRemarkDate = unclaimRemarkDate;
 	
 
+	}
+
+
+
+
+
+
+
+	public ChequeReprocessingModel( String currentDate,String recvdDate, String callId, String policyNo, String callSource,
+			String holdReason, String holdCallid,  String callDescHold,String department,
+			String reservedPool, String otherReason, String discrepancyRemark, String currentStatus) {
+ 		this.currentDate = currentDate;
+		this.recvdDate = recvdDate;
+        this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+        this.holdReason = holdReason;
+		this.holdCallid = holdCallid;
+		this.callDescHold = callDescHold;
+		this.department = department;
+	    this.reservedPool = reservedPool;
+		this.otherReason = otherReason;
+		this.discrepancyRemark = discrepancyRemark;
+		this.currentStatus = currentStatus;
+		
 	}
 
 

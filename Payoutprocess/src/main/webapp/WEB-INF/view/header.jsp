@@ -83,26 +83,27 @@
 					<ul class="navbar-nav mx-auto mb-2 mb-lg-0">
 
 
-						<li class="nav-item dropdown dropdown-mega position-static">
-							<a class="nav-link1 dropdown-toggle" href="#"
-							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
-								<b>Branch</b>
-						</a>
-							<div class="dropdown-menu shadow" style="margin-left: 500px;width: -webkit-fill-available;">
-								<div class="border container-fluid">
-									<div class="row">
-										<div class="col-sm-4 col-md-4">
+<!-- 						<li class="nav-item dropdown dropdown-mega position-static"> -->
+<!-- 							<a class="nav-link1 dropdown-toggle" href="#" -->
+<!-- 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183; -->
+<!-- 								<b>Branch</b> -->
+<!-- 						</a> -->
+<!-- 							<div class="dropdown-menu shadow" -->
+<!-- 								style="margin-left: 500px; width: -webkit-fill-available;"> -->
+<!-- 								<div class="border container-fluid"> -->
+<!-- 									<div class="row"> -->
+<!-- 										<div class="col-sm-4 col-md-4"> -->
 
-											<a class="custom" href="../branch/ExportReport"
-												data-bs-auto-close="outside">Export</a>
+<!-- 											<a class="custom" href="../branch/ExportReport" -->
+<!-- 												data-bs-auto-close="outside">Export</a> -->
 
-										</div>
+<!-- 										</div> -->
 
 
-									</div>
-								</div>
-							</div>
-						</li>
+<!-- 									</div> -->
+<!-- 								</div> -->
+<!-- 							</div> -->
+<!-- 						</li> -->
 
 						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
@@ -806,7 +807,7 @@
 														<div class="mega-content px-md-4">
 															<div class="container-fluid">
 																<div class="border">
-																	<div class="row">
+																	<div class="row" style="margin-left: 500px;">
 																		<div class="col-lg-4 col-sm-4 py-4 px-xl-5 px-4">
 
 
@@ -866,13 +867,46 @@
 						</a>
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
-									<div class="border container-fluid" style="margin-left: 469px;width: fit-content;">
+									<div class="border container-fluid"
+										style="margin-left: 469px; width: fit-content;">
 										<div class="row">
 
 											<div class="col-sm-6 col-md-6">
 
 												<a class="custom" href="../Reversal/ReprocessPage"
 													data-bs-auto-close="outside">Reprocess Reversal</a>
+
+											</div>
+
+											<!-- 											<div class="col-sm-6 col-md-6"> -->
+
+											<!-- 												<a class="custom" href="../reOneAuthentication/RsOneStatus" -->
+											<!-- 													data-bs-auto-close="outside">&#8377 1 Status</a> -->
+
+											<!-- 											</div> -->
+
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</li>
+						
+						<li class="nav-item dropdown dropdown-mega position-static">
+							<a class="nav-link1 dropdown-toggle" href="#"
+							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
+								<b>MIS</b>
+						</a>
+							<div class="dropdown-menu shadow">
+								<div class="mega-content px-md-4">
+									<div class="border container-fluid"
+										style="margin-left: 469px; width: fit-content;">
+										<div class="row">
+
+											<div class="col-sm-6 col-md-6">
+
+												<a class="custom" href="../Finops/FinopsPage"
+													data-bs-auto-close="outside">Finops Payout MIS</a>
 
 											</div>
 
