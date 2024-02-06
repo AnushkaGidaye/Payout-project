@@ -196,7 +196,39 @@ $(document).ready(function() {
 						});
 
 					return false;
-				} else if ($("#vAccountNumber").val() == ""
+				} 
+				else if ($("#paymentMode").val() == "select"
+					&& $("#selectchoice").val() == "no") {
+
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter Payment mode!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+
+					return false;
+				}
+				else if ($("#nMCode").val() === ""
+					&& $("#selectchoice").val() === "no") {
+
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter NM Code mode!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+
+					return false;
+				}else if ($("#vAccountNumber").val() == ""
 					&& $("#selectchoice").val() == "no") {
 
 					$
@@ -229,6 +261,60 @@ $(document).ready(function() {
 
 					return false;
 				}
+				
+							else if ($("#mifscCode").val().length != 11
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please enter valid IFSC code it should be 11 digit!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+										
+													else if (!$("#mifscCode").val()
+												&& $("#mifscCode").val() != '00000000000'
+												&& $("#selectchoice").val() == "no") {
+											$.confirm({
+												title : 'Error!',
+												content : 'Invalid IFSC Code!',
+												buttons : {
+													OK : function() {
+														return true;
+													}
+												}
+											});
+
+											return false;
+										}
+										
+											var ifscCode = $("#mifscCode").val();
+
+										// Check if the fifth character is not
+										// '0'
+										if (ifscCode.charAt(4) !== '0'
+												&& $("#selectchoice").val() == "no") {
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'IFSC Fifth letter should be ZERO !!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+
 
 			});
 
@@ -464,6 +550,168 @@ $(document).ready(function() {
 
 
 
+if ($("#clientType").val() == ""
+					&& $("#selectchoice").val() == "no") {
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter clientType!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+					return false;
+				}
+
+				else if ($("#vPolicyNo").val() == ""
+					&& $("#selectchoice").val() == "no") {
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter vPolicyNo!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+					return false;
+				}
+
+				else if ($("#nrenroind").val() == ""
+					&& $("#selectchoice").val() == "no") {
+
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter nrenroind!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+
+					return false;
+				} else if ($("#directcredit").val() == "select"
+					&& $("#selectchoice").val() == "no") {
+
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter directcredit!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+
+					return false;
+				} 
+				else if ($("#paymentMode").val() == "select"
+					&& $("#selectchoice").val() == "no") {
+
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter Payment mode!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+
+					return false;
+				}else if ($("#vAccountNumber").val() == ""
+					&& $("#selectchoice").val() == "no") {
+
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter vAccountNumber!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+
+					return false;
+				}
+
+				else if ($("#mifscCode").val() == ""
+					&& $("#selectchoice").val() == "no") {
+
+					$
+						.confirm({
+							title: 'Error!',
+							content: 'Please Enter mifscCode!!!',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+
+					return false;
+				}
+				
+							else if ($("#mifscCode").val().length != 11
+												&& $("#selectchoice").val() == "no") {
+
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'Please enter valid IFSC code it should be 11 digit!!!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
+										
+													else if (!$("#mifscCode").val()
+												&& $("#mifscCode").val() != '00000000000'
+												&& $("#selectchoice").val() == "no") {
+											$.confirm({
+												title : 'Error!',
+												content : 'Invalid IFSC Code!',
+												buttons : {
+													OK : function() {
+														return true;
+													}
+												}
+											});
+
+											return false;
+										}
+										
+											var ifscCode = $("#mifscCode").val();
+
+										// Check if the fifth character is not
+										// '0'
+										if (ifscCode.charAt(4) !== '0'
+												&& $("#selectchoice").val() == "no") {
+											$
+													.confirm({
+														title : 'Error!',
+														content : 'IFSC Fifth letter should be ZERO !!',
+														buttons : {
+															OK : function() {
+																return true;
+															}
+														}
+													});
+
+											return false;
+										}
 
 
 
@@ -814,6 +1062,12 @@ $(document).ready(function() {
 					return true;
 				}
 
+
+
+
+
+
+
 				if ($('#paymentMode').val() == "NEFT"
 					|| $('#paymentMode').val() == "G"
 					|| $('#paymentMode').val() == "RTGS") {
@@ -825,21 +1079,7 @@ $(document).ready(function() {
 						return false;
 					}
 
-					//											if ($("#mifscCode").val().length != 11
-					//													&& $("#remarks").val() == 'Process'
-					//													&& !$("input[id='reverse']")
-					//															.is(":checked")) {
-					//												alert("IFSC Code Should be 11 digit!!!");
-					//												document
-					//														.getElementById("mifscCode").value = "";
-					//												document
-					//														.getElementById("mmicrCode").value = "";
-					//												document
-					//														.getElementById("bankName").value = "";
-					//												document
-					//														.getElementById("mnmCode").value = "";
-					//												return false;
-					//											}
+					
 					return true;
 				}
 
@@ -889,7 +1129,7 @@ $(document).ready(function() {
 				
 								var branch = $("#branchname").val();
 
-										if (branch != 'ICICI main' && $("#selectchoice".val() == "no")) {
+										if (branch != 'ICICI main' && $("#selectchoice").val() == "no") {
 
 											var mifscco = $("#mifscCode")
 													.val().length !== 11;

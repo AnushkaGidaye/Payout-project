@@ -1,0 +1,84 @@
+package com.prodata.Payoutprocess.Controller;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.servlet.http.HttpSession;
+
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.prodata.Payoutprocess.Service.FinopsMisService;
+import com.prodata.Payoutprocess.Service.UploadProcessor;
+
+@Service
+public class LPPSFileFinopsMis  implements UploadProcessor{
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
+	
+	@Autowired
+	FinopsMisService finopsMisService;
+	
+	
+	@Override
+	public String processFile(MultipartFile file, HttpSession s) {
+		try {
+			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
+			XSSFSheet sheet = workbook.getSheetAt(0);
+			List<String> excelColums = new ArrayList<String>();
+			XSSFRow headerRow = sheet.getRow(0);
+			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
+				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
+			}
+
+//			if (!validateHeader(excelColums)) {
+//				return "failed";
+//			}
+
+			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
+			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
+				XSSFRow row = sheet.getRow(rowIndx);
+				String rldgcoy = row.getCell(0).getStringCellValue().equals("null") ? ""
+						: row.getCell(0).getStringCellValue();
+				String sacscode = row.getCell(1).getStringCellValue().equals("null") ? ""
+						: row.getCell(1).getStringCellValue();
+				String rldgpfx = row.getCell(2).getStringCellValue().equals("null") ? ""
+						: row.getCell(2).getStringCellValue();
+				String rldgacct = row.getCell(3).getStringCellValue().equals("null") ? ""
+						: row.getCell(3).getStringCellValue();
+				String origcurr = row.getCell(4).getStringCellValue().equals("null") ? ""
+						: row.getCell(4).getStringCellValue();
+				String sacstyp = row.getCell(5).getStringCellValue().equals("null") ? ""
+						: row.getCell(5).getStringCellValue();
+				Double sacscurbal = row.getCell(6).getNumericCellValue();
+				String userprofile = row.getCell(7).getStringCellValue().equals("null") ? ""
+						: row.getCell(7).getStringCellValue();
+				String jobname = row.getCell(8).getStringCellValue().equals("null") ? ""
+						: row.getCell(8).getStringCellValue();
+				String datime = row.getCell(9).getStringCellValue();
+				String statcode = row.getCell(10).getStringCellValue().equals("null") ? ""
+						: row.getCell(10).getStringCellValue();
+
+				finopsMisService.lppsfileuplaodSU(rldgcoy, sacscode, rldgpfx, rldgacct, origcurr, sacstyp,
+						sacscurbal, userprofile, jobname, datime, statcode, paramList);
+			}
+			finopsMisService.lppsfileuplaodSU(paramList, s);
+
+
+
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return "column";
+		}
+		return "lpps sucess";
+	}
+
+}

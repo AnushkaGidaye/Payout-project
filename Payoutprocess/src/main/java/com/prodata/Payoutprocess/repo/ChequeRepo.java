@@ -196,6 +196,9 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> bulkAssignmentClosure(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> ReOneUpload(String startdate, String enddate);
+	
+	List<ChequeReprocessingModel> riskDeclinedExport();
+
 
 	List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate);
 

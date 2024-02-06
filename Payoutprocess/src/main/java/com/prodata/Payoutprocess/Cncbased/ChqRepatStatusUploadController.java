@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Cncbased;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,6 +48,10 @@ BoUploadService Bouploadservice;
 //					break;
 
 				String policyNo = row.getCell(0) == null ? ""  : row.getCell(0).getStringCellValue();
+//				String policyNoStr = row.getCell(0).getRawValue();
+//				BigInteger policyNo = "".equals(policyNoStr) || policyNoStr == null
+//						|| "#NA".equalsIgnoreCase(policyNoStr)||"#N/A".equalsIgnoreCase(policyNoStr) ? null : new BigInteger(policyNoStr);
+
 				String remark = row.getCell(1) == null ? ""  : row.getCell(1).getStringCellValue();
 				String reason = row.getCell(2) == null ? ""  : row.getCell(2).getStringCellValue();
 

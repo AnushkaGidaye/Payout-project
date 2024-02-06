@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Cncbased;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +36,7 @@ public class ChequePayoutContractBoUpload implements UploadProcessor {
 			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
-			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
+			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows()-1; rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
 //				if (row.getCell(0) == null)
@@ -49,7 +50,11 @@ public class ChequePayoutContractBoUpload implements UploadProcessor {
 				Double suspensAmt = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
 				String custFullName = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 				String custIndicator = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
-				String dateOfDeath = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
+				String dod = row.getCell(8).getRawValue();
+				BigInteger dateOfDeath = "".equals(dod) ||dod==null? null : new BigInteger(dod);
+
+					
+				
 
 				chequeUploadService.insert_payoutContractLevel(contractno, assigneId, assigneName, clientNumber,
 						policyStatus, suspensAmt, custFullName, custIndicator, dateOfDeath, paramList);

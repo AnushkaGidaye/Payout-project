@@ -29,9 +29,7 @@ public class MWPAQueryUpload implements UploadProcessor {
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
 
 			// Access Report 1 sheet
-			XSSFSheet report1Sheet = workbook.getSheet("Report 1"); // Replace "Report 1" with the actual name of your
-																	// sheet
-
+			XSSFSheet report1Sheet = workbook.getSheet("Report 1"); 
 			if (report1Sheet != null) {
 				List<String> excelColumns1 = new ArrayList<String>();
 				XSSFRow headerRow1 = report1Sheet.getRow(0);
@@ -53,8 +51,7 @@ public class MWPAQueryUpload implements UploadProcessor {
 			}
 
 			// Access Report 2 sheet
-			XSSFSheet report2Sheet = workbook.getSheet("Report 2"); // Replace "Report 2" with the actual name of your
-																	// sheet
+			XSSFSheet report2Sheet = workbook.getSheet("Report 2"); 
 
 			if (report2Sheet != null) {
 				List<String> excelColumns2 = new ArrayList<String>();
@@ -88,7 +85,6 @@ public class MWPAQueryUpload implements UploadProcessor {
 				Bouplservice.insertmwpaquery(paramList2, s);
 			}
 
-			// Access Report 3 sheet
 			XSSFSheet report3Sheet = workbook.getSheet("Report 5"); 
 			if (report3Sheet != null) {
 				List<String> excelColumns3 = new ArrayList<String>();
@@ -116,10 +112,8 @@ public class MWPAQueryUpload implements UploadProcessor {
 				Bouplservice.insertmwpaReport5query(paramList3, s);
 			}
 
-			// Access Report 4 sheet
 
-			XSSFSheet report4Sheet = workbook.getSheet("Report 6"); // Replace "Report 4" with the actual name of your
-																	// sheet
+			XSSFSheet report4Sheet = workbook.getSheet("Report 6"); 
 
 			if (report4Sheet != null) {
 				List<String> excelColumns4 = new ArrayList<String>();
@@ -137,11 +131,9 @@ public class MWPAQueryUpload implements UploadProcessor {
 					String clientNumber = row.getCell(0) == null ? "":row.getCell(0).getStringCellValue(); 
 					String custFullName = row.getCell(1) == null ? "":row.getCell(1).getStringCellValue();
 
-					// Call the insert method for Report 4 sheet
 					Bouplservice.insertmwpaReport6query(clientNumber, custFullName,paramList4);
 				}
 
-				// Call the insert method for Report 4 sheet
 				Bouplservice.insertmwpaReport6query(paramList4, s);
 			}
 

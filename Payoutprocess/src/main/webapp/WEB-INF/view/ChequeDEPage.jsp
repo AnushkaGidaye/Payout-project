@@ -434,7 +434,7 @@
 													
 														<td>M-IFSC code :</td>
 														<td><input type="text" name="ifscCode" value="" size="35"
-															id="mifscCode"  onkeypress="fn1()" onDrag="return false"
+															id="mifscCode" oninput="this.value=this.value.toUpperCase()" onkeypress="fn1()" onDrag="return false"
 															onDrop="return false" autocomplete="off">
 <!-- 															<input type="hidden" id="mifsc"  value="" > -->
 														   </td>
