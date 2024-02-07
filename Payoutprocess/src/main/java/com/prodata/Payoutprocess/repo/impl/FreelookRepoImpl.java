@@ -1004,6 +1004,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 			
 			jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where prodcode like '%G%'");
 	
+			jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where LEN(policyno)  = 15 ");
+
 		//	jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where prodcode  = '' ");
 	
 		//	jdbctemplate.update("");
@@ -1493,7 +1495,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	
 	@Override
 	public List<FreelookModel> MISExport(String startdate, String enddate) {
-		final String query = "select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' from tbl_freelook where Mapp_Flag not in ('IBankCases')";
+		final String query = "select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' from tbl_freelook where Mapp_Flag not in ('IBankCases')  and  upl_date  between '" + startdate +  "' and '" + enddate +  "' ";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {

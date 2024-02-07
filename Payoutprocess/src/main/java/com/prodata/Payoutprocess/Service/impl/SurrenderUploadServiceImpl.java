@@ -1453,7 +1453,13 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"UPDATE SPAARCAssignmentDetailsSU SET Comment2 = SUBSTRING(Comments, CHARINDEX('req raised on', Comments) + LEN('req raised on'), 11) WHERE Comments LIKE '%req raised on%'");
 
 		jdbctemplate.update(
+				"UPDATE SPAARCAssignmentDetailsSU SET Comment2 = SUBSTRING(Comments, CHARINDEX('Email out done on', Comments) + LEN('Email out done on'), 11) WHERE Comments LIKE '%Email out done on%'");
+
+		jdbctemplate.update(
 				"UPDATE SPAARCAssignmentDetailsSU SET flag = 'Y' FROM ( SELECT CallID, MAX(Dateassign) AS LatestDate  FROM SPAARCAssignmentDetailsSU GROUP BY CallID) AS LatestDates WHERE SPAARCAssignmentDetailsSU.CallID = LatestDates.CallID   AND SPAARCAssignmentDetailsSU.Dateassign = LatestDates.LatestDate and Comments like '%req raised on%'");
+
+		jdbctemplate.update(
+				"UPDATE SPAARCAssignmentDetailsSU SET flag = 'Y' FROM ( SELECT CallID, MAX(Dateassign) AS LatestDate FROM SPAARCAssignmentDetailsSU GROUP BY CallID) AS LatestDates WHERE SPAARCAssignmentDetailsSU.CallID = LatestDates.CallID   AND SPAARCAssignmentDetailsSU.Dateassign = LatestDates.LatestDate and Comments like '%Email out done on%'");
 
 		jdbctemplate.update(
 				"update a set a.emailOutDate=b.Comment2, a.Current_Status='Re-assigned by CSU without resolution', \r\n"

@@ -1182,7 +1182,10 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered')");
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = Vendor WHERE Current_Status in ('Assigned to CSU', 'Discrepancy Pool', 'Payment Disbursed', 'Belong to CAMS', 'Payment Creation pending','Payment Process done-Disbursal Pending','Assigned to Branch', 'Policy on Hold', 'Assigned to SPC', 'Assignement Resolved')");
+				"UPDATE tbl_surrender SET owner = Vendor WHERE Current_Status in ('Discrepancy Pool', 'Payment Disbursed', 'Belong to CAMS', 'Payment Creation pending','Payment Process done-Disbursal Pending',  'Assignement Resolved')");
+
+		jdbctemplate.update(
+				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold')");
 
 		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'PRO DATA' WHERE Current_Status = 'Reversed'");
 

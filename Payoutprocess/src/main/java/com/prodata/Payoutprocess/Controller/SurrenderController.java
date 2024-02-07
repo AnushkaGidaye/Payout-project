@@ -163,8 +163,8 @@ public class SurrenderController {
 	public String fetchData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+//		System.out.println("policy " + policyNo);
+//		System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -173,7 +173,7 @@ public class SurrenderController {
 		List<String> displaydata = surrenderService.fetchdiscripancytag();
 		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+//		System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -187,8 +187,8 @@ public class SurrenderController {
 	public String fetchDiscData(@RequestParam("policyno") String policyno, @RequestParam("callid") String callID,
 			Model m, HttpSession s) {
 
-		System.out.println("policy " + policyno);
-		System.out.println("callId" + callID);
+//		System.out.println("policy " + policyno);
+//		System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -198,7 +198,7 @@ public class SurrenderController {
 
 		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+//		System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -212,8 +212,8 @@ public class SurrenderController {
 	public String fetchResolvedData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID,
 			Model m, HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+//		System.out.println("policy " + policyNo);
+//		System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -222,7 +222,7 @@ public class SurrenderController {
 		List<String> displaydata = surrenderService.fetchdiscripancytag();
 		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+//		System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -237,8 +237,8 @@ public class SurrenderController {
 	public String fetchReservedPoolData(@RequestParam("policyno") String policyNo,
 			@RequestParam("callid") String callID, Model m, HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+//		System.out.println("policy " + policyNo);
+//		System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -247,7 +247,7 @@ public class SurrenderController {
 		List<String> displaydata = surrenderService.fetchdiscripancytag();
 		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+//		System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -627,8 +627,8 @@ public class SurrenderController {
 	public String fetchTOTRevese(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID,
 			Model m, HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+//		System.out.println("policy " + policyNo);
+//		System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -637,7 +637,7 @@ public class SurrenderController {
 		List<String> displaydata = surrenderService.fetchdiscripancytag();
 		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+//		System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
