@@ -150,10 +150,12 @@ public class ChequeUploadController {
 		}else if ("Cheque Reprocessing Aging".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChequeAgingController.class);
-		}else if ("Risk Decline Input".equalsIgnoreCase(dropdownfiles.trim())) {
+		}else if ("Risk Declined Input".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(RiskDeclineInputController.class);
 		}
+		
+		
 
 		else {
 

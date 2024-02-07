@@ -67,8 +67,9 @@ public class RiskDeclineInputController implements UploadProcessor {
 			}
 
 			Bouploadservice.insertRiskDeclineChq(paramList, s);
-			
 	
+			
+			jdbctemplate.update("update a set a.status=b.remark, a.DiscrepancyTag=b.reason from [payout].[dbo].[cheque_reprocessing_revalidation] a, [payout].[dbo].[tbl_RiskDeclineCheque] b where a.callid=b.callid");
 			
 
 		} catch (Exception e) {

@@ -75,7 +75,7 @@ public class ReconReplyChequeController implements UploadProcessor {
 				Double amt = "".equals(amtstr) || amtstr == null
 						|| "#NA".equalsIgnoreCase(amtstr) ||"#N/A".equalsIgnoreCase(amtstr) ? null :  new Double(amtstr);
 //				Double amt = row.getCell(8).getNumericCellValue();
-//				double amt = Double.parseDouble(row.getCell(8).getStringCellValue());
+//				double amt = DoparseDoubleuble.(row.getCell(8).getStringCellValue());
 		
 				String reconStatus = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
 

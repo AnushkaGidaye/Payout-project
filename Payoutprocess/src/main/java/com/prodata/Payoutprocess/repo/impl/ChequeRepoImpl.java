@@ -1994,10 +1994,10 @@ public class ChequeRepoImpl implements ChequeRepo {
 						+ " Indicator, holdReason, HoldCallId, calldesc, department, current_status,prn FROM [payout].[dbo].[cheque_reprocessing_revalidation] WHERE status = 'Call closed'\r\n"
 						+ "  AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[ChequeReprocessingCallClose] WHERE  [payout].[dbo].[ChequeReprocessingCallClose].[CallID] = [payout].[dbo].[cheque_reprocessing_revalidation].[CallID])");
 
-		jdbctemplate.update(
-				"delete FROM [payout].[dbo].[cheque_reprocessing_revalidation]  WHERE currentdate != CONVERT(varchar, GETDATE(), 105) and  status='Call Closed'");
+//		jdbctemplate.update(
+//				"delete FROM [payout].[dbo].[cheque_reprocessing_revalidation]  WHERE currentdate != CONVERT(varchar, GETDATE(), 105) and  status='Call Closed'");
 
-		jdbctemplate.update("");
+		jdbctemplate.update("Delete FROM [payout].[dbo].[cheque_reprocessing_revalidation]  WHERE currentdate != CONVERT(varchar, GETDATE(), 105) and  status='Call Closed' and [payout].[dbo].[cheque_reprocessing_revalidation].callid not in (select callid from cncfile)");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		return false;
