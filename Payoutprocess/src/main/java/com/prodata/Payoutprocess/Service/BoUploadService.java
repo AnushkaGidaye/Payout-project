@@ -76,7 +76,7 @@ public interface BoUploadService {
 
 	public String insertsparcdetails(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertsparcdetails(String interactionID, BigInteger policyNo, String paymentMethod, String amount,
+	public void insertsparcdetails(String interactionID, String policyNo, String paymentMethod, String amount,
 			String bankAccountNo, String accountType, String bankName, String branchName, String micrCode, String ifsc,
 			String payoutHoldTillDate, String payoutReason, String surrenderValue, String prnNo, String mReprocessing,
 			String loanAccountNo, List<MapSqlParameterSource> paramList);

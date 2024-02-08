@@ -46,15 +46,15 @@ public class PrnRequireUpload implements UploadProcessor {
 				XSSFRow row = sheet.getRow(rowIndx);
 				if (row.getCell(0) == null)
 					break;
-				String contractnumber = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
-				String sacscode = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
-				String sacstype = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
-				Double origamount = row.getCell(3).getNumericCellValue();   
-				String paymentdate = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
-				String prn = row.getCell(5).getStringCellValue().equals("null") ? "" : row.getCell(5).getStringCellValue();
-                String paytype = row.getCell(6).getStringCellValue().equals("null") ? "" : row.getCell(6).getStringCellValue();
-                String paymentreason = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
-				String procind = row.getCell(8).getStringCellValue().equals("null") ? "" : row.getCell(8).getStringCellValue();
+				String contractnumber = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
+				String sacscode = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
+				String sacstype = row.getCell(5).getStringCellValue().equals("null") ? "" : row.getCell(5).getStringCellValue();
+				Double origamount = row.getCell(6).getNumericCellValue();   
+				String paymentdate = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(6).getStringCellValue();
+				String prn = row.getCell(8).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
+                String paytype = row.getCell(9).getStringCellValue().equals("null") ? "" : row.getCell(8).getStringCellValue();
+                String paymentreason = row.getCell(10).getStringCellValue().equals("null") ? "" : row.getCell(9).getStringCellValue();
+				String procind = row.getCell(11).getStringCellValue().equals("null") ? "" : row.getCell(10).getStringCellValue();
 				
 				Bouplservice.insertprnreqiure(contractnumber, sacscode, sacstype, paytype, prn, paymentdate, origamount,
 						procind, paymentreason, paramList);
