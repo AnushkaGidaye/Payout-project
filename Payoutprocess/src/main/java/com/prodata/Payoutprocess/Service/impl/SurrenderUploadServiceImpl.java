@@ -794,6 +794,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public String insertpayoutcontractCL(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
+		
+		System.out.println("Call closed" + username);
 
 		jdbctemplate.update("Truncate table [assignment_CallClosed_Surrender]");
 

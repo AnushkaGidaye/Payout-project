@@ -1123,4 +1123,39 @@ public class SurrenderModel {
 		this.closureType = closureType;
 		this.defectReason = defectReason;
 	}
+
+	public SurrenderModel(String recvddatedateformat, String subtype, String callcategory, String callid,
+			String policyno, String callsource, String location1, String days, String ageing, String remark) {
+		this.recvddatedateformat = recvddatedateformat;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.callid = callid;
+		this.policyno = policyno;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.days = days;
+		this.ageing = ageing;
+		this.remark = remark;
+
+	}
+
+	public SurrenderModel(String recvddatedateformat, String subtype, String callcategory, String callid,
+			String policyno, String callsource, String location1, String days, String ageing, String vendor,
+			String remark, String holdsubtype, String holdcallid) {
+		this.recvddatedateformat = recvddatedateformat;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.callid = callid;
+		this.policyno = policyno;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.days = days;
+		this.ageing = ageing;
+		this.vendor = vendor;
+		this.remark = remark;
+		this.holdsubtype = holdsubtype;
+		this.holdcallid = holdcallid;
+
+	}
+
 }
