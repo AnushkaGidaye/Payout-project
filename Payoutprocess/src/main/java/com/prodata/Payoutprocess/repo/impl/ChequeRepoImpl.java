@@ -1587,6 +1587,9 @@ public class ChequeRepoImpl implements ChequeRepo {
 	
 	@Override
 	public List<ChequeReprocessingModel> riskDeclinedExport() {
+		
+		jdbctemplate.update(    // hi query chalt nahi 
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set recvddatedateformat = FORMAT(cast(recvddatedateformat as date),'dd-MMM-yy')");
 
 		final String query = "select currentdate,recvddatedateformat,callid,policyno,callsource,holdReason,HoldCallId,HoldCallDesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]  where holdReason='Risk decline hold'";
 
