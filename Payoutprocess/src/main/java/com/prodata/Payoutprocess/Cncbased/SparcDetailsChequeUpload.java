@@ -44,11 +44,15 @@ public class SparcDetailsChequeUpload  implements UploadProcessor{
 //				if (row.getCell(0) == null)
 //					break;
 				String interactionID = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
-				String policyNostr = row.getCell(1).getRawValue();
-				BigInteger policyNo = "".equals(policyNostr) || policyNostr == null
-						|| "#NA".equalsIgnoreCase(policyNostr) ||"#N/A".equalsIgnoreCase(policyNostr) ? null : new BigInteger(policyNostr);
+//				row.getCell(1).getStringCellValue();
+//				String policyNostr = row.getCell(1).getRawValue();
+//				BigInteger policyNo = "".equals(policyNostr) || policyNostr == null
+//						|| "#NA".equalsIgnoreCase(policyNostr) ||"#N/A".equalsIgnoreCase(policyNostr) ? null : new BigInteger(policyNostr);
 
-//				String policyNo = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
+				String policyNo;
+				if(row.getCell(1).getRawValue().equalsIgnoreCase("#N/A")) policyNo = "#N/A";
+				else
+				policyNo = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
 				String paymentMethod = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
 				String amount =  row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
 				String bankAccountNo =  row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();

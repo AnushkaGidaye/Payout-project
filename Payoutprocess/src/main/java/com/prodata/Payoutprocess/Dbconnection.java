@@ -13,7 +13,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 public class Dbconnection {
 
 	//Value("${server.name}")
-//	public String serverName;
+    //public String serverName;
 
 	@Bean
 	public DataSource getDataSource() {
@@ -23,14 +23,14 @@ public class Dbconnection {
 
 	
 
-  ds.setUrl("jdbc:sqlserver://192.168.6.211\\MSSQLSERVER;databaseName=payout;portNumber=1433");
-//		 ds.setUrl("jdbc:sqlserver://DESKTOP-8R9JLUI\\MSSQLSERVER;databaseName=payout;portNumber=1433");
-//	 	ds.setUrl("jdbc:sqlserver://DESKTOP-RPE4058\\MSSQLSERVER;databaseName=payout;portNumber=1433");
+//  ds.setUrl("jdbc:sqlserver://\\MSSQLSERVER;databaseName=payout;portNumber=1433");
+		 ds.setUrl("jdbc:sqlserver://DESKTOP-8R9JLUI\\MSSQLSERVER;databaseName=payout;portNumber=1433");
+//	 	ds.setUrl("jdbc:sqlserver://192.168.6.211\\MSSQLSERVER;databaseName=payout;portNumber=1433");
 	//	ds.setUrl("jdbc:sqlserver://DESKTOP-R8MDUCP\\SQLEXPRESS;databaseName=payout");
 
 		ds.setUsername("sa");
-	 ds.setPassword("pd@1234A");
-//		 ds.setPassword("root");
+//	 ds.setPassword("pd@1234A");
+		 ds.setPassword("root");
 
 
 		return ds;

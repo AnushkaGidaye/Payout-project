@@ -311,14 +311,14 @@ public class BoUploadServiceImpl implements BoUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_SparcCheque]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_SparcCheque]");
 		String sql = "insert into [payout].[dbo].[tbl_SparcCheque]([InteractionID],[POLICYNO],[PaymentMethod],[Amount],[BankAccountNo],[AccountType],[BankName],[BranchName],[MICRCode],[IFSC],[PayoutHoldTillDate],[PayoutReason],[SurrenderValue],[PRNNo],[MReprocessing],[LoanAccountNo],[upl_date],[upl_name]) values (:interactionID,:policyNo,:paymentMethod,:amount,:bankAccountNo,:accountType,:bankName,:branchName,:micrCode,:ifsc,:payoutHoldTillDate,:payoutReason,:surrenderValue,:prnNo,:mReprocessing,:loanAccountNo,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		return Bouplrepo.insertsparcdetails(sql, paramList);
 	}
 
 	@Override
-	public void insertsparcdetails(String interactionID, BigInteger policyNo, String paymentMethod, String amount,
+	public void insertsparcdetails(String interactionID, String policyNo, String paymentMethod, String amount,
 			String bankAccountNo, String accountType, String bankName, String branchName, String micrCode, String ifsc,
 			String payoutHoldTillDate, String payoutReason, String surrenderValue, String prnNo, String mReprocessing,
 			String loanAccountNo, List<MapSqlParameterSource> paramList) {
