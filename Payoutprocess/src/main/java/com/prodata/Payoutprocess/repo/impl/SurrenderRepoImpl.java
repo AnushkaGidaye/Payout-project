@@ -457,6 +457,9 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				+ "    AND [owner] = 'Finops - Payouts' \r\n" + "    AND NOT EXISTS (\r\n" + "        SELECT 1 \r\n"
 				+ "    FROM [payout].[dbo].[tbl_surrender] s WHERE s.[callid] = c.[callid])");
 
+		jdbctemplate.update(
+				"update a set a.prodcode=b.prodcode from tbl_surrender a, cncfile b where a.callid=b.callid and a.policyno=b.policyno and a.prodcode is null");
+
 		jdbctemplate.update("delete from tbl_surrender where prodcode like '%G%'");
 
 		jdbctemplate.update(
@@ -1179,17 +1182,22 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update tbl_surrender set SPAARCREMARKS = assignmetRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered')");
+				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution')");
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = Vendor WHERE Current_Status in ('Discrepancy Pool', 'Payment Disbursed', 'Belong to CAMS', 'Payment Creation pending','Payment Process done-Disbursal Pending',  'Assignement Resolved')");
-
-		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold')");
-
-		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'PRO DATA' WHERE Current_Status = 'Reversed'");
+				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending')");
 
 		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
+
+		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Discrepancy Pool')");
+
+		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'CAMS' WHERE Current_Status in ('Belong to CAMS')");
+
+//		jdbctemplate.update(
+//				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold')");
+
+//		jdbctemplate.update(
+//				"UPDATE tbl_surrender SET owner = Vendor WHERE Current_Status in ('Discrepancy Pool', 'Payment Disbursed', 'Belong to CAMS', 'Payment Creation pending','Payment Process done-Disbursal Pending',  'Assignement Resolved', 'Fresh Allocate')");
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, holdcallid, channel,clientChanges, nameCofirmation from tbl_surrender";
 
