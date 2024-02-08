@@ -161,6 +161,10 @@ public interface SurrenderRepo {
 
 	List<String> exportOneRs(HttpSession s);
 
+	List<SurrenderModel> SurrenderTransactionExport();
+
+	List<SurrenderModel> SurrenderPolicyHoldExport();
+
 
 	
 

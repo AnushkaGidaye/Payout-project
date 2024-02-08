@@ -1395,6 +1395,52 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public List<SurrenderModel> SurrenderTransactionExport() {
+
+		final String query = "select recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, days, ageing, Current_Status from tbl_surrender where Current_Status='Transaction not triggered'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
+			@Override
+			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<SurrenderModel> studentList = new ArrayList<SurrenderModel>();
+				while (rs.next()) {
+					SurrenderModel student = new SurrenderModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+	@Override
+	public List<SurrenderModel> SurrenderPolicyHoldExport() {
+
+		final String query = "select recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, days, ageing, Vendor, Current_Status, holdsubtype, holdcallid from tbl_surrender where Current_Status='Policy on Hold'";
+
+		System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
+			@Override
+			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<SurrenderModel> studentList = new ArrayList<SurrenderModel>();
+				while (rs.next()) {
+					SurrenderModel student = new SurrenderModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+	@Override
 	public List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID) {
 
 		List<SurrenderModel> l = jdbctemplate.query(
