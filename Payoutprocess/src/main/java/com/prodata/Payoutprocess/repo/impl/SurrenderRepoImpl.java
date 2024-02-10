@@ -145,6 +145,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	/*
 	 * @Override public String insertDiscrCases(DiscrepancyModel discrepancy) {
 	 * 
+	 * 
 	 * jdbctemplate.update(
 	 * "insert into [payout].[dbo].[tbl_discrepancyCases]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)"
 	 * ,discrepancy.getPolicyNO(), discrepancy.getCustomerName(),
@@ -664,7 +665,10 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //				"update tbl_surrender set Remark='Policy on Hold' , Current_Status='Policy on Hold' where holdReason != null");
 
 		jdbctemplate.update(
-				"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  a.holdflag= null, Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno not in (select [contract no] from holdfile) and a.holdReason is not null and a.Current_Status not in ('Belong to CAMS')");
+				"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  a.holdflag= null, Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno not in (select [contract no] from holdfile) and a.holdsubtype is not null and a.Current_Status not in ('Belong to CAMS')");
+
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
 
 //		jdbctemplate.update(
 //				"update tbl_surrender set Remark='Policy on Hold' , Current_Status='Policy on Hold' where holdReason != null");
@@ -676,14 +680,15 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
-				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Drisk Hold'\r\n"
+				+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Service SC Hold' -- Corrected here\r\n"
 				+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
 				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
-				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n"
+				+ "		WHEN holdsubtype = 'MMT' THEN 'MMT Hold'\r\n" + "		    END;");
 
 		jdbctemplate.update("UPDATE tbl_surrender SET ToDaysDate = FORMAT(GETDATE(), 'dd-MMM-yyyy')");
 
@@ -843,6 +848,15 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		return l;
 	}
 
+	@Override
+	public List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select top(1) * from [payout].[dbo].[tbl_surrender] where policyno=? and callid= ?",
+				new ToDoListintenalRowMapper2(), policyNo, callID);
+		return l;
+	}
+
 	private static class ToDoListintenalRowMapper2 implements RowMapper<SurrenderModel> {
 
 		@Override
@@ -908,6 +922,22 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public int surrenderMWAPCount(HttpSession s) {
+		return jdbctemplate.queryForObject(
+				"select count(*) FROM [payout].[dbo].[tbl_surrender] where mwpA_flag='Y' and mwpa is not null",
+				Integer.class);
+	}
+
+	@Override
+	public List<SurrenderModel> surrenderMWPACaseList(HttpSession s) {// UI policy list show click on dataentry
+		List<SurrenderModel> l = jdbctemplate.query(
+
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_surrender] where  mwpA_flag='Y' and mwpa is not null ORDER BY srno ASC",
+				new surrenderCaseRowMapper());
+		return l;
+	}
+
+	@Override
 	public List<SurrenderModel> ReOneFile(String startdate, String enddate) {
 
 		final String query = "select policyno,  [customer fullname], BANK_ACCOUNT_NO, IFSC_CODE, custid, 'SU', '' from [payout].[dbo].tbl_surrender where Mapp_Flag='RE1 PENDING'";
@@ -941,11 +971,11 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 //		final String query = "select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], PAYOUTAMOUNT, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%' and (PRN_NUMBER is null or PRN_NUMBER='') and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS') and Mapp_Flag='OneRs_Done'";
 
-		final String query = "select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], "
-				+ "lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' "
-				+ "from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%' and (PRN_NUMBER is null or PRN_NUMBER='') "
-				+ "and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh') and oneRs_flag='Y' "
-				+ "and Current_Status in ('Payment Creation pending', 'Waiting For 1rs Output')";
+		final String query = "select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], \r\n"
+				+ "				lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
+				+ "				from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%'\r\n"
+				+ "				and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh') and oneRs_flag='Y' \r\n"
+				+ "				and Current_Status in ('Payment Creation pending', 'Waiting For 1rs Output')";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderPaymentFileModel>>() {
@@ -1185,7 +1215,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution')");
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending')");
+				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output')");
 
 		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
 
@@ -1368,11 +1398,19 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public List<SurrenderModel> SUBulkCallCloseExport(String startdate, String enddate) {
 
-		final String query = "SELECT callid, CASE WHEN Current_Status = 'Payment Disbursed'  \r\n"
-				+ "				THEN CONCAT('Payment processed with PRN ', + PRN_NUMBER + ' through ' + paymentreason) END AS CloseDesc,  \r\n"
-				+ "				CASE WHEN Remark = 'Payment Disbursed' THEN 'Query Processed' END AS ClosureType, \r\n"
-				+ "				CASE WHEN days > '10' THEN 'Delay in Assignment closure' else '' END AS DefectReason\r\n"
-				+ "				FROM tbl_surrender WHERE Mapp_Flag='Processed' and Current_Status='Payment Disbursed' AND (PRN_NUMBER != '' or PRN_NUMBER is not null)";
+//		final String query = "SELECT callid, CASE WHEN Current_Status = 'Payment Disbursed'  \r\n"
+//				+ "				THEN CONCAT('Payment processed with PRN ', + PRN_NUMBER + ' through ' + paymentreason) END AS CloseDesc,  \r\n"
+//				+ "				CASE WHEN Remark = 'Payment Disbursed' THEN 'Query Processed' END AS ClosureType, \r\n"
+//				+ "				CASE WHEN days > '10' THEN 'Delay in Assignment closure' else '' END AS DefectReason\r\n"
+//				+ "				FROM tbl_surrender WHERE Mapp_Flag='Processed' and Current_Status='Payment Disbursed' AND (PRN_NUMBER != '' or PRN_NUMBER is not null)";
+
+		final String query = "SELECT callid, CASE \r\n"
+				+ "        WHEN Current_Status = 'Payment Disbursed' THEN CONCAT('Payment processed with PRN - ', \r\n"
+				+ "		PRN_NUMBER,' ', ' through & same has been successfully processed ', ' ', Disbursal_date) END AS CloseDesc, \r\n"
+				+ "    CASE WHEN Remark = 'Payment Disbursed' THEN 'Query Processed' END AS ClosureType, \r\n"
+				+ "    CASE WHEN days > 10 THEN 'Delay in Assignment closure' ELSE '' END AS DefectReason\r\n"
+				+ "FROM tbl_surrender WHERE Mapp_Flag = 'Processed' AND Current_Status = 'Payment Disbursed' AND (PRN_NUMBER != '' OR PRN_NUMBER IS NOT NULL);\r\n"
+				+ "";
 
 //		jdbctemplate.update(
 //				"UPDATE tbl_surrender SET call_CloseDate = CONVERT(varchar, GETDATE(), 127), Mapp_Flag='Call Closed' WHERE call_CloseDate IS NULL   AND Mapp_Flag = 'Processed'   AND Current_Status = 'Payment Disbursed'   AND PRN_NUMBER != ''");
