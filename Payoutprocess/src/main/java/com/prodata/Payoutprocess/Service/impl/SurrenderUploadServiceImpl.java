@@ -183,6 +183,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
 
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
+
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
 				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
@@ -491,6 +494,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
 
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
+
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
 				+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
@@ -615,6 +621,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
+
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
 
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
@@ -794,7 +803,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public String insertpayoutcontractCL(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
-		
+
 		System.out.println("Call closed" + username);
 
 		jdbctemplate.update("Truncate table [assignment_CallClosed_Surrender]");
@@ -1314,7 +1323,6 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update a set a.AssignToMeUpload=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved', Remark='Assignement Resolved'  from  tbl_surrender a, [assignebyme_Surrender] b where a.policyno = b.policyno and a.callid=b.callid and Current_Status in ('Discrepancy Pool', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC', 'Reversed', 'Policy on Hold', 'Payment Creation pending')");
 
-
 		return rowAff.toString();
 	}
 
@@ -1382,6 +1390,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
+
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
 
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"

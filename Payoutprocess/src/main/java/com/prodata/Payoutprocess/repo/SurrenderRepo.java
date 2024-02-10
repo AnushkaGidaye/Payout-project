@@ -146,7 +146,6 @@ public interface SurrenderRepo {
 
 	List<String> exportDiscrepancy();
 
-
 	List<SurrenderModel> SurrenderDiscExport();
 
 	List<SurrenderModel> SurrenderAssignmentExport();
@@ -165,9 +164,10 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> SurrenderPolicyHoldExport();
 
+	int surrenderMWAPCount(HttpSession s);
 
-	
+	List<SurrenderModel> surrenderMWPACaseList(HttpSession s);
 
-
+	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID);
 
 }

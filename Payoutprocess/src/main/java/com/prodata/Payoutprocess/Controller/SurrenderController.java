@@ -143,7 +143,7 @@ public class SurrenderController {
 	}
 
 	@GetMapping("/SurrenderCases") // count
-	public String Cheque(Model m, HttpSession s, UserModel user) {
+	public String SurrenderCases(Model m, HttpSession s, UserModel user) {
 
 		List<UserModel> userlist = surrenderService.userlist(user, s);
 		List<UserModel> loginuser = surrenderService.loginusername(user, s);
@@ -524,6 +524,45 @@ public class SurrenderController {
 
 		return "todolistReservePoolSurrender";
 
+	}
+	
+	@GetMapping("/SurrenderMWPACases") // MWPA count
+	public String SurrenderMWPACases(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		int count = surrenderService.surrenderMWAPCount(s);
+		List<SurrenderModel> list = surrenderService.surrenderMWPACaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "SurrenderMWPAlist";
+
+	}
+	
+	@GetMapping("/fetchMWPAData") // database through fetch data UI with policy and call id
+	public String fetchMWPAData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<SurrenderModel> policylist = surrenderService.fetchSurrenderMWPAPolicy(policyNo, s, callID);
+		List<String> displaydata = surrenderService.fetchdiscripancytag();
+		List<String> displaydatadisc = surrenderService.fetchdiscripancytag();
+
+//		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+		m.addAttribute("displaydatadisc", displaydatadisc);
+
+		return "SurrenderMwpaDataentry";
 	}
 
 	@PostMapping("/searchCase")

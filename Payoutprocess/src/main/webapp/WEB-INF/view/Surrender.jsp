@@ -82,14 +82,18 @@
 								class="icon"><i class="fa-solid fa-desktop"></i></span> <span
 								class="title" id="lef">Surrender Data Entry</span>
 						</a></li>
+						
+						<li><a href="../surrender/SurrenderMWPACases"> <span
+								class="icon"><i class="fa-solid fa-desktop"></i></span> <span
+								class="title" id="lef">MWPA Data Entry</span>
+						</a></li>
 
 						<li><a href="../surrender/OneRupeeCases"> <span
 								class="icon"><i class="fa-solid fa-rupee-sign"></i></span> <span
 								class="title" id="lef">&#8377 1 Authentication</span>
 						</a></li>
 
-						</a>
-						</li>
+						
 						<li><a href="../surrender/SurrenderDiscCases"> <span
 								class="icon"><i class="fa-solid fa-window-close "></i></span> <span
 								class="title" id="lef">Discrepancy Cases</span>
