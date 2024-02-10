@@ -153,6 +153,9 @@ public class ChequeUploadController {
 		}else if ("Risk Declined Input".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(RiskDeclineInputController.class);
+		}else if ("SENT TO DATA ENTRY".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqAssignmentResolveCon.class);
 		}
 		
 		
@@ -257,6 +260,10 @@ public class ChequeUploadController {
 		}else if (response.equals("RiskSucess")) {
 
 			model.addAttribute("validationMessage", "Risk Decline  File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("AssignmetResolveSucess")) {
+
+			model.addAttribute("validationMessage", "SENT DATA ENTRY  File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("column")) {
 

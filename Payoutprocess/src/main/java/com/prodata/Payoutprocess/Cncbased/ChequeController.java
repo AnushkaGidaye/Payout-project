@@ -73,6 +73,13 @@ public class ChequeController {
 		return "TodoListCheque";
 	}
 
+
+	@GetMapping("/searcheque")
+	public String searcheque(Model m) {
+
+		return "ChqSerach";
+	}
+	
 	@GetMapping("/Export")
 	public String Export(Model m) {
 
@@ -291,6 +298,8 @@ public class ChequeController {
 		m.addAttribute("list", list);
 		return "ChequeUnclaim";
 	}
+	
+	
 
 	@GetMapping("/cheqTotReversalPull")
 	public String cheqTotReversalPull(Model m, HttpSession s, UserModel user) {
@@ -409,6 +418,27 @@ public class ChequeController {
 		return "ChequeDEPage";
 	}
 
+	
+ @PostMapping("/SearchhData") // database through fetch data UI with policy and call id
+	public String SearchhData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<ChequeDataEntryModel> searchlist = checkReprocessingService.fetchSearchDEPoliy(policyNo, s, callID);
+	
+
+		m.addAttribute("searchlist", searchlist);
+
+		s.setAttribute("currentdate", currentdate);
+
+		return "ChqSerach";
+	}
+	
+	
 	@GetMapping("/discrpancyDE")
 	public String discrpancyDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
 			Model m, HttpSession s) {

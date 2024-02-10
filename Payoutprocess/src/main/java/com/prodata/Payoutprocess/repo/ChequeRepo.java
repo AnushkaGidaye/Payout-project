@@ -149,6 +149,9 @@ public interface ChequeRepo {
 
 	List<ChequeReprocessingModel> fetchChequeUnclaimDEPolicy(String policyNo, HttpSession s, String callId);
 
+	List<ChequeDataEntryModel> fetchSearchDEPoliy(String policyNo, HttpSession s, String callId);
+
+	
 	ChequeDataEntryModel getifsccode(String ifscCode);
 
 

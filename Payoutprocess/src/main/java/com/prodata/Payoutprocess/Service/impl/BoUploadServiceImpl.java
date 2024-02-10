@@ -1172,6 +1172,34 @@ public class BoUploadServiceImpl implements BoUploadService {
 		
 	}
 
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertAssignmentResolveChq(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		String sql = "INSERT INTO [payout].[dbo].[tbl_CHQAssignmenResolve] ([Callid],[PolicyNo],[ClientNo],[Name],[FINALREMARK],[REMARK],[upl_date],[upl_name])VALUES (:callid, :policyno,:clientno,:name,:finalremark,:remark, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertAssignmentResolveChq(sql, paramList);
+
+	}
+
+	@Override
+	public void insertAssignmentResolveChq(String callid, String policyno, String clientno, String name,
+			String finalremark, String remark, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+        param.addValue("callid", callid);
+		param.addValue("policyno", policyno);
+		param.addValue("clientno", clientno);
+		param.addValue("name", name);
+		param.addValue("finalremark", finalremark);
+		param.addValue("remark", remark);
+		 paramList.add(param);
+		
+	}
+
 	
 
 }

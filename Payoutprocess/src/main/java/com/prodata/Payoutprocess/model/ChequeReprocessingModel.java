@@ -3296,7 +3296,7 @@ public class ChequeReprocessingModel {
 	public ChequeReprocessingModel(String currentDate,String recvdDate,String subType, String callCategory,String callId,
 			String policyNo, String callSource,String policyStatus, String location1, String state, String callDesc,String days,
 			String ageing,String tATStatus,String recvdBy,String callSourceRef,String productCode,String ownershhip, String status,
-			String discrepancyTag, String prn, String accountNo, String ifscCode, String nMCode,String reqnType, String clientNumber, 
+			String discrepancyTag, String basePrn, String accountNo, String ifscCode, String nMCode,String reqnType, String clientNumber, 
 			String custFullName, String assigneeName,String assigneeId,String oldPrnRecon, String chequeNo,  String chequeDate,
 			String amount,String status2,String paymentReason,String repatalert,String oneRsCreditRemarks, String oneRsCheckingName, 
 			String indicator,String holdReason,String holdCallid,String reason,String department
@@ -3322,7 +3322,7 @@ public class ChequeReprocessingModel {
 		this.ownershhip = ownershhip;
 		this.status = status;
 		this.discrepancyTag = discrepancyTag;
-		this.prn = prn;
+		this.basePrn = basePrn;
 		this.accountNo = accountNo;
 		this.ifscCode = ifscCode;
 		this.nMCode = nMCode;

@@ -22,6 +22,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.Controller.ChqDataEntryExportController;
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
@@ -467,6 +468,35 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 			return cheque;
 		}
+	}
+	
+	// ==========================Search autofetch listcheq
+
+	@Override
+	public List<ChequeDataEntryModel> fetchSearchDEPoliy(String policyNo, HttpSession s, String callId) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		List<ChequeDataEntryModel> p = jdbctemplate.query(
+				"select * from [payout].[dbo].[cheque_reprocessing_revalidation] where policyno = ? and callid = ?",
+
+				new serchRowMapper1(), policyNo, callId);
+		return p;
+	}
+
+	
+	private static class serchRowMapper1 implements RowMapper<ChequeDataEntryModel> {
+
+		@Override
+		public ChequeDataEntryModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			ChequeDataEntryModel cheque = new ChequeDataEntryModel();
+			cheque.setCallid(rs.getString("callid"));
+			cheque.setPolicyno(rs.getString("policyno"));
+			return cheque;
+		}
+		
+		
 	}
 
 	// ==========================Discrepancy autofetch list
@@ -1879,7 +1909,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[cheque_reprocessing_revalidation]  SET amount = COALESCE(CONVERT(float, amt1), 0) +COALESCE(CONVERT(float, amt2), 0) +COALESCE(CONVERT(float, amt3), 0) +COALESCE(CONVERT(float, amt4), 0) +COALESCE(CONVERT(float, amt5), 0)");
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set Status2='SCWF OK' where   ScwfFlag='Y' and  (multiTransflag is  null or multiTransflag='N')   and Amount<5000 and Amount!='0'");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set Status2='SCWF OK',Status='SCWF Rversal',Ownershhip='PRODATA' where   ScwfFlag='Y' and  (multiTransflag is  null or multiTransflag='N')   and Amount<5000 and Amount!='0'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set Status2='SCWF', Status='Irisk Decision Pending',current_status='Irisk Decision Pending' ,Ownershhip='IPRU' where ScwfFlag='Y' and (multiTransflag is  null or multiTransflag='N') and OneRupeeFlag='Y' and holdflag='N' and Amount>=5000 ");
 		jdbctemplate.update(
@@ -1907,16 +1937,16 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"update a set  a.OneRsRemark=b.Remark2 from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_ChequeOneRs]  b where a.AccountNo=b.BANKACCKEY");
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting For payment Creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Discflag='Y' where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set status= CONCAT('To be send Stop Payment_',currentdate) , Ownershhip='PRODATA' where Status2='Open' and holdflag='N' and OneRupeeFlag='Y'");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status = CONCAT('To be sent to unclaimed_',currentdate),Ownershhip='PRODATA' where ScwfFlag is null and StaleFlag is null and UnclaimFlag is null and ReconStatus is null and  callsource in ('Claims','Cops NB')");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status = CONCAT('To be sent to unclaimed_',currentdate),DiscrepancyTag='Only Unclaimed',Ownershhip='PRODATA' where ScwfFlag is null and StaleFlag is null and UnclaimFlag is null and ReconStatus is null and  callsource in ('Claims','Cops NB')");
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status= CONCAT('To be send Stop Payment_',currentdate),Ownershhip='PRODATA'  where ScwfFlag is null and StaleFlag is null and UnclaimFlag is null and ReconStatus='Open'  and callsource in ('Claims','Cops NB')");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status= CONCAT('To be send Stop Payment_',currentdate),DiscrepancyTag='Only Stop',Ownershhip='PRODATA'  where ScwfFlag is null and StaleFlag is null and UnclaimFlag is null and ReconStatus='Open'  and callsource in ('Claims','Cops NB')");
 
 		jdbctemplate.update(
 				"update a set a.CallCloseDate=b.CallCloseDate,a.KeyNo=b.KeyNo,a.ScwfFlag='Y' from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[ChequeScwfConfirmation] b where a.policyno=b.PolicyNo");
@@ -1981,6 +2011,8 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"update  [payout].[dbo].[cheque_reprocessing_revalidation] set status='Call Closed',DiscrepancyTag=CONCAT('Risk decision is decline refer call id ',HoldCallId,'hence close the call') where holdReason='Risk decline hold' and callsource!='CSU-Corres'");
 	
+		jdbctemplate.update("update  [payout].[dbo].[cheque_reprocessing_revalidation] set DiscrepancyTag=OneRsRemark where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS') and discflag='Y'");
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set CallCloseDesc=CONCAT('Payment processed with PRN -',baseprn,'through',paymentMode,'mode and same has been successfully processed',currentdate),CallClosuretype='Query Processed' where status='Call Closed'");
 		jdbctemplate.update(
@@ -2312,6 +2344,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	}
 
+	
 	
 //	@Override
 //	public List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate) {

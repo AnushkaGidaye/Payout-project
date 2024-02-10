@@ -242,4 +242,10 @@ public interface BoUploadService {
 
 		public void insertRiskDeclineChq(String inwarddate,String recvddate,String callid,String policyno,String callsource,String remark,String reason,String hold,String holdcallid
 				,String callid1,String calldescno,String department,List<MapSqlParameterSource> paramList);
+		//===============================================
+
+		public String insertAssignmentResolveChq(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		public void insertAssignmentResolveChq(String callid,String policyno,String clientno,String name,String finalremark,String remark
+				,List<MapSqlParameterSource> paramList);
 }

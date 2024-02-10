@@ -104,6 +104,9 @@
 			<li><a href="../Cheque/cheqUnclaimCasesPull"> <span class="icon">&#128203;</span> <span class="title"
 					id="lef">Unclaim Cases</span>
 			</a></li>
+				<li><a href="../Cheque/searcheque"> <span class="icon">&#128203;</span> <span class="title"
+					id="lef">Search Cases</span>
+			</a></li>
 			
 			
 

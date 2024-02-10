@@ -22,7 +22,7 @@ public class ChqNameChekicngStatusController implements UploadProcessor {
 
 	@Autowired
 	BoUploadService Bouploadservice;
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
@@ -197,9 +197,9 @@ public class ChqNameChekicngStatusController implements UploadProcessor {
 					"update a set  a.OneRsRemark=b.Remark2 from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_ChequeOneRs]  b where a.AccountNo=b.BANKACCKEY");
 			
 			jdbctemplate.update(
-					"update [payout].[dbo].[cheque_reprocessing_revalidation] set OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
+					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting for payment creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
 			jdbctemplate.update(
-					"update [payout].[dbo].[cheque_reprocessing_revalidation] set Discflag='Y' where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
+					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Discrpacny Pull', Discflag='Y' where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
 			
 		} catch (Exception e) {
 			e.printStackTrace();
