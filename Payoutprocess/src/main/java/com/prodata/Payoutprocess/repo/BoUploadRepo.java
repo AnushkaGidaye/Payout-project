@@ -63,4 +63,6 @@ public interface BoUploadRepo {
 
 	public String insertRiskDeclineChq(String query, List<MapSqlParameterSource> params);
 
+	public String insertAssignmentResolveChq(String query, List<MapSqlParameterSource> params);
+
 }
