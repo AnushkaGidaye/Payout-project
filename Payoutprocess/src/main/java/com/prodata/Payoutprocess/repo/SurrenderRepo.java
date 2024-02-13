@@ -170,4 +170,8 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID);
 
+	String updateHoldStatusmwpa(SurrenderModel surrender);
+
+	String updatemwpaResolve(SurrenderModel surrender);
+
 }

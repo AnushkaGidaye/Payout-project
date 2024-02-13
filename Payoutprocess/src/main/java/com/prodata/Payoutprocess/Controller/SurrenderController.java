@@ -525,7 +525,7 @@ public class SurrenderController {
 		return "todolistReservePoolSurrender";
 
 	}
-	
+
 	@GetMapping("/SurrenderMWPACases") // MWPA count
 	public String SurrenderMWPACases(Model m, HttpSession s, UserModel user) {
 
@@ -542,10 +542,10 @@ public class SurrenderController {
 		return "SurrenderMWPAlist";
 
 	}
-	
+
 	@GetMapping("/fetchMWPAData") // database through fetch data UI with policy and call id
-	public String fetchMWPAData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
-			HttpSession s) {
+	public String fetchMWPAData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID,
+			Model m, HttpSession s) {
 
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
@@ -563,6 +563,30 @@ public class SurrenderController {
 		m.addAttribute("displaydatadisc", displaydatadisc);
 
 		return "SurrenderMwpaDataentry";
+	}
+
+	@PostMapping("/saveMWPA")
+	public String saveMWPA( @ModelAttribute SurrenderModel surrender,
+			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
+			RedirectAttributes attributes) {
+
+		String holdflag = surrender.getHoldflag();
+
+		if (surrender.getHoldflag() == "Y" ) {
+
+			String updateHold = surrenderRepo.updateHoldStatusmwpa(surrender);
+			return "redirect:/surrender/SurrenderMWPACases";
+		}
+
+		else if	  (surrender.getHoldflag() == null ) {
+
+			String updateOneRupee = surrenderRepo.updatemwpaResolve(surrender);
+			return "redirect:/surrender/SurrenderMWPACases";
+		}
+		
+	    return "redirect:/surrender/SurrenderMWPACases";
+
+
 	}
 
 	@PostMapping("/searchCase")

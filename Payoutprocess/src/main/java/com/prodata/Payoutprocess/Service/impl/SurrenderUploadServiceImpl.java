@@ -144,8 +144,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 						+ "a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS], a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], \r\n"
 						+ "a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[ASSIGNEE_NAME]=b. [ASSIGNEE_NAME], a.[ASSIGNEE_NO]=b.[ASSIGNEE_NO],\r\n"
 						+ "a.[INSTRUCTIONS]=b.[INSTRUCTIONS], a.[MEDICAL]=b.[MEDICAL],	a.[STAMP_DUTY]=b.[STAMP_DUTY], a.Vendor=b.VENDOR \r\n"
-						+ "from [payout].[dbo].[tbl_surrender] a, [payout].[dbo].[Cordys_Case_Status_Report_Surrender] b where a.callid=b.CALL_ID ");
+						+ "from [payout].[dbo].[tbl_surrender] a, [payout].[dbo].[Cordys_Case_Status_Report_Surrender] b where a.callid=b.CALL_ID and a.Current_Status not in ('Payment Process done-Disbursal Pending','Payment Disbursed') ");
 
+		jdbctemplate.update(
+				"update a set a.[CordysVendor]=b.[VENDOR],  a.Vendor=b.VENDOR  from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Case_Status_Report_Surrender b where a.callid=b.CALL_ID ");
+
+		
 		jdbctemplate.update(
 				"update a set a.Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone'  from tbl_surrender a, Cordys_Case_Status_Report_Surrender b where b.STATUS like '%DONE%' and Mapp_Flag='CordysY' and a.callid=b.CALL_ID");
 		jdbctemplate.update(
@@ -178,13 +182,10 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered', Mapp_Flag='Transaction not triggered' where lpps_amount is null and (PRN_NUMBER is null or PRN_NUMBER='' ) and Current_Status not in ('Belong to CAMS', 'Payment Disbursed', 'Payment Process done-Disbursal Pending', 'Payment Creation pending', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC')");
 
 		jdbctemplate.update(
-				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution')");
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution', 'Payment Process done-Disbursal Pending')");
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
-
-		jdbctemplate.update(
-				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
 
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
@@ -201,6 +202,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='100% Tof Done' from tbl_surrender a where a.PRN_NUMBER =a.tofPRN and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and a.oneRs_flag='Y'  and a.lpps_amount is null");
 
 //		jdbctemplate.update("");
 
@@ -444,7 +451,10 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 						+ " a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], \r\n"
 						+ " a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS],  \r\n"
 						+ " a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.Vendor=b.VENDOR\r\n"
-						+ " from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b where a.callid=b.CALL_ID");
+						+ " from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b where a.callid=b.CALL_ID and a.Current_Status not in ('Payment Process done-Disbursal Pending','Payment Disbursed')");
+
+		jdbctemplate.update(
+				"update a set a.[CordysVendor]=b.[VENDOR],  a.Vendor=b.VENDOR  from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b where a.callid=b.CALL_ID ");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
@@ -489,13 +499,10 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered', Mapp_Flag='Transaction not triggered' where lpps_amount is null and (PRN_NUMBER is null or PRN_NUMBER='' ) and Current_Status not in ('Belong to CAMS', 'Payment Disbursed', 'Payment Process done-Disbursal Pending', 'Payment Creation pending', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC')");
 
 		jdbctemplate.update(
-				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution')");
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution', 'Payment Process done-Disbursal Pending')");
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
-
-		jdbctemplate.update(
-				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
 
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
@@ -512,6 +519,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='100% Tof Done' from tbl_surrender a where a.PRN_NUMBER =a.tofPRN and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and a.oneRs_flag='Y'  and a.lpps_amount is null");
 
 		return rowAff.toString();
 	}
@@ -617,13 +630,10 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update tbl_surrender set Remark='Name Mismatch' , Current_Status='Name Mismatch' where OneRsRemarkFinal not in ('OK TO PROCESS', 'Ok To Process OneRS') and Current_Status in ('Payment Creation pending', 'Waiting For 1rs Output')");
 
 		jdbctemplate.update(
-				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution')");
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution', 'Payment Process done-Disbursal Pending')");
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
-
-		jdbctemplate.update(
-				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
 
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
@@ -640,6 +650,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='100% Tof Done' from tbl_surrender a where a.PRN_NUMBER =a.tofPRN and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and a.oneRs_flag='Y'  and a.lpps_amount is null");
 
 		return rowAff.toString();
 
@@ -1106,7 +1122,10 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update("update  PRN_Upload_Surrender set upld_User = ? where upld_User is null", username);
 
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.PRN_NUMBER=b.PRNnumber, PRN_uplDate = CONVERT(varchar, GETDATE(), 127) from tbl_surrender a, PRN_Upload_Surrender b where a.policyno=b.Policy_no");
+				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.Remark='Payment Process done-Disbursal Pending', a.PRN_NUMBER=b.PRNnumber, PRN_uplDate = CONVERT(varchar, GETDATE(), 127) from tbl_surrender a, PRN_Upload_Surrender b where a.policyno=b.Policy_no");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='100% Tof Done' from tbl_surrender a where a.PRN_NUMBER =a.tofPRN and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and a.oneRs_flag='Y'  and a.lpps_amount is null");
 
 //		jdbctemplate.update(
 //				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
@@ -1386,13 +1405,10 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"	update tbl_surrender set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y', Remark='Payment Creation pending' WHERE Current_Status = 'Transaction not triggered' AND (CordysStatus LIKE '%Case on Hold, Cannot generate PRN%'  OR CordysStatus LIKE '%Failed%') AND holdflag = 'Y'");
 
 		jdbctemplate.update(
-				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution')");
+				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution', 'Payment Process done-Disbursal Pending')");
 
 		jdbctemplate.update(
 				"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, holdfile b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
-
-		jdbctemplate.update(
-				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold'");
 
 		jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
 				+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
@@ -1409,6 +1425,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
 				+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
 				+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n" + "    END");
+
+		jdbctemplate.update(
+				"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , holdfile b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
 
 		return rowAff.toString();
 	}
@@ -1510,6 +1529,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.tofPRN=b.PRNNo from TOF_PRN_SURRENDER b, tbl_surrender a where a.policyno=b.PolicyNo");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='100% Tof Done' from tbl_surrender a where a.PRN_NUMBER =a.tofPRN and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and a.oneRs_flag='Y'  and a.lpps_amount is null");
 
 		return rowAff.toString();
 	}

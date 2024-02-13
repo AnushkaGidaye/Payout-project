@@ -14,8 +14,26 @@ public class SurrenderModel {
 			mergeIfsc, atandardRemark, instructions, clientID, micrcode, standardremark, cops, finops1, finops2, remark,
 			pdr, payoutAmount, nreAmount, nroAmount, nrenroind, reservedPool, assigneeId, assigneename, vendor,
 			ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
-			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason;
+			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason, mwpaName, mwpaclientID;
 	Double lpps_amount;
+
+	
+	
+	public String getMwpaName() {
+		return mwpaName;
+	}
+
+	public void setMwpaName(String mwpaName) {
+		this.mwpaName = mwpaName;
+	}
+
+	public String getMwpaclientID() {
+		return mwpaclientID;
+	}
+
+	public void setMwpaclientID(String mwpaclientID) {
+		this.mwpaclientID = mwpaclientID;
+	}
 
 	public String getReversalReason() {
 		return reversalReason;
@@ -889,6 +907,8 @@ public class SurrenderModel {
 		this.atandardRemark = atandardRemark;
 	}
 
+
+
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -926,7 +946,8 @@ public class SurrenderModel {
 				+ assignmentremark + ", assignmentdate=" + assignmentdate + ", emailoutdate=" + emailoutdate
 				+ ", tofprn=" + tofprn + ", onersstatus=" + onersstatus + ", repatstatus=" + repatstatus + ", mwpa="
 				+ mwpa + ", channel=" + channel + ", clientchanges=" + clientchanges + ", nameconfirmation="
-				+ nameconfirmation + ", reversalReason=" + reversalReason + ", lpps_amount=" + lpps_amount + "]";
+				+ nameconfirmation + ", reversalReason=" + reversalReason + ", mwpaName=" + mwpaName + ", mwpaclientID="
+				+ mwpaclientID + ", lpps_amount=" + lpps_amount + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
