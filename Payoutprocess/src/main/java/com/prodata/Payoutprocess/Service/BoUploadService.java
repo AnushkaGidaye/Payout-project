@@ -53,7 +53,7 @@ public interface BoUploadService {
 	public String insertmwpaquery(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertmwpaquery(String contract, String productCode, String statCode, String custIndicator,
-			String deathDate, String srcebus, List<MapSqlParameterSource> list);
+			BigInteger deathDate, String srcebus, List<MapSqlParameterSource> list);
 
 	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList3, HttpSession s);
 

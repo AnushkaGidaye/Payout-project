@@ -202,7 +202,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 
 	@Override
 	public void insertmwpaquery(String contract, String productCode, String statCode, String custIndicator,
-			String deathDate, String srcebus, List<MapSqlParameterSource> paramList2) {
+			BigInteger deathDate, String srcebus, List<MapSqlParameterSource> paramList2) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contract", contract);
 		param.addValue("productCode", productCode);
@@ -1178,8 +1178,10 @@ public class BoUploadServiceImpl implements BoUploadService {
 	public String insertAssignmentResolveChq(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
+		
+		jdbctemplate.update("Truncate table [payout].[dbo].[tbl_CHQAssignmenResolve]");
 
-		String sql = "INSERT INTO [payout].[dbo].[tbl_CHQAssignmenResolve] ([Callid],[PolicyNo],[ClientNo],[Name],[FINALREMARK],[REMARK],[upl_date],[upl_name])VALUES (:callid, :policyno,:clientno,:name,:finalremark,:remark, (SELECT CAST( GETDATE() AS Date )),('"
+        String sql = "INSERT INTO [payout].[dbo].[tbl_CHQAssignmenResolve] ([Callid],[PolicyNo],[ClientNo],[Name],[FINALREMARK],[REMARK],[upl_date],[upl_name])VALUES (:callid, :policyno,:clientno,:name,:finalremark,:remark, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
 		return Bouplrepo.insertAssignmentResolveChq(sql, paramList);

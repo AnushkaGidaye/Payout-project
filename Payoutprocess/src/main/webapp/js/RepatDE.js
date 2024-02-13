@@ -99,6 +99,12 @@ $(document).ready(function() {
 
 	});
 	
+	
+//	$("#saveSearch").hide();
+//	$("#savebtnSearch").click(function(){
+//		$("#saveSearch").show();
+//		
+//	});
 
 	$('#mAccountNumber').change('click', function() {
 		$(this).attr('type', 'password');

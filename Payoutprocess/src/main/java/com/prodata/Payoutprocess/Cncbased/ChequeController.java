@@ -158,6 +158,12 @@ public class ChequeController {
 		return "redirect:/Cheque/cheqUnclaimCasesPull";
 	}
 
+	
+//	@PostMapping("/backSearch")
+//	public String backSearch() {
+//
+//		return "redirect:/Cheque/chequePage";
+//	}
 
 	@GetMapping("/ChequeCases")
 	public String Cheque(Model m, HttpSession s, UserModel user) {
@@ -439,6 +445,19 @@ public class ChequeController {
 	}
 	
 	
+ @PostMapping("/saveSearchPull")
+	public String saveSearchPull(@RequestParam("policyNo") String policyNo,
+			@ModelAttribute ChequeReprocessingModel chqSearch, Model m, RedirectAttributes attribute) {
+		
+		String updateMultiTransPage = chequeRepo.updateSearchPull(chqSearch);
+
+		return "redirect:/Cheque/SearchhData";
+
+	}
+	
+	
+
+ 
 	@GetMapping("/discrpancyDE")
 	public String discrpancyDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
 			Model m, HttpSession s) {
@@ -649,7 +668,8 @@ public class ChequeController {
 		return "ChequeAssigneeResloveDE";
 
 	}
-
+	
+	
 	@GetMapping("/allocate")
 	public String allocate(Model m, HttpSession s, RedirectAttributes attributes) {
 
@@ -692,6 +712,9 @@ public class ChequeController {
 		return "redirect:/Cheque/cheqMultiTransPull";
 
 	}
+	
+	
+	
 
 	@PostMapping("/saveUnclaimCase")
 	public String saveUnclaimCase(@RequestParam("policyNo") String policyNo,

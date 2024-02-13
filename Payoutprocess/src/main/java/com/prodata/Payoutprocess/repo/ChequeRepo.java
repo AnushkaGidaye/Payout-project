@@ -83,6 +83,8 @@ public interface ChequeRepo {
 	String updateMultiTansaction(ChequeReprocessingModel chequemulti);
 
 	String updateUnclaim(ChequeReprocessingModel chequeUnclaim);
+	
+	String updateSearchPull(ChequeReprocessingModel chqSearch);
 
 	String updateRepatOneRuee(ChequeReprocessingModel chequede);
 	

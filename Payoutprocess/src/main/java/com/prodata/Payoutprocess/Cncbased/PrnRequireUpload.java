@@ -47,6 +47,8 @@ public class PrnRequireUpload implements UploadProcessor {
 //				if (row.getCell(0) == null)
 //					break;
 				String contractnumber = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
+				if("".equals(contractnumber))
+					break;
 				String sacscode = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
 				String sacstype = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
 				Double origamount = row.getCell(4).getNumericCellValue();   
