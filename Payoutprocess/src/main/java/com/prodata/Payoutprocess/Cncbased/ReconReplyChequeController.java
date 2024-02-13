@@ -67,7 +67,10 @@ public class ReconReplyChequeController implements UploadProcessor {
 				BigInteger chequeNo = "".equals(chequeNoStr) || chequeNoStr == null
 						|| "#NA".equalsIgnoreCase(chequeNoStr)||"#N/A".equalsIgnoreCase(chequeNoStr) ? null : new BigInteger(chequeNoStr);
 				Date chequeDateF = row.getCell(5).getDateCellValue();
-				String customerName = row.getCell(6) == null ? ""  : row.getCell(6).getStringCellValue();
+				String customerName;
+				if(row.getCell(6).getRawValue().equalsIgnoreCase("#N/A")) customerName = "#N/A";
+				else
+				customerName = row.getCell(6) == null ? ""  : row.getCell(6).getStringCellValue();
 				String clientIDstr = row.getCell(7).getRawValue();
 				BigInteger clientID = "".equals(clientIDstr) || clientIDstr == null
 						|| "#NA".equalsIgnoreCase(clientIDstr) ||"#N/A".equalsIgnoreCase(clientIDstr) ? null : new BigInteger(clientIDstr);

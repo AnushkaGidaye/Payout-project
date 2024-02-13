@@ -61,6 +61,7 @@ public class ChqAssignmentResolveCon implements UploadProcessor {
 
 			Bouploadservice.insertAssignmentResolveChq(paramList, s);
 	
+
 			
 			jdbctemplate.update("update a set a.DataEntryFlag=null,Discflag=null,a.assignTo='15051018'  from  [payout].[dbo].[cheque_reprocessing_revalidation] a, [payout].[dbo].[tbl_CHQAssignmenResolve] b  where a.callid=b.Callid");
 			

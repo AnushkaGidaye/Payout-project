@@ -493,7 +493,23 @@ public class ChequeRepoImpl implements ChequeRepo {
 			ChequeDataEntryModel cheque = new ChequeDataEntryModel();
 			cheque.setCallid(rs.getString("callid"));
 			cheque.setPolicyno(rs.getString("policyno"));
-			return cheque;
+			cheque.setAmount(rs.getString("Amount"));
+			cheque.setHoldflag(rs.getString("holdflag"));
+			cheque.setOneRupeeFlag(rs.getString("OneRupeeFlag"));
+			cheque.setStatus(rs.getString("status"));
+			cheque.setStatus2(rs.getString("Status2"));
+			cheque.setBasePrn(rs.getString("BasePrn"));
+			cheque.setOldPrn(rs.getString("oldPrnRecon"));
+           cheque.setDiscrepancyTag(rs.getString("DiscrepancyTag"));
+			cheque.setAgeing(rs.getString("ageing"));
+			cheque.setLocation1(rs.getString("location1"));
+			cheque.setAccountNo(rs.getString("AccountNo"));
+			cheque.setIfscCode(rs.getString("IFSCCode"));
+			cheque.setMode(rs.getString("Mode"));
+			cheque.setClientNumber(rs.getString("clientNumber"));
+			cheque.setCustomerFullName(rs.getString("customer fullname"));
+			cheque.setAssigneeName(rs.getString("assign name"));
+            return cheque;
 		}
 		
 		
@@ -2057,6 +2073,18 @@ public class ChequeRepoImpl implements ChequeRepo {
 				chequeMwpa.getmWPARemarkBy(), chequeMwpa.getmWPARemarkDate(), chequeMwpa.getPolicyNo());
 		return sql;
 	}
+	
+	
+	@Override
+	public String updateSearchPull(ChequeReprocessingModel chqSearch) {
+	
+		String sql="update [payout].[dbo].[cheque_reprocessing_revalidation] set Amount=?,holdflag=?,OneRupeeFlag=?,status=?,Status2=?,BasePrn=?,oldPrnRecon=?,DiscrepancyTag=?,ageing=?,location1=?,AccountNo=?,IFSCCode=?,Mode=?,[customer fullname]=?,clientNumber=?,assign name=?,RemarksBY=?,RemarkDate=? where policyno=?";
+		jdbctemplate.update(sql, chqSearch.getAmount(),chqSearch.getHoldFlag(),chqSearch.getStatus(),chqSearch.getStatus2(),chqSearch.getBasePrn(),chqSearch.getOldPrnRecon(),chqSearch.getDiscrepancyTag(),chqSearch.getAgeing(),
+				chqSearch.getLocation1(),chqSearch.getAccountNo(),chqSearch.getIfscCode(),chqSearch.getMode(),chqSearch.getMode(),chqSearch.getCustFullName(),chqSearch.getClientNumber(),chqSearch.getAssigneeName(),chqSearch.getRemarksBy(),chqSearch.getRemarkDate(),chqSearch.getPolicyNo());
+		
+		return sql;
+	}
+
 
 	@Override
 	public String saveChequePrn(ChequeReprocessingModel chequePrn) {
@@ -2343,6 +2371,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		return true;
 
 	}
+
 
 	
 	
