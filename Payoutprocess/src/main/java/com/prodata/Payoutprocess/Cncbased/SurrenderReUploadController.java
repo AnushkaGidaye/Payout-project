@@ -150,6 +150,12 @@ public class SurrenderReUploadController {
 
 		}
 
+//		else if ("Hold File".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			fileProcessor = context.getBean(HoldUploadSurrender.class);
+//
+//		}
+
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -345,7 +351,10 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update(
 					"update a set a.Reversal_reason=b.SAMPLING_REMARK from tbl_surrender a, SurrenderDisbursalSpool b where a.PRN_NUMBER=b.REQNNO and Current_Status='Reversed'");
-//
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
 //			jdbctemplate.update("");
 
 			if (i == 1) {
@@ -359,4 +368,97 @@ public class SurrenderReUploadController {
 		return "Surrender";
 	}
 
+	@PostMapping("/uplHdlFile")
+	public String uplhldfile(Model m, @RequestParam("holdbtn") String holdbtn, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (holdbtn.contains("holdbtn")) {
+
+			int i;
+			i = clientLevelDataFile.uplhldSU();
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[holdfileSurrender] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+
+			jdbctemplate.update("update [payout].[dbo].[holdfileSurrender] set upl_name = '" + userName + "'");
+
+			jdbctemplate.update(
+					"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership, a.Remark='Policy on Hold' , a.Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' from  tbl_surrender a, [holdfileSurrender] b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS', 'Assigned to CSU', 'Assigned to SPC', 'Assigned to Branch', 'Assignement Resolved','Call Closed','Name Mismatch', 'OneRs Dicrepancy','Allocation Pending', 'Transaction not triggered', 'Payment Disbursed', 'Re-assigned by CSU without resolution', 'Payment Process done-Disbursal Pending')");
+
+			jdbctemplate.update(
+					"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', a.holdowner=b.ownership from  tbl_surrender a, [holdfileSurrender] b where a.policyno = b.[contract no] and Current_Status not in ('Belong to CAMS')");
+
+			jdbctemplate.update(
+					"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  a.holdflag= null, Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , [holdfileSurrender] b where a.policyno not in (select [contract no] from holdfile) and a.holdsubtype is not null and a.Current_Status not in ('Belong to CAMS', 'Payment Process done-Disbursal Pending', 'Payment Creation pending', 'Payment Disbursed')");
+
+			jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+					+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+					+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+					+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Service SC Hold' -- Corrected here\r\n"
+					+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+					+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+					+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n"
+					+ "		WHEN holdsubtype = 'MMT' THEN 'MMT Hold'\r\n" + "		    END;");
+
+			jdbctemplate.update(
+					"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , [holdfileSurrender] b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Current_Status='Allocation Pending' , Mapp_Flag='Pending', Remark='Allocation Pending' where Current_Status='Hold Release' and lpps_amount is not null and Vendor is null and holdsubtype is null");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "HOld File not uploaded sucessfully");
+			}
+
+		}
+
+		return "Surrender";
+	}
+
+	@PostMapping("/uplIBankcncFile")
+	public String uplIBankcncFile(Model m, @RequestParam("cncIbanktn") String cncIbanktn, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (cncIbanktn.contains("cncIbanktn")) {
+
+			int i;
+			i = clientLevelDataFile.uplIBankcncSU();
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[IBankCNCSurrender] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+
+			jdbctemplate.update("update [payout].[dbo].[IBankCNCSurrender] set upl_name = '" + userName + "'");
+
+			jdbctemplate.update(
+					"update a set a.channel='IBank'  from tbl_surrender a, IBankCNC b where a. callid=b.Callid");
+
+			jdbctemplate.update("update tbl_surrender set channel='Non-IBank' where channel is null");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "CNC I Bank File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "CNC I Bank File  uploaded unsucessfully");
+			}
+
+		}
+
+		return "Surrender";
+	}
 }
