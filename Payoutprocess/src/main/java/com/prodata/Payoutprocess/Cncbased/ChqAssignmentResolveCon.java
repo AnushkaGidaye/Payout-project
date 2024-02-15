@@ -63,7 +63,7 @@ public class ChqAssignmentResolveCon implements UploadProcessor {
 	
 
 			
-			jdbctemplate.update("update a set a.DataEntryFlag=null,Discflag=null,a.assignTo='15051018'  from  [payout].[dbo].[cheque_reprocessing_revalidation] a, [payout].[dbo].[tbl_CHQAssignmenResolve] b  where a.callid=b.Callid");
+			jdbctemplate.update("update a set a.DataEntryFlag=null,Discflag=null,a.assignTo='15051018',a.status='Resolve Cases',a.current_status='Pending Data' from  [payout].[dbo].[cheque_reprocessing_revalidation] a, [payout].[dbo].[tbl_CHQAssignmenResolve] b  where a.callid=b.Callid");
 			
 
 		} catch (Exception e) {

@@ -117,7 +117,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public int uncalimPullcount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where UnclaimFlag = 'Y' AND Amt1 != '' and holdflag='N'and OneRupeeFlag='Y' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000) ",
+				"select count(*) from [payout].[dbo].[cheque_reprocessing_revalidation] where UnclaimFlag = 'Y'  AND   UnclaimPullFlag is null  and Amt1 != '' and holdflag='N'and OneRupeeFlag='Y' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000) ",
 				Integer.class);
 		return count;
 	}
@@ -352,7 +352,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public List<Cheque> chequeUnclaimCases(HttpSession s) { // this is list which show in unclaim cases
 		List<Cheque> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid from [payout].[dbo].[cheque_reprocessing_revalidation] where UnclaimFlag = 'Y' AND Amt1 != '' and holdflag='N'and OneRupeeFlag='Y' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000)",
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid from [payout].[dbo].[cheque_reprocessing_revalidation] where UnclaimFlag = 'Y' AND  UnclaimPullFlag is null and  Amt1 != '' and holdflag='N'and OneRupeeFlag='Y' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000)",
 				new chequeMwpaPullRowMapper());
 		return l;
 	}
@@ -509,6 +509,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 			cheque.setClientNumber(rs.getString("clientNumber"));
 			cheque.setCustomerFullName(rs.getString("customer fullname"));
 			cheque.setAssigneeName(rs.getString("assign name"));
+			cheque.setCallsource(rs.getString("callsource"));
             return cheque;
 		}
 		
@@ -1817,7 +1818,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"update a set  a.mapflag='CNC' from [payout].[dbo].[cheque_reprocessing_revalidation] a, [payout].[dbo].[cncfile] b where a.policyno=b.policyno and a.mapflag is null");
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Status =concat('Fresh Case WIP_',currentdate ) where callsource in ('CSU-Fin Tran','Branch','Call Center','CSU-Corres','IT','Finops') and DataEntryFlag is null");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Ownershhip='PRODATA',Status =concat('Fresh Case WIP_',currentdate ) where callsource in ('CSU-Fin Tran','Branch','Call Center','CSU-Corres','IT','Finops') and DataEntryFlag is null");
 
 		jdbctemplate.update(
 				"update  a set  a.holdflag='N'  from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[holdfile] b  \r\n"
@@ -2022,17 +2023,23 @@ public class ChequeRepoImpl implements ChequeRepo {
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Call Closed'  where DisbursalFinalStatus='DISBURSED'");
 		
 		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set holdReason='Risk decline hold'  where HoldCallDesc like 'Risk decline%'");
-		jdbctemplate.update(
-				"update  [payout].[dbo].[cheque_reprocessing_revalidation] set status='Assigned to CSU Closure',DiscrepancyTag=CONCAT('Risk decision is decline refer call id ',HoldCallId,'hence close the call') where holdReason='Risk decline hold' and callsource='CSU-Corres'");
-		jdbctemplate.update(
-				"update  [payout].[dbo].[cheque_reprocessing_revalidation] set status='Call Closed',DiscrepancyTag=CONCAT('Risk decision is decline refer call id ',HoldCallId,'hence close the call') where holdReason='Risk decline hold' and callsource!='CSU-Corres'");
-	
+//		jdbctemplate.update(
+//				"update  [payout].[dbo].[cheque_reprocessing_revalidation] set status='Assigned to CSU Closure',DiscrepancyTag=CONCAT('Risk decision is decline refer call id ',HoldCallId,'hence close the call') where holdReason='Risk decline hold' and callsource='CSU-Corres'");
+//		
+//		jdbctemplate.update(
+//				"update  [payout].[dbo].[cheque_reprocessing_revalidation] set status='Call Closed',DiscrepancyTag=CONCAT('Risk decision is decline refer call id ',HoldCallId,'hence close the call') where holdReason='Risk decline hold' and callsource!='CSU-Corres'");
+//	
+		
+		jdbctemplate.update("update a set a.status= CONCAT('Payment Process Done_',currentdate),a.BasePrn=b.prn from  [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[chequePRNUpload] b where a.policyno=b.policyno");
+
+		
 		jdbctemplate.update("update  [payout].[dbo].[cheque_reprocessing_revalidation] set DiscrepancyTag=OneRsRemark where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS') and discflag='Y'");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set CallCloseDesc=CONCAT('Payment processed with PRN -',baseprn,'through',paymentMode,'mode and same has been successfully processed',currentdate),CallClosuretype='Query Processed' where status='Call Closed'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set current_status='Call Closed',status='Call Closed' where [payout].[dbo].[cheque_reprocessing_revalidation].callid not in (select callid from cncfile)");
+
 
 		jdbctemplate.update(
 				"INSERT INTO [payout].[dbo].[ChequeReprocessingCallClose] (InwardDate, RecvdDate, Subtype, Callcategory, CallID,\r\n"
@@ -2078,9 +2085,13 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public String updateSearchPull(ChequeReprocessingModel chqSearch) {
 	
-		String sql="update [payout].[dbo].[cheque_reprocessing_revalidation] set Amount=?,holdflag=?,OneRupeeFlag=?,status=?,Status2=?,BasePrn=?,oldPrnRecon=?,DiscrepancyTag=?,ageing=?,location1=?,AccountNo=?,IFSCCode=?,Mode=?,[customer fullname]=?,clientNumber=?,assign name=?,RemarksBY=?,RemarkDate=? where policyno=?";
-		jdbctemplate.update(sql, chqSearch.getAmount(),chqSearch.getHoldFlag(),chqSearch.getStatus(),chqSearch.getStatus2(),chqSearch.getBasePrn(),chqSearch.getOldPrnRecon(),chqSearch.getDiscrepancyTag(),chqSearch.getAgeing(),
-				chqSearch.getLocation1(),chqSearch.getAccountNo(),chqSearch.getIfscCode(),chqSearch.getMode(),chqSearch.getMode(),chqSearch.getCustFullName(),chqSearch.getClientNumber(),chqSearch.getAssigneeName(),chqSearch.getRemarksBy(),chqSearch.getRemarkDate(),chqSearch.getPolicyNo());
+		String sql="update [payout].[dbo].[cheque_reprocessing_revalidation] set Amount=?,callSource=?,holdflag=?,OneRupeeFlag=?,status=?,Status2=?,BasePrn=?,oldPrnRecon=?"
+				+ ",DiscrepancyTag=?,ageing=?,location1=?,AccountNo=?,IFSCCode=?,Mode=?,[customer fullname]=?,clientNumber=?,[assign name]=?,RemarksBY=?,"
+				+ "RemarkDate=? where policyno=? and callid=?";
+		jdbctemplate.update(sql, chqSearch.getAmount(),chqSearch.getCallSource(),chqSearch.getHoldFlag(),chqSearch.getOneRupeeFlag(), chqSearch.getStatus(),chqSearch.getStatus2()
+				,chqSearch.getBasePrn(),chqSearch.getOldPrnRecon(),chqSearch.getDiscrepancyTag(),chqSearch.getAgeing(), 
+				chqSearch.getLocation1(),chqSearch.getAccountNo(),chqSearch.getIfscCode(),chqSearch.getMode(),chqSearch.getCustFullName(),
+				chqSearch.getClientNumber(),chqSearch.getAssigneeName(),chqSearch.getRemarksBy(),chqSearch.getRemarkDate(),chqSearch.getPolicyNo(),chqSearch.getCallId());
 		
 		return sql;
 	}
@@ -2106,10 +2117,10 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	@Override
 	public String updateUnclaim(ChequeReprocessingModel chequeUnclaim) {
-		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set UnclaimPullFlag='N',amount=?,Indicator=?,[assign id]=?,paymentreason=?,BasePrn=?, unclaimRemarkBy=?,unclaimRemarkDate=? where policyno=?";
+		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set status='Payment Creation WIP',Ownershhip='PRODATA',current_status='Payment Creation WIP',UnclaimPullFlag='N',amount=?,Indicator=?,[assign id]=?,paymentreason=?,BasePrn=?, unclaimRemarkBy=?,unclaimRemarkDate=? where policyno=?";
 		jdbctemplate.update(sql, chequeUnclaim.getAmount(), chequeUnclaim.getIndicator(), chequeUnclaim.getAssigneeId(),
 				chequeUnclaim.getPaymentReason(), chequeUnclaim.getBasePrn(), chequeUnclaim.getUnclaimRemarkBy(),
-				chequeUnclaim.getUnclaimRemarkDate());
+				chequeUnclaim.getUnclaimRemarkDate(),chequeUnclaim.getPolicyNo());
 		return sql;
 	}
 
