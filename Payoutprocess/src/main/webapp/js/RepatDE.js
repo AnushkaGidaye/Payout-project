@@ -372,7 +372,6 @@ $(document).ready(function() {
 
 
 
-
 	$('#mAccount').change('click', function() {
 		$(this).attr('type', 'password');
 	});

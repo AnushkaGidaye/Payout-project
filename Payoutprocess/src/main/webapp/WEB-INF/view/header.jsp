@@ -863,7 +863,7 @@
 						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
-								<b>Reprocess Reversal</b>
+								<b>Reversal Reprocess </b>
 						</a>
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-4">
@@ -874,7 +874,7 @@
 											<div class="col-sm-6 col-md-6">
 
 												<a class="custom" href="../Reversal/ReprocessPage"
-													data-bs-auto-close="outside">Reprocess Reversal</a>
+													data-bs-auto-close="outside">Reversal Reprocess</a>
 
 											</div>
 

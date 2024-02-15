@@ -59,13 +59,13 @@
 
 			Policy No :<input type="text" name="policyNo" id="searchpolicyNo">
 
-			Call id :<input type="text" name="Callid" id="callidno"> 
+			Call id :<input type="text" name="callId" id="callidno"> 
 			<input
 				name=submitpol id="savebtnSearch" type="submit" value="submit">
 		</form>
 	</center>
 
-	<form action="/Payoutprocess/Cheque/SearchhData" method="post">
+	<form action="/Payoutprocess/Cheque/saveSearchPull" method="post">
 		<input type="hidden" name="status" id="status" value="${ status }">
 		<c:forEach var="searchlist" items="${ searchlist }">
 			<div class="panel panel-primary">
@@ -89,8 +89,8 @@
 								<tr>
 									<td><b>Call ID</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="Callid" id="clientId" readonly
-										value="${searchlist.getCallid() }" onDrag="return false"
+										name="callId" id="clientId" readonly
+										value="${searchlist.getCallid()}" onDrag="return false"
 										onDrop="return false" class="readonly"></td>
 								</tr>
 
@@ -113,42 +113,72 @@
 								<tr>
 									<td><b>One Rupee Flag</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-									value="${searchlist.getOneRupeeFlag()}" id="status" name="indicator" class=""></td>
+									value="${searchlist.getOneRupeeFlag()}" id="status" name="oneRupeeFlag" class=""></td>
 								</tr>
 
 								<tr>
 									<td><b>Status</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										value="${searchlist.getStatus()}" id="status2" name="assigneeId"></td>
+										value="${searchlist.getStatus()}" id="status">
+										<select id="serachstatus" name="status">
+                                                                 <option>Select</option>
+																<option >Assigned to branch</option>
+																<option >Assigned to CSU</option>
+																<option>Assigned to CSU Closure</option>
+																	<option>Awaiting drisk decision</option>
+																		<option>Call Closed</option>
+																			<option>Irisk Decision Pending</option>
+																				<option>To be send Unclaim</option>
+																					<option>To be send StopPayment</option>
+																					<option>Policy on hold</option>
+																					<option>Waiting For 1rs Output</option>
+														</select></td>
 								</tr>
 
 
 								<tr>
 									<td><b>Status2</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										value="${searchlist.getStatus2()}" id="status2" name="assigneeId"></td>
+										value="${searchlist.getStatus2()}" id="status2">
+										<select name="status2" >
+										<option>Select</option>
+										<option>Open</option>
+										<option>SCWF</option>
+										<option>STALE</option>
+										<option>UNCLAIM</option>
+										<option>Payment creation</option>
+										<option></option>
+										<option></option>
+										
+										</select></td>
 								</tr>
 
 								<tr>
 									<td><b>Base PRN</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="prn" id="name" class="" value="${searchlist.getBasePrn()} "></td>
+										name="basePrn" id="name" class="" value="${searchlist.getBasePrn()} "></td>
 								</tr>
 
 
 								<tr>
 									<td><b>Old PRN</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="prn" id="name" class="" value="${searchlist.getOldPrn()} "></td>
+										name="oldPrnRecon" id="name" class="" value="${searchlist.getOldPrn()} "></td>
 								</tr>
 
 
 
 								<tr>
 									<td><b>Discrpancy Reason</b></td>
-									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
-										onDrop="return false" class="" value="${searchlist.getDiscrepancyTag() }"></td>
+									<td>
+<!-- 									<td style="padding-left: 10px;"><input type="text" -->
+<!-- 										name="discrepancyTag" id="epmRecevDate" onDrag="return false" -->
+<%-- 										onDrop="return false" class="" value="${searchlist.getDiscrepancyTag() }"></td> --%>
+										
+										 <textarea rows="4"  id="discrepancyTag" name="discrepancyTag" cols="50"> "${searchlist.getDiscrepancyTag()}"
+														
+														</textarea>
+														</td>
 								</tr>
 
 
@@ -158,56 +188,61 @@
 							<table class="">
 
 
-
+                                 <tr>
+ 									<td><b>Call Source </b></td>
+									<td style="padding-left: 10px;"><input type="text"
+										name="callSource" id="epmRecevDate" onDrag="return false"
+										onDrop="return false" class="" value="${searchlist.getCallsource()} "></td>
+								</tr>
 
 								<tr>
 									<td><b>Aging </b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="ageing" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getAgeing()} "></td>
 								</tr>
 
 								<tr>
 									<td><b>location</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="location1" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getLocation1()} "></td>
 								</tr>
 								<tr>
 									<td><b>Account No</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="accountNo" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getAccountNo()}"></td>
 								</tr>
 								<tr>
 									<td><b>Ifsc Code</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="ifscCode" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getIfscCode()} "></td>
 								</tr>
 								<tr>
 									<td><b>Mode</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="mode" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getMode()}"></td>
 								</tr>
 
 								<tr>
 									<td><b>Client No</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="clientNumber" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getClientNumber() } "></td>
 								</tr>
 								<tr>
 									<td><b>Customer Name </b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="custFullName" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getCustomerFullName() }"></td>
 								</tr>
 								<tr>
 									<td><b>Assignee Name</b></td>
 									<td style="padding-left: 10px;"><input type="text"
-										name="paymentReason" id="epmRecevDate" onDrag="return false"
+										name="assigneeName" id="epmRecevDate" onDrag="return false"
 										onDrop="return false" class="" value="${searchlist.getAssigneeName()}"></td>
 								</tr>
 								<tr>
@@ -226,7 +261,14 @@
 										onDrop="return false" class="readonly"></td>
 								</tr>
 							</table>
+							<div class="col-sm-6 col-md-6">
+<!-- 							<button type="submit" class="save savedata" id="save" name="submit" -->
+<!-- 							value="Save" formaction="../Cheque/saveSearchPull" formmethod="post">Save</button> -->
+                                 <button type="submit" class="save savedata" id="save" name="submit"
+							value="Save" formmethod="post">Save</button>
+							</div>
 						</div>
+						
 					</div>
 				</div>
 			</div>
@@ -237,8 +279,8 @@
 
 
 					<div align="center">
-						<button type="submit" class="save savedata" id="saveSearch" name="submit"
-							value="Save" formaction="../Cheque/saveSearchPull" formmethod="post">Save</button>
+<!-- 						<button type="submit" class="save savedata" id="saveSearch" name="submit" -->
+<!-- 							value="Save" formaction="../Cheque/saveSearchPull" formmethod="post">Save</button> -->
 
 						<button type="submit" class="back backdata" id="back" name="back"
 							formaction="../Cheque/back" formmethod="post">Back</button>
