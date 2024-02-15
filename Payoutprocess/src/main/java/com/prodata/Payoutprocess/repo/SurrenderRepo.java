@@ -31,6 +31,9 @@ public interface SurrenderRepo {
 	List<String> fetchdiscripancytag();
 
 	boolean exeQuery();
+	
+	boolean DelayexeQuery();
+
 
 	/*
 	 * boolean insertDiscrCases(FreelookModel freelook);
@@ -173,5 +176,6 @@ public interface SurrenderRepo {
 	String updateHoldStatusmwpa(SurrenderModel surrender);
 
 	String updatemwpaResolve(SurrenderModel surrender);
+
 
 }

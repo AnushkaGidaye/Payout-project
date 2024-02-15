@@ -52,6 +52,15 @@ public class SurrenderController {
 
 	}
 
+//	@GetMapping("/DelayexeQuery")
+//	public String DelayexeQuery() {
+//
+//		surrenderRepo.DelayexeQuery();
+//
+//		return "Surrender";
+//
+//	}
+
 	@PostMapping("/backDE")
 	public String backDE() {
 
@@ -566,26 +575,27 @@ public class SurrenderController {
 	}
 
 	@PostMapping("/saveMWPA")
-	public String saveMWPA( @ModelAttribute SurrenderModel surrender,
-			@RequestParam("policyno") String policyno, @RequestParam("callid") String callID, Model m, HttpSession s,
-			RedirectAttributes attributes) {
+	public String saveMWPA(@ModelAttribute SurrenderModel surrender, @RequestParam("policyno") String policyno,
+			@ModelAttribute SurrenderDiscModel discrepancy, @RequestParam("callid") String callID,
+			@RequestParam("holdflag") String holdFlag, Model m, HttpSession s, RedirectAttributes attributes) {
 
 		String holdflag = surrender.getHoldflag();
+		System.out.println("Hold Flag" + holdflag);
 
-		if (surrender.getHoldflag() == "Y" ) {
+//		if (surrender.getHoldflag().equals("Y")) {
+		if (surrender != null && "Y".equals(surrender.getHoldflag())) {
 
 			String updateHold = surrenderRepo.updateHoldStatusmwpa(surrender);
 			return "redirect:/surrender/SurrenderMWPACases";
 		}
 
-		else if	  (surrender.getHoldflag() == null ) {
+		else if (surrender.getHoldflag() == null) {
 
 			String updateOneRupee = surrenderRepo.updatemwpaResolve(surrender);
 			return "redirect:/surrender/SurrenderMWPACases";
 		}
-		
-	    return "redirect:/surrender/SurrenderMWPACases";
 
+		return "redirect:/surrender/SurrenderMWPACases";
 
 	}
 

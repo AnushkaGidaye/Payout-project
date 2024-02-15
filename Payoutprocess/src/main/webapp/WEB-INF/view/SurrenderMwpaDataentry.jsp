@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Cheque MWPA Dashboard</title>
+<title>Surrender MWPA Dashboard</title>
 
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
@@ -72,8 +72,17 @@
 
 		<form action="/Payoutprocess/surrender/fetchMWPAData" method="get">
 			<input type="hidden" name="status" id="status" value="${ status }">
+			
+			
+
+			
+
 			<c:forEach var="policylist" items="${ policylist }">
 				<div class="panel panel-primary">
+				
+				<input type="text" name="holdflag" id="HoldFlag"
+				value="${policylist.getHoldflag() }">
+
 
 					<div class="panel-body" id="border">
 						<div class="panel-heading" align="center">
@@ -90,6 +99,8 @@
 											onDrop="return false" readonly
 											value="${policylist.getPolicyno()}" class="readonly"></td>
 									</tr>
+									
+									
 
 									<tr>
 										<td><b>Call ID</b></td>
@@ -105,20 +116,20 @@
 										<td><b>MWPA Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="mWPAClientId" id="mWPAClientId" onDrag="return false"
-											onDrop="return false"  value=""></td>
+											onDrop="return false" value=""></td>
 									</tr>
 
 									<tr>
 										<td><b>MWPA Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											value="" id="mWPAName" name="mWPAName" ></td>
+											value="" id="mWPAName" name="mWPAName"></td>
 									</tr>
 
 									<tr>
 										<td><b>LPPS Amount</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											value="${policylist.getLpps_amount() }" id="customerName"
-											name="customerName" ></td>
+											name="customerName"></td>
 
 									</tr>
 
@@ -126,7 +137,7 @@
 										<td><b>Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											value="${policylist.getCustid()}" id="ClientId"
-											name="clientId"  ></td>
+											name="clientId"></td>
 
 									</tr>
 									<tr>
