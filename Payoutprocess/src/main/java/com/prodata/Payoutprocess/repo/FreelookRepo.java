@@ -143,7 +143,7 @@ public interface FreelookRepo {
 
 	String updateSplitDiscrepancy(FreelookModel freelook);
 
-	String updateSplitPayment(FreelookModel freelook);
+	void updateSplitPayment(FreelookModel freelook);
 
 	List<String> exportOners();
 

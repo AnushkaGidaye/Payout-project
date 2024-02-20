@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.math.BigInteger;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -567,7 +568,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 
 	@Override
 	public void insertpayoutcontract(String contractNo, String assigneeId, String assigneeName, String clientNumber,
-			String policyStatus, String suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
+			String policyStatus, Double suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
 			String productCode, String statCode, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractNo", contractNo);
@@ -595,22 +596,22 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		String sql = "insert into [payout].[dbo].[Payout_Collection_Prompt_freelook] ([Contract_Number],[Receipt_Number],[Cust_Full_Name],[Pay_Type],[Receipt_Date],[Orig_Amount],[Cheque_Number],[Cheque_Date],[Cheque_Type],[Bank_Code],[Money_Realization_Date],[Reverse_Rept],[upl_date],[upl_name]) values  (:contractNumber,:receiptNumber,:custFullName,:payType,:receiptDate,:origAmount,:chequeNumber,:chequeDate,:chequeType,:bankCode,:moneyRealizationDate,:reverseRept,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
-
-		jdbctemplate.update(
-				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type \r\n"
-						+ " , a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,  \r\n"
-						+ " a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name], \r\n"
-						+ " a.Mapp_Flag='Web-Eft' from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].Payout_Collection_Prompt_freelook b where a.policyno=b.Contract_Number and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date > FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and a.Mapp_Flag!='IBankCases' ");
-
-		jdbctemplate.update(
-				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type \r\n"
-						+ ", a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,  \r\n"
-						+ "a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],  \r\n"
-						+ "a.Remark='Receipt Date <150 days' from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].Payout_Collection_Prompt_freelook b where a.policyno=b.Contract_Number and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date < FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and a.Mapp_Flag!='IBankCases' ");
-		
-		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set CollectionReceipt_Date = CONCAT(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'yyyy'), UPPER(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'MMM')), FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'dd'))");
-		 	
+//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+//
+//		jdbctemplate.update(
+//				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type \r\n"
+//						+ " , a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,  \r\n"
+//						+ " a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name], \r\n"
+//						+ " a.Mapp_Flag='Web-Eft' from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].Payout_Collection_Prompt_freelook b where a.policyno=b.Contract_Number and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date > FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and a.Mapp_Flag!='IBankCases' ");
+//
+//		jdbctemplate.update(
+//				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type \r\n"
+//						+ ", a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,  \r\n"
+//						+ "a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],  \r\n"
+//						+ "a.Remark='Receipt Date <150 days' from [payout].[dbo].[tbl_freelook] a,[payout].[dbo].Payout_Collection_Prompt_freelook b where a.policyno=b.Contract_Number and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date < FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and a.Mapp_Flag!='IBankCases' ");
+//		
+//		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set CollectionReceipt_Date = CONCAT(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'yyyy'), UPPER(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'MMM')), FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'dd'))");
+//		 	
 		return freelookUploadRepo.insertpayoutcollection(sql, paramList);
 	}
 
@@ -787,7 +788,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	}
 
 	@Override
-	public void insertSumAssured(String contractNumber, String totalSumInsured, List<MapSqlParameterSource> paramList) {
+	public void insertSumAssured(String contractNumber, BigInteger totalSumInsured, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractNumber", contractNumber);
 		param.addValue("totalSumInsured", totalSumInsured);
@@ -811,7 +812,7 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 
 	@Override
 	public void insertMedicalTrigger(String contractNumber, String transactionCode, String medRecdBranch,
-			String zdoctorCode, String totalSumInsured, String callID, List<MapSqlParameterSource> paramList) {
+			String zdoctorCode, BigInteger totalSumInsured, String callID, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractNumber", contractNumber);
 		param.addValue("transactionCode", transactionCode);

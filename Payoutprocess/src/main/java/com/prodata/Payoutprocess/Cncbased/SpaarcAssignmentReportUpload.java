@@ -41,17 +41,7 @@ public class SpaarcAssignmentReportUpload implements UploadProcessor {
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
-				XSSFRow row = sheet.getRow(rowIndx);
-//				if (row.getCell(0) == null)
-//					break;
-				// Assuming the data is in an Excel row and you are using Apache POI library to
-				// access cell values
-				// You can customize the data types of the variables based on your specific
-				// requirements
-
-				// Sample code for extracting the data from Excel row (replace "row" with your
-				// actual Excel row object)
-
+				XSSFRow row = sheet.getRow(rowIndx); 
 				String callID = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String custType = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
 				String recvdDate = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
@@ -64,13 +54,15 @@ public class SpaarcAssignmentReportUpload implements UploadProcessor {
 				String callType = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
 				String subType = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String owner = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
-				String commitTAT = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
+  				String ct = row.getCell(12) == null ? "" : row.getCell(12).getRawValue();
+				String commitTAT = "".equals(ct) ||ct==null? null : new String(ct);
 				String escDate = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
 				String tracker = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
 				String callSourceRef = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
 				String state = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
-				String aging = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
-				String agingHHMM = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
+				String age = row.getCell(17) == null ? "" : row.getCell(17).getRawValue();
+				String aging = "".equals(age) ||age==null? null : new String(age);
+ 				String agingHHMM = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String hni = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
 				String prodCode = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
 				String nri = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();

@@ -18,10 +18,18 @@ public class FreelookModel {
 			splitVpolicy,splitNreNro,splitVaccount,closuretype,nrenroind,checkerId,assignid,assigneeName ,prn,
 			prnCreatedDate,prnauthDate,disbursalDT,ReprocessPrn,reprocessPrnCreationDate,authDate,disbursalDate,
 			assignmentRemark,finalRemarkDate,CallCloseDate,cordyHoldCase,assignmentDate,disbursalStatus,channel,callLogDate,
-			dayAgeing,status,Discrepancy_Remark,Current_Status,statusDecision;
+			dayAgeing,status,Discrepancy_Remark,Current_Status,statusDecision,splitFlag;
  
  
 	  
+	
+	public String getSplitFlag() {
+		return splitFlag;
+	}
+
+	public void setSplitFlag(String splitFlag) {
+		this.splitFlag = splitFlag;
+	}
 
 	public String getStatusDecision() {
 		return statusDecision;
@@ -1149,7 +1157,7 @@ public class FreelookModel {
 					+ assignmentDate + ", disbursalStatus=" + disbursalStatus + ", channel=" + channel
 					+ ", callLogDate=" + callLogDate + ", dayAgeing=" + dayAgeing + ", status=" + status
 					+ ", Discrepancy_Remark=" + Discrepancy_Remark + ", Current_Status=" + Current_Status
-					+ ", statusDecision=" + statusDecision + "]";
+					+ ", statusDecision=" + statusDecision + ", splitFlag=" + splitFlag + "]";
 		}
 
 	 

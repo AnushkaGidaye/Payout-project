@@ -1,6 +1,10 @@
 package com.prodata.Payoutprocess.Cncbased;
 
+import java.math.BigInteger;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -30,12 +34,9 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 	public String processFile(MultipartFile file, HttpSession s) {
 		try {
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-
-			// Access Report 1 sheet
-			XSSFSheet report1Sheet = workbook.getSheet("Sum Assured"); // Replace "Report 1" with the actual name of your
-																	// sheet
-
-			System.out.println("Sum Assured");
+            XSSFSheet report1Sheet = workbook.getSheet("Sum Assured"); // Replace "Report 1" with the actual name of your
+ 			
+ 			System.out.println("Sum Assured");
 			if (report1Sheet != null) {
 				List<String> excelColumns1 = new ArrayList<String>();
 				XSSFRow headerRow1 = report1Sheet.getRow(0);
@@ -48,19 +49,17 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 
 				for (int rowIndx = 1; rowIndx < report1Sheet.getPhysicalNumberOfRows(); rowIndx++) {
 					XSSFRow row = report1Sheet.getRow(rowIndx);
-					String contractNumber = row.getCell(0)== null ? ""
-							: row.getCell(0).getStringCellValue();
-					String totalSumInsured = row.getCell(1) == null ? ""
-							: row.getCell(1).getStringCellValue();
-
-
-					freelookUploadService.insertSumAssured(contractNumber, totalSumInsured, paramList1);
+ 					String contractNumber = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+ 					if(contractNumber.toLowerCase().contains("sum")) break;
+	 				//String contractNumber = "".equals(cnn) || cnn==null? null :  new String(cnn);
+     				String tsi = row.getCell(1) == null ? "" : row.getCell(1).getRawValue();
+					BigInteger totalSumInsured = "".equals(tsi) ||tsi==null? null : new BigInteger(tsi);
+  					freelookUploadService.insertSumAssured(contractNumber, totalSumInsured, paramList1);
 				}
 
 				freelookUploadService.insertSumAssured(paramList1, s);
 			}
 
-			// Access Report 2 sheet
 			XSSFSheet report2Sheet = workbook.getSheet("Medical Trigger Cases"); // Replace "Report 2" with the actual name of your
 																	// sheet
 
@@ -74,21 +73,34 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 
 				List<MapSqlParameterSource> paramList2 = new ArrayList<MapSqlParameterSource>();
 
+				String contractNumber = "";
+				DateFormat Formatter = new SimpleDateFormat("MM/dd/yyyy");
 				for (int rowIndex = 1; rowIndex < report2Sheet.getPhysicalNumberOfRows(); rowIndex++) {
 					XSSFRow row = report2Sheet.getRow(rowIndex);
-					String contractNumber = row.getCell(0) == null ? ""
-							: row.getCell(0).getStringCellValue();
-					String transactionCode = row.getCell(1)== null ? ""
-							: row.getCell(1).getStringCellValue();
-					String medRecdBranch = row.getCell(2)== null ? ""
-							: row.getCell(2).getStringCellValue();
-					String zdoctorCode = row.getCell(3)== null ? ""
-							: row.getCell(3).getStringCellValue();
-					String totalSumInsured= row.getCell(4)== null ? ""
-							: row.getCell(4).getStringCellValue();
-					String callID = row.getCell(5)== null ? ""
-							: row.getCell(5).getStringCellValue();
+					
+					try {
+						contractNumber = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+					}catch(IllegalStateException e) {
+						if(e.getMessage().contains("Cannot get a text value from a numeric cell")) break;
+						
+					}
+	 				//String contractNumber = "".equals(cnn) || cnn==null? null :  new String(cnn);
+	 			   
+					String transactionCode = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+	 				//String transactionCode = "".equals(tc) || tc==null? null :  new String(tc);
 
+					Date date = row.getCell(2).getDateCellValue();
+					String medRecdBranch = date == null ? "" : Formatter.format(date);
+
+				//	String medRecdBranch = date == null ? "" : date.toString();
+ 
+					String zdoctorCode = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
+ 					 
+ 					String tsi = row.getCell(4) == null ? "" : row.getCell(4).getRawValue();
+ 					BigInteger totalSumInsured = "".equals(tsi) ||tsi==null? null : new BigInteger(tsi);
+
+					String callID = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+  					  
 					freelookUploadService.insertMedicalTrigger(contractNumber, transactionCode, medRecdBranch, zdoctorCode, totalSumInsured, callID, paramList2);
 							
 				}

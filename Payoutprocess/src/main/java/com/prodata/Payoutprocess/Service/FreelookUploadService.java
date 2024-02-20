@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Service;
 
- import java.util.List;
+ import java.math.BigInteger;
+import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
@@ -48,7 +49,7 @@ public interface FreelookUploadService {
 	public String insertpayoutcontract(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertpayoutcontract(String contractNo, String assigneeId, String assigneeName, String clientNumber,
-			String policyStatus, String suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
+			String policyStatus, Double suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
 			String productCode, String statCode, List<MapSqlParameterSource> list);
 
 	// ========================================================================================================================
@@ -95,12 +96,12 @@ public interface FreelookUploadService {
 	// ========================================================================================================================
 	public String insertSumAssured(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertSumAssured(String contractNumber, String totalSumInsured, List<MapSqlParameterSource> list);
+	public void insertSumAssured(String contractNumber, BigInteger totalSumInsured, List<MapSqlParameterSource> list);
 
 	public String insertMedicalTrigger(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertMedicalTrigger(String contractNumber, String transactionCode, String medRecdBranch,
-			String zdoctorCode, String totalSumInsured, String callID, List<MapSqlParameterSource> list);
+			String zdoctorCode, BigInteger totalSumInsured, String callID, List<MapSqlParameterSource> list);
 
  	// ========================================================================================================================
 
