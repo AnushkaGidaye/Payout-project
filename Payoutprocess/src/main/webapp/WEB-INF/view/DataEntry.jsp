@@ -294,7 +294,7 @@
 														<td>StampDuty :</td>
 														<td><input type="text" name="stampDuty"
 															style="text-align: right;"
-															value="${policylist.getStampDuty()}" id="vPolicyNo"
+															value="${policylist.getStampDuty()}" id="stampDuty"
 															onDrag="return false" onDrop="return false"
 															autocomplete="off" readonly></td>
 													</tr>
@@ -306,7 +306,9 @@
 															onDrag="return false" onDrop="return false"
 															autocomplete="off">
 															<button type="button" class="btn btn-outline-secondary"
-																onclick="myFunctioncharge()">Charges</button></td>
+																onclick="myFunctioncharge()">Charges</button>
+																<button type="button" name="clear" id="clear" class="btn btn-outline-secondary">Clear</button>
+																</td>
 													</tr>
 
 

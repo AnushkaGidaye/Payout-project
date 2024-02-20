@@ -86,6 +86,11 @@ $("#xyz").hide();
 
 
 	});
+	
+	$("#clear").click(function() {
+	  	$("#stampDuty").val("");
+		$("#medicalCharges").val("");
+	  	});
 
 
 

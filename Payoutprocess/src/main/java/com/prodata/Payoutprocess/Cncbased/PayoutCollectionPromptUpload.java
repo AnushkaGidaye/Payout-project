@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Cncbased;
 
- import java.util.ArrayList;
+ import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -38,27 +39,32 @@ public class PayoutCollectionPromptUpload implements UploadProcessor {
 			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
 				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 			}
-//				if (!validateHeader(excelColums)) {
-//					return "failed";
-//				}
-
-			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
+ 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
-//					if (row.getCell(0) == null)
-//						break;
-
+ 
 				String contractNumber = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String receiptNumber = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
 				String custFullName = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String payType = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
- 				String receiptDate = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String origAmount = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+			
+				String rd = row.getCell(4) == null ? "" : row.getCell(4).getRawValue();
+				String receiptDate = "".equals(rd) ||rd==null? null : new String(rd);
+ 				
+				String OA = row.getCell(5) == null ? "" : row.getCell(5).getRawValue();
+				String origAmount = "".equals(OA) ||OA==null? null : new String(OA);
+ 				
 				String chequeNumber = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String chequeDate = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+				
+				String cd = row.getCell(7) == null ? "" : row.getCell(7).getRawValue();
+ 				String chequeDate = "".equals(cd) ||cd==null? null : new String(cd);
+  				
 				String chequeType = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
+				
 				String bankCode = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+				
 				String moneyRealizationDate = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
+				
 				String reverseRept = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
 
 				freelookUploadService.insertpayoutcollection(contractNumber, receiptNumber, custFullName, payType,
