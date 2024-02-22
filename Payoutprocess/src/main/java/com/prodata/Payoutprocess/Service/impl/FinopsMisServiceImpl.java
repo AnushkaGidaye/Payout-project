@@ -290,7 +290,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CordysFinopsMIs]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsAging]");
 		String sql = "insert into [payout].[dbo].[tbl_FinopsAging] ( [Days],[Ageing],[upl_date],[upl_name]) "
 				+ "values(:days,:ageing, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
@@ -409,8 +409,44 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_StopPaymentFinops]");
-		String sql = "insert into [payout].[dbo].[tbl_LppsFinopsMIs] ([RecordId],[InstruNo],[AccNo],[Amt],[PaytRefNo],[PRNNo],[Clarification],[CallId],[upl_date],[upl_name])"
+		String sql = "insert into [payout].[dbo].[tbl_StopPaymentFinops] ([RecordId],[InstruNo],[AccNo],[Amt],[PaytRefNo],[PRNNo],[Clarification],[CallId],[upl_date],[upl_name])"
 				+ "values(:recordid,:instruno,:accno,:amt,:paytrefno,:prnno,:clarification,:callid,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+        return rowAff.toString();
+
+	}
+
+
+	//========================================================================================================================
+
+
+	@Override
+	public void insertCallIdUpdateFinops(String callId, String standardRemark, String reason, String finalremark,
+			List<MapSqlParameterSource> paramList) {
+		// TODO Auto-generated method stub
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callId", callId);
+		param.addValue("standardRemark", standardRemark);
+		param.addValue("reason", reason);
+		param.addValue("finalremark", finalremark);
+	    paramList.add(param);
+	
+		
+	}
+
+
+
+
+	@Override
+	public String insertCallIdUpdateFinops(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_finopsCallUpdate]");
+		String sql = "insert into [payout].[dbo].[tbl_finopsCallUpdate] ([Callid],[STANDARDREMARK],[Reason],[FinalREMARK],[upl_date],[upl_name])"
+				+ "values(:callId,:standardRemark,:reason,:finalremark,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 

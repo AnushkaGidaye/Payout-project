@@ -81,8 +81,10 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='REVERSED' where HoldReason is not null");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='Processed' where FinalRemark!='REVERSED'");
-		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_CoInitiatedMis] set AuthDate = FORMAT(cast(AuthDate as date),'dd-MM-yyyy')");
+	
+		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_CoInitiatedMis] SET AuthDate = CONVERT(varchar(10), AuthDate, 105)");
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[tbl_CoInitiatedMis] set AuthDate = FORMAT(cast(AuthDate as date),'dd-MM-yyyy')");
 		jdbctemplate.update(
 				"update a set a.BeneficiaryNameAsPerBank=b.RS1_Name,a.OneRsStatus=b.RemarkOners,a.FinRemOnersSampling=b.FinalRemarkOners from  [payout].[dbo].[tbl_CoInitiatedMis]  a ,[payout].[dbo].[tbl_coiniSamplingStatus] b where a.AccountNo=b.BANKACCKEY and  b.PYMTSURC in ('GCB','EO','FRULIP','IA','MU','SB')");
 

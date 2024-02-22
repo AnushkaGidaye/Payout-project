@@ -132,6 +132,12 @@
 																					<option>To be send StopPayment</option>
 																					<option>Policy on hold</option>
 																					<option>Waiting For 1rs Output</option>
+																					<option>Payment process, Disbursal Pending</option>
+																					<option>Payment Creation pending</option>
+																					<option>Follow Up with claim</option>
+																					<option>SCWF Reversal Pending</option>
+																						<option>Stale reversal pending</option>
+																					
 														</select></td>
 								</tr>
 

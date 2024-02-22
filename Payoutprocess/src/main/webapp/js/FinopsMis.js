@@ -40,6 +40,10 @@
                 value: 'Stop_payment_27012024JCR_New ac',
                 text: 'Stop_payment_27012024JCR_New ac'
             }));
+             $('#dropdown2').append($('<option>', {
+                value: 'CALL ID FINAL STATUS',
+                text: 'CALL ID FINAL STATUS'
+            }));
         }
     });
 });
