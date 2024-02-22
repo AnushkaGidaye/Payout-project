@@ -953,11 +953,6 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where LEN(policyno)  = 15 ");
 
-		// jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where prodcode
-		// = '' ");
-
-		// jdbctemplate.update("");
-
 		jdbctemplate.update(
 				" WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY callid ORDER BY callid) AS seq,countif FROM  [payout].[dbo].[tbl_freelook] ) \r\n"
 						+ " UPDATE t SET  countif = CASE WHEN seq = 1 THEN '1' WHEN seq = 2 THEN '2'  else '3' END");
@@ -1380,7 +1375,21 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public List<FreelookModel> FC24FLExport(String startdate, String enddate) {
-		final String query = "select policyno, paymentMode, CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN '01' END AS FactoryHouse, nmcode,IFSC_CODE, BANK_ACCOUNT_NO,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'S' END AS AccountType, [customer fullname],StampDuty,MEDICAL,ContractSuspence_amount,ContractPolicy_status, CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'COURIER' END AS DispatchBy, CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN '' END AS Branch, INSTRUCTIONS = 'Call Id -'+ callid,callid,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'LP' END AS SASCODE, CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'S' END AS SASTYPE,clientID from [payout].[dbo].[tbl_freelook] where Mapp_Flag in ('PaymentPending','EFT_RESOLVE') and ContractPolicy_status = 'FL'";
+		final String query = "select policyno, paymentMode, CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN '01' END AS FactoryHouse, \r\n"
+				+ "nmcode,IFSC_CODE, BANK_ACCOUNT_NO,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'S' END AS AccountType, \r\n"
+				+ "[customer fullname],StampDuty,MEDICAL,ContractSuspence_amount,\r\n"
+				+ "    CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN \r\n"
+				+ "    CONVERT(decimal, StampDuty) - CONVERT(decimal, MEDICAL) - CONVERT(decimal, ContractSuspence_amount) \r\n"
+				+ "    END AS Refund,\r\n"
+				+ "ContractPolicy_status, \r\n"
+				+ "CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'COURIER' END AS DispatchBy, \r\n"
+				+ "CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN '' END AS Branch, INSTRUCTIONS = 'Call Id -'+ callid,\r\n"
+				+ "callid,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'LP' END AS SASCODE, CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'S' \r\n"
+				+ "END AS SASTYPE,\r\n"
+				+ "clientID \r\n"
+				+ "from [payout].[dbo].[tbl_freelook] \r\n"
+				+ "where Mapp_Flag in ('PaymentPending','EFT_RESOLVE') \r\n"
+				+ "and ContractPolicy_status = 'FL'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
@@ -1392,7 +1401,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
 							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19));
+							rs.getString(19),rs.getString(20));
 
 					studentList.add(student);
 				}
