@@ -1,3 +1,4 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
@@ -95,7 +96,7 @@
 											<option>ALL Cordys data</option>
 											<option>CallClosedToday</option>
 											<option>Ageing</option>
-											
+											<option>CALL ID FINAL STATUS</option>
 											
 										</select>
 											</div>
@@ -171,7 +172,7 @@
 						<div class="col-md-6 col-lg-6 d-flex align-items-center">
 							<div class="card-body p-4 p-lg-5 text-black">
 
-								<form action="../exportReversal/exportfile" name="excel"
+								<form action="../exportFinops/exportfile" name="excel"
 									enctype="multipart/form-data" method="get">
 
 									<div class="d-flex align-items-center mb-3 pb-1">
@@ -184,7 +185,7 @@
 
 									<div class="form-outline" style="margin-bottom: 20px;">
 
-										<select name="chequeddropdown" id="selectchoice"
+										<select name="finopsdropdown" id="selectchoice"
 											class="selectpicker show-menu-arrow form-control form-control-md ">
 
 											<option>--------select--------</option>

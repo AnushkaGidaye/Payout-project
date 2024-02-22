@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
+import com.prodata.Payoutprocess.model.FinopsPayoutMisModel;
+
 @Component
 public interface FinopsMisRepo {
 	
@@ -12,5 +14,9 @@ public interface FinopsMisRepo {
 	List<String> exportFetchFile();
 	
     boolean executquery();
+    
+    List<FinopsPayoutMisModel> finopsMis(String startdate, String enddate);
+    
+    
 
 }

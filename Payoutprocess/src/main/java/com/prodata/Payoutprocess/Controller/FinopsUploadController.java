@@ -79,6 +79,11 @@ public class FinopsUploadController {
 			fileProcessor = context.getBean(FinopsStopPaymentFile.class);
 
 
+		}else  if ("CALL ID FINAL STATUS".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(FinopsCallStatusUpdateController.class);
+
+
 		}
 		else {
 
@@ -122,7 +127,11 @@ public class FinopsUploadController {
 
 			model.addAttribute("validationMessage", "Stop Payment File Sucessfully Uploaded ...!");
 
-		} 
+		}  else if (response.equals("CallUpdate")) {  
+
+			model.addAttribute("validationMessage", "CallID Update File Sucessfully Uploaded ...!");
+
+		}
 
 
 
