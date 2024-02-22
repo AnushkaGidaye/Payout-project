@@ -64,6 +64,7 @@ public class FreelookFC24FLExport implements ExportProcessor {
 		XSSFCell headerCell18 = rowHeader.createCell(17);
 		XSSFCell headerCell19 = rowHeader.createCell(18);
 		XSSFCell headerCell20 = rowHeader.createCell(19);
+		XSSFCell headerCell21 = rowHeader.createCell(20);
 //		XSSFCell headerCell19 = rowHeader.createCell(18);
 
 
@@ -133,33 +134,36 @@ public class FreelookFC24FLExport implements ExportProcessor {
 
 		headerCell11.setCellValue("Amount");
 		headerCell11.setCellStyle(style);
-
-		headerCell12.setCellValue("Type");
+		
+		headerCell12.setCellValue("Refund Amount");
 		headerCell12.setCellStyle(style);
 
-		headerCell13.setCellValue("DispatchBy");
+		headerCell13.setCellValue("Type");
 		headerCell13.setCellStyle(style);
 
-		headerCell14.setCellValue("BranchName");
+		headerCell14.setCellValue("DispatchBy");
 		headerCell14.setCellStyle(style);
-		
-		headerCell15.setCellValue("Instructions");
-		headerCell15.setCellStyle(style);
 
-		headerCell16.setCellValue("GMID");
+		headerCell15.setCellValue("BranchName");
+		headerCell15.setCellStyle(style);
+		
+		headerCell16.setCellValue("Instructions");
 		headerCell16.setCellStyle(style);
 
-		headerCell17.setCellValue("SAS code");
+		headerCell17.setCellValue("GMID");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("SAS type");
+		headerCell18.setCellValue("SAS code");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("OwnerId");
+		headerCell19.setCellValue("SAS type");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("OLD_PRN");
+		headerCell20.setCellValue("OwnerId");
 		headerCell20.setCellStyle(style);
+
+		headerCell21.setCellValue("OLD_PRN");
+		headerCell21.setCellStyle(style);
 		
 		
 		List<FreelookModel> transactionList = freelookRepo.FC24FLExport(startdate, enddate);
@@ -176,16 +180,17 @@ public class FreelookFC24FLExport implements ExportProcessor {
 			XSSFCell customerFullName = empDataRow.createCell(7);
 			XSSFCell stamp_duty = empDataRow.createCell(8);
 			XSSFCell medical_charges = empDataRow.createCell(9);
-			XSSFCell contractSuspence_amount = empDataRow.createCell(10);
-			XSSFCell contractPolicy_status = empDataRow.createCell(11);
-			XSSFCell dispatchBy = empDataRow.createCell(12);
-			XSSFCell branch = empDataRow.createCell(13);
-			XSSFCell instruction = empDataRow.createCell(14);
-			XSSFCell callid = empDataRow.createCell(15);
-			XSSFCell sasCode = empDataRow.createCell(16);
-			XSSFCell sasType = empDataRow.createCell(17);
-			XSSFCell clientId = empDataRow.createCell(18);
-			XSSFCell oldifsc = empDataRow.createCell(19);
+			XSSFCell refund = empDataRow.createCell(10);
+ 			XSSFCell contractSuspence_amount = empDataRow.createCell(11);
+			XSSFCell contractPolicy_status = empDataRow.createCell(12);
+			XSSFCell dispatchBy = empDataRow.createCell(13);
+			XSSFCell branch = empDataRow.createCell(14);
+			XSSFCell instruction = empDataRow.createCell(15);
+			XSSFCell callid = empDataRow.createCell(16);
+			XSSFCell sasCode = empDataRow.createCell(17);
+			XSSFCell sasType = empDataRow.createCell(18);
+			XSSFCell clientId = empDataRow.createCell(19);
+			XSSFCell oldifsc = empDataRow.createCell(20);
 
 			policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
 			paymentMode.setCellValue(transactionList.get(row - 1).getPaymentMode());
@@ -198,7 +203,8 @@ public class FreelookFC24FLExport implements ExportProcessor {
 			stamp_duty.setCellValue(transactionList.get(row - 1).getStampDuty());
 			medical_charges.setCellValue(transactionList.get(row - 1).getMedicalCharges());
 			contractSuspence_amount.setCellValue(transactionList.get(row - 1).getContractSuspence_amount());
-			contractPolicy_status.setCellValue(transactionList.get(row - 1).getContractPolicy_status());
+			contractSuspence_amount.setCellValue(transactionList.get(row - 1).getContractSuspence_amount());
+ 			refund.setCellValue(transactionList.get(row - 1).getRefund());
 			dispatchBy.setCellValue(transactionList.get(row - 1).getDispatchBy());
 			branch.setCellValue(transactionList.get(row - 1).getBranch());
 			instruction.setCellValue(transactionList.get(row - 1).getInstruction());
@@ -219,7 +225,8 @@ public class FreelookFC24FLExport implements ExportProcessor {
 			stamp_duty.setCellStyle(style1);
 			medical_charges.setCellStyle(style1);
 			contractSuspence_amount.setCellStyle(style1);
-			contractPolicy_status.setCellStyle(style1);
+			refund.setCellStyle(style1);
+ 			contractPolicy_status.setCellStyle(style1);
 			dispatchBy.setCellStyle(style1);
 			branch.setCellStyle(style1);
 			instruction.setCellStyle(style1);

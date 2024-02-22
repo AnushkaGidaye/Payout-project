@@ -2,7 +2,6 @@ package com.prodata.Payoutprocess.Cncbased;
 
  import java.math.BigInteger;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -40,6 +39,7 @@ public class PayoutCollectionPromptUpload implements UploadProcessor {
 				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 			}
  			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
+		 	
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
  
@@ -47,17 +47,22 @@ public class PayoutCollectionPromptUpload implements UploadProcessor {
 				String receiptNumber = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
 				String custFullName = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String payType = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-			
-				String rd = row.getCell(4) == null ? "" : row.getCell(4).getRawValue();
-				String receiptDate = "".equals(rd) ||rd==null? null : new String(rd);
- 				
-				String OA = row.getCell(5) == null ? "" : row.getCell(5).getRawValue();
+				long receiptDateLong =  row.getCell(4) == null ? 0 : (long)row.getCell(4).getNumericCellValue();
+				
+				String receiptDate = receiptDateLong == 0 ? "" : receiptDateLong + "";
+				
+			//	String receiptDate = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
+			//	BigInteger receiptDate = "".equals(rcd) ||rcd==null? null : new BigInteger(tsi);
+					
+			    String OA = row.getCell(5) == null ? "" : row.getCell(5).getRawValue();
 				String origAmount = "".equals(OA) ||OA==null? null : new String(OA);
  				
 				String chequeNumber = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				
-				String cd = row.getCell(7) == null ? "" : row.getCell(7).getRawValue();
- 				String chequeDate = "".equals(cd) ||cd==null? null : new String(cd);
+				//String cd = row.getCell(7) == null ? "" : row.getCell(7).getRawValue();
+				long chequeDateLong =  row.getCell(7) == null ? 0 : (long)row.getCell(7).getNumericCellValue();
+				
+				String chequeDate = chequeDateLong == 0 ? "" : chequeDateLong + "";
   				
 				String chequeType = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
 				

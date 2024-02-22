@@ -18,11 +18,19 @@ public class FreelookModel {
 			splitVpolicy,splitNreNro,splitVaccount,closuretype,nrenroind,checkerId,assignid,assigneeName ,prn,
 			prnCreatedDate,prnauthDate,disbursalDT,ReprocessPrn,reprocessPrnCreationDate,authDate,disbursalDate,
 			assignmentRemark,finalRemarkDate,CallCloseDate,cordyHoldCase,assignmentDate,disbursalStatus,channel,callLogDate,
-			dayAgeing,status,Discrepancy_Remark,Current_Status,statusDecision,splitFlag;
+			dayAgeing,status,Discrepancy_Remark,Current_Status,statusDecision,splitFlag,refund;
  
  
 	  
 	
+	public String getRefund() {
+		return refund;
+	}
+
+	public void setRefund(String refund) {
+		this.refund = refund;
+	}
+
 	public String getSplitFlag() {
 		return splitFlag;
 	}
@@ -1222,8 +1230,10 @@ public class FreelookModel {
 		ClientId = clientId;
 	}
 	
+	
+
 	public FreelookModel(String policyno, String paymentMode,  String factoryhouse, String nmcode,String ifsc, String accountNumber, 
- 			String accounttype, String customerFullName, String stampDuty, String medicalCharges, String contractSuspence_amount, String contractPolicy_status, 
+ 			String accounttype, String customerFullName, String stampDuty, String medicalCharges,  String contractSuspence_amount,String refund , String contractPolicy_status, 
 		    String dispatchBy,  String branch ,String instruction,String callid, String sasCode,
 			String sasType,String clientId) {
  		this.policyno = policyno;
@@ -1237,6 +1247,7 @@ public class FreelookModel {
  		this.stampDuty = stampDuty;
 		this.medicalCharges = medicalCharges;
  		ContractSuspence_amount = contractSuspence_amount;
+ 		this.refund = refund;
 		ContractPolicy_status = contractPolicy_status;
 		this.instruction = instruction;
 		this.dispatchBy = dispatchBy;
