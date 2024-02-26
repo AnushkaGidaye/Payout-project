@@ -34,8 +34,8 @@
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
-<spring:url value="../js/validation.js" var="validationjs" />
-<script src="${ validationjs }"></script>
+<spring:url value="../js/surrenderMWPA.js" var="surrenderMWPAjs" />
+<script src="${ surrenderMWPAjs }"></script>
 
 
 <spring:url value="../js/datePicker.js" var="datepickerjs" />
@@ -61,33 +61,47 @@
 		style="margin-top: -30px; margin-left: 20px; margin-right: 20px;">
 		<%-- 		<c:if test="${getData != null}"> --%>
 
-		<div align="center" style="margin: 12px;">
-			<b>Policy No : </b><input type="text" name="searchpolicyNo"
-				id="searchpolicyNo">
-			<button type="submit" class="search searchData" name="search"
-				id="search">Search</button>
+		<!-- 		<div align="center" style="margin: 12px;"> -->
+		<!-- 			<b>Policy No : </b><input type="text" name="searchpolicyNo" -->
+		<!-- 				id="searchpolicyNo"> -->
+		<!-- 			<button type="submit" class="search searchData" name="search" -->
+		<!-- 				formaction="/Payoutprocess/surrender/searchMWPACase" id="search">Search</button> -->
 
-			<%-- 				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button> --%>
-		</div>
+		<%-- 			<%-- 				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button> --%>
+<!-- 		--%> -->
+		<!-- 		</div> -->
 
 		<form action="/Payoutprocess/surrender/fetchMWPAData" method="get">
 			<input type="hidden" name="status" id="status" value="${ status }">
-			
-			
 
-			
+
+
+
 
 			<c:forEach var="policylist" items="${ policylist }">
 				<div class="panel panel-primary">
-				
-				<input type="text" name="holdflag" id="HoldFlag"
-				value="${policylist.getHoldflag() }">
+
+					<input type="text" name="holdflag" id="HoldFlag"
+						value="${policylist.getHoldflag() }">
 
 
 					<div class="panel-body" id="border">
 						<div class="panel-heading" align="center">
 							<b>Data Entry</b>
 						</div>
+
+						<div class="example-button container wrap"
+							style="text-align: center; margin-top: 14px;">
+
+							<a class="btn btn-rounded btn-primary" id="ICICIBank">ICICI
+								Bank</a> <a class="btn btn-rounded btn-primary" id="ICICIBankNRE">ICICI
+								Bank - NRE</a> <a class="btn btn-rounded btn-primary" id="OtherBank"
+								style="margin-left: 50px;">Other Bank</a> <a
+								class="btn btn-rounded btn-primary" id="OtherBankNRE">Other
+								Bank - NRE</a> <a class="btn btn-rounded btn-primary" id="refresh">Refresh</a>
+
+						</div>
+
 						<div class="row scriteria" id="content">
 							<div class="col-sm-6 col-md-6">
 
@@ -99,8 +113,8 @@
 											onDrop="return false" readonly
 											value="${policylist.getPolicyno()}" class="readonly"></td>
 									</tr>
-									
-									
+
+
 
 									<tr>
 										<td><b>Call ID</b></td>
@@ -116,20 +130,20 @@
 										<td><b>MWPA Client Id</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="mWPAClientId" id="mWPAClientId" onDrag="return false"
-											onDrop="return false" value=""></td>
+											onDrop="return false" value="${policylist.getMwpaclientID() }"></td>
 									</tr>
 
 									<tr>
 										<td><b>MWPA Name</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											value="" id="mWPAName" name="mWPAName"></td>
+											value="${policylist.getMwpaName() }" id="mWPAName" name="mWPAName"></td>
 									</tr>
 
 									<tr>
 										<td><b>LPPS Amount</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											value="${policylist.getLpps_amount() }" id="customerName"
-											name="customerName"></td>
+											value="${policylist.getLpps_amount() }" id="lppsAmount"
+											name="lppsAmount"></td>
 
 									</tr>
 
@@ -160,6 +174,8 @@
 										<td style="padding-left: 10px;"><input type="text"
 											name="ifscCode" id="iFSCCode" tabindex=-1
 											onDrag="return false" onDrop="return false" class=""
+											oninput="this.value=this.value.toUpperCase()"
+											onblur="getIfscDetails(this)"
 											value="${policylist.getMasterIFSC()}"></td>
 									</tr>
 
@@ -167,7 +183,8 @@
 										<td><b>NM Code</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="nMCode" id="nMCode" tabindex=-1 onDrag="return false"
-											onDrop="return false" class="" value=""></td>
+											onDrop="return false" class=""
+											value="${policylist.getMasterNmCode()}"></td>
 									</tr>
 
 									<tr>
@@ -180,19 +197,22 @@
 										<td><b>Status</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="status" id="status" onDrag="return false"
-											onDrop="return false" class="" value=""></td>
+											onDrop="return false" class=""
+											value="${policylist.getRemark()}"></td>
 									</tr>
 									<tr>
 										<td><b>Reason</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="reason" id="reason" onDrag="return false"
-											onDrop="return false" class="" value=""></td>
+											onDrop="return false" class=""
+											value="${policylist.getStandardremark()}"></td>
 									</tr>
 									<tr>
 										<td><b>Ownership</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="ownershhip" id="ownership" onDrag="return false"
-											onDrop="return false" class="" value=""></td>
+											onDrop="return false" class=""
+											value="${policylist.getOwner()}"></td>
 									</tr>
 									<tr>
 										<td><b>Remarks By</b></td>
@@ -228,7 +248,7 @@
 					formmethod="post">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
-					formaction="../surrender/backDE" formmethod="post">Back</button>
+					formaction="../surrender/surrenderhomepage" formmethod="post">Back</button>
 
 
 

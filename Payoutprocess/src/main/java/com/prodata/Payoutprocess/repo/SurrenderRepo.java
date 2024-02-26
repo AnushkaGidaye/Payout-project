@@ -31,8 +31,6 @@ public interface SurrenderRepo {
 	List<String> fetchdiscripancytag();
 
 	boolean exeQuery();
-	
-	boolean DelayexeQuery();
 
 
 	/*
@@ -177,5 +175,8 @@ public interface SurrenderRepo {
 
 	String updatemwpaResolve(SurrenderModel surrender);
 
+	SurrenderModel getIFSC(String iFSCCode);
+
+	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyno, HttpSession s);
 
 }

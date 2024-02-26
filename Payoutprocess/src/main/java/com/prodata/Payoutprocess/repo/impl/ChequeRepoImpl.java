@@ -22,12 +22,9 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.Controller.ChqDataEntryExportController;
 import com.prodata.Payoutprocess.model.Cheque;
 import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
-import com.prodata.Payoutprocess.model.DiscrepancyModel;
-import com.prodata.Payoutprocess.model.SpoolModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ChequeRepo;
 

@@ -5,6 +5,7 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,9 +14,11 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Service.SurrenderService;
+import com.prodata.Payoutprocess.model.ChequeDataEntryModel;
 import com.prodata.Payoutprocess.model.SurrenderDiscModel;
 import com.prodata.Payoutprocess.model.SurrenderModel;
 import com.prodata.Payoutprocess.model.UserModel;
@@ -289,7 +292,7 @@ public class SurrenderController {
 
 		else {
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
 			String insertdiscr = surrenderRepo.saveDis(discrepancy);
 
@@ -364,7 +367,7 @@ public class SurrenderController {
 
 		else {
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
 			String insertdiscr = surrenderRepo.saveDisDisc(discrepancy);
 
@@ -400,7 +403,7 @@ public class SurrenderController {
 
 		else {
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
 			String insertdiscr = surrenderRepo.saveDisResolved(discrepancy);
 
@@ -455,7 +458,7 @@ public class SurrenderController {
 
 		else {
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
 			String insertdiscr = surrenderRepo.saveReservedDiscpool(discrepancy);
 
@@ -572,6 +575,21 @@ public class SurrenderController {
 		m.addAttribute("displaydatadisc", displaydatadisc);
 
 		return "SurrenderMwpaDataentry";
+	}
+
+	@PostMapping("/searchMWPACase")
+	public String searchMWPACase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> policylist = surrenderService.fetchSurrenderMWPAPolicySearch(policyno, s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("count", policylist.size());
+
+		return "ToDoListSurrender";
 	}
 
 	@PostMapping("/saveMWPA")
@@ -743,7 +761,7 @@ public class SurrenderController {
 
 		else {
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
 			String insertdiscr = surrenderRepo.savetotReverseDiscpool(discrepancy);
 
@@ -751,6 +769,26 @@ public class SurrenderController {
 
 		}
 
+	}
+
+	@GetMapping("/getIfscDetails")
+	@ResponseBody
+	public SurrenderModel getIfscDetails(SurrenderModel Surrender, @RequestParam("ifscCode") String ifscCode) {
+
+		SurrenderModel ifscdetails;
+		try {
+			ifscdetails = surrenderService.getIFSC(ifscCode);
+
+			System.out.println("Ifsc ====" + ifscCode);
+
+			return ifscdetails;
+
+		} catch (EmptyResultDataAccessException e) {
+
+			e.printStackTrace();
+
+			return null;
+		}
 	}
 
 }

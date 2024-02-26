@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Cncbased;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +53,12 @@ public class AssignementCallClosureSurrender implements UploadProcessor {
 				String tracker = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String callstatus = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
 				String closedby = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String closeddate = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+				//String closeddate = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+				
+				String closeddateStr=row.getCell(5).getRawValue();
+				BigInteger closeddate = "".equals(closeddateStr) || closeddateStr == null
+						|| "#NA".equalsIgnoreCase(closeddateStr)||"#N/A".equalsIgnoreCase(closeddateStr) ? null : new BigInteger(closeddateStr);
+				
 				String recvdby = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String subtype = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 				String committat = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();

@@ -65,4 +65,9 @@ public interface SurrenderService {
 
 	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID);
 
+	SurrenderModel getIFSC(String iFSCCode);
+
+	List<SurrenderModel> fetchSurrenderMWPAPolicySearch(String policyno, HttpSession s);
+
+
 }

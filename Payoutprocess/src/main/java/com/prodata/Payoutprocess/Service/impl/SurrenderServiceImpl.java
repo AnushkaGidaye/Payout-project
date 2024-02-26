@@ -165,4 +165,14 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return surrenderRepo.fetchSurrenderMWPAPolicy(policyNo, s, callID);
 		}
 
+	@Override
+	public SurrenderModel getIFSC(String ifscCode) {
+		return surrenderRepo.getIFSC(ifscCode);
+		}
+
+	@Override
+	public List<SurrenderModel> fetchSurrenderMWPAPolicySearch(String policyno, HttpSession s) {
+		return surrenderRepo.fetchSurrenderMWPAPolicy(policyno, s);
+		}
+
 }
