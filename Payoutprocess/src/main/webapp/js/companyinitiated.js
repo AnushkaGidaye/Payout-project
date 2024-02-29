@@ -5,6 +5,17 @@ $(document).ready(function() {
 //            $("#executebtn").show();
 //        }
 	
+// 	var Ifsc  = $("#ifscCode").val()
+//         if (Ifsc.substring(0, 5) === "ICICI") {
+//			  $("#paymentmode").val('5');
+//			  $("#nrenroind").val('NRE');
+//          
+//          } else {
+//			   $("#paymentmode").val('B');
+//			  $("#nrenroind").val('NRO');
+//			  
+//         }
+    
 	
 	$("#coinidisbtn").hide();
 	$("#dropdownfiles").change(function() {
@@ -18,10 +29,48 @@ $(document).ready(function() {
    
 		
 });
-	
-	var mainpaymentmode = $("#mainpaymentmode").val();
 
-	if (mainpaymentmode === '5') {
+//$("#ifscCode").blur(function()
+//	 {
+//		  let text = data[i].ifscCode;
+//				let ifsc = text.substring(0,4);	
+//				
+//				if (ifsc = "ICICI") {
+//					$("#mainPaymentMode").val("5");
+//					$("#nrenroind").val("NRO");
+//
+//				} else {
+//					
+//				}
+//   
+//	});
+	
+
+//
+//var iffsc = $("#ifscCode").blur(function() {
+//	
+//	for (var i = 0; i < iffsc.length; i++) {
+//						
+//			 
+//				$("#ifscCode").val(iffsc[i].ifsccode)													
+//			  	let text = iffsc[i].ifscCode;
+//				let ifsc = text.substring(0,4);					
+//			    alert(ifsc)
+//				if (ifsc === "ICIC") {
+//					$("#mainPaymentMode").val("5");
+//					$("#nrenroind").val("NRO");
+//				} else {
+//					 alert("Invalid");
+//				}
+//				
+//				}	
+//	 
+//});
+
+  
+	var mainpaymentmode = $("#mainPaymentMode").val();
+
+	if (mainpaymentmode == "5") {
 	    $("#yesNroNre").prop('checked', true);
 	    $("#nrenroind").val('NRO');
 	    
@@ -187,6 +236,9 @@ $(document).ready(function() {
 	}
 	
 	
+	
+		
+	
 
 
 	$("#adddiscr").hide();
@@ -284,6 +336,38 @@ $(document).ready(function() {
 //						}
 //					});
 	
+	$("#Vaccountnumber").blur(function()
+	 {
+		 var aavaccno = $("#avaccno").val();
+		 var Vaccountnumber = $("#Vaccountnumber").val();
+	 	 if (aavaccno != Vaccountnumber){
+			 
+			 
+			 var policyData = {};
+			 policyData["vaccNo"] = $("#Vaccountnumber").val();
+ 
+ 			 $.ajax({
+				 type: "GET",
+				 url: "/Payoutprocess/baseFileT_04/getOneRsName",
+				 cache: false,
+				 data: policyData,
+				 success: function(data) {
+					 
+					 $("#onersname").val(data.t04_sheet_BeneName);
+					 $("#onersaccno").val(data.t04_onersaccno);
+					 $("#onersifsc").val(data.t04_onersifsc);
+					 $("#bankStatus").val(data.t04_bank_status);
+					 $("#bankRemark").val(data.t04_bank_remark);
+				 	 
+					 }
+
+		 });
+	  }
+	
+	});
+	
+	
+	
 					$("#search").click(function() {
 
 						var policyData = {};
@@ -350,9 +434,7 @@ $(document).ready(function() {
 							url : "/Payoutprocess/baseFileT_04/Search",
 							cache : false,
 							data : policyData,
-							success : function(data) {
-								
-								$("#policyno").val(data.policyno);
+							success : function(data) {	$("#policyno").val(data.policyno);
 								$("#clientId").val(data.clientid);
 								$("#dueDate").val(data.deuDate);
 								$("#mainPaymentMode").val(data.mainPaymentMode);
@@ -363,22 +445,29 @@ $(document).ready(function() {
 								$("#epmRecevDate").val(data.epmRecevDate);
 								$("#epmCallDesc").val(data.epmCallDesc);
 								$("#epmAccNumber").val(data.epmAccNumber);
-								$("#accountnumber").val(data.accountnumber);
+								$("#accountnumber").val(data.t04_AccNo);
 								$("#Vaccountnumber").val(data.accountnumber);
 								$("#ifscCode").val(data.ifsccode);
-								$("#nmcode").val(data.nmcode);
+								$("#nmcode").val(data.bankacc);
+							//	$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
 								$("#branchname").val(data.branchname);
-								$("#onersname").val(data.onersname);
-								$("#onersaccno").val(data.onersaccno);
-								$("#onersifsc").val(data.onersifsc);
-								$("#bankStatus").val(data.bankStatus);
-								$("#bankRemark").val(data.bankRemarks);
+								$("#onersname").val(data.t04_sheet_BeneName);
+								$("#onersaccno").val(data.t04_onersaccno);
+								$("#onersifsc").val(data.t04_onersifsc);
+								$("#bankStatus").val(data.t04_bank_status);
+								$("#bankRemark").val(data.t04_bank_remark);
 								$("#customername").val(data.customername);
+							 	$("#srcebus").val(data.srcebus);
+								$("#trusteeID").val(data.trusteeclientid);
+								$("#trusteeName").val(data.trusteename);
+								$("#Vaccountnumber").val(data.t04_AccNo);
+							 
+
 
 							}
 
@@ -758,6 +847,24 @@ $(document).ready(function() {
 												
 									});
 	 
+	 
+	 $("#ifscCode").blur(function() {
+		
+    var ifscCodeValue = $(this).val(); // Get the value of #ifscCode element
+    var ifsc = ifscCodeValue.substring(0, 4); // Extract the first 4 characters
+		 var ss = 'ICIC0000001'; // Assuming this is the correct value you want to compare with ifscCodeValue
+
+		 if (ifscCodeValue === ss) {
+			 $("#nmcode").val('000229000');
+		 }
+   else if (ifsc === "ICIC") {
+       var mai =  $("#mainPaymentMode").val('5');
+       var mai2 =  $("#mainPaymentMode2").val('5');
+       var nre =  $("#nrenroind").val('NRO');
+    } else {
+      
+    }
+});
 
 	
 	

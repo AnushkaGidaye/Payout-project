@@ -82,6 +82,10 @@
 						class="fa-solid fa-external-link"></i></span> <span class="title"
 					id="lef">TPP Cases</span>
 			</a></li>
+			<li><a href="../Nbr/TppResolve"> <span class="icon"><i
+						class="fa-solid fa-external-link"></i></span> <span class="title"
+					id="lef">TPP Resolve Cases</span>
+			</a></li>
 			 
 
 <!-- 			<li><a href="../freelook/FreelookMedicalTab"> <span -->

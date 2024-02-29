@@ -30,4 +30,12 @@ public interface NbrUploadService {
 
 	public String insertsparrcassignment(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	void insertthirdpartypaymentNbr(String applicationNumber, String contractNumber, String thirdPartyName,
+			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
+			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
+			String receiptNumber, String panCard, String ckycNumber, String dateTime,
+			List<MapSqlParameterSource> paramList);
+
+	public String insertthirdpartypaymentNbr(List<MapSqlParameterSource> paramList, HttpSession s);
+
 }

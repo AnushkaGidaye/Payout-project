@@ -633,6 +633,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public String updateSplitPayment(FreelookModel freelook) {
+ 
 
 		String sql ="update [payout].[dbo].[tbl_freelook] set SplitFlag='SplitY',splitClientType=?,splitVpolicy=?,splitNreNro=?,splitPaymentMode=?,splitMaccount=?,splitVaccount=?,splitMifsc= ?,splitInstruction=? where policyno=?";
 		  jdbctemplate.update(sql,freelook.getSplitclientType(),freelook.getSplitVpolicy(),freelook.getSplitNreNro(),freelook.getSplitpaymentMode(),freelook.getSplitaccountNumber(),freelook.getVaccount(), freelook.getSplitifsc(),freelook.getSplitinstructions()
@@ -744,8 +745,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_freelook] set SPAARCREMARKS = Discrepancy_Remark  where Discrepancy_Remark is not null and Discrepancy_Remark !=''");
 		
-		final String query = " select callid,'COPS','Finops-Payouts','Finops-Payouts', Discrepancy_Remark,'PDR'from [payout].[dbo].[tbl_freelook] where  \r\n"
-				+ "	Mapp_Flag = 'DiscrepancyY' AND  Current_Status = 'DISCREPANCY POOL' and  upl_date between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts', Discrepancy_Remark,'PDR'from [payout].[dbo].[tbl_freelook] where  \r\n"
+				+ "Mapp_Flag = 'DiscrepancyY' and  upl_date between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
@@ -1003,12 +1004,16 @@ public class FreelookRepoImpl implements FreelookRepo {
 					+ " and callsource not in ('Legal','SRU') and not exists (select 1 from [payout].[dbo].[tbl_freelook] s where s.callid=c.callid)");
 			
 			jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where prodcode like '%G%'");
+			
 	
+			jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where LEN(policyno) = 15 ");
+
+			
 		//	jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where prodcode  = '' ");
 	
 		//	jdbctemplate.update("");
 			
-			jdbctemplate.update(" WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY callid ORDER BY callid) AS seq,countif FROM  [payout].[dbo].[tbl_freelook] ) \r\n"
+			jdbctemplate.update("WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY callid ORDER BY callid) AS seq,countif FROM  [payout].[dbo].[tbl_freelook] ) \r\n"
 					+ " UPDATE t SET  countif = CASE WHEN seq = 1 THEN '1' WHEN seq = 2 THEN '2'  else '3' END");
 			
 			jdbctemplate.update("delete from [payout].[dbo].[tbl_freelook] where countif!='1'");
@@ -1493,7 +1498,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	
 	@Override
 	public List<FreelookModel> MISExport(String startdate, String enddate) {
-		final String query = "select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' from tbl_freelook where Mapp_Flag not in ('IBankCases')";
+		final String query = "  select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' from tbl_freelook where Mapp_Flag != 'IBankCases'";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {

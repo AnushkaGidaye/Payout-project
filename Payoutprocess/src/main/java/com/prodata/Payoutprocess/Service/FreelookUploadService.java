@@ -182,10 +182,8 @@ public interface FreelookUploadService {
 			List<MapSqlParameterSource> paramList);
 
 	public String insertsparrcassignmentRE(List<MapSqlParameterSource> paramList, HttpSession s);
-
  
 	
-
 }
 	
   

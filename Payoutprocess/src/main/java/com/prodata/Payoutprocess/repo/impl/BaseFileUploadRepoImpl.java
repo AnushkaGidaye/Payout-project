@@ -198,6 +198,59 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		}
 	}
 
+//	@Override
+//	public List<BaseFileStatus> marqueCountt04() {
+//
+//		List<BaseFileStatus> li = jdbctemplate.query("select \r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where [accno remark] != 'No Mandate' and T04_Flag = 'Y' and finalRemark='Ok To Process OneRS') as okToProcessOneRs,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where  T04_Flag = 'Y' and remark in  ('Need To Be Check','Partial OK') and  [accno remark] != 'No Mandate') as checkingDone,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where remark='Partial OK' and [accno remark] != 'No Mandate' and T04_Flag = 'Y') as partialOkPending,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'N' and T04_Flag = 'Y') as partialOkDone,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where remark='Need To Be Check' and [accno remark] != 'No Mandate' and T04_Flag = 'Y') as needToBeCheckPending,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'N' and T04_Flag = 'Y') as needToBeCheckDone,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where remark='One Rs Not Found' and [accno remark] != 'No Mandate' and T04_Flag = 'Y') as oneRsNotFound,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile] \r\n"
+//				+ "where remark like '%discre%' and [accno remark] != 'No Mandate' and T04_Flag = 'Y') as discrepancy,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile]\r\n"
+//				+ "where [accno remark] = 'No Mandate' and T04_Flag = 'Y') as noMandate,\r\n"
+//				+ "(select count(*) as count from [payout].[dbo].[payoutfile]) as consoCount\r\n"
+//				+ "",	new MarqueRowMapper());
+//		return li;
+//	}
+
+	@Override
+	public List<BaseFileStatus> marqueCount04() {
+
+		List<BaseFileStatus> li = jdbctemplate.query("select \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04]   \r\n"
+				+ " where T04_Remarks='Ok To Process') as okToProcessOneRs,  \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04]  \r\n"
+				+ " where T04_Flag='Y' and T04_Remarks in ('Need To Be Check','Partial OK') and T04_Remarks != 'No Mandate Found') as checkingDone,  \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04]  \r\n"
+				+ " where T04_Remarks='Partial OK' and T04_Remarks != 'No Mandate Found' and T04_Flag='N') as partialOkPending,  \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04]   \r\n"
+				+ " where T04_Remarks='Partial OK' and status != 'Discrepancy' and T04_Flag = 'Y') as partialOkDone, \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04]  \r\n"
+				+ " where T04_Remarks='Need To Be Check' and T04_Remarks != 'No Mandate Found' and T04_Flag='N') as needToBeCheckPending,  \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks='Need To Be Check'  \r\n"
+				+ " and T04_Remarks='Need To Be Check' and T04_Flag = 'Y`') as needToBeCheckDone,  \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04]  \r\n"
+				+ " where T04_Remarks='One Rs Not Found' and T04_Remarks != 'No Mandate Found' and T04_Flag != 'D') as oneRsNotFound,  \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04]  \r\n"
+				+ " where T04_Remarks= 'Discrepacy' and T04_Flag='N') as discrepancy,  \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04] \r\n"
+				+ " where T04_Remarks = 'No Mandate Found' and  T04_Flag = 'Y') as noMandate,   \r\n"
+				+ "  (select count(*) as count from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks is not null ) as consoCount",	new MarqueRowMapper());
+		return li;
+	}
+
 	
 
 }

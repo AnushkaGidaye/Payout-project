@@ -35,9 +35,24 @@ public interface BaseFileT_04Repo {
 	
 	public BaseFile insertOneRsNotDone(BaseFile coinitiated, String policyno);
 
-//	BaseFile gett4Discrepancy(String empId);
-//
-//	int getLatestCountDiscrepancy();
+	BaseFile gett4Discrepancy(String empId);
+
+	int getLatestCountDiscrepancy();
+
+ 
+	int getLatestCountDataEntry(String empId, String currentdate);
+
+	BaseFile getappDetailsDataEntry(String empId);
+
+	BaseFile searchpolicyDiscrepancy(String policyData);
+
+	BaseFile searchpolicyDataEntry(String policyData);
+
+	boolean insertDataEntry(BaseFile coinitiated, String policyno);
+
+	boolean insertdiscrepancy(BaseFile coinitiated, String policyno);
+
+	BaseFile getOneRsDetails(String vaccNo);
 	
 	
 }

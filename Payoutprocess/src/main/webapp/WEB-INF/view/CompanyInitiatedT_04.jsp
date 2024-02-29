@@ -52,7 +52,9 @@
 			</div>
 
 			<form action="/Payoutprocess/baseFileT_04/save" method="post">
-				<input type="hidden" name="status" id="status" value="${ status }">
+ 				<input type="hidden" name="status" id="status" value="${ status }"> 
+<%--				<input type="text" name="t04remarks" id="status" value="${getData.getT04remark()}">--%>
+				
 
 				<div class="panel panel-primary">
 
@@ -171,7 +173,7 @@
 							<b>Validation to EPM details</b>
 						</div>
 						<div class="row scriteria" id="content">
-							<div class="col-sm-6 col-md-6">
+							<div class="col-sm-4 col-md-4">
 								<table class="fdetails">
 
 									<tr>
@@ -188,13 +190,12 @@
 									</tr>
 
 									<tr>
-										<td><b>Payment Mode </b></td>
-										<td style="padding-left: 10px;"><select
-											name="paymentmode" id="paymentmode" style="width: 185px"
-											tabindex=10>
-												<option value="select">---- Select ----</option>
-										</select></td>
+										<td><b>Payment mode</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											value="${getData.getMainPaymentMode() }" id="mainPaymentMode"
+											name="mainPaymentMode" readonly class="readonly"></td>
 									</tr>
+
 
 									<tr>
 										<td><b>Account No </b></td>
@@ -202,7 +203,7 @@
 											id="accountnumber" onblur="getmaccountno(this)"
 											class="readonly" readonly
 											onkeypress="return IsAlphaNumeric(event)"
-											value="${getData.getAccountnumber() }" name="Accountnumber"
+											value="${getData.getT04_AccNo()}" name="Accountnumber"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=12><input type="radio"
 											id="yesAcc" name="accNo" value="Yes" style="width: 30px">Yes
@@ -214,7 +215,7 @@
 										<td><b>V Account No </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											id="Vaccountnumber" name="Vaccountnumber" readonly
-											class="readonly" value="${getData.getAccountnumber() }"
+											class="readonly" value="${getData.getT04_AccNo()}"
 											onkeypress="return IsAlphaNumeric(event)"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=13><input type="radio"
@@ -238,7 +239,7 @@
 									<tr>
 										<td><b>NM Code </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="nmcode" id="nmcode" value="${getData.getNmcode() }"
+											name="nmcode" id="nmcode" value="${getData.getBankacc()}"
 											readonly tabindex=-1 value="" onDrag="return false"
 											onDrop="return false" class="readonly"><input
 											type="radio" id="yesNmCode" name="nmCode" value="Yes"
@@ -248,7 +249,7 @@
 
 								</table>
 							</div>
-							<div class="col-sm-6 col-md-6">
+							<div class="col-sm-4 col-md-4">
 								<table class="fdetails">
 									<tr>
 										<td><b>Assignee Id </b></td>
@@ -321,9 +322,41 @@
 											readonly tabindex=-1 value="${getData.getBranchname() }"
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>
+									 
+								</table>
+							</div>
+							<div class="col-sm-4 col-md-4">
+								<table class="fdetails">
+								 
+									<tr>
+										<td><b>Srcebus</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="srcebus" style="width: 308px" id="srcebus"
+											readonly tabindex=-1 value="${getData.getSrcebus() }"
+											onDrag="return false" onDrop="return false" class="readonly"></td>
+									</tr>
+
+									<tr>
+										<td><b>Trustee Id </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="trusteeId" style="width: 308px" id="trusteeID" readonly
+											tabindex=-1 value="${getData.getTrusteeclientid() }"
+											onDrag="return false" onDrop="return false" class="readonly"></td>
+									</tr>
+
+<tr>
+										<td><b>Trustee Name </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="trusteName" style="width: 308px" id="trusteeName" readonly
+											tabindex=-1 value="${getData.getTrusteename() }"
+											onDrag="return false" onDrop="return false" class="readonly"></td>
+									</tr>
+									
+
 
 								</table>
 							</div>
+							
 						</div>
 					</div>
 				</div>
@@ -336,18 +369,19 @@
 						<div class="row scriteria" id="content">
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
-									<tr>
-										<td><b>Re1 Customer Name </b></td>
+									
+										<tr>
+										<td><b>Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="onersname" id="onersname" readonly tabindex=-1
-											value="${getData.getOnersname() }" style="width: 360px"
-											class="readonly"></td>
+											name="customername" id="customername" tabindex=-1
+											value="${getData.getCustomername() }" class="readonly"
+											style="width: 380px"></td>
 									</tr>
-
+									
 									<tr>
 										<td><b>Re1 Account Number </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="onersaccno" readonly value="${getData.getOnersaccno() }"
+											id="onersaccno" readonly value="${getData.getT04_AccNo() }"
 											name="onersaccno" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
@@ -356,14 +390,14 @@
 										<td><b>Re1 IFSC code </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="onersifsc" id="onersifsc" readonly
-											value="${getData.getOnersifsc() }" onDrag="return false"
+											value="${getData.getT04_onersifsc() }" onDrag="return false"
 											onDrop="return false" autocomplete="off" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>Bank Status </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="bankStatus" readonly value="${getData.getBankStatus() }"
+											id="bankStatus" readonly value="${getData.getT04_bank_status() }"
 											name="bankStatus" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
@@ -372,7 +406,7 @@
 										<td><b>Bank Remark </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											style="width: 360px" id="bankRemark" readonly
-											value="${getData.getBankRemarks() }" name="bankRemarks"
+											value="${getData.getT04_bank_remark() }" name="bankRemarks"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
@@ -381,12 +415,13 @@
 							</div>
 							<div class="col-sm-6 col-md-6">
 								<table class="fdetails">
+
 									<tr>
-										<td><b>Customer Name </b></td>
+										<td><b>Re1 Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="customername" id="customername" tabindex=-1
-											value="${getData.getCustomername() }" class="readonly"
-											style="width: 380px"></td>
+											name="onersname" id="onersname" readonly tabindex=-1
+											value="${getData.getT04_sheet_BeneName() }" style="width: 360px"
+											class="readonly"></td>
 									</tr>
 
 

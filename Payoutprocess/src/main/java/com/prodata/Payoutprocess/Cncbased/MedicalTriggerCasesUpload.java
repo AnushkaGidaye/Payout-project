@@ -50,9 +50,14 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 					XSSFRow row = report1Sheet.getRow(rowIndx);
 					String contractNumber = row.getCell(0)== null ? ""
 							: row.getCell(0).getStringCellValue();
-					String totalSumInsured = row.getCell(1) == null ? ""
-							: row.getCell(1).getStringCellValue();
-
+					String totalSumInsured = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue().trim();
+					String trnNum1 = null, trnAmt1 = null;
+					if(totalSumInsured != null) {
+						String[] trnArr1 = totalSumInsured.split(" ");
+						trnNum1 = trnArr1[0];
+						trnAmt1= trnArr1[trnArr1.length -1 ];
+					}
+				 
 
 					freelookUploadService.insertSumAssured(contractNumber, totalSumInsured, paramList1);
 				}

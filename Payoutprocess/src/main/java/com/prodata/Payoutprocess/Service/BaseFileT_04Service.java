@@ -35,8 +35,22 @@ public interface BaseFileT_04Service {
 
 	public List<BaseFileStatus> countOfT04();
  
-// 	BaseFile gett4Discrepancy(String empId);
-//
-//	int getLatestCountDiscrepancy();
+ 	BaseFile gett4Discrepancy(String empId);
+
+	int getLatestCountDiscrepancy();
+
+	int getLatestCountDataEntry(String userName, String currentdate);
+
+	BaseFile getappDetailsDataEntry(String empid);
+
+	BaseFile searchpolicyDiscrepancy(String policyData);
+
+	BaseFile searchpolicyDataEntry(String policyData);
+
+	boolean insertDataEntry(BaseFile coinitiated, String policyno);
+
+	boolean insertdiscrepancy(BaseFile coinitiated, String policyno);
+
+	BaseFile getOneRsDetails(String policyData);
 
 }

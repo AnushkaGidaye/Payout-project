@@ -91,15 +91,50 @@ public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
 	}
 
 	 
-//	@Override
-//	public BaseFile gett4Discrepancy(String empId) {
-//		return basefilerepo.gett4Discrepancy(empId);
-//	}
-//
-//	@Override
-//	public int getLatestCountDiscrepancy() {
-//		return basefilerepo.getLatestCountDiscrepancy();
-//	}
+	@Override
+	public BaseFile gett4Discrepancy(String empId) {
+		return basefilerepo.gett4Discrepancy(empId);
+	}
+
+	@Override
+	public int getLatestCountDiscrepancy() {
+		return basefilerepo.getLatestCountDiscrepancy();
+	}
+
+	@Override
+	public int getLatestCountDataEntry(String empId, String currentdate) {
+		return basefilerepo.getLatestCountDataEntry(empId, currentdate);
+		}
+
+	@Override
+	public BaseFile getappDetailsDataEntry(String empId) {
+		return basefilerepo.getappDetailsDataEntry(empId);
+	}
+
+	@Override
+	public BaseFile searchpolicyDiscrepancy(String policyData) {
+		return basefilerepo.searchpolicyDiscrepancy(policyData);
+	}
+
+	@Override
+	public BaseFile searchpolicyDataEntry(String policyData) {
+		return basefilerepo.searchpolicyDataEntry(policyData);
+		}
+
+	@Override
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertDataEntry(coinitiated, policyno);
+		}
+
+	@Override
+	public boolean insertdiscrepancy(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertdiscrepancy(coinitiated, policyno);
+		}
+
+	@Override
+	public BaseFile getOneRsDetails(String vaccNo) {
+		return basefilerepo.getOneRsDetails(vaccNo);
+		}
 	 
 
 	// ------------------------------------------------------------------------------------------------------------------------

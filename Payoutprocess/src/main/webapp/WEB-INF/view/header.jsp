@@ -83,26 +83,26 @@
 					<ul class="navbar-nav mx-auto mb-2 mb-lg-0">
 
 
-						<li class="nav-item dropdown dropdown-mega position-static">
-							<a class="nav-link1 dropdown-toggle" href="#"
-							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
-								<b>Branch</b>
-						</a>
-							<div class="dropdown-menu shadow" style="margin-left: 500px;width: -webkit-fill-available;">
-								<div class="border container-fluid">
-									<div class="row">
-										<div class="col-sm-4 col-md-4">
+<!-- 						<li class="nav-item dropdown dropdown-mega position-static"> -->
+<!-- 							<a class="nav-link1 dropdown-toggle" href="#" -->
+<!-- 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183; -->
+<!-- 								<b>Branch</b> -->
+<!-- 						</a> -->
+<!-- 							<div class="dropdown-menu shadow" style="margin-left: 500px;width: -webkit-fill-available;"> -->
+<!-- 								<div class="border container-fluid"> -->
+<!-- 									<div class="row"> -->
+<!-- 										<div class="col-sm-4 col-md-4"> -->
 
-											<a class="custom" href="../branch/ExportReport"
-												data-bs-auto-close="outside">Export</a>
+<!-- 											<a class="custom" href="../branch/ExportReport" -->
+<!-- 												data-bs-auto-close="outside">Export</a> -->
 
-										</div>
+<!-- 										</div> -->
 
 
-									</div>
-								</div>
-							</div>
-						</li>
+<!-- 									</div> -->
+<!-- 								</div> -->
+<!-- 							</div> -->
+<!-- 						</li> -->
 
 						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"

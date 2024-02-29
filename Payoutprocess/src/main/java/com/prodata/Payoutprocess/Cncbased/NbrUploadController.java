@@ -9,6 +9,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -75,8 +76,12 @@ public class NbrUploadController {
 		}  	else if ("Spaarc Assignment Report-Daily".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(NbrSpaarcAssignmentReportUpload.class);
-		}	 
-  		else {
+		}	
+		else if ("Third Party Payment Data".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(NbrThirdPartyPaymentDataUpload.class);
+			
+		}else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
 
@@ -86,6 +91,7 @@ public class NbrUploadController {
 
 		String response = fileProcessor.processFile(file, s);
 
+		
 		 if (response.equals("payoutcontractsucess")) {
 
 			model.addAttribute("validationMessage", "Payout Contract level prompt File Sucessfully Uploaded ...!");
@@ -97,6 +103,10 @@ public class NbrUploadController {
 
 			model.addAttribute("validationMessage", "Spaarc Assignment Report File Sucessfully Uploaded ...!");
 		} 
+		 else if (response.equals("thirdpartysucess")) {
+
+				model.addAttribute("validationMessage", "Third Party Payment Report File Sucessfully Uploaded ...!");
+			} 
 		
 		 
 		 else if (response.equals("column")) {
@@ -112,5 +122,7 @@ public class NbrUploadController {
 
 		return "NewBusinessRefund";
 	}
+
+ 
  
 }

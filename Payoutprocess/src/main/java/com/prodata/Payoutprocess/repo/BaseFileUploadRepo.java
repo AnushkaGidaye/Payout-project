@@ -46,5 +46,7 @@ public interface BaseFileUploadRepo {
 	public List<BaseFileStatus> getReport(String startDate, String endDate, String empList);
 
 	List<BaseFileStatus> marqueCount();
+	
+	List<BaseFileStatus> marqueCount04();
 
 }
