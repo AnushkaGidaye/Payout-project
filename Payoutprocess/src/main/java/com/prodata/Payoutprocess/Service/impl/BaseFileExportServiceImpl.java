@@ -23,12 +23,14 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
 import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
 import com.prodata.Payoutprocess.model.ExportMandateVerification;
 import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
+import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
@@ -533,6 +535,67 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	public List<Export_SamplingFile> SamplingConsoReport() {
 		return companyinitiatedexportrepo.SamplingConsoReport();
 	}
+	
+	@Override
+	public List<Export_SamplingFile> okToProcessStatusFileT04() {
+		return companyinitiatedexportrepo.okToProcessStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> CheckingOkCasesT04() {
+		return companyinitiatedexportrepo.CheckingOkCasesT04();
+
+	}
+
+	@Override
+	public List<Export_SamplingFile> CheckingDiscrepancyCasesT04() {
+		return companyinitiatedexportrepo.CheckingDiscrepancyCasesT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkStatusFileT04() {
+		return companyinitiatedexportrepo.partialOkStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkPendingStatusFileT04() {
+		return companyinitiatedexportrepo.partialOkPendingStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckStatusFileT04() {
+		return companyinitiatedexportrepo.needToBeCheckStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckPendingStatusFileT04() {
+		return companyinitiatedexportrepo.needToBeCheckPendingStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> oneRsNotDoneStatusFileT04() {
+		return companyinitiatedexportrepo.oneRsNotDoneStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> discrepancyCaseStatusFileT04() {
+		return companyinitiatedexportrepo.discrepancyCaseStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> noMandateT04() {
+		return companyinitiatedexportrepo.noMandateT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> SamplingConsoReportT04() {
+		return companyinitiatedexportrepo.SamplingConsoReportT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> referToIpruT04() {
+		return companyinitiatedexportrepo.referToIpruT04();
+		}
 
 	@Override
 	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
@@ -575,4 +638,22 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.co_initiatedOneRsDataT01(startdate, enddate);
 	}
 
+	@Override
+	public List<Export_MandateAttachFile> MandateAttached(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateAttached(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> MandateDetachedReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateDetachedReport(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportReferToIpru> refertoIpru(String startdate, String enddate) {
+		return companyinitiatedexportrepo.refertoIpru(startdate, enddate);
+		}
+
+
+
+	
 }

@@ -9,7 +9,9 @@ import com.prodata.Payoutprocess.model.ExportIBankManual;
 import com.prodata.Payoutprocess.model.ExportMandateVerification;
 import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
+import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
+import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
 
@@ -78,4 +80,34 @@ public interface BaseFileExportService {
 	List<ExportPayoutFile> co_Initiated_EpmExportConsoT01(String startdate, String enddate);
 	
 	List<ExportOneRsData> co_initiatedAllOneRsDataT01(String startdate, String enddate);
+
+	List<Export_SamplingFile> okToProcessStatusFileT04();
+
+	List<Export_SamplingFile> CheckingOkCasesT04();
+
+	List<Export_SamplingFile> CheckingDiscrepancyCasesT04();
+
+	List<Export_SamplingFile> partialOkStatusFileT04();
+
+	List<Export_SamplingFile> partialOkPendingStatusFileT04();
+
+	List<Export_SamplingFile> needToBeCheckStatusFileT04();
+
+	List<Export_SamplingFile> needToBeCheckPendingStatusFileT04();
+
+	List<Export_SamplingFile> oneRsNotDoneStatusFileT04();
+
+	List<Export_SamplingFile> discrepancyCaseStatusFileT04();
+
+	List<Export_SamplingFile> noMandateT04();
+
+	List<Export_SamplingFile> SamplingConsoReportT04();
+
+	List<Export_MandateAttachFile> MandateAttached(String startdate, String enddate);
+
+	List<Export_SamplingFile> MandateDetachedReport(String startdate, String enddate);
+
+	List<Export_SamplingFile> referToIpruT04();
+
+	List<ExportReferToIpru> refertoIpru(String startdate, String enddate);
 }

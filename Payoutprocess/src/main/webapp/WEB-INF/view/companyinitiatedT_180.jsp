@@ -211,11 +211,16 @@
 
 
 									<tr>
-										<td><b>NRE/NRO</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="nrenro" id="nrenro" onDrag="return false"
-											onDrop="return false" readonly
-											value="${getData.getNrenro() }" class="readonly"></td>
+										<td><b>NRE/NRO </b></td>
+										<td style="padding-left: 10px;"><select name="nrenroind"
+											id="nrenroind" onchange="nrenroind()" style="width: 185px"
+											tabindex=9>
+												<option value="select">---- Select ----</option>
+												<option value="NRE" id="nre">NRE</option>
+												<option value="NRO" id="nro">NRO</option>
+										</select><input type="radio" id="yesNroNre" name="nreNro" value="Yes"
+											style="width: 30px">Yes <input style="width: 30px"
+											type="radio" id="noNroNre" name="nreNro" value="No" checked>No</td>
 									</tr>
 
 									<tr>

@@ -82,6 +82,12 @@ public interface NbrRepo {
 
 	List<NbrModel> BulkCallCloseExport(String startdate, String enddate);
 
+	int TppResolveCount(HttpSession s);
+
+	List<NbrModel> TppResolveCaseList(HttpSession s);
+
+	List<NbrModel> fetchTppResolveDE(String policyNo, HttpSession s, String callID);
+
  
   
 }

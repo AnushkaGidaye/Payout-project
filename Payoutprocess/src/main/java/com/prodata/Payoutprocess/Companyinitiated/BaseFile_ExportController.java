@@ -78,11 +78,17 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(Co_Initiated_Export.class);
 
-			} else if ("Co-initiated Epm Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Mandate Attach".equalsIgnoreCase(coinitiateddropdown)) {
 
-				export = context.getBean(Co_InitiatedEpmFile_Export.class);
+				export = context.getBean(MandateAttachExport.class);
 
 			}
+			else if ("Mandate Detach".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(MandateDetachedExport.class);
+
+			}
+			
 
 			response = export.fileexport(startdate, enddate, s);
 

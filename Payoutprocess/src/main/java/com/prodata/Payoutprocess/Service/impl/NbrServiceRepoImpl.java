@@ -138,6 +138,23 @@ public class NbrServiceRepoImpl implements NbrService {
 		return NbrRepo.fetchTppDE(policyNo, s, callID);
 	}
 
+	@Override
+	public int TppResolveCount(HttpSession s) {
+		return NbrRepo.TppResolveCount(s);
+		}
+
+	@Override
+	public List<NbrModel> TppResolveCaseList(HttpSession s) {
+		return NbrRepo.TppResolveCaseList(s);
+
+
+		}
+
+	@Override
+	public List<NbrModel> fetchTppResolveDE(String policyNo, HttpSession s, String callID) {
+		return NbrRepo.fetchTppResolveDE(policyNo, s, callID);
+		}
+
 	
 	
 

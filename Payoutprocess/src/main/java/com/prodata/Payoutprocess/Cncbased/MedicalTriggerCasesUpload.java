@@ -49,6 +49,7 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 
 				for (int rowIndx = 1; rowIndx < report1Sheet.getPhysicalNumberOfRows(); rowIndx++) {
 					XSSFRow row = report1Sheet.getRow(rowIndx);
+
  					String contractNumber = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
  					if(contractNumber.toLowerCase().contains("sum")) break;
 	 				//String contractNumber = "".equals(cnn) || cnn==null? null :  new String(cnn);

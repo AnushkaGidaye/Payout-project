@@ -31,6 +31,7 @@ import com.prodata.Payoutprocess.Service.BaseFileExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
+import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 
 @Service
@@ -246,8 +247,7 @@ public class Co_Initiated_Export implements ExportProcessor {
 		headerCell41.setCellValue("Due Date");
 		headerCell41.setCellStyle(style11);
 
-		List<Export_SamplingFile> transactionList1 = companyinitiateexportservice
-				.co_InitiatedExportDiscrepancyCase(startdate, enddate);
+		List<Export_SamplingFile> transactionList1 = companyinitiateexportservice.co_InitiatedExportDiscrepancyCase(startdate, enddate);
 		for (int row = 1; row <= transactionList1.size(); row++) {
 			XSSFRow empDataRow = sheet1.createRow(row);
 
@@ -607,8 +607,125 @@ public class Co_Initiated_Export implements ExportProcessor {
 			paymentReason.setCellStyle(style2);
 
 		}
+		
 
 		// ==============End==================
+		
+		
+		// =============One RS not Done Sheet=====================
+
+				XSSFSheet sheet13 = workbook.createSheet("Refer to ipru");
+				XSSFRow rowHeader13 = sheet13.createRow(0);
+				XSSFCell headerCell65 = rowHeader13.createCell(0);
+				XSSFCell headerCell66 = rowHeader13.createCell(1);
+				XSSFCell headerCell67 = rowHeader13.createCell(2);
+				XSSFCell headerCell68 = rowHeader13.createCell(3);
+				XSSFCell headerCell69 = rowHeader13.createCell(4);
+				XSSFCell headerCell70 = rowHeader13.createCell(5);
+				XSSFCell headerCell71 = rowHeader13.createCell(6);
+				XSSFCell headerCell72 = rowHeader13.createCell(7);
+				XSSFCell headerCell73 = rowHeader13.createCell(8);
+				XSSFCell headerCell74 = rowHeader13.createCell(9);
+				XSSFCell headerCell75 = rowHeader13.createCell(10);
+	 			
+			 
+				XSSFFont font13 = workbook.createFont();
+				font13.setFontName("Calibri");
+				font13.setFontHeightInPoints((short) 11);
+
+				DataFormat fmt213 = workbook.createDataFormat();
+				CellStyle cellStyle13 = workbook.createCellStyle();
+				cellStyle13.setDataFormat(fmt213.getFormat("@"));
+
+				XSSFCellStyle style4 = workbook.createCellStyle();
+				style4.setFont(font11);
+				style4.setDataFormat(fmt212.getFormat("@"));
+				style4.setBorderTop(BorderStyle.THIN);
+				style4.setBorderBottom(BorderStyle.THIN);
+				style4.setBorderRight(BorderStyle.THIN);
+				style4.setBorderLeft(BorderStyle.THIN);
+
+				headerCell65.setCellValue("Date");
+				headerCell65.setCellStyle(style3);
+
+				headerCell66.setCellValue("Policy No");
+				headerCell66.setCellStyle(style3);
+
+				headerCell67.setCellValue("Application No");
+				headerCell67.setCellStyle(style3);
+
+				headerCell68.setCellValue("PRN");
+				headerCell68.setCellStyle(style3);
+
+				headerCell69.setCellValue("Process Name");
+				headerCell69.setCellStyle(style3);
+
+				headerCell70.setCellValue("Payout Value (Rs.)");
+				headerCell70.setCellStyle(style3);
+
+				headerCell71.setCellValue("owner/LA as per Life Asia");
+				headerCell71.setCellStyle(style3);
+
+				headerCell72.setCellValue("As per bank proof name");
+				headerCell72.setCellStyle(style3);
+
+				headerCell73.setCellValue("Rs.1 name");
+				headerCell73.setCellStyle(style3);
+
+				headerCell74.setCellValue("Full Name as KYC");
+				headerCell74.setCellStyle(style3);
+
+				headerCell75.setCellValue("REASON");
+				headerCell75.setCellStyle(style3);
+ 
+				List<ExportReferToIpru> transactionList5 = companyinitiateexportservice.refertoIpru(startdate,enddate);
+				//policyNo, beneficiaryName, beneAccountNo, ifscCode, additionalRefNo, paymentReason
+				for (int row = 1; row <= transactionList5.size(); row++) {
+					XSSFRow empDataRow = sheet13.createRow(row);
+
+					
+					XSSFCell date = empDataRow.createCell(0);
+					XSSFCell contractno = empDataRow.createCell(1);
+					XSSFCell applicationNo = empDataRow.createCell(2);
+					XSSFCell prn = empDataRow.createCell(3);
+					XSSFCell processName = empDataRow.createCell(4);
+					XSSFCell payoutValue = empDataRow.createCell(5);
+					XSSFCell owner = empDataRow.createCell(6);
+					XSSFCell bankProof = empDataRow.createCell(7);
+					XSSFCell rsOneName = empDataRow.createCell(8);
+					XSSFCell kycName = empDataRow.createCell(9);
+					XSSFCell reason = empDataRow.createCell(10);
+					 
+					date.setCellValue(transactionList5.get(row - 1).getDate());
+					contractno.setCellValue(transactionList5.get(row - 1).getContractno());
+					applicationNo.setCellValue(transactionList5.get(row - 1).getApplicationNo());
+					prn.setCellValue(transactionList5.get(row - 1).getPrn());
+					processName.setCellValue(transactionList5.get(row - 1).getProcessName());
+					payoutValue.setCellValue(transactionList5.get(row - 1).getPayoutValue());
+					owner.setCellValue(transactionList5.get(row - 1).getOwner());
+					bankProof.setCellValue(transactionList5.get(row - 1).getBankProof());
+					rsOneName.setCellValue(transactionList5.get(row - 1).getRsOneName());
+					kycName.setCellValue(transactionList5.get(row - 1).getKycName());
+					reason.setCellValue(transactionList5.get(row - 1).getReason());
+				 
+					date.setCellStyle(style4);
+					contractno.setCellStyle(style4);
+					applicationNo.setCellStyle(style4);
+					prn.setCellStyle(style4);
+					processName.setCellStyle(style4);
+					payoutValue.setCellStyle(style4);
+					owner.setCellStyle(style4);
+					bankProof.setCellStyle(style4);
+					rsOneName.setCellStyle(style4);
+					kycName.setCellStyle(style4);
+					reason.setCellStyle(style4);
+ 					
+				 
+
+				}
+				
+
+				// ==============End==================
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");

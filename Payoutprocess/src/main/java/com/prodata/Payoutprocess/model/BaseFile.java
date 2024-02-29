@@ -7,62 +7,125 @@ public class BaseFile {
 			onersaccno, onersifsc, reason, discripancytag, adddiscr, remarkby, remarkdate, bankStatus, bankRemarks,
 			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username,
 			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof, finalRemarks, custName,
-			currentStatus, reqntype, nrenro;
+			currentStatus, reqntype, nrenro,trusteeclientid,trusteename,t04remark,t04_AccNo,t04_sheet_BeneName,
+			t04_onersifsc,t04_onersaccno,t04_bank_status,t04_bank_remark,bankacc;
 
 	public BaseFile() {
 
 	}
 
-	public BaseFile(String customername, String clientid, String policyno, String assignedid, String assignedname,
-			String rsoneaccnumber, String onersname, String ifsccode, String srno, String remarks, String applicationno,
-			String accountnumber, String vaccountnumber, String micrcode, String mergeifsc, String bankname,
-			String nmcode, String branchname, String onersaccno, String onersifsc, String reason, String discripancytag,
-			String adddiscr, String remarkby, String remarkdate, String bankStatus, String bankRemarks, String kycName,
-			String bankProofName, String checkName, String deuDate, String type, String mainPaymentMode, String srcebus,
-			String deathDate, String username, String epmRecevDate, String epmCallDesc, String epmAccNumber,
-			String currentStatus, String nrenro) {
-		super();
-		this.customername = customername;
-		this.clientid = clientid;
-		this.policyno = policyno;
-		this.assignedid = assignedid;
-		this.assignedname = assignedname;
-		this.rsoneaccnumber = rsoneaccnumber;
-		this.onersname = onersname;
-		this.ifsccode = ifsccode;
-		this.srno = srno;
-		this.remarks = remarks;
-		this.applicationno = applicationno;
-		this.accountnumber = accountnumber;
-		this.Vaccountnumber = vaccountnumber;
-		this.micrcode = micrcode;
-		this.mergeifsc = mergeifsc;
-		this.bankname = bankname;
-		this.nmcode = nmcode;
-		this.branchname = branchname;
-		this.onersaccno = onersaccno;
-		this.onersifsc = onersifsc;
-		this.reason = reason;
-		this.discripancytag = discripancytag;
-		this.adddiscr = adddiscr;
-		this.remarkby = remarkby;
-		this.remarkdate = remarkdate;
-		this.bankStatus = bankStatus;
-		this.bankRemarks = bankRemarks;
-		this.kycName = kycName;
-		this.bankProofName = bankProofName;
-		this.checkName = checkName;
-		this.deuDate = deuDate;
-		this.type = type;
-		this.mainPaymentMode = mainPaymentMode;
-		this.srcebus = srcebus;
-		this.deathDate = deathDate;
-		this.Username = username;
-		this.epmRecevDate = epmRecevDate;
-		this.epmCallDesc = epmCallDesc;
-		this.epmAccNumber = epmAccNumber;
-		this.currentStatus = currentStatus;
-		this.nrenro = nrenro;
+	 
+ 
+	public String getBankacc() {
+		return bankacc;
+	}
+
+
+
+	public void setBankacc(String bankacc) {
+		this.bankacc = bankacc;
+	}
+
+
+
+	public String getT04_AccNo() {
+		return t04_AccNo;
+	}
+
+
+
+	public void setT04_AccNo(String t04_AccNo) {
+		this.t04_AccNo = t04_AccNo;
+	}
+
+
+
+	public String getT04_sheet_BeneName() {
+		return t04_sheet_BeneName;
+	}
+
+
+
+	public void setT04_sheet_BeneName(String t04_sheet_BeneName) {
+		this.t04_sheet_BeneName = t04_sheet_BeneName;
+	}
+
+
+
+	public String getT04_onersifsc() {
+		return t04_onersifsc;
+	}
+
+
+
+	public void setT04_onersifsc(String t04_onersifsc) {
+		this.t04_onersifsc = t04_onersifsc;
+	}
+
+
+
+	public String getT04_onersaccno() {
+		return t04_onersaccno;
+	}
+
+
+
+	public void setT04_onersaccno(String t04_onersaccno) {
+		this.t04_onersaccno = t04_onersaccno;
+	}
+
+
+
+	public String getT04_bank_status() {
+		return t04_bank_status;
+	}
+
+
+
+	public void setT04_bank_status(String t04_bank_status) {
+		this.t04_bank_status = t04_bank_status;
+	}
+
+
+
+	public String getT04_bank_remark() {
+		return t04_bank_remark;
+	}
+
+
+
+	public void setT04_bank_remark(String t04_bank_remark) {
+		this.t04_bank_remark = t04_bank_remark;
+	}
+
+
+
+	public String getT04remark() {
+		return t04remark;
+	}
+
+
+
+	public void setT04remark(String t04remark) {
+		this.t04remark = t04remark;
+	}
+
+
+
+	public String getTrusteeclientid() {
+		return trusteeclientid;
+	}
+
+	public void setTrusteeclientid(String trusteeclientid) {
+		this.trusteeclientid = trusteeclientid;
+	}
+
+	public String getTrusteename() {
+		return trusteename;
+	}
+
+	public void setTrusteename(String trusteename) {
+		this.trusteename = trusteename;
 	}
 
 	public String getNrenro() {
@@ -449,7 +512,11 @@ public class BaseFile {
 				+ ", epmRecevDate=" + epmRecevDate + ", epmCallDesc=" + epmCallDesc + ", epmAccNumber=" + epmAccNumber
 				+ ", discrepancyReason=" + discrepancyReason + ", bankproof=" + bankproof + ", finalRemarks="
 				+ finalRemarks + ", custName=" + custName + ", currentStatus=" + currentStatus + ", reqntype="
-				+ reqntype + ", nrenro=" + nrenro + "]";
+				+ reqntype + ", nrenro=" + nrenro + ", trusteeclientid=" + trusteeclientid + ", trusteename="
+				+ trusteename + ", t04remark=" + t04remark + ", t04_AccNo=" + t04_AccNo + ", t04_sheet_BeneName="
+				+ t04_sheet_BeneName + ", t04_onersifsc=" + t04_onersifsc + ", t04_onersaccno=" + t04_onersaccno
+				+ ", t04_bank_status=" + t04_bank_status + ", t04_bank_remark=" + t04_bank_remark + ", bankacc="
+				+ bankacc + "]";
 	}
 
 }

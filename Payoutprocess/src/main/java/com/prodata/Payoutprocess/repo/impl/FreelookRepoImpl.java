@@ -605,9 +605,9 @@ public class FreelookRepoImpl implements FreelookRepo {
 //	}
 
 	@Override
+
 	public void updateSplitPayment(FreelookModel freelook) {
 		String splitFlag = "SplitY";
-
 		String sql = "insert into [payout].[dbo].[tbl_freelook] ([SplitFlag], [splitClientType], [splitVpolicy] ,[splitNreNro] ,[splitPaymentMode] ,[splitMaccount], [splitVaccount], [splitMifsc], [splitInstruction]) values (?,?,?,?,?,?,?,?,?)";
 		jdbctemplate.update(sql,splitFlag, freelook.getSplitclientType(), freelook.getSplitVpolicy(), freelook.getSplitNreNro(),
 				freelook.getSplitpaymentMode(), freelook.getSplitaccountNumber(), freelook.getVaccount(),
@@ -710,6 +710,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public List<FreelookModel> bulkAssClosurefile(String startdate, String enddate) {
+
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_freelook] set SPAARCREMARKS = Discrepancy_Remark  where Discrepancy_Remark is not null and Discrepancy_Remark !=''");
@@ -1226,6 +1227,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		return false;
 	}
 
+
 	/*
 	 * @Override public boolean upldholdfile(String string) { try {
 	 * System.out.println("in sP"); Connection con = dataSource.getConnection();
@@ -1483,9 +1485,10 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public List<FreelookModel> MISExport(String startdate, String enddate) {
+
 		final String query = "select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' from tbl_freelook where Mapp_Flag not in ('IBankCases')  and  upl_date  between '"
 				+ startdate + "' and '" + enddate + "' ";
-
+    
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override

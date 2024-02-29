@@ -296,6 +296,47 @@ public class NewBusinessRefundController {
 	}
 	
 	
+	@GetMapping("/TppResolve") // count
+	public String TPPResolve(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = NbrService.userlist(user, s);
+		List<UserModel> loginuser = NbrService.loginusername(user, s);
+		int count = NbrService.TppResolveCount(s);
+		List<NbrModel> list = NbrService.TppResolveCaseList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "TodolistNbrTPPResolve";
+
+	}
+
+	
+	@GetMapping("/TppResolveDE") // database through fetch data UI with policy and call id
+	public String TppResolveDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		System.out.println("callId" + callID);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<NbrModel> policylist = NbrService.fetchTppResolveDE(policyNo, s, callID);
+		List<String> displaydata = NbrService.fetchdiscripancytag();
+
+		System.out.println(policylist);
+
+		m.addAttribute("policylist", policylist);
+		m.addAttribute("displaydata", displaydata);
+		s.setAttribute("currentdate", currentdate);
+
+		return "NbrTppResolveDataEntry";
+	}
+	
+	
 
 	@GetMapping("/nbrwebDE") // database through fetch data UI with policy and call id
 	public String webeftDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,

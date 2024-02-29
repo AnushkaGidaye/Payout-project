@@ -57,4 +57,10 @@ public interface NbrService {
 
 	int TppCount(HttpSession s);
 
+	int TppResolveCount(HttpSession s);
+
+	List<NbrModel> TppResolveCaseList(HttpSession s);
+
+	List<NbrModel> fetchTppResolveDE(String policyNo, HttpSession s, String callID);
+
 }

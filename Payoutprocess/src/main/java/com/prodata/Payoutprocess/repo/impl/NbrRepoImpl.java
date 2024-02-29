@@ -319,6 +319,40 @@ public class NbrRepoImpl implements NbrRepo {
 		return l;
 	}
 	
+	
+//	===============================================================================================================
+//	==============================================	TPP Resolve Cases	===================================================
+//	===============================================================================================================
+
+	
+	@Override
+	public int TppResolveCount(HttpSession s) {
+		String sql = "select count(*) FROM [payout].[dbo].[tbl_Nbr] where Mapp_Flag = 'TPP RESOLVE' and current_status = 'TPP RESOLVE POOL'";
+		int count = jdbctemplate.queryForObject(sql, Integer.class);
+		return count;
+	}
+
+	@Override
+	public List<NbrModel> TppResolveCaseList(HttpSession s) {// UI policy list show click on dataentry
+		List<NbrModel> l = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by [callsource] asc) as srno,policyno,callid,subtype,ageing from [payout].[dbo].[tbl_Nbr] \r\n"
+				+ "where Mapp_Flag = 'TPP RESOLVE' and current_status = 'TPP RESOLVE POOL' ORDER BY srno ASC",
+				new NbrDECaseRowMapper());
+		return l;
+	}
+ 
+	 
+	@Override
+	public List<NbrModel> fetchTppResolveDE(String policyNo, HttpSession s, String callID) {
+
+		List<NbrModel> l = jdbctemplate.query(
+				"select  top(1)* from [payout].[dbo].[tbl_nbr] where policyno=? and callid= ?",
+				new ToDoListintenalRowMapper1(), policyNo, callID);
+		return l;
+	}
+
+	
+	
 //	===============================================================================================================
 //	==============================================	Row Mapper ====================================================
 //	===============================================================================================================
@@ -431,6 +465,8 @@ public class NbrRepoImpl implements NbrRepo {
 						+ " and not exists (select 1 from [payout].[dbo].[tbl_Nbr] s where s.callid=c.callid)");
 
 		jdbctemplate.update("delete from [payout].[dbo].[tbl_Nbr] where prodcode like '%G%'");
+		
+		jdbctemplate.update("delete from [payout].[dbo].[tbl_Nbr] where LEN(policyno) = 15 ");
 
 		jdbctemplate.update(
 				"WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY callid ORDER BY callid) AS seq,countif FROM  [payout].[dbo].[tbl_Nbr] ) \r\n"
@@ -442,7 +478,7 @@ public class NbrRepoImpl implements NbrRepo {
 	 	jdbctemplate.update("update a set a.applicationno=b.Application_Number,a.[customer fullname]=b.Third_party_name,a.Addrs01 = b.Addrs01 , a.Addrs02 = b.Addrs02, \r\n"
 	 			+ "	 a.Addrs03=b.Addrs03, a.pincode = b.Pin_code, a.city = b.City_Name, a.state=b.State,a.receiptNumber = b.Recipt_number, a.pancard = b.Pancard, \r\n"
 	 			+ "	  a.ckynumber=b.Ckycnumber,a.Mapp_Flag = 'TPP' , a.Current_Status = 'THIRD PARTY PAYMENT POOL' \r\n"
-	 			+ "	  from [payout].[dbo].[tbl_Nbr] a, [payout].[dbo].[Third_Party_Payment_Data_freelook] b \r\n"
+	 			+ "	  from [payout].[dbo].[tbl_Nbr] a, [payout].[dbo].[Third_Party_Payment_Data_Nbr] b \r\n"
 	 			+ "	  where a.policyno=b.Contract_number");
 	 	
  	  	jdbctemplate.update("update a set a.callid=b.CallID,a.spaarc_Cust_Type=b.CustType,a.recvdtime=b.RecvdTime,a.spaarc_RecvdDate=b.RecvdDate, \r\n"
@@ -450,7 +486,7 @@ public class NbrRepoImpl implements NbrRepo {
  	  			+ " =b.MasterCallType , a.calltype = b.CallType,a.subtype = b.SubType,a.owner = b.Owner , a.committat = b.CommitTAT,a.EscDate=b.EscDate,\r\n"
  	  			+ " a.Tracker=b.Tracker,a.callsourceref = b.callsourceref ,a.state=b.State,a.ageing=b.AGING,   \r\n"
  	  			+ " a.Ageing_HHMM = b.Aging_HHMM,a.HNI=b.HNI,a.prodcode=b.ProdCode,a.nri=b.NRI,a.applicationno=b.ApplicationNo , a.policyno=b.PolicyNo , a.Mapp_Flag = 'TPP RESOLVE',a.current_status = 'TPP RESOLVE POOL'   \r\n"
- 	  			+ " from [payout].[dbo].[tbl_Nbr] a, Spaarc_Assignment_Report_Daily_freelook b\r\n"
+ 	  			+ " from [payout].[dbo].[tbl_Nbr] a, [payout].[dbo].[Spaarc_Assignment_Report_Daily_Nbr] b\r\n"
  	  			+ " where a.policyno=b.PolicyNo and a.Mapp_Flag = 'TPP' and a.Current_Status = 'THIRD PARTY PAYMENT POOL'");
 
  	  	  
@@ -460,7 +496,7 @@ public class NbrRepoImpl implements NbrRepo {
 						+ "a.ContractCust_indicator=b.custindicator,a.ContractDate_of_death=b.dateofdeath,a.prodcode=b.ProductCode, \r\n"
 						+ "a.ContractStat_Code=b.StatCod,a.Mapp_Flag='DATAENTRY' , a.Current_Status='DATAENTRY POOL' from  [payout].[dbo].[tbl_Nbr] a,  [Nbr_payout_contract_level_BO] b  \r\n"
 						+ "where a.policyno = b.contractno and b.policystatus in ('DC','PO','PS','WD')");
-		
+		  
 //		new logics = jrr suspenseamount 0 aasel trr 'Amount Zero' Reamrk madhe havi
 //		If Policy Status column is “IF” - Remark Column will be updated as “Inforce”			
 //		policystatus in ('HF','NL','DC','CL','NPS') hya nastil trr tya directly call
@@ -484,6 +520,9 @@ public class NbrRepoImpl implements NbrRepo {
 				+ "a.Remark='Omni Check / Proof' from [payout].[dbo].[tbl_Nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b where a.policyno=b.Contract_Number and \r\n"
 				+ "b.Pay_Type in ('3','7','6','B','C') and Receipt_Date < FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and b.Cheque_Type not in ('ICICI-HF','MRTL-NL', 'MRTL-DC', 'MRTL-CL') and b.Cheque_Type not like '%NPS%' ");
 
+		jdbctemplate.update("update a set a.Remark = 'Omni Check / Proof' from [payout].[dbo].[tbl_Nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b \r\n"
+				+ "	where b.Pay_Type not in ('3','7','6','B','C') and a.policyno=b.Contract_Number ");
+
 //		21. If PayType has (C,3,6,7,B) Remarks will be updated to “Web Case-EFT PAYMENT”. and other than those mentioned will be updated as “Omni Check / Proof”
 		
 		
@@ -494,7 +533,10 @@ public class NbrRepoImpl implements NbrRepo {
  
 		jdbctemplate.update(" update tbl_Nbr set Mapp_Flag = 'ReversalY' , Current_Status = 'REVERSAL REPROCESS POOL' where tot_Ele_DisbursalDate = 'PRN REVERSED'");
 
+		jdbctemplate.update("update tbl_Nbr set Remark = 'Amount Zero' where ContractSuspence_amount = '0'");
+
 		
+		System.out.println("Executed");
 		
 		return false;
 	}
@@ -633,8 +675,9 @@ public class NbrRepoImpl implements NbrRepo {
 		});
 
 	}
- 
-	 
+
+	
+	
 	
 	
 	
