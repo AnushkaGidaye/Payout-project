@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service;
 
+import java.math.BigInteger;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -85,10 +86,10 @@ public interface SurrenderUploadService {
 	public String insertSurrenderOneRs(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertpayoutcontractCL(String callid, String calltype, String tracker, String callstatus,
-			String closedby, String closeddate, String recvdby, String subtype, String committat, String originaltat,
-			String closereason, String location1, String owner, String defect_reason, String callcategory,
-			String custid, String custtype, String applicationno, String policyno, String hni, String status,
-			String prucustid, String agenttype, String clienttype, String docpin, String callsourceref,
+			String closedby, BigInteger closeddate, String recvdby, String subtype, String committat,
+			String originaltat, String closereason, String location1, String owner, String defect_reason,
+			String callcategory, String custid, String custtype, String applicationno, String policyno, String hni,
+			String status, String prucustid, String agenttype, String clienttype, String docpin, String callsourceref,
 			String closuretype, String areacode, String tatdate, String strfield2, String closedtime, String allotedid,
 			String recvdtime, String reopenedby, String reopeneddatetime, String reopenedclosedby,
 			String reopenedcloseddatetime, String sentdt, String recddt, List<MapSqlParameterSource> paramList);
@@ -191,18 +192,21 @@ public interface SurrenderUploadService {
 	public void insertmwpaReport5query(String chdrnum, String role, String clntnum,
 			List<MapSqlParameterSource> paramList3);
 
-	public void insertmwpaReport5query(List<MapSqlParameterSource> paramList3, HttpSession s);
+	public String insertmwpaReport5query(List<MapSqlParameterSource> paramList3, HttpSession s);
 
 	public void insertmwpaReport6query(String clientNumber, String custFullName,
 			List<MapSqlParameterSource> paramList4);
 
-	public void insertmwpaReport6query(List<MapSqlParameterSource> paramList4, HttpSession s);
+	public String insertmwpaReport6query(List<MapSqlParameterSource> paramList4, HttpSession s);
 
 	public void insertmwpaquery(String contract, String productCode, String statCode, String custIndicator,
-			String deathDate, String srcebus, List<MapSqlParameterSource> paramList2);
+			BigInteger deathDate, String srcebus, List<MapSqlParameterSource> paramList2);
 
 	public String insertmwpaquery(List<MapSqlParameterSource> paramList2, HttpSession s);
 
-	
+	public void insertAssignmentbyTeam(String callid, String assigneeGroup, String subGroup, String assignee,
+			String notesByAssignor, String decision, List<MapSqlParameterSource> paramList);
+
+	public String insertAssignmentbyTeam(List<MapSqlParameterSource> paramList, HttpSession s);
 
 }

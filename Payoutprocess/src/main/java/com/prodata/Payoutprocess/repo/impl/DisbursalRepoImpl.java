@@ -87,39 +87,22 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[working_Base_file] SET month = CASE SUBSTRING(CONVERT(VARCHAR, [Date], 112), 4, 2) WHEN '01' THEN 'Jan' WHEN '02' THEN 'Feb' WHEN '03' THEN 'Mar'  WHEN '04' THEN 'Apr' WHEN '05' THEN 'May' WHEN '06' THEN 'Jun' WHEN '07' THEN 'Jul' WHEN '08' THEN 'Aug' WHEN '09' THEN 'Sep'  WHEN '10' THEN 'Oct'  WHEN '11' THEN 'Nov' WHEN '12' THEN 'Dec'  END;");
 
-		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set AccountLength = LEN(BANKACCKEY)");
-//	jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set IFSC = LEN(IFSCLength)");
-		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set IFSCLength = LEN(IFSC)");
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set AccountLength = LEN(BANKACCKEY) where AccountLength is null ");
 
-		// jdbctemplate.update(
-		// "update a set a.Disbursal_Date=b.PAYMENT_DATE from
-		// [Disbursal].[dbo].[working_Base_file] a, [Disbursal].[dbo].[NOTEPAD] b where
-		// a.REQNNO=b.PRN_NO");
+//		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set AccountLength = LEN(BANKACCKEY)");  add where condition
+
+//		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set IFSCLength = LEN(IFSC)");  add where condition
+
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set IFSCLength = LEN(IFSC) where IFSCLength is null");
+
 		jdbctemplate.update(
 				"update a set a.SAMPLING_STATUS=b.SAMPLING_STATUS,a.SAMPLING_REMARK=b.SAMPLING_REMARK,a.EXCEPTION_STATUS=b.EXCEPTION_STATUS,a.EXCEPTION_REMARKS=b.EXCEPTION_REMARKS,a.REVERSAL_STATUS=b.REVERSAL_STATUS,a.DISBURSAL_FINAL_STATUS=b.DISBURSAL_FINAL_STATUS,a.CordyRejection=b.REJECTION_REASON FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Disbursal_TOTFile] b  where a.REQNNO=b.REQNNO");
-		// jdbctemplate.update(
-		// "update a set a.UTR_No=b.CMSNO from [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Instrument_Report] b where a.REQNNO=b.PRN ");
-
-		// jdbctemplate.update( nater marycha
-		// "update a set a.Cancellation_Bank_Rejection_reason=b.UTR_No from
-		// working_Base_file a,Cancellation b where a.REQNNO=b.User_credit_referenc");
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Disbursal_Date=
-		// FORMAT(cast(Disbursal_Date as date),'dd-MMM-yyyy')");
-	//	jdbctemplate.update( jsut band kela ka
-			//	"update [Disbursal].[dbo].[working_Base_file] set Status_Decision=SAMPLING_REMARK where SAMPLING_STATUS='REVERSAL'");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Final_Remark='HOLD REVERSAL',Status_Decision=SAMPLING_REMARK, Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED',Status='FAILURE',Instruction='PAYOUT ON HOLD',ReprocessMode='ELECTRONIC',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where SAMPLING_REMARK in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') and (flag in ('Y','N') or flag is null)");
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Status_Decision=SAMPLING_REMARK,Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED', Status='FAILURE' , Final_Remark='SAMPLING REVERSAL', ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where  SAMPLING_REMARK not in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') AND  SAMPLING_STATUS!='PROCESS' and (flag in ('Y','N') or flag is null)");
-		// jdbctemplate.update(
-		// " update working_Base_file set Disbursal_Date='PRN REVERSED',Remarks='PRN
-		// REVERSED', Status='FAILURE' where SAMPLING_STATUS='REVERSAL'");
-		//jdbctemplate.update(
-			//	"update [Disbursal].[dbo].[working_Base_file] set Status_Decision=SAMPLING_REMARK,Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED', Status='FAILURE' ,ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where SAMPLING_STATUS='REVERSAL' and (flag in ('Y','N') or flag is null)");
-		jdbctemplate.update(
+				jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file]  set Status_Decision=EXCEPTION_REMARKS,Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED' ,Status='FAILURE',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),Final_Remark='EXCEPTION REVERSAL',flag='done' where EXCEPTION_STATUS='REVERSAL' and SAMPLING_STATUS!='REVERSAL' and (flag in ('Y','N') or flag is null)");
 		jdbctemplate.update(
 				"update  [payout].[dbo].[working_Base_file] set Status_Decision='MANUAL HOLD'  where EXCEPTION_STATUS='REVERSAL'and EXCEPTION_REMARKS is null and (flag in ('Y','N') or flag is null)");
@@ -148,37 +131,15 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Disbursal_Date=disGen1 where File_Generation is not null");
 
-		// **jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// File_Generation=FORMAT(cast(File_Generation as date),'dd-MMM-yy')"); // prn
-		// no
-		// ahe
-
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// Disbursal_Date=File_Generation, Status_Decision ='DC Cordy
-		// Process',Remarks=CONCAT('Direct Credit Processed on ',
-		// Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where
-		// File_Generation is not null and mode IN ('I', 'F')");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  File_Generation is not null and mode IN ('I', 'F')");
 
-	//	jdbctemplate.update( hi query comm kela 
-			//	"update [Disbursal].[dbo].[working_Base_file]  set Remarks=CONCAT('DC Cordy Process', Disbursal_Date) where File_Generation is not null  AND mode IN ('I','F')");
 
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// Remarks=CONCAT('DC Cordy Process', Disbursal_Date) where File_Generation is
-		// not null AND mode IN ('I','F')");
-
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// Disbursal_Date=File_Generation,Status_Decision ='NEFT Cordy
-		// Process',Remarks=CONCAT('NEFT Process on ',
-		// Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where
-		// File_Generation is not null AND mode IN ('N','R','G')");
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file]  set Status_Decision ='NEFT Cordy Process',Remarks=CONCAT('NEFT Process on ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where File_Generation is not null  AND mode IN ('N','R','T')"); 
 
-	//	jdbctemplate.update( comment kela
-			//	"update [Disbursal].[dbo].[working_Base_file]  set Remarks=CONCAT('NEFT Process on ', Disbursal_Date) where File_Generation is not null  AND mode IN ('N','R','T')"); // g cha t kela chane
-		jdbctemplate.update(
+			jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Status_Decision='BANK REJECTION',Disbursal_Date='PRN REVERSED',Status='FAILURE',Final_Remark='CORDYS REVERSAL',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where CordyRejection='P' and (flag in ('Y','N') or flag is null)");
 		jdbctemplate.update(
 				"update a set a.UTR_No=b.CMSNO from [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Instrument_Report] b where a.REQNNO=b.PRN");
@@ -186,10 +147,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				.update("update [payout].[dbo].[working_Base_file] set Status='SUCCESS' where  UTR_No is not null");
 		jdbctemplate.update(
 				"update a set a.dateBR=b.Date,a.BeneficiryNameBR=b.Beneficiry_Name,a.AmountBR=b.Amount,a.UTRNoBR=b.UTR_No,a.ModeofPayBR=b.Mode_of_Pay,a.StatusNoBR=b.Status,a.BatchNoBR=b.Batch_No ,a.Payment_ref_noBR=b.Payment_ref_no,a.PRNnodebitnarrationReferancenoBR=b.PRNnoDebitnarrationReferanceno,a.UsercreditreferencBR=b.PRN  FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Cancellation] b where a.REQNNO=b.PRN");
-		//jdbctemplate.update("");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set RecievedDate=(SELECT CAST(
-		// GETDATE() AS Date) )");
+		
 
 		jdbctemplate.update(
 				"update a set a.Cancellation_Bank_Rejection_reason=b.UTR_No,a.RecievedDate=b.RecivedDate from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_Cancellation] b where a.REQNNO=b.PRN");
@@ -225,159 +183,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[working_Base_file] SET Disbursal_Date = RIGHT(Remarks, 10) where Mode='A'and Status in ('SUCCESS','RELEASE')");
 
-//-------------------------------------------------------------------------------
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// Disbursal_Date='Hold',Status_Decision='HOLD FOR
-		// SAMPLING/EXCEPTION',Remarks='HOLD FOR
-		// SAMPLING/EXCEPTION',Status='Hold',Final_Remark='HOLD FOR SAMPLING/EXCEPTION'
-		// where SAMPLING_STATUS='AUTO_SAMPLING_FAILED' and
-		// EXCEPTION_STATUS='CONFIRMATION' and Status_Decision is null");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// Disbursal_Date='Hold',Status_Decision='HOLD FOR SAMPLING',Remarks='HOLD FOR
-		// SAMPLING',Status='Hold',Final_Remark='HOLD FOR SAMPLING' where
-		// SAMPLING_STATUS='AUTO_SAMPLING_FAILED' and EXCEPTION_STATUS='PROCESS' and
-		// Status_Decision is null");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// Disbursal_Date='Hold',Status_Decision='HOLD FOR SAMPLING',Remarks='HOLD FOR
-		// SAMPLING',Status='Hold',Final_Remark='HOLD FOR SAMPLING' where
-		// SAMPLING_STATUS='AUTO_SAMPLING_FAILED' and
-		// EXCEPTION_STATUS='MANUAL_CONFIRMATION' and Status_Decision is null");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// Disbursal_Date='Hold',Status_Decision='HOLD FOR EXCEPTION',Remarks='HOLD FOR
-		// EXCEPTION',Status='Hold',Final_Remark='HOLD FOR EXCEPTION' where
-		// SAMPLING_STATUS='PROCESS' and EXCEPTION_STATUS='CONFIRMATION' and
-		// Status_Decision is null");
 
-		// jdbctemplate.update(
-		// "");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Disbursal_Date='PRN
-		// REVERSED',Status_Decision='manual hold',Remarks='PRN
-		// REVERSED',Status='FAILURE',Final_Remark='CORDYS
-		// REVERSAL',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done'
-		// where DISBURSAL_FINAL_STATUS in ('REVERSED','REVERSAL') and Status_Decision
-		// IN ('CORDYS PROCESSING PENDING','HOLD FOR SAMPLING','HOLD FOR
-		// EXCEPTION','HOLD FOR SAMPLING/EXCEPTION','manual hold','NULL') AND
-		// Status_Decision is null");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// Disbursal_Date='HOLD',Status_Decision='manual hold',Remarks='HOLD IN
-		// CORDYS',Status='Hold',Final_Remark='HOLD IN CORDYS',flag='N' where
-		// REVERSAL_STATUS is null and DISBURSAL_FINAL_STATUS='HOLD' AND Status_Decision
-		// IN ('CORDYS PROCESSING PENDING','HOLD FOR SAMPLING','HOLD FOR
-		// EXCEPTION','HOLD FOR SAMPLING/EXCEPTION','manual hold','NULL') AND
-		// Status_Decision is null");
-
-		// "update[Disbursal].[dbo].[working_Base_file] set Disbursal_Date=
-		// FORMAT(GETDATE(),'dd-MMM-yyyy'"); format chane karycgha *
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Status_Decision ='DC Cordy
-		// Process',Remarks=CONCAT('Direct Credit Processed on ',
-		// Disbursal_Date),Final_Remark='PROCESSED' where Disbursal_Date IS NOT NULL AND
-		// mode IN ('I', 'F') AND Disbursal_Date LIKE '[0-9]%'");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Status_Decision ='NEFT
-		// Cordy Process',Remarks=CONCAT('NEFT Process on ',
-		// Disbursal_Date),Final_Remark='PROCESSED' where Disbursal_Date IS NOT NULL AND
-		// mode IN ('N', 'R','G') AND Disbursal_Date LIKE '[0-9]%'");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Status_Decision='BANK
-		// REJECTION',Disbursal_Date='PRN
-		// Reversed',Status='Failure',Final_Remark='CORDYS
-		// REVERSAL',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done'
-		// where CordyRejection='P'");
-
-		// jdbctemplate.update(//
-		// "update a set a.CordyRejection=b.REJECTION_REASON from
-		// [Disbursal].[dbo].[working_Base_file] a,[Disbursal].[dbo].[Disbursal_TOTFile]
-		// b where a.REQNNO=b.REQNNO");//
-		// jdbctemplate.update(
-		// "update a set a.UTR_No=b.CMSNO from [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Instrument_Report] b where a.REQNNO=b.PRN ");
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Status='Sucess' where
-		// Mode!='A' and UTR_No is not null and Status!='Failure'");
-		// jdbctemplate.update(
-		// "update a set
-		// a.dateBR=b.Date,a.BeneficiryNameBR=b.Beneficiry_Name,a.AmountBR=b.Amount,a.UTRNoBR=b.UTR_No,a.ModeofPayBR=b.Mode_of_Pay,a.StatusNoBR=b.Status,a.BatchNoBR=b.Batch_No
-		// ,a.Payment_ref_noBR=b.Payment_ref_no,a.PRNnodebitnarrationReferancenoBR=b.PRNnoDebitnarrationReferanceno,a.UsercreditreferencBR=b.User_credit_referenc,a.DebitAccountNoBR=b.Debit_Account_No
-		// FROM [Disbursal].[dbo].[working_Base_file] a,[Disbursal].[dbo].[Cancellation]
-		// b where a.REQNNO=b.PRN");
-
-		// jdbctemplate.update(
-		// "update a set a.dateCan=b.Date from [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Cancellation] b where a.REQNNO=b.PRN");
-
-		// jdbctemplate.update( ha count bagshil
-		// "WITH q AS ( SELECT ROW_NUMBER() OVER (PARTITION BY UsercreditreferencBR
-		// ORDER BY UsercreditreferencBR) AS seq, UsercreditreferencBRcount FROM
-		// [Disbursal].[dbo].[working_Base_file])UPDATE q SET UsercreditreferencBRcount=
-		// CASE WHEN seq = 1 THEN '1' WHEN seq = 2 THEN '2' else '3' END");
-		// jdbctemplate.update(
-		// "update a set a.Cancellation_Bank_Rejection_reason=b.UTR_No,a.RecievedDate=
-		// (SELECT CAST( GETDATE() AS Date )) from [Disbursal].[dbo].[working_Base_file]
-		// a, [Disbursal].[dbo].[Cancellation] b where a.REQNNO=b.User_credit_referenc
-		// and Cancellation_Bank_Rejection_reason is null");
-		// jdbctemplate.update(
-		// "UPDATE a set a.Bank_Rejection_Cases_Recon_Remarks=b.Remarks from
-		// [Disbursal].[dbo].[working_Base_file] a, [Disbursal].[dbo].[Bank_Rejection] b
-		// where a.REQNNO=b.User_credit_referenc");
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// Status_Decision=Cancellation_Bank_Rejection_reason, Disbursal_Date='PRN
-		// REVERSED',Status='FAILURE',REJECTION_REASON='BANK
-		// REJECTION',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done'
-		// where BankRejectionFlag='PRN Reversed' and Cancellation_Bank_Rejection_reason
-		// is not null");
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// RecievedDate=FORMAT(cast(RecievedDate as date),'dd-MM-yyyy')");
-
-		// jdbctemplate.update(
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo,a.flag='Y' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn AND a.flag
-		// in ('Y','N') AND a.Status in ('Success','release') and a.Mode='A'");
-		// jdbctemplate.update(
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo,a.flag='N' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn AND a.flag
-		// in ('Y','N') AND a.Status in ('pending','hold','null') and a.Mode='A'");
-		// jdbctemplate.update(
-		// "update a set a.UTR_No=b.ReceiptNo FROM [Disbursal].[dbo].[working_Base_file]
-		// a, [Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn");
-
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// flag='Done' ReprocessStatus=(SELECT CAST( GETDATE() AS Date )) where
-		// Status='Failure'");
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// flag='Y' where Status='Release'");
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// flag='Y' where Status='Success'");
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// flag='N' where Status='Hold'");
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// flag='N' where Status='PENDING'");
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Disbursal_Date='PRN
-		// Reversed' where Status='Failure' and Mode='A'");
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set Disbursal_Date='PRN
-		// REVERSED',Status_Decision=Cancellation_Bank_Rejection_reason,Status='FAILURE',REJECTION_REASON='BANK
-		// REJECTION' ,Final_Remark='BANK REJECTION' where
-		// Bank_Rejection_Cases_Recon_Remarks in ('We have received Dr/Cr in Bank hence
-		// reversed the PRN','Bank Rejection PRN Reversal Pending')");
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 		
 		jdbctemplate.update(
@@ -449,69 +255,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate
 				.update("update [payout].[dbo].[working_Base_file] set NatureofRefund='NA' where PYMTSURC1 is null");
 
-		// jdbctemplate.update(//
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// FROM [Disbursal].[dbo].[working_Base_file] a,
-		// [Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn");
 
-		// update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo,a.flag='Y' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,Web_Reversal_Master b where a.REQNNO=b.Prn AND a.flag in ('Y','N') AND
-		// a.Status in ('Success','release') and a.Mode='A'");
-
-		// jdbctemplate.update(
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo,a.ReprocessStatus='"+ today+ "',
-		// Status='Failure',flag='done' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn and
-		// a.Status='Failure' and flag='done'");
-
-		// jdbctemplate.update(
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo,a.ReprocessStatus='"+ today+ "',
-		// Status='Failure',flag='done' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn and
-		// b.Status='Failure' and flag='done'");
-
-		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
-		// ReprocessStatus='" + today+ "' where Status='Failure'");
-
-		// jdbctemplate.update(
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo, a.ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),
-		// flag='done' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn and
-		// a.Status='Failure' and Mode='A'");
-		// jdbctemplate.update(
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo,a.flag='Y' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn AND a.flag
-		// in ('Y','N') AND a.Status in ('Success','release') and a.Mode='A'");
-		// jdbctemplate.update(
-		// "update a set
-		// a.Status_Decision=b.Reason,a.Remarks=b.Remarks,a.Status=b.Status,a.Final_Remark=b.FinalRemark
-		// ,a.UTR_No=b.ReceiptNo,a.flag='N' FROM [Disbursal].[dbo].[working_Base_file]
-		// a,[Disbursal].[dbo].[Web_Reversal_Master] b where a.REQNNO=b.Prn AND a.flag
-		// in ('Y','N') AND a.Status in ('pending','hold', NULL) and a.Mode='A'");
-
-		// jdbctemplate.update("");
-
-		// jdbctemplate.update("update [Disbursal].[dbo].[Disbursal_TOTFile] set uplDate
-		// =(SELECT ( GETDATE() ))");
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set
-		// Repocess_date=ReprocessStatus from [Disbursal].[dbo].[working_Base_file]");
-
-		// jdbctemplate.update(
-		// "update [Disbursal].[dbo].[working_Base_file] set OWNERSHIP='IPRU' where
-		// Final_Remark in ('IPRU REVERSAL','CORDYS REVERSAL','TDS REVERSAL')");
 		jdbctemplate.update(// new
 				"update [payout].[dbo].[working_Base_file] set ReprocessMode='Action Accordingly',Instruction='TDS REVERSAL',OWNERSHIP='IPRU' where Final_Remark='TDS REVERSAL'");
 		jdbctemplate.update( // new
@@ -533,19 +277,17 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		jdbctemplate.update(// don query
 				"update [payout].[dbo].[working_Base_file] set REVERSAL_STATUS='HOLD REVERSAL',ReprocessMode='ELECTRONIC' where Instruction='PAYOUT ON HOLD'"); // ?
-		// jdbctemplate.update( final remark
-		// "update [Disbursal].[dbo].[working_Base_file] set ReprocessStatus=date where
-		// REJECTION_REASON is null and Status='Failure'");
-
+	
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set ReprocessMode='CHEQUE',Instruction='Electronic Rejection',REJECTION_SAMPLING_REMARK='CUSTOMER DOCUMENT IS OK' where REJECTION_REASON='BANK REJECTION'");
 		jdbctemplate.update(
-				"UPDATE [payout].[dbo].[working_Base_file] SET standardREmarkBR =UPPER (REJECTION_REASON +' '+'-'+' '+Status_Decision)");
-		jdbctemplate.update("UPDATE [payout].[dbo].[working_Base_file] SET STDREMCAPS = UPPER(Status_Decision)");
-		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set SOX  = LEN(STDREMCAPS)");
+				"UPDATE [payout].[dbo].[working_Base_file] SET standardREmarkBR =UPPER (REJECTION_REASON +' '+'-'+' '+Status_Decision) where  standardREmarkBR is null");
+		jdbctemplate.update("UPDATE [payout].[dbo].[working_Base_file] SET STDREMCAPS = UPPER(Status_Decision) where STDREMCAPS is null");
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set SOX  = LEN(STDREMCAPS) where SOX is null");
 
-		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set spoollen = LEN(STDREMCAPS)"); // ?spool
-																											// length
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set spoollen = LEN(STDREMCAPS) where spoollen is null "); // ?spool// length
+		
+																										
 		jdbctemplate.update(
 				"WITH q AS ( SELECT ROW_NUMBER() OVER (PARTITION BY UsercreditreferencBR ORDER BY UsercreditreferencBR) AS seq, UsercreditreferencBRcount FROM [payout].[dbo].[working_Base_file])UPDATE q SET UsercreditreferencBRcount=seq");
 		return false;

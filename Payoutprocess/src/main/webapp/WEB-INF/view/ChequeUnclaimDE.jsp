@@ -167,7 +167,7 @@
 
 			<div align="center">
 				<button type="submit" class="save savedata" id="save" name="submit"
-					value="Save and Next" formaction="../Cheque/saveMultiTransPull" formmethod="post">Save and Next</button>
+					value="Save and Next" formaction="../Cheque/saveUnclaimCase" formmethod="post">Save</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
 					formaction="../Cheque/backUnclaim" formmethod="post">Back</button>

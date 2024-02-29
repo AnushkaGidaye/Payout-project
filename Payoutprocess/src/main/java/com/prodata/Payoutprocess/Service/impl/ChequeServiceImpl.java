@@ -167,7 +167,10 @@ public class ChequeServiceImpl implements ChequeService {
 
 
 
-	
+	@Override
+	public List<ChequeDataEntryModel> fetchSearchDEPoliy(String policyNo, HttpSession s, String callId) {
+	 return cheqReprocessingRepo.fetchSearchDEPoliy(policyNo, s, callId);
+	}
 	
 	
 	
@@ -335,6 +338,8 @@ public class ChequeServiceImpl implements ChequeService {
 		}
 		return flag;
 	}
+
+
 
 
 	

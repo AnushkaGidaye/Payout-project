@@ -150,6 +150,12 @@ public class SurrenderReUploadController {
 
 		}
 
+		else if ("Bulk Assignement Creation".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(AssignmentDoneSurrender.class);
+
+		}
+
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -249,6 +255,10 @@ public class SurrenderReUploadController {
 			model.addAttribute("validationMessage", "MWPA Query File Uploaded Sucessfully...!");
 		}
 
+		else if (response.equals("AssignmentSuccess")) {
+			model.addAttribute("validationMessage", "Assignment File Uploaded Sucessfully...!");
+		}
+
 		List<String> uploadList2 = surrenderRepo.fetchFileNameRE();
 		model.addAttribute("uploadList2", uploadList2);
 
@@ -320,32 +330,57 @@ public class SurrenderReUploadController {
 			jdbctemplate.update("update  SurrenderDisbursalSpool set upl_name = ? where upl_name is null", userName);
 
 			jdbctemplate.update(
-					"with cte as( select * from SurrenderDisbursalSpool  t1 where t1.REQNNO = (select max(REQNNO) from SurrenderDisbursalSpool t2 where t2.CHDRNUM = t1.CHDRNUM and t1.PYMTSURC in ('SU','PW','RP_SU','RP_PW')) )update cte set flag='Y'");
+					"with cte as( select * from SurrenderDisbursalSpool  t1 where t1.REQNNO = (select max(REQNNO) from SurrenderDisbursalSpool t2\r\n"
+							+ "where t2.CHDRNUM = t1.CHDRNUM and t1.PYMTSURC in ('SU','PW','RP_SU','RP_PW')) )update cte set flag='Y'");
+
+			jdbctemplate
+					.update("update a set a.PRN_NUMBER=b.REQNNO from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
+							+ "where a.policyno=b.CHDRNUM and b.flag='Y' and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
 
 			jdbctemplate.update(
-					"update a set a.PRN_NUMBER=b.REQNNO from tbl_surrender a, SurrenderDisbursalSpool b where a.policyno=b.CHDRNUM and b.flag='Y' and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
+					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC \r\n"
+							+ "from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
+							+ "where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') \r\n"
+							+ "and b.flag='Y'");
 
 			jdbctemplate.update(
-					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC from tbl_surrender a, SurrenderDisbursalSpool b where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and b.flag='Y'");
+					"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' \r\n"
+							+ "where Final_decision in ('DISBURSED') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Final_decision in ('DISBURSED') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
+					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', \r\n"
+							+ "Remark='Payment Process done-Disbursal Pending' \r\n"
+							+ "where Final_decision in ('DISBURSAL_ELIGIBLE','CONFIRMATION','AUTO_SAMPLING_FAILED', 'MANUAL_CONFIRMATION') \r\n"
+							+ "and Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Closed', 'Payment Disbursed')");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' where Final_decision in ('DISBURSAL_ELIGIBLE','CONFIRMATION','AUTO_SAMPLING_FAILED', 'MANUAL_CONFIRMATION') and Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Closed', 'Payment Disbursed', 'Transaction not triggered')");
+					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone',\r\n"
+							+ "Remark='Payment Process done-Disbursal Pending' where Final_decision in ('HOLD') and \r\n"
+							+ "Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and holdflag is null");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' where Final_decision in ('HOLD') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and holdflag is null");
+					"update tbl_surrender set Mapp_Flag='Hold_Y', Current_Status='Policy on Hold', Remark='Policy on Hold' \r\n"
+							+ "where Final_decision in ('HOLD') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')\r\n"
+							+ "and holdflag='Y' and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Mapp_Flag='Hold_Y', Current_Status='Policy on Hold', Remark='Policy on Hold' where Final_decision in ('HOLD') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and holdflag='Y'");
+					"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone',\r\n"
+							+ "		Remark='Payment Process done-Disbursal Pending' where Final_decision in ('HOLD') and \r\n"
+							+ "		Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') \r\n"
+							+ "		and holdflag ='Y' and holdsubtype='Retention Hold' and days not in ('0','1')");
 
 			jdbctemplate.update(
-					"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y',Remark='Reversed' where Final_decision in ('REVERSED','REVERSAL_FAILED','REVERSAL', 'Cordys Reversed') and Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Waiting For 1rs Output', 'Payment Creation pending')");
+					"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y',Remark='Reversed' \r\n"
+							+ "where Final_decision in ('REVERSED','REVERSAL_FAILED','REVERSAL', 'Cordys Reversed') \r\n"
+							+ "and Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Waiting For 1rs Output', 'Payment Creation pending')");
 
 			jdbctemplate.update(
-					"update a set a.Reversal_reason=b.SAMPLING_REMARK from tbl_surrender a, SurrenderDisbursalSpool b where a.PRN_NUMBER=b.REQNNO and Current_Status='Reversed'");
-//
+					"update a set a.Reversal_reason=b.SAMPLING_REMARK from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
+							+ "where a.PRN_NUMBER=b.REQNNO and Current_Status='Reversed'");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
 //			jdbctemplate.update("");
 
 			if (i == 1) {
@@ -359,4 +394,96 @@ public class SurrenderReUploadController {
 		return "Surrender";
 	}
 
+	@PostMapping("/uplHdlFile")
+	public String uplhldfile(Model m, @RequestParam("holdbtn") String holdbtn, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (holdbtn.contains("holdbtn")) {
+
+			int i;
+			i = clientLevelDataFile.uplhldSU();
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[holdfileSurrender] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+
+			jdbctemplate.update("update [payout].[dbo].[holdfileSurrender] set upl_name = '" + userName + "'");
+
+			jdbctemplate.update(
+					"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null,  \r\n"
+							+ "Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release', holdflag='N' from tbl_surrender a , [holdfileSurrender] b \r\n"
+							+ "where a.policyno not in (select [contract no] from holdfileSurrender) and a.holdsubtype is not null \r\n"
+							+ "and a.Current_Status in ('Policy on hold')");
+
+			jdbctemplate.update(
+					"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date], a.holdflag='Y', \r\n"
+							+ "a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender] b where a.policyno = b.[contract no] \r\n"
+							+ "and Current_Status not in ('Belong to CAMS')");
+
+			jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
+					+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
+					+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
+					+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Service SC Hold' -- Corrected here\r\n"
+					+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
+					+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
+					+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
+					+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n"
+					+ "		WHEN holdsubtype = 'MMT' THEN 'MMT Hold'\r\n" + "		    END;");
+
+			jdbctemplate.update(
+					"update a  set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , [holdfileSurrender] b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "HOld File not uploaded sucessfully");
+			}
+
+		}
+
+		return "Surrender";
+	}
+
+	@PostMapping("/uplIBankcncFile")
+	public String uplIBankcncFile(Model m, @RequestParam("cncIbanktn") String cncIbanktn, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (cncIbanktn.contains("cncIbanktn")) {
+
+			int i;
+			i = clientLevelDataFile.uplIBankcncSU();
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[IBankCNCSurrender] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+
+			jdbctemplate.update("update [payout].[dbo].[IBankCNCSurrender] set upl_name = '" + userName + "'");
+
+			jdbctemplate.update(
+					"update a set a.channel='IBank'  from tbl_surrender a, IBankCNC b where a. callid=b.Callid");
+
+			jdbctemplate.update("update tbl_surrender set channel='Non-IBank' where channel is null");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "CNC I Bank File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "CNC I Bank File  uploaded unsucessfully");
+			}
+
+		}
+
+		return "Surrender";
+	}
 }

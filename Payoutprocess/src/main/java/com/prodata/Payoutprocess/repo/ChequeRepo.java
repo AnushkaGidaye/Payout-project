@@ -83,6 +83,8 @@ public interface ChequeRepo {
 	String updateMultiTansaction(ChequeReprocessingModel chequemulti);
 
 	String updateUnclaim(ChequeReprocessingModel chequeUnclaim);
+	
+	String updateSearchPull(ChequeReprocessingModel chqSearch);
 
 	String updateRepatOneRuee(ChequeReprocessingModel chequede);
 	
@@ -149,6 +151,9 @@ public interface ChequeRepo {
 
 	List<ChequeReprocessingModel> fetchChequeUnclaimDEPolicy(String policyNo, HttpSession s, String callId);
 
+	List<ChequeDataEntryModel> fetchSearchDEPoliy(String policyNo, HttpSession s, String callId);
+
+	
 	ChequeDataEntryModel getifsccode(String ifscCode);
 
 
@@ -196,6 +201,9 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> bulkAssignmentClosure(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> ReOneUpload(String startdate, String enddate);
+	
+	List<ChequeReprocessingModel> riskDeclinedExport();
+
 
 	List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate);
 

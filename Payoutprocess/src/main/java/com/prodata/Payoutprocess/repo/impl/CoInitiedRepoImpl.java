@@ -61,13 +61,13 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[tbl_CoInitiatedMis] (AuthDate,PolicyNo,AppNo,ClientNo,OwnerBeneficiaryName,\r\n"
-						+ "Amount,Mode,Type,ProductCode,PRN,PayeeName,AccountNo,IFSC)select AUTHDATE,CHDRNUM,TTMPRCNO\r\n"
-						+ ",CLNTNUM,SAP_NAME,AMOUNT,REMARK,PYMTSURC,CNTTYPE,REQNNO,SAP_NAME,BANKACCKEY,IFSC from [payout].[dbo].[tbl_CoiniCpdEle]\r\n"
-						+ "WHERE REQNNO NOT IN (SELECT REQNNO FROM [payout].[dbo].[tbl_CoInitiatedMis])");
+						+ "Amount,Mode,Type,ProductCode,PRN,PayeeName,AccountNo,IFSC,upl_date)select AUTHDATE,CHDRNUM,TTMPRCNO\r\n"
+						+ ",CLNTNUM,SAP_NAME,AMOUNT,REMARK,PYMTSURC,CNTTYPE,REQNNO,SAP_NAME,BANKACCKEY,IFSC,upl_date from [payout].[dbo].[tbl_CoiniCpdEle]\r\n"
+						+ "WHERE  REQNNO NOT IN (SELECT REQNNO FROM [payout].[dbo].[tbl_CoInitiatedMis]) and PYMTSURC in ('Mu','EO','GCB','FRULIP','IA')");
 		jdbctemplate.update(
 				"update a set a.DueDate=b.[Date] from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoinitiedbaseFile] b where a.PolicyNo=b.[Contract]");
 		jdbctemplate
-				.update("update [payout].[dbo].[tbl_CoInitiatedMis] set Bifurcation='BASE' where DueDate is not null");
+				.update("update [payout].[dbo].[tbl_CoInitiatedMis] set Bifurcation='BASE' where DueDate is not null  and  DueDate!='NA'");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set DueDate='NA',Bifurcation='NON BASE' where DueDate is null");
@@ -81,16 +81,21 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='REVERSED' where HoldReason is not null");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='Processed' where FinalRemark!='REVERSED'");
+	
+		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_CoInitiatedMis] SET AuthDate = CONVERT(varchar(10), AuthDate, 105)");
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[tbl_CoInitiatedMis] set AuthDate = FORMAT(cast(AuthDate as date),'dd-MM-yyyy')");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_CoInitiatedMis] set AuthDate = FORMAT(cast(AuthDate as date),'dd-MM-yyyy')");
-		jdbctemplate.update(
-				"update a set a.BeneficiaryNameAsPerBank=b.RS1_Name,a.OneRsStatus=b.RemarkOners,a.FinRemOnersSampling=b.finalremarkoners from  [payout].[dbo].[tbl_CoInitiatedMis]  a ,[payout].[dbo].[tbl_coiniSamplingStatus] b where a.AccountNo=b.BANKACCKEY and  b.PYMTSURC in ('GCB','EO','FRULIP','IA','MU','SB')");
+				"update a set a.BeneficiaryNameAsPerBank=b.RS1_Name,a.OneRsStatus=b.RemarkOners,a.FinRemOnersSampling=b.FinalRemarkOners from  [payout].[dbo].[tbl_CoInitiatedMis]  a ,[payout].[dbo].[tbl_coiniSamplingStatus] b where a.AccountNo=b.BANKACCKEY and  b.PYMTSURC in ('GCB','EO','FRULIP','IA','MU','SB')");
 
 		
 		jdbctemplate.update(
 				"update a set a.AssigneeName=b.AssigneeName from  [payout].[dbo].[tbl_CoInitiatedMis]  a, [payout].[dbo].[tbl_CoIniContractBO] b where a.PolicyNo=b.contractno");
 
 		jdbctemplate.update("update a set a.ReprocessPRN=b.ReprocessPRN,a.Reason=b.DelayRemark from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoiniReversalReprocess] b where a.PolicyNo=b.CHDRNUM");
+		
+		jdbctemplate.update("update [payout].[dbo]. [tbl_CoInitiatedMis] set Reason='Done' where ReprocessPRN is not null");
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_CoInitiatedMis]  set Status='Success' , Remark='Matched' where FinRemOnersSampling='Ok To Process OneRS'");
 		jdbctemplate.update(
@@ -155,7 +160,7 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 	public List<CoIniModel> coIniMISExportfile(String startdate, String enddate) {
 
 		final String query = "select AuthDate,DueDate,PolicyNo,AppNo,ClientNo,OwnerBeneficiaryName,AssigneeName,Amount,Mode,Type,Bifurcation,ProductCode,ProductName,PRN,PayeeName,ReprocessPRN,Reason,PayeeName,\r\n"
-				+ "AccountNo,IFSC,BeneficiaryNameAsPerBank,OneRsStatus,Remark,Status,FinalRemark,HoldReason,'PRODATA' from  [payout].[dbo].[tbl_CoInitiatedMis] where  convert(date,AuthDate,105)  between '"
+				+ "AccountNo,IFSC,BeneficiaryNameAsPerBank,OneRsStatus,Remark,Status,FinalRemark,HoldReason,'PRODATA' from  [payout].[dbo].[tbl_CoInitiatedMis] where  upl_date  between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);

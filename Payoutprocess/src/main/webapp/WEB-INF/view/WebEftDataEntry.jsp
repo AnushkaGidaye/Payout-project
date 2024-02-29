@@ -1123,7 +1123,7 @@
 										<tr>
 											<td>Client Id :</td>
 											<td><input type="text" name="clientId1" readonly
-												tabindex=-1 value=" " onCopy="return false"
+												tabindex=-1 value="${policylist.getCustid()}" onCopy="return false"
 												onDrag="return false" onDrop="return false"
 												onPaste="return false"></td>
 										</tr>

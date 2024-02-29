@@ -35,7 +35,7 @@ public class ChequeReprocessingModel {
 	
 	factoryHouse,accountType,type,dispatchBy,instructions,gmid,sasCode,sasType,ownerId,groupname,subgroup,assignee,decision,
 	assigneeResolveRemarkBy,assigneeResolveRemarkdate,multiTransRemarkBy,multiTransRemarkDate,reservedPool,otherReason,discrepancyRemark,currentStatus
-	,holdFlag,unclaimRemarkBy,unclaimRemarkDate;
+	,holdFlag,unclaimRemarkBy,unclaimRemarkDate,oneRupeeFlag;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -129,6 +129,26 @@ public class ChequeReprocessingModel {
 	
 	
 	
+
+
+	public String getOneRupeeFlag() {
+		return oneRupeeFlag;
+	}
+
+
+
+
+
+
+
+	public void setOneRupeeFlag(String oneRupeeFlag) {
+		this.oneRupeeFlag = oneRupeeFlag;
+	}
+
+
+
+
+
 
 
 	public String getHoldFlag() {
@@ -3296,7 +3316,7 @@ public class ChequeReprocessingModel {
 	public ChequeReprocessingModel(String currentDate,String recvdDate,String subType, String callCategory,String callId,
 			String policyNo, String callSource,String policyStatus, String location1, String state, String callDesc,String days,
 			String ageing,String tATStatus,String recvdBy,String callSourceRef,String productCode,String ownershhip, String status,
-			String discrepancyTag, String prn, String accountNo, String ifscCode, String nMCode,String reqnType, String clientNumber, 
+			String discrepancyTag, String basePrn, String accountNo, String ifscCode, String nMCode,String reqnType, String clientNumber, 
 			String custFullName, String assigneeName,String assigneeId,String oldPrnRecon, String chequeNo,  String chequeDate,
 			String amount,String status2,String paymentReason,String repatalert,String oneRsCreditRemarks, String oneRsCheckingName, 
 			String indicator,String holdReason,String holdCallid,String reason,String department
@@ -3322,7 +3342,7 @@ public class ChequeReprocessingModel {
 		this.ownershhip = ownershhip;
 		this.status = status;
 		this.discrepancyTag = discrepancyTag;
-		this.prn = prn;
+		this.basePrn = basePrn;
 		this.accountNo = accountNo;
 		this.ifscCode = ifscCode;
 		this.nMCode = nMCode;
@@ -3350,7 +3370,6 @@ public class ChequeReprocessingModel {
 		this.indicator = indicator;
 		this.holdReason = holdReason;
 		this.holdCallid = holdCallid;
-	    this.recDate = recDate;
 	}
 
 
@@ -3692,6 +3711,337 @@ public class ChequeReprocessingModel {
 		this.unclaimRemarkDate = unclaimRemarkDate;
 	
 
+	}
+
+
+
+
+
+
+
+	public ChequeReprocessingModel( String currentDate,String recvdDate, String callId, String policyNo, String callSource,
+			String holdReason, String holdCallid,  String callDescHold,String department,
+			String reservedPool, String otherReason, String discrepancyRemark, String currentStatus) {
+ 		this.currentDate = currentDate;
+		this.recvdDate = recvdDate;
+        this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+        this.holdReason = holdReason;
+		this.holdCallid = holdCallid;
+		this.callDescHold = callDescHold;
+		this.department = department;
+	    this.reservedPool = reservedPool;
+		this.otherReason = otherReason;
+		this.discrepancyRemark = discrepancyRemark;
+		this.currentStatus = currentStatus;
+		
+	}
+
+
+
+
+
+
+
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
+			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
+			String owner, String basAmount, String incAmount, String basePrn, String incPrn, String remarks,
+			String assigneeId, String assigneeName, String clientNumber, String policyStatus, String custFullName,
+			String status, String dateDeath, String prn, String origAmount, String procind, String paymentReason,
+			String paymentDate, String ageing, String status2, String reason, String ownershhip, String currentDate,
+			String paymentRequestNo, String chequeDate, String chequeNo, String amt, String reconStatus,
+			String recvdDate, String subType, String callCategory, String callDesc, String tATStatus, String recvdBy,
+			String callSourceRef, String productCode, String accountNo, String ifscCode, String nMCode, String mode,
+			String clientNo, String amount, String repatalert, String oneRsCreditRemarks, String oneRsCheckingName,
+			String indicator, String holdReason, String holdCallid, String department, String callDescHold,
+			String custid, String amt1, String amt2, String amt3, String amt4, String amt5, String trnNo1,
+			String trnNo2, String trnNo3, String trnNo4, String trnNo5, String oldPrnRecon, String remarksBy,
+			String remarkDate, String mWPAName, String clntnumMWPA, String masterBankAccount, String masterIFSC,
+			String masterNmCode, String sparcPrn, String bankName, String paymentMode, String vaccount, String dERemark,
+			String discrepancyTag, String branchname, String nreNroIndication, String discrepancyRaised,
+			String chequeCopy, String passbook, String bankStatement, String payDate, String authDate, String clntNum,
+			String reqnNo, String cheqNo, String payAmt, String reqnType, String chdrNum, String ttmprcNo,
+			String salutl, String lgivName, String lsurName, String cltAddr01, String cltAddr02, String cltAddr03,
+			String cltAddr04, String cltAddr05, String landmark, String cltpCode, String rmblPhone, String stdHome01,
+			String stdHome02, String homePh01, String homePh02, String description, String cntType, String ctypeDes,
+			String agntNum, String aggivName, String agsurName, String agntAd01, String agntAd02, String agntAd03,
+			String agntAd04, String agntAd05, String lndmark, String pcode, String grossPrem, String pmiscChg,
+			String sduty, String asgnInd, String cpDate, String sinstAmt, String ptDate, String splIndic,
+			String mbnkRef, String rstaFlag, String rinternet, String emailOff, String agstdHome01, String agstdHome02,
+			String aghomePh01, String aghomePh02, String agemailOff, String pymtSurc, String adsc01, String adsc02,
+			String adsc03, String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09,
+			String adsc10, String forAttOf, String netAmt, String bankAccKey, String ifsc, String bankKey,
+			String bankDesc, String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode,
+			String collAmt, String statCode, String cownNum, String asgnNum, String bnyClt, String prmDetails,
+			String mlResInd, String chdrStcdE, String noteLine01, String noteLine02, String noteLine03,
+			String noteLine04, String noteLine05, String zisolName, String descr, String tdstot, String gross,
+			String agclntNum, String zmastrcd, String mWPARemarkBy, String mWPARemarkDate, String prnRemarksBy,
+			String prnRemarksDate, String reconsiledRemarkBy, String reconsiledRemarkDate, String discrpancyRemarkby,
+			String discrpancyRemarkDate, String recordId, String paytRefno, String clarification, String noc,
+			String lanno, String nocDate, String mergeIfsc, String repatSusAmount, String repatNREAmount,
+			String repatNROAmount, String vPolicyNo, String nroDeVpolicy, String dENroNreNroIndication,
+			String dENropaymentMode, String dENroAccountNo, String dENroVaccount, String dENroIFSCCode,
+			String deNroCustomerName, String dENroMergeIfsc, String dENroBankName, String dENroNMCode,
+			String dENroBranchName, String dENroDiscrepancyRaised, String dENroChequeCopy, String dENroPassbook,
+			String dENroBankStatement, String dENroDiscrepancyTag, String deNroRemarks, String dENroNOc,
+			String dENroLanNO, String dENroNocDate, String factoryHouse, String accountType, String type,
+			String dispatchBy, String instructions, String gmid, String sasCode, String sasType, String ownerId,
+			String groupname, String subgroup, String assignee, String decision, String assigneeResolveRemarkBy,
+			String assigneeResolveRemarkdate, String multiTransRemarkBy, String multiTransRemarkDate,
+			String reservedPool, String otherReason, String discrepancyRemark, String currentStatus, String holdFlag,
+			String unclaimRemarkBy, String unclaimRemarkDate, String oneRupeeFlag) {
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.days = days;
+		this.callLogDate = callLogDate;
+		this.reinstReqstDate = reinstReqstDate;
+		this.transactionNo = transactionNo;
+		this.unclaimedAmt = unclaimedAmt;
+		this.owner = owner;
+		this.basAmount = basAmount;
+		this.incAmount = incAmount;
+		this.basePrn = basePrn;
+		this.incPrn = incPrn;
+		this.remarks = remarks;
+		this.assigneeId = assigneeId;
+		this.assigneeName = assigneeName;
+		this.clientNumber = clientNumber;
+		this.policyStatus = policyStatus;
+		this.custFullName = custFullName;
+		this.status = status;
+		this.dateDeath = dateDeath;
+		this.prn = prn;
+		this.origAmount = origAmount;
+		this.procind = procind;
+		this.paymentReason = paymentReason;
+		this.paymentDate = paymentDate;
+		this.ageing = ageing;
+		this.status2 = status2;
+		this.reason = reason;
+		this.ownershhip = ownershhip;
+		this.currentDate = currentDate;
+		this.paymentRequestNo = paymentRequestNo;
+		this.chequeDate = chequeDate;
+		this.chequeNo = chequeNo;
+		this.amt = amt;
+		this.reconStatus = reconStatus;
+		this.recvdDate = recvdDate;
+		this.subType = subType;
+		this.callCategory = callCategory;
+		this.callDesc = callDesc;
+		this.tATStatus = tATStatus;
+		this.recvdBy = recvdBy;
+		this.callSourceRef = callSourceRef;
+		this.productCode = productCode;
+		this.accountNo = accountNo;
+		this.ifscCode = ifscCode;
+		this.nMCode = nMCode;
+		this.mode = mode;
+		this.clientNo = clientNo;
+		this.amount = amount;
+		this.repatalert = repatalert;
+		OneRsCreditRemarks = oneRsCreditRemarks;
+		OneRsCheckingName = oneRsCheckingName;
+		this.indicator = indicator;
+		this.holdReason = holdReason;
+		this.holdCallid = holdCallid;
+		this.department = department;
+		this.callDescHold = callDescHold;
+		this.custid = custid;
+		this.amt1 = amt1;
+		this.amt2 = amt2;
+		this.amt3 = amt3;
+		this.amt4 = amt4;
+		this.amt5 = amt5;
+		this.trnNo1 = trnNo1;
+		this.trnNo2 = trnNo2;
+		this.trnNo3 = trnNo3;
+		this.trnNo4 = trnNo4;
+		this.trnNo5 = trnNo5;
+		this.oldPrnRecon = oldPrnRecon;
+		this.remarksBy = remarksBy;
+		this.remarkDate = remarkDate;
+		MWPAName = mWPAName;
+		this.clntnumMWPA = clntnumMWPA;
+		this.masterBankAccount = masterBankAccount;
+		this.masterIFSC = masterIFSC;
+		this.masterNmCode = masterNmCode;
+		this.sparcPrn = sparcPrn;
+		this.bankName = bankName;
+		this.paymentMode = paymentMode;
+		this.vaccount = vaccount;
+		this.dERemark = dERemark;
+		this.discrepancyTag = discrepancyTag;
+		this.branchname = branchname;
+		this.nreNroIndication = nreNroIndication;
+		this.discrepancyRaised = discrepancyRaised;
+		this.chequeCopy = chequeCopy;
+		this.passbook = passbook;
+		this.bankStatement = bankStatement;
+		this.payDate = payDate;
+		this.authDate = authDate;
+		this.clntNum = clntNum;
+		this.reqnNo = reqnNo;
+		this.cheqNo = cheqNo;
+		this.payAmt = payAmt;
+		this.reqnType = reqnType;
+		this.chdrNum = chdrNum;
+		this.ttmprcNo = ttmprcNo;
+		this.salutl = salutl;
+		this.lgivName = lgivName;
+		this.lsurName = lsurName;
+		this.cltAddr01 = cltAddr01;
+		this.cltAddr02 = cltAddr02;
+		this.cltAddr03 = cltAddr03;
+		this.cltAddr04 = cltAddr04;
+		this.cltAddr05 = cltAddr05;
+		this.landmark = landmark;
+		this.cltpCode = cltpCode;
+		this.rmblPhone = rmblPhone;
+		this.stdHome01 = stdHome01;
+		this.stdHome02 = stdHome02;
+		this.homePh01 = homePh01;
+		this.homePh02 = homePh02;
+		this.description = description;
+		this.cntType = cntType;
+		this.ctypeDes = ctypeDes;
+		this.agntNum = agntNum;
+		this.aggivName = aggivName;
+		this.agsurName = agsurName;
+		this.agntAd01 = agntAd01;
+		this.agntAd02 = agntAd02;
+		this.agntAd03 = agntAd03;
+		this.agntAd04 = agntAd04;
+		this.agntAd05 = agntAd05;
+		this.lndmark = lndmark;
+		this.pcode = pcode;
+		this.grossPrem = grossPrem;
+		this.pmiscChg = pmiscChg;
+		this.sduty = sduty;
+		this.asgnInd = asgnInd;
+		this.cpDate = cpDate;
+		this.sinstAmt = sinstAmt;
+		this.ptDate = ptDate;
+		this.splIndic = splIndic;
+		this.mbnkRef = mbnkRef;
+		this.rstaFlag = rstaFlag;
+		this.rinternet = rinternet;
+		this.emailOff = emailOff;
+		this.agstdHome01 = agstdHome01;
+		this.agstdHome02 = agstdHome02;
+		this.aghomePh01 = aghomePh01;
+		this.aghomePh02 = aghomePh02;
+		this.agemailOff = agemailOff;
+		this.pymtSurc = pymtSurc;
+		this.adsc01 = adsc01;
+		this.adsc02 = adsc02;
+		this.adsc03 = adsc03;
+		this.adsc04 = adsc04;
+		this.adsc05 = adsc05;
+		this.adsc06 = adsc06;
+		this.adsc07 = adsc07;
+		this.adsc08 = adsc08;
+		this.adsc09 = adsc09;
+		this.adsc10 = adsc10;
+		this.forAttOf = forAttOf;
+		this.netAmt = netAmt;
+		this.bankAccKey = bankAccKey;
+		this.ifsc = ifsc;
+		this.bankKey = bankKey;
+		this.bankDesc = bankDesc;
+		this.branchDesc = branchDesc;
+		this.bankAccDsc = bankAccDsc;
+		this.remitType = remitType;
+		this.recDate = recDate;
+		this.authCode = authCode;
+		this.collAmt = collAmt;
+		this.statCode = statCode;
+		this.cownNum = cownNum;
+		this.asgnNum = asgnNum;
+		this.bnyClt = bnyClt;
+		this.prmDetails = prmDetails;
+		this.mlResInd = mlResInd;
+		this.chdrStcdE = chdrStcdE;
+		this.noteLine01 = noteLine01;
+		this.noteLine02 = noteLine02;
+		this.noteLine03 = noteLine03;
+		this.noteLine04 = noteLine04;
+		this.noteLine05 = noteLine05;
+		this.zisolName = zisolName;
+		this.descr = descr;
+		this.tdstot = tdstot;
+		this.gross = gross;
+		this.agclntNum = agclntNum;
+		this.zmastrcd = zmastrcd;
+		this.mWPARemarkBy = mWPARemarkBy;
+		this.mWPARemarkDate = mWPARemarkDate;
+		this.prnRemarksBy = prnRemarksBy;
+		this.prnRemarksDate = prnRemarksDate;
+		this.reconsiledRemarkBy = reconsiledRemarkBy;
+		this.reconsiledRemarkDate = reconsiledRemarkDate;
+		this.discrpancyRemarkby = discrpancyRemarkby;
+		this.discrpancyRemarkDate = discrpancyRemarkDate;
+		this.recordId = recordId;
+		this.paytRefno = paytRefno;
+		this.clarification = clarification;
+		this.noc = noc;
+		this.lanno = lanno;
+		this.nocDate = nocDate;
+		this.mergeIfsc = mergeIfsc;
+		this.repatSusAmount = repatSusAmount;
+		this.repatNREAmount = repatNREAmount;
+		this.repatNROAmount = repatNROAmount;
+		this.vPolicyNo = vPolicyNo;
+		this.nroDeVpolicy = nroDeVpolicy;
+		this.dENroNreNroIndication = dENroNreNroIndication;
+		this.dENropaymentMode = dENropaymentMode;
+		this.dENroAccountNo = dENroAccountNo;
+		this.dENroVaccount = dENroVaccount;
+		this.dENroIFSCCode = dENroIFSCCode;
+		this.deNroCustomerName = deNroCustomerName;
+		this.dENroMergeIfsc = dENroMergeIfsc;
+		this.dENroBankName = dENroBankName;
+		this.dENroNMCode = dENroNMCode;
+		this.dENroBranchName = dENroBranchName;
+		this.dENroDiscrepancyRaised = dENroDiscrepancyRaised;
+		this.dENroChequeCopy = dENroChequeCopy;
+		this.dENroPassbook = dENroPassbook;
+		this.dENroBankStatement = dENroBankStatement;
+		this.dENroDiscrepancyTag = dENroDiscrepancyTag;
+		this.deNroRemarks = deNroRemarks;
+		this.dENroNOc = dENroNOc;
+		this.dENroLanNO = dENroLanNO;
+		this.dENroNocDate = dENroNocDate;
+		this.factoryHouse = factoryHouse;
+		this.accountType = accountType;
+		this.type = type;
+		this.dispatchBy = dispatchBy;
+		this.instructions = instructions;
+		this.gmid = gmid;
+		this.sasCode = sasCode;
+		this.sasType = sasType;
+		this.ownerId = ownerId;
+		this.groupname = groupname;
+		this.subgroup = subgroup;
+		this.assignee = assignee;
+		this.decision = decision;
+		this.assigneeResolveRemarkBy = assigneeResolveRemarkBy;
+		this.assigneeResolveRemarkdate = assigneeResolveRemarkdate;
+		this.multiTransRemarkBy = multiTransRemarkBy;
+		this.multiTransRemarkDate = multiTransRemarkDate;
+		this.reservedPool = reservedPool;
+		this.otherReason = otherReason;
+		this.discrepancyRemark = discrepancyRemark;
+		this.currentStatus = currentStatus;
+		this.holdFlag = holdFlag;
+		this.unclaimRemarkBy = unclaimRemarkBy;
+		this.unclaimRemarkDate = unclaimRemarkDate;
+		this.oneRupeeFlag = oneRupeeFlag;
 	}
 
 

@@ -73,6 +73,19 @@ public class ChequeController {
 		return "TodoListCheque";
 	}
 
+//	@GetMapping("/searcheque")
+//	public String searcheque(Model m) {
+//
+//		return "CheSerPol";
+//	}
+	
+	@GetMapping("/searchSubmPol")
+	public String searchSubmPol(Model m) {
+
+		return "ChqSerach";
+	}
+
+
 	@GetMapping("/Export")
 	public String Export(Model m) {
 
@@ -95,12 +108,12 @@ public class ChequeController {
 
 	@PostMapping("/back")
 	public String back() {
- 		return "redirect:/Cheque/chequePage";
- 	}
+		return "redirect:/Cheque/chequePage";
+	}
 
 	@PostMapping("/backMwpa")
 	public String backMwpa() {
- 		return "redirect:/Cheque/chequeMWPAPull";
+		return "redirect:/Cheque/chequeMWPAPull";
 	}
 
 	@PostMapping("/backReconsile")
@@ -144,13 +157,18 @@ public class ChequeController {
 
 		return "redirect:/Cheque/ChequeAssigneeResolve";
 	}
-	
+
 	@PostMapping("/backUnclaim")
 	public String backUnclaim() {
 
 		return "redirect:/Cheque/cheqUnclaimCasesPull";
 	}
 
+//	@PostMapping("/backSearch")
+//	public String backSearch() {
+//
+//		return "redirect:/Cheque/chequePage";
+//	}
 
 	@GetMapping("/ChequeCases")
 	public String Cheque(Model m, HttpSession s, UserModel user) {
@@ -277,7 +295,7 @@ public class ChequeController {
 		m.addAttribute("list", list);
 		return "ChequeMultiTrans";
 	}
-	
+
 	@GetMapping("/cheqUnclaimCasesPull")
 	public String cheqUnclaimCasesPull(Model m, HttpSession s, UserModel user) {
 		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
@@ -368,7 +386,8 @@ public class ChequeController {
 	}
 
 	@PostMapping("/searchCaseDataEntry")
-	public String searchCaseDataEntry(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+	public String searchCaseDataEntry(@RequestParam("policyno") String policyno, HttpSession s, Model m,
+			UserModel user) {
 
 		List<UserModel> userlist = checkReprocessingService.userlist(user, s);
 		List<UserModel> loginuser = checkReprocessingService.loginusername(user, s);
@@ -381,14 +400,12 @@ public class ChequeController {
 
 		return "TodoListCheque";
 	}
-	
-	
+
 	@PostMapping("serachDE")
-	public String serachDE(@RequestParam("policyNo") String policyNo,Model m) {
+	public String serachDE(@RequestParam("policyNo") String policyNo, Model m) {
 		return "TodoListCheque";
 	}
 
-	
 	@GetMapping("/fetchData") // database through fetch data UI with policy and call id
 	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
@@ -407,6 +424,24 @@ public class ChequeController {
 //		return "DataEntry";
 
 		return "ChequeDEPage";
+	}
+
+	@PostMapping("/SearchhData") // database through fetch data UI with policy and call id
+	public String SearchhData(@RequestParam("policyNo") String policyNo, @RequestParam("callId") String callID, Model m,
+			HttpSession s) {
+
+		System.out.println("policy " + policyNo);
+		String currentdate = jdbctemplate.queryForObject(
+				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+				String.class);
+
+		List<ChequeDataEntryModel> searchlist = checkReprocessingService.fetchSearchDEPoliy(policyNo, s, callID);
+
+		m.addAttribute("searchlist", searchlist);
+
+		s.setAttribute("currentdate", currentdate);
+
+		return "ChqSerach";
 	}
 
 	@GetMapping("/discrpancyDE")
@@ -479,7 +514,7 @@ public class ChequeController {
 		s.setAttribute("currentdate", currentdate);
 		m.addAttribute("reconsilelist", reconsilelist);
 		m.addAttribute("displayReconsile", displayReconsile);
-		
+
 		return "ChequeReconciledDE";
 
 	}
@@ -548,24 +583,21 @@ public class ChequeController {
 
 		return "ChequeMultiTransDE";
 	}
-	
-	
-	
+
 	@GetMapping("/UnclaimCaseDE")
 	public String UnclaimCaseDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
 			Model m, HttpSession s) {
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
-		List<ChequeReprocessingModel> unclaimlist = checkReprocessingService.fetchChequeUnclaimDEPolicy(policyNo,
-				s, callID);
+		List<ChequeReprocessingModel> unclaimlist = checkReprocessingService.fetchChequeUnclaimDEPolicy(policyNo, s,
+				callID);
 
 		m.addAttribute("unclaimlist", unclaimlist);
 		s.setAttribute("currentdate", currentdate);
 
 		return "ChequeUnclaimDE";
 	}
-
 
 	@GetMapping("/TotReversalDE")
 	public String TotReversalDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID,
@@ -637,6 +669,16 @@ public class ChequeController {
 
 	}
 
+	@PostMapping("/saveSearchPull")
+	public String saveSearchPull(@RequestParam("policyNo") String policyNo,@RequestParam("callId") String callId,
+			@ModelAttribute ChequeReprocessingModel chqSearch, Model m, RedirectAttributes attribute) {
+
+		String updateMultiTransPage = chequeRepo.updateSearchPull(chqSearch);
+
+		return "ChqSerach";
+
+	}
+
 	@PostMapping("/saveMwpaPull")
 	public String saveMwpaPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute ChequeReprocessingModel chequeMwpa, Model m, RedirectAttributes attribute) {
@@ -656,7 +698,7 @@ public class ChequeController {
 	@PostMapping("/saveMultiTransPull")
 	public String saveMultiTransPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute ChequeReprocessingModel chequePrn, Model m, RedirectAttributes attribute) {
-		
+
 		String updateMultiTransPage = chequeRepo.updateMultiTansaction(chequePrn);
 
 		return "redirect:/Cheque/cheqMultiTransPull";
@@ -666,12 +708,12 @@ public class ChequeController {
 	@PostMapping("/saveUnclaimCase")
 	public String saveUnclaimCase(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute ChequeReprocessingModel chequeUnclaim, Model m, RedirectAttributes attribute) {
-		
+
 		String updateUnclaimPage = chequeRepo.updateUnclaim(chequeUnclaim);
 
 		return "redirect:/Cheque/cheqUnclaimCasesPull";
 	}
-	
+
 	@PostMapping("/saveDiscrpPull")
 	public String saveDiscrpPull(@RequestParam("policyNo") String policyNo,
 			@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute ChequeReprocessingModel Discrp, Model m,

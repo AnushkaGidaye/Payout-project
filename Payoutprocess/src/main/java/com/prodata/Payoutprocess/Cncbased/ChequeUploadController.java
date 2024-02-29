@@ -20,6 +20,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.prodata.Payoutprocess.Controller.ChequeAgingController;
 import com.prodata.Payoutprocess.Controller.ChequeAssignToMeUploadController;
 import com.prodata.Payoutprocess.Controller.ChequeStopPaymentResponceController;
+import com.prodata.Payoutprocess.Controller.RiskDeclineInputController;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.Service.impl.ChequeServiceImpl;
 import com.prodata.Payoutprocess.model.UserModel;
@@ -67,7 +68,7 @@ public class ChequeUploadController {
 		// FileProcessor filePr= null;
 //		System.out.println("file  " + dropdownfiles);
 
-		if ("Contract Bo".equalsIgnoreCase(dropdownfiles)) {  //done
+		if ("Contract Bo".equalsIgnoreCase(dropdownfiles)) {  //done  without texting
 
 			fileProcessor = context.getBean(ChequePayoutContractBoUpload.class);
 //
@@ -75,7 +76,7 @@ public class ChequeUploadController {
 //
 //			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
-		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {    //done
+		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {    //done without texting
 
 
 			fileProcessor = context.getBean(PrnRequireUpload.class);
@@ -85,11 +86,11 @@ public class ChequeUploadController {
 
 			fileProcessor = context.getBean(MWPAQueryUpload.class);
 
-		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) { //done
+		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
 
 			fileProcessor = context.getBean(SCWFUpload.class);
 
-		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) { //done
+		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
 
 			fileProcessor = context.getBean(StaleUpload.class);
 
@@ -107,7 +108,7 @@ public class ChequeUploadController {
 		} else if ("Unclaim Reversal".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(UnclaimReversalChequeUpload.class);
-		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {  //done
+		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {  //done without texting
 
 			fileProcessor = context.getBean(UnclaimChequeUpload.class);
 		} else if ("SCWF Reversal Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -119,16 +120,16 @@ public class ChequeUploadController {
 		} else if ("IPRU Name Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(IPRUNameConfirmationChequeUpload.class);
-		} else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) {   //done
+		} else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) { //done  without texting
 
 			fileProcessor = context.getBean(ReconReplyChequeController.class);
-		} else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {  //done without texting
 
 			fileProcessor = context.getBean(ChqNameChekicngStatusController.class);
-		} else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
 
 			fileProcessor = context.getBean(ChqSCWFConfirmUPlController.class);
-		} else if ("Repat Status".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Repat Status".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
 
 			fileProcessor = context.getBean(ChqRepatStatusUploadController.class);
 		}else if ("Goukar".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -139,7 +140,8 @@ public class ChequeUploadController {
 
 			fileProcessor = context.getBean(ChequeAssignToMeUploadController.class);
 	
-		}else if ("STOP Payment Responce".equalsIgnoreCase(dropdownfiles.trim())) {
+		}else if ("STOP Payment Responce".equalsIgnoreCase(dropdownfiles.trim())) {  //done without texting
+
 
 			fileProcessor = context.getBean(ChequeStopPaymentResponceController.class);
 		}else if ("PRN Upload".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -148,7 +150,15 @@ public class ChequeUploadController {
 		}else if ("Cheque Reprocessing Aging".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChequeAgingController.class);
+		}else if ("Risk Declined Input".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(RiskDeclineInputController.class);
+		}else if ("SENT TO DATA ENTRY".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqAssignmentResolveCon.class);
 		}
+		
+		
 
 		else {
 
@@ -246,6 +256,14 @@ public class ChequeUploadController {
 		}else if (response.equals("AgeingSucess")) {
 
 			model.addAttribute("validationMessage", " Cheque Ageing File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("RiskSucess")) {
+
+			model.addAttribute("validationMessage", "Risk Decline  File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("AssignmetResolveSucess")) {
+
+			model.addAttribute("validationMessage", "SENT DATA ENTRY  File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("column")) {
 

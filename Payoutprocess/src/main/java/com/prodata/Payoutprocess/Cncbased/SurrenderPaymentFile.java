@@ -221,11 +221,11 @@ public class SurrenderPaymentFile implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-//				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/BulkAssignmentClosureformat" + today
-				"C:\\Upload/CTM File_" + today + ".xlsx")) {
+//				"\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\" + today
+				"\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\CTM File_" + today + ".xlsx")) {
 
 			workbook.write(outputStream);
-			String fileName = "C:\\Upload/CTM File_" + today + ".xlsx";
+			String fileName = "\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\CTM File_" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

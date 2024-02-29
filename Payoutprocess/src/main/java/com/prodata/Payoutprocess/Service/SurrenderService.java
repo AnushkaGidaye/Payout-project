@@ -5,7 +5,6 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import com.prodata.Payoutprocess.model.SurrenderModel;
-import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 public interface SurrenderService {
@@ -59,5 +58,16 @@ public interface SurrenderService {
 	List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno);
 
 	List<SurrenderModel> searchoneCase(HttpSession s, String policyno);
+
+	int surrenderMWAPCount(HttpSession s);
+
+	List<SurrenderModel> surrenderMWPACaseList(HttpSession s);
+
+	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID);
+
+	SurrenderModel getIFSC(String iFSCCode);
+
+	List<SurrenderModel> fetchSurrenderMWPAPolicySearch(String policyno, HttpSession s);
+
 
 }
