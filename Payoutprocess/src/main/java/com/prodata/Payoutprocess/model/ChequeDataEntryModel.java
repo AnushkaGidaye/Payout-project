@@ -6,10 +6,75 @@ public class ChequeDataEntryModel {
 	location1,holdReason,callsource,sumAssured,stampDuty,ContractSuspence_amount,
 	test,Charges,drcode,MasterBankAccount,MasterIFSC,MasterNmCode,assigneeId, assigneeName,oldIFSC,newIFSCCode,newNM,mergeIfsc,
 	paymentMode,bankName,vPolicyNo,accountNo,Vaccount,ifscCode,custFullName,nMCode,branchname,clientNumber,indicator,discrepancyTag,otherReason,
-	chequeCopy,passbook,bankStatement,discrepancyRaised,nreNroIndication;
+	chequeCopy,passbook,bankStatement,discrepancyRaised,nreNroIndication,
+	amount,oneRupeeFlag,status,status2,basePrn,oldPrn,ageing,mode;
 
 	
 	
+	public String getAmount() {
+		return amount;
+	}
+
+	public void setAmount(String amount) {
+		this.amount = amount;
+	}
+
+	public String getOneRupeeFlag() {
+		return oneRupeeFlag;
+	}
+
+	public void setOneRupeeFlag(String oneRupeeFlag) {
+		this.oneRupeeFlag = oneRupeeFlag;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getStatus2() {
+		return status2;
+	}
+
+	public void setStatus2(String status2) {
+		this.status2 = status2;
+	}
+
+	public String getBasePrn() {
+		return basePrn;
+	}
+
+	public void setBasePrn(String basePrn) {
+		this.basePrn = basePrn;
+	}
+
+	public String getOldPrn() {
+		return oldPrn;
+	}
+
+	public void setOldPrn(String oldPrn) {
+		this.oldPrn = oldPrn;
+	}
+
+	public String getAgeing() {
+		return ageing;
+	}
+
+	public void setAgeing(String ageing) {
+		this.ageing = ageing;
+	}
+
+	public String getMode() {
+		return mode;
+	}
+
+	public void setMode(String mode) {
+		this.mode = mode;
+	}
+
 	public String getOtherReason() {
 		return otherReason;
 	}
@@ -427,11 +492,14 @@ public class ChequeDataEntryModel {
 				+ custFullName + ", nMCode=" + nMCode + ", branchname=" + branchname + ", clientNumber=" + clientNumber
 				+ ", indicator=" + indicator + ", discrepancyTag=" + discrepancyTag + ", otherReason=" + otherReason
 				+ ", chequeCopy=" + chequeCopy + ", passbook=" + passbook + ", bankStatement=" + bankStatement
-				+ ", discrepancyRaised=" + discrepancyRaised + ", nreNroIndication=" + nreNroIndication + "]";
+				+ ", discrepancyRaised=" + discrepancyRaised + ", nreNroIndication=" + nreNroIndication + ", amount="
+				+ amount + ", oneRupeeFlag=" + oneRupeeFlag + ", status=" + status + ", status2=" + status2
+				+ ", basePrn=" + basePrn + ", oldPrn=" + oldPrn + ", ageing=" + ageing + ", mode=" + mode + "]";
 	}
 
 
 
+	
 	public ChequeDataEntryModel(String callid, String policyno, String applicationno, String subtype,
 			String customerFullName, String custid, String recvddatedateformat, String holdcallid, String holdflag,
 			String holdDate, String holdsubtype, String holdowner, String location1, String holdReason,
@@ -440,8 +508,9 @@ public class ChequeDataEntryModel {
 			String assigneeId, String assigneeName, String oldIFSC, String newIFSCCode, String newNM, String mergeIfsc,
 			String paymentMode, String bankName, String vPolicyNo, String accountNo, String vaccount, String ifscCode,
 			String custFullName, String nMCode, String branchname, String clientNumber, String indicator,
-			String discrepancyTag, String chequeCopy, String passbook, String bankStatement, String discrepancyRaised,
-			String nreNroIndication) {
+			String discrepancyTag, String otherReason, String chequeCopy, String passbook, String bankStatement,
+			String discrepancyRaised, String nreNroIndication, String amount, String oneRupeeFlag, String status,
+			String status2, String basePrn, String oldPrn, String ageing, String mode) {
 		super();
 		this.callid = callid;
 		this.policyno = policyno;
@@ -485,11 +554,20 @@ public class ChequeDataEntryModel {
 		this.clientNumber = clientNumber;
 		this.indicator = indicator;
 		this.discrepancyTag = discrepancyTag;
+		this.otherReason = otherReason;
 		this.chequeCopy = chequeCopy;
 		this.passbook = passbook;
 		this.bankStatement = bankStatement;
 		this.discrepancyRaised = discrepancyRaised;
 		this.nreNroIndication = nreNroIndication;
+		this.amount = amount;
+		this.oneRupeeFlag = oneRupeeFlag;
+		this.status = status;
+		this.status2 = status2;
+		this.basePrn = basePrn;
+		this.oldPrn = oldPrn;
+		this.ageing = ageing;
+		this.mode = mode;
 	}
 
 	public ChequeDataEntryModel() {

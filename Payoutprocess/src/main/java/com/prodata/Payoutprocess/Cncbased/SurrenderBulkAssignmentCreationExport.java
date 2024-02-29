@@ -140,11 +140,11 @@ public class SurrenderBulkAssignmentCreationExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"\\\\192.168.6.211\\upload\\Payout\\Cncbased Export\\SUPW/BulkAssignmentCreationformat_" + today
+				"\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\BulkAssignmentCreationformat_" + today
 						+ ".xlsx")) {
 
 			workbook.write(outputStream);
-			String fileName = "\\\\192.168.6.211\\upload\\Payout\\Cncbased Export\\SUPW/BulkAssignmentCreationformat_"
+			String fileName = "\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\BulkAssignmentCreationformat_"
 					+ today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);

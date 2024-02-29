@@ -60,7 +60,7 @@ $(document).ready(function() {
 	$("#ICICIBank").click(function() {
 		$("#mAccountNumber").attr("maxlength", 12);
 		$("#vAccountNumber").attr("maxlength", 12);
-		$("#mifscCode").val("ICIC0000001");
+		$("#mifscCode1").val("ICIC0000001");
 		$("#bankName").val("ICICI Bank");
 		$("#mnmCode").val("000229000");
 		$("#paymentMode").val("Direct Credit");
@@ -218,7 +218,7 @@ $(document)
 										if ($("#selectchoice").val() == 'yes') {
 											$("#mAccountNumber").val("");
 											$("#vAccountNumber").val("");
-											$("#mifscCode").val("");
+											$("#mifscCode1").val("");
 											$("#mmicrCode").val("");
 											$("#bankName").val("");
 											// $("#paymentMode").val("");
@@ -537,7 +537,7 @@ $(document)
 															.is(":checked")) {
 												alert("M-MICR Code Should be 9 digit!!!");
 												document
-														.getElementById("mifscCode").value = "";
+														.getElementById("mifscCode1").value = "";
 												document
 														.getElementById("mmicrCode").value = "";
 												document
@@ -552,7 +552,7 @@ $(document)
 										if ($('#paymentMode').val() == "NEFT"
 												|| $('#paymentMode').val() == "G"
 												|| $('#paymentMode').val() == "RTGS") {
-											if ($("#mifscCode").val() == ''
+											if ($("#mifscCode1").val() == ''
 													&& $("#remarks").val() == 'Process'
 													&& !$("input[id='reverse']")
 															.is(":checked")) {
@@ -596,7 +596,7 @@ $(document)
 										if ($("#selectchoice").val() == 'yes') {
 											$("#mAccountNumber").val("");
 											$("#vAccountNumber").val("");
-											$("#mifscCode").val("");
+											$("#mifscCode1").val("");
 											$("#mmicrCode").val("");
 											$("#bankName").val("");
 											// $("#paymentMode").val("");
@@ -915,7 +915,7 @@ $(document)
 															.is(":checked")) {
 												alert("M-MICR Code Should be 9 digit!!!");
 												document
-														.getElementById("mifscCode").value = "";
+														.getElementById("mifscCode1").value = "";
 												document
 														.getElementById("mmicrCode").value = "";
 												document
@@ -930,7 +930,7 @@ $(document)
 										if ($('#paymentMode').val() == "NEFT"
 												|| $('#paymentMode').val() == "G"
 												|| $('#paymentMode').val() == "RTGS") {
-											if ($("#mifscCode").val() == ''
+											if ($("#mifscCode1").val() == ''
 													&& $("#remarks").val() == 'Process'
 													&& !$("input[id='reverse']")
 															.is(":checked")) {
@@ -970,7 +970,7 @@ $(document)
 					$("#refresh").click(function() {
 						$("#mAccountNumber").val('');
 						$("#vAccountNumber").val('');
-						$("#mifscCode").val('');
+						$("#mifscCode1").val('');
 						$("#bankName").val('');
 						$("#mnmCode").val('');
 						$("#paymentMode").val('');
@@ -987,7 +987,7 @@ $(document).ready(function() {
 	$("#ICICIBankNRE").click(function() {
 		$("#mAccountNumber").attr("maxlength", 12);
 		$("#vAccountNumber").attr("maxlength", 12);
-		$("#mifscCode").val("ICIC0000001");
+		$("#mifscCode1").val("ICIC0000001");
 		$("#bankName").val("ICICI Bank");
 		$("#mnmCode").val("000229000");
 		$("#paymentMode").val("Direct Credit-NRE");
@@ -1060,7 +1060,7 @@ $(document).ready(function() {
 	$("#ICICIBankNRE").click(function() {
 		$("#mAccountNumber").attr("maxlength", 12);
 		$("#vAccountNumber").attr("maxlength", 12);
-		$("#mifscCode").val("ICIC0000001");
+		$("#mifscCode1").val("ICIC0000001");
 		$("#bankName").val("ICICI Bank");
 		$("#mnmCode").val("000229000");
 		$("#paymentMode").val("Direct Credit-NRE");
@@ -1117,7 +1117,7 @@ $(document).ready(function() {
 			$("select").val("NRO");
 			$("#mAccountName").val().show();
 			$("#vAccountNumber").val().show();
-			$("#mifscCode").val().show();
+			$("#mifscCode1").val().show();
 		} else {
 			$("select").val("");
 			$("#mAccountName").val('');

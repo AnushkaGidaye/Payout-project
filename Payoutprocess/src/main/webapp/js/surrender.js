@@ -9,10 +9,10 @@ $(document)
 					//
 					// }
 
-				
-
 					$("#spoolbtn").hide();
 					$("#clientbtn").hide();
+					$("#holdbtn").hide();
+					$("#cncIbanktn").hide();
 
 					$("#dropdownfilesRe")
 							.change(
@@ -27,6 +27,9 @@ $(document)
 											$("#hide").hide();
 											$("#clientbtn").hide();
 											$("#spoolbtn").show();
+											$("#holdbtn").hide();
+											$("#cncIbanktn").hide();
+
 										}
 
 										else if (selectedValue == 'Client Level Changes data') {
@@ -35,15 +38,41 @@ $(document)
 											$("#hide").hide();
 											$("#spoolbtn").hide();
 											$("#clientbtn").show();
+											$("#holdbtn").hide();
+											$("#cncIbanktn").hide();
+										}
+
+										else if (selectedValue == 'Hold File') {
+											$("#uploadRE").hide();
+											$("#choose").hide();
+											$("#hide").hide();
+											$("#spoolbtn").hide();
+											$("#clientbtn").hide();
+											$("#holdbtn").show();
+											$("#cncIbanktn").hide();
+										}
+
+										else if (selectedValue == 'CNC I BANK') {
+											$("#uploadRE").hide();
+											$("#choose").hide();
+											$("#hide").hide();
+											$("#spoolbtn").hide();
+											$("#clientbtn").hide();
+											$("#holdbtn").hide();
+											$("#cncIbanktn").show();
 										}
 
 										else if (selectedValue !== 'Client Level Changes data'
-												&& selectedValue !== 'Disbursal Spool') {
+												&& selectedValue !== 'Disbursal Spool'
+												&& selectedValue !== 'Hold File'
+												&& selectedValue !== 'CNC I BANK') {
 											$("#uploadRE").show();
 											$("#choose").show();
 											$("#hide").show();
 											$("#spoolbtn").hide();
 											$("#clientbtn").hide();
+											$("#holdbtn").hide();
+											$("#cncIbanktn").hide();
 										}
 
 									});
@@ -815,7 +844,7 @@ $(document)
 					$("#showemp").hide();
 
 					$("#showOneRupee").hide();
-//					$("#showdis").hide();
+					// $("#showdis").hide();
 					$("#showdisxyz").hide();
 
 					$("#newadddiscr").hide();

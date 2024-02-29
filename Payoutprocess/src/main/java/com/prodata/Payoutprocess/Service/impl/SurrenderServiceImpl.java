@@ -18,7 +18,6 @@ import com.prodata.Payoutprocess.repo.SurrenderRepo;
 @Service
 
 public class SurrenderServiceImpl implements SurrenderService {
-
 	@Autowired
 	SurrenderRepo surrenderRepo;
 
@@ -46,9 +45,6 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return surrenderRepo.surrenderCaseList(s);
 	}
 
-	
-
-
 	@Override
 	public List<SurrenderModel> fetchSurrenderPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderPolicy(policyNo, s, callID);
@@ -63,12 +59,11 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> fetchSurrenderResolvedPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderResolvedPolicy(policyNo, s, callID);
 	}
-	
+
 	@Override
 	public List<SurrenderModel> fetchSurrenderResservedPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderResservedPolicy(policyNo, s, callID);
 	}
-
 
 	@Override
 	public List<String> fetchdiscripancytag() {
@@ -98,64 +93,86 @@ public class SurrenderServiceImpl implements SurrenderService {
 	@Override
 	public int surrenderOneRupeeCount(HttpSession s) {
 		return surrenderRepo.surrenderOneRupeeCount(s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> surrenderOneRupeeList(HttpSession s) {
 		return surrenderRepo.surrenderOneRupeeList(s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> searchCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchCase(s, policyno);
 	}
-	
 
 	@Override
 	public List<SurrenderModel> searchDiscCase(HttpSession s, String policyno) {
-		return surrenderRepo.searchDiscCase( s,  policyno);
-		}
-	
+		return surrenderRepo.searchDiscCase(s, policyno);
+	}
+
 	@Override
 	public List<SurrenderModel> searchAssignCase(HttpSession s, String policyno) {
-		return surrenderRepo.searchAssignCase( s,  policyno);
-		}
-	
+		return surrenderRepo.searchAssignCase(s, policyno);
+	}
+
 	@Override
 	public List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno) {
-		return surrenderRepo.searchReprocessCase( s,  policyno);
-		}
-	
+		return surrenderRepo.searchReprocessCase(s, policyno);
+	}
+
 	@Override
 	public int surrenderReservedPoolCount(HttpSession s) {
 		return surrenderRepo.surrenderReservedPoolCount(s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> surrenderReservedPoolCaseList(HttpSession s) {
 		return surrenderRepo.surrenderReservedPoolCaseList(s);
-		}
+	}
 
-	@Override	
+	@Override
 	public int surrenderTOTReversalCount(HttpSession s) {
 		return surrenderRepo.surrenderTOTReversalCount(s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> surrenderReverseTOTCaseList(HttpSession s) {
 		return surrenderRepo.surrenderReverseTOTCaseList(s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID) {
-		return surrenderRepo.fetchTOTReversePolicy(policyNo, s, callID );
-		}
+		return surrenderRepo.fetchTOTReversePolicy(policyNo, s, callID);
+	}
 
 	@Override
 	public List<SurrenderModel> searchoneCase(HttpSession s, String policyno) {
-		return surrenderRepo.searchoneCase(policyno, s );
+		return surrenderRepo.searchoneCase(policyno, s);
+	}
+
+	@Override
+	public int surrenderMWAPCount(HttpSession s) {
+		return surrenderRepo.surrenderMWAPCount(s);
+	}
+
+	@Override
+	public List<SurrenderModel> surrenderMWPACaseList(HttpSession s) {
+		return surrenderRepo.surrenderMWPACaseList(s);
+	}
+
+	@Override
+	public List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID) {
+		return surrenderRepo.fetchSurrenderMWPAPolicy(policyNo, s, callID);
 		}
 
-	
+	@Override
+	public SurrenderModel getIFSC(String ifscCode) {
+		return surrenderRepo.getIFSC(ifscCode);
+		}
+
+	@Override
+	public List<SurrenderModel> fetchSurrenderMWPAPolicySearch(String policyno, HttpSession s) {
+		return surrenderRepo.fetchSurrenderMWPAPolicy(policyno, s);
+		}
 
 }

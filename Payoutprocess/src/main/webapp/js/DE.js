@@ -2,10 +2,40 @@ $(document).ready(function() {
 
 $("#mifscCode").attr("maxlength", 11);
 	
- 		 
-				 
-				 
-				 
+
+	
+    var ContractSuspence_amount = $('#ContractSuspence_amount').val() ;  
+   var stampDuty =  $('#stampDuty').val() ;  
+   var medicalCharges =  $('#medicalCharges').val() ;  
+ if($('#refudAmount').val() == '' ){
+     var refundAmount = ContractSuspence_amount - stampDuty - medicalCharges;
+     $('#refudAmount').val(refundAmount.toFixed(2));
+    }
+ 
+ 
+ $('#clear').click(function() {
+	 if ($('#reason').val() == ''){
+		 
+		 $
+						.confirm({
+							title: 'Error!',
+							content: 'Please fill Reason First',
+							buttons: {
+								OK: function() {
+									return true;
+								}
+							}
+						});
+					return false;
+		  
+	 }
+	 else{ 
+	  	$('#stampDuty').val('');
+		$('#medicalCharges').val('');
+		$('#refudAmount').val('');
+		}
+	  	});
+    			 
 	$("#vPoli").attr("maxlength", 8);
 	
 
@@ -86,6 +116,7 @@ $("#xyz").hide();
 
 
 	});
+	
 
 
 

@@ -32,6 +32,7 @@ public interface SurrenderRepo {
 
 	boolean exeQuery();
 
+
 	/*
 	 * boolean insertDiscrCases(FreelookModel freelook);
 	 */
@@ -146,7 +147,6 @@ public interface SurrenderRepo {
 
 	List<String> exportDiscrepancy();
 
-
 	List<SurrenderModel> SurrenderDiscExport();
 
 	List<SurrenderModel> SurrenderAssignmentExport();
@@ -161,9 +161,22 @@ public interface SurrenderRepo {
 
 	List<String> exportOneRs(HttpSession s);
 
+	List<SurrenderModel> SurrenderTransactionExport();
 
-	
+	List<SurrenderModel> SurrenderPolicyHoldExport();
 
+	int surrenderMWAPCount(HttpSession s);
 
+	List<SurrenderModel> surrenderMWPACaseList(HttpSession s);
+
+	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID);
+
+	String updateHoldStatusmwpa(SurrenderModel surrender);
+
+	String updatemwpaResolve(SurrenderModel surrender);
+
+	SurrenderModel getIFSC(String iFSCCode);
+
+	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyno, HttpSession s);
 
 }

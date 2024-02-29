@@ -104,6 +104,8 @@ public interface ChequeService {
 	List<ChequeDataEntryModel> fetchChequeDiscrpancyDEPolicy(String policyNo, HttpSession s, String callId);
 	
 	List<ChequeReprocessingModel> fetchChequeUnclaimDEPolicy(String policyNo, HttpSession s, String callId);
+	
+	List<ChequeDataEntryModel>fetchSearchDEPoliy(String policyNo, HttpSession s, String callId);
 
 	
 	List<ChequeDataEntryModel> fetchChequeAssigneeResolvedDEPolicy(String policyNo, HttpSession s, String callId);

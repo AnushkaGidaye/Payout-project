@@ -149,6 +149,9 @@ public class ChequeReprocessingExport {
 			}else if ("Re1UploadSampleFile".equalsIgnoreCase(chequeddropdown)) {
 
 				export = context.getBean(ChqReOneExportController.class);    
+			}else if ("Risk Declined Export".equalsIgnoreCase(chequeddropdown)) {
+
+				export = context.getBean(RiskDeclinedChqExpotController.class);    
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);

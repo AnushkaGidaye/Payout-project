@@ -27,8 +27,10 @@ import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentCreationExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkCallCloseExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderExportReport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderHoldPolicyExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderPaymentFile;
 import com.prodata.Payoutprocess.Cncbased.SurrenderRe1RendingExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderTransactionNotTriggerdExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 
@@ -101,6 +103,16 @@ public class SurrenderExportController {
 
 			else if ("Assignment Resolved".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderAssignmentResolvedExport.class);
+
+			}
+			
+			else if ("Transaction not Triggered".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderTransactionNotTriggerdExport.class);
+
+			}
+			
+			else if ("Policy on Hold".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderHoldPolicyExport.class);
 
 			}
 

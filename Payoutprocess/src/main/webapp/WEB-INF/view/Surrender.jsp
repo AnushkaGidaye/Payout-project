@@ -83,13 +83,17 @@
 								class="title" id="lef">Surrender Data Entry</span>
 						</a></li>
 
+						<li><a href="../surrender/SurrenderMWPACases"> <span
+								class="icon"><i class="fa-solid fa-desktop"></i></span> <span
+								class="title" id="lef">MWPA Data Entry</span>
+						</a></li>
+
 						<li><a href="../surrender/OneRupeeCases"> <span
 								class="icon"><i class="fa-solid fa-rupee-sign"></i></span> <span
 								class="title" id="lef">&#8377 1 Authentication</span>
 						</a></li>
 
-						</a>
-						</li>
+
 						<li><a href="../surrender/SurrenderDiscCases"> <span
 								class="icon"><i class="fa-solid fa-window-close "></i></span> <span
 								class="title" id="lef">Discrepancy Cases</span>
@@ -342,6 +346,16 @@
 														formmethod="post" value="btnclientVal"
 														style="text-align: center;">Upload File</button>
 
+													<button id="holdbtn" name="holdbtn" class="upload"
+														formaction="../ReUploadsurrenderFile/uplHdlFile"
+														formmethod="post" value="holdbtn"
+														style="text-align: center;">Upload File</button>
+														
+														<button id="cncIbanktn" name="cncIbanktn" class="upload"
+														formaction="../ReUploadsurrenderFile/uplIBankcncFile"
+														formmethod="post" value="cncIbanktn"
+														style="text-align: center;">Upload File</button>
+
 
 												</form>
 
@@ -365,10 +379,10 @@
 					</div>
 
 				</section>
-<%-- 				<h4 class="successmsg" style="margin-left: 500px; margin-top: 10px;">${validationMessage } --%>
-<!-- 				</h4> -->
-<!-- 				<h4 class="notsuccessmsg" -->
-<%-- 					style="margin-left: 500px; margin-top: 10px;">${notvalidationMessage }</h4> --%>
+				<%-- 				<h4 class="successmsg" style="margin-left: 500px; margin-top: 10px;">${validationMessage } --%>
+				<!-- 				</h4> -->
+				<!-- 				<h4 class="notsuccessmsg" -->
+				<%-- 					style="margin-left: 500px; margin-top: 10px;">${notvalidationMessage }</h4> --%>
 
 
 			</div>

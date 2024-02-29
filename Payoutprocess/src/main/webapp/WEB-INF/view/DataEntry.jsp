@@ -275,7 +275,7 @@
 												<table class="fdetails">
 													<tr>
 														<td>Suspense Amount :</td>
-														<td><input type="text" name="ContractSuspence_amount"
+														<td><input type="text" name="ContractSuspence_amount" id="ContractSuspence_amount"
 															value="${policylist.getContractSuspence_amount()}"
 															onCopy="return false" onDrag="return false"
 															style="text-align: right;" onDrop="return false"
@@ -294,7 +294,7 @@
 														<td>StampDuty :</td>
 														<td><input type="text" name="stampDuty"
 															style="text-align: right;"
-															value="${policylist.getStampDuty()}" id="vPolicyNo"
+															value="${policylist.getStampDuty()}" id="stampDuty"
 															onDrag="return false" onDrop="return false"
 															autocomplete="off" readonly></td>
 													</tr>
@@ -306,7 +306,23 @@
 															onDrag="return false" onDrop="return false"
 															autocomplete="off">
 															<button type="button" class="btn btn-outline-secondary"
-																onclick="myFunctioncharge()">Charges</button></td>
+																onclick="myFunctioncharge()">Charges</button>
+																<button type="button" name="clear" id="clear" class="btn btn-outline-secondary">Clear</button>
+																</td>
+													</tr>
+													<tr>
+														<td>Refund Amount:</td>
+														<td><input type="text" name="refudAmount"															style="text-align: right;" id="refudAmount"
+															onDrag="return false" onDrop="return false"
+															autocomplete="off">
+															 </td>
+													</tr>
+ 													<tr>
+														<td>Reason :</td>
+														<td><input type="text" name="reason"
+															style="text-align: right;" id="reason"
+															onDrag="return false" onDrop="return false"
+															autocomplete="off"></td>
 													</tr>
 
 
@@ -471,6 +487,13 @@
 														<td>Instructions :</td>
 														<td colspan=2><input type="text" name="instruction"
 															id="instructions" onCopy="return false"
+															onDrag="return false" onDrop="return false"
+															onPaste="return false"></td>
+													</tr>
+													<tr>
+														<td>Remark :</td>
+														<td colspan=2><input type="text" name="remark"
+															id="remark" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false"></td>
 													</tr>
