@@ -424,12 +424,11 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
-						+ "where CordysStatus in ('ASSIGN TO ENTRY1','ASSIGN TO ENTRY2','ASSIGN TO MANAGER') \r\n"
-						+ "and Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor !='CAMS'");
+						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor !='CAMS'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool', Remark='Discrepancy Pool', Disc_flag='Y'\r\n"
-						+ "where CordysStatus in ('ASSIGN TO ENTRY1','ASSIGN TO ENTRY2','ASSIGN TO MANAGER') and Mapp_Flag='Cordys_PRN_Y' \r\n"
+						+ "where  Mapp_Flag='Cordys_PRN_Y' \r\n"
 						+ "and Current_Status not in ('Belong to CAMS') and (SPAARCREMARKS is not null and  SPAARCREMARKS !='') \r\n"
 						+ "and Mapp_Flag='Cordys_PRN_Y'  and InwardDate is null and Vendor !='CAMS'");
 
@@ -763,8 +762,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 	@Override
 	public void insertpayoutcontractCL(String callid, String calltype, String tracker, String callstatus,
-			String closedby, BigInteger closeddate, String recvdby, String subtype, String committat,
-			String originaltat, String closereason, String location1, String owner, String defectreason,
+			String closedby, BigInteger closeddate, String recvdby, String subtype, BigInteger committat,
+			BigInteger originaltat, String closereason, String location1, String owner, String defectreason,
 			String callcategory, String custid, String custtype, String applicationno, String policyno, String hni,
 			String status, String prucustid, String agenttype, String clienttype, String docpin, String callsourceref,
 			String closuretype, String areacode, String tatdate, String strfield2, String closedtime, String allotedid,

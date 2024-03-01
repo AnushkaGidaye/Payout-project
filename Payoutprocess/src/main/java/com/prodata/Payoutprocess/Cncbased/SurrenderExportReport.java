@@ -78,7 +78,7 @@ public class SurrenderExportReport implements ExportProcessor {
 		XSSFCell headerCell30 = rowHeader.createCell(29);
 		XSSFCell headerCell31 = rowHeader.createCell(30);
 		XSSFCell headerCell32 = rowHeader.createCell(31);
-//		XSSFCell headerCell33 = rowHeader.createCell(5);
+		XSSFCell headerCell33 = rowHeader.createCell(32);
 //		XSSFCell headerCell34 = rowHeader.createCell(5);
 //		XSSFCell headerCell35 = rowHeader.createCell(5);
 //		XSSFCell headerCell36 = rowHeader.createCell(5);
@@ -191,32 +191,35 @@ public class SurrenderExportReport implements ExportProcessor {
 		headerCell23.setCellValue("Email Out Date");
 		headerCell23.setCellStyle(style);
 
-		headerCell24.setCellValue("TOF PRN");
+		headerCell24.setCellValue("TOF Cases");
 		headerCell24.setCellStyle(style);
 
-		headerCell25.setCellValue("1 Rs Status");
+		headerCell25.setCellValue("TOF PRN");
 		headerCell25.setCellStyle(style);
 
-		headerCell26.setCellValue("Repat Status");
+		headerCell26.setCellValue("1 Rs Status");
 		headerCell26.setCellStyle(style);
 
-		headerCell27.setCellValue("MWPA");
+		headerCell27.setCellValue("Repat Status");
 		headerCell27.setCellStyle(style);
 
-		headerCell28.setCellValue("Hold Remark");
+		headerCell28.setCellValue("MWPA");
 		headerCell28.setCellStyle(style);
 
-		headerCell29.setCellValue("Hold Call");
+		headerCell29.setCellValue("Hold Remark");
 		headerCell29.setCellStyle(style);
 
-		headerCell30.setCellValue("Channel");
+		headerCell30.setCellValue("Hold Call");
 		headerCell30.setCellStyle(style);
 
-		headerCell31.setCellValue("Client Changes");
+		headerCell31.setCellValue("Channel");
 		headerCell31.setCellStyle(style);
 
-		headerCell32.setCellValue("Name Confirmation");
+		headerCell32.setCellValue("Client Changes");
 		headerCell32.setCellStyle(style);
+
+		headerCell33.setCellValue("Name Confirmation");
+		headerCell33.setCellStyle(style);
 
 		List<SurrenderModel> transactionList = surrenderRepo.SurrenderExport();
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -246,15 +249,16 @@ public class SurrenderExportReport implements ExportProcessor {
 			XSSFCell assignmentremark = empDataRow.createCell(20);
 			XSSFCell assignmentdate = empDataRow.createCell(21);
 			XSSFCell emailoutdate = empDataRow.createCell(22);
-			XSSFCell tofprn = empDataRow.createCell(23);
-			XSSFCell onersstatus = empDataRow.createCell(24);
-			XSSFCell repatstatus = empDataRow.createCell(25);
-			XSSFCell mwpa = empDataRow.createCell(26);
-			XSSFCell holdremark = empDataRow.createCell(27);
-			XSSFCell holdcall = empDataRow.createCell(28);
-			XSSFCell channel = empDataRow.createCell(29);
-			XSSFCell clientchanges = empDataRow.createCell(30);
-			XSSFCell nameconfirmation = empDataRow.createCell(31);
+			XSSFCell tofcase = empDataRow.createCell(23);
+			XSSFCell tofprn = empDataRow.createCell(24);
+			XSSFCell onersstatus = empDataRow.createCell(25);
+			XSSFCell repatstatus = empDataRow.createCell(26);
+			XSSFCell mwpa = empDataRow.createCell(27);
+			XSSFCell holdremark = empDataRow.createCell(28);
+			XSSFCell holdcall = empDataRow.createCell(29);
+			XSSFCell channel = empDataRow.createCell(30);
+			XSSFCell clientchanges = empDataRow.createCell(31);
+			XSSFCell nameconfirmation = empDataRow.createCell(32);
 
 			inwarddate.setCellValue(transactionList.get(row - 1).getTodaydate());
 			recvddate.setCellValue(transactionList.get(row - 1).getRecvddatedateformat());
@@ -291,6 +295,7 @@ public class SurrenderExportReport implements ExportProcessor {
 			assignmentremark.setCellValue(transactionList.get(row - 1).getAssignmentremark());
 			assignmentdate.setCellValue(transactionList.get(row - 1).getAssignmentdate());
 			emailoutdate.setCellValue(transactionList.get(row - 1).getEmailoutdate());
+			tofcase.setCellValue(transactionList.get(row - 1).getTofCase());
 			tofprn.setCellValue(transactionList.get(row - 1).getTofprn());
 			onersstatus.setCellValue(transactionList.get(row - 1).getOnersstatus());
 			repatstatus.setCellValue(transactionList.get(row - 1).getRepatstatus());
@@ -324,6 +329,7 @@ public class SurrenderExportReport implements ExportProcessor {
 			assignmentremark.setCellStyle(style1);
 			assignmentdate.setCellStyle(style1);
 			emailoutdate.setCellStyle(style1);
+			tofcase.setCellStyle(style1);
 			tofprn.setCellStyle(style1);
 			onersstatus.setCellStyle(style1);
 			repatstatus.setCellStyle(style1);
@@ -346,7 +352,8 @@ public class SurrenderExportReport implements ExportProcessor {
 			workbook.write(outputStream);
 //			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today
 //					+ ".xlsx";
-			String fileName = "\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\SurrenderExport_" + today + ".xlsx";
+			String fileName = "\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\SurrenderExport_" + today
+					+ ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();

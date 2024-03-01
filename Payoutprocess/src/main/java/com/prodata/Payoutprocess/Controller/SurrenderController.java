@@ -319,7 +319,7 @@ public class SurrenderController {
 
 		else {
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='DISCREPANCY POOL' where [policyno] = ? ",
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
 			surrenderRepo.saveDis(discrepancy);
 
@@ -427,7 +427,7 @@ public class SurrenderController {
 		} else {
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag_NRO='DiscrepancyY' , Current_Status_NRO='DISCREPANCY POOL' where [policyno] = ? ",
+					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag_NRO='DiscrepancyY' , Current_Status_NRO='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
 			String insertdiscr = surrenderRepo.savediscSplit(discrepancy);
 			return "redirect:/surrender/fetchData?policyno=\" + policyno + \"&callid=\" + callid";
