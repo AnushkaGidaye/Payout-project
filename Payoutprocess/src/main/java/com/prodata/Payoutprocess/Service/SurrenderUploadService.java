@@ -86,8 +86,8 @@ public interface SurrenderUploadService {
 	public String insertSurrenderOneRs(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertpayoutcontractCL(String callid, String calltype, String tracker, String callstatus,
-			String closedby, BigInteger closeddate, String recvdby, String subtype, String committat,
-			String originaltat, String closereason, String location1, String owner, String defect_reason,
+			String closedby, BigInteger closeddate, String recvdby, String subtype, BigInteger committat,
+			BigInteger originaltat, String closereason, String location1, String owner, String defect_reason,
 			String callcategory, String custid, String custtype, String applicationno, String policyno, String hni,
 			String status, String prucustid, String agenttype, String clienttype, String docpin, String callsourceref,
 			String closuretype, String areacode, String tatdate, String strfield2, String closedtime, String allotedid,

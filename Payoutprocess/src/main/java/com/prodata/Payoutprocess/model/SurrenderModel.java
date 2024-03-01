@@ -14,11 +14,18 @@ public class SurrenderModel {
 			mergeIfsc, atandardRemark, instructions, clientID, micrcode, standardremark, cops, finops1, finops2, remark,
 			pdr, payoutAmount, nreAmount, nroAmount, nrenroind, reservedPool, assigneeId, assigneename, vendor,
 			ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
-			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason, mwpaName, mwpaclientID;
+			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason, mwpaName,
+			mwpaclientID, tofCase;
 	Double lpps_amount;
 
-	
-	
+	public String getTofCase() {
+		return tofCase;
+	}
+
+	public void setTofCase(String tofCase) {
+		this.tofCase = tofCase;
+	}
+
 	public String getMwpaName() {
 		return mwpaName;
 	}
@@ -907,8 +914,6 @@ public class SurrenderModel {
 		this.atandardRemark = atandardRemark;
 	}
 
-
-
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -947,7 +952,7 @@ public class SurrenderModel {
 				+ ", tofprn=" + tofprn + ", onersstatus=" + onersstatus + ", repatstatus=" + repatstatus + ", mwpa="
 				+ mwpa + ", channel=" + channel + ", clientchanges=" + clientchanges + ", nameconfirmation="
 				+ nameconfirmation + ", reversalReason=" + reversalReason + ", mwpaName=" + mwpaName + ", mwpaclientID="
-				+ mwpaclientID + ", lpps_amount=" + lpps_amount + "]";
+				+ mwpaclientID + ", tofCase=" + tofCase + ", lpps_amount=" + lpps_amount + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -1099,9 +1104,9 @@ public class SurrenderModel {
 			String callid, String policyno, String callsource, String location1, String applicationno, String days,
 			String ageing, String prodcode, Double lpps_amount, String vendor, String owner, String remark, String prn,
 			String patmentDate, String paymentReason, String reversalReason, String assignmentremark,
-			String assignmentdate, String emailoutdate, String tofprn, String onersstatus, String repatstatus,
-			String mwpa, String holdsubtype, String holdcallid, String channel, String clientchanges,
-			String nameconfirmation) {
+			String assignmentdate, String emailoutdate, String tofCase, String tofprn, String onersstatus,
+			String repatstatus, String mwpa, String holdsubtype, String holdcallid, String channel,
+			String clientchanges, String nameconfirmation) {
 		super();
 		this.callid = callid;
 		this.recvddatedateformat = recvddatedateformat;
@@ -1129,6 +1134,7 @@ public class SurrenderModel {
 		this.assignmentremark = assignmentremark;
 		this.assignmentdate = assignmentdate;
 		this.emailoutdate = emailoutdate;
+		this.tofCase = tofCase;
 		this.tofprn = tofprn;
 		this.onersstatus = onersstatus;
 		this.repatstatus = repatstatus;

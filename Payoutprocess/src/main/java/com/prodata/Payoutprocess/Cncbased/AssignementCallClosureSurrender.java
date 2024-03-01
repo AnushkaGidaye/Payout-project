@@ -61,8 +61,22 @@ public class AssignementCallClosureSurrender implements UploadProcessor {
 				
 				String recvdby = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String subtype = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-				String committat = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
-				String originaltat = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+				
+//				String committat = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
+				
+				String committatStr=row.getCell(8).getRawValue();
+				BigInteger committat = "".equals(committatStr) || committatStr == null
+						|| "#NA".equalsIgnoreCase(committatStr)||"#N/A".equalsIgnoreCase(committatStr) ? null : new BigInteger(closeddateStr);
+				
+				
+//				String originaltat = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+				
+				String originaltatStr=row.getCell(8).getRawValue();
+				BigInteger originaltat = "".equals(originaltatStr) || originaltatStr == null
+						|| "#NA".equalsIgnoreCase(originaltatStr)||"#N/A".equalsIgnoreCase(originaltatStr) ? null : new BigInteger(closeddateStr);
+				
+				
+				
 				String closereason = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String location1 = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
 				String owner = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
