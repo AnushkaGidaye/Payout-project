@@ -558,27 +558,37 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 				+ " AND (bankaccno = epmac) and (remark='Ok To Process' or finalRemark='OK TO PROCESS ONE RS') \r\n"
 				+ " AND  convert(date,maturitydate,105)='"+ DateT01 + "'");
 		
-		jdbctemplate.update(
-				"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y' WHERE \r\n"
-				+ " (bankaccno IS NOT NULL AND bankaccno != '') \r\n"
-				+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL) \r\n"
-				+ " AND (bankaccno = T04_AccNo) \r\n"
-				+ " AND (recvd = '' OR recvd IS NULL) \r\n"
-				+ " AND convert(date,maturitydate,105) = '"+ DateT01 + "'");
+//		jdbctemplate.update(
+//				"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y' WHERE \r\n"
+//				+ " (bankaccno IS NOT NULL AND bankaccno != '') \r\n"
+//				+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL) \r\n"
+//				+ " AND (bankaccno = T04_AccNo) \r\n"
+//				+ " AND (recvd = '' OR recvd IS NULL) \r\n"
+//				+ " AND convert(date,maturitydate,105) = '"+ DateT01 + "'");
 		
-		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' ,\r\n"
-				+ "[current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' , \r\n"
-				+ "T04_Flag='N' , T04_assignto = 'System Done'\r\n"
-				+ "WHERE remark = 'Discrepacy' and  \r\n"
-				+ "T04_AccNo = bankaccno and remark = 'Discrepacy' and \r\n"
-				+ "DATEDIFF(DAY, CONVERT(date, recvd, 105), CONVERT(date,CONVERT(date, maturitydate, 105), 23)) > 90\r\n"
-				+ "AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
-				+ "AND (bankaccno != '' AND bankaccno IS NOT NULL)  \r\n"
-				+ "AND (bankaccno = T04_AccNo)  \r\n"
-				+ "AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
+//		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' ,\r\n"
+//				+ "[current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' , \r\n"
+//				+ "T04_Flag='N' , T04_assignto = 'System Done'\r\n"
+//				+ "WHERE remark = 'Discrepacy' and  \r\n"
+//				+ "T04_AccNo = bankaccno and remark = 'Discrepacy' and \r\n"
+//				+ "DATEDIFF(DAY, CONVERT(date, recvd, 105), CONVERT(date,CONVERT(date, maturitydate, 105), 23)) > 90\r\n"
+//				+ "AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
+//				+ "AND (bankaccno != '' AND bankaccno IS NOT NULL)  \r\n"
+//				+ "AND (bankaccno = T04_AccNo)  \r\n"
+//				+ "AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
+		
+		jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' ,\r\n"
+				+ " [current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' , \r\n"
+				+ "				T04_Flag='N' , T04_assignto = 'System Done'\r\n"
+				+ "				WHERE remark = 'Discrepacy' and  \r\n"
+				+ "				T04_AccNo = bankaccno and remark = 'Discrepacy' \r\n"
+				+ "				AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
+				+ "				AND (bankaccno != '' AND bankaccno IS NOT NULL)\r\n"
+				+ "				AND (bankaccno = T04_AccNo)  \r\n"
+				+ "				AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
 		
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'One Rs Not Found' where T04_sheet_BeneName is NULL and convert(date,maturitydate,105) = '"
+				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'One Rs Not Found' where T04_sheet_BeneName is NULL and T04_AccNo is not null and reqntype not in ('A','9','1') and convert(date,maturitydate,105) = '"
 						+ DateT01 + "'");
 		
 	
