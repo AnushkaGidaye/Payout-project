@@ -1276,11 +1276,6 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public List<ChequeReprocessingModel> Scwf5kfile(String startdate, String enddate) {
 
-//		final String query = "select callid,policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation] where  CONVERT (date ,upl_date,105) between '"+ startdate + "' and '" + enddate + "'";
-
-//		final String query = "select callid, policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation]  where ScwfFlag='Y'  and ((Amount<=5000 and Amount!='0' ) or (CallCloseDate='OK To Process')) and convert(date,currentdate,105) between '"
-//				+ startdate + "' and '" + enddate + "'";
-
 		final String query = "select callid, policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation]  where ScwfFlag='Y'  and Amount>5000  and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
@@ -1488,7 +1483,6 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public List<ChequeReprocessingModel> bulkAssignmentCreation(String startdate, String enddate) {
 
-//		final String query = "select callid,'CustomerService','SPC','SPC',DiscrepancyTag,'J2' from [payout].[dbo].[cheque_reprocessing_revalidation]  Where Discflag='Y' and convert(date,currentdate,105) between '" + startdate + "' and '" + enddate + "'";
 
 		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' WHEN callsource IN ('CSU-Corres', 'IT','Branch') THEN 'CustomerService' WHEN callsource = 'SRU' THEN 'CustomerService' WHEN callsource = 'CLAIMS' THEN 'Claims' WHEN callsource = 'Central Misselling' THEN 'CustomerService' END AS AssigneeGroup, CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee, DiscrepancyTag, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision,policyno FROM [payout].[dbo].[cheque_reprocessing_revalidation] WHERE  Discflag='Y' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
@@ -1526,7 +1520,6 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[cheque_reprocessing_revalidation] SET DiscrepancyTag = REPLACE(DiscrepancyTag, ',', '') WHERE DiscrepancyTag LIKE '%,%'");
 
-//		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts',DiscrepancyTag,'PDR' from [payout].[dbo].[cheque_reprocessing_revalidation] Where Discflag='Y' and (callsource in ('CSU-Corres','Branch') OR DiscrepancyTag like 'Kindly Created Client ID%') and convert(date,currentdate,105) between '" + startdate + "' and '" + enddate + "'";
 
 		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts',DiscrepancyTag,'PDR' from [payout].[dbo].[cheque_reprocessing_revalidation] Where Discflag='Y' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
@@ -1635,7 +1628,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public List<ChequeReprocessingModel> riskDeclinedExport() {
 		
-		jdbctemplate.update(    // hi query chalt nahi 
+		jdbctemplate.update(    // this query does not work
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set recvddatedateformat = FORMAT(cast(recvddatedateformat as date),'dd-MMM-yy')");
 
 		final String query = "select currentdate,recvddatedateformat,callid,policyno,callsource,holdReason,HoldCallId,HoldCallDesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]  where holdReason='Risk decline hold'";

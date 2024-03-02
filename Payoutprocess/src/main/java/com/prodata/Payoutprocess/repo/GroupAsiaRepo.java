@@ -1,0 +1,26 @@
+package com.prodata.Payoutprocess.repo;
+
+import java.util.List;
+
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+
+public interface GroupAsiaRepo {
+	
+	List<String> fetchFileName();
+	
+	List<String> exportFileName();
+	
+	public String insertBoMaster(String query, List<MapSqlParameterSource> params);
+
+	public String insertSpool(String query, List<MapSqlParameterSource> params);
+
+	public String insertDiscrpancy(String query, List<MapSqlParameterSource> params);
+
+	public String insertReOne(String query, List<MapSqlParameterSource> params);
+
+	public String insertMasterCode(String query, List<MapSqlParameterSource> params);
+	
+	public String insertMasterChecklist(String query, List<MapSqlParameterSource> params);
+
+
+}

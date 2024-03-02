@@ -423,14 +423,16 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 
 
 	@Override
-	public void insertCallIdUpdateFinops(String callId, String standardRemark, String reason, String finalremark,
+	public void insertCallIdUpdateFinops(String callId, String standardRemark, String finalremark, String reason,String dateAssign,String pdOwnership,
 			List<MapSqlParameterSource> paramList) {
 		// TODO Auto-generated method stub
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("callId", callId);
 		param.addValue("standardRemark", standardRemark);
-		param.addValue("reason", reason);
 		param.addValue("finalremark", finalremark);
+		param.addValue("reason", reason);
+		param.addValue("dateAssign", dateAssign);
+		param.addValue("pdOwnership", pdOwnership);
 	    paramList.add(param);
 	
 		
@@ -445,8 +447,8 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_finopsCallUpdate]");
-		String sql = "insert into [payout].[dbo].[tbl_finopsCallUpdate] ([Callid],[STANDARDREMARK],[Reason],[FinalREMARK],[upl_date],[upl_name])"
-				+ "values(:callId,:standardRemark,:reason,:finalremark,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+		String sql = "insert into [payout].[dbo].[tbl_finopsCallUpdate] ([Callid],[STANDARDREMARK],[FinalREMARK],[Reason],[dateAssign],[pdOwnership],[upl_date],[upl_name])"
+				+ "values(:callId,:standardRemark,:finalremark,:reason,:dateAssign,:pdOwnership,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 

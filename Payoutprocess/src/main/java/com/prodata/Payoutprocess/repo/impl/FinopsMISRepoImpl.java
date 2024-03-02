@@ -12,7 +12,6 @@ import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.ChequeReprocessingModel;
 import com.prodata.Payoutprocess.model.FinopsPayoutMisModel;
 import com.prodata.Payoutprocess.repo.FinopsMisRepo;
 
@@ -46,12 +45,20 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 						+ "c.callstatus, c.expectedclosuredatetime, c.recvdby, c.prodcode,c.upl_name, c.upl_date\r\n"
 						+ "FROM [payout].[dbo].[cncfile] c WHERE  \r\n" + "    c.subtype NOT LIKE 'Hold%'\r\n"
 						+ "    AND c.owner = 'Finops - Payouts' AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_FinopsMISBaseFile] f WHERE f.Callid = c.callid )");
+		
+
+
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')  where RecvdDate is null ");
+		
 		jdbctemplate.update(
 				"update  a set a.HOLD=b.source ,a.HOLDReason=b.subtype   from  [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[holdfile] b \r\n"
 						+ "where a.Policyno=b.[contract no] and ( b.calltype!='Transfer of Funds' OR b.calltype is null) ");
 		jdbctemplate.update(
 				"update  a set a.ChannelDescription=b.[Channel description_9]   from  [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[IBankCNC] b \r\n"
 						+ "where a.Policyno=b.Policyno");
+		
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set ChannelDescription='ICICI Channel'  where ChannelDescription is not null");
 		jdbctemplate.update(
 				"update a set a.subgrpAssigneeByFinops=b.subgroup,a.Reason=b.[notes by assignor] from [payout].[dbo].[tbl_FinopsMISBaseFile] a ,[payout].[dbo].[tbl_assigneeByFinopsMIS] b where a.callid=b.callid");
 		jdbctemplate.update(
@@ -60,26 +67,28 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				"update a set a.callstatusCallClose=b.CallStatus from  [payout].[dbo].[tbl_FinopsMISBaseFile]  a,[payout].[dbo].[tbl_FinopsMisCallClose] b where a.Callid=b.CallID");
 		jdbctemplate.update(
 				"update a set a.allCordysVendor=b.Vender   from  [payout].[dbo].[tbl_FinopsMISBaseFile]  a,[payout].[dbo].[tbl_CordysFinopsMIs] b where a.Policyno=b.CHDRNUM");
+		
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.prn,\r\n"
-				+ "	 Remarks = tot.Remarks\r\n" + "    from (select max(prn) prn,ContractNo,Remarks\r\n"
-				+ "				from [tbl_TotElectronic] group by ContractNo,ContractNo, Remarks) tot\r\n"
+				+ "	ELETOTSTATUS=tot.Remarks, Remarks = tot.Remarks\r\n" + "    from (select max(prn) prn,ContractNo,Remarks\r\n"
+				+ "				from [tbl_TotElectronic] group by ContractNo,ContractNo, Remarks,Remarks) tot\r\n"
 				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo");
+		
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.PRNNo,\r\n"
+				+ "	 CPD_SPOOL=tot.StandardRemarks,Remarks = tot.StandardRemarks\r\n"
+				+ "    from ( select max(PRNNo) PRNNo,ContractNo,StandardRemarks\r\n"
+				+ "				from [tbl_totcheque] group by ContractNo, StandardRemarks) tot\r\n" 
+				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo");
+		
+		// tbl change in live uncomment query 
 //		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.PRNNo,\r\n"
 //				+ "	 Remarks = tot.StandardRemarks\r\n"
 //				+ "    from ( select max(PRNNo) PRNNo,ContractNo,StandardRemarks\r\n"
-//				+ "				from [tbl_totcheque] group by ContractNo, StandardRemarks) tot\r\n" 
+//				+ "				from [tbl_Livetotcheque] group by ContractNo, StandardRemarks) tot\r\n" 
 //				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo");
-		
-		// tbl change in live uncomment query 
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.PRNNo,\r\n"
-				+ "	 Remarks = tot.StandardRemarks\r\n"
-				+ "    from ( select max(PRNNo) PRNNo,ContractNo,StandardRemarks\r\n"
-				+ "				from [tbl_Livetotcheque] group by ContractNo, StandardRemarks) tot\r\n" 
-				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo");
 		
 		jdbctemplate.update(
 				"update a set a.PrnSpool=b.REQNNO from [payout].[dbo].[tbl_FinopsMISBaseFile]  a, [payout].[dbo].[tbl_disbursalspool] b where a.Policyno=b.CHDRNUM");
-	jdbctemplate.update("update a set a.StopCallID=b.CallId from  [payout].[dbo].[tbl_FinopsMISBaseFile]  a,[payout].[dbo].[tbl_StopPaymentFinops] b where a.Callid=b.CallId");
+	jdbctemplate.update("update a set a.StopCallID=b.CallId,a.STOPPAYMENTSTATUS=b.PRNNo from  [payout].[dbo].[tbl_FinopsMISBaseFile]  a,[payout].[dbo].[tbl_StopPaymentFinops] b where a.Callid=b.CallId");
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[tbl_FinopsMISBaseFile] SET TodaysDate = CONVERT(varchar, GETDATE(), 105) WHERE TodaysDate IS NULL");
 		jdbctemplate.update(
@@ -88,20 +97,31 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				"update a set a.Ageing=b.Ageing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.Days=b.Days");
 		jdbctemplate.update(
 				"update a set a.OwnerWiseSubtypes=b.OwnerwiseSubtypes,a.OWNERSHIP=b.OWNERSHIP,a.PD_OWNERSHIP=b.PDOWNERSHIP from [payout].[dbo].[tbl_FinopsMISBaseFile] a, [payout].[dbo].[tbl_FinopsOwnership] b  where a.subtype=b.subtype");
+		jdbctemplate.update("update a set a.DateAssign=b.dateassign   from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_assigneeByFinopsMIS] b where a.Callid=b.callid");
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes=Subtype  where OwnerwiseSubtypes is null");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes = CONCAT(OwnerWiseSubtypes, ' (LEGAL)') ,PD_OWNERSHIP='Akshata Labde',OWNERSHIP='PRODATA'  where Callsource='legal'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Excess Refund' where Subtype like '%Excess Refund%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS Mumbai' where Prodcode like 'G%'   and OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='OTHER' where Subtype='Release Non Serviceable Hold'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Freelook & Refund of Premium (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS Mumbai' where Prodcode like 'G%'   and OwnerWiseSubtypes='Freelook & Refund of Premium'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal' where Subtype='SU / PW Reversal'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='New Business Refund (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS Mumbai' where Prodcode like 'G%'  and OwnerWiseSubtypes='New Business Refund'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes = CONCAT(OwnerWiseSubtypes, ' (LEGAL)') ,PD_OWNERSHIP='Akshata Labde',OWNERSHIP='PRODATA - MUMBAI'  where Callsource='legal'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Excess Refund (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS Mumbai' where Prodcode like 'G%'   and OwnerWiseSubtypes='Excess Refund'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS - MUMBAI' where Prodcode like 'G%'   and OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Freelook & Refund of Premium (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS - MUMBAI' where Prodcode like 'G%'   and OwnerWiseSubtypes='Freelook & Refund of Premium'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='New Business Refund (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS - MUMBAI' where Prodcode like 'G%'  and OwnerWiseSubtypes='New Business Refund'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Excess Refund (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS - MUMBAI' where Prodcode like 'G%'   and OwnerWiseSubtypes='Excess Refund'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Mangesh G' , OWNERSHIP='IPRU',RegulatoryTAT='Non Regulatory'where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='Finops- Annuity'");
+	
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Ankesh Shigvan' , OWNERSHIP='IPRU' where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='SPC'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Vilas Gad', OWNERSHIP='IPRU',RegulatoryTAT='Non Regulatory' where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='Finops'");
 		jdbctemplate.update(
@@ -111,15 +131,25 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set RegulatoryTAT='Non Regulatory' where  RegulatoryTAT is null");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal(CAMS)',PD_OWNERSHIP='CAMS Chennai' ,OWNERSHIP='CAMS' where allCordysVendor='CAMS'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI' ,OWNERSHIP='CAMS - CHENNAI' where allCordysVendor='CAMS' and OwnerWiseSubtypes is null");
+		//change query now
+		
+//		jdbctemplate.update( if od ownership anika not found then S 
+//				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal(PD)',PD_OWNERSHIP='ANKITA B' ,OWNERSHIP='PRODATA MUMBAI' where allCordysVendor='PRO DATA'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (PD)',OWNERSHIP='PRODATA - MUMBAI' where OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Call Closed',FinalREMARK='Call Closed' where callstatusCallClose='CLOSED'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Policy on hold',FinalREMARK='Policy on hold' where HOLD is not  null and STANDARDREMARK is null");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Payment Processed / Disbursal Pending',FinalREMARK='Payments pending for disbursal' WHERE ( Remarks LIKE '%Hold%' OR Remarks LIKE '%Pending%' OR Remarks like '%Process%' or Remarks like '%Dispatched%') and   STANDARDREMARK is null ");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Payment Processed / Disbursal Pending',FinalREMARK='Payments pending for disbursal' WHERE ( Remarks LIKE '%Hold%' OR Remarks LIKE '%Pending%' OR Remarks like '%Process%' or Remarks like '%Dispatched%'  or  Remarks like '%DISBURSAL_ELIGIBLE%') and   STANDARDREMARK is null ");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Payment Processed / Disbursal Pending',FinalREMARK='Payments pending for disbursal' where PrnSpool is not null and  STANDARDREMARK is null ");
+		
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to Branch' ,FinalREMARK='Pending with Branch' where subgrpAssigneeByFinops in ('Branch','Rural','Spoke','Priority Cycle') and  STANDARDREMARK is null");
 		jdbctemplate.update(
@@ -129,20 +159,33 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to SRU',FinalREMARK='Pending with SRU' where subgrpAssigneeByFinops='SRU' and  STANDARDREMARK is null");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to COPS',FinalREMARK='Pending with COPS' where subgrpAssigneeByFinops='COPS' and  STANDARDREMARK is null");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to COPS',FinalREMARK='Pending with COPS' where subgrpAssigneeByFinops in ('COPS','COPS New Business') and  STANDARDREMARK is null");
+		
+		
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to Group Annuity',FinalREMARK='Pending with Group Annuity'  where subgrpAssigneeByFinops='Group Annuity' and  STANDARDREMARK is null");
+		
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to Group Ops',FinalREMARK='Pending with Group Ops'  where subgrpAssigneeByFinops='Group Ops' and  STANDARDREMARK is null");
+	
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to Group Claims',FinalREMARK='Pending with Group Claims'  where subgrpAssigneeByFinops='Group Claims' and  STANDARDREMARK is null");
+	
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Assigned to Legal',FinalREMARK='Pending with Legal'  where subgrpAssigneeByFinops='Legal' and  STANDARDREMARK is null");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Fresh Cases Received' ,FinalREMARK='WIP' where STANDARDREMARK is  null and Days  between 0 and 1");
-		jdbctemplate.update("update [tbl_FinopsMISBaseFile] set STANDARDREMARK='Send for Stop Payment/Unclaimed',FinalREMARK='WIP'  where STANDARDREMARK is null and StopCallID is not null");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing - Reversal Reprocess' ,FinalREMARK='WIP' where Remarks like '%REVERSED%' and STANDARDREMARK is null");
 		
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing - Paymnet Creation' ,FinalREMARK='WIP' where STANDARDREMARK is null");
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile]  set ChannelDescription='Non ICIC Bank' where ChannelDescription is null");
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing-Hold Release Today' ,FinalREMARK='WIP',HOLD=null,HOLDReason='null' where HOLD like 'spl%' and (Days not in ('0','1','2','3') or Prodcode like 'G%' or ChannelDescription='ICICI Bank')");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing - Payment Creation' ,FinalREMARK='WIP' where STANDARDREMARK is null");
+		
+	    jdbctemplate.update("update [tbl_FinopsMISBaseFile] set STANDARDREMARK='Send for Stop Payment/Unclaimed',FinalREMARK='WIP'  where STANDARDREMARK in ('Under Processing - Payment Creation','Payment Processed / Disbursal Pending') and StopCallID is not null");
+
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile]  set ChannelDescription='Other Channel' where ChannelDescription is null");
+	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing-Hold Release Today' ,FinalREMARK='WIP',HOLD=null,HOLDReason='null' where HOLD like 'spl%' and (Days not in ('0','1','2','3') or Prodcode like 'G%' or ChannelDescription='ICICI Channel')");
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI'  where UNCLAIMSTATUS='Belong to CAMS'");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
@@ -154,10 +197,10 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 
 	
 
-		final String query = "select RecvdDate,CallType,Subtype,Owner1,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Field,\r\n"
+		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,\r\n"
 				+ "Callid,Policyno,LPPS_AMT,PRODATA_MIS,FollowUpRemarks,Owner,Callsource,Location1,State,\r\n"
 				+ "Calldesc,Custid,Applicationno,Callstatus,ExpectedCloserDate,TodaysDate,Ageing,\r\n"
-				+ "TATStatus,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,STANDARDREMARK,Reason,CAMSREMARK,FinalREMARK,Days,\r\n"
+				+ "TATStatus,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
 				+ "Ageing,HOLD,HOLDReason,ELC_SPOOL,CPD_SPOOL,ELETOTSTATUS,BANKREJECTION,UNAUTHPRN,UNCLAIMSTATUS,STOPPAYMENTSTATUS,\r\n"
 				+ "ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile] where convert(date,TodaysDate,105) between '" + startdate + "' and '" + enddate + "'";
 
@@ -176,7 +219,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32),
 							rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37),
 							rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42),
-							rs.getString(43), rs.getString(44), rs.getString(45));
+							rs.getString(43), rs.getString(44));
 					studentList.add(student);
 				}
 				return studentList;
