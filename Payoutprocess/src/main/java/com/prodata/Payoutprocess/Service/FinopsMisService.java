@@ -74,7 +74,7 @@ public String insertStopPaymentFinops(List<MapSqlParameterSource> paramList, Htt
 //====================================================================================================================================================
 
 
-public void insertCallIdUpdateFinops(String callId, String standardRemark, String reason, String finalremark, 
+public void insertCallIdUpdateFinops(String callId, String standardRemark,  String finalremark, String reason,String dateAssign,String pdOwnership,
 		List<MapSqlParameterSource> paramList);
 
 public String insertCallIdUpdateFinops(List<MapSqlParameterSource> paramList, HttpSession s);

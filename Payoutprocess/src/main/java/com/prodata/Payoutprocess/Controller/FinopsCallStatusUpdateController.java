@@ -49,14 +49,22 @@ public class FinopsCallStatusUpdateController implements UploadProcessor {
 //					break;
 				String callId = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String standardRemark = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String reason = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
-				String finalremark = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-				
-				finopsMisService.insertCallIdUpdateFinops(callId, standardRemark, reason, finalremark, paramList);;
+				String finalremark = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+                String reason = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
+                String dateAssign = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
+                String pdOwnership  = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+                
+				finopsMisService.insertCallIdUpdateFinops(callId, standardRemark, finalremark, reason,dateAssign,pdOwnership,paramList);;
 
 			}
 
 			finopsMisService.insertCallIdUpdateFinops(paramList, s);
+			
+			
+			
+			jdbctemplate.update("update a set a.PRODATA_MIS=b.STANDARDREMARK,a.UNCLAIMSTATUS=b.FinalREMARK from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_finopsCallUpdate] b where a.Callid=b.Callid");
+
+			jdbctemplate.update("update a set a.STANDARDREMARK=b.STANDARDREMARK,a.FinalREMARK=b.FinalREMARK,a.Reason=b.Reason,a.DateAssign=b.DateAssign from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_finopsCallUpdate] b where a.Callid=b.Callid and a.STANDARDREMARK='Under Processing - Payment creation' and a.FinalREMARK='WIP'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

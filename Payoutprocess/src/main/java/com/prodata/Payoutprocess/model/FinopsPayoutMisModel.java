@@ -7,7 +7,7 @@ public class FinopsPayoutMisModel {
 			applicationNo, callStatus, expectedCloserDate, todaysDate, ageing, tatStatus, recvdBy, prodCode,
 			pdOwnership, ownership, standardRemark, reason, camsRemark, finalRemark, days, ageing1, hold, holdReason,
 			elcSpool, cpdSpool, eleTotStatus, bankRejection, unauthPrn, unclaimStatus, stopPaymentStatus,
-			channelDescription9;
+			channelDescription9,dateAssign;
 
 	public String getRecvdDate() {
 		return recvdDate;
@@ -369,6 +369,17 @@ public class FinopsPayoutMisModel {
 		this.channelDescription9 = channelDescription9;
 	}
 
+	
+	
+	
+	public String getDateAssign() {
+		return dateAssign;
+	}
+
+	public void setDateAssign(String dateAssign) {
+		this.dateAssign = dateAssign;
+	}
+
 	@Override
 	public String toString() {
 		return "FinopsPayoutMisModel [recvdDate=" + recvdDate + ", callType=" + callType + ", subtype=" + subtype
@@ -385,9 +396,10 @@ public class FinopsPayoutMisModel {
 				+ ", holdReason=" + holdReason + ", elcSpool=" + elcSpool + ", cpdSpool=" + cpdSpool + ", eleTotStatus="
 				+ eleTotStatus + ", bankRejection=" + bankRejection + ", unauthPrn=" + unauthPrn + ", unclaimStatus="
 				+ unclaimStatus + ", stopPaymentStatus=" + stopPaymentStatus + ", channelDescription9="
-				+ channelDescription9 + "]";
+				+ channelDescription9 + ", dateAssign=" + dateAssign + "]";
 	}
 
+	
 	public FinopsPayoutMisModel(String recvdDate, String callType, String subtype, String owner1,
 			String ownerWiseSubtypes, String callCategory, String regulatoryTAT, String field, String callId,
 			String policyNo, String lppsAmt, String prodataMIS, String followUpRemarks, String owner, String callSource,
@@ -396,7 +408,7 @@ public class FinopsPayoutMisModel {
 			String prodCode, String pdOwnership, String ownership, String standardRemark, String reason,
 			String camsRemark, String finalRemark, String days, String ageing1, String hold, String holdReason,
 			String elcSpool, String cpdSpool, String eleTotStatus, String bankRejection, String unauthPrn,
-			String unclaimStatus, String stopPaymentStatus, String channelDescription9) {
+			String unclaimStatus, String stopPaymentStatus, String channelDescription9, String dateAssign) {
 		super();
 		this.recvdDate = recvdDate;
 		this.callType = callType;
@@ -430,6 +442,65 @@ public class FinopsPayoutMisModel {
 		this.standardRemark = standardRemark;
 		this.reason = reason;
 		this.camsRemark = camsRemark;
+		this.finalRemark = finalRemark;
+		this.days = days;
+		this.ageing1 = ageing1;
+		this.hold = hold;
+		this.holdReason = holdReason;
+		this.elcSpool = elcSpool;
+		this.cpdSpool = cpdSpool;
+		this.eleTotStatus = eleTotStatus;
+		this.bankRejection = bankRejection;
+		this.unauthPrn = unauthPrn;
+		this.unclaimStatus = unclaimStatus;
+		this.stopPaymentStatus = stopPaymentStatus;
+		this.channelDescription9 = channelDescription9;
+		this.dateAssign = dateAssign;
+	}
+
+	
+	
+	public FinopsPayoutMisModel(String recvdDate, String callType, String subtype, String ownerWiseSubtypes,
+			String callCategory, String regulatoryTAT, String callId, String policyNo, String lppsAmt,
+			String prodataMIS, String followUpRemarks, String owner, String callSource, String location1, String state,
+			String callDesc, String custId, String applicationNo, String callStatus, String expectedCloserDate,
+			String todaysDate, String ageing, String tatStatus, String recvdBy, String prodCode, String pdOwnership,
+			String ownership, String standardRemark, String reason,String dateAssign,String camsRemark, String finalRemark, String days,
+			String ageing1, String hold, String holdReason, String elcSpool, String cpdSpool, String eleTotStatus,
+			String bankRejection, String unauthPrn, String unclaimStatus, String stopPaymentStatus,
+			String channelDescription9) {
+		super();
+		this.recvdDate = recvdDate;
+		this.callType = callType;
+		this.subtype = subtype;
+		this.ownerWiseSubtypes = ownerWiseSubtypes;
+		this.callCategory = callCategory;
+		this.regulatoryTAT = regulatoryTAT;
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.lppsAmt = lppsAmt;
+		this.prodataMIS = prodataMIS;
+		this.followUpRemarks = followUpRemarks;
+		this.owner = owner;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.callDesc = callDesc;
+		this.custId = custId;
+		this.applicationNo = applicationNo;
+		this.callStatus = callStatus;
+		this.expectedCloserDate = expectedCloserDate;
+		this.todaysDate = todaysDate;
+		this.ageing = ageing;
+		this.tatStatus = tatStatus;
+		this.recvdBy = recvdBy;
+		this.prodCode = prodCode;
+		this.pdOwnership = pdOwnership;
+		this.ownership = ownership;
+		this.standardRemark = standardRemark;
+		this.reason = reason;
+		this.dateAssign = dateAssign;
+        this.camsRemark = camsRemark;
 		this.finalRemark = finalRemark;
 		this.days = days;
 		this.ageing1 = ageing1;

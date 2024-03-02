@@ -801,6 +801,14 @@
 
 
 												<div class="col-sm-3 col-md-3">
+
+													<a class="custom" href="../GroupAsia/groupAsiaPage"
+														data-bs-auto-close="outside">Group Asia Disbursal</a>
+
+												</div>
+
+
+												<div class="col-sm-3 col-md-3">
 													<a class="nav-link dropdown-toggle" href="#"
 														data-bs-toggle="dropdown" data-bs-auto-close="outside">Electronic
 														Disbursal</a>
@@ -833,7 +841,7 @@
 
 
 
-												<div class="col-sm-3 col-md-3">
+												<div class="col-sm-2 col-md-2">
 
 													<a class="custom" href="../Exfileupload/uplexcepfile"
 														data-bs-auto-close="outside">Exception</a>
@@ -841,7 +849,7 @@
 												</div>
 
 
-												<div class="col-sm-3 col-md-3">
+												<div class="col-sm-2 col-md-2">
 
 													<a class="custom" href="#" data-bs-auto-close="outside">Hold</a>
 
@@ -849,7 +857,7 @@
 
 
 
-												<div class="col-sm-3 col-md-3">
+												<div class="col-sm-2 col-md-2">
 
 													<a class="custom" href="#" data-bs-auto-close="outside">Web
 														Refund</a>
