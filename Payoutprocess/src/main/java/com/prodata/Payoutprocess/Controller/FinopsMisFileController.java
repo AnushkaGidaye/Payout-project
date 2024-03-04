@@ -157,105 +157,107 @@ public class FinopsMisFileController implements ExportProcessor {
 		headerCell9.setCellValue("LPPS AMT");
 		headerCell9.setCellStyle(style);
 
-		headerCell10.setCellValue("PRODATA MIS");
+		headerCell10.setCellValue("STANDARD");
 		headerCell10.setCellStyle(style);
 
-		headerCell11.setCellValue("follow up remarks");
+		headerCell11.setCellValue("FINAL");
 		headerCell11.setCellStyle(style);
-
-		headerCell12.setCellValue("Owner");
+		
+		headerCell12.setCellValue("follow up remarks");
 		headerCell12.setCellStyle(style);
 
-		headerCell13.setCellValue("Callsource");
+		headerCell13.setCellValue("Owner");
 		headerCell13.setCellStyle(style);
 
-		headerCell14.setCellValue("Location1");
+		headerCell14.setCellValue("Callsource");
 		headerCell14.setCellStyle(style);
 
-		headerCell15.setCellValue("State");
+		headerCell15.setCellValue("Location1");
 		headerCell15.setCellStyle(style);
 
-		headerCell16.setCellValue("Calldesc");
+		headerCell16.setCellValue("State");
 		headerCell16.setCellStyle(style);
 
-		headerCell17.setCellValue("Custid");
+		headerCell17.setCellValue("Calldesc");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("Applicationno");
+		headerCell18.setCellValue("Custid");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("Callstatus");
+		headerCell19.setCellValue("Applicationno");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("Expected Closer Date");
+		headerCell20.setCellValue("Callstatus");
 		headerCell20.setCellStyle(style);
 
-		headerCell21.setCellValue("Todays date");
+		headerCell21.setCellValue("Expected Closer Date");
 		headerCell21.setCellStyle(style);
 
-		headerCell22.setCellValue("Ageing");
+		headerCell22.setCellValue("Todays date");
 		headerCell22.setCellStyle(style);
 
-		headerCell23.setCellValue("TAT Status");
+		headerCell23.setCellValue("Ageing");
 		headerCell23.setCellStyle(style);
 
-		headerCell24.setCellValue("Recvdby");
+		headerCell24.setCellValue("TAT Status");
 		headerCell24.setCellStyle(style);
 
-		headerCell25.setCellValue("Prodcode");
+		headerCell25.setCellValue("Recvdby");
 		headerCell25.setCellStyle(style);
 
-		headerCell26.setCellValue("PD OWNERSHIP");
+		headerCell26.setCellValue("Prodcode");
 		headerCell26.setCellStyle(style);
 
-		headerCell27.setCellValue("OWNERSHIP");
+		headerCell27.setCellValue("PD OWNERSHIP");
 		headerCell27.setCellStyle(style);
 
-		headerCell28.setCellValue("STANDARD REMARK");
+		headerCell28.setCellValue("OWNERSHIP");
 		headerCell28.setCellStyle(style);
 
-		headerCell29.setCellValue("Reason");
+		headerCell29.setCellValue("STANDARD REMARK");
 		headerCell29.setCellStyle(style);
 
-		headerCell30.setCellValue("DateAssign");
+		headerCell30.setCellValue("Reason");
 		headerCell30.setCellStyle(style);
 
-		
-		headerCell31.setCellValue("CAMS REMARK");
+		headerCell31.setCellValue("DateAssign");
 		headerCell31.setCellStyle(style);
 
-		headerCell32.setCellValue("Final REMARK");
+		
+		headerCell32.setCellValue("CAMS REMARK");
 		headerCell32.setCellStyle(style);
 
-		headerCell33.setCellValue("Days");
+		headerCell33.setCellValue("Final REMARK");
 		headerCell33.setCellStyle(style);
 
-		headerCell34.setCellValue("AGEING1");
+		headerCell34.setCellValue("Days");
 		headerCell34.setCellStyle(style);
 
-		headerCell35.setCellValue("HOLD");
+		headerCell35.setCellValue("AGEING1");
 		headerCell35.setCellStyle(style);
 
-		headerCell36.setCellValue("HOLD Reason");
+		headerCell36.setCellValue("HOLD");
 		headerCell36.setCellStyle(style);
 
-		headerCell37.setCellValue("ELC SPOOL");
+		headerCell37.setCellValue("HOLD Reason");
 		headerCell37.setCellStyle(style);
 
-		headerCell38.setCellValue("CPD SPOOL");
+		headerCell38.setCellValue("ELC SPOOL");
 		headerCell38.setCellStyle(style);
 
-		headerCell39.setCellValue("ELE TOT STATUS");
+		headerCell39.setCellValue("CPD SPOOL");
 		headerCell39.setCellStyle(style);
 
-		headerCell40.setCellValue("BANK REJECTION");
+		headerCell40.setCellValue("ELE TOT STATUS");
 		headerCell40.setCellStyle(style);
 
-		headerCell41.setCellValue("UNAUTH PRN");
+		headerCell41.setCellValue("BANK REJECTION");
 		headerCell41.setCellStyle(style);
-		
-		headerCell42.setCellValue("UNCLAIM STATUS");
+
+		headerCell42.setCellValue("UNAUTH PRN");
 		headerCell42.setCellStyle(style);
+		
+		
 
 		headerCell43.setCellValue("STOP PAYMENT STATUS");
 		headerCell43.setCellStyle(style);
@@ -277,39 +279,39 @@ public class FinopsMisFileController implements ExportProcessor {
 			    XSSFCell callId = empDataRow.createCell(6);
 			    XSSFCell policyNo = empDataRow.createCell(7);
 			    XSSFCell lppsAmt = empDataRow.createCell(8);
-			    XSSFCell prodataMIS = empDataRow.createCell(9);
-			    XSSFCell followUpRemarks = empDataRow.createCell(10);
-			    XSSFCell owner = empDataRow.createCell(11);
-			    XSSFCell callSource = empDataRow.createCell(12);
-			    XSSFCell location1 = empDataRow.createCell(13);
-			    XSSFCell state = empDataRow.createCell(14);
-			    XSSFCell callDesc = empDataRow.createCell(15);
-			    XSSFCell custId = empDataRow.createCell(16);
-			    XSSFCell applicationNo = empDataRow.createCell(17);
-			    XSSFCell callStatus = empDataRow.createCell(18);
-			    XSSFCell expectedCloserDate = empDataRow.createCell(19);
-			    XSSFCell todaysDate = empDataRow.createCell(20);
-			    XSSFCell ageing = empDataRow.createCell(21);
-			    XSSFCell tatStatus = empDataRow.createCell(22);
-			    XSSFCell recvdBy = empDataRow.createCell(23);
-			    XSSFCell prodCode = empDataRow.createCell(24);
-			    XSSFCell pdOwnership = empDataRow.createCell(25);
-			    XSSFCell ownership = empDataRow.createCell(26);
-			    XSSFCell standardRemark = empDataRow.createCell(27);
-			    XSSFCell reason = empDataRow.createCell(28);
-			    XSSFCell dateAssign = empDataRow.createCell(29);
-                XSSFCell camsRemark = empDataRow.createCell(30);
-			    XSSFCell finalRemark = empDataRow.createCell(31);
-			    XSSFCell days = empDataRow.createCell(32);
-			    XSSFCell ageing1 = empDataRow.createCell(33);
-			    XSSFCell hold = empDataRow.createCell(34);
-			    XSSFCell holdReason = empDataRow.createCell(35);
-			    XSSFCell elcSpool = empDataRow.createCell(36);
-			    XSSFCell cpdSpool = empDataRow.createCell(37);
-			    XSSFCell eleTotStatus = empDataRow.createCell(38);
-			    XSSFCell bankRejection = empDataRow.createCell(39);
-			    XSSFCell unauthPrn = empDataRow.createCell(40);
-			    XSSFCell unclaimStatus = empDataRow.createCell(41);
+			   XSSFCell prodataMIS = empDataRow.createCell(9);
+			    XSSFCell unclaimStatus = empDataRow.createCell(10);
+                XSSFCell followUpRemarks = empDataRow.createCell(11);
+			    XSSFCell owner = empDataRow.createCell(12);
+			    XSSFCell callSource = empDataRow.createCell(13);
+			    XSSFCell location1 = empDataRow.createCell(14);
+			    XSSFCell state = empDataRow.createCell(15);
+			    XSSFCell callDesc = empDataRow.createCell(16);
+			    XSSFCell custId = empDataRow.createCell(17);
+			    XSSFCell applicationNo = empDataRow.createCell(18);
+			    XSSFCell callStatus = empDataRow.createCell(19);
+			    XSSFCell expectedCloserDate = empDataRow.createCell(20);
+			    XSSFCell todaysDate = empDataRow.createCell(21);
+			    XSSFCell ageing = empDataRow.createCell(22);
+			    XSSFCell tatStatus = empDataRow.createCell(23);
+			    XSSFCell recvdBy = empDataRow.createCell(24);
+			    XSSFCell prodCode = empDataRow.createCell(25);
+			    XSSFCell pdOwnership = empDataRow.createCell(26);
+			    XSSFCell ownership = empDataRow.createCell(27);
+			    XSSFCell standardRemark = empDataRow.createCell(28);
+			    XSSFCell reason = empDataRow.createCell(29);
+			    XSSFCell dateAssign = empDataRow.createCell(30);
+                XSSFCell camsRemark = empDataRow.createCell(31);
+			    XSSFCell finalRemark = empDataRow.createCell(32);
+			    XSSFCell days = empDataRow.createCell(33);
+			    XSSFCell ageing1 = empDataRow.createCell(34);
+			    XSSFCell hold = empDataRow.createCell(35);
+			    XSSFCell holdReason = empDataRow.createCell(36);
+			    XSSFCell elcSpool = empDataRow.createCell(37);
+			    XSSFCell cpdSpool = empDataRow.createCell(38);
+			    XSSFCell eleTotStatus = empDataRow.createCell(39);
+			    XSSFCell bankRejection = empDataRow.createCell(40);
+			    XSSFCell unauthPrn = empDataRow.createCell(41);
 			    XSSFCell stopPaymentStatus = empDataRow.createCell(42);
 			    XSSFCell channelDescription9 = empDataRow.createCell(43);
 
@@ -319,11 +321,11 @@ public class FinopsMisFileController implements ExportProcessor {
 		    ownerWiseSubtypes.setCellValue(transactionList.get(row - 1).getOwnerWiseSubtypes() == null || transactionList.get(row - 1).getOwnerWiseSubtypes().equals("") ? "#NA" : transactionList.get(row - 1).getOwnerWiseSubtypes());
 		    callCategory.setCellValue(transactionList.get(row - 1).getCallCategory() == null || transactionList.get(row - 1).getCallCategory().equals("") ? "#NA" : transactionList.get(row - 1).getCallCategory());
 		    regulatoryTAT.setCellValue(transactionList.get(row - 1).getRegulatoryTAT() == null || transactionList.get(row - 1).getRegulatoryTAT().equals("") ? "#NA" : transactionList.get(row - 1).getRegulatoryTAT());
-//		    field.setCellValue(transactionList.get(row - 1).getField() == null || transactionList.get(row - 1).getField().equals("") ? "#NA" : transactionList.get(row - 1).getField());
 		    callId.setCellValue(transactionList.get(row - 1).getCallId() == null || transactionList.get(row - 1).getCallId().equals("") ? "#NA" : transactionList.get(row - 1).getCallId() );
 		    policyNo.setCellValue(transactionList.get(row - 1).getPolicyNo() == null || transactionList.get(row - 1).getPolicyNo().equals("") ? "#NA": transactionList.get(row - 1).getPolicyNo());
 		    lppsAmt.setCellValue(transactionList.get(row - 1).getLppsAmt() == null || transactionList.get(row - 1).getLppsAmt().equals("") ? "#NA" : transactionList.get(row - 1).getLppsAmt());
 		    prodataMIS.setCellValue(transactionList.get(row - 1).getProdataMIS() == null || transactionList.get(row - 1).getProdataMIS().equals("") ? "#NA" : transactionList.get(row - 1).getProdataMIS());
+		    unclaimStatus.setCellValue(transactionList.get(row - 1).getUnclaimStatus() == null || transactionList.get(row - 1).getUnclaimStatus().equals("") ? "NA" : transactionList.get(row - 1).getUnclaimStatus() );
 		    followUpRemarks.setCellValue(transactionList.get(row - 1).getFollowUpRemarks() == null || transactionList.get(row - 1).getFollowUpRemarks().equals("") ? "#NA" : transactionList.get(row - 1).getFollowUpRemarks());
 		    owner.setCellValue(transactionList.get(row - 1).getOwner() == null || transactionList.get(row - 1).getOwner().equals("") ? "#NA" : transactionList.get(row - 1).getOwner());
 		    callSource.setCellValue(transactionList.get(row - 1).getCallSource() ==null || transactionList.get(row - 1).getCallSource().equals("") ? "#NA" : transactionList.get(row - 1).getCallSource());
@@ -355,7 +357,6 @@ public class FinopsMisFileController implements ExportProcessor {
 		    eleTotStatus.setCellValue(transactionList.get(row - 1).getEleTotStatus() == null || transactionList.get(row - 1).getEleTotStatus().equals("") ? "NA" : transactionList.get(row - 1).getEleTotStatus() );
 		    bankRejection.setCellValue(transactionList.get(row - 1).getBankRejection() ==null || transactionList.get(row - 1).getBankRejection().equals("") ? "NA" : transactionList.get(row - 1).getBankRejection());
 		    unauthPrn.setCellValue(transactionList.get(row - 1).getUnauthPrn() == null || transactionList.get(row - 1).getUnauthPrn().equals("") ? "NA" : transactionList.get(row - 1).getUnauthPrn() );
-		    unclaimStatus.setCellValue(transactionList.get(row - 1).getUnclaimStatus() == null || transactionList.get(row - 1).getUnclaimStatus().equals("") ? "NA" : transactionList.get(row - 1).getUnclaimStatus() );
 		    stopPaymentStatus.setCellValue(transactionList.get(row - 1).getStopPaymentStatus() ==null || transactionList.get(row - 1).getStopPaymentStatus().equals("") ? "NA" : transactionList.get(row - 1).getStopPaymentStatus());
 		    channelDescription9.setCellValue(transactionList.get(row - 1).getChannelDescription9() == null || transactionList.get(row - 1).getChannelDescription9().equals("") ? "NA" : transactionList.get(row - 1).getChannelDescription9());
 			
@@ -369,7 +370,8 @@ public class FinopsMisFileController implements ExportProcessor {
 		    policyNo.setCellStyle(style1);
 		    lppsAmt.setCellStyle(style1);
 		    prodataMIS.setCellStyle(style1);
-		    followUpRemarks.setCellStyle(style1);
+		    unclaimStatus.setCellStyle(style1);
+           followUpRemarks.setCellStyle(style1);
 		    owner.setCellStyle(style1);
 		    callSource.setCellStyle(style1);
 		    location1.setCellStyle(style1);
@@ -400,7 +402,6 @@ public class FinopsMisFileController implements ExportProcessor {
 		    eleTotStatus.setCellStyle(style1);
 		    bankRejection.setCellStyle(style1);
 		    unauthPrn.setCellStyle(style1);
-		    unclaimStatus.setCellStyle(style1);
 		    stopPaymentStatus.setCellStyle(style1);
 		    channelDescription9.setCellStyle(style1);
 			

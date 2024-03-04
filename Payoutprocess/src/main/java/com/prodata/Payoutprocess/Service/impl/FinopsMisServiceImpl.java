@@ -29,7 +29,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_assigneeByFinopsMIS]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_assigneeByFinopsMIS]");
 		String sql = "insert into [payout].[dbo].[tbl_assigneeByFinopsMIS] ([callid],[custtype],[recvddate],[recvdtime],[recvdby],[dateassign],[timeassign],[groupname],[assignee],[subgroup],[assignedby],[callcategory],[mastercalltype],[calltype],[subtype],[owner],[committat],[escdate],[tracker],[callsourceref],[state],[aging],[aging_hhmm],[hni],[prodcode],[nri],[applicationno],[policyno],[notes by assignor],[upl_date],[upl_name]) values(:callid,:custtype,:recvddate,:recvdtime,:recvdby,:dateassign,:timeassign,:groupname,:assignee,:subgroup,:assignedby,:callcategory,:mastercalltype,:calltype,:subtype,:owner,:committat,:escdate,:tracker,:callsourceref,:state,:aging,:aginghhmm,:hni,:prodcode,:nri,:applicationno,:policyno,:notesbyassignor,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
@@ -129,7 +129,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_SpaarcAssignmentFinops]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_SpaarcAssignmentFinops]");
 		String sql = "insert into [payout].[dbo].[tbl_SpaarcAssignmentFinops] ([CallID],[CustType],[RecvdDate],[RecvdTime],[DateAssign],[TimeAssign],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],[ChannelDescription9],[upl_date],[upl_name]) values"
 				+ "(:callid,:custtype,:recvddate,:recvdtime,:dateassign,:timeassign,:assignedby,:callcategory,:mastercalltype,:calltype,:subtype,:owner,:committat,:escdate,:tracker,:callsourceref,:state,:aging,:aginghhmm,:hni,:prodcode,:nri,:applicationno,:policyno,:channelDescription,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
@@ -205,7 +205,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMisCallClose]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMisCallClose]");
 		String sql = "insert into [payout].[dbo].[tbl_FinopsMisCallClose] ([CallID],[CallType],[Tracker],[CallStatus],[ClosedBy],[ClosedDate],[RecvdBy],[SubType],[CommitTAT],[OriginalTat],[CloseReason],[Location1],[OWNER],[Defect_Reason],[CallCategory],[CustID],[CustType],[ApplicationNo],[PolicyNo],[HNI],[STATUS],[PruCustID],[AgentType],[ClientType],[DocPin],[CallSourceRef],[ClosureType],[AreaCode],[TATDate],[strField2],[ClosedTime],[AllotedId],[RecvdTime],[ReOpenedBy],[ReOpenedDateTime],[ReOpenedClosedBy],[ReOpenedClosedDateTime],[SentDt],[RecdDt],[upl_date],[upl_name]) "
 				+ "values(:callID,:callType,:tracker,:callStatus,:closedBy,:closedDate,:receivedBy,:subType,:commitTAT,:originalTat,:closeReason,:location1,:owner,:defectReason,:callCategory,:custID,:custType,:applicationNo,:policyNo,:hni,:status,:pruCustID,:agentType,:clientType,:docPin,:callSourceRef,:closureType,:areaCode,:tatDate,:strField2,:closedTime,:allotedId,:receivedTime,:reopenedBy,:reopenedDateTime,:reopenedClosedBy,:reopenedClosedDateTime,:sentDt,:recdDt, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
@@ -256,7 +256,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CordysFinopsMIs]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CordysFinopsMIs]");
 		String sql = "insert into [payout].[dbo].[tbl_CordysFinopsMIs] ( [date],[CHDRNUM],[CNTTYPE],[STATCODE],[BATCTRCDE],[SPLINDIC],[TRANSACTION_DATE],[OCCDATE],[PTDATE],[USER_PROFILE],[SURNAME1],[GIVENAME],[CLNTNUM],[TTMPRCNO],[SURNAME],[GIVNAME],[CLNTNUM1],[SACSCURBAL],[Vender],[upl_date],[upl_name]) "
 				+ "values(:date,:CHDRNUM,:CNTTYPE,:STATCODE,:BATCTRCDE,:SPLINDIC,:TRANSACTION_DATE,:OCCDATE,:PTDATE,:USER_PROFILE,:SURNAME1,:GIVENAME,:CLNTNUM,:TTMPRCNO,:SURNAME,:GIVNAME,:CLNTNUM1,:SACSCURBAL,:Vender, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
@@ -371,7 +371,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_LppsFinopsMIs]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_LppsFinopsMIs]");
 		String sql = "insert into [payout].[dbo].[tbl_LppsFinopsMIs] ([RLDGCOY],[SACSCODE],[RLDGPFX],[RLDGACCT],[ORIGCURR],[SACSTYP],[SACSCURBAL],[USER_PROFILE],[JOB_NAME],[DATIME],[STATCODE],[upl_date],[upl_name])"
 				+ "values(:rldgcoy,:sacscode,:rldgpfx,:rldgacct,:origcurr,:sacstyp,:sacscurbal,:userprofile,:jobname,:datime,:statcode, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
@@ -408,7 +408,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_StopPaymentFinops]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_StopPaymentFinops]");
 		String sql = "insert into [payout].[dbo].[tbl_StopPaymentFinops] ([RecordId],[InstruNo],[AccNo],[Amt],[PaytRefNo],[PRNNo],[Clarification],[CallId],[upl_date],[upl_name])"
 				+ "values(:recordid,:instruno,:accno,:amt,:paytrefno,:prnno,:clarification,:callid,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
