@@ -1,11 +1,12 @@
 package com.prodata.Payoutprocess.Disbursal;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -25,51 +26,29 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
-		try {
 
-//			if (file.getName().endsWith("xls")) {
-//
-//			} else {
-//
-//			}
-			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-//			HSSFWorkbook workbooks = new HSSFWorkbook(file.getInputStream());
+			
+			try {
 
-//			for (int sheetIndx = 0; sheetIndx < workbook.getNumberOfSheets(); sheetIndx++) {
-//				XSSFSheet sheet = workbook.getSheetAt(sheetIndx);
-			XSSFSheet sheet = workbook.getSheetAt(0);
-
-
-//				HSSFSheet sheets = workbooks.getSheetAt(sheetIndx);
-
+				XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
+				XSSFSheet sheet = workbook.getSheetAt(0);
 				List<String> excelColums = new ArrayList<String>();
 				XSSFRow headerRow = sheet.getRow(0);
-
-//				HSSFRow headerRows = sheets.getRow(0);
-
 				for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
 					excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 				}
-
-				// if (!validateHeader(excelColums)) {
-				// return "failed";
-				// }
-
-//				System.out.println("inn----------fileupload  " + sheetIndx);
 
 				List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 				for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 					XSSFRow row = sheet.getRow(rowIndx);
 
-//					HSSFRow row = sheet.getRow(rowIndx);
-
-					String paydate = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-					String authdate = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+					Double paydate = row.getCell(0).getNumericCellValue();
+					Double authdate = row.getCell(1).getNumericCellValue();
 					String clntnum = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 					String reqnno = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 					String cheqno = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
-					String payamt = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
+					Double payamt = row.getCell(5).getNumericCellValue();
 					String reqntype = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 					String chdrnum = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 					String ttmprcno = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
@@ -101,14 +80,14 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String agntad05 = row.getCell(34) != null ? row.getCell(34).getStringCellValue() : "";
 					String lndmark = row.getCell(35) != null ? row.getCell(35).getStringCellValue() : "";
 					String pcode = row.getCell(36) != null ? row.getCell(36).getStringCellValue() : "";
-					String grossprem = row.getCell(37) != null ? row.getCell(37).getStringCellValue() : "";
-					String pmiscchg = row.getCell(38) != null ? row.getCell(38).getStringCellValue() : "";
-					String sduty = row.getCell(39) != null ? row.getCell(39).getStringCellValue() : "";
+					Double grossprem = row.getCell(37).getNumericCellValue();
+					Double pmiscchg = row.getCell(38).getNumericCellValue();
+					Double sduty = row.getCell(39).getNumericCellValue();
 					String asgnind = row.getCell(40) != null ? row.getCell(40).getStringCellValue() : "";
-					String cpdate = row.getCell(41) != null ? row.getCell(41).getStringCellValue() : "";
-					String sinstamt = row.getCell(42) != null ? row.getCell(42).getStringCellValue() : "";
+					Double  cpdate = row.getCell(41).getNumericCellValue();
+					Double sinstamt = row.getCell(42).getNumericCellValue();
 					String aplnno = row.getCell(43) != null ? row.getCell(43).getStringCellValue() : "";
-					String ptdate = row.getCell(44) != null ? row.getCell(44).getStringCellValue() : "";
+					Double ptdate = row.getCell(44).getNumericCellValue();
 					String splindic = row.getCell(45) != null ? row.getCell(45).getStringCellValue() : "";
 					String mbnkref = row.getCell(46) != null ? row.getCell(46).getStringCellValue() : "";
 					String rstaflag = row.getCell(47) != null ? row.getCell(47).getStringCellValue() : "";
@@ -116,8 +95,9 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String emailoff = row.getCell(49) != null ? row.getCell(49).getStringCellValue() : "";
 					String agstdhom01 = row.getCell(50) != null ? row.getCell(50).getStringCellValue() : "";
 					String agstdhom02 = row.getCell(51) != null ? row.getCell(51).getStringCellValue() : "";
-					String aghomeph01 = row.getCell(52) != null ? row.getCell(52).getStringCellValue() : "";
-					String aghomeph02 = row.getCell(53) != null ? row.getCell(53).getStringCellValue() : "";
+					String agph01 = row.getCell(52).getRawValue();
+					BigInteger aghomeph01 = "".equals(agph01) ||agph01==null? null : new BigInteger(agph01);
+				    String aghomeph02 = row.getCell(53) != null ? row.getCell(53).getStringCellValue() : "";
 					String agemailoff = row.getCell(54) != null ? row.getCell(54).getStringCellValue() : "";
 					String pymtsurc = row.getCell(55) != null ? row.getCell(55).getStringCellValue() : "";
 					String adsc01 = row.getCell(56) != null ? row.getCell(56).getStringCellValue() : "";
@@ -131,20 +111,23 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String adsc09 = row.getCell(64) != null ? row.getCell(64).getStringCellValue() : "";
 					String adsc10 = row.getCell(65) != null ? row.getCell(65).getStringCellValue() : "";
 					String forAttOf = row.getCell(66) != null ? row.getCell(66).getStringCellValue() : "";
-					String netamt = row.getCell(67) != null ? row.getCell(67).getStringCellValue() : "";
+		            String na = row.getCell(67).getRawValue();
+		            BigDecimal netamt = "".equals(na) ||na==null? null : new BigDecimal(na);	
 					String bankacckey = row.getCell(68) != null ? row.getCell(68).getStringCellValue() : "";
 					String ifsc = row.getCell(69) != null ? row.getCell(69).getStringCellValue() : "";
 					String bankkey = row.getCell(70) != null ? row.getCell(70).getStringCellValue() : "";
 					String bankdesc = row.getCell(71) != null ? row.getCell(71).getStringCellValue() : "";
-					String fundAmount = row.getCell(72) != null ? row.getCell(72).getStringCellValue() : "";
+					Double fundAmount = row.getCell(72).getNumericCellValue();
 					String branchdesc = row.getCell(73) != null ? row.getCell(73).getStringCellValue() : "";
 					String bankaccdsc = row.getCell(74) != null ? row.getCell(74).getStringCellValue() : "";
 					String remittype = row.getCell(75) != null ? row.getCell(75).getStringCellValue() : "";
-					String recdate = row.getCell(76) != null ? row.getCell(76).getStringCellValue() : "";
+					Double recdate = row.getCell(76).getNumericCellValue();
 					String authcode = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
-					String collamt = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
-					String moniesDate = row.getCell(79) != null ? row.getCell(79).getStringCellValue() : "";
-					String ptrneff = row.getCell(80) != null ? row.getCell(80).getStringCellValue() : "";
+					Double collamt = row.getCell(78).getNumericCellValue();
+					String md = row.getCell(79).getRawValue();
+					BigInteger moniesDate = "".equals(md) ||md==null? null : new BigInteger(md);
+					String ptrn = row.getCell(80).getRawValue();
+					BigInteger ptrneff = "".equals(ptrn) ||ptrn==null? null : new BigInteger(ptrn);
 					String descr = row.getCell(81) != null ? row.getCell(81).getStringCellValue() : "";
 					String register = row.getCell(82) != null ? row.getCell(82).getStringCellValue() : "";
 					String brhdesc = row.getCell(83) != null ? row.getCell(83).getStringCellValue() : "";
@@ -163,80 +146,90 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String noteline04 = row.getCell(96) != null ? row.getCell(96).getStringCellValue() : "";
 					String noteline05 = row.getCell(97) != null ? row.getCell(97).getStringCellValue() : "";
 					String zisolname = row.getCell(98) != null ? row.getCell(98).getStringCellValue() : "";
-					String tdstot = row.getCell(99) != null ? row.getCell(99).getStringCellValue() : "";
-					String gross = row.getCell(100) != null ? row.getCell(100).getStringCellValue() : "";
+			        Double tdstot = row.getCell(99).getNumericCellValue();
+					String gs= row.getCell(100).getRawValue();
+					BigDecimal gross = "".equals(gs) ||gs==null? null : new BigDecimal(gs);
 					String agclntnum = row.getCell(101) != null ? row.getCell(101).getStringCellValue() : "";
-					String zmastrcd = row.getCell(102) != null ? row.getCell(102).getStringCellValue() : "";
+					String zd= row.getCell(102).getRawValue();
+					BigInteger zmastrcd = "".equals(zd) ||zd==null? null : new BigInteger(zd);
 					String lanno = row.getCell(103) != null ? row.getCell(103).getStringCellValue() : "";
-					String fndamt = row.getCell(104) != null ? row.getCell(104).getStringCellValue() : "";
-					String bonusAmt = row.getCell(105) != null ? row.getCell(105).getStringCellValue() : "";
-					String surrval = row.getCell(106) != null ? row.getCell(106).getStringCellValue() : "";
-					String staxamt = row.getCell(107) != null ? row.getCell(107).getStringCellValue() : "";
-					String gsvalue = row.getCell(108) != null ? row.getCell(108).getStringCellValue() : "";
-					String taxamt = row.getCell(109) != null ? row.getCell(109).getStringCellValue() : "";
-					String hsurval = row.getCell(110) != null ? row.getCell(110).getStringCellValue() : "";
+					Double fndamt = row.getCell(104).getNumericCellValue();
+					Double bonusAmt = row.getCell(105).getNumericCellValue();
+					Double surrval = row.getCell(106).getNumericCellValue();
+					Double staxamt = row.getCell(107).getNumericCellValue();
+					String gv= row.getCell(108).getRawValue();
+					BigDecimal gsvalue = "".equals(gv) ||gv==null? null : new BigDecimal(gv);
+					Double taxamt = row.getCell(109).getNumericCellValue();
+					String hv= row.getCell(110).getRawValue();
+					BigDecimal hsurval = "".equals(hv) ||hv==null? null : new BigDecimal(hv);
 					String chgflag = row.getCell(111) != null ? row.getCell(111).getStringCellValue() : "";
-					String ztranval = row.getCell(112) != null ? row.getCell(112).getStringCellValue() : "";
+					Double ztranval = row.getCell(112).getNumericCellValue();
 					String validflag = row.getCell(113) != null ? row.getCell(113).getStringCellValue() : "";
 					String vip = row.getCell(114) != null ? row.getCell(114).getStringCellValue() : "";
-					String loanvalue = row.getCell(115) != null ? row.getCell(115).getStringCellValue() : "";
-					String tdtot = row.getCell(116) != null ? row.getCell(116).getStringCellValue() : "";
+					String lv= row.getCell(115).getRawValue();
+					BigInteger loanvalue = "".equals(lv) ||lv==null? null : new BigInteger(lv);
+					Double tdtot = row.getCell(116).getNumericCellValue();
 					String zflag = row.getCell(117) != null ? row.getCell(117).getStringCellValue() : "";
 					String flag = row.getCell(118) != null ? row.getCell(118).getStringCellValue() : "";
 					String pflag = row.getCell(119) != null ? row.getCell(119).getStringCellValue() : "";
-					String recptdt = row.getCell(120) != null ? row.getCell(120).getStringCellValue() : "";
+					String rd= row.getCell(120).getRawValue();
+					BigInteger recptdt = "".equals(rd) ||rd==null? null : new BigInteger(rd);
 					String paytype = row.getCell(121) != null ? row.getCell(121).getStringCellValue() : "";
-					String zorgamt01 = row.getCell(122) != null ? row.getCell(122).getStringCellValue() : "";
-					String zorgamt02 = row.getCell(123) != null ? row.getCell(123).getStringCellValue() : "";
-					String zorgamt03 = row.getCell(124) != null ? row.getCell(124).getStringCellValue() : "";
-					String zorgamt04 = row.getCell(125) != null ? row.getCell(125).getStringCellValue() : "";
-					String zorgamt05 = row.getCell(126) != null ? row.getCell(126).getStringCellValue() : "";
-					String zorgamt06 = row.getCell(127) != null ? row.getCell(127).getStringCellValue() : "";
-					String zorgamt07 = row.getCell(128) != null ? row.getCell(128).getStringCellValue() : "";
-					String zorgamt08 = row.getCell(129) != null ? row.getCell(129).getStringCellValue() : "";
-					String zorgamt09 = row.getCell(130) != null ? row.getCell(130).getStringCellValue() : "";
-					String zorgamt10 = row.getCell(131) != null ? row.getCell(131).getStringCellValue() : "";
-					String srcebus = row.getCell(132) != null ? row.getCell(132).getStringCellValue() : "";
-					String rtaxidnum = row.getCell(133) != null ? row.getCell(133).getStringCellValue() : "";
-					String grupnum = row.getCell(134) != null ? row.getCell(134).getStringCellValue() : "";
-					String clnttype = row.getCell(135) != null ? row.getCell(135).getStringCellValue() : "";
-					String annamnt = row.getCell(136) != null ? row.getCell(136).getStringCellValue() : "";
-					String sumins = row.getCell(137) != null ? row.getCell(137).getStringCellValue() : "";
-					String zrtopusum = row.getCell(138) != null ? row.getCell(138).getStringCellValue() : "";
-					String occdate = row.getCell(139) != null ? row.getCell(139).getStringCellValue() : "";
-					String bnfamt = row.getCell(140) != null ? row.getCell(140).getStringCellValue() : "";
-					String riskCessDate = row.getCell(141) != null ? row.getCell(141).getStringCellValue() : "";
-					String linsname = row.getCell(142) != null ? row.getCell(142).getStringCellValue() : "";
-					String pymt = row.getCell(143) != null ? row.getCell(143).getStringCellValue() : "";
-					String instprem = row.getCell(144) != null ? row.getCell(144).getStringCellValue() : "";
-					String flaga = row.getCell(145) != null ? row.getCell(145).getStringCellValue() : "";
-					String zsubamt01 = row.getCell(146) != null ? row.getCell(146).getStringCellValue() : "";
-					String zsubamt02 = row.getCell(147) != null ? row.getCell(147).getStringCellValue() : "";
-					String zsubamt03 = row.getCell(148) != null ? row.getCell(148).getStringCellValue() : "";
-					String zsubamt04 = row.getCell(149) != null ? row.getCell(149).getStringCellValue() : "";
-					String zsubamt05 = row.getCell(150) != null ? row.getCell(150).getStringCellValue() : "";
-					String zsubamt06 = row.getCell(151) != null ? row.getCell(151).getStringCellValue() : "";
-					String zsubamt07 = row.getCell(152) != null ? row.getCell(152).getStringCellValue() : "";
-					String zsubamt08 = row.getCell(153) != null ? row.getCell(153).getStringCellValue() : "";
-					String zsubamt09 = row.getCell(154) != null ? row.getCell(154).getStringCellValue() : "";
-					String zsubamt10 = row.getCell(155) != null ? row.getCell(155).getStringCellValue() : "";
-					String reqnbcde = row.getCell(156) != null ? row.getCell(156).getStringCellValue() : "";
-					String dishnrchg = row.getCell(157) != null ? row.getCell(157).getStringCellValue() : "";
-					String dishrsusp = row.getCell(158) != null ? row.getCell(158).getStringCellValue() : "";
-					String trandesc = row.getCell(159) != null ? row.getCell(159).getStringCellValue() : "";
-					String rdocnum = row.getCell(160) != null ? row.getCell(160).getStringCellValue() : "";
-					String zupiid = row.getCell(161) != null ? row.getCell(161).getStringCellValue() : "";
-					String chqtype = row.getCell(162) != null ? row.getCell(162).getStringCellValue() : "";
-					String mbrno = row.getCell(163) != null ? row.getCell(163).getStringCellValue() : "";
-					String dpntno = row.getCell(164) != null ? row.getCell(164).getStringCellValue() : "";
-					String jobno = row.getCell(165) != null ? row.getCell(165).getStringCellValue() : "";
-					String userprofile = row.getCell(166) != null ? row.getCell(166).getStringCellValue() : "";
-					String jobname = row.getCell(167) != null ? row.getCell(167).getStringCellValue() : "";
-					String datime = row.getCell(168) != null ? row.getCell(168).getStringCellValue() : "";
-					String policyNo = row.getCell(169) != null ? row.getCell(169).getStringCellValue() : "";
-					String subsidaryCode = row.getCell(170) != null ? row.getCell(170).getStringCellValue() : "";
-					String masterCode = row.getCell(171) != null ? row.getCell(171).getStringCellValue() : "";
-
+				   Double zorgamt01 = row.getCell(122).getNumericCellValue();
+					Double zorgamt02 = row.getCell(123).getNumericCellValue();
+					Double zorgamt03 = row.getCell(124).getNumericCellValue();
+					Double zorgamt04 = row.getCell(125).getNumericCellValue();
+					Double zorgamt05 = row.getCell(126).getNumericCellValue();
+					Double zorgamt06 = row.getCell(127).getNumericCellValue();
+					Double zorgamt07 = row.getCell(128).getNumericCellValue();
+					Double zorgamt08 = row.getCell(129).getNumericCellValue();
+					Double zorgamt09 = row.getCell(130).getNumericCellValue();
+                   String srcebus = row.getCell(131) != null ? row.getCell(131).getStringCellValue() : "";
+					String rtaxidnum = row.getCell(132) != null ? row.getCell(132).getStringCellValue() : "";
+					String grupnum = row.getCell(133) != null ? row.getCell(133).getStringCellValue() : "";
+					String clnttype = row.getCell(134) != null ? row.getCell(134).getStringCellValue() : "";
+				    String at= row.getCell(135).getRawValue();
+					BigDecimal annamnt = "".equals(at) ||at==null? null : new BigDecimal(at);
+                    String sum= row.getCell(136).getRawValue();
+					BigInteger sumins = "".equals(sum) ||at==null? null : new BigInteger(sum);
+                    Double zrtopusum = row.getCell(137).getNumericCellValue();
+					String od= row.getCell(138).getRawValue();
+					BigInteger occdate = "".equals(od) ||od==null? null : new BigInteger(od);
+					Double bnfamt = row.getCell(139).getNumericCellValue();
+			        String rcd= row.getCell(140).getRawValue();
+					BigInteger riskCessDate = "".equals(rcd) ||rcd==null? null : new BigInteger(rcd);
+					String ln= row.getCell(141).getRawValue();
+					BigDecimal linsname = "".equals(ln) ||ln==null? null : new BigDecimal(ln);
+					Double pymt = row.getCell(142).getNumericCellValue();
+					String ip= row.getCell(143).getRawValue();
+					BigDecimal instprem = "".equals(ip) ||ip==null? null : new BigDecimal(ip);
+			        String fla= row.getCell(144).getRawValue();
+					BigInteger flaga = "".equals(fla) ||fla==null? null : new BigInteger(fla);
+			        Double zsubamt01 = row.getCell(145).getNumericCellValue();
+					Double zsubamt02 = row.getCell(146).getNumericCellValue();
+					Double zsubamt03 = row.getCell(147).getNumericCellValue();
+					Double zsubamt04 = row.getCell(148).getNumericCellValue();
+					Double zsubamt05 = row.getCell(149).getNumericCellValue();
+					Double zsubamt06 = row.getCell(150).getNumericCellValue();
+					Double zsubamt07 = row.getCell(151).getNumericCellValue();
+					Double zsubamt08 = row.getCell(152).getNumericCellValue();
+					Double zsubamt09 = row.getCell(153).getNumericCellValue();
+					Double zsubamt10 = row.getCell(154).getNumericCellValue();
+	                String reqnbcde = row.getCell(155) != null ? row.getCell(155).getStringCellValue() : "";
+				    Double dishnrchg = row.getCell(156).getNumericCellValue();
+					Double dishrsusp = row.getCell(157).getNumericCellValue();
+					String trandesc = row.getCell(158) != null ? row.getCell(158).getStringCellValue() : "";
+					String rdocnum = row.getCell(159) != null ? row.getCell(159).getStringCellValue() : "";
+					String zupiid = row.getCell(160) != null ? row.getCell(160).getStringCellValue() : "";
+					String chqtype = row.getCell(161) != null ? row.getCell(161).getStringCellValue() : "";
+					String mbrno = row.getCell(162) != null ? row.getCell(162).getStringCellValue() : "";
+					String dpntno = row.getCell(163)!= null ? row.getCell(162).getStringCellValue() : "";
+					Double jobno = row.getCell(164).getNumericCellValue();
+					String userprofile = row.getCell(165) != null ? row.getCell(165).getStringCellValue() : "";
+					String jobname = row.getCell(166) != null ? row.getCell(166).getStringCellValue() : "";
+					String datime = row.getCell(167) != null ? row.getCell(167).getStringCellValue() : "";
+					String policyNo = row.getCell(168) != null ? row.getCell(168).getStringCellValue() : "";
+					
 					groupAsiaService.insertspool(paydate, authdate, clntnum, reqnno, cheqno, payamt, reqntype, chdrnum,
 							ttmprcno, salutl, lgivname, lsurname, cltaddr01, cltaddr02, cltaddr03, cltaddr04, cltaddr05,
 							landmark, cltpcode, rmblphone, stdhome01, stdhome02, homeph01, homeph02, description,
@@ -251,17 +244,17 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 							noteline04, noteline05, zisolname, tdstot, gross, agclntnum, zmastrcd, lanno, fndamt,
 							bonusAmt, surrval, staxamt, gsvalue, taxamt, hsurval, chgflag, ztranval, validflag, vip,
 							loanvalue, tdtot, zflag, flag, pflag, recptdt, paytype, zorgamt01, zorgamt02, zorgamt03,
-							zorgamt04, zorgamt05, zorgamt06, zorgamt07, zorgamt08, zorgamt09, zorgamt10, srcebus,
+							zorgamt04, zorgamt05, zorgamt06, zorgamt07, zorgamt08, zorgamt09, srcebus,
 							rtaxidnum, grupnum, clnttype, annamnt, sumins, zrtopusum, occdate, bnfamt, riskCessDate,
 							linsname, pymt, instprem, flaga, zsubamt01, zsubamt02, zsubamt03, zsubamt04, zsubamt05,
 							zsubamt06, zsubamt07, zsubamt08, zsubamt09, zsubamt10, reqnbcde, dishnrchg, dishrsusp,
 							trandesc, rdocnum, zupiid, chqtype, mbrno, dpntno, jobno, userprofile, jobname, datime,
-							policyNo, subsidaryCode, masterCode, paramList);
+							policyNo, paramList);
 
 
 				}
 
-				groupAsiaService.insertBoMaster(paramList, s);
+				groupAsiaService.insertspool(paramList, s);
 			}
 
 		catch (Exception e) {

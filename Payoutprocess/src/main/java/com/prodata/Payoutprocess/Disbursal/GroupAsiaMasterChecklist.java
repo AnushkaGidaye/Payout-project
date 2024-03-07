@@ -66,8 +66,9 @@ public class GroupAsiaMasterChecklist implements UploadProcessor{
 				String nocGivenByMasterForSurrenderAndFreelookOnly = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String accountAuthenticationStatus = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
 				String accountAuthenticationDate = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
-				String nameAsPerBank = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();
-				String nameMatch = row.getCell(22).getRawValue();
+//				String nameAsPerBank = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();
+				String nameAsPerBank = row.getCell(21).getRawValue();
+                String nameMatch = row.getCell(22).getRawValue();
 
 				
 				groupAsiaService.insertMasterChecklist(masterCode, productCode, applicationNo, masterPolicyNo, sourceCode, assigneeCode, masterName, bankAccountNo, bankName, nmCode, ifscCode, callLogPolicyStatusIsFreelook, callLogUnderRefundOfPremiums, callLogUnderNewBusinessRefund, freelookRefundOfPremiumLoanCancellation, newBusinessRefund, excessRefund, surrender, nocGivenByMasterForSurrenderAndFreelookOnly, accountAuthenticationStatus, accountAuthenticationDate, nameAsPerBank, nameMatch, paramList);

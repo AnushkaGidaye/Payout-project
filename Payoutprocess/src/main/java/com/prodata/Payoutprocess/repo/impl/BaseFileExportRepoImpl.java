@@ -863,7 +863,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_MandateAttachFile> MandateAttached(String startdate, String enddate) {
 
-		 final String query = " select contractno,reqntype,'01',nmcode,ifsccode,T04_AccNo,'S', custfullname,'','','','','','','', '',clientnumber,'' from payoutfile where maturitydate = '02-02-2024' and mergeifsc is not null and mergeifsc != ''";
+		 final String query = "select contractno,reqntype,'01',nmcode,ifsccode,T04_AccNo,'S', custfullname,'','','','','','','', '',clientnumber,'' from tbl_payoutfileT04 where mergeifsc is not null and mergeifsc != '' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {
 			@Override
