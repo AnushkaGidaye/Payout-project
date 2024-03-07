@@ -1,5 +1,7 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -63,77 +65,78 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		String today = Formatter.format(date);
 
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GrpAsiaSpoolGPAYPF]");
-		String sql = "insert into [payout].[dbo].[tbl_GrpAsiaBoMaster]([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[CHEQNO],[PAYAMT],"
-				+ "[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SALUTL],[LGIVNAME],[LSURNAME],[CLTADDR01],[CLTADDR02],[CLTADDR03],[CLTADDR04],"
-				+ "[CLTADDR05],[LANDMARK],[CLTPCODE],[RMBLPHONE],[STDHOME01],[STDHOME02],[HOMEPH01],[HOMEPH02],[DESCRIPTION],[CNTTYPE],"
-				+ "[CTYPEDES],[AGNTNUM],[AGGIVNAME],[AGSURNAME],[AGNTAD01],[AGNTAD02],[AGNTAD03],[AGNTAD04],[AGNTAD05],[LNDMARK],"
-				+ "[PCODE],[GROSSPREM],[PMISCCHG],[SDUTY],[ASGNIND],[CPDATE],[SINSTAMT],[APLNNO],[PTDATE],[SPLINDIC],[MBNKREF],"
-				+ "[RSTAFLAG],[RINTERNET],[EMAILOFF],[AGSTDHOM01],[AGSTDHOM02],[AGHOMEPH01],[AGHOMEPH02],[AGEMAILOFF],[PYMTSURC],"
-				+ "[ADSC01],[ADSC02],[ADSC03],[ADSC04],[ADSC05],[ADSC06],[ADSC07],[ADSC08],[ADSC09],[ADSC10],[FOR_ATT_OF],"
-				+ "[NETAMT],[BANKACCKEY],[IFSC],[BANKKEY],[BANKDESC],[FUND_AMOUNT],[BRANCHDESC],[BANKACCDSC],[REMITTYPE],[RECDATE]"
-				+ ",[AUTHCODE],[COLLAMT],[MONIES_DATE],[PTRNEFF],[DESCR],[REGISTER],[BRHDESC],[BANKCODE],[STATCODE],[AREACDEMV],"
-				+ "[COWNNUM],[ASGNNUM],[BNYCLT],[PRMDETAILS],[MLRESIND],[CHDRSTCD_E],[NOTELINE01],[NOTELINE02],[NOTELINE03],"
-				+ "[NOTELINE04],[NOTELINE05],[ZISOLNAME],[TDSTOT],[GROSS],[AGCLNTNUM],[ZMASTRCD],[LANNO],[FNDAMT],[BONUS_AMT],"
-				+ "[SURRVAL],[STAXAMT],[GSVALUE],[TAXAMT],[HSURVAL],[CHGFLAG],[ZTRANVAL],[VALIDFLAG],[VIP],[LOANVALUE],[TDTOT],"
-				+ "[ZFLAG],[FLAG],[PFLAG],[RECPTDT],[PAYTYPE],[ZORGAMT01],[ZORGAMT02],[ZORGAMT03],[ZORGAMT04],[ZORGAMT05],"
-				+ "[ZORGAMT06],[ZORGAMT07],[ZORGAMT08],[ZORGAMT09],[ZORGAMT10],[SRCEBUS],[RTAXIDNUM],[GRUPNUM],[CLTTYPE],"
-				+ "[ANNAMNT],[SUMINS],[ZRTOPUSUM],[OCCDATE],[BNFAMT],[RISK_CESS_DATE],[LINSNAME],[PYMT],[INSTPREM],[FLAGA],"
-				+ "[ZSUBAMT01],[ZSUBAMT02],[ZSUBAMT03],[ZSUBAMT04],[ZSUBAMT05],[ZSUBAMT06],[ZSUBAMT07],[ZSUBAMT08],[ZSUBAMT09],"
-				+ "[ZSUBAMT10],[REQNBCDE],[DISHNRCHG],[DISHRSUSP],[TRANDESC],[RDOCNUM],[ZUPIID],[CHQTYPE],[MBRNO],[DPNTNO],"
-				+ "[JOBNO],[USER_PROFILE],[JOB_NAME],[DATIME],[Policy_no],[Subsidary_code],[Master_code],[upl_date],[upl_name]\r\n"
-				+ ") values " + "(:paydate,:authdate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno,:salutl"
-						+ ",:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05,:landmark,:cltpcode,:rmblphone"
-						+ ",:stdhome01,:homeph01,:homeph02,:description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname,:agntad01,"
-						+ ":agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode,:grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,"
-						+ ":sinstamt,:aplnno,:ptdate,:splindic,:mbnkref,:rstaflag,:rinternet,:emailoff,:agstdhom01,:agstdhom02,:aghomeph01,"
-						+ ":aghomeph02,:agemailoff,:pymtsurc,:adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,"
-						+ ":adsc10,:forAttOf,:netamt,:bankacckey,:ifsc,:bankkey,:bankdesc,:fundAmount,:branchdesc,:bankaccdsc,:remittype,"
-						+ ":recdate,:authcode,:collamt,:moniesDate,:ptrneff,:descr,:register,:brhdesc,:bankcode,:statcode,:areacdemv,"
-						+ ":cownnum,:asgnnum,:bnycit,:prmdetails,:mlresind,:chdrstcdE,:noteline01,:noteline02,:noteline03,:noteline04,"
-						+ ":noteline05,:zisolname,:tdstot,:gross,:agclntnum,:zmastrcd,:lanno,:fndamt,:bonusAmt,:surrval,:staxamt,:gsvalue"
-						+ ",:taxamt,:hsurval,:chgflag,:ztranval,:validflag,:vip,:loanvalue,:tdtot,:zflag,:flag,:pflag,:recptdt,:paytype,"
-						+ ":zorgamt01,:zorgamt02,:zorgamt03,:zorgamt04,:zorgamt05,:zorgamt06,:zorgamt07,:zorgamt08,:zorgamt09,:zorgamt10,"
-						+ ":reqnbcde,:dishnrchg,:dishrsusp,:trandesc,:rdocnum,:zupiid,:chqtype,:mbrno,:dpntno,:jobno,:userprofile,:jobname,"
-						+ ":datime,:policyNo,:subsidaryCode,:masterCode,'" + today + "',('" + username + "'))";
-		return groupAsiaRepo.insertBoMaster(sql, paramList);
+		String sql = "INSERT INTO [payout].[dbo].[tbl_GrpAsiaSpoolGPAYPF] (\r\n"
+				+ "    [PAYDATE], [AUTHDATE], [CLNTNUM], [REQNNO], [CHEQNO], [PAYAMT], [REQNTYPE], [CHDRNUM], [TTMPRCNO], [SALUTL],\r\n"
+				+ "    [LGIVNAME], [LSURNAME], [CLTADDR01], [CLTADDR02], [CLTADDR03], [CLTADDR04], [CLTADDR05], [LANDMARK], [CLTPCODE], [RMBLPHONE],\r\n"
+				+ "    [STDHOME01], [STDHOME02], [HOMEPH01], [HOMEPH02], [DESCRIPTION], [CNTTYPE], [CTYPEDES], [AGNTNUM], [AGGIVNAME], [AGSURNAME], [AGNTAD01],\r\n"
+				+ "    [AGNTAD02], [AGNTAD03], [AGNTAD04], [AGNTAD05], [LNDMARK], [PCODE], [GROSSPREM], [PMISCCHG], [SDUTY], [ASGNIND], [CPDATE],\r\n"
+				+ "    [SINSTAMT], [APLNNO], [PTDATE], [SPLINDIC], [MBNKREF], [RSTAFLAG], [RINTERNET], [EMAILOFF], [AGSTDHOM01], [AGSTDHOM02], [AGHOMEPH01],\r\n"
+				+ "    [AGHOMEPH02], [AGEMAILOFF], [PYMTSURC], [ADSC01], [ADSC02], [ADSC03], [ADSC04], [ADSC05], [ADSC06], [ADSC07], [ADSC08], [ADSC09],\r\n"
+				+ "    [ADSC10], [FOR_ATT_OF], [NETAMT], [BANKACCKEY], [IFSC], [BANKKEY], [BANKDESC], [FUND_AMOUNT], [BRANCHDESC], [BANKACCDSC], [REMITTYPE],\r\n"
+				+ "    [RECDATE], [AUTHCODE], [COLLAMT], [MONIES_DATE], [PTRNEFF], [DESCR], [REGISTER], [BRHDESC], [BANKCODE], [STATCODE], [AREACDEMV],\r\n"
+				+ "    [COWNNUM], [ASGNNUM], [BNYCLT], [PRMDETAILS], [MLRESIND], [CHDRSTCD_E], [NOTELINE01], [NOTELINE02], [NOTELINE03], [NOTELINE04],\r\n"
+				+ "    [NOTELINE05], [ZISOLNAME], [TDSTOT], [GROSS], [AGCLNTNUM], [ZMASTRCD], [LANNO], [FNDAMT], [BONUS_AMT], [SURRVAL], [STAXAMT], [GSVALUE],\r\n"
+				+ "    [TAXAMT], [HSURVAL], [CHGFLAG], [ZTRANVAL], [VALIDFLAG], [VIP], [LOANVALUE], [TDTOT], [ZFLAG], [FLAG], [PFLAG], [RECPTDT], [PAYTYPE],\r\n"
+				+ "    [ZORGAMT01], [ZORGAMT02], [ZORGAMT03], [ZORGAMT04], [ZORGAMT05], [ZORGAMT06], [ZORGAMT07], [ZORGAMT08], [ZORGAMT09], [SRCEBUS],\r\n"
+				+ "    [RTAXIDNUM], [GRUPNUM], [CLTTYPE], [ANNAMNT], [SUMINS], [ZRTOPUSUM], [OCCDATE], [BNFAMT], [RISK_CESS_DATE], [LINSNAME], [PYMT],\r\n"
+				+ "    [INSTPREM], [FLAGA], [ZSUBAMT01], [ZSUBAMT02], [ZSUBAMT03], [ZSUBAMT04], [ZSUBAMT05], [ZSUBAMT06], [ZSUBAMT07], [ZSUBAMT08], [ZSUBAMT09],\r\n"
+				+ "    [ZSUBAMT10], [REQNBCDE], [DISHNRCHG], [DISHRSUSP], [TRANDESC], [RDOCNUM], [ZUPIID], [CHQTYPE], [MBRNO], [DPNTNO], [JOBNO], [USER_PROFILE],\r\n"
+				+ "    [JOB_NAME], [DATIME], [Policy_no], [upl_date], [upl_name]\r\n"
+				+ ") VALUES (\r\n"
+				+ "    :paydate, :authdate, :clntnum, :reqnno, :cheqno, :payamt, :reqntype, :chdrnum, :ttmprcno, :salutl,\r\n"
+				+ "    :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone,\r\n"
+				+ "    :stdhome01, :stdhome02, :homeph01, :homeph02, :description, :cnttype, :ctypedes, :agntnum, :aggivname, :agsurname, :agntad01,\r\n"
+				+ "    :agntad02, :agntad03, :agntad04, :agntad05, :lndmark, :pcode, :grossprem, :pmiscchg, :sduty, :asgnind, :cpdate,\r\n"
+				+ "    :sinstamt, :aplnno, :ptdate, :splindic, :mbnkref, :rstaflag, :rinternet, :emailoff, :agstdhom01, :agstdhom02, :aghomeph01,\r\n"
+				+ "    :aghomeph02, :agemailoff, :pymtsurc, :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09,\r\n"
+				+ "    :adsc10, :forAttOf, :netamt, :bankacckey, :ifsc, :bankkey, :bankdesc, :fundAmount, :branchdesc, :bankaccdsc, :remittype,\r\n"
+				+ "    :recdate, :authcode, :collamt, :moniesDate, :ptrneff, :descr, :register, :brhdesc, :bankcode, :statcode, :areacdemv,\r\n"
+				+ "    :cownnum, :asgnnum, :bnyclt, :prmdetails, :mlresind, :chdrstcdE, :noteline01, :noteline02, :noteline03, :noteline04,\r\n"
+				+ "    :noteline05, :zisolname, :tdstot, :gross, :agclntnum, :zmastrcd, :lanno, :fndamt, :bonusAmt, :surrval, :staxamt, :gsvalue,\r\n"
+				+ "    :taxamt, :hsurval, :chgflag, :ztranval, :validflag, :vip, :loanvalue, :tdtot, :zflag, :flag, :pflag, :recptdt, :paytype,\r\n"
+				+ "    :zorgamt01, :zorgamt02, :zorgamt03, :zorgamt04, :zorgamt05, :zorgamt06, :zorgamt07, :zorgamt08, :zorgamt09, :srcebus,\r\n"
+				+ "    :rtaxidnum, :grupnum, :clnttype, :annamnt, :sumins, :zrtopusum, :occdate, :bnfamt, :riskCessDate, :linsname, :pymt,\r\n"
+				+ "    :instprem, :flaga, :zsubamt01, :zsubamt02, :zsubamt03, :zsubamt04, :zsubamt05, :zsubamt06, :zsubamt07, :zsubamt08, :zsubamt09,\r\n"
+				+ "    :zsubamt10, :reqnbcde, :dishnrchg, :dishrsusp, :trandesc, :rdocnum, :zupiid, :chqtype, :mbrno, :dpntno, :jobno, :userprofile, :jobname,\r\n"
+				+ "    :datime, :policyNo, " + today +" ," + username + " )";
+		return groupAsiaRepo.insertSpoolG(sql, paramList);
 	}
 
 	@Override
-	public void insertspool(String paydate, String authdate, String clntnum, String reqnno, String cheqno,
-			String payamt, String reqntype, String chdrnum, String ttmprcno, String salutl, String lgivname,
+	public void insertspool(Double paydate, Double authdate, String clntnum, String reqnno, String cheqno,
+			Double payamt, String reqntype, String chdrnum, String ttmprcno, String salutl, String lgivname,
 			String lsurname, String cltaddr01, String cltaddr02, String cltaddr03, String cltaddr04, String cltaddr05,
 			String landmark, String cltpcode, String rmblphone, String stdhome01, String stdhome02, String homeph01,
 			String homeph02, String description, String cnttype, String ctypedes, String agntnum, String aggivname,
 			String agsurname, String agntad01, String agntad02, String agntad03, String agntad04, String agntad05,
-			String lndmark, String pcode, String grossprem, String pmiscchg, String sduty, String asgnind,
-			String cpdate, String sinstamt, String aplnno, String ptdate, String splindic, String mbnkref,
-			String rstaflag, String rinternet, String emailoff, String agstdhom01, String agstdhom02, String aghomeph01,
+			String lndmark, String pcode, Double grossprem, Double pmiscchg, Double sduty, String asgnind,
+			Double cpdate, Double sinstamt, String aplnno, Double ptdate, String splindic, String mbnkref,
+			String rstaflag, String rinternet, String emailoff, String agstdhom01, String agstdhom02, BigInteger aghomeph01,
 			String aghomeph02, String agemailoff, String pymtsurc, String adsc01, String adsc02, String adsc03,
 			String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
-			String forAttOf, String netamt, String bankacckey, String ifsc, String bankkey, String bankdesc,
-			String fundAmount, String branchdesc, String bankaccdsc, String remittype, String recdate, String authcode,
-			String collamt, String moniesDate, String ptrneff, String descr, String register, String brhdesc,
-			String bankcode, String statcode, String areacdemv, String cownnum, String asgnnum, String bnycit,
+			String forAttOf, BigDecimal netamt, String bankacckey, String ifsc, String bankkey, String bankdesc,
+			Double fundAmount, String branchdesc, String bankaccdsc, String remittype, Double recdate, String authcode,
+			Double collamt, BigInteger moniesDate, BigInteger ptrneff, String descr, String register, String brhdesc,
+			String bankcode, String statcode, String areacdemv, String cownnum, String asgnnum, String bnyclt,
 			String prmdetails, String mlresind, String chdrstcdE, String noteline01, String noteline02,
-			String noteline03, String noteline04, String noteline05, String zisolname, String tdstot, String gross,
-			String agclntnum, String zmastrcd, String lanno, String fndamt, String bonusAmt, String surrval,
-			String staxamt, String gsvalue, String taxamt, String hsurval, String chgflag, String ztranval,
-			String validflag, String vip, String loanvalue, String tdtot, String zflag, String flag, String pflag,
-			String recptdt, String paytype, String zorgamt01, String zorgamt02, String zorgamt03, String zorgamt04,
-			String zorgamt05, String zorgamt06, String zorgamt07, String zorgamt08, String zorgamt09, String zorgamt10,
-			String srcebus, String rtaxidnum, String grupnum, String clnttype, String annamnt, String sumins,
-			String zrtopusum, String occdate, String bnfamt, String riskCessDate, String linsname, String pymt,
-			String instprem, String flaga, String zsubamt01, String zsubamt02, String zsubamt03, String zsubamt04,
-			String zsubamt05, String zsubamt06, String zsubamt07, String zsubamt08, String zsubamt09, String zsubamt10,
-			String reqnbcde, String dishnrchg, String dishrsusp, String trandesc, String rdocnum, String zupiid,
-			String chqtype, String mbrno, String dpntno, String jobno, String userprofile, String jobname,
-			String datime, String policyNo, String subsidaryCode, String masterCode,
-			List<MapSqlParameterSource> paramList) {
+			String noteline03, String noteline04, String noteline05, String zisolname, Double tdstot, BigDecimal gross,
+			String agclntnum, BigInteger zmastrcd, String lanno, Double fndamt, Double bonusAmt, Double surrval,
+			Double staxamt, BigDecimal gsvalue, Double taxamt, BigDecimal hsurval, String chgflag, Double ztranval,
+			String validflag, String vip, BigInteger loanvalue, Double tdtot, String zflag, String flag, String pflag,
+			BigInteger recptdt, String paytype, Double zorgamt01, Double zorgamt02, Double zorgamt03, Double zorgamt04,
+			Double zorgamt05, Double zorgamt06, Double zorgamt07, Double zorgamt08, Double zorgamt09,
+			String srcebus, String rtaxidnum, String grupnum, String clnttype, BigDecimal annamnt, BigInteger sumins,
+			Double zrtopusum, BigInteger occdate, Double bnfamt, BigInteger riskCessDate, BigDecimal linsname, Double pymt,
+			BigDecimal instprem, BigInteger flaga, Double zsubamt01, Double zsubamt02, Double zsubamt03, Double zsubamt04,
+			Double zsubamt05, Double zsubamt06, Double zsubamt07, Double zsubamt08, Double zsubamt09, Double zsubamt10,
+			String reqnbcde, Double dishnrchg, Double dishrsusp, String trandesc, String rdocnum, String zupiid,
+			String chqtype, String mbrno, String dpntno, Double jobno, String userprofile, String jobname,
+			String datime, String policyNo, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("paydate", paydate);
 		param.addValue("authdate", authdate);
 		param.addValue("clntnum", clntnum);
-		param.addValue("reqnno", reqnno);
+        param.addValue("reqnno", reqnno);
 		param.addValue("cheqno", cheqno);
 		param.addValue("payamt", payamt);
 		param.addValue("reqntype", reqntype);
@@ -219,7 +222,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("areacdemv", areacdemv);
 		param.addValue("cownnum", cownnum);
 		param.addValue("asgnnum", asgnnum);
-		param.addValue("asgnnum", asgnnum);
+		param.addValue("bnyclt", bnyclt);
 		param.addValue("prmdetails", prmdetails);
 		param.addValue("mlresind", mlresind);
 		param.addValue("chdrstcdE", chdrstcdE);
@@ -243,7 +246,62 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("hsurval", hsurval);
 		param.addValue("chgflag", chgflag);
 		param.addValue("ztranval", ztranval);
-
+		param.addValue("validflag", validflag);
+		param.addValue("vip", vip);
+		param.addValue("loanvalue", loanvalue);
+		param.addValue("tdtot", tdtot);
+		param.addValue("zflag", zflag);
+		param.addValue("flag", flag);
+		param.addValue("pflag", pflag);
+		param.addValue("recptdt", recptdt);
+		param.addValue("paytype", paytype);
+		param.addValue("zorgamt01", zorgamt01);
+		param.addValue("zorgamt02", zorgamt02);
+		param.addValue("zorgamt03", zorgamt03);
+		param.addValue("zorgamt04", zorgamt04);
+		param.addValue("zorgamt05", zorgamt05);
+		param.addValue("zorgamt06", zorgamt06);
+		param.addValue("zorgamt07", zorgamt07);
+		param.addValue("zorgamt08", zorgamt08);
+		param.addValue("zorgamt09", zorgamt09);
+	    param.addValue("srcebus", srcebus);
+		param.addValue("rtaxidnum", rtaxidnum);
+		param.addValue("grupnum", grupnum);
+		param.addValue("clnttype", clnttype);
+		param.addValue("annamnt", annamnt);
+		param.addValue("sumins", sumins);
+		param.addValue("zrtopusum", zrtopusum);
+		param.addValue("occdate", occdate);
+		param.addValue("bnfamt", bnfamt);
+		param.addValue("riskCessDate", riskCessDate);
+		param.addValue("linsname", linsname);
+		param.addValue("pymt", pymt);
+		param.addValue("instprem", instprem);
+		param.addValue("flaga", flaga);
+		param.addValue("zsubamt01", zsubamt01);
+		param.addValue("zsubamt02", zsubamt02);
+		param.addValue("zsubamt03", zsubamt03);
+		param.addValue("zsubamt04", zsubamt04);
+		param.addValue("zsubamt05", zsubamt05);
+		param.addValue("zsubamt06", zsubamt06);
+		param.addValue("zsubamt07", zsubamt07);
+		param.addValue("zsubamt08", zsubamt08);
+		param.addValue("zsubamt09", zsubamt09);
+		param.addValue("zsubamt10", zsubamt10);
+		param.addValue("reqnbcde", reqnbcde);
+		param.addValue("dishnrchg", dishnrchg);
+		param.addValue("dishrsusp", dishrsusp);
+		param.addValue("trandesc", trandesc);
+		param.addValue("rdocnum", rdocnum);
+		param.addValue("zupiid", zupiid);
+		param.addValue("chqtype", chqtype);
+		param.addValue("mbrno", mbrno);
+		param.addValue("dpntno", dpntno);
+		param.addValue("jobno", jobno);
+		param.addValue("userprofile", userprofile);
+		param.addValue("jobname", jobname);
+		param.addValue("datime", datime);
+		param.addValue("policyNo", policyNo);
 		paramList.add(param);
 
 	}
@@ -416,6 +474,75 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("ctrlMFlag", ctrlMFlag);
 		param.addValue("utrNo", utrNo);
 	    paramList.add(param);
+	}
+
+//===================================================================================================================================================================
+
+	@Override
+	public String insertIplReport(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
+		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaIPLReport]([SerialNo],[Date],[ChequeNo],[ClientNo],[AdvisorNo],[BeneficiaryName],[Amount],[AreaCode],[Branch],[OldChequeNo],[Address1],[Address2],[Address3],[City],[State],[Pincode],[Address4],[Category],[Cycle],[Gross],[TDS],[ServiceTax],[NetAmount],[DebitAccountNo],[CreditAccount],[Date1],[IFSCCode],[UTRNo],[ModeOfPay],[Status],[BatchNo],[PaymentRefNo],[CustRemarks],[UserCreditReference],[CreditNarration],[upl_date],[upl_name]) values "
+				+ "(:serialNo,:date,:chequeNo,:clientNo,:advisorNo,:beneficiaryName,:amount,:areaCode,:branch,:oldChequeNo,"
+				+ ":address1,:address2,:address3,:city,:state,:pincode,:address4,:category,:cycle,:gross,:tds,"
+				+ ":serviceTax,:netAmount,:debitAccountNo,:creditAccount,:date1,:ifscCode,:utrNo,:modeOfPay,"
+				+ ":status,:batchNo,:paymentRefNo,:custRemarks,:userCreditReference,:creditNarration,'" + today + "',('" + username + "'))";
+		return groupAsiaRepo.insertMasterCode(sql, paramList);
+	}
+
+	@Override
+	public void insertIplReport(String serialNo, String date, String chequeNo, String clientNo, String advisorNo,
+			String beneficiaryName, String amount, String areaCode, String branch, String oldChequeNo, String address1,
+			String address2, String address3, String city, String state, String pincode, String address4,
+			String category, String cycle, String gross, String tds, String serviceTax, String netAmount,
+			String debitAccountNo, String creditAccount, String date1, String ifscCode, String utrNo, String modeOfPay,
+			String status, String batchNo, String paymentRefNo, String custRemarks, String userCreditReference,
+			String creditNarration, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("serialNo", serialNo);
+		param.addValue("date", date);
+		param.addValue("chequeNo", chequeNo);
+		param.addValue("clientNo", clientNo);
+		param.addValue("advisorNo", advisorNo);
+		param.addValue("beneficiaryName", beneficiaryName);
+		param.addValue("amount", amount);
+		param.addValue("areaCode", areaCode);
+		param.addValue("branch", branch);
+		param.addValue("oldChequeNo", oldChequeNo);
+		param.addValue("address1", address1);
+		param.addValue("address2", address2);
+		param.addValue("address3", address3);
+		param.addValue("city", city);
+		param.addValue("state", state);
+		param.addValue("pincode", pincode);
+		param.addValue("address4", address4);
+		param.addValue("category", category);
+		param.addValue("cycle", cycle);
+		param.addValue("gross", pincode);
+		param.addValue("tds", address4);
+		param.addValue("serviceTax", category);
+		param.addValue("netAmount", netAmount);
+		param.addValue("debitAccountNo", debitAccountNo);
+		param.addValue("creditAccount", creditAccount);
+		param.addValue("date1", date1);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("utrNo", utrNo);
+		param.addValue("modeOfPay", modeOfPay);
+		param.addValue("status", status);
+		param.addValue("batchNo", batchNo);
+		param.addValue("paymentRefNo", paymentRefNo);
+		param.addValue("custRemarks", custRemarks);
+		param.addValue("userCreditReference", userCreditReference);
+		param.addValue("creditNarration", creditNarration);
+	    paramList.add(param);
+		
 	}
 	
 

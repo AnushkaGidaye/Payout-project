@@ -37,6 +37,16 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 
 	@Override
 	public boolean executquery() {
+//		jdbctemplate.update(
+//				"INSERT INTO [payout].[dbo].[tbl_FinopsMISBaseFile] (Callid, RecvdDate, CallType, Subtype, Callcategory, Policyno, Owner,\r\n"
+//						+ "    Callsource, Location1, State, Calldesc, Custid, Applicationno, Callstatus, ExpectedCloserDate,\r\n"
+//						+ "     Recvdby, Prodcode,upl_name,upl_date)\r\n"
+//						+ "SELECT c.callid, c.recvddatedateformat, c.calltype, c.subtype, c.callcategory,c.policyno, c.owner, c.callsource, c.location1, c.state, c.calldesc, c.custid, c.applicationno,\r\n"
+//						+ "c.callstatus, c.expectedclosuredatetime, c.recvdby, c.prodcode,c.upl_name, c.upl_date\r\n"
+//						+ "FROM [payout].[dbo].[cncfile] c WHERE  \r\n" + "    c.subtype NOT LIKE 'Hold%'\r\n"
+//						+ "    AND c.owner = 'Finops - Payouts' AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_FinopsMISBaseFile] f WHERE f.Callid = c.callid )");
+	
+
 		jdbctemplate.update(
 				"INSERT INTO [payout].[dbo].[tbl_FinopsMISBaseFile] (Callid, RecvdDate, CallType, Subtype, Callcategory, Policyno, Owner,\r\n"
 						+ "    Callsource, Location1, State, Calldesc, Custid, Applicationno, Callstatus, ExpectedCloserDate,\r\n"
@@ -44,11 +54,9 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 						+ "SELECT c.callid, c.recvddatedateformat, c.calltype, c.subtype, c.callcategory,c.policyno, c.owner, c.callsource, c.location1, c.state, c.calldesc, c.custid, c.applicationno,\r\n"
 						+ "c.callstatus, c.expectedclosuredatetime, c.recvdby, c.prodcode,c.upl_name, c.upl_date\r\n"
 						+ "FROM [payout].[dbo].[cncfile] c WHERE  \r\n" + "    c.subtype NOT LIKE 'Hold%'\r\n"
-						+ "    AND c.owner = 'Finops - Payouts' AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_FinopsMISBaseFile] f WHERE f.Callid = c.callid )");
-		
+						+ "    AND c.owner = 'Finops - Payouts'");
 
 
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')  where RecvdDate is null ");
 		
 		jdbctemplate.update(
 				"update  a set a.HOLD=b.source ,a.HOLDReason=b.subtype   from  [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[holdfile] b \r\n"
@@ -131,7 +139,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set RegulatoryTAT='Non Regulatory' where  RegulatoryTAT is null");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI' ,OWNERSHIP='CAMS - CHENNAI' where allCordysVendor='CAMS' and OwnerWiseSubtypes is null");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI' ,OWNERSHIP='CAMS - CHENNAI' where allCordysVendor='CAMS' and OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
 		//change query now
 		
 //		jdbctemplate.update( if od ownership anika not found then S 
@@ -196,6 +204,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	public List<FinopsPayoutMisModel> finopsMis(String startdate, String enddate) {
 
 	
+//		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
 
 		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,\r\n"
 				+ "Callid,Policyno,LPPS_AMT,PRODATA_MIS,FollowUpRemarks,Owner,Callsource,Location1,State,\r\n"

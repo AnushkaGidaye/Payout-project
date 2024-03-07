@@ -48,8 +48,8 @@ public class FinopsStopPaymentFile implements UploadProcessor{
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
-				if (row.getCell(0) == null)
-					break;
+//				if (row.getCell(0) == null)
+//					break;
 				String recordid = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
 				String instruno = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
 				String accno = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
