@@ -628,24 +628,24 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update a set a.Disbursal_date=b.DisbursalDate, a.paymentDate=b.AuthDate, a.paymentreason=b.PaymentReason , a.Final_decision=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.PRN_NUMBER=b.PRN and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and b.PaymentReason in ('SU','PW','RP_SU','RP_PW')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' , Payment_done='Y' where Disbursal_date not in ('PENDING','Hold','PRN REVERSED') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
+				"update a set a.Mapp_Flag='Processed', a.Current_Status='Payment Disbursed', a.Remark='Payment Disbursed' , a.Payment_done='Y' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date not in ('PENDING','Hold','PRN REVERSED') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.PRN_NUMBER =b.PRN");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Mapp_Flag='Hold_Y', Current_Status='Policy on Hold', Remark='Policy on Hold' where Disbursal_date in ('PENDING') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and holdflag='Y'");
+				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Policy on Hold', a.Remark='Policy on Hold' from  tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date in ('PENDING') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Mapp_Flag='PaymentDone', Current_Status='Payment Process done-Disbursal Pending', Remark='Payment Process done-Disbursal Pending', Payment_done='Y' where Disbursal_date in ('PENDING') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and holdflag is null");
+				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from  tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date in ('PENDING') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.holdflag is null and a.PRN_NUMBER=b.PRN");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Mapp_Flag='Hold_Y', Current_Status='Policy on Hold', Remark='Policy on Hold' where Disbursal_date in ('Hold') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and holdflag='Y'");
+				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Policy on Hold', a.Remark='Policy on Hold'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Payment Process done-Disbursal Pending' , Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' where Disbursal_date in ('Hold') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and holdflag is null");
+				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.holdflag is null and a.PRN_NUMBER=b.PRN");
 
 //		jdbctemplate.update("");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y',Remark ='Reversed' where Disbursal_date='PRN REVERSED' and Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending', 'Waiting For 1rs Output')");
+				"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y', a.Remark ='Reversed' from tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date='PRN REVERSED' and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending', 'Waiting For 1rs Output') and a.PRN_NUMBER=b.PRN");
 
 		jdbctemplate.update(
 				"update a set a.Reversal_reason=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date='PRN REVERSED' and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.PRN_NUMBER=b.PRN");
@@ -666,7 +666,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update a set a.Disbursal_date=b.DispatchDate, a.Final_decision = b.FinalDecision from tbl_surrender a, tbl_totcheque b  where a.PRN_NUMBER=b.PRNNo and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and b.PaymentReason in ('SU','PW','RP_SU','RP_PW')");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Mapp_Flag='Processed', Current_Status='Payment Disbursed', Remark='Payment Disbursed' where Disbursal_date not in ('PENDING','Hold','PRN REVERSED', 'Reversed') and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')");
+				"update a set a.Mapp_Flag='Processed', a.Current_Status='Payment Disbursed', a.Remark='Payment Disbursed' from tbl_surrender a, tbl_totcheque b where a.Disbursal_date not in ('PENDING','Hold','PRN REVERSED', 'Reversed') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.PRN_NUMBER=b.PRNNo");
 
 //		jdbctemplate.update(
 //				"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y', remark='Reversed' where Disbursal_date='Reversed' and Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed')");
