@@ -14,6 +14,7 @@ import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
+import com.prodata.Payoutprocess.model.ExportcallClosure;
 
 public interface BaseFileExportService {
 
@@ -110,4 +111,6 @@ public interface BaseFileExportService {
 	List<Export_SamplingFile> referToIpruT04();
 
 	List<ExportReferToIpru> refertoIpru(String startdate, String enddate);
+
+	List<ExportcallClosure> BulkCallCreationReport(String startdate, String enddate);
 }

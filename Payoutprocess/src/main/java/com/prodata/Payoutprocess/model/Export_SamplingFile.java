@@ -67,8 +67,8 @@ public class Export_SamplingFile {
 
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
-			String clientNumber, String discrepancyReason, String remarks, String processByName,
-			String processByDate, String deuDate, String finalRemarks,  String bankproof ) {
+			String clientNumber,  String discrepancyReason, String finalRemarks, String processByName,
+			String processByDate, String deuDate, String remarks, String bankproof ) {
 		super();
 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
@@ -81,11 +81,11 @@ public class Export_SamplingFile {
 		this.custFullName = custFullName;
 		this.clientNumber = clientNumber;
 		this.discrepancyReason = discrepancyReason;
-		this.remarks = remarks;
+		this.finalRemarks = finalRemarks;
  		this.processByName = processByName;
 		this.processByDate = processByDate;
 		this.deuDate = deuDate;
-	 	this.finalRemarks = finalRemarks;
+	 	this.remarks = remarks;
 		this.bankproof = bankproof;
 
 	}

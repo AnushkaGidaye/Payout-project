@@ -34,6 +34,7 @@ import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
+import com.prodata.Payoutprocess.model.ExportcallClosure;
 import com.prodata.Payoutprocess.repo.BaseFileExportRepo;
 
 @Service
@@ -651,6 +652,11 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	@Override
 	public List<ExportReferToIpru> refertoIpru(String startdate, String enddate) {
 		return companyinitiatedexportrepo.refertoIpru(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportcallClosure> BulkCallCreationReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.BulkCallCreationReport(startdate, enddate);
 		}
 
 

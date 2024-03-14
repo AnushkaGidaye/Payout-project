@@ -461,7 +461,9 @@
 											id="newadddiscr" onchange="reasonName()" style="width: 185px">
 												<option value="select">---- Select ----</option>
 												<option value="Partial Ok" id="partialok">Partial Ok</option>
-												<option value="Need To Check" id="needtocheck	">Need To Be Check</option>
+												<option value="Need To Check" id="needtocheck">Need To Be Check</option>
+												<option value="Discrepancy" id="Discrepancy">Discrepancy</option>
+
 										</select></td>
 									</tr>
 
