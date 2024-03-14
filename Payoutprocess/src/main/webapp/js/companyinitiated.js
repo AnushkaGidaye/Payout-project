@@ -408,6 +408,7 @@ $(document).ready(function() {
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
 								$("#customername").val(data.customername);
+
 							
 								
 								var mainpaymentmode = $("#mainpaymentmode").val();
@@ -466,7 +467,8 @@ $(document).ready(function() {
 								$("#trusteeID").val(data.trusteeclientid);
 								$("#trusteeName").val(data.trusteename);
 								$("#Vaccountnumber").val(data.t04_AccNo);
-							 
+							 	$("#disreasont4").val(data.discripancyreason);
+
 
 
 							}
@@ -524,6 +526,181 @@ $(document).ready(function() {
 						});
 
 					});
+
+
+
+	$("#searchT04").click(function() {
+
+	 	var mainpaymentmode = $("#mainPaymentMode").val();
+
+	if (mainpaymentmode == "5") {
+	    $("#yesNroNre").prop('checked', true);
+	    $("#nrenroind").val('NRO');
+	    
+	    
+	    
+	    if($("#nrenroind").val() == 'NRE') {
+			
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="F">DC-NRE</option>');
+			$('#paymentmode').append('<option value="G">NEFT-NRE</option>');
+		}
+		
+		if($("#nrenroind").val() == 'NRO') {
+			
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="1">CHEQUE</option>');
+			$('#paymentmode').append('<option value="B">NEFT</option>');
+			$('#paymentmode').append('<option value="5">Direct Credit</option>');
+			$('#paymentmode').append('<option value="9">ECS</option>');
+			$('#paymentmode').append('<option value="E">AADHAR</option>');
+		}
+		
+	}
+	
+	
+	if (mainpaymentmode === 'B') {
+	    $("#yesNroNre").prop('checked', true);
+	    $("#nrenroind").val('NRO');
+	    
+	    
+	    
+	    if($("#nrenroind").val() == 'NRE') {
+			
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="F">DC-NRE</option>');
+			$('#paymentmode').append('<option value="G">NEFT-NRE</option>');
+		}
+		
+		if($("#nrenroind").val() == 'NRO') {
+			
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="1">CHEQUE</option>');
+			$('#paymentmode').append('<option value="B">NEFT</option>');
+			$('#paymentmode').append('<option value="5">Direct Credit</option>');
+			$('#paymentmode').append('<option value="9">ECS</option>');
+			$('#paymentmode').append('<option value="E">AADHAR</option>');
+		}
+		
+	}
+	
+	
+	if (mainpaymentmode === 'F') {
+	    $("#yesNroNre").prop('checked', true);
+	    $("#nrenroind").val('NRE');
+	    
+	    
+	    
+	    if($("#nrenroind").val() == 'NRE') {
+			
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="F">DC-NRE</option>');
+			$('#paymentmode').append('<option value="G">NEFT-NRE</option>');
+		}
+		
+		if($("#nrenroind").val() == 'NRO') {
+			
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="1">CHEQUE</option>');
+			$('#paymentmode').append('<option value="B">NEFT</option>');
+			$('#paymentmode').append('<option value="5">Direct Credit</option>');
+			$('#paymentmode').append('<option value="9">ECS</option>');
+			$('#paymentmode').append('<option value="E">AADHAR</option>');
+		}
+		
+	}
+	if (mainpaymentmode === 'G') {
+	    $("#yesNroNre").prop('checked', true);
+	    $("#nrenroind").val('NRE');
+	    
+	    
+	    
+	    if($("#nrenroind").val() == 'NRE') {
+			
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="F">DC-NRE</option>');
+			$('#paymentmode').append('<option value="G">NEFT-NRE</option>');
+		}
+		
+		if($("#nrenroind").val() == 'NRO') {
+			
+			$("#paymentmode option[value='F']").remove();
+			$("#paymentmode option[value='G']").remove();
+			$("#paymentmode option[value='1']").remove();
+			$("#paymentmode option[value='B']").remove();
+			$("#paymentmode option[value='5']").remove();
+			$("#paymentmode option[value='E']").remove();
+			$("#paymentmode option[value='9']").remove();
+			$("#paymentmode option[value='select']").remove();
+			$('#paymentmode').append('<option value="select">---- Select ----</option>');
+			$('#paymentmode').append('<option value="1">CHEQUE</option>');
+			$('#paymentmode').append('<option value="B">NEFT</option>');
+			$('#paymentmode').append('<option value="5">Direct Credit</option>');
+			$('#paymentmode').append('<option value="9">ECS</option>');
+			$('#paymentmode').append('<option value="E">AADHAR</option>');
+		}
+		
+	}
+	
+	
+	
+	});
 
 	// -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -775,8 +952,8 @@ $(document).ready(function() {
 				let text = data[i].ifscCode;
 				let ifsc = text.substring(0,4);					
 			    alert(ifsc)
-				if (ifsc != "ICICI") {
-					$("#paymentmode").val("NEFT");
+				if (ifsc != "ICIC") {
+					$("#paymentmode").val("B");
 				} else {
 					$("#paymentmode").val("Direct Credit");
 				}
@@ -856,10 +1033,13 @@ $(document).ready(function() {
 
 		 if (ifscCodeValue === ss) {
 			 $("#nmcode").val('000229000');
+			 var mai =  $("#mainPaymentMode").val('5');
+      		 var mai2 =  $("#mainPaymentMode2").val('5');
+      		 var nre =  $("#nrenroind").val('NRO');
 		 }
-   else if (ifsc === "ICIC") {
-       var mai =  $("#mainPaymentMode").val('5');
-       var mai2 =  $("#mainPaymentMode2").val('5');
+   else if (ifsc != "ICIC") {
+       var mai =  $("#mainPaymentMode").val('B');
+       var mai2 =  $("#mainPaymentMode2").val('B');
        var nre =  $("#nrenroind").val('NRO');
     } else {
       

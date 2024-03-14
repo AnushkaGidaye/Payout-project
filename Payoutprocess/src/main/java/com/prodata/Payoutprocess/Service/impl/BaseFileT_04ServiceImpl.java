@@ -122,13 +122,13 @@ public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
 		}
 
 	@Override
-	public boolean insertDataEntry(BaseFile coinitiated, String policyno) {
-		return basefilerepo.insertDataEntry(coinitiated, policyno);
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertDataEntry(coinitiated, policyno , isOneRupeeNotDone);
 		}
 
 	@Override
-	public boolean insertdiscrepancy(BaseFile coinitiated, String policyno) {
-		return basefilerepo.insertdiscrepancy(coinitiated, policyno);
+	public boolean insertdiscrepancy(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertdiscrepancy(coinitiated, policyno , isOneRupeeNotDone);
 		}
 
 	@Override

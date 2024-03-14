@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 public interface NbrUploadService {
 
 	void insertpayoutcontract(String contractNo, String assigneeId, String assigneeName, String clientNumber,
-			String policyStatus, String suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
+			String policyStatus, Double suspenseAmount, String custFullName, String custIndicator, String dateOfDeath,
 			String productCode, String statCode, List<MapSqlParameterSource> paramList);
 
 	public String  insertpayoutcontract(List<MapSqlParameterSource> paramList, HttpSession s);
@@ -22,11 +22,11 @@ public interface NbrUploadService {
 
 	public String insertpayoutcollection(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertsparrcassignment(String callID, String custType, String recvdDate, String recvdTime, String dateAssign,
-			String timeAssign, String assignedBy, String callCategory, String masterCallType, String callType,
-			String subType, String owner, String commitTAT, String escDate, String tracker, String callSourceRef,
-			String state, String aging, String agingHHMM, String hni, String prodCode, String nri,
-			String applicationNo, String policyNo, String channelDescription9, List<MapSqlParameterSource> paramList);
+	public void insertsparrcassignment(String callID, String custType, String recvdDate, String recvdTime,
+			String dateAssign, String timeAssign, String assignedBy, String callCategory, String masterCallType,
+			String callType, String subType, String owner, String commitTAT, String escDate, String tracker,
+			String callSourceRef, String state, String aging, String agingHHMM, String hni, String prodCode, String nri,
+			String applicationNo, String policyNo, String channelDescription9, List<MapSqlParameterSource> list);
 
 	public String insertsparrcassignment(List<MapSqlParameterSource> paramList, HttpSession s);
 

@@ -283,7 +283,7 @@ public class Co_Initiated_Export implements ExportProcessor {
 			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());
 			clientNumber.setCellValue(transactionList1.get(row - 1).getClientNumber());
 			discrepancyReason.setCellValue(transactionList1.get(row - 1).getDiscrepancyReason());
-			finalRemarks.setCellValue(transactionList1.get(row - 1).getRemarks());
+			finalRemarks.setCellValue(transactionList1.get(row - 1).getFinalRemarks());
 		 	processByName.setCellValue(transactionList1.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList1.get(row - 1).getProcessByDate());
 			deuDate.setCellValue(transactionList1.get(row - 1).getDeuDate());

@@ -86,6 +86,10 @@ public class BaseFile_ExportController {
 			else if ("Mandate Detach".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateDetachedExport.class);
+ 			}
+			else if ("Bulk Call Creation Format".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(BulkCallCreationExport.class);
 
 			}
 			

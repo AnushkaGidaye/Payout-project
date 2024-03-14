@@ -392,7 +392,7 @@ public class BaseFile_T04Controller {
 			@ModelAttribute BaseFile coinitiated) {
 
 		try {
-
+	 
 			if ("partialOk".equalsIgnoreCase(status)) {
 
 				// if(!coinitiated.getVaccountnumber().equals(db) || coinitiated.
@@ -418,17 +418,39 @@ public class BaseFile_T04Controller {
 			}
 			else if ("DataEntry".equalsIgnoreCase(status)) {
 
-				basefileservices.insertDataEntry(coinitiated, policyno);
+				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
+				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
+
+
+				basefileservices.insertDataEntry(coinitiated, policyno,true);
+ 				}
+				else {basefileservices.insertDataEntry(coinitiated, policyno, false);
+
+	 			}
 				return "redirect:/baseFileT_04/DataEntry?status=" + status;
-
 			}
 			else if ("Discrepancy".equalsIgnoreCase(status)) {
+				
+				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
-				basefileservices.insertdiscrepancy(coinitiated, policyno);
+				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
+
+				basefileservices.insertdiscrepancy(coinitiated, policyno,true);
+				
+				}
+				
+				else {
+					
+					basefileservices.insertdiscrepancy(coinitiated, policyno,false);
+					
+					
+				}
 
 				return "redirect:/baseFileT_04/Discrepancy?status=" + status;
-
+			
 			}
 			
 

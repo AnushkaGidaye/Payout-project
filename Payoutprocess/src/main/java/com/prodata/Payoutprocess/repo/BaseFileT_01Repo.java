@@ -45,4 +45,8 @@ public interface BaseFileT_01Repo {
 
 	public List<BaseFileStatus> countOfT01();
 
+	BaseFile getappDetailsDiscrepancy(String empId);
+
+	int updateUserdiscrepany(String empId);
+
 }

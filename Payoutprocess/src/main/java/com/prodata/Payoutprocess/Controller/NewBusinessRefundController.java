@@ -53,7 +53,7 @@ public class NewBusinessRefundController {
 	public String reUpload(Model m) {
 		
 
-		jdbctemplate.batchUpdate("update [payout].[dbo].[freelook_FileName] set flag='Y'");
+		jdbctemplate.batchUpdate("update [payout].[dbo].[Nbr_FileName] set flag='Y'");
 		List<String> uploadList = NbrRepo.fetchFileName();
 		m.addAttribute("uploadList", uploadList);
  		return "NewBusinessRefund";

@@ -484,6 +484,15 @@
 						<div class="panel-heading" align="center">
 							<b>Discrepancy Details</b>
 						</div>
+						
+						<tr id="disreason">
+										<td><b>Discrepancy Reson</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="disreasont4" id="disreasont4" onDrag="return false"
+											onDrop="return false" value="${getData.getDiscripancyreason() }"
+											 autocomplete="off"></td>
+									</tr>
+						
 						<div class="row scriteria" id="content">
 							<div class="col-sm-8 col-md-8">
 								<br> <label id="discrepancyraised"><b>Discrepancy
@@ -502,7 +511,7 @@
 								<lable id="othersreason"> <b>Other Reason</b></lable>
 								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
 									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
-									type="text" name="adddiscr" id="adddiscr" autocomplete="off"
+									type="text" name="discripancytag" id="adddiscr" autocomplete="off"
 									style="width: 650px;"> <br> <br>
 
 

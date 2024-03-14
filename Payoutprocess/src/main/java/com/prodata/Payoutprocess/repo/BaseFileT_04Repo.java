@@ -48,9 +48,9 @@ public interface BaseFileT_04Repo {
 
 	BaseFile searchpolicyDataEntry(String policyData);
 
-	boolean insertDataEntry(BaseFile coinitiated, String policyno);
+	boolean insertDataEntry(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
 
-	boolean insertdiscrepancy(BaseFile coinitiated, String policyno);
+	boolean insertdiscrepancy(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
 
 	BaseFile getOneRsDetails(String vaccNo);
 	

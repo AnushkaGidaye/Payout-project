@@ -8,7 +8,7 @@ public class BaseFile {
 			kycName, bankProofName, checkName, deuDate, type, mainPaymentMode, srcebus, deathDate, Username,
 			epmRecevDate, epmCallDesc, epmAccNumber, discrepancyReason, bankproof, finalRemarks, custName,
 			currentStatus, reqntype, nrenro,trusteeclientid,trusteename,t04remark,t04_AccNo,t04_sheet_BeneName,
-			t04_onersifsc,t04_onersaccno,t04_bank_status,t04_bank_remark,bankacc;
+			t04_onersifsc,t04_onersaccno,t04_bank_status,t04_bank_remark,bankacc,discripancyreason;
 
 	public BaseFile() {
 
@@ -16,6 +16,18 @@ public class BaseFile {
 
 	 
  
+	public String getDiscripancyreason() {
+		return discripancyreason;
+	}
+
+
+
+	public void setDiscripancyreason(String discripancyreason) {
+		this.discripancyreason = discripancyreason;
+	}
+
+
+
 	public String getBankacc() {
 		return bankacc;
 	}
@@ -516,7 +528,7 @@ public class BaseFile {
 				+ trusteename + ", t04remark=" + t04remark + ", t04_AccNo=" + t04_AccNo + ", t04_sheet_BeneName="
 				+ t04_sheet_BeneName + ", t04_onersifsc=" + t04_onersifsc + ", t04_onersaccno=" + t04_onersaccno
 				+ ", t04_bank_status=" + t04_bank_status + ", t04_bank_remark=" + t04_bank_remark + ", bankacc="
-				+ bankacc + "]";
+				+ bankacc + ", discripancyreason=" + discripancyreason + "]";
 	}
 
 }

@@ -160,22 +160,22 @@ public class MandateAttachExport implements ExportProcessor  {
 			 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
 			modeOfPayment.setCellValue(transactionList.get(row - 1).getPaymentMode());
-			factoryHouse.setCellValue(transactionList.get(row - 1).getFactoryHouse());
+			factoryHouse.setCellValue("01");
 			bankBranchCode.setCellValue(transactionList.get(row - 1).getBranchCode());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
 			accno.setCellValue(transactionList.get(row - 1).getT04AccNo());
-			AccountType.setCellValue(transactionList.get(row - 1).getAccountType());
+			AccountType.setCellValue("S");
 			name.setCellValue(transactionList.get(row - 1).getCustFullName());
-			amount.setCellValue(transactionList.get(row - 1).getAmount());
-			type.setCellValue(transactionList.get(row - 1).getType());
-			dispatchedBy.setCellValue(transactionList.get(row - 1).getDispatchedBy());
-			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
-			instruction.setCellValue(transactionList.get(row - 1).getInstruction());
-			gmid.setCellValue(transactionList.get(row - 1).getGmid());
-			sasCode.setCellValue(transactionList.get(row - 1).getSasCode());
-			sasType.setCellValue(transactionList.get(row - 1).getSasType());
+			amount.setCellValue("");
+			type.setCellValue("");
+			dispatchedBy.setCellValue("");
+			branchName.setCellValue("");
+			instruction.setCellValue("");
+			gmid.setCellValue("");
+			sasCode.setCellValue("");
+			sasType.setCellValue("");
 			ownerId.setCellValue(transactionList.get(row - 1).getClientNumber());
-			oldPrn.setCellValue(transactionList.get(row - 1).getOldPrn());
+			oldPrn.setCellValue("");
 
 			contractNo.setCellStyle(style1);
 			modeOfPayment.setCellStyle(style1);
