@@ -66,6 +66,27 @@ public class GroupAsiaRepoImpl  implements GroupAsiaRepo{
 		int[] rowAff = jdbctemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+
+	@Override
+	public String insertIpl(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbctemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+	@Override
+	public String insertSpoolG(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbctemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+//================================================================================================================================
+
+	@Override
+	public boolean executequery() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
 	
 //================================================================================================================================
 

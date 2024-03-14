@@ -10,7 +10,12 @@ public interface GroupAsiaRepo {
 	
 	List<String> exportFileName();
 	
+//======================================================================================================================
+
 	public String insertBoMaster(String query, List<MapSqlParameterSource> params);
+	
+	public String insertSpoolG(String query, List<MapSqlParameterSource> params);
+
 
 	public String insertSpool(String query, List<MapSqlParameterSource> params);
 
@@ -22,5 +27,12 @@ public interface GroupAsiaRepo {
 	
 	public String insertMasterChecklist(String query, List<MapSqlParameterSource> params);
 
+	
+	public String insertIpl(String query, List<MapSqlParameterSource> params);
+//======================================================================================================================
+  
+	boolean executequery();
+	
+	//======================================================================================================================
 
 }

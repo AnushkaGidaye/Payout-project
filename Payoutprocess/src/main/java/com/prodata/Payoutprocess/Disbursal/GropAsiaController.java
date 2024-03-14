@@ -16,9 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.prodata.Payoutprocess.Cncbased.NameValidationChequeUpload;
-import com.prodata.Payoutprocess.Cncbased.SCWFUpload;
-import com.prodata.Payoutprocess.Cncbased.SparcDetailsChequeUpload;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.repo.GroupAsiaRepo;
 
@@ -49,7 +46,15 @@ public class GropAsiaController {
 
 		return "GroupAsia";
 	}
+	
+	@GetMapping("excuteQuery")
+	public String excuteQuery() {
 
+		groupAsiaRepo.executequery();
+		return "GroupAsia";
+	}
+	
+	
 	@PostMapping("/uploadFile")
 	public String cncupload1(@RequestParam("file") MultipartFile file,
 			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
@@ -65,16 +70,16 @@ public class GropAsiaController {
 		if ("Bo_Master code".equalsIgnoreCase(dropdownfiles)) { 
 			fileProcessor = context.getBean(BoMasterCodeGroupAsiaCont.class);
 
-		} else if ("GPAYPF Spool".equalsIgnoreCase(dropdownfiles)) { 
+		} else if ("GPAYPF Spool".equalsIgnoreCase(dropdownfiles)) {   //not done
 			fileProcessor = context.getBean(GroupAsiaGPAYPFSpoolController.class);
 
 		} else if ("Group Asia discrepancy".equalsIgnoreCase(dropdownfiles)) { 
 			fileProcessor = context.getBean(GroupAsiaDiscrpancyController.class);
 
 		} else if ("IPL Report".equalsIgnoreCase(dropdownfiles.trim())) { 
-			fileProcessor = context.getBean(SCWFUpload.class);
+			fileProcessor = context.getBean(GroupAsiaIPLController.class);
 
-		} else if ("Master Checklist".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Master Checklist".equalsIgnoreCase(dropdownfiles.trim())) { //not upload proper 
 
 			fileProcessor = context.getBean(GroupAsiaMasterChecklist.class);
 
@@ -110,11 +115,16 @@ public class GropAsiaController {
 
 			model.addAttribute("validationMessage", "Group Asia -discrepancy File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("SucessMaster")) {
+		} else if (response.equals("SucessIPL")) {
 
-			model.addAttribute("validationMessage", "Master Checklist File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "IPL Report File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("SucessReOne")) {
+		}
+		 else if (response.equals("SucessMaster")) {
+
+				model.addAttribute("validationMessage", "Master Checklist File Sucessfully Uploaded ...!");
+
+			}else if (response.equals("SucessReOne")) {
 
 			model.addAttribute("validationMessage", "Re1RepositoryMIS File Sucessfully Uploaded ...!");
 

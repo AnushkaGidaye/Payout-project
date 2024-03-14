@@ -24,31 +24,29 @@ public class FinopsMISExportController {
 	ApplicationContext context;
 
 	@PostMapping("/exportfile")
-	public ResponseEntity<InputStreamResource>Exportfile(
+	public ResponseEntity<InputStreamResource> Exportfile(
 
 			@RequestParam("finopsdropdown") String finopsdropdown, Model model,
 			@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate, HttpSession s)
-			throws IOException, IndexOutOfBoundsException{
+			throws IOException, IndexOutOfBoundsException {
 
+		ResponseEntity<InputStreamResource> response = null;
+		try {
 
-ResponseEntity<InputStreamResource> response = null;
-try {
+			ExportProcessor export = null;
 
-	
-	ExportProcessor export = null;
+			if ("FinopsMIS".equalsIgnoreCase(finopsdropdown)) { // done
 
-	if ("FinopsMIS".equalsIgnoreCase(finopsdropdown)) {   // done
+				export = context.getBean(FinopsMisFileController.class);
 
-		export = context.getBean(FinopsMisFileController.class);
+			}
+
+			response = export.fileexport(startdate, enddate, s);
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+		return response;
 
 	}
-	
-	response = export.fileexport(startdate, enddate, s);
-} catch (Exception e) {
-
-	e.printStackTrace();
-}
-return response;
-
-}
 }

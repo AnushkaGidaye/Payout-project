@@ -863,12 +863,12 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 	@Override
 	public List<Export_MandateAttachFile> MandateAttached(String startdate, String enddate) {
-  
-		 final String query = "select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
+ 
+    final String query = "select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
 		 		+ "        ELSE nmcode END as nmcode ,'', T04_AccNo,'S', custfullname,'','','','','','','', '',clientnumber,'' \r\n"
 		 		+ "from [payout].[dbo].[tbl_payoutfileT04] \r\n"
 		 		+ "where  mandate_flag = 'Y' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
-
+ 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {
 			@Override
 			public List<Export_MandateAttachFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
