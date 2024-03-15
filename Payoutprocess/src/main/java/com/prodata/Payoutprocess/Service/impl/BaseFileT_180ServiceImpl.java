@@ -152,6 +152,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where sheet_BeneName is null and remark is null and  [accno remark]!='No Mandate'");
 			
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where onersifsc!=ifsccode and ifsccode not like 'ICIC%' and remark is null and  [accno remark]!='No Mandate'");
+			
 			//=============================End=================================
 
 			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set custname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(custname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where custname is NOT NULL");
@@ -205,7 +207,9 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].payoutfile set len_IfscCode = LEN(ifsccode) where len_IfscCode is NULL and [accno remark] != 'No Mandate'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='IFSC Code is Wrong',flag='D',remark='Discrepancy',finalRemark=null where len_IfscCode <> '11' and [accno remark] != 'No Mandate'");
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Wrong Ifsc Code',flag='D',remark='Discrepancy',finalRemark=null where ifsccode != onersifsc and [accno remark] != 'No Mandate'");
+//			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Wrong Ifsc Code',flag='D',remark='Discrepancy',finalRemark=null where ifsccode != onersifsc and [accno remark] != 'No Mandate'");
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Wrong Ifsc Code',flag='D',remark='Discrepancy',finalRemark=null where ifsccode != onersifsc and ifsccode not like 'ICIC%' and [accno remark] != 'No Mandate'");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Wrong Ifsc Code',flag='D',remark='Discrepancy',finalRemark=null where ifsccode != onersifsc and ifsccode not like 'ICIC%' and onersaccno!=bankaccno and [accno remark] != 'No Mandate'");
 			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Account Number Less Than Five Digit',flag='D',remark='Discrepancy',finalRemark=null where len_AccNo <= '5' and [accno remark] != 'No Mandate'");
