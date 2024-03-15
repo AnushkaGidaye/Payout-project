@@ -19,6 +19,7 @@ import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Repository;
 
 import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
 import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
@@ -578,20 +579,20 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	}
 
 	@Override
-	public List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
 		
-		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set discripancyreason=finalRemark where T04_Remarks like'%Discre%' and discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_discripancyreason=finalRemark where T04_Remarks like'%Discre%' and T04_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
 
-		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,discripancyreason,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks like'%Discre%' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T04_discripancyreason,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks like'%Discre%' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query2 " + query);
 
-		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_DiscrepancyFile>>() {
 			@Override
-			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+			public List<Export_DiscrepancyFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_DiscrepancyFile> studentList = new ArrayList<Export_DiscrepancyFile>();
 				while (rs.next()) {
-					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+					Export_DiscrepancyFile student = new Export_DiscrepancyFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15),  "","");
