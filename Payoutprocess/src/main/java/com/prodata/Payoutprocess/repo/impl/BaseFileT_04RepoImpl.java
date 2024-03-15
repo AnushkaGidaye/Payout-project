@@ -376,7 +376,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ?  , [T04_namediscripancy] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , [T04_finalRemarks] = 'OK TO PROCESS ONE RS' , [T04_Remarks] = 'OK TO PROCESS' ,   [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Partial OK'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
-						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getReqntype(),coinitiated.getNrenro(), coinitiated.getPolicyno());
+						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getMainPaymentMode(),coinitiated.getNrenro(), coinitiated.getPolicyno());
 
 			}
 
@@ -542,7 +542,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 					"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks = 'Discrepacy'",
 					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 					coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
-					coinitiated.getReqntype(), coinitiated.getNrenro(), coinitiated.getPolicyno());
+					coinitiated.getMainPaymentMode(), coinitiated.getNrenro(), coinitiated.getPolicyno());
 
 		}
 
@@ -635,7 +635,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , [T04_finalRemarks] = 'OK TO PROCESS ONE RS',[T04_Remarks] = 'OK TO PROCESS' , [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Need To Be Check'",
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
-						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getReqntype(),coinitiated.getNrenro(), coinitiated.getPolicyno());
+						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getMainPaymentMode(),coinitiated.getNrenro(), coinitiated.getPolicyno());
 			}
 
 		} catch (Exception e) {

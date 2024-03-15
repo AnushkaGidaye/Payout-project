@@ -95,7 +95,7 @@
 										<td><b>Payment mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											value="${getData.getMainPaymentMode() }" id="mainPaymentMode"
-											name="mainPaymentMode" readonly class="readonly"></td>
+											name="reqnType" readonly class="readonly"></td>
 									</tr>
 
 									<tr>
