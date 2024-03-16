@@ -246,18 +246,18 @@ public class BaseFile_T04Controller {
 				return "redirect:/user/validateUser";
 			}
 
-//			String currentdate = jdbctemplate.queryForObject(
-//					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
-//					String.class);
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
 
 			BaseFile getData = null;
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
-// 			String userName = jdbctemplate.queryForObject(
-// 					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
+ 			String userName = jdbctemplate.queryForObject(
+ 					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
 
-		//	int countOfuser = basefileservices.getLatestCountDiscrepancy();
+	//		int countOfuser = basefileservices.getLatestCountDiscrepancy();
 
 		//	basefileservices.updateUserNtbc(empId);
 			getData = basefileservices.gett4Discrepancy(u.getEmpid());
@@ -266,8 +266,8 @@ public class BaseFile_T04Controller {
 			m.addAttribute("getData", getData);
 		//	m.addAttribute("countOfUser1", countOfuser);
 			m.addAttribute("displaydata", displaydata);
-		 //	m.addAttribute("userName", userName);
-		//	m.addAttribute("currentdate", currentdate);
+		 	m.addAttribute("userName", userName);
+			m.addAttribute("currentdate", currentdate);
 			s.setAttribute("status", status);
 			m.addAttribute("status", status);
 
