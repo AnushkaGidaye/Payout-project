@@ -1,5 +1,7 @@
 package com.prodata.Payoutprocess.Service;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -14,16 +16,16 @@ public interface FinopsMisService  {
 
    public void insertassigntofinops(String callid, String custtype, String recvddate, String recvdtime, String recvdby,
 			String dateassign, String timeassign, String groupname, String assignee, String subgroup, String assignedby,
-			String callcategory, String mastercalltype, String calltype, String subtype, String owner, String committat,
-			String escdate, String tracker, String callsourceref, String state, String aging, String aginghhmm,
+			String callcategory, String mastercalltype, String calltype, String subtype, String owner, Double committat,
+			String escdate, String tracker, String callsourceref, String state, Double aging, String aginghhmm,
 			String hni, String prodcode, String nri, String applicationno, String policyno, String notesbyassignor,
 			List<MapSqlParameterSource> paramList);
 //====================================================================================================================================================
 
    public void insertassigntome(String callid, String custtype, String recvddate, String recvdtime, String dateassign,
 			String timeassign, String assignedby, String callcategory, String mastercalltype, String calltype,
-			String subtype, String owner, String committat, String escdate, String tracker, String callsourceref,
-			String state, String aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
+			String subtype, String owner, Double committat, String escdate, String tracker, String callsourceref,
+			String state, Double aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
 			String policyno,String channelDescription, List<MapSqlParameterSource> paramList);
 
 	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s);
@@ -31,7 +33,7 @@ public interface FinopsMisService  {
 	//====================================================================================================================================================
 
 public void insertCallClose(String callID,String callType,String tracker,String callStatus,String closedBy,
-		String closedDate,String receivedBy,String subType,String commitTAT,String originalTat,String closeReason,
+		BigInteger closedDate,String receivedBy,String subType,Double committat,BigInteger originalTat,String closeReason,
 		String location1,String owner,String defectReason,String callCategory,String custID,String custType,
 		String applicationNo,String policyNo,String hni,String status,String pruCustID,String agentType,
 		String clientType,String docPin,String callSourceRef,String closureType,String areaCode,String tatDate,
@@ -42,8 +44,8 @@ public String insertCallClose(List<MapSqlParameterSource> paramList, HttpSession
 
 //====================================================================================================================================================
 
-public void insertcordysData(String date,String CHDRNUM,String CNTTYPE,String STATCODE,String BATCTRCDE,String SPLINDIC ,String TRANSACTION_DATE ,	String OCCDATE,String PTDATE ,
-		String USER_PROFILE,String SURNAME1,String GIVENAME ,String CLNTNUM ,String TTMPRCNO,String SURNAME,String GIVNAME ,String CLNTNUM1,String SACSCURBAL ,String Vender,
+public void insertcordysData(BigInteger date,String CHDRNUM,String CNTTYPE,String STATCODE,String BATCTRCDE,String SPLINDIC ,BigInteger TRANSACTION_DATE ,	BigInteger OCCDATE,BigInteger PTDATE ,
+		String USER_PROFILE,String SURNAME1,String GIVENAME ,BigInteger CLNTNUM ,String TTMPRCNO,String SURNAME,String GIVNAME ,BigInteger CLNTNUM1,BigDecimal SACSCURBAL ,String Vender,
 		List<MapSqlParameterSource> paramList);
 
 public String insertcordysData(List<MapSqlParameterSource> paramList, HttpSession s);

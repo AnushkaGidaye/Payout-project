@@ -1,5 +1,7 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -49,8 +51,8 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 	@Override
 	public void insertassigntofinops(String callid, String custtype, String recvddate, String recvdtime, String recvdby,
 			String dateassign, String timeassign, String groupname, String assignee, String subgroup, String assignedby,
-			String callcategory, String mastercalltype, String calltype, String subtype, String owner, String committat,
-			String escdate, String tracker, String callsourceref, String state, String aging, String aginghhmm,
+			String callcategory, String mastercalltype, String calltype, String subtype, String owner, Double committat,
+			String escdate, String tracker, String callsourceref, String state, Double aging, String aginghhmm,
 			String hni, String prodcode, String nri, String applicationno, String policyno, String notesbyassignor,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -92,8 +94,8 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 	@Override
 	public void insertassigntome(String callid, String custtype, String recvddate, String recvdtime, String dateassign,
 			String timeassign, String assignedby, String callcategory, String mastercalltype, String calltype,
-			String subtype, String owner, String committat, String escdate, String tracker, String callsourceref,
-			String state, String aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
+			String subtype, String owner, Double committat, String escdate, String tracker, String callsourceref,
+			String state, Double aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
 			String policyno,String channelDescription, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("callid", callid);
@@ -148,7 +150,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 
 	@Override
 	public void insertCallClose(String callID, String callType, String tracker, String callStatus, String closedBy,
-			String closedDate, String receivedBy, String subType, String commitTAT, String originalTat,
+			BigInteger closedDate, String receivedBy, String subType, Double committat, BigInteger originalTat,
 			String closeReason, String location1, String owner, String defectReason, String callCategory, String custID,
 			String custType, String applicationNo, String policyNo, String hni, String status, String pruCustID,
 			String agentType, String clientType, String docPin, String callSourceRef, String closureType,
@@ -164,7 +166,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		param.addValue("closedDate", closedDate);
 		param.addValue("receivedBy", receivedBy);
 		param.addValue("subType", subType);
-		param.addValue("commitTAT", commitTAT);
+		param.addValue("committat", committat); 
 		param.addValue("originalTat", originalTat);
 		param.addValue("closeReason", closeReason);
 		param.addValue("location1", location1);
@@ -207,7 +209,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMisCallClose]");
 		String sql = "insert into [payout].[dbo].[tbl_FinopsMisCallClose] ([CallID],[CallType],[Tracker],[CallStatus],[ClosedBy],[ClosedDate],[RecvdBy],[SubType],[CommitTAT],[OriginalTat],[CloseReason],[Location1],[OWNER],[Defect_Reason],[CallCategory],[CustID],[CustType],[ApplicationNo],[PolicyNo],[HNI],[STATUS],[PruCustID],[AgentType],[ClientType],[DocPin],[CallSourceRef],[ClosureType],[AreaCode],[TATDate],[strField2],[ClosedTime],[AllotedId],[RecvdTime],[ReOpenedBy],[ReOpenedDateTime],[ReOpenedClosedBy],[ReOpenedClosedDateTime],[SentDt],[RecdDt],[upl_date],[upl_name]) "
-				+ "values(:callID,:callType,:tracker,:callStatus,:closedBy,:closedDate,:receivedBy,:subType,:commitTAT,:originalTat,:closeReason,:location1,:owner,:defectReason,:callCategory,:custID,:custType,:applicationNo,:policyNo,:hni,:status,:pruCustID,:agentType,:clientType,:docPin,:callSourceRef,:closureType,:areaCode,:tatDate,:strField2,:closedTime,:allotedId,:receivedTime,:reopenedBy,:reopenedDateTime,:reopenedClosedBy,:reopenedClosedDateTime,:sentDt,:recdDt, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+				+ "values(:callID,:callType,:tracker,:callStatus,:closedBy,:closedDate,:receivedBy,:subType,:committat,:originalTat,:closeReason,:location1,:owner,:defectReason,:callCategory,:custID,:custType,:applicationNo,:policyNo,:hni,:status,:pruCustID,:agentType,:clientType,:docPin,:callSourceRef,:closureType,:areaCode,:tatDate,:strField2,:closedTime,:allotedId,:receivedTime,:reopenedBy,:reopenedDateTime,:reopenedClosedBy,:reopenedClosedDateTime,:sentDt,:recdDt, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
@@ -221,10 +223,10 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 	//========================================================================================================================
 
 	@Override
-	public void insertcordysData(String date, String CHDRNUM, String CNTTYPE, String STATCODE, String BATCTRCDE,
-			String SPLINDIC, String TRANSACTION_DATE, String OCCDATE, String PTDATE, String USER_PROFILE,
-			String SURNAME1, String GIVENAME, String CLNTNUM, String TTMPRCNO, String SURNAME, String GIVNAME,
-			String CLNTNUM1, String SACSCURBAL, String Vender,
+	public void insertcordysData(BigInteger date, String CHDRNUM, String CNTTYPE, String STATCODE, String BATCTRCDE,
+			String SPLINDIC, BigInteger TRANSACTION_DATE, BigInteger OCCDATE, BigInteger PTDATE, String USER_PROFILE,
+			String SURNAME1, String GIVENAME, BigInteger CLNTNUM, String TTMPRCNO, String SURNAME, String GIVNAME,
+			BigInteger CLNTNUM1, BigDecimal SACSCURBAL, String Vender,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("date", date);
@@ -334,8 +336,6 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-//		jdbctemplate.update(
-//				"update a set a.AssignToFinopsUpload = b.subtype, a.Mapp_Flag='DiscrepancyY', a.Current_Status='Discrepancy Pool',  a.assignmetRemark=b.[notes by assignor] from  tbl_surrender a, [assignebyfinops_surrender] b where  a.callid=b.callid and Mapp_Flag is not null and Current_Status not in ('Payment Disbursed','Payment Process done-Disbursal Pending', 'Belong to CAMS', '100% Tof Done', 'Transaction not triggered', 'Allocation pending')");
 
 
 		return rowAff.toString();

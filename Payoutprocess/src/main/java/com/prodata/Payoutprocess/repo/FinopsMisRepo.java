@@ -15,7 +15,10 @@ public interface FinopsMisRepo {
 	
     boolean executquery();
     
-    List<FinopsPayoutMisModel> finopsMis(String startdate, String enddate);
+    List<FinopsPayoutMisModel> finopsMis();
+    
+//    List<FinopsPayoutMisModel> finopsMis(String startdate, String enddate);
+
     
     
 
