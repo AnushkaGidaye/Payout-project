@@ -117,6 +117,9 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal' where Subtype='SU / PW Reversal'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes = CONCAT(OwnerWiseSubtypes, ' (LEGAL)') ,PD_OWNERSHIP='Akshata Labde',OWNERSHIP='PRODATA - MUMBAI'  where Callsource='legal'");
+		
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set Subtype='Groups - Excess Refund',OwnerWiseSubtypes='Excess Refund (GL)'  where Subtype='Erroneous Payment' and Prodcode like 'G%'");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (GL)',PD_OWNERSHIP='Vasant Chavan',OWNERSHIP='CAMS - MUMBAI' where Prodcode like 'G%'   and OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
 		jdbctemplate.update(
@@ -140,13 +143,22 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set RegulatoryTAT='Non Regulatory' where  RegulatoryTAT is null");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI' ,OWNERSHIP='CAMS - CHENNAI' where allCordysVendor='CAMS' and OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
+		
+		
+		//new Query 
+		
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Excess Refund(GL)' where Subtype in ( 'Group - Excess Refund' ,'Groups - Excess Refund')");
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal(GL)' where Subtype in ('Group-Surrender & Partial Withdrawal','Groups-Surrender & Partial Withdrawal')");
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Freelook & Refund of Premium(GL)' where Subtype in ('Group-Freelook & Refund of Premium','Groups-Freelook & Refund of Premium')");
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='New Business Refund(GL)' where Subtype in ('Groups - New Business Refund','Groups-New Business Refund')");
+		
 		//change query now
 		
 //		jdbctemplate.update( if od ownership anika not found then S 
 //				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal(PD)',PD_OWNERSHIP='ANKITA B' ,OWNERSHIP='PRODATA MUMBAI' where allCordysVendor='PRO DATA'");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (PD)',OWNERSHIP='PRODATA - MUMBAI' where OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (PD)',PD_OWNERSHIP='ANKITA B',OWNERSHIP='PRODATA - MUMBAI' where OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
 		
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Call Closed',FinalREMARK='Call Closed' where callstatusCallClose='CLOSED'");
@@ -201,17 +213,23 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	}
 
 	@Override
-	public List<FinopsPayoutMisModel> finopsMis(String startdate, String enddate) {
+	public List<FinopsPayoutMisModel> finopsMis() {
 
 	
-//		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
 
-		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,\r\n"
-				+ "Callid,Policyno,LPPS_AMT,PRODATA_MIS,FollowUpRemarks,Owner,Callsource,Location1,State,\r\n"
-				+ "Calldesc,Custid,Applicationno,Callstatus,ExpectedCloserDate,TodaysDate,Ageing,\r\n"
-				+ "TATStatus,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
-				+ "Ageing,HOLD,HOLDReason,ELC_SPOOL,CPD_SPOOL,ELETOTSTATUS,BANKREJECTION,UNAUTHPRN,UNCLAIMSTATUS,STOPPAYMENTSTATUS,\r\n"
-				+ "ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile] where convert(date,TodaysDate,105) between '" + startdate + "' and '" + enddate + "'";
+//		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,\r\n"
+//				+ "Callid,Policyno,LPPS_AMT,PRODATA_MIS,FollowUpRemarks,Owner,Callsource,Location1,State,\r\n"
+//				+ "Calldesc,Custid,Applicationno,Callstatus,ExpectedCloserDate,TodaysDate,Ageing,\r\n"
+//				+ "TATStatus,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
+//				+ "Ageing,HOLD,HOLDReason,ELC_SPOOL,CPD_SPOOL,ELETOTSTATUS,BANKREJECTION,UNAUTHPRN,UNCLAIMSTATUS,STOPPAYMENTSTATUS,\r\n"
+//				+ "ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile] where convert(date,TodaysDate,105) between '" + startdate + "' and '" + enddate + "'";
+
+		
+		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,Owner,Callsource,Location1\r\n"
+				+ ",State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,\r\n"
+				+ "STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
+				+ "Ageing,HOLD,HOLDReason,ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile]";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
@@ -225,10 +243,10 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
 							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
 							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
-							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32),
-							rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37),
-							rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42),
-							rs.getString(43), rs.getString(44));
+							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31));
+//							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37),
+//							rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42),
+//							rs.getString(43), rs.getString(44));
 					studentList.add(student);
 				}
 				return studentList;

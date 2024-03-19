@@ -516,6 +516,56 @@ public class FinopsPayoutMisModel {
 		this.channelDescription9 = channelDescription9;
 	}
 
+	
+	
+	
+	
+	public FinopsPayoutMisModel(String recvdDate, String callType, String subtype, String ownerWiseSubtypes,
+			String callCategory, String regulatoryTAT, String callId, String policyNo, String owner, String callSource,
+			String location1, String state, String callDesc, String custId, String applicationNo, String callStatus,
+			String todaysDate, String recvdBy, String prodCode, String pdOwnership, String ownership,
+			String standardRemark, String reason ,String dateAssign, String camsRemark, String finalRemark, String days, String ageing1,
+			String hold, String holdReason, String channelDescription9) {
+		super();
+		this.recvdDate = recvdDate;
+		this.callType = callType;
+		this.subtype = subtype;
+		this.ownerWiseSubtypes = ownerWiseSubtypes;
+		this.callCategory = callCategory;
+		this.regulatoryTAT = regulatoryTAT;
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.owner = owner;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.callDesc = callDesc;
+		this.custId = custId;
+		this.applicationNo = applicationNo;
+		this.callStatus = callStatus;
+		this.todaysDate = todaysDate;
+		this.recvdBy = recvdBy;
+		this.prodCode = prodCode;
+		this.pdOwnership = pdOwnership;
+		this.ownership = ownership;
+		this.standardRemark = standardRemark;
+		this.reason = reason;
+		this.dateAssign = dateAssign;
+		this.camsRemark = camsRemark;
+		this.finalRemark = finalRemark;
+		this.days = days;
+		this.ageing1 = ageing1;
+		this.hold = hold;
+		this.holdReason = holdReason;
+		this.channelDescription9 = channelDescription9;
+	}
+	
+	
+	
+
+
+	
+	
 	public FinopsPayoutMisModel() {
 		super();
 		// TODO Auto-generated constructor stub

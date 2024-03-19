@@ -71,8 +71,12 @@ public class SprcAssigFinopsMIsUplConto implements UploadProcessor {
 						: row.getCell(10).getStringCellValue();
 				String owner = row.getCell(11).getStringCellValue().equals("null") ? ""
 						: row.getCell(11).getStringCellValue();
-		        String committat = row.getCell(12).getStringCellValue().equals("null") ? ""
-						: row.getCell(12).getStringCellValue();
+				
+//				Double suspensAmt = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
+
+				Double committat = row.getCell(12).getNumericCellValue();
+//		        String committat = row.getCell(12).getStringCellValue().equals("null") ? ""
+//						: row.getCell(12).getStringCellValue();
 				String escdate = row.getCell(13).getStringCellValue().equals("null") ? ""
 						: row.getCell(13).getStringCellValue();
 				String tracker = row.getCell(14).getStringCellValue().equals("null") ? ""
@@ -81,9 +85,9 @@ public class SprcAssigFinopsMIsUplConto implements UploadProcessor {
 						: row.getCell(15).getStringCellValue();
 				String state = row.getCell(16).getStringCellValue().equals("null") ? ""
 						: row.getCell(16).getStringCellValue();
-//				Double aging = row.getCell(17).getNumericCellValue();
-				String aging = row.getCell(17).getStringCellValue().equals("null") ? ""
-						: row.getCell(17).getStringCellValue();
+				Double aging = row.getCell(17).getNumericCellValue();
+//				String aging = row.getCell(17).getStringCellValue().equals("null") ? ""
+//						: row.getCell(17).getStringCellValue();
 				String aginghhmm = row.getCell(18).getStringCellValue().equals("null") ? ""
 						: row.getCell(18).getStringCellValue();
 				String hni = row.getCell(19).getStringCellValue().equals("null") ? ""
