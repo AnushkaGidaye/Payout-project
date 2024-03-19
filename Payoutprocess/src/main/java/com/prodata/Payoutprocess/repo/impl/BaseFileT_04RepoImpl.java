@@ -175,7 +175,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 	public int getLatestCountDiscrepancy() {
 
 		return jdbctemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[tbl_payoutfileT04]  where select count(*) from [payout].[dbo].[tbl_payoutfileT04]  where T04_discripancyreason is not null",
+				"select count(*) from [payout].[dbo].[tbl_payoutfileT04]  where T04_discripancyreason is not null",
 				Integer.class);
 	}
 
@@ -549,6 +549,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		else if (!coinitiated.getDiscripancytag().equals("")) {
 
 			jdbctemplate.update(
+
 					"Update [payout].[dbo].[tbl_payoutfileT04] set  [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'D',T04_Remarks = 'Discrepacy',  T04_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
 							+ "  where contractno = ? ",
 					coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
@@ -558,6 +559,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 			jdbctemplate.update(
 					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks like '%dis%'",
+
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 					coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -566,6 +568,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 			jdbctemplate.update(
 					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ?   where contractno = ? and T04_Remarks like '%dis%'",
+
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());

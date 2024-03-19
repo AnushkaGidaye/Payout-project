@@ -257,7 +257,7 @@ public class BaseFile_T04Controller {
  			String userName = jdbctemplate.queryForObject(
  					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
 
-		//	int countOfuser = basefileservices.getLatestCountDiscrepancy();
+	//		int countOfuser = basefileservices.getLatestCountDiscrepancy();
 
 		//	basefileservices.updateUserNtbc(empId);
 			getData = basefileservices.gett4Discrepancy(u.getEmpid());
