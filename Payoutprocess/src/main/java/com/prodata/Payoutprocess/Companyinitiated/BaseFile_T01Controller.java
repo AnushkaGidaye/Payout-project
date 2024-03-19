@@ -19,7 +19,9 @@ import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.BaseFileT_01Service;
 import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
 import com.prodata.Payoutprocess.model.BaseFile;
+import com.prodata.Payoutprocess.model.BaseFileStatus;
 import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 
 @Controller
 @RequestMapping("/baseFileT_01")
@@ -29,10 +31,41 @@ public class BaseFile_T01Controller {
 	JdbcTemplate jdbctemplate;
 
 	@Autowired
+	BaseFileUploadRepo baseFileUploadRepo;
+	
+	@Autowired
 	BaseFileT_01Service basefileservices;
 
 	@Autowired
 	BaseFileT_180Service baseFileServices;
+	
+	
+	
+	@GetMapping("/baseFileStatus")
+	public String baseFileStatus(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
+			m.addAttribute("empIdList", empIdList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount01();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "SamplingStatust04";
+
+	}
+	
 
 	@GetMapping("/partialOk")
 	public String partialOk(Model m, HttpSession s, @RequestParam("status") String status) {
