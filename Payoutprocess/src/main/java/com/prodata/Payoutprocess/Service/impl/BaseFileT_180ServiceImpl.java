@@ -655,7 +655,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.T01_Flag='Y' from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[emp] b WHERE a.contractno=b.policyno and b.Dateflag='Y'");
 
 			jdbctemplate.update(
-					"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[emp] b where b.flag='Y' and a.contractno=b.policyno");
+					"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate  from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[emp] b where a.T01_Flag='Y' and a.contractno=b.policyno");
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT01] set [epmac] = (select case when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[tbl_payoutfileT01] acc  where tbl_payoutfileT01.contractno = acc.contractno)");
 
@@ -665,7 +666,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 			
 			jdbctemplate.update(
-					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.T01_AccNo=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and b.flag='Y'");
+					"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.T01_AccNo=b.bankaccno,a.mandatestatus=b.mandatestatus from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.T01_Flag='Y'");
 
 			
 			jdbctemplate.update(
@@ -681,7 +682,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[tbl_payoutfileT01] set [accno remark] = 'Epm Acc' where truefasle = 'True'");
 
 			jdbctemplate.update(
-					"  update a set a.rs1name=b.bankbenname,a.T01_bank_remark=b.bankremarks,a.T01_bank_status=b.bankstatus,a.T01_onersifsc=b.ifsccode,a.T01_onersaccno=b.accountno from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[onersconso] b where a.T01_AccNo=b.accountno and  TRY_CONVERT(date,maturitydate,105) = '" +DateT01 +"'");
+					"update a set a.rs1name=b.bankbenname,a.T01_bank_remark=b.bankremarks,a.T01_bank_status=b.bankstatus,a.T01_onersifsc=b.ifsccode,a.T01_onersaccno=b.accountno from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[onersconso] b where a.T01_Flag='Y' and a.T01_AccNo=b.accountno and  TRY_CONVERT(date,maturitydate,105) = '" +DateT01 +"'");
 			
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.ifscCode from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[NM_Code_List] b where a.bankacc=b.NM_Code and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 + "'");
@@ -700,20 +701,20 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set ifsccode = newifsc  where newifsc is not null and  TRY_CONVERT(date,maturitydate,105) = '"+ DateT01 + "'");
 			
 			jdbctemplate.update(
-					"update a set a.deathdate = b.deathdate,a.srcebus=b.srcebus from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR1] b where a.contractno=b.contractno and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 +"'");
+					"update a set a.deathdate = b.deathdate,a.srcebus=b.srcebus from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR1] b where a.T01_Flag='Y' and a.contractno=b.contractno and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 +"'");
   			
 			jdbctemplate.update(
-					"update a set a.trusteeclientid = b.clntnum from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR4] b where a.contractno=b.chdrnum and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 + "'");
+					"update a set a.trusteeclientid = b.clntnum from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR4] b where a.T01_Flag='Y' and a.contractno=b.chdrnum and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 + "'");
 			
 			jdbctemplate.update(
-					"update a set a.trusteename = b.custfullname from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR5] b where a.trusteeclientid=b.clientnumber and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 + "'");
+					"update a set a.trusteename = b.custfullname from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR5] b where a.T01_Flag='Y' and a.trusteeclientid=b.clientnumber and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 + "'");
 			
 			jdbctemplate.update(
-					"update a set a.assigneeid = b.clntnum from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR2] b where a.contractno=b.contractno and  TRY_CONVERT(date,maturitydate,105) = '"+DateT01 +"'");
+					"update a set a.assigneeid = b.clntnum from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR2] b where a.T01_Flag='Y' and  a.contractno=b.contractno and  TRY_CONVERT(date,maturitydate,105) = '"+DateT01 +"'");
 			
 			
 			jdbctemplate.update(
-					"update a set a.assigneename = b.custfullname from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR3] b where a.assigneeid=b.clientnumber and  TRY_CONVERT(date,maturitydate,105) = '" +DateT01 +"'");
+					"update a set a.assigneename = b.custfullname from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR3] b where  a.T01_Flag='Y' and a.assigneeid=b.clientnumber and  TRY_CONVERT(date,maturitydate,105) = '" +DateT01 +"'");
 			
 			
 			jdbctemplate.update(
@@ -763,7 +764,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			
 			//==================================SHEETKRAFT ONE RS NAME FOR T01 CASES======================================
 			jdbctemplate.update(
-					"UPDATE a SET a.T01_SheetUplDate = (select max(upldate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.T01_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[tbl_payoutfileT01] a");
+					"UPDATE a SET a.T01_SheetUplDate = (select max(upldate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.T01_Flag='Y' and a.T01_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[tbl_payoutfileT01] a");
 
 			jdbctemplate.update(
 					"UPDATE a SET a.T01_sheet_BeneName = b.Bene_Name, a.T01_onersaccno=b.CREDIT_ACCOUNT_NO,a.T01_onersifsc=b.IFSC_CODE,a.T01_bank_status=b.CURRENT_STATUS,a.T01_bank_remark=b.Remarks FROM [payout].[dbo].[tbl_payoutfileT01] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.T01_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.T01_SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate");
@@ -771,7 +772,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			//==================================SHEETHRAFT END ============================================================
 			
 			jdbctemplate.update(
-					" update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks='No Mandate Found' , T01_Flag = 'Y' where  T01_AccNo is null and TRY_CONVERT(date, maturitydate, 105) = '"+ DateT01 +"'");
+					"update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks='No Mandate Found'  where  T01_AccNo is null and T01_Flag = 'Y'  and TRY_CONVERT(date, maturitydate, 105) = '"+ DateT01 +"'");
 
 			
 			jdbctemplate.update(
@@ -779,14 +780,20 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ " SET\r\n"
 					+ " T01_Remarks = 'Ok To Process', \r\n"
 					+ " T01_current_Status = 'REONE DONE', \r\n"
-					+ "  T01_finalRemarks = 'OK TO PROCESS ONE RS', \r\n"
-					+ " T01_Flag = 'N', \r\n"
+					+ "  T01_finalRemarks = 'OK TO PROCESS ONE RS',\r\n"
 					+ " T01_assignto = 'System Done' WHERE  \r\n"
 					+ " T01_AccNo = T04_AccNo  \r\n"
 					+ " AND T04_Remarks like '%Ok To Process%'  \r\n"
-					+ " AND (recvd != '' OR recvd IS NOT NULL)  \r\n"
+					+ " AND (recvd != '' OR recvd IS NOT NULL) AND T01_Flag = 'Y'  \r\n"
 					+ " AND (maturitydate != '' OR maturitydate IS NOT NULL) \r\n"
-					+ " AND TRY_CONVERT(DATE, maturitydate, 105) = '");
+					+ " AND TRY_CONVERT(DATE, maturitydate, 105) = '"+ DateT01 +"'");
+			
+			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks = 'Discrepancy' , \r\n"
+					+ " [current_Status] = 'DISCREPANCY POOL'  , T01_finalRemarks = 'Discrepancy' ,  T01_assignto = 'System Done' \r\n"
+					+ " WHERE T04_Remarks like '%dis%'  \r\n"
+					+ " AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
+			
+			
 			
 			
 //			jdbctemplate.update(

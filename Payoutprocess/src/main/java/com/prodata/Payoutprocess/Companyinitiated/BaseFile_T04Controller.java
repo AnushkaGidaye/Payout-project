@@ -61,7 +61,7 @@ public class BaseFile_T04Controller {
 			e.printStackTrace();
 		}
 
-		return "SamplingStatust04";
+		return "SamplingStatust01";
 
 	}
 	

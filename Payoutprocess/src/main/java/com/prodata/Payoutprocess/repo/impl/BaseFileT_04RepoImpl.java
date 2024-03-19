@@ -539,7 +539,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 					coinitiated.getClientid(), coinitiated.getMainPaymentMode(), policyno);
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks = 'Discrepacy'",
+					"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks like '%dis%'",
 					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 					coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
 					coinitiated.getMainPaymentMode(), coinitiated.getNrenro(), coinitiated.getPolicyno());
@@ -549,8 +549,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		else if (!coinitiated.getDiscripancytag().equals("")) {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[tbl_payoutfileT04] set  [T04_discripancyreason] = ? , [T04_assignto] = ? , "
-							+ "[processdate] = ? ,  T04_Flag = 'D',T04_Remarks = 'Discrepacy',  T04_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
+
+					"Update [payout].[dbo].[tbl_payoutfileT04] set  [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'D',T04_Remarks = 'Discrepacy',  T04_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
 							+ "  where contractno = ? ",
 					coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 					coinitiated.getPolicyno());
@@ -558,7 +558,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		} else if (coinitiated.getReason().equals("Refer To Ipru")) {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks  like '%dis%'",
+					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks like '%dis%'",
+
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 					coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -566,7 +567,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		} else if (coinitiated.getAdddiscr() != "") {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks like '%dis%'",
+					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ?   where contractno = ? and T04_Remarks like '%dis%'",
+
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());

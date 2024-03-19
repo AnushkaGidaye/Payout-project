@@ -127,7 +127,7 @@ public class ExportReferToIpru {
 		this.kycName = kycName;
 		this.reason = reason;
 	}
-	
+ 	
 	
 
 }
