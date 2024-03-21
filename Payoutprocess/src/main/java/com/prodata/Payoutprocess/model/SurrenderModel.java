@@ -15,8 +15,60 @@ public class SurrenderModel {
 			pdr, payoutAmount, nreAmount, nroAmount, nrenroind, reservedPool, assigneeId, assigneename, vendor,
 			ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
 			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason, mwpaName,
-			mwpaclientID, tofCase;
+			mwpaclientID, tofCase, policyStatus, reason, holdsubtypeold, ldrDate, callClosedreason, holdTilldate;
+
 	Double lpps_amount;
+	
+	
+	
+
+	public String getLdrDate() {
+		return ldrDate;
+	}
+
+	public void setLdrDate(String ldrDate) {
+		this.ldrDate = ldrDate;
+	}
+
+	public String getCallClosedreason() {
+		return callClosedreason;
+	}
+
+	public void setCallClosedreason(String callClosedreason) {
+		this.callClosedreason = callClosedreason;
+	}
+
+	public String getHoldTilldate() {
+		return holdTilldate;
+	}
+
+	public void setHoldTilldate(String holdTilldate) {
+		this.holdTilldate = holdTilldate;
+	}
+
+	public String getPolicyStatus() {
+		return policyStatus;
+	}
+
+	public void setPolicyStatus(String policyStatus) {
+		this.policyStatus = policyStatus;
+	}
+
+	public String getReason() {
+		return reason;
+	}
+
+	public void setReason(String reason) {
+		this.reason = reason;
+	}
+
+	public String getHoldsubtypeold() {
+		return holdsubtypeold;
+	}
+
+	public void setHoldsubtypeold(String holdsubtypeold) {
+		this.holdsubtypeold = holdsubtypeold;
+	}
 
 	public String getTofCase() {
 		return tofCase;
@@ -914,6 +966,8 @@ public class SurrenderModel {
 		this.atandardRemark = atandardRemark;
 	}
 
+
+
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -952,7 +1006,9 @@ public class SurrenderModel {
 				+ ", tofprn=" + tofprn + ", onersstatus=" + onersstatus + ", repatstatus=" + repatstatus + ", mwpa="
 				+ mwpa + ", channel=" + channel + ", clientchanges=" + clientchanges + ", nameconfirmation="
 				+ nameconfirmation + ", reversalReason=" + reversalReason + ", mwpaName=" + mwpaName + ", mwpaclientID="
-				+ mwpaclientID + ", tofCase=" + tofCase + ", lpps_amount=" + lpps_amount + "]";
+				+ mwpaclientID + ", tofCase=" + tofCase + ", policyStatus=" + policyStatus + ", reason=" + reason
+				+ ", holdsubtypeold=" + holdsubtypeold + ", ldrDate=" + ldrDate + ", callClosedreason="
+				+ callClosedreason + ", holdTilldate=" + holdTilldate + ", lpps_amount=" + lpps_amount + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -1047,6 +1103,58 @@ public class SurrenderModel {
 		Vaccount = vaccount;
 	}
 
+	public SurrenderModel(String todaydate, String recvddatedateformat, String subtype, String callcategory,
+			String callid, String policyno, String policyStatus, String callsource, String location1, String state,
+			String applicationno, String days, String ageing, String prodcode, Double lpps_amount, String vendor,
+			String owner, String remark, String reason, String prn, String patmentDate, String paymentReason,
+			String reversalReason, String assignmentremark, String assignmentdate, String emailoutdate, String ldrDate,
+			String tofCase, String tofprn, String onersstatus, String repatstatus, String mwpa, String holdsubtype,
+			String holdTilldate, String holdcallid, String holdsubtypeold, String channel, String clientchanges,
+			String nameconfirmation, String callClosedreason) {
+
+		super();
+		this.callid = callid;
+		this.recvddatedateformat = recvddatedateformat;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.policyno = policyno;
+		this.policyStatus = policyStatus;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.applicationno = applicationno;
+		this.todaydate = todaydate;
+		this.days = days;
+		this.ageing = ageing;
+		this.prodcode = prodcode;
+		this.holdcallid = holdcallid;
+		this.holdsubtype = holdsubtype;
+		this.holdsubtypeold = holdsubtypeold;
+		this.remark = remark;
+		this.reason = reason;
+		this.lpps_amount = lpps_amount;
+		this.vendor = vendor;
+		this.owner = owner;
+		this.prn = prn;
+		this.patmentDate = patmentDate;
+		this.paymentReason = paymentReason;
+		this.reversalReason = reversalReason;
+		this.assignmentremark = assignmentremark;
+		this.assignmentdate = assignmentdate;
+		this.emailoutdate = emailoutdate;
+		this.tofCase = tofCase;
+		this.tofprn = tofprn;
+		this.onersstatus = onersstatus;
+		this.repatstatus = repatstatus;
+		this.mwpa = mwpa;
+		this.channel = channel;
+		this.clientchanges = clientchanges;
+		this.state = state;
+		this.ldrDate = ldrDate;
+		this.holdTilldate = holdTilldate;
+		this.callClosedreason = callClosedreason;
+
+	}
+
 	public SurrenderModel(String callid, String assigneeGroup, String subGroup, String assignee, String notesByAssignee,
 			String documentReceived) {
 		super();
@@ -1098,50 +1206,6 @@ public class SurrenderModel {
 
 	public SurrenderModel() {
 
-	}
-
-	public SurrenderModel(String todaydate, String recvddatedateformat, String subtype, String callcategory,
-			String callid, String policyno, String callsource, String location1, String applicationno, String days,
-			String ageing, String prodcode, Double lpps_amount, String vendor, String owner, String remark, String prn,
-			String patmentDate, String paymentReason, String reversalReason, String assignmentremark,
-			String assignmentdate, String emailoutdate, String tofCase, String tofprn, String onersstatus,
-			String repatstatus, String mwpa, String holdsubtype, String holdcallid, String channel,
-			String clientchanges, String nameconfirmation) {
-		super();
-		this.callid = callid;
-		this.recvddatedateformat = recvddatedateformat;
-		this.subtype = subtype;
-		this.callcategory = callcategory;
-		this.policyno = policyno;
-		this.callsource = callsource;
-		this.location1 = location1;
-		this.applicationno = applicationno;
-		this.todaydate = todaydate;
-		this.days = days;
-		this.ageing = ageing;
-		this.prodcode = prodcode;
-		this.holdcallid = holdcallid;
-		this.holdsubtype = holdsubtype;
-		this.remark = remark;
-		this.lpps_amount = lpps_amount;
-		this.vendor = vendor;
-		this.owner = owner;
-		this.prn = prn;
-		this.patmentDate = patmentDate;
-		this.paymentReason = paymentReason;
-
-		this.reversalReason = reversalReason;
-		this.assignmentremark = assignmentremark;
-		this.assignmentdate = assignmentdate;
-		this.emailoutdate = emailoutdate;
-		this.tofCase = tofCase;
-		this.tofprn = tofprn;
-		this.onersstatus = onersstatus;
-		this.repatstatus = repatstatus;
-		this.mwpa = mwpa;
-		this.channel = channel;
-		this.clientchanges = clientchanges;
-		this.nameconfirmation = nameconfirmation;
 	}
 
 	public SurrenderModel(String callid, String closeDesc, String closureType, String defectReason) {

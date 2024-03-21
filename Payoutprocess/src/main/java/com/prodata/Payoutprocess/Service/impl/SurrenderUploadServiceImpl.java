@@ -1292,9 +1292,6 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update("update tbl_surrender set lpps_amount =null");
 
-//		jdbctemplate.update(
-//				"update tbl_surrender set Current_Status=null, Mapp_Flag=null, Remark=null where Current_Status='Transaction not triggered'");
-
 		jdbctemplate.update(
 				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU b where a.policyno = b.rldgacct");
 
@@ -1607,6 +1604,90 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.Current_Status=b.Current_status, a.Mapp_Flag='DiscrepancyY' from tbl_surrender a, AssignmentDoneByTeamSU b where a.callid=b.CallID");
+
+		return rowAff.toString();
+	}
+
+	@Override
+	public void SuReistMIS(Date RecvdDate, String Subtype, String Callid, String Policyno, String Remark,
+			String SubRemark, String Owner, String callsource, String location1, String calldesc,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("RecvdDate", RecvdDate);
+		param.addValue("Subtype", Subtype);
+		param.addValue("Callid", Callid);
+		param.addValue("Policyno", Policyno);
+		param.addValue("Remark", Remark);
+		param.addValue("SubRemark", SubRemark);
+		param.addValue("Owner", Owner);
+		param.addValue("callsource", callsource);
+		param.addValue("location1", callsource);
+		param.addValue("calldesc", calldesc);
+		paramList.add(param);
+	}
+
+	@Override
+	public String SuReistMIS(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].SurrenderReinstatementMIS_SU");
+
+		String sql = "insert into [payout].[dbo].SurrenderReinstatementMIS_SU (RecvdDate,Subtype,Callid,Policyno,Remark,SubRemark,Owner,Callsource,Location1,Calldesc,upl_date, upl_user) "
+				+ "values (:RecvdDate,:Subtype,:Callid,:Policyno,:Remark,:SubRemark,:Owner ,:callsource ,:callsource, :calldesc ,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='Surrender Reinstatement Triggered', a.Remark='Surrender Reinstatement Triggered',a.Mapp_Flag='Call Closed',  Call_closed_reason='Surrender Reinstatement Triggered'  from [dbo].[SurrenderReinstatementMIS_SU] b, [dbo].[tbl_surrender] a where a.policyno=b.Policyno and b.Remark='Call Closed' and b.SubRemark='Surrender Reinstatement Triggered'");
+//		jdbctemplate.update("");
+//		jdbctemplate.update("");
+//		jdbctemplate.update("");
+
+		return rowAff.toString();
+	}
+
+	@Override
+	public void SuReistApproval(String recvdDate, String srCallID, String callid, String policyno, String callSource,
+			String remark, String subRemark, int days, Date assignedtoCSUdATE, String emailOutDone,
+			Date sentforReinstate, String requirementReasons, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("recvdDate", recvdDate);
+		param.addValue("srCallID", srCallID);
+		param.addValue("callid", callid);
+		param.addValue("policyno", policyno);
+		param.addValue("callSource", callSource);
+		param.addValue("remark", remark);
+		param.addValue("subRemark", subRemark);
+		param.addValue("days", days);
+		param.addValue("assignedtoCSUdATE", assignedtoCSUdATE);
+		param.addValue("emailOutDone", emailOutDone);
+		param.addValue("sentforReinstate", sentforReinstate);
+		param.addValue("requirementReasons", requirementReasons);
+		paramList.add(param);
+	}
+
+	@Override
+	public String SuReistApproval(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].SurrenderReinstaApproval_SU");
+
+		String sql = "insert into [payout].[dbo].SurrenderReinstaApproval_SU (RecvdDate,srCallID,Callid,Policyno,callSource,Remark, SubRemark,days,assignedtoCSUdATE,emailOutDone,SentforReinstate,requirementReasons,upl_date, upl_user) "
+				+ "values (:recvdDate,:srCallID,:callid,:policyno,:callSource,:remark,:subRemark ,:days ,:assignedtoCSUdATE, :emailOutDone, :sentforReinstate, :requirementReasons ,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='Call Closed', a.Remark='Call Closed', a.Mapp_Flag='Call Closed', Call_closed_reason='Surrender Reinstatement Triggered' from [dbo].[tbl_surrender] a, [dbo].[SurrenderReinstaApproval_SU] b where a.policyno=b.Policyno and b.Remark='Call Closed' and b.SubRemark='Surrender Reinstatement Triggered'");
+//		jdbctemplate.update("");
+//		jdbctemplate.update("");
+//		jdbctemplate.update("");
 
 		return rowAff.toString();
 	}

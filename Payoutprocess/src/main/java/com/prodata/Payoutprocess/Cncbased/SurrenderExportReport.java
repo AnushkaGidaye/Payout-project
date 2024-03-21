@@ -12,6 +12,7 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.poi.hssf.util.CellRangeAddress;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
@@ -43,8 +44,180 @@ public class SurrenderExportReport implements ExportProcessor {
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException {
 
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
 		XSSFWorkbook workbook = new XSSFWorkbook();
-		XSSFSheet sheet = workbook.createSheet("Sheet1");
+		XSSFSheet sheet4 = workbook.createSheet("Summary");
+		XSSFRow rowHeader01 = sheet4.createRow(1);
+		XSSFCell headerCell01 = rowHeader01.createCell(1);
+
+		XSSFRow rowHeader02 = sheet4.createRow(2);
+		XSSFCell headerCell93 = rowHeader02.createCell(1);
+		XSSFCell headerCell94 = rowHeader02.createCell(2);
+
+		XSSFRow rowHeader03 = sheet4.createRow(3);
+		XSSFCell headerCell104 = rowHeader03.createCell(1);
+		XSSFCell headerCell105 = rowHeader03.createCell(2);
+		XSSFCell headerCell106 = rowHeader03.createCell(3);
+		XSSFCell headerCell95 = rowHeader03.createCell(4);
+		XSSFCell headerCell96 = rowHeader03.createCell(5);
+		XSSFCell headerCell97 = rowHeader03.createCell(6);
+		XSSFCell headerCell98 = rowHeader03.createCell(7);
+		XSSFCell headerCell99 = rowHeader03.createCell(8);
+		XSSFCell headerCell100 = rowHeader03.createCell(9);
+		XSSFCell headerCell101 = rowHeader03.createCell(10);
+
+		XSSFRow rowHeader04 = sheet4.createRow(4);
+		XSSFCell headerCell107 = rowHeader04.createCell(1);
+
+		XSSFRow rowHeader05 = sheet4.createRow(5);
+		XSSFCell headerCell108 = rowHeader05.createCell(1);
+
+		///////////////////////////
+
+		XSSFRow rowHeader06 = sheet4.createRow(6);
+		XSSFCell headerCell201 = rowHeader06.createCell(1);
+
+		XSSFRow rowHeader07 = sheet4.createRow(7);
+		XSSFCell headerCell110 = rowHeader07.createCell(1);
+
+		XSSFRow rowHeader08 = sheet4.createRow(8);
+		XSSFCell headerCell113 = rowHeader08.createCell(1);
+
+		XSSFRow rowHeader09 = sheet4.createRow(9);
+		XSSFCell headerCell114 = rowHeader09.createCell(1);
+
+		XSSFRow rowHeader10 = sheet4.createRow(10);
+		XSSFCell headerCell115 = rowHeader10.createCell(1);
+
+		XSSFFont font30 = workbook.createFont();
+		font30.setFontName("Calibri");
+		font30.setFontHeightInPoints((short) 10);
+		font30.setBold(true);
+
+		XSSFFont font31 = workbook.createFont();
+		font31.setFontName("Calibri");
+		font31.setColor(IndexedColors.WHITE.getIndex());
+		font31.setBold(true);
+		font31.setFontHeightInPoints((short) 10);
+
+		DataFormat fmt6 = workbook.createDataFormat();
+		CellStyle cellStyle31 = workbook.createCellStyle();
+		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+		XSSFCellStyle style30 = workbook.createCellStyle();
+		style30.setFont(font31);
+		font31.setFontHeightInPoints((short) 10);
+
+		style30.setDataFormat(fmt6.getFormat("@"));
+		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style30.setBorderTop(BorderStyle.THIN);
+		style30.setBorderBottom(BorderStyle.THIN);
+		style30.setBorderRight(BorderStyle.THIN);
+		style30.setBorderLeft(BorderStyle.THIN);
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B22:K22"));
+
+		XSSFCellStyle style31 = workbook.createCellStyle();
+		style31.setFont(font30);
+		font30.setFontHeightInPoints((short) 10);
+
+		style31.setDataFormat(fmt6.getFormat("@"));
+		style31.setFillForegroundColor(IndexedColors.LIGHT_TURQUOISE.getIndex());
+		style31.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style31.setBorderTop(BorderStyle.THIN);
+		style31.setBorderBottom(BorderStyle.THIN);
+		style31.setBorderRight(BorderStyle.THIN);
+		style31.setBorderLeft(BorderStyle.THIN);
+
+		XSSFCellStyle style33 = workbook.createCellStyle();
+		style33.setFont(font30);
+		style33.setDataFormat(fmt6.getFormat("@"));
+		style33.setBorderTop(BorderStyle.THIN);
+		style33.setBorderBottom(BorderStyle.THIN);
+		style33.setBorderRight(BorderStyle.THIN);
+		style33.setBorderLeft(BorderStyle.THIN);
+		style33.setFillForegroundColor(IndexedColors.GREY_50_PERCENT.getIndex());
+		style33.setFillPattern(CellStyle.SOLID_FOREGROUND);
+
+//
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B2:L2"));
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B4:B6"));
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C4:C6"));
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B8:B15"));
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C8:C11"));
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C12:C15"));
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C23:L23"));
+
+//
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("A3:A5"));
+//
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("A7:A14"));
+//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B11:B14"));
+
+		///////////////////////////////////////////////// Pivote table
+		///////////////////////////////////////////////// sheet/////////////////////////
+
+		headerCell01.setCellValue("Surrender MIS as on " + today);
+		headerCell01.setCellStyle(style30);
+
+		headerCell93.setCellValue("Summary");
+		headerCell93.setCellStyle(style30);
+
+		headerCell94.setCellValue("Column Labels");
+		headerCell94.setCellStyle(style30);
+
+		headerCell104.setCellValue("Ownership/Status");
+		headerCell104.setCellStyle(style30);
+
+		headerCell105.setCellValue(">15 Days");
+		headerCell105.setCellStyle(style30);
+
+		headerCell106.setCellValue("15 Days");
+		headerCell106.setCellStyle(style30);
+
+		headerCell95.setCellValue("14 Days");
+		headerCell95.setCellStyle(style30);
+
+		headerCell96.setCellValue("11-13 Days");
+		headerCell96.setCellStyle(style30);
+
+		headerCell97.setCellValue("8-10 Days");
+		headerCell97.setCellStyle(style30);
+
+		headerCell98.setCellValue("5-7 Days");
+		headerCell98.setCellStyle(style30);
+
+		headerCell99.setCellValue("3-4 Days");
+		headerCell99.setCellStyle(style30);
+
+		headerCell100.setCellValue("0-2 Days");
+		headerCell100.setCellStyle(style30);
+
+		headerCell101.setCellValue("Grand Total");
+		headerCell101.setCellStyle(style30);
+
+		headerCell107.setCellValue("CAMS");
+		headerCell107.setCellStyle(style31);
+
+		headerCell108.setCellValue("IPRU");
+		headerCell108.setCellStyle(style31);
+
+		headerCell110.setCellValue("PRODATA");
+		headerCell110.setCellStyle(style31);
+
+		headerCell113.setCellValue("Closed");
+		headerCell113.setCellStyle(style31);
+
+		headerCell114.setCellValue("Grand Total");
+		headerCell114.setCellStyle(style30);
+
+		////////////////////////////////////////////////////////////////////// Main
+
+//		XSSFWorkbook workbook = new XSSFWorkbook();
+		XSSFSheet sheet = workbook.createSheet("Data");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
 		XSSFCell headerCell2 = rowHeader.createCell(1);
@@ -79,17 +252,13 @@ public class SurrenderExportReport implements ExportProcessor {
 		XSSFCell headerCell31 = rowHeader.createCell(30);
 		XSSFCell headerCell32 = rowHeader.createCell(31);
 		XSSFCell headerCell33 = rowHeader.createCell(32);
-//		XSSFCell headerCell34 = rowHeader.createCell(5);
-//		XSSFCell headerCell35 = rowHeader.createCell(5);
-//		XSSFCell headerCell36 = rowHeader.createCell(5);
-//		XSSFCell headerCell = rowHeader.createCell(5);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
-//		XSSFCell headerCell6 = rowHeader.createCell(5);
+		XSSFCell headerCell34 = rowHeader.createCell(33);
+		XSSFCell headerCell35 = rowHeader.createCell(34);
+		XSSFCell headerCell36 = rowHeader.createCell(35);
+		XSSFCell headerCell37 = rowHeader.createCell(36);
+		XSSFCell headerCell38 = rowHeader.createCell(37);
+		XSSFCell headerCell39 = rowHeader.createCell(38);
+		XSSFCell headerCell40 = rowHeader.createCell(39);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -140,86 +309,107 @@ public class SurrenderExportReport implements ExportProcessor {
 		headerCell6.setCellValue("Policy No.");
 		headerCell6.setCellStyle(style);
 
-		headerCell7.setCellValue("Call Source");
+		headerCell7.setCellValue("Policy Status.");
 		headerCell7.setCellStyle(style);
 
-		headerCell8.setCellValue("Location");
+		headerCell8.setCellValue("Call Source");
 		headerCell8.setCellStyle(style);
 
-		headerCell9.setCellValue("Applicationno");
+		headerCell9.setCellValue("Location");
 		headerCell9.setCellStyle(style);
 
-		headerCell10.setCellValue("Days");
+		headerCell10.setCellValue("State");
 		headerCell10.setCellStyle(style);
 
-		headerCell11.setCellValue("Ageing");
+		headerCell11.setCellValue("Applicationno");
 		headerCell11.setCellStyle(style);
 
-		headerCell12.setCellValue("Prodcode");
+		headerCell12.setCellValue("Days");
 		headerCell12.setCellStyle(style);
 
-		headerCell13.setCellValue("Lpps");
+		headerCell13.setCellValue("Ageing");
 		headerCell13.setCellStyle(style);
 
-		headerCell14.setCellValue("Vendor");
+		headerCell14.setCellValue("Prodcode");
 		headerCell14.setCellStyle(style);
 
-		headerCell15.setCellValue("Ownership");
+		headerCell15.setCellValue("Lpps");
 		headerCell15.setCellStyle(style);
 
-		headerCell16.setCellValue("Remark");
+		headerCell16.setCellValue("Vendor");
 		headerCell16.setCellStyle(style);
 
-		headerCell17.setCellValue("PRN");
+		headerCell17.setCellValue("Ownership");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("Payment Date");
+		headerCell18.setCellValue("Remark");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("Payment Reason");
+		headerCell19.setCellValue("Reason");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("Reversal Reason");
+		headerCell20.setCellValue("PRN");
 		headerCell20.setCellStyle(style);
 
-		headerCell21.setCellValue("Assignment Remark");
+		headerCell21.setCellValue("Payment Date");
 		headerCell21.setCellStyle(style);
 
-		headerCell22.setCellValue("Assignment Date");
+		headerCell22.setCellValue("Payment Reason");
 		headerCell22.setCellStyle(style);
 
-		headerCell23.setCellValue("Email Out Date");
+		headerCell23.setCellValue("Reversal Reason");
 		headerCell23.setCellStyle(style);
 
-		headerCell24.setCellValue("TOF Cases");
+		headerCell24.setCellValue("Assignment Remark");
 		headerCell24.setCellStyle(style);
 
-		headerCell25.setCellValue("TOF PRN");
+		headerCell25.setCellValue("Assignment Date");
 		headerCell25.setCellStyle(style);
 
-		headerCell26.setCellValue("1 Rs Status");
+		headerCell26.setCellValue("Email Out Date");
 		headerCell26.setCellStyle(style);
 
-		headerCell27.setCellValue("Repat Status");
+		headerCell27.setCellValue("LDR Date");
 		headerCell27.setCellStyle(style);
 
-		headerCell28.setCellValue("MWPA");
+		headerCell28.setCellValue("TOF Cases");
 		headerCell28.setCellStyle(style);
 
-		headerCell29.setCellValue("Hold Remark");
+		headerCell29.setCellValue("TOF PRN");
 		headerCell29.setCellStyle(style);
 
-		headerCell30.setCellValue("Hold Call");
+		headerCell30.setCellValue("1 Rs Status");
 		headerCell30.setCellStyle(style);
 
-		headerCell31.setCellValue("Channel");
+		headerCell31.setCellValue("Repat Status");
 		headerCell31.setCellStyle(style);
 
-		headerCell32.setCellValue("Client Changes");
+		headerCell32.setCellValue("MWPA");
 		headerCell32.setCellStyle(style);
 
-		headerCell33.setCellValue("Name Confirmation");
+		headerCell33.setCellValue("Hold Remark");
 		headerCell33.setCellStyle(style);
+
+		headerCell34.setCellValue("Hold Till Date");
+		headerCell34.setCellStyle(style);
+
+		headerCell35.setCellValue("Hold Call");
+		headerCell35.setCellStyle(style);
+
+		headerCell36.setCellValue("Hold Remark Old");
+		headerCell36.setCellStyle(style);
+
+		headerCell37.setCellValue("Channel");
+		headerCell37.setCellStyle(style);
+
+		headerCell38.setCellValue("Client Changes");
+		headerCell38.setCellStyle(style);
+
+		headerCell39.setCellValue("Name Confirmation");
+		headerCell39.setCellStyle(style);
+
+		headerCell40.setCellValue("Call Closed Reason");
+		headerCell40.setCellStyle(style);
 
 		List<SurrenderModel> transactionList = surrenderRepo.SurrenderExport();
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -231,34 +421,40 @@ public class SurrenderExportReport implements ExportProcessor {
 			XSSFCell callcategory = empDataRow.createCell(3);
 			XSSFCell callid = empDataRow.createCell(4);
 			XSSFCell policyno = empDataRow.createCell(5);
-			XSSFCell callsource = empDataRow.createCell(6);
-			XSSFCell location = empDataRow.createCell(7);
-			XSSFCell applicationno = empDataRow.createCell(8);
-			XSSFCell days = empDataRow.createCell(9);
-			XSSFCell ageing = empDataRow.createCell(10);
-			XSSFCell prodcode = empDataRow.createCell(11);
-			XSSFCell lpps = empDataRow.createCell(12);
-			XSSFCell vendor = empDataRow.createCell(13);
-			XSSFCell ownership = empDataRow.createCell(14);
-			XSSFCell remark = empDataRow.createCell(15);
-			XSSFCell prn = empDataRow.createCell(16);
-			XSSFCell paymentdate = empDataRow.createCell(17);
-			XSSFCell paymentreason = empDataRow.createCell(18);
-			XSSFCell reversalreason = empDataRow.createCell(19);
-
-			XSSFCell assignmentremark = empDataRow.createCell(20);
-			XSSFCell assignmentdate = empDataRow.createCell(21);
-			XSSFCell emailoutdate = empDataRow.createCell(22);
-			XSSFCell tofcase = empDataRow.createCell(23);
-			XSSFCell tofprn = empDataRow.createCell(24);
-			XSSFCell onersstatus = empDataRow.createCell(25);
-			XSSFCell repatstatus = empDataRow.createCell(26);
-			XSSFCell mwpa = empDataRow.createCell(27);
-			XSSFCell holdremark = empDataRow.createCell(28);
-			XSSFCell holdcall = empDataRow.createCell(29);
-			XSSFCell channel = empDataRow.createCell(30);
-			XSSFCell clientchanges = empDataRow.createCell(31);
-			XSSFCell nameconfirmation = empDataRow.createCell(32);
+			XSSFCell policystatus = empDataRow.createCell(6);
+			XSSFCell callsource = empDataRow.createCell(7);
+			XSSFCell location = empDataRow.createCell(8);
+			XSSFCell state = empDataRow.createCell(9);
+			XSSFCell applicationno = empDataRow.createCell(10);
+			XSSFCell days = empDataRow.createCell(11);
+			XSSFCell ageing = empDataRow.createCell(12);
+			XSSFCell prodcode = empDataRow.createCell(13);
+			XSSFCell lpps = empDataRow.createCell(14);
+			XSSFCell vendor = empDataRow.createCell(15);
+			XSSFCell ownership = empDataRow.createCell(16);
+			XSSFCell remark = empDataRow.createCell(17);
+			XSSFCell reason = empDataRow.createCell(18);
+			XSSFCell prn = empDataRow.createCell(19);
+			XSSFCell paymentdate = empDataRow.createCell(20);
+			XSSFCell paymentreason = empDataRow.createCell(21);
+			XSSFCell reversalreason = empDataRow.createCell(22);
+			XSSFCell assignmentremark = empDataRow.createCell(23);
+			XSSFCell assignmentdate = empDataRow.createCell(24);
+			XSSFCell emailoutdate = empDataRow.createCell(25);
+			XSSFCell ldrdate = empDataRow.createCell(26);
+			XSSFCell tofcase = empDataRow.createCell(27);
+			XSSFCell tofprn = empDataRow.createCell(28);
+			XSSFCell onersstatus = empDataRow.createCell(29);
+			XSSFCell repatstatus = empDataRow.createCell(30);
+			XSSFCell mwpa = empDataRow.createCell(31);
+			XSSFCell holdremark = empDataRow.createCell(32);
+			XSSFCell holdtilldate = empDataRow.createCell(33);
+			XSSFCell holdcall = empDataRow.createCell(34);
+			XSSFCell holdremarkOld = empDataRow.createCell(35);
+			XSSFCell channel = empDataRow.createCell(36);
+			XSSFCell clientchanges = empDataRow.createCell(37);
+			XSSFCell nameconfirmation = empDataRow.createCell(38);
+			XSSFCell callclosedreason = empDataRow.createCell(39);
 
 			inwarddate.setCellValue(transactionList.get(row - 1).getTodaydate());
 			recvddate.setCellValue(transactionList.get(row - 1).getRecvddatedateformat());
@@ -266,8 +462,10 @@ public class SurrenderExportReport implements ExportProcessor {
 			callcategory.setCellValue(transactionList.get(row - 1).getCallcategory());
 			callid.setCellValue(transactionList.get(row - 1).getCallid());
 			policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
+			policystatus.setCellValue(transactionList.get(row - 1).getPolicyStatus());
 			callsource.setCellValue(transactionList.get(row - 1).getCallsource());
 			location.setCellValue(transactionList.get(row - 1).getLocation1());
+			state.setCellValue(transactionList.get(row - 1).getState());
 			applicationno.setCellValue(transactionList.get(row - 1).getApplicationno());
 			days.setCellValue(transactionList.get(row - 1).getDays());
 			ageing.setCellValue(transactionList.get(row - 1).getAgeing());
@@ -287,24 +485,28 @@ public class SurrenderExportReport implements ExportProcessor {
 			vendor.setCellValue(transactionList.get(row - 1).getVendor());
 			ownership.setCellValue(transactionList.get(row - 1).getOwner());
 			remark.setCellValue(transactionList.get(row - 1).getRemark());
+			reason.setCellValue(transactionList.get(row - 1).getReason());
 			prn.setCellValue(transactionList.get(row - 1).getPrn());
 			paymentdate.setCellValue(transactionList.get(row - 1).getPatmentDate());
 			paymentreason.setCellValue(transactionList.get(row - 1).getPaymentReason());
 			reversalreason.setCellValue(transactionList.get(row - 1).getReversalReason());
-
 			assignmentremark.setCellValue(transactionList.get(row - 1).getAssignmentremark());
 			assignmentdate.setCellValue(transactionList.get(row - 1).getAssignmentdate());
 			emailoutdate.setCellValue(transactionList.get(row - 1).getEmailoutdate());
+			ldrdate.setCellValue(transactionList.get(row - 1).getLdrDate());
 			tofcase.setCellValue(transactionList.get(row - 1).getTofCase());
 			tofprn.setCellValue(transactionList.get(row - 1).getTofprn());
 			onersstatus.setCellValue(transactionList.get(row - 1).getOnersstatus());
 			repatstatus.setCellValue(transactionList.get(row - 1).getRepatstatus());
 			mwpa.setCellValue(transactionList.get(row - 1).getMwpa());
 			holdremark.setCellValue(transactionList.get(row - 1).getHoldsubtype());
+			holdtilldate.setCellValue(transactionList.get(row - 1).getHoldTilldate());
 			holdcall.setCellValue(transactionList.get(row - 1).getHoldcallid());
+			holdremarkOld.setCellValue(transactionList.get(row - 1).getHoldsubtypeold());
 			channel.setCellValue(transactionList.get(row - 1).getChannel());
 			clientchanges.setCellValue(transactionList.get(row - 1).getClientchanges());
 			nameconfirmation.setCellValue(transactionList.get(row - 1).getNameconfirmation());
+			callclosedreason.setCellValue(transactionList.get(row - 1).getCallClosedreason());
 
 			inwarddate.setCellStyle(style1);
 			recvddate.setCellStyle(style1);
@@ -339,12 +541,15 @@ public class SurrenderExportReport implements ExportProcessor {
 			channel.setCellStyle(style1);
 			clientchanges.setCellStyle(style1);
 			nameconfirmation.setCellStyle(style1);
+			policystatus.setCellStyle(style1);
+			reason.setCellStyle(style1);
+			holdremarkOld.setCellStyle(style1);
+			state.setCellStyle(style1);
+			ldrdate.setCellStyle(style1);
+			callclosedreason.setCellStyle(style1);
+			holdtilldate.setCellStyle(style1);
 
 		}
-
-		Date date = Calendar.getInstance().getTime();
-		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
-		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 				"\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\SurrenderExport_" + today + ".xlsx")) {
