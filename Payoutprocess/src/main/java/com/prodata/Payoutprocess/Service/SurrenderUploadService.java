@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Service;
 
 import java.math.BigInteger;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -208,5 +209,17 @@ public interface SurrenderUploadService {
 			String notesByAssignor, String decision, List<MapSqlParameterSource> paramList);
 
 	public String insertAssignmentbyTeam(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void SuReistMIS(Date recvdDate, String Subtype, String Callid, String Policyno, String Remark,
+			String SubRemark, String Owner, String callsource, String location1, String calldesc,
+			List<MapSqlParameterSource> paramList);
+
+	public String SuReistMIS(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void SuReistApproval(String recvdDate, String srCallID, String callid, String policyno, String callSource,
+			String remark, String subRemark, int days, Date assignedtoCSUdATE, String emailOutDone,
+			Date sentforReinstate, String requirementReasons, List<MapSqlParameterSource> paramList);
+
+	public String SuReistApproval(List<MapSqlParameterSource> paramList, HttpSession s);
 
 }
