@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 
+import com.prodata.Payoutprocess.model.GroupAsiaModel;
+
 public interface GroupAsiaRepo {
 	
 	List<String> fetchFileName();
@@ -34,5 +36,12 @@ public interface GroupAsiaRepo {
 	boolean executequery();
 	
 	//======================================================================================================================
+	
+	List<GroupAsiaModel> needToCheckmasterCodefile(String startdate, String enddate);
+
+	List<GroupAsiaModel> tOTGroupAsiaMonthFile(String startdate, String enddate);
+
+	List<GroupAsiaModel> groupAsiaMasterfileConso(String startdate, String enddate);
+
 
 }

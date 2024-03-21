@@ -19,7 +19,9 @@ import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.BaseFileT_01Service;
 import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
 import com.prodata.Payoutprocess.model.BaseFile;
+import com.prodata.Payoutprocess.model.BaseFileStatus;
 import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 
 @Controller
 @RequestMapping("/baseFileT_01")
@@ -29,10 +31,41 @@ public class BaseFile_T01Controller {
 	JdbcTemplate jdbctemplate;
 
 	@Autowired
+	BaseFileUploadRepo baseFileUploadRepo;
+	
+	@Autowired
 	BaseFileT_01Service basefileservices;
 
 	@Autowired
 	BaseFileT_180Service baseFileServices;
+	
+	
+	
+	@GetMapping("/baseFileStatus")
+	public String baseFileStatus(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
+			m.addAttribute("empIdList", empIdList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount01();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "SamplingStatust04";
+
+	}
+	
 
 	@GetMapping("/partialOk")
 	public String partialOk(Model m, HttpSession s, @RequestParam("status") String status) {
@@ -95,6 +128,46 @@ public class BaseFile_T01Controller {
 
 			basefileservices.updateUserNtbc(empId);
 			getData = basefileservices.getappDetailsNtbc(u.getEmpid());
+			List<String> displaydata = baseFileServices.discripancytag();
+
+			m.addAttribute("getData", getData);
+			m.addAttribute("countOfUser", countOfuser);
+			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("currentdate", currentdate);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "CompanyInitiatedT_01";
+	}
+	
+	
+	@GetMapping("/Discrepancy")
+	public String Discrepancy(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
+
+			BaseFile getData = null;
+			UserModel u = (UserModel) s.getAttribute("user");
+			String empId = u.getEmpid();
+
+			int countOfuser = basefileservices.getLatestCountNtbc(empId, currentdate);
+
+			basefileservices.updateUserdiscrepany(empId);
+			getData = basefileservices.getappDetailsDiscrepancy(u.getEmpid());
 			List<String> displaydata = baseFileServices.discripancytag();
 
 			m.addAttribute("getData", getData);

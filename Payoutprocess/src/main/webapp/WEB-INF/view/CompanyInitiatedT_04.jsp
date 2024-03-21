@@ -95,7 +95,7 @@
 										<td><b>Payment mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											value="${getData.getMainPaymentMode() }" id="mainPaymentMode"
-											name="mainPaymentMode" readonly class="readonly"></td>
+											name="reqnType" readonly class="readonly"></td>
 									</tr>
 
 									<tr>
@@ -192,7 +192,7 @@
 									<tr>
 										<td><b>Payment mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											value="${getData.getMainPaymentMode() }" id="mainPaymentMode"
+											value="${getData.getMainPaymentMode() }" id="mainPaymentMode2"
 											name="mainPaymentMode" readonly class="readonly"></td>
 									</tr>
 
@@ -484,6 +484,15 @@
 						<div class="panel-heading" align="center">
 							<b>Discrepancy Details</b>
 						</div>
+						
+						<tr id="disreason">
+										<td><b>Discrepancy Reason</b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="disreasont4" id="disreasont4" onDrag="return false"
+											onDrop="return false" value="${getData.getDiscripancyreason() }"
+											 autocomplete="off"></td>
+									</tr>
+						
 						<div class="row scriteria" id="content">
 							<div class="col-sm-8 col-md-8">
 								<br> <label id="discrepancyraised"><b>Discrepancy

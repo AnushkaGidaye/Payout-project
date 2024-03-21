@@ -32,6 +32,7 @@ import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.ExportReferToIpru;
+import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 
 @Service
@@ -251,7 +252,7 @@ public class Co_Initiated_Export implements ExportProcessor {
 		headerCell41.setCellValue("Due Date");
 		headerCell41.setCellStyle(style11);
 
-		List<Export_SamplingFile> transactionList1 = companyinitiateexportservice.co_InitiatedExportDiscrepancyCase(startdate, enddate);
+		List<Export_DiscrepancyFile> transactionList1 = companyinitiateexportservice.co_InitiatedExportDiscrepancyCase(startdate, enddate);
 		for (int row = 1; row <= transactionList1.size(); row++) {
 			XSSFRow empDataRow = sheet1.createRow(row);
 
@@ -283,7 +284,7 @@ public class Co_Initiated_Export implements ExportProcessor {
 			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());
 			clientNumber.setCellValue(transactionList1.get(row - 1).getClientNumber());
 			discrepancyReason.setCellValue(transactionList1.get(row - 1).getDiscrepancyReason());
-			finalRemarks.setCellValue(transactionList1.get(row - 1).getRemarks());
+			finalRemarks.setCellValue(transactionList1.get(row - 1).getFinalRemarks());
 		 	processByName.setCellValue(transactionList1.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList1.get(row - 1).getProcessByDate());
 			deuDate.setCellValue(transactionList1.get(row - 1).getDeuDate());

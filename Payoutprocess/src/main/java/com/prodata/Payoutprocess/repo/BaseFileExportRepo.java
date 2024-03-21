@@ -5,6 +5,7 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
 import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
@@ -16,6 +17,7 @@ import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
+import com.prodata.Payoutprocess.model.ExportcallClosure;
 
 public interface BaseFileExportRepo {
 
@@ -73,7 +75,7 @@ public interface BaseFileExportRepo {
 
 	List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate);
 
-	List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate);
+	List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate);
 
 	List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate);
 	
@@ -116,4 +118,6 @@ public interface BaseFileExportRepo {
 	List<Export_SamplingFile> referToIpruT04();
 
 	List<ExportReferToIpru> refertoIpru(String startdate, String enddate);
+
+	List<ExportcallClosure> BulkCallCreationReport(String startdate, String enddate);
 }

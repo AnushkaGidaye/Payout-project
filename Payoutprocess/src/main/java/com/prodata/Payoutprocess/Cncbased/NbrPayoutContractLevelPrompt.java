@@ -52,11 +52,15 @@ public class NbrPayoutContractLevelPrompt implements UploadProcessor {
 				String assigneeName = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String clientNumber = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
 				String policyStatus = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String suspenseAmount = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
-				String custFullName = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
+
+				Double suspenseAmount = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
+ 				String custFullName = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String custIndicator = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-				String dateOfDeath = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
-				String productCode = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+    			
+				String dod = row.getCell(8) == null ? "" : row.getCell(8).getRawValue();
+ 				String dateOfDeath = "".equals(dod) || dod==null? null :  new String(dod);
+ 
+ 				String productCode = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
 				String statCode = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 
 				nbrUploadService.insertpayoutcontract(contractNo, assigneeId, assigneeName, clientNumber, policyStatus,
@@ -67,7 +71,7 @@ public class NbrPayoutContractLevelPrompt implements UploadProcessor {
 			nbrUploadService.insertpayoutcontract(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Payout_Contract_Level_Prompt'");
+					"update [payout].[dbo].[Nbr_FileName] set flag='N' where [FileName]='Payout_Contract_Level_Prompt'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

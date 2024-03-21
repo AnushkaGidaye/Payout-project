@@ -514,6 +514,46 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 		return getData;
 	}
 
+	@Override
+	public BaseFile getappDetailsDiscrepancy(String empId) {
+
+		BaseFile getData = null;
+
+		try {
+			//int count = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[payoutfile] where T01_flag='Y' and ([T01_Remarks] not in ('Ok To Process','Need To Be Check','Partial Ok') or T01_Remarks is null)",Integer.class);
+			int count = jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[payoutfile] where T01_flag='Y' and  T01_Remarks is null",Integer.class);
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set appLockedDate=null,[T01_assignto]=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T01_flag='Y'select count(*) from [payout].[dbo].[payoutfile] where T01_flag='Y' and  T01_Remarks is null");
+
+			if (count > 0) {
+				//getData = jdbctemplate.queryForObject("select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (T01_assignto is null or T01_assignto = '') and T01_flag = 'Y' and [T01_Remarks] = 'Data Entry' order by maturitydate asc",new BaseFileRowMapper());
+				getData = jdbctemplate.queryForObject("select top(1) reqntype,remark,contractno,clientnumber,custname,appno,epmac,ifsccode,bankacc,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,onersaccno from [payout].[dbo].[payoutfile] where (T01_assignto is null or T01_assignto = '') and T01_flag = 'Y' and T01_Remarks is null order by maturitydate asc",new BaseFileRowMapperT1());
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where ([T01_assignto] is null or [T01_assignto] = '') and T01_flag='Y' and  T01_Remarks is null)",
+						empId);
+
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set appLockedDate=null,[T01_assignto]=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T01_flag='Y' and  T01_Remarks is null");
+			}
+
+		} catch (Exception e) {
+			getData = null;
+			e.printStackTrace();
+		}
+
+		return getData;
+	}
+
+	@Override
+	public int updateUserdiscrepany(String empId) {
+
+		int i = 0;
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set [T01_assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where  [T01_assignto] = ? and [T01_flag] = 'Y' and ([T01_Remarks] != 'Ok To Process' or T01_Remarks is null))",empId);
+
+		return i;
+	}
+
 	
 
 }

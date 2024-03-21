@@ -114,7 +114,7 @@
 							<div class="col-md-6 col-lg-6 d-flex align-items-center">
 								<div class="card-body p-4 p-lg-5 text-black">
 
-									<form action="../exportloan/exportfile" name="excel"
+									<form action="../exportGrpAsia/exportfile" name="excel"
 										enctype="multipart/form-data" method="get">
 
 										<div class="d-flex align-items-center mb-3 pb-1">
@@ -127,7 +127,7 @@
 
 										<div class="form-outline" style="margin-bottom: 20px;">
 
-											<select name="chequeddropdown" id="dropdownfiles"
+											<select name="groupAsiadropdown" id="dropdownfiles"
 												class="selectpicker show-menu-arrow form-control form-control-md ">
 
 												<option>--------select--------</option>
@@ -167,7 +167,7 @@
 												<div class="form-outline">
 													<input type="submit" class="mybutton2"
 														style="background-color: dodgerblue; margin-left: 20px;"
-														formaction="../LoanDE/excuteQuery" formmethod="get"
+														formaction="../GroupAsia/excuteQuery" formmethod="get"
 														value="Execute Report">
 												</div>
 											</div>

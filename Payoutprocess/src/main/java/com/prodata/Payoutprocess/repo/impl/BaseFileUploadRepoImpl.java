@@ -251,6 +251,32 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return li;
 	}
 
+	@Override
+	public List<BaseFileStatus> marqueCount01() {
+
+		List<BaseFileStatus> li = jdbctemplate.query("select  \r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Remarks='Ok To Process') as okToProcessOneRs,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Flag='Y' and T01_Remarks in ('Need To Be Check','Partial OK') and T01_Remarks != 'No Mandate Found') as checkingDone,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]  \r\n"
+				+ "  where T01_Remarks='Partial OK' and T01_Remarks != 'No Mandate Found' and T01_Flag='N') as partialOkPending,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Remarks='Partial OK' and status != 'Discrepancy' and T01_Flag = 'Y') as partialOkDone,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Remarks='Need To Be Check' and T01_Remarks != 'No Mandate Found' and T01_Flag='N') as needToBeCheckPending,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks='Need To Be Check'\r\n"
+				+ "  and T01_Remarks='Need To Be Check' and T01_Flag = 'Y`') as needToBeCheckDone,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] \r\n"
+				+ "  where T01_Remarks='One Rs Not Found' and T01_Remarks != 'No Mandate Found' and T01_Flag != 'D') as oneRsNotFound,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Remarks= 'Discrepacy' and T01_Flag='N') as discrepancy,\r\n"
+				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Remarks = 'No Mandate Found' and  T01_Flag = 'Y') as noMandate,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Flag = 'Y' ) as consoCount",	new MarqueRowMapper());
+		return li;
+	}
+
 	
 
 }

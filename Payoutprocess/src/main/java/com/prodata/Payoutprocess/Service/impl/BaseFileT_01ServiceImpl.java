@@ -108,4 +108,16 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 		return basefilerepo.getappDetailsDataEntry(empId);
 	}
 
+	@Override
+	public int updateUserdiscrepany(String empId) {
+		
+		return basefilerepo.updateUserdiscrepany(empId);
+	}
+
+	@Override
+	public BaseFile getappDetailsDiscrepancy(String empId) {
+
+		return basefilerepo.getappDetailsDiscrepancy(empId);
+	}
+
 }

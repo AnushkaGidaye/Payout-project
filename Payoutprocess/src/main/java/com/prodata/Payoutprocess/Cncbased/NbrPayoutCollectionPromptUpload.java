@@ -53,15 +53,27 @@ public class NbrPayoutCollectionPromptUpload implements UploadProcessor  {
 				String receiptNumber = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
 				String custFullName = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String payType = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
- 				String receiptDate = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String origAmount = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
-				String chequeNumber = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String chequeDate = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-				String chequeType = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
-				String bankCode = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
-				String moneyRealizationDate = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
-				String reverseRept = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
+				long receiptDateLong =  row.getCell(4) == null ? 0 : (long)row.getCell(4).getNumericCellValue();
+				String receiptDate = receiptDateLong == 0 ? "" : receiptDateLong + "";
 
+				
+			    String OA = row.getCell(5) == null ? "" : row.getCell(5).getRawValue();
+				String origAmount = "".equals(OA) ||OA==null? null : new String(OA);
+ 				
+				String chequeNumber = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
+				
+				//String cd = row.getCell(7) == null ? "" : row.getCell(7).getRawValue();
+				long chequeDateLong =  row.getCell(7) == null ? 0 : (long)row.getCell(7).getNumericCellValue();
+				
+				String chequeDate = chequeDateLong == 0 ? "" : chequeDateLong + "";
+  				
+				String chequeType = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
+				
+				String bankCode = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+				
+				String moneyRealizationDate = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
+				
+				String reverseRept = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
 				nbrUploadService.insertpayoutcollection(contractNumber, receiptNumber, custFullName, payType,
 						receiptDate, origAmount, chequeNumber, chequeDate, chequeType, bankCode, moneyRealizationDate,
 						reverseRept, paramList);
@@ -70,9 +82,8 @@ public class NbrPayoutCollectionPromptUpload implements UploadProcessor  {
 
 			nbrUploadService.insertpayoutcollection(paramList, s);
 			
-			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Payout_Collection_Prompt'");
-			
-			jdbctemplate.update("");
+			jdbctemplate.update("update [payout].[dbo].[Nbr_FileName] set flag='N' where [FileName]='Payout_Collection_Prompt'");
+			 
 
 		} catch (Exception e) {
 			e.printStackTrace();

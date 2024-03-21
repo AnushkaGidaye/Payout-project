@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Controller;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,11 +52,14 @@ public class CallClosedFinopsMicContro implements UploadProcessor {
 				String tracker = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String callStatus = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
 				String closedBy = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String closedDate = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+				String cd = row.getCell(5).getRawValue();
+				BigInteger closedDate = "".equals(cd) ||cd==null? null : new BigInteger(cd);
 				String receivedBy = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String subType = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-				String commitTAT = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
-				String originalTat = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+				Double committat = row.getCell(8).getNumericCellValue();
+				String oT = row.getCell(9).getRawValue();
+				BigInteger originalTat = "".equals(oT) ||oT==null? null : new BigInteger(oT);
+			
 				String closeReason = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String location1 = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
 				String owner = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
@@ -87,7 +91,7 @@ public class CallClosedFinopsMicContro implements UploadProcessor {
 				String recdDt = row.getCell(38) == null ? "" : row.getCell(38).getStringCellValue();
 
 				finopsMisService.insertCallClose(callID, callType, tracker, callStatus, closedBy, closedDate,
-						receivedBy, subType, commitTAT, originalTat, closeReason, location1, owner, defectReason,
+						receivedBy, subType, committat, originalTat, closeReason, location1, owner, defectReason,
 						callCategory, custID, custType, applicationNo, policyNo, hni, status, pruCustID, agentType,
 						clientType, docPin, callSourceRef, closureType, areaCode, tatDate, strField2, closedTime,
 						allotedId, receivedTime, reopenedBy, reopenedDateTime, reopenedClosedBy, reopenedClosedDateTime,

@@ -63,13 +63,15 @@ public class NbrSpaarcAssignmentReportUpload implements UploadProcessor {
 				String callType = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
 				String subType = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String owner = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
-				String commitTAT = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
+  				String ct = row.getCell(12) == null ? "" : row.getCell(12).getRawValue();
+				String commitTAT = "".equals(ct) ||ct==null? null : new String(ct);
 				String escDate = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
 				String tracker = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
 				String callSourceRef = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
 				String state = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
-				String aging_HHMM = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
-				String agingHHMM = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
+				String age = row.getCell(17) == null ? "" : row.getCell(17).getRawValue();
+				String aging = "".equals(age) ||age==null? null : new String(age);
+ 				String agingHHMM = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String hni = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
 				String prodCode = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
 				String nri = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();
@@ -79,7 +81,7 @@ public class NbrSpaarcAssignmentReportUpload implements UploadProcessor {
 
 				NbrUploadService.insertsparrcassignment(callID, custType, recvdDate, recvdTime, dateAssign,
 						timeAssign, assignedBy, callCategory, masterCallType, callType, subType, owner, commitTAT,
-						escDate, tracker, callSourceRef, state, aging_HHMM, agingHHMM, hni, prodCode, nri,
+						escDate, tracker, callSourceRef, state, aging, agingHHMM, hni, prodCode, nri,
 						applicationNo, policyNo, channelDescription9, paramList);
 
 			}
@@ -87,7 +89,7 @@ public class NbrSpaarcAssignmentReportUpload implements UploadProcessor {
 			NbrUploadService.insertsparrcassignment(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[branch_FileName] set flag='N' where [file_name]='Spaarc Assignment Report-Daily'");
+					"update [payout].[dbo].[Nbr_FileName] set flag='N' where [FileName]='Spaarc Assignment Report-Daily'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

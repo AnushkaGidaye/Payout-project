@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
 import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
 import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
@@ -34,6 +35,7 @@ import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
+import com.prodata.Payoutprocess.model.ExportcallClosure;
 import com.prodata.Payoutprocess.repo.BaseFileExportRepo;
 
 @Service
@@ -603,7 +605,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	}
 
 	@Override
-	public List<Export_SamplingFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
 		return companyinitiatedexportrepo.co_InitiatedExportDiscrepancyCase(startdate, enddate);
 	}
 
@@ -651,6 +653,11 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	@Override
 	public List<ExportReferToIpru> refertoIpru(String startdate, String enddate) {
 		return companyinitiatedexportrepo.refertoIpru(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportcallClosure> BulkCallCreationReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.BulkCallCreationReport(startdate, enddate);
 		}
 
 

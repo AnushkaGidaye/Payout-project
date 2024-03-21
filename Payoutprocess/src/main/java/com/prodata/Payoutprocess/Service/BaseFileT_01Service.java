@@ -44,4 +44,8 @@ public interface BaseFileT_01Service {
 	public List<BaseFileStatus> baseFileStatusT01();
 
 	public List<BaseFileStatus> countOfT01();
+
+	int updateUserdiscrepany(String empId);
+
+	BaseFile getappDetailsDiscrepancy(String empid);
 }

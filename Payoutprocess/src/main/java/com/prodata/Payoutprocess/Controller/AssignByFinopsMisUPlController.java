@@ -67,14 +67,15 @@ public class AssignByFinopsMisUPlController implements UploadProcessor{
 				String calltype = row.getCell(13).getStringCellValue().equals("null") ? "" : row.getCell(13).getStringCellValue();
 				String subtype = row.getCell(14).getStringCellValue().equals("null") ? "" : row.getCell(14).getStringCellValue();
 				String owner = row.getCell(15).getStringCellValue().equals("null") ? "" : row.getCell(15).getStringCellValue();
-				String committat = row.getCell(16).getStringCellValue().equals("null") ? "" : row.getCell(16).getStringCellValue();
-//				Double committat = row.getCell(16).getNumericCellValue();
+
+//				String committat = row.getCell(16).getStringCellValue().equals("null") ? "" : row.getCell(16).getStringCellValue();
+				Double committat = row.getCell(16).getNumericCellValue();
 				String escdate = row.getCell(17).getStringCellValue().equals("null") ? "" : row.getCell(17).getStringCellValue();
 				String tracker = row.getCell(18).getStringCellValue().equals("null") ? "" : row.getCell(18).getStringCellValue();
 				String callsourceref = row.getCell(19).getStringCellValue().equals("null") ? "" : row.getCell(19).getStringCellValue();
 				String state = row.getCell(20).getStringCellValue().equals("null") ? "" : row.getCell(20).getStringCellValue();
-//				Double aging = row.getCell(21).getNumericCellValue();
-				String aging = row.getCell(21).getStringCellValue().equals("null") ? "" : row.getCell(21).getStringCellValue();
+				Double aging = row.getCell(21).getNumericCellValue();
+//				String aging = row.getCell(21).getStringCellValue().equals("null") ? "" : row.getCell(21).getStringCellValue();
                 String aginghhmm = row.getCell(22).getStringCellValue().equals("null") ? "" : row.getCell(22).getStringCellValue();
 				String hni = row.getCell(23).getStringCellValue().equals("null") ? "" : row.getCell(23).getStringCellValue();
 				String prodcode = row.getCell(24).getStringCellValue().equals("null") ? "" : row.getCell(24).getStringCellValue();

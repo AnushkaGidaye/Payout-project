@@ -71,11 +71,14 @@
 						<div align="center">
 							<button class="button-21" role="button">Submit</button>
 						</div>
+						
+						
 
 						<c:set var="error" value="${error }"></c:set>
 						<h2 style="color: red" id="error">${error}</h2>
 
 					</form>
+					 
 				</div>
 
 				<br>
