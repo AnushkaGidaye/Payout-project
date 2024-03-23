@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
@@ -37,12 +38,588 @@ public class FinopsMisFileController implements ExportProcessor {
 	
 	@Autowired
 	FinopsMisRepo finopsRepo;
+	
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
+	
+		String vol1=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='> 15 Days'", String.class);
+		String vol2=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='11-15 Days'", String.class);
+		String vol3=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days'", String.class);
+        String vol4=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days'", String.class);
+        String vol5=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days'", String.class);
+        String vol6=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='0-1 Days'", String.class);
+
+	
+		String total1= jdbctemplate.queryForObject("SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Regulatory'  AND ChannelDescription = 'ICICI Channel'", String.class);
+		
+		String vol8=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='> 15 Days'", String.class);
+		String vol9=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days'", String.class);
+		String vol10=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days'", String.class);
+		String vol11=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days'", String.class);
+		String vol12=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='2-4 Days'", String.class);
+		String vol13=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='0-1 Days'", String.class);
+
+
+		String total2= jdbctemplate.queryForObject("SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Regulatory'  AND ChannelDescription = 'Other Channel'", String.class);
+	
+		
+		String totReg15=jdbctemplate.queryForObject("select (select COUNT(*) from tbl_FinopsMISBaseFile where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='> 15 Days')\r\n"
+				+ "+ (select COUNT(*) from tbl_FinopsMISBaseFile where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='> 15 Days')", String.class);
+		String totReg1115=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='11-15 Days')\r\n"
+				+ "+ (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days')", String.class);
+		String totReg710=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days')\r\n"
+				+ "+ (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days')", String.class);
+		String totReg56=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days')\r\n"
+				+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days')", String.class);
+		String totReg24=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days')\r\n"
+				+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='2-4 Days')", String.class);
+		String totReg01=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='0-1 Days')\r\n"
+				+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='0-1 Days')", String.class);
+		
+		
+		String totregAll=jdbctemplate.queryForObject("select (SELECT   SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Regulatory' AND ChannelDescription = 'ICICI Channel')\r\n"
+				+ "+(SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Regulatory' AND ChannelDescription = 'Other Channel')", String.class);
+
+		
+		
+		
+		
+		String vol14=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='> 15 Days'", String.class);
+		String vol15=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='11-15 Days'", String.class);
+		String vol16=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days'", String.class);
+        String vol17=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days'", String.class);
+        String vol18=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days'", String.class);
+        String vol19=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='0-1 Days'", String.class);
+
+	
+		
+    	String total3= jdbctemplate.queryForObject("SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) \r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory'  AND ChannelDescription = 'ICICI Channel'", String.class);
+	
+		String vol20=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='> 15 Days'", String.class);
+		String vol21=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days'", String.class);
+		String vol22=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days'", String.class);
+		String vol23=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days'", String.class);
+		String vol24=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='2-4 Days'", String.class);
+		String vol25=jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='0-1 Days'", String.class);
+
+		
+		String total4= jdbctemplate.queryForObject("SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory'  AND ChannelDescription = 'Other Channel'", String.class);
+	
+	
+        String totNonReg15=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='> 15 Days')\r\n"
+        		+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='> 15 Days')", String.class);
+        String totNonReg1115=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='11-15 Days')\r\n"
+        		+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days')", String.class);
+	   String totNonReg710=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days')\r\n"
+				+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days')", String.class);
+		String totNonReg56=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days')\r\n"
+				+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days')", String.class);
+	  String totNonReg24=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days')\r\n"
+				+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='2-4 Days')", String.class);
+		String totNonReg01=jdbctemplate.queryForObject("select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='0-1 Days')\r\n"
+				+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='0-1 Days')", String.class);
+	
+		
+		String totNonregAll=jdbctemplate.queryForObject("select (SELECT   SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory' AND ChannelDescription = 'ICICI Channel')\r\n"
+				+ "+(SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+				+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
+				+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory' AND ChannelDescription = 'Other Channel')", String.class);
+
+		
+		
+		String RegIc15= jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='> 15 Days'", String.class);
+		String RegIc1115= jdbctemplate.queryForObject("select count(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='11-15 Days'", String.class);
+		String RegIc710= jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='7-10 Days'", String.class);
+		String RegIc56= jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='5-6 Days'", String.class);
+		String RegIc24= jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='2-4 Days'", String.class);
+		String RegIc01= jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='0-1 Days'", String.class);
+
+		
+		XSSFSheet sheet1 = workbook.createSheet("Table");
+		
+		XSSFRow rowHeader01 = sheet1.createRow(1);
+	    XSSFCell headerCell01 = rowHeader01.createCell(0);
+		XSSFCell headerCell02 = rowHeader01.createCell(1);
+		XSSFCell headerCell03 = rowHeader01.createCell(2);
+		XSSFCell headerCell04 = rowHeader01.createCell(3);
+		XSSFCell headerCell05 = rowHeader01.createCell(4);
+		XSSFCell headerCell06 = rowHeader01.createCell(5);
+		XSSFCell headerCell07 = rowHeader01.createCell(6);
+		XSSFCell headerCell08 = rowHeader01.createCell(7);
+
+		
+		XSSFRow rowHeader02 = sheet1.createRow(2);
+	    XSSFCell headerCell09 = rowHeader02.createCell(0);
+		XSSFCell headerCellv1 = rowHeader02.createCell(1);
+		XSSFCell headerCellv2 = rowHeader02.createCell(2);
+		XSSFCell headerCellv3 = rowHeader02.createCell(3);
+		XSSFCell headerCellv4 = rowHeader02.createCell(4);
+		XSSFCell headerCellv5 = rowHeader02.createCell(5);
+		XSSFCell headerCellv6 = rowHeader02.createCell(6);
+		XSSFCell headerCelltot1 = rowHeader02.createCell(7);
+
+
+		
+		XSSFRow rowHeader03 = sheet1.createRow(3);
+	    XSSFCell headerCell010 = rowHeader03.createCell(0);
+		XSSFCell headerCellv8 = rowHeader03.createCell(1);
+		XSSFCell headerCellv9 = rowHeader03.createCell(2);
+		XSSFCell headerCellv10 = rowHeader03.createCell(3);
+		XSSFCell headerCellv11 = rowHeader03.createCell(4);
+		XSSFCell headerCellv12 = rowHeader03.createCell(5);
+		XSSFCell headerCellv13 = rowHeader03.createCell(6);
+		XSSFCell headerCelltot2 = rowHeader03.createCell(7);
+	    
+	    
+	    XSSFRow rowHeader04 = sheet1.createRow(4);
+	    XSSFCell headerCell011 = rowHeader04.createCell(0);
+	    XSSFCell headerCellRegICOT1 = rowHeader04.createCell(1);
+	    XSSFCell headerCellRegICOT2 = rowHeader04.createCell(2);
+	    XSSFCell headerCellRegICOT3 = rowHeader04.createCell(3);
+	    XSSFCell headerCellRegICOT4 = rowHeader04.createCell(4);
+	    XSSFCell headerCellRegICOT5 = rowHeader04.createCell(5);
+	    XSSFCell headerCellRegICOT6 = rowHeader04.createCell(6);
+	    XSSFCell headerCellRegICOTall = rowHeader04.createCell(7);
+
+	    
+	    XSSFRow rowHeader05 = sheet1.createRow(6);
+	    XSSFCell headerCell012 = rowHeader05.createCell(0);
+		XSSFCell headerCell013 = rowHeader05.createCell(1);
+		XSSFCell headerCell014 = rowHeader05.createCell(2);
+		XSSFCell headerCell015 = rowHeader05.createCell(3);
+		XSSFCell headerCell016 = rowHeader05.createCell(4);
+		XSSFCell headerCell017 = rowHeader05.createCell(5);
+		XSSFCell headerCell018 = rowHeader05.createCell(6);
+		XSSFCell headerCell019 = rowHeader05.createCell(7);
+
+		   
+	    XSSFRow rowHeader06 = sheet1.createRow(7);
+	    XSSFCell headerCell020 = rowHeader06.createCell(0);
+		XSSFCell headerCellv14 = rowHeader06.createCell(1);
+		XSSFCell headerCellv15 = rowHeader06.createCell(2);
+		XSSFCell headerCellv16 = rowHeader06.createCell(3);
+		XSSFCell headerCellv17 = rowHeader06.createCell(4);
+		XSSFCell headerCellv18 = rowHeader06.createCell(5);
+		XSSFCell headerCellv19 = rowHeader06.createCell(6);
+        XSSFCell headerCelltot3 = rowHeader06.createCell(7);
+
+	    
+	    
+	    XSSFRow rowHeader07 = sheet1.createRow(8);
+	    XSSFCell headerCell021 = rowHeader07.createCell(0);
+		XSSFCell headerCellv20 = rowHeader07.createCell(1);
+		XSSFCell headerCellv21 = rowHeader07.createCell(2);
+		XSSFCell headerCellv22 = rowHeader07.createCell(3);
+		XSSFCell headerCellv23 = rowHeader07.createCell(4);
+		XSSFCell headerCellv24 = rowHeader07.createCell(5);
+		XSSFCell headerCellv25 = rowHeader07.createCell(6);
+        XSSFCell headerCelltot4 = rowHeader07.createCell(7);
+        
+	    
+	    XSSFRow rowHeader08 = sheet1.createRow(9);
+	    XSSFCell headerCell022 = rowHeader08.createCell(0);
+	    XSSFCell headerCellNonRegICOT1 = rowHeader08.createCell(1);
+	    XSSFCell headerCellNonRegICOT2 = rowHeader08.createCell(2);
+	    XSSFCell headerCellNonRegICOT3 = rowHeader08.createCell(3);
+	    XSSFCell headerCellNonRegICOT4 = rowHeader08.createCell(4);
+	    XSSFCell headerCellNonRegICOT5 = rowHeader08.createCell(5);
+	    XSSFCell headerCellNonRegICOT6 = rowHeader08.createCell(6);
+	    XSSFCell headerCellNonRegICOTall = rowHeader08.createCell(7);
+	    
+	    XSSFRow rowHeader09 = sheet1.createRow(12);
+	    XSSFCell headerCell023 = rowHeader09.createCell(0);
+	    
+	    XSSFRow rowHeader10 = sheet1.createRow(13);
+	    XSSFCell headerCell024 = rowHeader10.createCell(0);
+	    XSSFCell headerCell025 = rowHeader10.createCell(1);
+		XSSFCell headerCell026 = rowHeader10.createCell(2);
+		XSSFCell headerCell027 = rowHeader10.createCell(3);
+		XSSFCell headerCell028 = rowHeader10.createCell(4);
+		XSSFCell headerCell029 = rowHeader10.createCell(5);
+		XSSFCell headerCell030 = rowHeader10.createCell(6);
+		XSSFCell headerCell031 = rowHeader10.createCell(7);
+		XSSFCell headerCell032 = rowHeader10.createCell(8);
+		
+	    
+	    
+	    XSSFRow rowHeader11 = sheet1.createRow(14);
+	    XSSFCell headerCell033 = rowHeader11.createCell(0);
+	    XSSFCell headerCellPaySp = rowHeader11.createCell(1);
+        XSSFCell headerCellRegICI15 = rowHeader11.createCell(2);
+	    XSSFCell headerCellRegICI1115 = rowHeader11.createCell(3);
+	    XSSFCell headerCellRegICI710 = rowHeader11.createCell(4);
+	    XSSFCell headerCellRegICI56 = rowHeader11.createCell(5);
+	    XSSFCell headerCellRegICI24 = rowHeader11.createCell(6);
+	    XSSFCell headerCellRegICI01 = rowHeader11.createCell(7);
+	    XSSFCell headerCellRegGTICI = rowHeader11.createCell(8);
+
+
+
+	    
+	    
+	    
+		
+		
+//		 XSSFRow rowHeader12 = sheet1.createRow(15);
+//		 XSSFCell headerCell033 = rowHeader12.createCell(0);
+		    
+		
+	    
+	    
+	    
+	    
+	    
+		
+		
+		XSSFFont font30 = workbook.createFont();
+		font30.setFontName("Calibri");
+		font30.setFontHeightInPoints((short) 11);
+		font30.setBold(true);
+
+		XSSFFont font31 = workbook.createFont();
+		font31.setFontName("Calibri");
+		font31.setColor(IndexedColors.WHITE.getIndex());
+		font31.setBold(true);
+		font31.setFontHeightInPoints((short) 11);
+		
+	
+		DataFormat fmt6 = workbook.createDataFormat();
+		CellStyle cellStyle31 = workbook.createCellStyle();
+		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+		XSSFCellStyle style30 = workbook.createCellStyle();
+		style30.setFont(font31);
+		style30.setDataFormat(fmt6.getFormat("@"));
+		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style30.setBorderTop(BorderStyle.THIN);
+		style30.setBorderBottom(BorderStyle.THIN);
+		style30.setBorderRight(BorderStyle.THIN);
+		style30.setBorderLeft(BorderStyle.THIN);
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("E2:H2"));
+		
+		XSSFCellStyle style31 = workbook.createCellStyle();
+		style31.setFont(font30);
+		style31.setDataFormat(fmt6.getFormat("@"));
+		style31.setBorderTop(BorderStyle.THIN);
+		style31.setBorderBottom(BorderStyle.THIN);
+		style31.setBorderRight(BorderStyle.THIN);
+		style31.setBorderLeft(BorderStyle.THIN);
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("B5:B6"));
+
+		
+		headerCell01.setCellValue("Regulatory");
+		headerCell01.setCellStyle(style30);
+		
+	    headerCell02.setCellValue("> 15 Days");
+		headerCell02.setCellStyle(style30);
+
+		headerCell03.setCellValue("11-15 Days");
+		headerCell03.setCellStyle(style30);
+
+		headerCell04.setCellValue("7-10 Days");
+		headerCell04.setCellStyle(style30);
+
+		headerCell05.setCellValue("5-6 Days");
+		headerCell05.setCellStyle(style30);
+
+		headerCell06.setCellValue("2-4 Days");
+		headerCell06.setCellStyle(style30);
+
+		headerCell07.setCellValue("0-1 Days");
+		headerCell07.setCellStyle(style30);
+
+		headerCell08.setCellValue("Grand Total");
+		headerCell08.setCellStyle(style30);
+
+		
+		headerCell09.setCellValue("ICICI Channel");
+		headerCell09.setCellStyle(style31);
+		
+		
+		headerCellv1.setCellValue(vol1);
+		headerCellv1.setCellStyle(style31);
+		
+		headerCellv2.setCellValue(vol2);
+		headerCellv2.setCellStyle(style31);
+		
+		headerCellv3.setCellValue(vol3);
+		headerCellv3.setCellStyle(style31);
+		
+		headerCellv4.setCellValue(vol4);
+		headerCellv4.setCellStyle(style31);
+		
+		headerCellv5.setCellValue(vol5);
+		headerCellv5.setCellStyle(style31);
+		
+		headerCellv6.setCellValue(vol6);
+		headerCellv6.setCellStyle(style31);
+		
+		headerCelltot1.setCellValue(total1);
+		headerCelltot1.setCellStyle(style31);
+		
+		headerCell010.setCellValue("Other Channel");
+		headerCell010.setCellStyle(style31);
+		
+		
+		headerCellv8.setCellValue(vol8);
+		headerCellv8.setCellStyle(style31);
+		
+		headerCellv9.setCellValue(vol9);
+		headerCellv9.setCellStyle(style31);
+		
+		headerCellv10.setCellValue(vol10);
+		headerCellv10.setCellStyle(style31);
+		
+		headerCellv11.setCellValue(vol11);
+		headerCellv11.setCellStyle(style31);
+		
+		headerCellv12.setCellValue(vol12);
+		headerCellv12.setCellStyle(style31);
+		
+		headerCellv13.setCellValue(vol13);
+		headerCellv13.setCellStyle(style31);
+		
+		
+
+		headerCelltot2.setCellValue(total2);
+		headerCelltot2.setCellStyle(style31);
+
+		headerCell011.setCellValue("Grand Total");
+		headerCell011.setCellStyle(style30);
+		
+		headerCellRegICOT1.setCellValue(totReg15);
+		headerCellRegICOT1.setCellStyle(style30);
+		
+		headerCellRegICOT2.setCellValue(totReg1115);
+		headerCellRegICOT2.setCellStyle(style30);
+		
+		headerCellRegICOT3.setCellValue(totReg710);
+		headerCellRegICOT3.setCellStyle(style30);
+		
+		headerCellRegICOT4.setCellValue(totReg56);
+		headerCellRegICOT4.setCellStyle(style30);
+		
+		headerCellRegICOT5.setCellValue(totReg24);
+		headerCellRegICOT5.setCellStyle(style30);
+		
+		headerCellRegICOT6.setCellValue(totReg01);
+		headerCellRegICOT6.setCellStyle(style30);
+		
+		headerCellRegICOTall.setCellValue(totregAll);
+		headerCellRegICOTall.setCellStyle(style30);
+		
+		
+		
+		
+
+		headerCell012.setCellValue("Non-Regulatory");
+		headerCell012.setCellStyle(style30);
+
+		headerCell013.setCellValue("> 15 Days");
+		headerCell013.setCellStyle(style30);
+
+		headerCell014.setCellValue("11-15 Days");
+		headerCell014.setCellStyle(style30);
+
+		headerCell015.setCellValue("7-10 Days");
+		headerCell015.setCellStyle(style30);
+
+		
+		headerCell016.setCellValue("5-6 Days");
+		headerCell016.setCellStyle(style30);
+		
+		
+		headerCell017.setCellValue("2-4 Days");
+		headerCell017.setCellStyle(style30);
+
+		headerCell018.setCellValue("0-1 Days");
+		headerCell018.setCellStyle(style30);
+		
+		
+		headerCell019.setCellValue("Grand Total");
+		headerCell019.setCellStyle(style30);
+		
+		
+		headerCell020.setCellValue("ICICI Channel");
+		headerCell020.setCellStyle(style31);
+		
+		
+
+		
+		headerCellv14.setCellValue(vol14);
+		headerCellv14.setCellStyle(style31);
+		
+		headerCellv15.setCellValue(vol15);
+		headerCellv15.setCellStyle(style31);
+		
+		headerCellv16.setCellValue(vol16);
+		headerCellv16.setCellStyle(style31);
+		
+		headerCellv17.setCellValue(vol17);
+		headerCellv17.setCellStyle(style31);
+		
+		headerCellv18.setCellValue(vol18);
+		headerCellv18.setCellStyle(style31);
+		
+		headerCellv19.setCellValue(vol19);
+		headerCellv19.setCellStyle(style31);
+		
+		headerCelltot3.setCellValue(total3);
+		headerCelltot3.setCellStyle(style31);
+
+		headerCell021.setCellValue("Other Channel");
+		headerCell021.setCellStyle(style31);
+		
+		
+		headerCellv20.setCellValue(vol20);
+		headerCellv20.setCellStyle(style31);
+		
+		headerCellv21.setCellValue(vol21);
+		headerCellv21.setCellStyle(style31);
+		
+		headerCellv22.setCellValue(vol22);
+		headerCellv22.setCellStyle(style31);
+		
+		headerCellv23.setCellValue(vol23);
+		headerCellv23.setCellStyle(style31);
+		
+		headerCellv24.setCellValue(vol24);
+		headerCellv24.setCellStyle(style31);
+		
+		headerCellv25.setCellValue(vol25);
+		headerCellv25.setCellStyle(style31);
+		
+
+		headerCelltot4.setCellValue(total4);
+		headerCelltot4.setCellStyle(style31);
+
+		
+
+        headerCell022.setCellValue("Grand Total");
+		headerCell022.setCellStyle(style30);
+		
+		headerCellNonRegICOT1.setCellValue(totNonReg15);
+		headerCellNonRegICOT1.setCellStyle(style30);
+		
+		headerCellNonRegICOT2.setCellValue(totNonReg1115);
+		headerCellNonRegICOT2.setCellStyle(style30);
+		
+		headerCellNonRegICOT3.setCellValue(totNonReg710);
+		headerCellNonRegICOT3.setCellStyle(style30);
+		
+		headerCellNonRegICOT4.setCellValue(totNonReg56);
+		headerCellNonRegICOT4.setCellStyle(style30);
+		
+		headerCellNonRegICOT5.setCellValue(totNonReg24);
+		headerCellNonRegICOT5.setCellStyle(style30);
+		
+		headerCellNonRegICOT6.setCellValue(totNonReg01);
+		headerCellNonRegICOT6.setCellStyle(style30);
+		
+		headerCellNonRegICOTall.setCellValue(totNonregAll);
+		headerCellNonRegICOTall.setCellStyle(style30);
+		
+
+
+		headerCell023.setCellValue("TAT Wise Sub Types Open Call");
+		headerCell023.setCellStyle(style30);
+
+		headerCell024.setCellValue("Regulatory - SubType's ");
+		headerCell024.setCellStyle(style30);
+		
+		
+		headerCell025.setCellValue("Payout SPOC");
+		headerCell025.setCellStyle(style30);
+		
+		
+		headerCell026.setCellValue("> 15 Days");
+		headerCell026.setCellStyle(style30);
+
+		headerCell027.setCellValue("11-15 Days");
+		headerCell027.setCellStyle(style30);
+		
+		
+		
+		headerCell028.setCellValue("7-10 Days");
+		headerCell028.setCellStyle(style30);
+		
+		headerCell029.setCellValue("5-6 Days");
+		headerCell029.setCellStyle(style30);
+		
+		headerCell030.setCellValue("2-4 Days");
+		headerCell030.setCellStyle(style30);
+		
+		headerCell031.setCellValue("0-1 Days");
+		headerCell031.setCellStyle(style30);
+		
+		
+		
+		headerCell032.setCellValue("Grand Total");
+		headerCell032.setCellStyle(style30);
+		
+		
+		headerCell033.setCellValue("ICICI Channel");
+		headerCell033.setCellStyle(style30);
+		
+		headerCellPaySp.setCellValue("");
+		headerCellPaySp.setCellStyle(style30);
+		
+		
+		headerCellRegICI15.setCellValue(RegIc15);
+		headerCellRegICI15.setCellStyle(style30);
+		
+		
+		headerCellRegICI1115.setCellValue(RegIc1115);
+		headerCellRegICI1115.setCellStyle(style30);
+		
+		
+		headerCellRegICI710.setCellValue(RegIc710);
+		headerCellRegICI710.setCellStyle(style30);
+		
+		headerCellRegICI56.setCellValue(RegIc56);
+		headerCellRegICI56.setCellStyle(style30);
+		
+		headerCellRegICI24.setCellValue(RegIc56);
+		headerCellRegICI24.setCellStyle(style30);
+		
+		headerCellRegICI01.setCellValue(RegIc24);
+		headerCellRegICI01.setCellStyle(style30);
+		
+		headerCellRegGTICI.setCellValue(RegIc01);
+		headerCellRegGTICI.setCellStyle(style30);
+		
+		
+	
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
