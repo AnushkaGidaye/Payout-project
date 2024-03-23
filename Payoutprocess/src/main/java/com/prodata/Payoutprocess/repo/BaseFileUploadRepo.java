@@ -49,6 +49,6 @@ public interface BaseFileUploadRepo {
 	
 	List<BaseFileStatus> marqueCount04();
 
-	public List<BaseFileStatus> marqueCount01();
+	List<BaseFileStatus> marqueCount01();
 
 }

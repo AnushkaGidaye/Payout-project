@@ -7,7 +7,7 @@ public class BaseFileStatus {
 			totalPartialOk_T04, totalNeedToBeCheck_T04, totalCount_T01, totalPartialOk_T01, totalNeedToBeCheck_T01;
 	String userName, partialOkDone, needToBeCheckDone, total;
 	String okToProcess, partialOk, needToBeCheck, oneRsNotFound, discrepancyCases, okToProcessOneRs, checkingDone,
-			noMandate, consoCount, partialOkPending, needToBeCheckPending;
+			noMandate, consoCount, partialOkPending, needToBeCheckPending,dataEntry;
 
 	public BaseFileStatus() {
 
@@ -47,6 +47,14 @@ public class BaseFileStatus {
 		this.partialOk = partialOk;
 		this.needToBeCheck = needToBeCheck;
 		this.oneRsNotFound = oneRsNotFound;
+	}
+
+	public String getDataEntry() {
+		return dataEntry;
+	}
+
+	public void setDataEntry(String dataEntry) {
+		this.dataEntry = dataEntry;
 	}
 
 	public String getConsoCount() {
@@ -336,7 +344,7 @@ public class BaseFileStatus {
 				+ ", oneRsNotFound=" + oneRsNotFound + ", discrepancyCases=" + discrepancyCases + ", okToProcessOneRs="
 				+ okToProcessOneRs + ", checkingDone=" + checkingDone + ", noMandate=" + noMandate + ", consoCount="
 				+ consoCount + ", partialOkPending=" + partialOkPending + ", needToBeCheckPending="
-				+ needToBeCheckPending + "]";
+				+ needToBeCheckPending + ", dataEntry=" + dataEntry + "]";
 	}
 
 }

@@ -62,9 +62,56 @@ public class BaseFile_T01Controller {
 			e.printStackTrace();
 		}
 
-		return "SamplingStatust04";
+		return "SamplingStatust01";
 
 	}
+	
+	@GetMapping("/dataEntryT1")
+	public String DataEntry (Model m, HttpSession s, @RequestParam("status") String status) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
+
+			BaseFile getData = null;
+
+			UserModel u = (UserModel) s.getAttribute("user");
+			String empId = u.getEmpid();
+
+			String userName = jdbctemplate.queryForObject(
+					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
+
+			int countOfuser = basefileservices.getLatestCountDataEntry(userName, currentdate);
+
+		//	basefileservices.updateUserPartial(empId);
+			getData = basefileservices.getappDetailsDataEntry(u.getEmpid());
+
+			List<String> displaydata = baseFileServices.discripancytag();
+
+			m.addAttribute("getData", getData);
+			m.addAttribute("countOfUser1", countOfuser);
+			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
+			m.addAttribute("currentdate", currentdate);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "CompanyInitiatedT_01DataEntry";
+	}
+	
+	
 	
 
 	@GetMapping("/partialOk")
@@ -85,9 +132,9 @@ public class BaseFile_T01Controller {
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
-			int countOfuser = basefileservices.getLatestCountPartial(empId, currentdate);
+			int countOfuser = basefileservices.getLatestCountPartial();
 
-			basefileservices.updateUserPartial(empId);
+		//	basefileservices.updateUserPartial(empId);
 			getData = basefileservices.getappDetailsPartial(u.getEmpid());
 			List<String> displaydata = baseFileServices.discripancytag();
 
@@ -124,7 +171,7 @@ public class BaseFile_T01Controller {
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
-			int countOfuser = basefileservices.getLatestCountNtbc(empId, currentdate);
+			int countOfuser = basefileservices.getLatestCountNtbc();
 
 			basefileservices.updateUserNtbc(empId);
 			getData = basefileservices.getappDetailsNtbc(u.getEmpid());
@@ -164,9 +211,9 @@ public class BaseFile_T01Controller {
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
-			int countOfuser = basefileservices.getLatestCountNtbc(empId, currentdate);
+			int countOfuser = basefileservices.getLatestCountDiscrepancy();
 
-			basefileservices.updateUserdiscrepany(empId);
+//			basefileservices.updateUserdiscrepany(empId);
 			getData = basefileservices.getappDetailsDiscrepancy(u.getEmpid());
 			List<String> displaydata = baseFileServices.discripancytag();
 
@@ -186,44 +233,44 @@ public class BaseFile_T01Controller {
 	}
 
 	// ==============================DATA ENTRY===========================
-	@GetMapping("dataEntryT1")
-	public String dataEntry(Model m, HttpSession s, @RequestParam("status") String status) {
-
-		try {
-
-			if (!ValidateSession.validateUser(s)) {
-
-				return "redirect:/user/validateUser";
-			}
-
-			String currentdate = jdbctemplate.queryForObject(
-					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
-					String.class);
-
-			BaseFile getData = null;
-			UserModel u = (UserModel) s.getAttribute("user");
-			String empId = u.getEmpid();
-
-			int countOfuser = basefileservices.getLatestDataEntryCount(empId, currentdate);
-
-			basefileservices.updateDataEntry(empId);
-			getData = basefileservices.getappDetailsDataEntry(u.getEmpid());
-			List<String> displaydata = baseFileServices.discripancytag();
-
-			m.addAttribute("getData", getData);
-			m.addAttribute("countOfUser", countOfuser);
-			m.addAttribute("displaydata", displaydata);
-			m.addAttribute("currentdate", currentdate);
-			s.setAttribute("status", status);
-			m.addAttribute("status", status);
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-		}
-
-		return "CompanyInitiatedT_01";
-	}
+//	@GetMapping("dataEntryT1")
+//	public String dataEntry(Model m, HttpSession s, @RequestParam("status") String status) {
+//
+//		try {
+//
+//			if (!ValidateSession.validateUser(s)) {
+//
+//				return "redirect:/user/validateUser";
+//			}
+//
+//			String currentdate = jdbctemplate.queryForObject(
+//					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+//					String.class);
+//
+//			BaseFile getData = null;
+//			UserModel u = (UserModel) s.getAttribute("user");
+//			String empId = u.getEmpid();
+//
+//			int countOfuser = basefileservices.getLatestDataEntryCount(empId, currentdate);
+//
+//			basefileservices.updateDataEntry(empId);
+//			getData = basefileservices.getappDetailsDataEntry(u.getEmpid());
+//			List<String> displaydata = baseFileServices.discripancytag();
+//
+//			m.addAttribute("getData", getData);
+//			m.addAttribute("countOfUser", countOfuser);
+//			m.addAttribute("displaydata", displaydata);
+//			m.addAttribute("currentdate", currentdate);
+//			s.setAttribute("status", status);
+//			m.addAttribute("status", status);
+//
+//		} catch (Exception e) {
+//
+//			e.printStackTrace();
+//		}
+//
+//		return "CompanyInitiatedT_01DataEntry";
+//	}
 	//=====================================END==================================//
 
 	@ResponseBody
@@ -251,10 +298,12 @@ public class BaseFile_T01Controller {
 				
 				getData = basefileservices.searchpolicyDataEntry(policyData);
 				s.setAttribute("status", status);
-				m.addAttribute("status",status);
-				
+				m.addAttribute("status", status);
+ 		//		List<String> displaydata = baseFileServices.discripancytag();
+
 			}
 
+				
 			return getData;
 
 		} catch (Exception e) {
@@ -272,40 +321,139 @@ public class BaseFile_T01Controller {
 	}
 
 	@PostMapping("/save")
-	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,@RequestParam("Vaccountnumber") String Vaccountnumber,@RequestParam("ifsccode") String ifsccode,
-			@ModelAttribute BaseFile coinitiated, HttpSession s) {
+	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,@ModelAttribute BaseFile coinitiated, HttpSession s) {
 
+		
 		try {
+			BaseFile dbBaseFile = null;
+
+			if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
+				dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			}
 
 			if (!ValidateSession.validateUser(s)) {
-
 				return "redirect:/user/validateUser";
 			}
 
 			if ("partialOk".equalsIgnoreCase(status)) {
-
-				basefileservices.insertpartialok(coinitiated, policyno);
-
-				return "redirect:/baseFileT_01/partialOk?status=" + status;
-
-			} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
-
-				basefileservices.insertneedtobecheck(coinitiated, policyno);
-
-				return "redirect:/baseFileT_01/NeedToBeCheck?status=" + status;
-
-			} else if ("dataEntryT1".equalsIgnoreCase(status)) {
-				basefileservices.insertDataEntry(coinitiated, policyno, Vaccountnumber,ifsccode);
 				
-				return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
+				if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_01/partialOk?status=" + status;
+					
+		 	} 
+			 else {
+					basefileservices.insertpartialok(coinitiated, policyno, false);
+					return "redirect:/baseFileT_01/partialOk?status=" + status;
+				}
+
+  
+		}
+			else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
+				
+				if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_01/NeedToBeCheck?status=" + status;
+ 				}
+				
+				else {
+					
+					basefileservices.insertneedtobecheck(coinitiated, policyno);
+						
+					return "redirect:/baseFileT_01/NeedToBeCheck?status=" + status;
+				}
+				
+				 
+				
+			} else if ("dataEntryT1".equalsIgnoreCase(status)) {
+				
+				
+				if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
+  				}
+				
+				else {
+					basefileservices.insertDataEntry(coinitiated, policyno, false);
+					return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
+
+				}
+
 			}
 
-		} catch (Exception e) {
+			else if ("Discrepancy".equalsIgnoreCase(status)) {
+				
+				if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
+  				}
 
-			e.printStackTrace();
+				else {
+					basefileservices.insertdiscrepancyT01(coinitiated, policyno, false);
+					return "redirect:/baseFileT_01/Discrepancy?status=" + status;
+				}
+
+ 
+			}
 		}
+				catch (Exception e) {
+				e.printStackTrace();
+			}
 
-		return "CompanyInitiatedT_01";
+		    return "CompanyInitiatedT_01";
+//		try {
+//			if(coinitiated.getT01_onersaccno().equals("") || coinitiated.getT01_onersifsc().equals("")) {
+//				
+//				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+//			}
+//
+//			if (!ValidateSession.validateUser(s)) {
+//
+//				return "redirect:/user/validateUser";
+//			}
+//
+//			if ("partialOk".equalsIgnoreCase(status)) {
+//
+////			BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+//
+//			if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+//					|| (!coinitiated.getT01_AccNo().equals(dbBaseFile.getVaccountnumber()))) {
+//
+//				basefileservices.insertpartialok(coinitiated, policyno, true);
+//			} else {
+//				basefileservices.insertpartialok(coinitiated, policyno, false);
+//			}
+//
+//			return "redirect:/baseFileT_01/partialOk?status=" + status;
+//
+//		}
+//			  else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
+//
+//				basefileservices.insertneedtobecheck(coinitiated, policyno);
+//
+//				return "redirect:/baseFileT_01/NeedToBeCheck?status=" + status;
+//
+//			} 
+//			else if ("dataEntryT1".equalsIgnoreCase(status)) {
+//
+//
+//				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+//						|| (!coinitiated.getT01_AccNo().equals(dbBaseFile.getT01_AccNo()))) {
+//
+//					basefileservices.insertDataEntry(coinitiated, policyno, true);
+//				} else {
+//					basefileservices.insertDataEntry(coinitiated, policyno, false);
+//				}
+//
+//			}
+//			return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
+//		} 
+//			catch (Exception e) {
+//
+//			e.printStackTrace();
+//		}
+//
+//		return "CompanyInitiatedT_01";
 
 	}
 

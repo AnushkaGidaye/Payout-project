@@ -392,62 +392,90 @@ public class BaseFile_T04Controller {
 			@ModelAttribute BaseFile coinitiated) {
 
 		try {
+			
+			BaseFile dbBaseFile = null;
+
+			
+			if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+				dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			}
 	 
 			if ("partialOk".equalsIgnoreCase(status)) {
+				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_04/partialOk?status=" + status;
+
+				}
 
 				// if(!coinitiated.getVaccountnumber().equals(db) || coinitiated.
 
-				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			//	BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
-				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
-						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
+//				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+//						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
 
-					basefileservices.insertpartialok(coinitiated, policyno, true);
-				} else {
 					basefileservices.insertpartialok(coinitiated, policyno, false);
-				}
+//				} 
+//				else {
+//					basefileservices.insertpartialok(coinitiated, policyno, false);
+//				}
 
 				return "redirect:/baseFileT_04/partialOk?status=" + status;
 
 			} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
 
+				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_04/NeedToBeCheck?status=" + status;
+
+				}
+				
 				basefileservices.insertneedtobecheck(coinitiated, policyno);
 
 				return "redirect:/baseFileT_04/NeedToBeCheck?status=" + status;
 
 			}
 			else if ("DataEntry".equalsIgnoreCase(status)) {
+				
+				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_04/DataEntry?status=" + status;
+				}
 
-				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			//	BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
-				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
-						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
+//				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+//						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
 
 
-				basefileservices.insertDataEntry(coinitiated, policyno,true);
- 				}
-				else {basefileservices.insertDataEntry(coinitiated, policyno, false);
-
-	 			}
+				basefileservices.insertDataEntry(coinitiated, policyno,false);
+// 				}
+//				else {basefileservices.insertDataEntry(coinitiated, policyno, false);
+//
+//	 			}
 				return "redirect:/baseFileT_04/DataEntry?status=" + status;
 			}
 			else if ("Discrepancy".equalsIgnoreCase(status)) {
 				
-				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+//				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
-				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
-						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
+//				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
+//						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
 
-				basefileservices.insertdiscrepancy(coinitiated, policyno,true);
-				
+				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_04/Discrepancy?status=" + status;
 				}
+				basefileservices.insertdiscrepancy(coinitiated, policyno,false);
 				
-				else {
-					
-					basefileservices.insertdiscrepancy(coinitiated, policyno,false);
-					
-					
-				}
+//				}
+				
+//				else {
+//					
+//					basefileservices.insertdiscrepancy(coinitiated, policyno,false);
+//					
+//					
+//				}
 
 				return "redirect:/baseFileT_04/Discrepancy?status=" + status;
 			

@@ -9,13 +9,15 @@ public interface BaseFileT_01Repo {
 
 	List<String> discripancytag();
 
-	boolean insertpartialok(BaseFile coinitiated, String policyno);
+	boolean insertpartialok(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
 
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
 	
-	boolean insertDataEntry(BaseFile coinitiated, String policyno, String Vaccountnumber, String ifsccode);
+//	boolean insertDataEntry(BaseFile coinitiated, String policyno, String Vaccountnumber, String ifsccode);
 
-	int getLatestCountPartial(String empId, String currentdate);
+	boolean insertDataEntry(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
+
+	int getLatestCountPartial();
 	
 	//================For T01 data entry============
 	int getLatestCountDataEntry();
@@ -27,7 +29,7 @@ public interface BaseFileT_01Repo {
 
 	int updateUserPartial(String empId);
 
-	int getLatestCountNtbc(String empId, String currentdate);
+	int getLatestCountNtbc();
 	
 	int updateDataEntry(String empId);
 
@@ -48,5 +50,12 @@ public interface BaseFileT_01Repo {
 	BaseFile getappDetailsDiscrepancy(String empId);
 
 	int updateUserdiscrepany(String empId);
+
+	BaseFile insertOneRsNotDone(BaseFile coinitiated, String policyno);
+
+	int getLatestCountDiscrepancy();
+
+	boolean insertdiscrepancyT01(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
+
 
 }

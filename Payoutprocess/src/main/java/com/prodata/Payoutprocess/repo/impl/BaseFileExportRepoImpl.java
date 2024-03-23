@@ -583,31 +583,31 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		
 		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_discripancyreason=finalRemark where T04_Remarks like'%Discre%' and T04_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
 
+		jdbcTemplate.update("update [SheetKraft].[dbo].[tbl_SamplingOneRs] set formattedDate = CAST(RIGHT(upldate , 4 ) + SUBSTRING(upldate , 3 , 2 ) + LEFT (upldate , 2 ) as Date ) where formattedDate is null");
+  		
 		jdbcTemplate.update(
-				"UPDATE a SET a.T04_SheetUplDate = (select max(upldate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[tbl_payoutfileT04] a where a.T04_Remarks = 'One Rs Not Found'");
+				"UPDATE a SET a.T04_SheetUplDate = (select max(formattedDate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[tbl_payoutfileT04] a where a.T04_Remarks like '%ONE%'");
 
 		jdbcTemplate.update(
-				" UPDATE a SET a.T04_sheet_BeneName = b.Bene_Name, a.T04_onersaccno=b.CREDIT_ACCOUNT_NO,a.T04_onersifsc=b.IFSC_CODE,a.T04_bank_status=b.CURRENT_STATUS,a.T04_bank_remark=b.Remarks FROM [payout].[dbo].[tbl_payoutfileT04] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.T04_SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and  a.T04_Remarks = 'One Rs Not Found'");
-		
+				"UPDATE a SET a.T04_sheet_BeneName = b.Bene_Name, a.T04_onersaccno=b.CREDIT_ACCOUNT_NO,a.T04_onersifsc=b.IFSC_CODE,a.T04_bank_status=b.CURRENT_STATUS,a.T04_bank_remark=b.Remarks FROM [payout].[dbo].[tbl_payoutfileT04] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.T04_SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate and  a.T04_Remarks like '%ONE%'");
 		
 		jdbcTemplate.update(
 				" UPDATE a SET a.T04_finalRemarks = 'OK TO PROCESS ONE RS', a.T04_Remarks = 'Ok To Process',\r\n"
-				+ "a.current_Status = 'REONE DONE', a.T04_Flag = 'N', a.assignto = 'System Done' FROM\r\n"
-				+ "[payout].[dbo].[tbl_payoutfileT04] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b \r\n"
-				+ "ON a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND \r\n"
-				+ "a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T04_SheetUplDate \r\n"
-				+ "COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T04_Remarks ='One Rs Not Found'");
-		
-		
-		jdbcTemplate.update(
-				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check'\r\n"
-				+ "where T04_sheet_BeneName='NA' and T04_Remarks ='One Rs Not Found'");
-		
-		jdbcTemplate.update(
-				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T04_Flag='N'  WHERE (SUBSTRING(custfullname,LEN(custfullname)-5,LEN(custfullname)) = SUBSTRING(T04_sheet_BeneName,LEN(T04_sheet_BeneName)-5,LEN(T04_sheet_BeneName)) or SUBSTRING(custfullname,0,7) = SUBSTRING(T04_sheet_BeneName,0,7) or SUBSTRING(T04_sheet_BeneName,0,LEN(T04_sheet_BeneName)/2) = SUBSTRING(custfullname,0,LEN(custfullname)/2))  and T04_Remarks ='One Rs Not Found'");
+				+ "				a.current_Status = 'REONE DONE', a.T04_Flag = 'N', a.assignto = 'System Done' FROM\r\n"
+				+ "				[payout].[dbo].[tbl_payoutfileT04] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b \r\n"
+				+ "				ON a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND \r\n"
+				+ "				a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T04_SheetUplDate  \r\n"
+				+ "				COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T04_Remarks like '%ONE%'");
 		 
 		jdbcTemplate.update(
-				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check' , T04_Flag='N'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T04_sheet_BeneName) and T04_Remarks ='One Rs Not Found'");
+				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check'\r\n"
+				+ "where T04_sheet_BeneName='NA' and T04_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T04_Flag='N'  WHERE (SUBSTRING(custfullname,LEN(custfullname)-5,LEN(custfullname)) = SUBSTRING(T04_sheet_BeneName,LEN(T04_sheet_BeneName)-5,LEN(T04_sheet_BeneName)) or SUBSTRING(custfullname,0,7) = SUBSTRING(T04_sheet_BeneName,0,7) or SUBSTRING(T04_sheet_BeneName,0,LEN(T04_sheet_BeneName)/2) = SUBSTRING(custfullname,0,LEN(custfullname)/2))  and T04_Remarks like '%ONE%'");
+		 
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check' , T04_Flag='N'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T04_sheet_BeneName) and T04_Remarks like '%ONE%'");
 		
 		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T04_discripancyreason,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks like'%Discre%' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
@@ -892,9 +892,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<Export_MandateAttachFile> MandateAttached(String startdate, String enddate) {
  
     final String query = "select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
-		 		+ "        ELSE nmcode END as nmcode ,'', T04_AccNo,'S', custfullname,'','','','','','','', '',clientnumber,'' \r\n"
+		 		+ "ELSE nmcode END as nmcode ,'', T04_AccNo,'S', custfullname,'','','','','','','', '',clientnumber,'' \r\n"
 		 		+ "from [payout].[dbo].[tbl_payoutfileT04] \r\n"
-		 		+ "where  mandate_flag = 'Y' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+		 		+ "where T04_Remarks !='ONE RS NOT DONE' and mandate_flag = 'Y' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
  
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {
 			@Override

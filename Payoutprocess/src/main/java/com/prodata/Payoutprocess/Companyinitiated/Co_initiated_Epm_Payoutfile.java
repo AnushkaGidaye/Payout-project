@@ -741,7 +741,7 @@ public class Co_initiated_Epm_Payoutfile implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream("Co-initiated Epm Payoutfile_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Co-Initiated Export_" + today + ".xlsx";
+			String fileName = "Co-initiated Epm Payoutfile_" + today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
 			String filename = file.toString();
