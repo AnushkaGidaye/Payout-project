@@ -180,6 +180,13 @@
 
 							</tr>
 							<tr>
+								<td scope="row" align="left"><b>Data Entry</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getDataEntry() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/dataEntry">Download</a></td>
+
+							</tr>
+							<tr>
 								<td scope="row" align="left"><b>DISCREPANCY CASE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
 								<td data-title="Studio" align="center"><a id=""

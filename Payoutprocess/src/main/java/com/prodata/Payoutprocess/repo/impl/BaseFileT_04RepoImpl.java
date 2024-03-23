@@ -47,7 +47,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						" select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName\r\n"
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName\r\n"
 								+ " ,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,\r\n"
 								+ " assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid\r\n"
 								+ " ,trusteename,T04_Remarks,T04_discripancyreason \r\n" + " from [payout].[dbo].[tbl_payoutfileT04] \r\n"
@@ -156,7 +156,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 								+ "order by maturitydate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
-						"update [payout].[dbo].[tbl_payoutfileT04] set T04_assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] where (T04_assignto is null or T04_assignto = '') and T04_flag='N' and T04_Remarks = 'Need To Be Check' order by T04_DueDate Asc)",
+						"update [payout].[dbo].[tbl_payoutfileT04] set T04_assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[tbl_payoutfileT04] where (T04_assignto is null or T04_assignto = '') and T04_flag='N' and T04_Remarks = 'Need To Be Check' order by T04_DueDate Asc)",
 						empId);
 
 				jdbctemplate.update(
@@ -341,7 +341,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 				
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? ,  T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='Partial OK'",
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? ,  T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='Partial OK'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -356,7 +357,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			} else if (coinitiated.getAdddiscr() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='Partial OK'",
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='Partial OK'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -364,7 +366,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			} else if (coinitiated.getReason().equals("Refer To Ipru")) {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ?  , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Partial OK'",
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?,[T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ?  , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Partial OK'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getReqntype(),coinitiated.getNrenro(), coinitiated.getPolicyno());
@@ -373,7 +376,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 				System.out.println("insert " + coinitiated.getCheckName());
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ?  , [T04_namediscripancy] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , [T04_finalRemarks] = 'OK TO PROCESS ONE RS' , [T04_Remarks] = 'OK TO PROCESS' ,   [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Partial OK'",
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ?  , [T04_namediscripancy] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , [T04_finalRemarks] = 'OK TO PROCESS ONE RS' , [T04_Remarks] = 'OK TO PROCESS' ,   [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Partial OK'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getMainPaymentMode(),coinitiated.getNrenro(), coinitiated.getPolicyno());
@@ -399,9 +403,13 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 		BaseFile getdata = null;
 
-		getdata = jdbctemplate.queryForObject(
-				"select ifsccode,T04_AccNo from tbl_payoutfileT04 where contractno=?",
-				new BaseFileRemarkUpdate(), policyno);
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo = ? , ifsccode = ? , T04_Remarks='ONE RS NOT DONE' WHERE contractno=? ",
+				 coinitiated.getT04_AccNo(),coinitiated.getIfsccode(),coinitiated.getPolicyno());
+
+//		getdata = jdbctemplate.queryForObject(
+//				"select ifsccode,T04_AccNo from tbl_payoutfileT04 where contractno=?",
+//				new BaseFileRemarkUpdate(), policyno);
 
 		return getdata;
 
@@ -431,7 +439,10 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			if (coinitiated.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? ,  T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='DataEntryPool'",
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
+						+ "[T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? ,  T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='DataEntryPool'",
+						coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
+						coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -454,18 +465,21 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 						coinitiated.getClientid(), coinitiated.getMainPaymentMode(), policyno);
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks = 'DataEntryPool'",
-						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
+						+ "T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks = 'DataEntryPool'",
+						coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
+						coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 						coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
 						coinitiated.getReqntype(), coinitiated.getNrenro(), coinitiated.getPolicyno());
 
 			} else if (coinitiated.getReason().equals("Partial Ok")) {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T04_finalRemarks = 'Partial OK',  T04_Flag = 'Y',T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T04_finalRemarks = 'Partial OK',  T04_Flag = 'Y',"
+						+ "T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
 								+ " [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks = 'DataEntryPool'",
-						coinitiated.getVaccountnumber(), coinitiated.getOnersname(), coinitiated.getBankRemarks(),
-						coinitiated.getBankStatus(), coinitiated.getOnersaccno(), coinitiated.getOnersifsc(),
+						coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
+						coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 						coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
 						coinitiated.getReqntype(), coinitiated.getNrenro(), coinitiated.getPolicyno());
@@ -475,8 +489,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 				jdbctemplate.update(
 						" Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Need To Be Check' , [current_Status] = 'REONE PENDING' , T04_finalRemarks = 'Need To Be Check',  T04_Flag = 'Y' ,T04_AccNo = ? , T04_sheet_BeneName=?, "
 								+ " T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,[T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks = 'DataEntryPool'",
-						coinitiated.getVaccountnumber(), coinitiated.getOnersname(), coinitiated.getBankRemarks(),
-						coinitiated.getBankStatus(), coinitiated.getOnersaccno(), coinitiated.getOnersifsc(),
+								coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
+								coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 						coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
 						coinitiated.getReqntype(), coinitiated.getNrenro(), coinitiated.getPolicyno());
@@ -486,10 +500,13 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			if (!coinitiated.getAdddiscr().equals("")) {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set  [T04_discripancyreason] = ? , [assignto] = ? , "
-								+ "[processdate] = ? ,  T04_Flag = 'D',T04_Remarks = 'Discrepacy',  T04_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
+						+ " [T04_discripancyreason] = ? , [T04_assignto] = ? , "
+								+ "[T04_ProcessDate] = ? ,  T04_Flag = 'D',T04_Remarks = 'Discrepacy',  T04_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
 								+ "  where contractno = ? ",
-						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+								coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
+								coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),
+								coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getPolicyno());
 
 			}
@@ -539,7 +556,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 					coinitiated.getClientid(), coinitiated.getMainPaymentMode(), policyno);
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks like '%dis%'",
+					"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks like '%dis%'",
+					coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 					coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
 					coinitiated.getMainPaymentMode(), coinitiated.getNrenro(), coinitiated.getPolicyno());
@@ -550,25 +568,26 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 			jdbctemplate.update(
 
-					"Update [payout].[dbo].[tbl_payoutfileT04] set  [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'D',T04_Remarks = 'Discrepacy',  T04_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
+					"Update [payout].[dbo].[tbl_payoutfileT04] set  T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'D',T04_Remarks = 'Discrepacy',  T04_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
 							+ "  where contractno = ? ",
-					coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+							coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 					coinitiated.getPolicyno());
 
 		} else if (coinitiated.getReason().equals("Refer To Ipru")) {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks like '%dis%'",
+					"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?,  [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks like '%dis%'",
 
-					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+					coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(), coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 					coinitiated.getBankproof(), coinitiated.getPolicyno());
 
 		} else if (coinitiated.getAdddiscr() != "") {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ?   where contractno = ? and T04_Remarks like '%dis%'",
+					"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ?   where contractno = ? and T04_Remarks like '%dis%'",
 
+					coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -603,7 +622,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y', status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ?  where contractno = ? and T04_Remarks='Need To Be Check'",
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?,  [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y', status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ?  where contractno = ? and T04_Remarks='Need To Be Check'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -618,7 +638,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			} else if (coinitiated.getAdddiscr() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='Need To Be Check'",
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='Discrepancy',T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks='Need To Be Check'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 						coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getPolicyno());
@@ -626,16 +647,16 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 			} else if (coinitiated.getReason().equals("Refer To Ipru")) {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ?, ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Need To Be Check'",
-						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? ,  [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , T04_finalRemarks='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ?, ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Need To Be Check'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getReqntype(),coinitiated.getNrenro(), coinitiated.getPolicyno());
 
 			} else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT04] set [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , [T04_finalRemarks] = 'OK TO PROCESS ONE RS',[T04_Remarks] = 'OK TO PROCESS' , [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Need To Be Check'",
-						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
+						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , [T04_finalRemarks] = 'OK TO PROCESS ONE RS',[T04_Remarks] = 'OK TO PROCESS' , [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Need To Be Check'",
+						coinitiated.getT04_AccNo(),coinitiated.getT04_sheet_BeneName(),coinitiated.getT04_onersaccno(),coinitiated.getT04_onersifsc(),coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getMainPaymentMode(),coinitiated.getNrenro(), coinitiated.getPolicyno());
 			}
@@ -700,9 +721,24 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 		BaseFile getdata = null;
 
-		getdata = jdbctemplate.queryForObject(
-				"select Bene_Name,Remarks,CURRENT_STATUS,IFSC_CODE,CREDIT_ACCOUNT_NO from [SheetKraft].[dbo].[tbl_SamplingOneRs] where CREDIT_ACCOUNT_NO = ?",
-				new OneRsRowMapper(), vaccNo);
+		
+		getdata = jdbctemplate.queryForObject( "SELECT  top(1) Bene_Name, Remarks, CURRENT_STATUS, IFSC_CODE, CREDIT_ACCOUNT_NO  \r\n"
+				+ " FROM [SheetKraft].[dbo].[tbl_SamplingOneRs]  \r\n"
+				+ " WHERE CREDIT_ACCOUNT_NO = ? \r\n"
+				+ " AND formattedDate = ( \r\n"
+				+ " SELECT MAX(formattedDate)  \r\n"
+				+ " FROM [SheetKraft].[dbo].[tbl_SamplingOneRs] \r\n"
+				+ " WHERE CREDIT_ACCOUNT_NO = ?)",
+	//	getdata = jdbctemplate.queryForObject( "select Bene_Name,Remarks,CURRENT_STATUS,IFSC_CODE,CREDIT_ACCOUNT_NO from [SheetKraft].[dbo].[tbl_SamplingOneRs] where CREDIT_ACCOUNT_NO = ?",
+//				getdata = jdbctemplate.queryForObject( "SELECT Bene_Name, Remarks, CURRENT_STATUS, IFSC_CODE, CREDIT_ACCOUNT_NO \r\n"
+//						+ "FROM [SheetKraft].[dbo].[tbl_SamplingOneRs] \r\n"
+//						+ "WHERE CREDIT_ACCOUNT_NO = ? \r\n"
+//						+ "AND upldate = (\r\n"
+//						+ "    SELECT MAX(upldate) \r\n"
+//						+ "    FROM [SheetKraft].[dbo].[tbl_SamplingOneRs] \r\n"
+//						+ "    WHERE CREDIT_ACCOUNT_NO = ?\r\n"
+//						+ ")",
+				new OneRsRowMapper(), vaccNo , vaccNo );
 
 		return getdata;
 	}

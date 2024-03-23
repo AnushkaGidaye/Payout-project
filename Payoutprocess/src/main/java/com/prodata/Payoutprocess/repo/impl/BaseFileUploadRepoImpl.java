@@ -254,29 +254,49 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public List<BaseFileStatus> marqueCount01() {
 
-		List<BaseFileStatus> li = jdbctemplate.query("select  \r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
-				+ "  where T01_Remarks='Ok To Process') as okToProcessOneRs,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
-				+ "  where T01_Flag='Y' and T01_Remarks in ('Need To Be Check','Partial OK') and T01_Remarks != 'No Mandate Found') as checkingDone,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]  \r\n"
-				+ "  where T01_Remarks='Partial OK' and T01_Remarks != 'No Mandate Found' and T01_Flag='N') as partialOkPending,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
-				+ "  where T01_Remarks='Partial OK' and status != 'Discrepancy' and T01_Flag = 'Y') as partialOkDone,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
-				+ "  where T01_Remarks='Need To Be Check' and T01_Remarks != 'No Mandate Found' and T01_Flag='N') as needToBeCheckPending,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks='Need To Be Check'\r\n"
-				+ "  and T01_Remarks='Need To Be Check' and T01_Flag = 'Y`') as needToBeCheckDone,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] \r\n"
-				+ "  where T01_Remarks='One Rs Not Found' and T01_Remarks != 'No Mandate Found' and T01_Flag != 'D') as oneRsNotFound,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
-				+ "  where T01_Remarks= 'Discrepacy' and T01_Flag='N') as discrepancy,\r\n"
-				+ "   (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
-				+ "  where T01_Remarks = 'No Mandate Found' and  T01_Flag = 'Y') as noMandate,\r\n"
-				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Flag = 'Y' ) as consoCount",	new MarqueRowMapper());
+		List<BaseFileStatus> li = jdbctemplate.query("select \r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Remarks='Ok To Process'and T01_Flag = 'Y') as okToProcessOneRs,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] \r\n"
+				+ " where T01_Flag='Y' and T01_Remarks in ('Need To Be Check','Partial OK') and T01_Remarks != 'No Mandate Found') as checkingDone,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks='Partial OK'  and T01_Flag='N') as partialOkPending,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks='Partial OK' and status != 'Discrepancy' and T01_Flag = 'Y') as partialOkDone,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks='Need To Be Check' and T01_Flag='Y') as needToBeCheckPending,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks='Need To Be Check'\r\n"
+				+ " and T01_Remarks='Need To Be Check' and T01_Flag = 'Y`') as needToBeCheckDone,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] \r\n"
+				+ " where T01_Remarks='One Rs Not Found' and T01_Flag != 'Y') as oneRsNotFound,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks like '%Dis%' and T01_Flag = 'Y' ) as discrepancy,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks = 'No Mandate Found' and  T01_Flag = 'Y') as noMandate,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks = 'DataEntryPool' and  T01_Flag = 'Y') as dataEntry,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Flag = 'Y' ) as consoCount\r\n"
+				+ "",	new MarqueRowMapperT01());
 		return li;
 	}
-
+	private static class MarqueRowMapperT01 implements RowMapper<BaseFileStatus> {
+		@Override
+		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
+			BaseFileStatus marque = new BaseFileStatus();
+			marque.setOkToProcessOneRs(rs.getString("okToProcessOneRs"));
+			marque.setCheckingDone(rs.getString("checkingDone"));
+			marque.setPartialOkPending(rs.getString("partialOkPending"));
+			marque.setPartialOk(rs.getString("partialOkDone"));
+			marque.setNeedToBeCheckPending(rs.getString("needToBeCheckPending"));
+			marque.setNeedToBeCheck(rs.getString("needToBeCheckDone"));
+			marque.setOneRsNotFound(rs.getString("oneRsNotFound"));
+			marque.setDiscrepancyCases(rs.getString("discrepancy"));
+			marque.setNoMandate(rs.getString("noMandate"));
+			marque.setDataEntry(rs.getString("dataEntry"));
+			marque.setConsoCount(rs.getString("consoCount"));
+			return marque;
+		}
+	}
 	
 
 }

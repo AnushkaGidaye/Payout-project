@@ -28,7 +28,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
 
 		
-		final String query = "  select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%Ok%' and convert(date,maturitydate,105) between '"
+		final String query = "  select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%Ok%' and T01_Flag = 'Y' and convert(date,maturitydate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query " + query);
@@ -52,9 +52,9 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
 
-		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set T01_discripancyreason=T04_discripancyreason where T01_Remarks like'%Discre%' and T01_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set T01_discripancyreason=T04_finalRemarks where T01_Remarks like'%Discre%' and T01_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
   		
-		final String query = "select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%dis%' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%dis%' and T01_Flag = 'Y' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query2 " + query);
 
@@ -80,7 +80,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
-		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,T01_Remarks FROM [payout].[dbo].[tbl_payoutfileT01] WHERE convert(date,maturitydate,105) BETWEEN '"
+		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,T01_Remarks FROM [payout].[dbo].[tbl_payoutfileT01] WHERE T01_Flag = 'Y' and convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query3 " + query);
@@ -107,7 +107,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<ExportOneRsData> co_initiatedAllOneRsData(String startdate, String enddate) {
 
-		final String query = "select contractno,custfullname,T01_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%One%' and convert(date,maturitydate,105) BETWEEN '"
+		final String query = "select contractno,custfullname,T01_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%One%' and T01_Flag = 'Y' and convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query4 " + query);
@@ -133,7 +133,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<ExportReferToIpru> refertoIpru(String startdate, String enddate) {
 
-		final String query = "select  FORMAT (getdate(), 'dd-MM-yy'),contractno,appno,'','','',custfullname,T01_bankProof_Name,T01_sheet_BeneName,T01_KYCName,'Name Mis Matched' from [payout].[dbo].[tbl_payoutfileT01] where T01_finalRemarks='REFER TO IPRU' AND convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+		final String query = "select  FORMAT (getdate(), 'dd-MM-yy'),contractno,appno,'','','',custfullname,T01_bankProof_Name,T01_sheet_BeneName,T01_KYCName,'Name Mis Matched' from [payout].[dbo].[tbl_payoutfileT01] where T01_finalRemarks='REFER TO IPRU' and T01_Flag = 'Y' AND convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
 
 		System.out.println("query4 " + query);
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportReferToIpru>>() {

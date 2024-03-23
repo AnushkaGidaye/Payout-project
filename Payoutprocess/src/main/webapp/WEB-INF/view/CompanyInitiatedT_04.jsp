@@ -203,7 +203,7 @@
 											id="accountnumber" onblur="getmaccountno(this)"
 											class="readonly" readonly
 											onkeypress="return IsAlphaNumeric(event)"
-											value="${getData.getT04_AccNo()}" name="Accountnumber"
+											value="${getData.getT04_AccNo()}" name="t04_AccNo"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=12><input type="radio"
 											id="yesAcc" name="accNo" value="Yes" style="width: 30px">Yes
@@ -381,15 +381,15 @@
 									<tr>
 										<td><b>Re1 Account Number </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="onersaccno" readonly value="${getData.getT04_AccNo() }"
-											name="onersaccno" onDrag="return false" onDrop="return false"
+											id="t04_onersaccno" readonly value="${getData.getT04_onersaccno() }"
+											name="t04_onersaccno" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>Re1 IFSC code </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="onersifsc" id="onersifsc" readonly
+											name="t04_onersifsc" id="onersifsc" readonly
 											value="${getData.getT04_onersifsc() }" onDrag="return false"
 											onDrop="return false" autocomplete="off" class="readonly"></td>
 									</tr>
@@ -419,7 +419,7 @@
 									<tr>
 										<td><b>Re1 Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="onersname" id="onersname" readonly tabindex=-1
+											name="t04_sheet_BeneName" id="onersname" readonly tabindex=-1
 											value="${getData.getT04_sheet_BeneName() }" style="width: 360px"
 											class="readonly"></td>
 									</tr>

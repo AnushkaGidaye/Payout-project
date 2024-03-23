@@ -447,7 +447,7 @@ $(document).ready(function() {
 								$("#epmCallDesc").val(data.epmCallDesc);
 								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.t04_AccNo);
-								$("#Vaccountnumber").val(data.accountnumber);
+								$("#Vaccountnumber").val(data.t04_AccNo);
 								$("#ifscCode").val(data.ifsccode);
 								$("#nmcode").val(data.bankacc);
 							//	$("#nmcode").val(data.nmcode);
@@ -501,25 +501,29 @@ $(document).ready(function() {
 								$("#epmRecevDate").val(data.epmRecevDate);
 								$("#epmCallDesc").val(data.epmCallDesc);
 								$("#epmAccNumber").val(data.epmAccNumber);
-								$("#epmAccNumber1").val(data.epmAccNumber);
-
-								$("#accountnumber").val(data.accountnumber);
-								$("#Vaccountnumber").val(data.vaccountnumber);
-								$("#ifsccode").val(data.ifsccode);
-								$("#nmcode").val(data.nmcode);
+								$("#accountnumber").val(data.t01_AccNo);
+								$("#Vaccountnumber").val(data.accountnumber);
+								$("#ifscCode").val(data.ifsccode);
+								$("#nmcode").val(data.bankacc);
+							//	$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
 								$("#mmicrCode").val(data.micrcode);
 								$("#mergeifsc").val(data.mergeifsc);
 								$("#bankname").val(data.bankname);
 								$("#branchname").val(data.branchname);
-								$("#onersname").val(data.onersname);
-								$("#onersaccno").val(data.onersaccno);
-								$("#onersifsc").val(data.onersifsc);
-								$("#bankStatus").val(data.bankStatus);
-								$("#bankRemark").val(data.bankRemarks);
+								$("#onersname").val(data.t01_sheet_BeneName);
+								$("#onersaccno").val(data.t01_onersaccno);
+								$("#onersifsc").val(data.t01_onersifsc);
+								$("#bankStatus").val(data.t01_bank_status);
+								$("#bankRemark").val(data.t01_bank_remark);
 								$("#customername").val(data.customername);
-								$("#customername1").val(data.customername);
+							 	$("#srcebus").val(data.srcebus);
+								$("#trusteeID").val(data.trusteeclientid);
+								$("#trusteeName").val(data.trusteename);
+								$("#Vaccountnumber").val(data.t01_AccNo);
+							 	$("#disreasont1").val(data.t01discripancyreason);
+
 
 							}
 
@@ -1029,9 +1033,9 @@ $(document).ready(function() {
 		
     var ifscCodeValue = $(this).val(); // Get the value of #ifscCode element
     var ifsc = ifscCodeValue.substring(0, 4); // Extract the first 4 characters
-		 var ss = 'ICIC0000001'; // Assuming this is the correct value you want to compare with ifscCodeValue
+		 var ss = 'ICIC'; // Assuming this is the correct value you want to compare with ifscCodeValue
 
-		 if (ifscCodeValue === ss) {
+		 if (ifsc === ss) {
 			 $("#nmcode").val('000229000');
 			 var mai =  $("#mainPaymentMode").val('5');
       		 var mai2 =  $("#mainPaymentMode2").val('5');
