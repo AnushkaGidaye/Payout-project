@@ -28,17 +28,25 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.SurrenderModel;
 import com.prodata.Payoutprocess.repo.SurrenderRepo;
+import com.prodata.Payoutprocess.repo.impl.SurrenderRepoImpl;
 
 @Service
 public class SurrenderExportReport implements ExportProcessor {
 
 	@Autowired
 	SurrenderRepo surrenderRepo;
+
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+
+	@Autowired
+	SurrenderRepoImpl surrenderRepoImpl;
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
@@ -71,25 +79,49 @@ public class SurrenderExportReport implements ExportProcessor {
 
 		XSSFRow rowHeader04 = sheet4.createRow(4);
 		XSSFCell headerCell107 = rowHeader04.createCell(1);
+		XSSFCell headerCellv1 = rowHeader04.createCell(2);
+		XSSFCell headerCellv2 = rowHeader04.createCell(3);
+		XSSFCell headerCellv3 = rowHeader04.createCell(4);
+		XSSFCell headerCellv4 = rowHeader04.createCell(5);
+		XSSFCell headerCellv5 = rowHeader04.createCell(6);
+		XSSFCell headerCellv6 = rowHeader04.createCell(7);
+		XSSFCell headerCellv7 = rowHeader04.createCell(8);
+		XSSFCell headerCellv8 = rowHeader04.createCell(9);
+		XSSFCell headerCellv9 = rowHeader04.createCell(10);
+
+//		XSSFCell headerCell107 = rowHeader04.createCell(1);
+//		XSSFCell headerCell107 = rowHeader04.createCell(1);
+//		XSSFCell headerCell107 = rowHeader04.createCell(1);
+//		XSSFCell headerCell107 = rowHeader04.createCell(1);
+//		XSSFCell headerCell107 = rowHeader04.createCell(1);
 
 		XSSFRow rowHeader05 = sheet4.createRow(5);
 		XSSFCell headerCell108 = rowHeader05.createCell(1);
+		XSSFCell headerCellvIP1 = rowHeader05.createCell(2);
+		XSSFCell headerCellvIP2 = rowHeader05.createCell(3);
+		XSSFCell headerCellvIP3 = rowHeader05.createCell(4);
+		XSSFCell headerCellvIP4 = rowHeader05.createCell(5);
+		XSSFCell headerCellvIP5 = rowHeader05.createCell(6);
+		XSSFCell headerCellvIP6 = rowHeader05.createCell(7);
+		XSSFCell headerCellvIP7 = rowHeader05.createCell(8);
+		XSSFCell headerCellvIP8 = rowHeader05.createCell(9);
+		XSSFCell headerCellvIP9 = rowHeader05.createCell(10);
 
 		///////////////////////////
 
-		XSSFRow rowHeader06 = sheet4.createRow(6);
-		XSSFCell headerCell201 = rowHeader06.createCell(1);
+//		XSSFRow rowHeader06 = sheet4.createRow(6);
+//		XSSFCell headerCell201 = rowHeader06.createCell(1);
 
-		XSSFRow rowHeader07 = sheet4.createRow(7);
+		XSSFRow rowHeader07 = sheet4.createRow(6);
 		XSSFCell headerCell110 = rowHeader07.createCell(1);
 
-		XSSFRow rowHeader08 = sheet4.createRow(8);
+		XSSFRow rowHeader08 = sheet4.createRow(7);
 		XSSFCell headerCell113 = rowHeader08.createCell(1);
 
-		XSSFRow rowHeader09 = sheet4.createRow(9);
+		XSSFRow rowHeader09 = sheet4.createRow(8);
 		XSSFCell headerCell114 = rowHeader09.createCell(1);
 
-		XSSFRow rowHeader10 = sheet4.createRow(10);
+		XSSFRow rowHeader10 = sheet4.createRow(9);
 		XSSFCell headerCell115 = rowHeader10.createCell(1);
 
 		XSSFFont font30 = workbook.createFont();
@@ -139,8 +171,6 @@ public class SurrenderExportReport implements ExportProcessor {
 		style33.setBorderBottom(BorderStyle.THIN);
 		style33.setBorderRight(BorderStyle.THIN);
 		style33.setBorderLeft(BorderStyle.THIN);
-		style33.setFillForegroundColor(IndexedColors.GREY_50_PERCENT.getIndex());
-		style33.setFillPattern(CellStyle.SOLID_FOREGROUND);
 
 //
 //		sheet4.addMergedRegion(CellRangeAddress.valueOf("B2:L2"));
@@ -159,6 +189,17 @@ public class SurrenderExportReport implements ExportProcessor {
 
 		///////////////////////////////////////////////// Pivote table
 		///////////////////////////////////////////////// sheet/////////////////////////
+//
+//		String value1 = jdbcTemplate.queryForObject(
+//				"select owner,ageing , count(*) from tbl_surrender where owner='CAMS'  group by owner, ageing order by owner, ageing",
+//				String.class);
+
+		List<SurrenderModel> camslist = surrenderRepoImpl.MisPivot("CAMS");
+		
+		List<SurrenderModel>  iprulist = surrenderRepoImpl.MisPivotIp("IPRU");
+
+
+		List<SurrenderModel> camslistipru = surrenderRepoImpl.MisPivotStatus("IPRU");
 
 		headerCell01.setCellValue("Surrender MIS as on " + today);
 		headerCell01.setCellStyle(style30);
@@ -202,17 +243,229 @@ public class SurrenderExportReport implements ExportProcessor {
 		headerCell107.setCellValue("CAMS");
 		headerCell107.setCellStyle(style31);
 
+		// iterate on cams ageing values
+
+		int dg15 = 0, d15 = 0, d14 = 0, d11 = 0, d8 = 0, d5 = 0, d3 = 0, d2 = 0;
+		for (int indx = 0; indx < camslist.size(); indx++) {
+
+			if (camslist.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+				dg15 = camslist.get(indx).getCount();
+			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
+				d15 = camslist.get(indx).getCount();
+
+			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
+				d14 = camslist.get(indx).getCount();
+
+			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
+				d11 = camslist.get(indx).getCount();
+
+			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+				d8 = camslist.get(indx).getCount();
+
+			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+				d5 = camslist.get(indx).getCount();
+
+			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
+				d3 = camslist.get(indx).getCount();
+
+			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
+				d2 = camslist.get(indx).getCount();
+
+			}
+		}
+
+		headerCellv1.setCellValue(dg15);
+		headerCellv1.setCellStyle(style31);
+
+		headerCellv2.setCellValue(d15);
+		headerCellv2.setCellStyle(style31);
+
+		headerCellv3.setCellValue(d14);
+		headerCellv3.setCellStyle(style31);
+
+		headerCellv4.setCellValue(d11);
+		headerCellv4.setCellStyle(style31);
+
+		headerCellv5.setCellValue(d8);
+		headerCellv5.setCellStyle(style31);
+
+		headerCellv6.setCellValue(d5);
+		headerCellv6.setCellStyle(style31);
+
+		headerCellv7.setCellValue(d3);
+		headerCellv7.setCellStyle(style31);
+
+		headerCellv8.setCellValue(d2);
+		headerCellv8.setCellStyle(style31);
+
+		headerCellv9.setCellValue(dg15 + d15 + d14 + d11 + d8 + d5 + d3 + d2);
+		headerCellv9.setCellStyle(style31);
+
+		//IPRU subtype iteration
+
 		headerCell108.setCellValue("IPRU");
 		headerCell108.setCellStyle(style31);
+		
+		int dgi15 = 0, di15 = 0, di14 = 0, di11 = 0, di8 = 0, di5 = 0, di3 = 0, di2 = 0;
+		for (int indx = 0; indx < iprulist.size(); indx++) {
 
-		headerCell110.setCellValue("PRODATA");
-		headerCell110.setCellStyle(style31);
+			if (iprulist.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+				dgi15 = iprulist.get(indx).getCount();
+			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
+				di15 = iprulist.get(indx).getCount();
 
-		headerCell113.setCellValue("Closed");
-		headerCell113.setCellStyle(style31);
+			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
+				di14 = iprulist.get(indx).getCount();
 
-		headerCell114.setCellValue("Grand Total");
-		headerCell114.setCellStyle(style30);
+			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
+				di11 = iprulist.get(indx).getCount();
+
+			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+				di8 = iprulist.get(indx).getCount();
+
+			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+				di5 = iprulist.get(indx).getCount();
+
+			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
+				di3 = iprulist.get(indx).getCount();
+
+			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
+				di2 = iprulist.get(indx).getCount();
+
+			}
+		}
+		
+
+		headerCellvIP1.setCellValue(dgi15);
+		headerCellvIP1.setCellStyle(style31);
+
+		headerCellvIP2.setCellValue(di15);
+		headerCellvIP2.setCellStyle(style31);
+
+		headerCellvIP3.setCellValue(di14);
+		headerCellvIP3.setCellStyle(style31);
+
+		headerCellvIP4.setCellValue(di11);
+		headerCellvIP4.setCellStyle(style31);
+
+		headerCellvIP5.setCellValue(di8);
+		headerCellvIP5.setCellStyle(style31);
+
+		headerCellvIP6.setCellValue(di5);
+		headerCellvIP6.setCellStyle(style31);
+
+		headerCellvIP7.setCellValue(di3);
+		headerCellvIP7.setCellStyle(style31);
+
+		headerCellvIP8.setCellValue(di2);
+		headerCellvIP8.setCellStyle(style31);
+
+		headerCellvIP9.setCellValue(dgi15 + di15 + di14 + di11 + di8 + di5 + di3 + di2);
+		headerCellvIP9.setCellStyle(style31);
+
+		//IPRU subtype iteration
+		int dgiv15 = 0, div15 = 0, div14 = 0, div11 = 0, div8 = 0, div5 = 0, div3 = 0, div2 = 0;
+		String remark1 = "";
+		int prorow= 6 ;
+		for (int indx = 0; indx < camslistipru.size(); indx++) {
+			
+			if(!remark1.equalsIgnoreCase(camslistipru.get(indx).getRemark())) {
+				if(!remark1.equals("")) {
+					
+					XSSFRow rowHeaderpv = sheet4.createRow(prorow ++);
+					XSSFCell headerCellpro = rowHeaderpv.createCell(1);
+					XSSFCell headerCellpro1 = rowHeaderpv.createCell(2);
+					XSSFCell headerCellpro2 = rowHeaderpv.createCell(3);
+					XSSFCell headerCellpro3 = rowHeaderpv.createCell(4);
+					XSSFCell headerCellpro4 = rowHeaderpv.createCell(5);
+					XSSFCell headerCellpro5 = rowHeaderpv.createCell(6);
+					XSSFCell headerCellpro6 = rowHeaderpv.createCell(7);
+					XSSFCell headerCellpro7 = rowHeaderpv.createCell(8);
+					XSSFCell headerCellpro8 = rowHeaderpv.createCell(9);
+					XSSFCell headerCellpro9 = rowHeaderpv.createCell(10);
+
+					headerCellpro.setCellValue(remark1);
+					headerCellpro.setCellStyle(style31);
+					
+					headerCellpro1.setCellValue(dgiv15);
+					headerCellpro1.setCellStyle(style33);
+
+					headerCellpro2.setCellValue(div15);
+					headerCellpro2.setCellStyle(style33);
+
+					headerCellpro3.setCellValue(div14);
+					headerCellpro3.setCellStyle(style33);
+
+					headerCellpro4.setCellValue(div11);
+					headerCellpro4.setCellStyle(style33);
+
+					headerCellpro5.setCellValue(div8);
+					headerCellpro5.setCellStyle(style33);
+
+					headerCellpro6.setCellValue(div5);
+					headerCellpro6.setCellStyle(style33);
+
+					headerCellpro7.setCellValue(div3);
+					headerCellpro7.setCellStyle(style33);
+
+					headerCellpro8.setCellValue(div2);
+					headerCellpro8.setCellStyle(style33);
+
+					headerCellpro9.setCellValue(dgiv15 + div15 + div14 + div11 + div8 + div5 + div3 + div2);
+					headerCellpro9.setCellStyle(style33);
+				}
+				
+				remark1 = camslistipru.get(indx).getRemark();
+			} else {
+				
+				if (camslistipru.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+					dgiv15 = camslistipru.get(indx).getCount();
+				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
+					div15 = camslistipru.get(indx).getCount();
+
+				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
+					div14 = camslistipru.get(indx).getCount();
+
+				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
+					div11 = camslistipru.get(indx).getCount();
+
+				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+					div8 = camslistipru.get(indx).getCount();
+
+				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+					div5 = camslistipru.get(indx).getCount();
+
+				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
+					div3 = camslistipru.get(indx).getCount();
+
+				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
+					div2 = camslistipru.get(indx).getCount();
+
+				}
+			}
+			
+		
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+//		headerCell108.setCellValue("IPRU");
+//		headerCell108.setCellStyle(style31);
+//
+//		headerCell110.setCellValue("PRODATA");
+//		headerCell110.setCellStyle(style31);
+//
+//		headerCell113.setCellValue("Closed");
+//		headerCell113.setCellStyle(style31);
+//
+//		headerCell114.setCellValue("Grand Total");
+//		headerCell114.setCellStyle(style30);
 
 		////////////////////////////////////////////////////////////////////// Main
 

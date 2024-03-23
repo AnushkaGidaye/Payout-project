@@ -16,11 +16,20 @@ public class SurrenderModel {
 			ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
 			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason, mwpaName,
 			mwpaclientID, tofCase, policyStatus, reason, holdsubtypeold, ldrDate, callClosedreason, holdTilldate;
+	int count;
 
 	Double lpps_amount;
 	
 	
 	
+
+	public int getCount() {
+		return count;
+	}
+
+	public void setCount(int count) {
+		this.count = count;
+	}
 
 	public String getLdrDate() {
 		return ldrDate;
@@ -968,6 +977,8 @@ public class SurrenderModel {
 
 
 
+
+
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -1008,7 +1019,8 @@ public class SurrenderModel {
 				+ nameconfirmation + ", reversalReason=" + reversalReason + ", mwpaName=" + mwpaName + ", mwpaclientID="
 				+ mwpaclientID + ", tofCase=" + tofCase + ", policyStatus=" + policyStatus + ", reason=" + reason
 				+ ", holdsubtypeold=" + holdsubtypeold + ", ldrDate=" + ldrDate + ", callClosedreason="
-				+ callClosedreason + ", holdTilldate=" + holdTilldate + ", lpps_amount=" + lpps_amount + "]";
+				+ callClosedreason + ", holdTilldate=" + holdTilldate + ", count=" + count + ", lpps_amount="
+				+ lpps_amount + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,

@@ -647,13 +647,13 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update a set a.Mapp_Flag='Processed', a.Current_Status='Payment Disbursed', a.Remark='Payment Disbursed' , a.Payment_done='Y', a.Call_closed_reason='Payment Disbursed' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date not in ('PENDING','Hold','PRN REVERSED') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.PRN_NUMBER =b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Policy on Hold', a.Remark='Policy on Hold' from  tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date in ('PENDING') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold' from  tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date in ('PENDING') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from  tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date in ('PENDING') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Policy on Hold', a.Remark='Policy on Hold'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
 				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
@@ -1255,6 +1255,78 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public List<SurrenderModel> MisPivot(String owner) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select owner,ageing , count(*) as count from tbl_surrender where owner=?  group by owner, ageing order by owner, ageing",
+				new surrenderCaseRowMapperMIS(), owner);
+		return l;
+	}
+
+	private static class surrenderCaseRowMapperMIS implements RowMapper<SurrenderModel> {
+		@Override
+		public SurrenderModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			SurrenderModel surrender = new SurrenderModel();
+			surrender.setOwner(rs.getString("owner"));
+			surrender.setAgeing(rs.getString("ageing"));
+			surrender.setCount(rs.getInt("count"));
+
+			return surrender;
+		}
+	}
+
+	@Override
+	public List<SurrenderModel> MisPivotIp(String owner) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select owner,ageing , count(*) as count from tbl_surrender where owner=?  group by owner, ageing order by owner, ageing",
+				new surrenderCaseRowMapperMIS(), owner);
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> MisPivotStatus(String owner) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select owner,Current_Status, ageing, count(*) as count from tbl_surrender where owner=?  group by owner, Current_Status, ageing order by owner, Current_Status",
+				new surrenderCaseRowMapperMISStatus(), owner);
+		return l;
+	}
+
+	private static class surrenderCaseRowMapperMISStatus implements RowMapper<SurrenderModel> {
+		@Override
+		public SurrenderModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			SurrenderModel surrender = new SurrenderModel();
+			surrender.setOwner(rs.getString("owner"));
+			surrender.setAgeing(rs.getString("ageing"));
+			surrender.setCount(rs.getInt("count"));
+			surrender.setRemark(rs.getString("Current_Status"));
+
+			return surrender;
+		}
+	}
+
+//	@Override
+//	public List<SurrenderModel> PivotTable() {
+//		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'J2','','' from [payout].[dbo].tbl_surrender Where Mapp_Flag='DiscrepancyY' and callsource in ('CSU', 'CSU-Corres', 'CSU-Fin Tran')";
+//
+//		System.out.println(" " + query);
+//		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
+//			@Override
+//			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+//				List<SurrenderModel> studentList = new ArrayList<SurrenderModel>();
+//				while (rs.next()) {
+//					SurrenderModel student = new SurrenderModel(rs.getString(1), rs.getString(2), rs.getString(3),
+//							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8));
+//
+//					studentList.add(student);
+//				}
+//				return studentList;
+//			}
+//		});
+//	}
+
+	@Override
 	public List<SurrenderModel> SurrenderExport() {
 
 		jdbctemplate.update(
@@ -1267,10 +1339,10 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update tbl_surrender set SPAARCREMARKS = assignmetRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution')");
+				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution','100% TOF Done')");
 
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch')");
+				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold')");
 
 		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
 
