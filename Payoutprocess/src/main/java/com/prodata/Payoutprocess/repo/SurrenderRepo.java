@@ -179,4 +179,15 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyno, HttpSession s);
 
+
+
+	List<SurrenderModel> MisPivot(String owner);
+
+	List<SurrenderModel> MisPivotStatus(String owner);
+
+	List<SurrenderModel> MisPivotIp(String owner);
+	
+	
+	
+
 }
