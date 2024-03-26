@@ -195,9 +195,8 @@ public class SurrenderExportReport implements ExportProcessor {
 //				String.class);
 
 		List<SurrenderModel> camslist = surrenderRepoImpl.MisPivot("CAMS");
-		
-		List<SurrenderModel>  iprulist = surrenderRepoImpl.MisPivotIp("IPRU");
 
+		List<SurrenderModel> iprulist = surrenderRepoImpl.MisPivotIp("IPRU");
 
 		List<SurrenderModel> camslistipru = surrenderRepoImpl.MisPivotStatus("IPRU");
 
@@ -250,6 +249,7 @@ public class SurrenderExportReport implements ExportProcessor {
 
 			if (camslist.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
 				dg15 = camslist.get(indx).getCount();
+
 			} else if (camslist.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
 				d15 = camslist.get(indx).getCount();
 
@@ -274,105 +274,107 @@ public class SurrenderExportReport implements ExportProcessor {
 			}
 		}
 
-		headerCellv1.setCellValue(dg15);
+		headerCellv1.setCellValue(dg15 == 0 ? "" : dg15 + "");
 		headerCellv1.setCellStyle(style31);
 
-		headerCellv2.setCellValue(d15);
+		headerCellv2.setCellValue(d15 == 0 ? "" : d15 + "");
 		headerCellv2.setCellStyle(style31);
 
-		headerCellv3.setCellValue(d14);
+		headerCellv3.setCellValue(d14 == 0 ? "" : d14 + "");
 		headerCellv3.setCellStyle(style31);
 
-		headerCellv4.setCellValue(d11);
+		headerCellv4.setCellValue(d11 == 0 ? "" : d11 + "");
 		headerCellv4.setCellStyle(style31);
 
-		headerCellv5.setCellValue(d8);
+		headerCellv5.setCellValue(d8 == 0 ? "" : d8 + "");
 		headerCellv5.setCellStyle(style31);
 
-		headerCellv6.setCellValue(d5);
+		headerCellv6.setCellValue(d5 == 0 ? "" : d5 + "");
 		headerCellv6.setCellStyle(style31);
 
-		headerCellv7.setCellValue(d3);
+		headerCellv7.setCellValue(d3 == 0 ? "" : d3 + "");
 		headerCellv7.setCellStyle(style31);
 
-		headerCellv8.setCellValue(d2);
+		headerCellv8.setCellValue(d2 == 0 ? "" : d2 + "");
 		headerCellv8.setCellStyle(style31);
 
 		headerCellv9.setCellValue(dg15 + d15 + d14 + d11 + d8 + d5 + d3 + d2);
 		headerCellv9.setCellStyle(style31);
 
-		//IPRU subtype iteration
+		// IPRU subtype iteration
 
 		headerCell108.setCellValue("IPRU");
 		headerCell108.setCellStyle(style31);
-		
+
 		int dgi15 = 0, di15 = 0, di14 = 0, di11 = 0, di8 = 0, di5 = 0, di3 = 0, di2 = 0;
+
 		for (int indx = 0; indx < iprulist.size(); indx++) {
 
 			if (iprulist.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
-				dgi15 = iprulist.get(indx).getCount();
+				dgi15 += iprulist.get(indx).getCount();
 			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
-				di15 = iprulist.get(indx).getCount();
+				di15 += iprulist.get(indx).getCount();
 
 			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
-				di14 = iprulist.get(indx).getCount();
+				di14 += iprulist.get(indx).getCount();
 
 			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
-				di11 = iprulist.get(indx).getCount();
+				di11 += iprulist.get(indx).getCount();
 
 			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-				di8 = iprulist.get(indx).getCount();
+				di8 += iprulist.get(indx).getCount();
 
 			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-				di5 = iprulist.get(indx).getCount();
+				di5 += iprulist.get(indx).getCount();
 
 			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
-				di3 = iprulist.get(indx).getCount();
+				di3 += iprulist.get(indx).getCount();
 
 			} else if (iprulist.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
-				di2 = iprulist.get(indx).getCount();
+				di2 += iprulist.get(indx).getCount();
 
 			}
 		}
-		
 
-		headerCellvIP1.setCellValue(dgi15);
+		headerCellvIP1.setCellValue(dgi15 == 0 ? "" : dgi15 + "");
 		headerCellvIP1.setCellStyle(style31);
 
-		headerCellvIP2.setCellValue(di15);
+		headerCellvIP2.setCellValue(di15 == 0 ? "" : di15 + "");
 		headerCellvIP2.setCellStyle(style31);
 
-		headerCellvIP3.setCellValue(di14);
+		headerCellvIP3.setCellValue(di14 == 0 ? "" : di14 + "");
 		headerCellvIP3.setCellStyle(style31);
 
-		headerCellvIP4.setCellValue(di11);
+		headerCellvIP4.setCellValue(di11 == 0 ? "" : di11 + "");
 		headerCellvIP4.setCellStyle(style31);
 
-		headerCellvIP5.setCellValue(di8);
+		headerCellvIP5.setCellValue(di8 == 0 ? "" : di8 + "");
 		headerCellvIP5.setCellStyle(style31);
 
-		headerCellvIP6.setCellValue(di5);
+		headerCellvIP6.setCellValue(di5 == 0 ? "" : di5 + "");
 		headerCellvIP6.setCellStyle(style31);
 
-		headerCellvIP7.setCellValue(di3);
+		headerCellvIP7.setCellValue(di3 == 0 ? "" : di3 + "");
 		headerCellvIP7.setCellStyle(style31);
 
-		headerCellvIP8.setCellValue(di2);
+		headerCellvIP8.setCellValue(di2 == 0 ? "" : di2 + "");
 		headerCellvIP8.setCellStyle(style31);
 
 		headerCellvIP9.setCellValue(dgi15 + di15 + di14 + di11 + di8 + di5 + di3 + di2);
 		headerCellvIP9.setCellStyle(style31);
 
-		//IPRU subtype iteration
+		// IPRU subtype iteration
 		int dgiv15 = 0, div15 = 0, div14 = 0, div11 = 0, div8 = 0, div5 = 0, div3 = 0, div2 = 0;
 		String remark1 = "";
-		int prorow= 6 ;
+		int prorow = 6;
 		for (int indx = 0; indx < camslistipru.size(); indx++) {
-			
-			if(!remark1.equalsIgnoreCase(camslistipru.get(indx).getRemark())) {
-				if(!remark1.equals("")) {
-					
-					XSSFRow rowHeaderpv = sheet4.createRow(prorow ++);
+
+			if (!remark1.equalsIgnoreCase(camslistipru.get(indx).getRemark())) {
+				if (!remark1.equals("")) {
+
+//		            remark1 = camslistipru.get(indx).getRemark();
+
+					XSSFRow rowHeaderpv = sheet4.createRow(prorow++);
 					XSSFCell headerCellpro = rowHeaderpv.createCell(1);
 					XSSFCell headerCellpro1 = rowHeaderpv.createCell(2);
 					XSSFCell headerCellpro2 = rowHeaderpv.createCell(3);
@@ -386,78 +388,110 @@ public class SurrenderExportReport implements ExportProcessor {
 
 					headerCellpro.setCellValue(remark1);
 					headerCellpro.setCellStyle(style31);
-					
-					headerCellpro1.setCellValue(dgiv15);
+
+					headerCellpro1.setCellValue(dgiv15 == 0 ? "" : dgiv15 + "");
 					headerCellpro1.setCellStyle(style33);
 
-					headerCellpro2.setCellValue(div15);
+					headerCellpro2.setCellValue(div15 == 0 ? "" : div15 + "");
 					headerCellpro2.setCellStyle(style33);
 
-					headerCellpro3.setCellValue(div14);
+					headerCellpro3.setCellValue(div14 == 0 ? "" : div14 + "");
 					headerCellpro3.setCellStyle(style33);
 
-					headerCellpro4.setCellValue(div11);
+					headerCellpro4.setCellValue(div11 == 0 ? "" : div11 + "");
 					headerCellpro4.setCellStyle(style33);
 
-					headerCellpro5.setCellValue(div8);
+					headerCellpro5.setCellValue(div8 == 0 ? "" : div8 + "");
 					headerCellpro5.setCellStyle(style33);
 
-					headerCellpro6.setCellValue(div5);
+					headerCellpro6.setCellValue(div5 == 0 ? "" : div5 + "");
 					headerCellpro6.setCellStyle(style33);
 
-					headerCellpro7.setCellValue(div3);
+					headerCellpro7.setCellValue(div3 == 0 ? "" : div3 + "");
 					headerCellpro7.setCellStyle(style33);
 
-					headerCellpro8.setCellValue(div2);
+					headerCellpro8.setCellValue(div2 == 0 ? "" : div2 + "");
 					headerCellpro8.setCellStyle(style33);
 
 					headerCellpro9.setCellValue(dgiv15 + div15 + div14 + div11 + div8 + div5 + div3 + div2);
 					headerCellpro9.setCellStyle(style33);
 				}
-				
+
 				remark1 = camslistipru.get(indx).getRemark();
-			} else {
-				
-				if (camslistipru.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
-					dgiv15 = camslistipru.get(indx).getCount();
-				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
-					div15 = camslistipru.get(indx).getCount();
+				dgiv15 = 0;
+				div15 = 0;
+				div14 = 0;
+				div11 = 0;
+				div8 = 0;
+				div5 = 0;
+				div3 = 0;
+				div2 = 0;
 
-				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
-					div14 = camslistipru.get(indx).getCount();
-
-				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
-					div11 = camslistipru.get(indx).getCount();
-
-				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-					div8 = camslistipru.get(indx).getCount();
-
-				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					div5 = camslistipru.get(indx).getCount();
-
-				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
-					div3 = camslistipru.get(indx).getCount();
-
-				} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
-					div2 = camslistipru.get(indx).getCount();
-
-				}
 			}
-			
-		
+			if (camslistipru.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+				dgiv15 += camslistipru.get(indx).getCount();
+			} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
+				div15 += camslistipru.get(indx).getCount();
+			} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
+				div14 += camslistipru.get(indx).getCount();
+			} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
+				div11 += camslistipru.get(indx).getCount();
+			} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+				div8 += camslistipru.get(indx).getCount();
+			} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+				div5 += camslistipru.get(indx).getCount();
+			} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
+				div3 += camslistipru.get(indx).getCount();
+			} else if (camslistipru.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
+				div2 += camslistipru.get(indx).getCount();
+			}
 		}
-		
-		
-		
-		
-		
-		
-		
-		
-		
-//		headerCell108.setCellValue("IPRU");
-//		headerCell108.setCellStyle(style31);
-//
+
+		if (!remark1.equals("")) {
+			XSSFRow rowHeaderpv = sheet4.createRow(prorow++);
+			XSSFCell headerCellpro = rowHeaderpv.createCell(1);
+			XSSFCell headerCellpro1 = rowHeaderpv.createCell(2);
+			XSSFCell headerCellpro2 = rowHeaderpv.createCell(3);
+			XSSFCell headerCellpro3 = rowHeaderpv.createCell(4);
+			XSSFCell headerCellpro4 = rowHeaderpv.createCell(5);
+			XSSFCell headerCellpro5 = rowHeaderpv.createCell(6);
+			XSSFCell headerCellpro6 = rowHeaderpv.createCell(7);
+			XSSFCell headerCellpro7 = rowHeaderpv.createCell(8);
+			XSSFCell headerCellpro8 = rowHeaderpv.createCell(9);
+			XSSFCell headerCellpro9 = rowHeaderpv.createCell(10);
+
+			headerCellpro.setCellValue(remark1);
+			headerCellpro.setCellStyle(style31);
+
+			headerCellpro1.setCellValue(dgiv15 == 0 ? "" : dgiv15 + "");
+			headerCellpro1.setCellStyle(style33);
+
+			headerCellpro2.setCellValue(div15 == 0 ? "" : div15 + "");
+			headerCellpro2.setCellStyle(style33);
+
+			headerCellpro3.setCellValue(div14 == 0 ? "" : div14 + "");
+			headerCellpro3.setCellStyle(style33);
+
+			headerCellpro4.setCellValue(div11 == 0 ? "" : div11 + "");
+			headerCellpro4.setCellStyle(style33);
+
+			headerCellpro5.setCellValue(div8 == 0 ? "" : div8 + "");
+			headerCellpro5.setCellStyle(style33);
+
+			headerCellpro6.setCellValue(div5 == 0 ? "" : div5 + "");
+			headerCellpro6.setCellStyle(style33);
+
+			headerCellpro7.setCellValue(div3 == 0 ? "" : div3 + "");
+			headerCellpro7.setCellStyle(style33);
+
+			headerCellpro8.setCellValue(div2 == 0 ? "" : div2 + "");
+			headerCellpro8.setCellStyle(style33);
+
+			headerCellpro9.setCellValue(dgiv15 + div15 + div14 + div11 + div8 + div5 + div3 + div2);
+			headerCellpro9.setCellStyle(style33);
+		}
+
+		////////////// prodata iteration
 //		headerCell110.setCellValue("PRODATA");
 //		headerCell110.setCellStyle(style31);
 //
@@ -466,7 +500,8 @@ public class SurrenderExportReport implements ExportProcessor {
 //
 //		headerCell114.setCellValue("Grand Total");
 //		headerCell114.setCellStyle(style30);
-
+		
+	
 		////////////////////////////////////////////////////////////////////// Main
 
 //		XSSFWorkbook workbook = new XSSFWorkbook();
