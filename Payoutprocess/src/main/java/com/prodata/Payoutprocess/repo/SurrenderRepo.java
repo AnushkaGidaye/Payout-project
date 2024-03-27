@@ -186,6 +186,14 @@ public interface SurrenderRepo {
 	List<SurrenderModel> MisPivotStatus(String owner);
 
 	List<SurrenderModel> MisPivotIp(String owner);
+
+	List<SurrenderModel> MisPivotpd(String owner);
+
+	List<SurrenderModel> MisPivotStatuspd(String owner);
+
+	List<SurrenderModel> MisPivotcl(String owner);
+
+	List<SurrenderModel> MisPivotStatuscl(String owner);
 	
 	
 	
