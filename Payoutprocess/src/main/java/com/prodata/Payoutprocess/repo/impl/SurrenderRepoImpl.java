@@ -1285,7 +1285,43 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
+	public List<SurrenderModel> MisPivotcl(String owner) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select owner,ageing , count(*) as count from tbl_surrender where owner=?  group by owner, ageing order by owner, ageing",
+				new surrenderCaseRowMapperMIS(), owner);
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> MisPivotpd(String owner) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select owner,ageing , count(*) as count from tbl_surrender where owner=?  group by owner, ageing order by owner, ageing",
+				new surrenderCaseRowMapperMIS(), owner);
+		return l;
+	}
+
+	@Override
 	public List<SurrenderModel> MisPivotStatus(String owner) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select owner,Current_Status, ageing, count(*) as count from tbl_surrender where owner=?  group by owner, Current_Status, ageing order by owner, Current_Status",
+				new surrenderCaseRowMapperMISStatus(), owner);
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> MisPivotStatuspd(String owner) {
+
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select owner,Current_Status, ageing, count(*) as count from tbl_surrender where owner=?  group by owner, Current_Status, ageing order by owner, Current_Status",
+				new surrenderCaseRowMapperMISStatus(), owner);
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> MisPivotStatuscl(String owner) {
 
 		List<SurrenderModel> l = jdbctemplate.query(
 				"select owner,Current_Status, ageing, count(*) as count from tbl_surrender where owner=?  group by owner, Current_Status, ageing order by owner, Current_Status",
@@ -1341,8 +1377,11 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution','100% TOF Done' ,'Allocation Done - Transaction Not Triggered')");
 
+//		jdbctemplate.update(
+//				"UPDATE tbl_surrender SET owner = 'CALL CLOSED' WHERE Current_Status in ('100% TOF Done', 'Surrender Reinstatment Done')");
+
 		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool')");
+				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
 
 		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
 
