@@ -875,6 +875,7 @@ public class SurrenderExportReport implements ExportProcessor {
 			headerCellpro9.setCellStyle(style31);
 		}
 
+
 		XSSFRow grandTotalRow = sheet4.createRow(prorow21++);
 		XSSFCell grandTotalCell = grandTotalRow.createCell(1);
 		XSSFCell grandTotalCell1 = grandTotalRow.createCell(2);

@@ -97,6 +97,8 @@
 											<option>CallClosedToday</option>
 											<option>Ageing</option>
 											<option>CALL ID FINAL STATUS</option>
+											<option>PayoutSPOC</option>
+											
 											
 										</select>
 											</div>
