@@ -15,6 +15,10 @@
                 value: 'Ownership File',
                 text: 'Ownership File'
             }));
+             $('#dropdown2').append($('<option>', {
+                value: 'PayoutSPOC',
+                text: 'PayoutSPOC'
+            }));
         } else if(selectedValue == 'Regular File') {
                 $('#dropdown2').append($('<option>', {
                 value: 'AssignedByFinops',

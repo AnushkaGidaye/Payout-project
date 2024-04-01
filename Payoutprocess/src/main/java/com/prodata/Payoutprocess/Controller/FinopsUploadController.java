@@ -84,6 +84,11 @@ public class FinopsUploadController {
 			fileProcessor = context.getBean(FinopsCallStatusUpdateController.class);
 
 
+		}else  if ("PayoutSPOC".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(FinopsMisPayoutSPOCCont.class);
+
+
 		}
 		else {
 
@@ -130,6 +135,10 @@ public class FinopsUploadController {
 		}  else if (response.equals("CallUpdate")) {  
 
 			model.addAttribute("validationMessage", "CallID Update File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("SPOC")) {  
+
+			model.addAttribute("validationMessage", "Payout SPOC File Sucessfully Uploaded ...!");
 
 		}
 

@@ -32,12 +32,16 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.FinopsPayoutMisModel;
 import com.prodata.Payoutprocess.repo.FinopsMisRepo;
+import com.prodata.Payoutprocess.repo.impl.FinopsMISRepoImpl;
 
 @Service
 public class FinopsMisFileController implements ExportProcessor {
 	
 	@Autowired
 	FinopsMisRepo finopsRepo;
+	
+	@Autowired
+	FinopsMISRepoImpl finopsMISRepoImpl;
 	
 
 	@Autowired
@@ -163,6 +167,22 @@ public class FinopsMisFileController implements ExportProcessor {
 		String RegIc24= jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='2-4 Days'", String.class);
 		String RegIc01= jdbctemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where ChannelDescription='ICICI Channel' and Ageing='0-1 Days'", String.class);
 
+		String totRegIcIc=jdbctemplate.queryForObject("SELECT (SELECT COUNT(*) FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE ChannelDescription='ICICI Channel' AND Ageing='> 15 Days') +\r\n"
+				+ "    (SELECT COUNT(*) FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE ChannelDescription='ICICI Channel' AND Ageing='11-15 Days') +\r\n"
+				+ "    (SELECT COUNT(*) FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE ChannelDescription='ICICI Channel' AND Ageing='7-10 Days') +\r\n"
+				+ "    (SELECT COUNT(*) FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE ChannelDescription='ICICI Channel' AND Ageing='5-6 Days') +\r\n"
+				+ "    (SELECT COUNT(*) FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE ChannelDescription='ICICI Channel' AND Ageing='2-4 Days') +\r\n"
+				+ "    (SELECT COUNT(*) FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE ChannelDescription='ICICI Channel' AND Ageing='0-1 Days') \r\n"
+				+ "	AS TotalCount", String.class);
+		
+		List<FinopsPayoutMisModel> RegIciList =finopsMISRepoImpl.MisPivotIcIp("Regulatory");
+		
+		List<FinopsPayoutMisModel> RegOthCount= finopsMISRepoImpl.MisRegOthCount("Regulatory");
+		
+		List<FinopsPayoutMisModel> RegOthList =finopsMISRepoImpl.MisPivotRegOth("Regulatory");
+
+		
+		
 		
 		XSSFSheet sheet1 = workbook.createSheet("Table");
 		
@@ -281,16 +301,21 @@ public class FinopsMisFileController implements ExportProcessor {
 	    XSSFCell headerCellRegICI24 = rowHeader11.createCell(6);
 	    XSSFCell headerCellRegICI01 = rowHeader11.createCell(7);
 	    XSSFCell headerCellRegGTICI = rowHeader11.createCell(8);
-
+	    
 
 
 	    
+
+
+
+
+	
+			    
 	    
 	    
 		
 		
-//		 XSSFRow rowHeader12 = sheet1.createRow(15);
-//		 XSSFCell headerCell033 = rowHeader12.createCell(0);
+
 		    
 		
 	    
@@ -311,6 +336,12 @@ public class FinopsMisFileController implements ExportProcessor {
 		font31.setBold(true);
 		font31.setFontHeightInPoints((short) 11);
 		
+		XSSFFont font32 = workbook.createFont();
+		font32.setFontName("Calibri");
+		font32.setColor(IndexedColors.BLACK.getIndex());
+		font32.setBold(true);
+		font32.setFontHeightInPoints((short) 11);
+		
 	
 		DataFormat fmt6 = workbook.createDataFormat();
 		CellStyle cellStyle31 = workbook.createCellStyle();
@@ -326,6 +357,21 @@ public class FinopsMisFileController implements ExportProcessor {
 		style30.setBorderRight(BorderStyle.THIN);
 		style30.setBorderLeft(BorderStyle.THIN);
 //		sheet1.addMergedRegion(CellRangeAddress.valueOf("E2:H2"));
+		
+	
+		
+		
+		XSSFCellStyle style32 = workbook.createCellStyle();
+		style32.setFont(font32);
+		style32.setDataFormat(fmt6.getFormat("@"));
+		style32.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+		style32.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style32.setBorderTop(BorderStyle.THIN);
+		style32.setBorderBottom(BorderStyle.THIN);
+		style32.setBorderRight(BorderStyle.THIN);
+		style32.setBorderLeft(BorderStyle.THIN);
+		
+		
 		
 		XSSFCellStyle style31 = workbook.createCellStyle();
 		style31.setFont(font30);
@@ -589,36 +635,332 @@ public class FinopsMisFileController implements ExportProcessor {
 		
 		
 		headerCell033.setCellValue("ICICI Channel");
-		headerCell033.setCellStyle(style30);
+		headerCell033.setCellStyle(style32);
 		
 		headerCellPaySp.setCellValue("");
-		headerCellPaySp.setCellStyle(style30);
+		headerCellPaySp.setCellStyle(style32);
 		
 		
-		headerCellRegICI15.setCellValue(RegIc15);
-		headerCellRegICI15.setCellStyle(style30);
-		
+		headerCellRegICI15.setCellValue(RegIc15);                                                    
+	    headerCellRegICI15.setCellStyle(style32);
+		 
 		
 		headerCellRegICI1115.setCellValue(RegIc1115);
-		headerCellRegICI1115.setCellStyle(style30);
+		headerCellRegICI1115.setCellStyle(style32);  
+	
+		headerCellRegICI710.setCellValue(RegIc710);   	
+        headerCellRegICI710.setCellStyle(style32);
+		
+		headerCellRegICI56.setCellValue(RegIc56);     	
+        headerCellRegICI56.setCellStyle(style32);
+		 
+		headerCellRegICI24.setCellValue(RegIc24);    	
+		headerCellRegICI24.setCellStyle(style32);
+		
+		headerCellRegICI01.setCellValue(RegIc01);   
+		headerCellRegICI01.setCellStyle(style32);
+		
+		headerCellRegGTICI.setCellValue(totRegIcIc);
+		headerCellRegGTICI.setCellStyle(style32);
+		
+
+		
+		int  dri15 = 0, dri11 = 0, dri7 = 0, dri5 = 0, dri2 = 0, dri = 0;
+		String remark1 = "";
+		String payoutSpoc = ""; 
+		int prorow = 15;
+		for (int indx = 0; indx < RegIciList.size(); indx++) {
+
+		if (!remark1.equalsIgnoreCase(RegIciList.get(indx).getOwnerWiseSubtypes()) ||
+	            !payoutSpoc.equalsIgnoreCase(RegIciList.get(indx).getPayoutSpoc())) {
+			if (!remark1.equals("") && !payoutSpoc.equals("")) {
+
+
+				XSSFRow rowHeaderpv = sheet1.createRow(prorow++);
+				XSSFCell headerCellpro = rowHeaderpv.createCell(0);
+				XSSFCell headerCellpro1 = rowHeaderpv.createCell(1);
+				XSSFCell headerCellpro2 = rowHeaderpv.createCell(2);
+				XSSFCell headerCellpro3 = rowHeaderpv.createCell(3);
+				XSSFCell headerCellpro4 = rowHeaderpv.createCell(4);
+				XSSFCell headerCellpro5 = rowHeaderpv.createCell(5);
+				XSSFCell headerCellpro6 = rowHeaderpv.createCell(6);
+				XSSFCell headerCellpro7 = rowHeaderpv.createCell(7);
+				XSSFCell headerCellpro8 = rowHeaderpv.createCell(8);
+
+
+				headerCellpro.setCellValue(remark1);
+				headerCellpro.setCellStyle(style31);
+
+				headerCellpro1.setCellValue(payoutSpoc);
+				headerCellpro1.setCellStyle(style31);
+				
+				headerCellpro2.setCellValue(dri15 == 0 ? "" : dri15 + "");
+				headerCellpro2.setCellStyle(style31);
+
+				headerCellpro3.setCellValue(dri11 == 0 ? "" : dri11 + "");
+				headerCellpro3.setCellStyle(style31);
+
+				headerCellpro4.setCellValue(dri7 == 0 ? "" : dri7 + "");
+				headerCellpro4.setCellStyle(style31);
+
+				headerCellpro5.setCellValue(dri5 == 0 ? "" : dri5 + "");
+				headerCellpro5.setCellStyle(style31);
+
+				headerCellpro6.setCellValue(dri2 == 0 ? "" : dri2 + "");
+				headerCellpro6.setCellStyle(style31);
+
+				headerCellpro7.setCellValue(dri == 0 ? "" : dri + "");
+				headerCellpro7.setCellStyle(style31);
+
+				headerCellpro8.setCellValue(dri15 + dri11 + dri7 + dri5 + dri2 + dri);
+				headerCellpro8.setCellStyle(style31);
+			}
+
+			remark1 = RegIciList.get(indx).getOwnerWiseSubtypes();
+			payoutSpoc = RegIciList.get(indx).getPayoutSpoc();
+			dri15 = 0;
+			dri11 = 0;
+			dri7 = 0;
+			dri5 = 0;
+			dri2 = 0;
+			dri = 0;
+		
+
+		}
+		if (RegIciList.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+			dri15 += RegIciList.get(indx).getCount();
+		} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+			dri11 += RegIciList.get(indx).getCount();
+		} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			dri7 += RegIciList.get(indx).getCount();
+		} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			dri5 += RegIciList.get(indx).getCount();
+		} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+			dri2 += RegIciList.get(indx).getCount();
+		} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+			dri += RegIciList.get(indx).getCount();
+		}
+		}
+
+
+	
+		
+		if (!remark1.equals("") && !payoutSpoc.equals("")) {
+			XSSFRow rowHeaderpv = sheet1.createRow(prorow++);
+			XSSFCell headerCellpro = rowHeaderpv.createCell(0);
+			XSSFCell headerCellpro1 = rowHeaderpv.createCell(1);
+			XSSFCell headerCellpro2 = rowHeaderpv.createCell(2);
+			XSSFCell headerCellpro3 = rowHeaderpv.createCell(3);
+			XSSFCell headerCellpro4 = rowHeaderpv.createCell(4);
+			XSSFCell headerCellpro5 = rowHeaderpv.createCell(5);
+			XSSFCell headerCellpro6 = rowHeaderpv.createCell(6);
+			XSSFCell headerCellpro7 = rowHeaderpv.createCell(7);
+			XSSFCell headerCellpro8 = rowHeaderpv.createCell(8);
+
+		
+
+	
+
+			headerCellpro.setCellValue(remark1);
+			headerCellpro.setCellStyle(style31);
+			
+			headerCellpro1.setCellValue(payoutSpoc); 
+		    headerCellpro1.setCellStyle(style31);
+
+			headerCellpro2.setCellValue(dri15 == 0 ? "" : dri15 + "");
+			headerCellpro2.setCellStyle(style31);
+
+			headerCellpro3.setCellValue(dri11 == 0 ? "" : dri11 + "");
+			headerCellpro3.setCellStyle(style31);
+
+			headerCellpro4.setCellValue(dri7 == 0 ? "" : dri7 + "");
+			headerCellpro4.setCellStyle(style31);
+
+			headerCellpro5.setCellValue(dri5 == 0 ? "" : dri5 + "");
+			headerCellpro5.setCellStyle(style31);
+
+			headerCellpro6.setCellValue(dri2 == 0 ? "" : dri2 + "");
+			headerCellpro6.setCellStyle(style31);
+
+			headerCellpro7.setCellValue(dri == 0 ? "" : dri + "");
+			headerCellpro7.setCellStyle(style31);
+
+			headerCellpro8.setCellValue(dri15 + dri11 + dri7 + dri5 + dri2 + dri);
+			headerCellpro8.setCellStyle(style31);		
+			
+		}
+		
+		//Regulatory Other channel count 
+		
+		int droc15 = 0, droc11 = 0, droc7 = 0, droc5 = 0, droc2 = 0, droc1= 0;
+		String heading="Other Channel";
+		String rocPayout="";
+		int prorow1 = prorow;
+		
+		for (int indx = 0; indx < RegOthCount.size(); indx++) {
+			
+			
+			XSSFRow rowHeaderpv = sheet1.createRow(prorow1);
+			XSSFCell headerCell034 = rowHeaderpv.createCell(0);
+		    XSSFCell headerCellrocPaySp = rowHeaderpv.createCell(1);
+	        XSSFCell headerCellroc1 = rowHeaderpv.createCell(2);
+		    XSSFCell headerCellroc2 = rowHeaderpv.createCell(3);
+		    XSSFCell headerCellroc3 = rowHeaderpv.createCell(4);
+		    XSSFCell headerCellroc4 = rowHeaderpv.createCell(5);
+		    XSSFCell headerCellroc5 = rowHeaderpv.createCell(6);
+		    XSSFCell headerCellroc6 = rowHeaderpv.createCell(7);
+		    XSSFCell headerCellroc7 = rowHeaderpv.createCell(8);
+		    
+
+		    headerCell034.setCellValue(heading);
+		    headerCell034.setCellStyle(style32);
+		    
+		    headerCellrocPaySp.setCellValue(rocPayout);
+		    headerCellrocPaySp.setCellStyle(style32);
+		    
+
+
+		    headerCellroc1.setCellValue(droc15 == 0 ? "" : droc15 + "");
+			headerCellroc1.setCellStyle(style32);
+
+			headerCellroc2.setCellValue(droc11 == 0 ? "" : droc11 + "");
+			headerCellroc2.setCellStyle(style32);
+
+			headerCellroc3.setCellValue(droc7 == 0 ? "" : droc7 + "");
+			headerCellroc3.setCellStyle(style32);
+
+			headerCellroc4.setCellValue(droc5 == 0 ? "" : droc5 + "");
+			headerCellroc4.setCellStyle(style32);
+
+			headerCellroc5.setCellValue(droc2 == 0 ? "" : droc2 + "");
+			headerCellroc5.setCellStyle(style32);
+
+			headerCellroc6.setCellValue(droc1 == 0 ? "" : droc1 + "");
+			headerCellroc6.setCellStyle(style32);
+
+
+			headerCellroc7.setCellValue(droc15 + droc11 + droc7 + droc5 + droc2 + droc1);
+			headerCellroc7.setCellStyle(style32);
+			
+		    
+
+
+			if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+				droc15 = RegOthCount.get(indx).getCount();
+
+			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+				droc11 = RegOthCount.get(indx).getCount();
+
+			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				droc7 = RegOthCount.get(indx).getCount();
+
+			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				droc5 = RegOthCount.get(indx).getCount();
+
+			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+				droc2 = RegOthCount.get(indx).getCount();
+
+			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+				droc1 = RegOthCount.get(indx).getCount();
+
+			} 		
+			
+		}
 		
 		
-		headerCellRegICI710.setCellValue(RegIc710);
-		headerCellRegICI710.setCellStyle(style30);
-		
-		headerCellRegICI56.setCellValue(RegIc56);
-		headerCellRegICI56.setCellStyle(style30);
-		
-		headerCellRegICI24.setCellValue(RegIc56);
-		headerCellRegICI24.setCellStyle(style30);
-		
-		headerCellRegICI01.setCellValue(RegIc24);
-		headerCellRegICI01.setCellStyle(style30);
-		
-		headerCellRegGTICI.setCellValue(RegIc01);
-		headerCellRegGTICI.setCellStyle(style30);
 		
 		
+		
+		
+		
+		
+		
+		
+		// Regulatory Other channel
+		
+		
+	    int	dro15 = 0, dro11 = 0, dro7 = 0, dro5 = 0, dro2 = 0, dro = 0;
+		String remarkro = "";
+		String payoutSpocRo = ""; 
+		int prorow2 = prorow1;
+		for (int indx = 0; indx < RegOthList.size(); indx++) {
+
+//			if (!remarkro.equalsIgnoreCase(RegOthList.get(indx).getRegulatoryTAT())) {
+//				if (!remarkro.equals("")) {
+			
+			if (!remarkro.equalsIgnoreCase(RegOthList.get(indx).getOwnerWiseSubtypes()) ||
+		            !payoutSpocRo.equalsIgnoreCase(RegOthList.get(indx).getPayoutSpoc())) {
+				if (!remarkro.equals("") && !payoutSpocRo.equals("")) {
+					
+					XSSFRow rowHeaderpd = sheet1.createRow(prorow2++);
+					XSSFCell headerCellpro = rowHeaderpd.createCell(0);
+					XSSFCell headerCellpro1 = rowHeaderpd.createCell(1);
+					XSSFCell headerCellpro2 = rowHeaderpd.createCell(2);
+					XSSFCell headerCellpro3 = rowHeaderpd.createCell(3);
+					XSSFCell headerCellpro4 = rowHeaderpd.createCell(4);
+					XSSFCell headerCellpro5 = rowHeaderpd.createCell(5);
+					XSSFCell headerCellpro6 = rowHeaderpd.createCell(6);
+					XSSFCell headerCellpro7 = rowHeaderpd.createCell(7);
+				
+
+					headerCellpro.setCellValue("Other Channel");
+					headerCellpro.setCellStyle(style31);
+
+					headerCellpro1.setCellValue(dro15 == 0 ? "" : dro15 + "");
+					headerCellpro1.setCellStyle(style31);
+
+					headerCellpro2.setCellValue(dro11 == 0 ? "" : dro11 + "");
+					headerCellpro2.setCellStyle(style31);
+
+					headerCellpro3.setCellValue(dro7 == 0 ? "" : dro7 + "");
+					headerCellpro3.setCellStyle(style31);
+
+					headerCellpro4.setCellValue(dro5 == 0 ? "" : dro5 + "");
+					headerCellpro4.setCellStyle(style31);
+
+					headerCellpro5.setCellValue(dro2 == 0 ? "" : dro2 + "");
+					headerCellpro5.setCellStyle(style31);
+
+					headerCellpro6.setCellValue(dro == 0 ? "" : dro + "");
+					headerCellpro6.setCellStyle(style31);
+
+					headerCellpro7.setCellValue(dro15 + dro11 + dro7 + dro5 + dro2 + dro);
+					headerCellpro7.setCellStyle(style31);
+				}
+
+				remarkro = RegOthList.get(indx).getOwnerWiseSubtypes();
+				payoutSpocRo = RegOthList.get(indx).getPayoutSpoc();
+
+				dro15 = 0;
+				dro11 = 0;
+				dro7 = 0;
+				dro5 = 0;
+				dro2 = 0;
+				dro = 0;
+		
+			}
+
+			if (RegOthList.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+				dro15 += RegOthList.get(indx).getCount();
+			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+				dro11 += RegOthList.get(indx).getCount();
+			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				dro7 += RegOthList.get(indx).getCount();
+			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				dro5 += RegOthList.get(indx).getCount();
+			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+				dro2 += RegOthList.get(indx).getCount();
+			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+				dro += RegOthList.get(indx).getCount();
+			} 
+		}
+
+		
+		
+
+		
+
+
 	
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
@@ -1021,4 +1363,4 @@ public class FinopsMisFileController implements ExportProcessor {
 
 	}
 
-}
+	}

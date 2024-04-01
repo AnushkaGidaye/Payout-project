@@ -9,10 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.FinopsMisPivotModel;
 import com.prodata.Payoutprocess.model.FinopsPayoutMisModel;
+import com.prodata.Payoutprocess.model.SurrenderModel;
 import com.prodata.Payoutprocess.repo.FinopsMisRepo;
 
 @Component
@@ -206,8 +209,10 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile]  set ChannelDescription='Other Channel' where ChannelDescription is null");
 	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing-Hold Release Today' ,FinalREMARK='WIP',HOLD=null,HOLDReason='null' where HOLD like 'spl%' and (Days not in ('0','1','2','3') or Prodcode like 'G%' or ChannelDescription='ICICI Channel')");
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI'  where UNCLAIMSTATUS='Belong to CAMS'");
-		jdbctemplate.update("");
-		jdbctemplate.update("");
+		jdbctemplate.update("update a set a.PayoutSpoc=b.PayoutSpoc from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsMisSPOCRegICICI] b where a.OwnerWiseSubtypes=b.RegulatorySubType and a.RegulatoryTAT='Regulatory' and a.ChannelDescription='ICICI Channel'");
+		jdbctemplate.update("update a set a.PayoutSpoc=b.PayoutSpoc from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsMisSPOCRegOther] b where a.OwnerWiseSubtypes=b.RegulatorySubType and a.RegulatoryTAT='Regulatory' and a.ChannelDescription='Other Channel'");
+		jdbctemplate.update("update a set a.PayoutSpoc=b.PayoutSpoc from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsMisSPOCNonRegICICI] b where a.OwnerWiseSubtypes=b.RegulatorySubType and a.RegulatoryTAT='Non Regulatory' and a.ChannelDescription='ICICI Channel'");
+		jdbctemplate.update("update a set a.PayoutSpoc=b.PayoutSpoc from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsMisSPOCNonRegOther] b where a.OwnerWiseSubtypes=b.RegulatorySubType and a.RegulatoryTAT='Non Regulatory' and a.ChannelDescription='Other Channel'");
 		jdbctemplate.update("");
 		return false;
 	}
@@ -254,5 +259,67 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		});
 
 	}
+	
+	//===========================Pivot ============================
+
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotIcIp(String regulatoryTAT) {
+		
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, OwnerWiseSubtypes,payoutSpoc,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  group by RegulatoryTAT,OwnerWiseSubtypes,payoutSpoc,\r\n"
+				+ "Ageing order by RegulatoryTAT, OwnerWiseSubtypes, payoutSpoc,Ageing",
+		new FinopsCaseRowMapper(),regulatoryTAT);
+		
+		return l;
+	
+	}
+	
+	private static class FinopsCaseRowMapper implements RowMapper<FinopsPayoutMisModel> {
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			FinopsPayoutMisModel finops = new FinopsPayoutMisModel();
+			finops.setRegulatoryTAT(rs.getString("RegulatoryTAT"));
+			finops.setOwnerWiseSubtypes(rs.getString("OwnerWiseSubtypes"));
+			finops.setPayoutSpoc(rs.getString("payoutSpoc"));
+			finops.setAgeing(rs.getString("Ageing"));
+			finops.setCount(rs.getInt("count"));
+
+			return finops;
+		}
+	}
+
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegOth(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, OwnerWiseSubtypes,payoutSpoc,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  group by RegulatoryTAT,OwnerWiseSubtypes,payoutSpoc,\r\n"
+				+ "Ageing order by RegulatoryTAT, OwnerWiseSubtypes, payoutSpoc,Ageing",
+		new FinopsCaseRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
+
+
+	@Override
+	public List<FinopsPayoutMisModel> MisRegOthCount(String regulatoryTAT) {List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+			+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  group by RegulatoryTAT,\r\n"
+			+ "Ageing order by RegulatoryTAT,Ageing",
+	new FinopsCaseCountRowMapper(),regulatoryTAT);
+    return l;
+	
+	}
+	
+	private static class FinopsCaseCountRowMapper implements RowMapper<FinopsPayoutMisModel> {
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			FinopsPayoutMisModel finops = new FinopsPayoutMisModel();
+			finops.setRegulatoryTAT(rs.getString("RegulatoryTAT"));
+			finops.setAgeing(rs.getString("Ageing"));
+			finops.setCount(rs.getInt("count"));
+
+			return finops;
+		}
+
+	}
+	
 
 }
