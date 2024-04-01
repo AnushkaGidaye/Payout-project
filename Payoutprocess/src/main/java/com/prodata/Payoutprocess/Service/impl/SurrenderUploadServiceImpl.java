@@ -1351,22 +1351,25 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update(
-				"UPDATE SPAARCAssignmentDetailsSU SET Comment2 = SUBSTRING(Comments, CHARINDEX('req raised on', Comments) + LEN('req raised on'), 11) WHERE Comments LIKE '%req raised on%' and Assigneenotes='Re - assigned by CSU without resolution'");
+				"update SPAARCAssignmentDetailsSU set Assigneenotes ='Re-assigned by CSU without resolution' where Assigneenotes like '% By CSU WITHOUT RESOLUTION%'");
 
 		jdbctemplate.update(
-				"UPDATE SPAARCAssignmentDetailsSU SET Comment2 = SUBSTRING(Comments, CHARINDEX('Email out done on', Comments) + LEN('Email out done on'), 11) WHERE Comments LIKE '%Email out done on%' and and Assigneenotes='Re - assigned by CSU without resolution'");
+				"UPDATE SPAARCAssignmentDetailsSU SET Comment2 = SUBSTRING(Comments, CHARINDEX('req raised on', Comments) + LEN('req raised on'), 11) WHERE Comments LIKE '%req raised on%' and Assigneenotes='Re-assigned by CSU without resolution'");
+
+		jdbctemplate.update(
+				"UPDATE SPAARCAssignmentDetailsSU SET Comment2 = SUBSTRING(Comments, CHARINDEX('Email out done on', Comments) + LEN('Email out done on'), 11) WHERE Comments LIKE '%Email out done on%'  and Assigneenotes like '%Re-assigned by CSU without resolution%'");
 
 		jdbctemplate.update(
 				"UPDATE SPAARCAssignmentDetailsSU SET flag = 'Y' FROM ( SELECT CallID, MAX(Dateassign) AS LatestDate  \r\n"
 						+ "FROM SPAARCAssignmentDetailsSU GROUP BY CallID) AS LatestDates \r\n"
 						+ "WHERE SPAARCAssignmentDetailsSU.CallID = LatestDates.CallID   AND SPAARCAssignmentDetailsSU.Dateassign = LatestDates.LatestDate \r\n"
-						+ "and Comments like '%req raised on%' and Assigneenotes='Re-assigned by CSU without resolution.'");
+						+ "and Comments like '%req raised on%' and Assigneenotes like '%Re-assigned by CSU without resolution%'");
 
 		jdbctemplate.update(
 				"UPDATE SPAARCAssignmentDetailsSU SET flag = 'Y' FROM ( SELECT CallID, MAX(Dateassign) AS LatestDate "
 						+ "FROM SPAARCAssignmentDetailsSU GROUP BY CallID) AS LatestDates "
 						+ "WHERE SPAARCAssignmentDetailsSU.CallID = LatestDates.CallID   AND SPAARCAssignmentDetailsSU.Dateassign = LatestDates.LatestDate "
-						+ "and Comments like '%Email out done on%' and Assigneenotes='Re-assigned by CSU without resolution.'");
+						+ "and Comments like '%Email out done on%' and Assigneenotes like '%Re-assigned by CSU without resolution%'");
 
 		jdbctemplate.update(
 				"update a set a.emailOutDate=b.Comment2, a.Current_Status='Re-assigned by CSU without resolution',\r\n"

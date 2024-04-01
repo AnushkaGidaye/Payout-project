@@ -126,7 +126,9 @@
 											<tr align="center" id="myUL">
 												<td>${list.getSrno() }</td>
 												<td><a
-													href="/Payoutprocess/surrender/fetchMWPAData?policyno=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
+													href="/Payoutprocess/surrender/fetchMWPAData?policyno=${list.getPolicyno()}&callid=${list.getCallid()}">
+													
+													${list.getPolicyno() }</a>
 												</td>
 												<td>${list.getCallid() }</td>
 												<td id="subtype"

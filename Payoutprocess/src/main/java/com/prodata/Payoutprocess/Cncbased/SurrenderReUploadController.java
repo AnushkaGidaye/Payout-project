@@ -542,7 +542,7 @@ public class SurrenderReUploadController {
 //					+ "	       WHEN holdsubtype = 'MMT' THEN 'MMT Hold'"
 //					+ "		   WHEN holdsubtype = 'Transfer of Funds' THEN 'TOF Hold'  END;");
 
-			jdbctemplate.update("	UPDATE tbl_surrender SET holdsubtype =   CASE \r\n"
+			jdbctemplate.update("UPDATE tbl_surrender SET holdsubtype =   CASE \r\n"
 					+ "   WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
 					+ "   WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
 					+ "   WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
