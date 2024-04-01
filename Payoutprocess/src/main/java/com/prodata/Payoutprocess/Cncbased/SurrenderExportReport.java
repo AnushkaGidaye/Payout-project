@@ -89,12 +89,6 @@ public class SurrenderExportReport implements ExportProcessor {
 		XSSFCell headerCellv8 = rowHeader04.createCell(9);
 		XSSFCell headerCellv9 = rowHeader04.createCell(10);
 
-//		XSSFCell headerCell107 = rowHeader04.createCell(1);
-//		XSSFCell headerCell107 = rowHeader04.createCell(1);
-//		XSSFCell headerCell107 = rowHeader04.createCell(1);
-//		XSSFCell headerCell107 = rowHeader04.createCell(1);
-//		XSSFCell headerCell107 = rowHeader04.createCell(1);
-
 		XSSFRow rowHeader05 = sheet4.createRow(5);
 		XSSFCell headerCell108 = rowHeader05.createCell(1);
 		XSSFCell headerCellvIP1 = rowHeader05.createCell(2);
@@ -106,23 +100,6 @@ public class SurrenderExportReport implements ExportProcessor {
 		XSSFCell headerCellvIP7 = rowHeader05.createCell(8);
 		XSSFCell headerCellvIP8 = rowHeader05.createCell(9);
 		XSSFCell headerCellvIP9 = rowHeader05.createCell(10);
-
-		///////////////////////////
-
-//		XSSFRow rowHeader06 = sheet4.createRow(6);
-//		XSSFCell headerCell201 = rowHeader06.createCell(1);
-
-		XSSFRow rowHeader07 = sheet4.createRow(6);
-		XSSFCell headerCell110 = rowHeader07.createCell(1);
-
-		XSSFRow rowHeader08 = sheet4.createRow(7);
-		XSSFCell headerCell113 = rowHeader08.createCell(1);
-
-		XSSFRow rowHeader09 = sheet4.createRow(8);
-		XSSFCell headerCell114 = rowHeader09.createCell(1);
-
-		XSSFRow rowHeader10 = sheet4.createRow(9);
-		XSSFCell headerCell115 = rowHeader10.createCell(1);
 
 		XSSFFont font30 = workbook.createFont();
 		font30.setFontName("Calibri");
@@ -172,18 +149,6 @@ public class SurrenderExportReport implements ExportProcessor {
 		style33.setBorderRight(BorderStyle.THIN);
 		style33.setBorderLeft(BorderStyle.THIN);
 
-//
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B2:L2"));
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B4:B6"));
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C4:C6"));
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("B8:B15"));
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C8:C11"));
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C12:C15"));
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("C23:L23"));
-
-//
-//		sheet4.addMergedRegion(CellRangeAddress.valueOf("A3:A5"));
-//
 //		sheet4.addMergedRegion(CellRangeAddress.valueOf("A7:A14"));
 //		sheet4.addMergedRegion(CellRangeAddress.valueOf("B11:B14"));
 
@@ -193,6 +158,33 @@ public class SurrenderExportReport implements ExportProcessor {
 //		String value1 = jdbcTemplate.queryForObject(
 //				"select owner,ageing , count(*) from tbl_surrender where owner='CAMS'  group by owner, ageing order by owner, ageing",
 //				String.class);
+
+		jdbcTemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbcTemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbcTemplate.update(
+				"update tbl_surrender set SPAARCREMARKS = assignmetRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+
+		jdbcTemplate.update(
+				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution','100% TOF Done' ,'Allocation Done - Transaction Not Triggered','Follow up with IPRU-Tof Case','Follow up with IPRU')");
+
+//		jdbctemplate.update(
+//				"UPDATE tbl_surrender SET owner = 'CALL CLOSED' WHERE Current_Status in ('100% TOF Done', 'Surrender Reinstatment Done')");
+
+		jdbcTemplate.update(
+				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
+
+		jdbcTemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
+
+		jdbcTemplate.update("UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Discrepancy Pool')");
+
+		jdbcTemplate.update("UPDATE tbl_surrender SET owner = 'CAMS' WHERE Current_Status in ('Belong to CAMS')");
+
+		jdbcTemplate.update(
+				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
 		List<SurrenderModel> camslist = surrenderRepoImpl.MisPivot("CAMS");
 
@@ -204,11 +196,9 @@ public class SurrenderExportReport implements ExportProcessor {
 
 		List<SurrenderModel> camslistprodata = surrenderRepoImpl.MisPivotStatuspd("PRODATA");
 
-		
 		List<SurrenderModel> callcllist = surrenderRepoImpl.MisPivotcl("CALL CLOSED");
 
 		List<SurrenderModel> camslistcallcl = surrenderRepoImpl.MisPivotStatuscl("CALL CLOSED");
-
 
 		headerCell01.setCellValue("Surrender MIS as on " + today);
 		headerCell01.setCellStyle(style30);
@@ -397,7 +387,7 @@ public class SurrenderExportReport implements ExportProcessor {
 					XSSFCell headerCellpro9 = rowHeaderpv.createCell(10);
 
 					headerCellpro.setCellValue(remark1);
-					headerCellpro.setCellStyle(style31);
+					headerCellpro.setCellStyle(style33);
 
 					headerCellpro1.setCellValue(dgiv15 == 0 ? "" : dgiv15 + "");
 					headerCellpro1.setCellStyle(style33);
@@ -471,7 +461,7 @@ public class SurrenderExportReport implements ExportProcessor {
 			XSSFCell headerCellpro9 = rowHeaderpv.createCell(10);
 
 			headerCellpro.setCellValue(remark1);
-			headerCellpro.setCellStyle(style31);
+			headerCellpro.setCellStyle(style33);
 
 			headerCellpro1.setCellValue(dgiv15 == 0 ? "" : dgiv15 + "");
 			headerCellpro1.setCellStyle(style33);
@@ -527,31 +517,31 @@ public class SurrenderExportReport implements ExportProcessor {
 					headerCellpro.setCellStyle(style31);
 
 					headerCellpro1.setCellValue(dgp15 == 0 ? "" : dgp15 + "");
-					headerCellpro1.setCellStyle(style33);
+					headerCellpro1.setCellStyle(style31);
 
 					headerCellpro2.setCellValue(dp15 == 0 ? "" : dp15 + "");
-					headerCellpro2.setCellStyle(style33);
+					headerCellpro2.setCellStyle(style31);
 
 					headerCellpro3.setCellValue(dp14 == 0 ? "" : dp14 + "");
-					headerCellpro3.setCellStyle(style33);
+					headerCellpro3.setCellStyle(style31);
 
 					headerCellpro4.setCellValue(dp11 == 0 ? "" : dp11 + "");
-					headerCellpro4.setCellStyle(style33);
+					headerCellpro4.setCellStyle(style31);
 
 					headerCellpro5.setCellValue(dp8 == 0 ? "" : dp8 + "");
-					headerCellpro5.setCellStyle(style33);
+					headerCellpro5.setCellStyle(style31);
 
 					headerCellpro6.setCellValue(dp5 == 0 ? "" : dp5 + "");
-					headerCellpro6.setCellStyle(style33);
+					headerCellpro6.setCellStyle(style31);
 
 					headerCellpro7.setCellValue(dp3 == 0 ? "" : dp3 + "");
-					headerCellpro7.setCellStyle(style33);
+					headerCellpro7.setCellStyle(style31);
 
 					headerCellpro8.setCellValue(dp2 == 0 ? "" : dp2 + "");
-					headerCellpro8.setCellStyle(style33);
+					headerCellpro8.setCellStyle(style31);
 
 					headerCellpro9.setCellValue(dgp15 + dp15 + dp14 + dp11 + dp8 + dp5 + dp3 + dp2);
-					headerCellpro9.setCellStyle(style33);
+					headerCellpro9.setCellStyle(style31);
 				}
 
 				remark11 = prodatalist.get(indx).getOwner();
@@ -602,31 +592,31 @@ public class SurrenderExportReport implements ExportProcessor {
 			headerCellpro.setCellStyle(style31);
 
 			headerCellpro1.setCellValue(dgp15 == 0 ? "" : dgp15 + "");
-			headerCellpro1.setCellStyle(style33);
+			headerCellpro1.setCellStyle(style31);
 
 			headerCellpro2.setCellValue(dp15 == 0 ? "" : dp15 + "");
-			headerCellpro2.setCellStyle(style33);
+			headerCellpro2.setCellStyle(style31);
 
 			headerCellpro3.setCellValue(dp14 == 0 ? "" : dp14 + "");
-			headerCellpro3.setCellStyle(style33);
+			headerCellpro3.setCellStyle(style31);
 
 			headerCellpro4.setCellValue(dp11 == 0 ? "" : dp11 + "");
-			headerCellpro4.setCellStyle(style33);
+			headerCellpro4.setCellStyle(style31);
 
 			headerCellpro5.setCellValue(dp8 == 0 ? "" : dp8 + "");
-			headerCellpro5.setCellStyle(style33);
+			headerCellpro5.setCellStyle(style31);
 
 			headerCellpro6.setCellValue(dp5 == 0 ? "" : dp5 + "");
-			headerCellpro6.setCellStyle(style33);
+			headerCellpro6.setCellStyle(style31);
 
 			headerCellpro7.setCellValue(dp3 == 0 ? "" : dp3 + "");
-			headerCellpro7.setCellStyle(style33);
+			headerCellpro7.setCellStyle(style31);
 
 			headerCellpro8.setCellValue(dp2 == 0 ? "" : dp2 + "");
-			headerCellpro8.setCellStyle(style33);
+			headerCellpro8.setCellStyle(style31);
 
 			headerCellpro9.setCellValue(dgp15 + dp15 + dp14 + dp11 + dp8 + dp5 + dp3 + dp2);
-			headerCellpro9.setCellStyle(style33);
+			headerCellpro9.setCellStyle(style31);
 		}
 
 		////////////// prodata iteration subtype
@@ -652,7 +642,7 @@ public class SurrenderExportReport implements ExportProcessor {
 					XSSFCell headerCellpro9 = rowHeaderpv.createCell(10);
 
 					headerCellpro.setCellValue(remark12);
-					headerCellpro.setCellStyle(style31);
+					headerCellpro.setCellStyle(style33);
 
 					headerCellpro1.setCellValue(dgpv15 == 0 ? "" : dgpv15 + "");
 					headerCellpro1.setCellStyle(style33);
@@ -726,7 +716,7 @@ public class SurrenderExportReport implements ExportProcessor {
 			XSSFCell headerCellpro9 = rowHeaderpv.createCell(10);
 
 			headerCellpro.setCellValue(remark12);
-			headerCellpro.setCellStyle(style31);
+			headerCellpro.setCellStyle(style33);
 
 			headerCellpro1.setCellValue(dgpv15 == 0 ? "" : dgpv15 + "");
 			headerCellpro1.setCellStyle(style33);
@@ -759,8 +749,11 @@ public class SurrenderExportReport implements ExportProcessor {
 ////////////////////////////CALL CLOSED iteration
 		int dgcl15 = 0, dcl15 = 0, dcl14 = 0, dcl11 = 0, dcl8 = 0, dcl5 = 0, dcl3 = 0, dcl2 = 0;
 		String remark21 = "CALL CLOSED";
-		int prorow21 = prorow;
-		for (int indx = 0; indx < prodatalist.size(); indx++) {
+		int prorow21 = prorow12;
+		for (int indx = 0; indx < callcllist.size(); indx++) {
+			if (remark21 == null || remark21.equals("")) {
+				break; // exits the loop if remark21 is null or empty
+			}
 
 			if (!remark21.equalsIgnoreCase(callcllist.get(indx).getOwner())) {
 				if (!remark21.equals("")) {
@@ -780,34 +773,34 @@ public class SurrenderExportReport implements ExportProcessor {
 					headerCellpro.setCellStyle(style31);
 
 					headerCellpro1.setCellValue(dgcl15 == 0 ? "" : dgcl15 + "");
-					headerCellpro1.setCellStyle(style33);
+					headerCellpro1.setCellStyle(style31);
 
 					headerCellpro2.setCellValue(dcl15 == 0 ? "" : dcl15 + "");
-					headerCellpro2.setCellStyle(style33);
+					headerCellpro2.setCellStyle(style31);
 
 					headerCellpro3.setCellValue(dcl14 == 0 ? "" : dcl14 + "");
-					headerCellpro3.setCellStyle(style33);
+					headerCellpro3.setCellStyle(style31);
 
 					headerCellpro4.setCellValue(dcl11 == 0 ? "" : dcl11 + "");
-					headerCellpro4.setCellStyle(style33);
+					headerCellpro4.setCellStyle(style31);
 
 					headerCellpro5.setCellValue(dcl8 == 0 ? "" : dcl8 + "");
-					headerCellpro5.setCellStyle(style33);
+					headerCellpro5.setCellStyle(style31);
 
 					headerCellpro6.setCellValue(dcl5 == 0 ? "" : dcl5 + "");
-					headerCellpro6.setCellStyle(style33);
+					headerCellpro6.setCellStyle(style31);
 
 					headerCellpro7.setCellValue(dcl3 == 0 ? "" : dcl3 + "");
-					headerCellpro7.setCellStyle(style33);
+					headerCellpro7.setCellStyle(style31);
 
 					headerCellpro8.setCellValue(dcl2 == 0 ? "" : dcl2 + "");
-					headerCellpro8.setCellStyle(style33);
+					headerCellpro8.setCellStyle(style31);
 
 					headerCellpro9.setCellValue(dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2);
-					headerCellpro9.setCellStyle(style33);
+					headerCellpro9.setCellStyle(style31);
 				}
 
-				remark11 = callcllist.get(indx).getOwner();
+				remark21 = callcllist.get(indx).getOwner();
 				dgcl15 = 0;
 				dcl15 = 0;
 				dcl14 = 0;
@@ -855,32 +848,78 @@ public class SurrenderExportReport implements ExportProcessor {
 			headerCellpro.setCellStyle(style31);
 
 			headerCellpro1.setCellValue(dgcl15 == 0 ? "" : dgcl15 + "");
-			headerCellpro1.setCellStyle(style33);
+			headerCellpro1.setCellStyle(style31);
 
 			headerCellpro2.setCellValue(dcl15 == 0 ? "" : dcl15 + "");
-			headerCellpro2.setCellStyle(style33);
+			headerCellpro2.setCellStyle(style31);
 
 			headerCellpro3.setCellValue(dcl14 == 0 ? "" : dcl14 + "");
-			headerCellpro3.setCellStyle(style33);
+			headerCellpro3.setCellStyle(style31);
 
 			headerCellpro4.setCellValue(dcl11 == 0 ? "" : dcl11 + "");
-			headerCellpro4.setCellStyle(style33);
+			headerCellpro4.setCellStyle(style31);
 
 			headerCellpro5.setCellValue(dcl8 == 0 ? "" : dcl8 + "");
-			headerCellpro5.setCellStyle(style33);
+			headerCellpro5.setCellStyle(style31);
 
 			headerCellpro6.setCellValue(dcl5 == 0 ? "" : dcl5 + "");
-			headerCellpro6.setCellStyle(style33);
+			headerCellpro6.setCellStyle(style31);
 
 			headerCellpro7.setCellValue(dcl3 == 0 ? "" : dcl3 + "");
-			headerCellpro7.setCellStyle(style33);
+			headerCellpro7.setCellStyle(style31);
 
 			headerCellpro8.setCellValue(dcl2 == 0 ? "" : dcl2 + "");
-			headerCellpro8.setCellStyle(style33);
+			headerCellpro8.setCellStyle(style31);
 
 			headerCellpro9.setCellValue(dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2);
-			headerCellpro9.setCellStyle(style33);
+			headerCellpro9.setCellStyle(style31);
 		}
+
+		XSSFRow grandTotalRow = sheet4.createRow(prorow21++);
+		XSSFCell grandTotalCell = grandTotalRow.createCell(1);
+		XSSFCell grandTotalCell1 = grandTotalRow.createCell(2);
+		XSSFCell grandTotalCell2 = grandTotalRow.createCell(3);
+		XSSFCell grandTotalCell3 = grandTotalRow.createCell(4);
+		XSSFCell grandTotalCell4 = grandTotalRow.createCell(5);
+		XSSFCell grandTotalCell5 = grandTotalRow.createCell(6);
+		XSSFCell grandTotalCell6 = grandTotalRow.createCell(7);
+		XSSFCell grandTotalCell7 = grandTotalRow.createCell(8);
+		XSSFCell grandTotalCell8 = grandTotalRow.createCell(9);
+		XSSFCell grandTotalCell9 = grandTotalRow.createCell(10);
+
+		grandTotalCell.setCellValue("Grand Total");
+		grandTotalCell.setCellStyle(style30);
+
+		grandTotalCell1.setCellValue(dg15 + dgi15 + dgp15 + dgcl15);
+		grandTotalCell1.setCellStyle(style30);
+
+		grandTotalCell2.setCellValue(d15 + di15 + dp15 + dcl15);
+		grandTotalCell2.setCellStyle(style30);
+
+		grandTotalCell3.setCellValue(d14 + di14 + dp14 + dcl14);
+		grandTotalCell3.setCellStyle(style30);
+
+		grandTotalCell4.setCellValue(d11 + di11 + dp11 + dcl11);
+		grandTotalCell4.setCellStyle(style30);
+
+		grandTotalCell5.setCellValue(d8 + di8 + dp8 + dcl8);
+		grandTotalCell5.setCellStyle(style30);
+
+		grandTotalCell6.setCellValue(d5 + di5 + dp5 + dcl5);
+		grandTotalCell6.setCellStyle(style30);
+
+		grandTotalCell7.setCellValue(d3 + di3 + dp3 + dcl3);
+		grandTotalCell7.setCellStyle(style30);
+
+		grandTotalCell8.setCellValue(d2 + di2 + dp2 + dcl2);
+		grandTotalCell8.setCellStyle(style30);
+
+		int grandTotalValue = dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2;
+		grandTotalCell9.setCellValue(
+				(dg15 + d15 + d14 + d11 + d8 + d5 + d3 + d2) + (dgi15 + di15 + di14 + di11 + di8 + di5 + di3 + di2)
+						+ (dgp15 + dp15 + dp14 + dp11 + dp8 + dp5 + dp3 + dp2)
+						+ (dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2));
+		grandTotalCell9.setCellStyle(style30);
 
 //		headerCell113.setCellValue("Closed");
 //		headerCell113.setCellStyle(style31);

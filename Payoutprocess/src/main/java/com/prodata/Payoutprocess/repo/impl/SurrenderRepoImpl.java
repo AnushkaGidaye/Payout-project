@@ -490,7 +490,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				.update("insert into [dbo].[cncfile_TOF_SU] select * from cncfile where calltype ='Transfer of Funds'");
 
 		jdbctemplate.update(
-				"update a set a.TOF_Cases=b.calltype from tbl_surrender a, [cncfile_TOF_SU] b where a.policyno=b.policyno");
+				"update a set a.TOF_Cases=b.calltype from tbl_surrender a, [cncfile_TOF_SU] b where a.policyno=b.policyno and a.TOF_Cases is null");
 
 		jdbctemplate.update(
 				"update tbl_surrender set upl_date= CONVERT(nvarchar(10),GETDATE(),120) where upl_date is null");
@@ -1365,38 +1365,38 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public List<SurrenderModel> SurrenderExport() {
 
-		jdbctemplate.update(
-				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
-
-		jdbctemplate.update(
-				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
-
-		jdbctemplate.update(
-				"update tbl_surrender set SPAARCREMARKS = assignmetRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
-
-		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution','100% TOF Done' ,'Allocation Done - Transaction Not Triggered')");
-
 //		jdbctemplate.update(
-//				"UPDATE tbl_surrender SET owner = 'CALL CLOSED' WHERE Current_Status in ('100% TOF Done', 'Surrender Reinstatment Done')");
-
-		jdbctemplate.update(
-				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
-
-		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
-
-		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Discrepancy Pool')");
-
-		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'CAMS' WHERE Current_Status in ('Belong to CAMS')");
-
+//				"update tbl_surrender set SPAARCREMARKS = StandardRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+//
 //		jdbctemplate.update(
-//				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold')");
-
+//				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+//
 //		jdbctemplate.update(
-//				"UPDATE tbl_surrender SET owner = Vendor WHERE Current_Status in ('Discrepancy Pool', 'Payment Disbursed', 'Belong to CAMS', 'Payment Creation pending','Payment Process done-Disbursal Pending',  'Assignement Resolved', 'Fresh Allocate')");
-
-		jdbctemplate.update(
-				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+//				"update tbl_surrender set SPAARCREMARKS = assignmetRemark where SPAARCREMARKS is null OR SPAARCREMARKS =''");
+//
+//		jdbctemplate.update(
+//				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Allocation pending', 'Transaction not triggered', 'Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold','Re-assigned by CSU without resolution','100% TOF Done' ,'Allocation Done - Transaction Not Triggered','Follow up with IPRU-Tof Case','Follow up with IPRU')");
+//
+////		jdbctemplate.update(
+////				"UPDATE tbl_surrender SET owner = 'CALL CLOSED' WHERE Current_Status in ('100% TOF Done', 'Surrender Reinstatment Done')");
+//
+//		jdbctemplate.update(
+//				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
+//
+//		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
+//
+//		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Discrepancy Pool')");
+//
+//		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'CAMS' WHERE Current_Status in ('Belong to CAMS')");
+//
+////		jdbctemplate.update(
+////				"UPDATE tbl_surrender SET owner = 'IPRU' WHERE Current_Status in ('Assigned to CSU','Assigned to Branch','Assigned to SPC', 'Policy on Hold')");
+//
+////		jdbctemplate.update(
+////				"UPDATE tbl_surrender SET owner = Vendor WHERE Current_Status in ('Discrepancy Pool', 'Payment Disbursed', 'Belong to CAMS', 'Payment Creation pending','Payment Process done-Disbursal Pending',  'Assignement Resolved', 'Fresh Allocate')");
+//
+//		jdbctemplate.update(
+//				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender";
 
