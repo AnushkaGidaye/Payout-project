@@ -755,132 +755,132 @@ public class SurrenderExportReport implements ExportProcessor {
 			headerCellpro9.setCellValue(dgpv15 + dpv15 + dpv14 + dpv11 + dpv8 + dpv5 + dpv3 + dpv2);
 			headerCellpro9.setCellStyle(style33);
 		}
-
-////////////////////////////CALL CLOSED iteration
-		int dgcl15 = 0, dcl15 = 0, dcl14 = 0, dcl11 = 0, dcl8 = 0, dcl5 = 0, dcl3 = 0, dcl2 = 0;
-		String remark21 = "CALL CLOSED";
-		int prorow21 = prorow;
-		for (int indx = 0; indx < prodatalist.size(); indx++) {
-
-			if (!remark21.equalsIgnoreCase(callcllist.get(indx).getOwner())) {
-				if (!remark21.equals("")) {
-					XSSFRow rowHeaderpd = sheet4.createRow(prorow21);
-					XSSFCell headerCellpro = rowHeaderpd.createCell(1);
-					XSSFCell headerCellpro1 = rowHeaderpd.createCell(2);
-					XSSFCell headerCellpro2 = rowHeaderpd.createCell(3);
-					XSSFCell headerCellpro3 = rowHeaderpd.createCell(4);
-					XSSFCell headerCellpro4 = rowHeaderpd.createCell(5);
-					XSSFCell headerCellpro5 = rowHeaderpd.createCell(6);
-					XSSFCell headerCellpro6 = rowHeaderpd.createCell(7);
-					XSSFCell headerCellpro7 = rowHeaderpd.createCell(8);
-					XSSFCell headerCellpro8 = rowHeaderpd.createCell(9);
-					XSSFCell headerCellpro9 = rowHeaderpd.createCell(10);
-
-					headerCellpro.setCellValue("CALL CLOSED");
-					headerCellpro.setCellStyle(style31);
-
-					headerCellpro1.setCellValue(dgcl15 == 0 ? "" : dgcl15 + "");
-					headerCellpro1.setCellStyle(style33);
-
-					headerCellpro2.setCellValue(dcl15 == 0 ? "" : dcl15 + "");
-					headerCellpro2.setCellStyle(style33);
-
-					headerCellpro3.setCellValue(dcl14 == 0 ? "" : dcl14 + "");
-					headerCellpro3.setCellStyle(style33);
-
-					headerCellpro4.setCellValue(dcl11 == 0 ? "" : dcl11 + "");
-					headerCellpro4.setCellStyle(style33);
-
-					headerCellpro5.setCellValue(dcl8 == 0 ? "" : dcl8 + "");
-					headerCellpro5.setCellStyle(style33);
-
-					headerCellpro6.setCellValue(dcl5 == 0 ? "" : dcl5 + "");
-					headerCellpro6.setCellStyle(style33);
-
-					headerCellpro7.setCellValue(dcl3 == 0 ? "" : dcl3 + "");
-					headerCellpro7.setCellStyle(style33);
-
-					headerCellpro8.setCellValue(dcl2 == 0 ? "" : dcl2 + "");
-					headerCellpro8.setCellStyle(style33);
-
-					headerCellpro9.setCellValue(dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2);
-					headerCellpro9.setCellStyle(style33);
-				}
-
-				remark11 = callcllist.get(indx).getOwner();
-				dgcl15 = 0;
-				dcl15 = 0;
-				dcl14 = 0;
-				dcl11 = 0;
-				dcl8 = 0;
-				dcl5 = 0;
-				dcl3 = 0;
-				dcl2 = 0;
-			}
-
-			if (callcllist.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
-				dgcl15 += callcllist.get(indx).getCount();
-			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
-				dcl15 += callcllist.get(indx).getCount();
-			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
-				dcl14 += callcllist.get(indx).getCount();
-			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
-				dcl11 += callcllist.get(indx).getCount();
-			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-				dcl8 += callcllist.get(indx).getCount();
-			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-				dcl5 += callcllist.get(indx).getCount();
-			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
-				dcl3 += callcllist.get(indx).getCount();
-			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
-				dcl2 += callcllist.get(indx).getCount();
-			}
-		}
-
-//Add the final row for the last "CALL CLOSED" owner
-		if (!remark21.equals("")) {
-			XSSFRow rowHeaderpd = sheet4.createRow(prorow21++);
-			XSSFCell headerCellpro = rowHeaderpd.createCell(1);
-			XSSFCell headerCellpro1 = rowHeaderpd.createCell(2);
-			XSSFCell headerCellpro2 = rowHeaderpd.createCell(3);
-			XSSFCell headerCellpro3 = rowHeaderpd.createCell(4);
-			XSSFCell headerCellpro4 = rowHeaderpd.createCell(5);
-			XSSFCell headerCellpro5 = rowHeaderpd.createCell(6);
-			XSSFCell headerCellpro6 = rowHeaderpd.createCell(7);
-			XSSFCell headerCellpro7 = rowHeaderpd.createCell(8);
-			XSSFCell headerCellpro8 = rowHeaderpd.createCell(9);
-			XSSFCell headerCellpro9 = rowHeaderpd.createCell(10);
-
-			headerCellpro.setCellValue("CALL CLOSED");
-			headerCellpro.setCellStyle(style31);
-
-			headerCellpro1.setCellValue(dgcl15 == 0 ? "" : dgcl15 + "");
-			headerCellpro1.setCellStyle(style33);
-
-			headerCellpro2.setCellValue(dcl15 == 0 ? "" : dcl15 + "");
-			headerCellpro2.setCellStyle(style33);
-
-			headerCellpro3.setCellValue(dcl14 == 0 ? "" : dcl14 + "");
-			headerCellpro3.setCellStyle(style33);
-
-			headerCellpro4.setCellValue(dcl11 == 0 ? "" : dcl11 + "");
-			headerCellpro4.setCellStyle(style33);
-
-			headerCellpro5.setCellValue(dcl8 == 0 ? "" : dcl8 + "");
-			headerCellpro5.setCellStyle(style33);
-
-			headerCellpro6.setCellValue(dcl5 == 0 ? "" : dcl5 + "");
-			headerCellpro6.setCellStyle(style33);
-
-			headerCellpro7.setCellValue(dcl3 == 0 ? "" : dcl3 + "");
-			headerCellpro7.setCellStyle(style33);
-
-			headerCellpro8.setCellValue(dcl2 == 0 ? "" : dcl2 + "");
-			headerCellpro8.setCellStyle(style33);
-
-			headerCellpro9.setCellValue(dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2);
-			headerCellpro9.setCellStyle(style33);
-		}
+//
+//////////////////////////////CALL CLOSED iteration
+//		int dgcl15 = 0, dcl15 = 0, dcl14 = 0, dcl11 = 0, dcl8 = 0, dcl5 = 0, dcl3 = 0, dcl2 = 0;
+//		String remark21 = "CALL CLOSED";
+//		int prorow21 = prorow;
+//		for (int indx = 0; indx < prodatalist.size(); indx++) {
+//
+//			if (!remark21.equalsIgnoreCase(callcllist.get(indx).getOwner())) {
+//				if (!remark21.equals("")) {
+//					XSSFRow rowHeaderpd = sheet4.createRow(prorow21);
+//					XSSFCell headerCellpro = rowHeaderpd.createCell(1);
+//					XSSFCell headerCellpro1 = rowHeaderpd.createCell(2);
+//					XSSFCell headerCellpro2 = rowHeaderpd.createCell(3);
+//					XSSFCell headerCellpro3 = rowHeaderpd.createCell(4);
+//					XSSFCell headerCellpro4 = rowHeaderpd.createCell(5);
+//					XSSFCell headerCellpro5 = rowHeaderpd.createCell(6);
+//					XSSFCell headerCellpro6 = rowHeaderpd.createCell(7);
+//					XSSFCell headerCellpro7 = rowHeaderpd.createCell(8);
+//					XSSFCell headerCellpro8 = rowHeaderpd.createCell(9);
+//					XSSFCell headerCellpro9 = rowHeaderpd.createCell(10);
+//
+//					headerCellpro.setCellValue("CALL CLOSED");
+//					headerCellpro.setCellStyle(style31);
+//
+//					headerCellpro1.setCellValue(dgcl15 == 0 ? "" : dgcl15 + "");
+//					headerCellpro1.setCellStyle(style33);
+//
+//					headerCellpro2.setCellValue(dcl15 == 0 ? "" : dcl15 + "");
+//					headerCellpro2.setCellStyle(style33);
+//
+//					headerCellpro3.setCellValue(dcl14 == 0 ? "" : dcl14 + "");
+//					headerCellpro3.setCellStyle(style33);
+//
+//					headerCellpro4.setCellValue(dcl11 == 0 ? "" : dcl11 + "");
+//					headerCellpro4.setCellStyle(style33);
+//
+//					headerCellpro5.setCellValue(dcl8 == 0 ? "" : dcl8 + "");
+//					headerCellpro5.setCellStyle(style33);
+//
+//					headerCellpro6.setCellValue(dcl5 == 0 ? "" : dcl5 + "");
+//					headerCellpro6.setCellStyle(style33);
+//
+//					headerCellpro7.setCellValue(dcl3 == 0 ? "" : dcl3 + "");
+//					headerCellpro7.setCellStyle(style33);
+//
+//					headerCellpro8.setCellValue(dcl2 == 0 ? "" : dcl2 + "");
+//					headerCellpro8.setCellStyle(style33);
+//
+//					headerCellpro9.setCellValue(dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2);
+//					headerCellpro9.setCellStyle(style33);
+//				}
+//
+//				remark11 = callcllist.get(indx).getOwner();
+//				dgcl15 = 0;
+//				dcl15 = 0;
+//				dcl14 = 0;
+//				dcl11 = 0;
+//				dcl8 = 0;
+//				dcl5 = 0;
+//				dcl3 = 0;
+//				dcl2 = 0;
+//			}
+//
+//			if (callcllist.get(indx).getAgeing().equalsIgnoreCase(">15 Days")) {
+//				dgcl15 += callcllist.get(indx).getCount();
+//			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("15 Days")) {
+//				dcl15 += callcllist.get(indx).getCount();
+//			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("14 Days")) {
+//				dcl14 += callcllist.get(indx).getCount();
+//			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("11-13 Days")) {
+//				dcl11 += callcllist.get(indx).getCount();
+//			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+//				dcl8 += callcllist.get(indx).getCount();
+//			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//				dcl5 += callcllist.get(indx).getCount();
+//			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("3-4 Days")) {
+//				dcl3 += callcllist.get(indx).getCount();
+//			} else if (callcllist.get(indx).getAgeing().equalsIgnoreCase("0-2 Days")) {
+//				dcl2 += callcllist.get(indx).getCount();
+//			}
+//		}
+//
+////Add the final row for the last "CALL CLOSED" owner
+//		if (!remark21.equals("")) {
+//			XSSFRow rowHeaderpd = sheet4.createRow(prorow21++);
+//			XSSFCell headerCellpro = rowHeaderpd.createCell(1);
+//			XSSFCell headerCellpro1 = rowHeaderpd.createCell(2);
+//			XSSFCell headerCellpro2 = rowHeaderpd.createCell(3);
+//			XSSFCell headerCellpro3 = rowHeaderpd.createCell(4);
+//			XSSFCell headerCellpro4 = rowHeaderpd.createCell(5);
+//			XSSFCell headerCellpro5 = rowHeaderpd.createCell(6);
+//			XSSFCell headerCellpro6 = rowHeaderpd.createCell(7);
+//			XSSFCell headerCellpro7 = rowHeaderpd.createCell(8);
+//			XSSFCell headerCellpro8 = rowHeaderpd.createCell(9);
+//			XSSFCell headerCellpro9 = rowHeaderpd.createCell(10);
+//
+//			headerCellpro.setCellValue("CALL CLOSED");
+//			headerCellpro.setCellStyle(style31);
+//
+//			headerCellpro1.setCellValue(dgcl15 == 0 ? "" : dgcl15 + "");
+//			headerCellpro1.setCellStyle(style33);
+//
+//			headerCellpro2.setCellValue(dcl15 == 0 ? "" : dcl15 + "");
+//			headerCellpro2.setCellStyle(style33);
+//
+//			headerCellpro3.setCellValue(dcl14 == 0 ? "" : dcl14 + "");
+//			headerCellpro3.setCellStyle(style33);
+//
+//			headerCellpro4.setCellValue(dcl11 == 0 ? "" : dcl11 + "");
+//			headerCellpro4.setCellStyle(style33);
+//
+//			headerCellpro5.setCellValue(dcl8 == 0 ? "" : dcl8 + "");
+//			headerCellpro5.setCellStyle(style33);
+//
+//			headerCellpro6.setCellValue(dcl5 == 0 ? "" : dcl5 + "");
+//			headerCellpro6.setCellStyle(style33);
+//
+//			headerCellpro7.setCellValue(dcl3 == 0 ? "" : dcl3 + "");
+//			headerCellpro7.setCellStyle(style33);
+//
+//			headerCellpro8.setCellValue(dcl2 == 0 ? "" : dcl2 + "");
+//			headerCellpro8.setCellStyle(style33);
+//
+//			headerCellpro9.setCellValue(dgcl15 + dcl15 + dcl14 + dcl11 + dcl8 + dcl5 + dcl3 + dcl2);
+//			headerCellpro9.setCellStyle(style33);
+//		}
 
 //		headerCell113.setCellValue("Closed");
 //		headerCell113.setCellStyle(style31);

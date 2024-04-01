@@ -23,7 +23,7 @@ public class FinopsCallStatusUpdateController implements UploadProcessor {
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
-	@Autowired
+	@Autowired   
 	FinopsMisService finopsMisService;
 
 	

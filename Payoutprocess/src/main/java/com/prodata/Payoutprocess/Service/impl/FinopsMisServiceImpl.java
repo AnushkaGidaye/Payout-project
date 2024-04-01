@@ -456,7 +456,146 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 
 	}
 
-	//========================================================================================================================
+
+
+//========================================================================================================================
+
+
+
+
+	@Override
+	public void insertRegIciciPayoutSpoc(String regulatorySubTypeRegIc, String payoutSPOCRegIC,
+			List<MapSqlParameterSource> paramList) {
+		// TODO Auto-generated method stub
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("regulatorySubTypeRegIc", regulatorySubTypeRegIc);
+		param.addValue("payoutSPOCRegIC", payoutSPOCRegIC);
+		paramList.add(param);
+	
+		
+	}
+
+
+
+
+	@Override
+	public String insertRegIciciPayoutSpoc(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMisSPOCRegICICI]");
+		String sql = "insert into [payout].[dbo].[tbl_FinopsMisSPOCRegICICI] ([RegulatorySubType],[payoutSPOC],[upl_date],[upl_name])"
+				+ "values(:regulatorySubTypeRegIc,:payoutSPOCRegIC,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+        return rowAff.toString();
+
+	}
+
+//----------------------------------------------------------------------------------------------------------------
+
+
+	@Override
+	public void insertRegOtherPayoutSpoc(String regulatorySubTypeRegIC, String payoutSPOCRegOth,
+			List<MapSqlParameterSource> paramList2) {
+		// TODO Auto-generated method stub
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("regulatorySubTypeRegIC", regulatorySubTypeRegIC);
+		param.addValue("payoutSPOCRegOth", payoutSPOCRegOth);
+		paramList2.add(param);
+	
+		
+	}
+
+
+
+
+	@Override
+	public String insertRegOtherPayoutSpoc(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMisSPOCRegOther]");
+		String sql = "insert into [payout].[dbo].[tbl_FinopsMisSPOCRegOther] ([RegulatorySubType],[payoutSPOC],[upl_date],[upl_name])"
+				+ "values(:regulatorySubTypeRegIC,:payoutSPOCRegOth,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+        return rowAff.toString();
+
+	}
+
+	//----------------------------------------------------------------------------------------------------------------
+
+
+
+
+	@Override
+	public void insertNonRegICICIPayoutSpoc(String regulatorySubTypeNonRegICI, String payoutSPOCNonRegICI,
+			List<MapSqlParameterSource> paramList3) {
+		// TODO Auto-generated method stub
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("regulatorySubTypeNonRegICI", regulatorySubTypeNonRegICI);
+		param.addValue("payoutSPOCNonRegICI", payoutSPOCNonRegICI);
+		paramList3.add(param);
+	
+		
+	}
+
+
+
+
+	@Override
+	public String insertNonRegICICIPayoutSpoc(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMisSPOCNonRegICICI]");
+		String sql = "insert into [payout].[dbo].[tbl_FinopsMisSPOCNonRegICICI] ([RegulatorySubType],[payoutSPOC],[upl_date],[upl_name])"
+				+ "values(:regulatorySubTypeNonRegICI,:payoutSPOCNonRegICI,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+        return rowAff.toString();
+
+	}
+
+
+	//----------------------------------------------------------------------------------------------------------------
+
+
+	@Override
+	public void insertNonRegOtherPayoutSpoc(String regulatorySubTypeNonRegOth, String payoutSPOCNonRegOth,
+			List<MapSqlParameterSource> paramList4) {
+		// TODO Auto-generated method stub
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("regulatorySubTypeNonRegOth", regulatorySubTypeNonRegOth);
+		param.addValue("payoutSPOCNonRegOth", payoutSPOCNonRegOth);
+		paramList4.add(param);
+	
+		
+	}
+
+
+
+
+	@Override
+	public String insertNonRegOtherPayoutSpoc(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMisSPOCNonRegOther]");
+		String sql = "insert into [payout].[dbo].[tbl_FinopsMisSPOCNonRegOther] ([RegulatorySubType],[payoutSPOC],[upl_date],[upl_name])"
+				+ "values(:regulatorySubTypeNonRegOth,:payoutSPOCNonRegOth,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+        return rowAff.toString();
+
+	}
+
+//========================================================================================================================
 
 
 
