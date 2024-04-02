@@ -7,7 +7,7 @@ public class BaseFileStatus {
 			totalPartialOk_T04, totalNeedToBeCheck_T04, totalCount_T01, totalPartialOk_T01, totalNeedToBeCheck_T01;
 	String userName, partialOkDone, needToBeCheckDone, total;
 	String okToProcess, partialOk, needToBeCheck, oneRsNotFound, discrepancyCases, okToProcessOneRs, checkingDone,
-			noMandate, consoCount, partialOkPending, needToBeCheckPending,dataEntry;
+			noMandate, consoCount, partialOkPending, needToBeCheckPending,dataEntry,dataEntryPending;
 
 	public BaseFileStatus() {
 
@@ -329,6 +329,14 @@ public class BaseFileStatus {
 		this.total = total;
 	}
 
+	public String getDataEntryPending() {
+		return dataEntryPending;
+	}
+
+	public void setDataEntryPending(String dataEntryPending) {
+		this.dataEntryPending = dataEntryPending;
+	}
+
 	@Override
 	public String toString() {
 		return "BaseFileStatus [total_T180=" + total_T180 + ", done_T180=" + done_T180 + ", pending_T180="
@@ -344,7 +352,7 @@ public class BaseFileStatus {
 				+ ", oneRsNotFound=" + oneRsNotFound + ", discrepancyCases=" + discrepancyCases + ", okToProcessOneRs="
 				+ okToProcessOneRs + ", checkingDone=" + checkingDone + ", noMandate=" + noMandate + ", consoCount="
 				+ consoCount + ", partialOkPending=" + partialOkPending + ", needToBeCheckPending="
-				+ needToBeCheckPending + ", dataEntry=" + dataEntry + "]";
+				+ needToBeCheckPending + ", dataEntry=" + dataEntry + ", dataEntryPending=" + dataEntryPending + "]";
 	}
 
 }

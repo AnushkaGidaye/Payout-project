@@ -59,4 +59,14 @@ public interface BaseFileT_180Service {
 
 	boolean insertdiscrepancyCase(BaseFile coinitiated, String policyno);
 
+	public int getLatestCountDataEntry(String userName, String currentdate);
+
+	public int updateDataEntry(String empId);
+
+	public BaseFile getappDetailsDataEntry(String empid);
+
+	public BaseFile searchpolicyDataEntry(String policyData);
+
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno);
+
 }

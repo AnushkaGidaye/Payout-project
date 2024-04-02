@@ -331,6 +331,54 @@ public class BaseFile_T180Controller {
 
 	}
 
+	@GetMapping("/dataEntry")
+	public String dataEntry(Model m, HttpSession s, @RequestParam("status") String status) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
+
+			BaseFile getData = null;
+
+			UserModel u = (UserModel) s.getAttribute("user");
+			String empId = u.getEmpid();
+
+			String userName = jdbctemplate.queryForObject(
+					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
+
+			int countOfuser = baseFileServices.getLatestCountDataEntry(userName, currentdate);
+
+			baseFileServices.updateDataEntry(empId);
+			getData = baseFileServices.getappDetailsDataEntry(u.getEmpid());
+
+			List<String> displaydata = baseFileServices.discripancytag();
+
+			m.addAttribute("getData", getData);
+			m.addAttribute("countOfuser", countOfuser);
+			m.addAttribute("displaydata", displaydata);
+			m.addAttribute("userName", userName);
+			m.addAttribute("currentdate", currentdate);
+			s.setAttribute("status", status);
+			m.addAttribute("status", status);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+		}
+
+		return "companyinitiatedT_180_DataEntry";
+
+	}
+
+	
 	@GetMapping("/discrepancyCase")
 	public String discrepancyCase(Model m, HttpSession s, @RequestParam("status") String status) {
 
@@ -387,6 +435,14 @@ public class BaseFile_T180Controller {
 
 			BaseFile getData = null;
 
+			if ("dataEntry".equalsIgnoreCase(status)) {
+
+				getData = baseFileServices.searchpolicyDataEntry(policyData);
+				s.setAttribute("status", status);
+				m.addAttribute("status", status);
+
+			}
+			
 			if ("partialOk".equalsIgnoreCase(status)) {
 
 				getData = baseFileServices.searchpolicyPartialOk(policyData);
@@ -453,6 +509,16 @@ public class BaseFile_T180Controller {
 
 				return "redirect:/user/validateUser";
 			}
+			
+			if ("dataEntry".equalsIgnoreCase(status)) {
+				System.out.println("inn");
+
+				baseFileServices.insertDataEntry(coinitiated, policyno);
+
+				return "redirect:/basefileprocess/dataEntry?status=" + status;
+
+			}
+			
 
 			if ("partialOk".equalsIgnoreCase(status)) {
 				System.out.println("inn");

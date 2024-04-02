@@ -60,4 +60,14 @@ public interface BaseFileT_180Repo {
 
 	boolean insertdiscrepancyCase(BaseFile coinitiated, String policyno);
 
+	public int getLatestCountDataEntry(String empId, String currentdate);
+
+	public int updateDataEntry(String empId);
+
+	public BaseFile getappDetailsDataEntry(String empId);
+
+	public BaseFile searchpolicyDataEntry(String policyData);
+
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno);
+
 }

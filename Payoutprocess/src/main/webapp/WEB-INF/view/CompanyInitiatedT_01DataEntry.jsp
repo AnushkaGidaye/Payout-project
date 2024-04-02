@@ -363,7 +363,7 @@
 									<tr>
 										<td><b>Trustee Id </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="trusteeId" style="width: 308px" id="srcebus" readonly
+											name="trusteeId" style="width: 308px" id="trusteeID" readonly
 											tabindex=-1 value="${getData.getTrusteeclientid() }"
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>
@@ -371,7 +371,7 @@
 									<tr>
 										<td><b>Trustee Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="trusteName" style="width: 308px" id="srcebus" readonly
+											name="trusteName" style="width: 308px" id="trusteeName" readonly
 											tabindex=-1 value="${getData.getTrusteename() }"
 											onDrag="return false" onDrop="return false" class="readonly"></td>
 									</tr>

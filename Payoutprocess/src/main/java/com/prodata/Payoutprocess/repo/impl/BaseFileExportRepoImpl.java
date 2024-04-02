@@ -128,7 +128,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
 							rs.getString(18));
-					studentList.add(student);
+						studentList.add(student);
 				}
 				return studentList;
 			}
@@ -334,7 +334,50 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 			}
 		});
 	}
+	@Override
+	public List<Export_SamplingFile> dataEntryStatusFile() {
 
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='DataEntryPool' and flag = 'N' and [accno remark] != 'No Mandate' ";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), null, null, null,null);
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+	
+	@Override
+	public List<Export_SamplingFile> dataEntryPendingStatusFile() {
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='DataEntryPool' and flag = 'Y' and [accno remark] != 'No Mandate' ";
+		
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), null, null, null,null);
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	
+	
 	@Override
 	public List<Export_SamplingFile> needToBeCheckStatusFile() {
 
@@ -581,7 +624,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
 		
-		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_discripancyreason=finalRemark where T04_Remarks like'%Discre%' and T04_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_discripancyreason=finalRemark where T04_Remarks like'%Discre%' and T04_discripancyreason is null and TRY_CONVERT(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
 
 		jdbcTemplate.update("update [SheetKraft].[dbo].[tbl_SamplingOneRs] set formattedDate = CAST(RIGHT(upldate , 4 ) + SUBSTRING(upldate , 3 , 2 ) + LEFT (upldate , 2 ) as Date ) where formattedDate is null");
   		
@@ -609,7 +652,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check' , T04_Flag='N'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T04_sheet_BeneName) and T04_Remarks like '%ONE%'");
 		
-		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T04_discripancyreason,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks like'%Discre%' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T04_discripancyreason,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks like'%Discre%' and TRY_CONVERT(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query2 " + query);
 
@@ -965,7 +1008,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<ExportcallClosure> BulkCallCreationReport(String startdate, String enddate) {
 
-		final String query = "select   contractno,appno,'dbo.customer','00000000','00000000','IPRU58363','InternalTrackin','Settlements','Payouts-Other requests','Payout mandate detachment','','','Null',(SELECT  CONCAT( CONCAT('xxxx', RIGHT(contractno, 4)), ' ', \r\n"
+		final String query = "select   contractno,appno,'dbo.customer','00000000','00000000','IPRU58363','InternalTrackin','Settlements','Payouts-Other requests',"
+				+ "'Payout mandate detachment','','','Null',(SELECT  CONCAT( CONCAT('xxxx', RIGHT(contractno, 4)), ' ', \r\n"
 				+ "CASE  WHEN discripancyreason LIKE 'Name Mismatch%' \r\n"
 				+ "THEN ' Life Asia Name & Penny Drop Name Mismatch, so please detach the mandate.' WHEN discripancyreason\r\n"
 				+ "LIKE '%BANK PROOF NOT LEGIBLE%' THEN 'Bank Details Not Legible In File Net, so please detach the mandate' \r\n"
@@ -993,6 +1037,33 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		});
 
 	}
+
+	@Override
+	public List<Export_MandateAttachFile> MandateAttachedT180(String startdate, String enddate) {
+		 
+	    final String query = "select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000' \r\n"
+	    		+ " ELSE nmcode END as nmcode ,'', bankaccno,'S', custfullname,'','','','',mandate_flag,'','', '',clientnumber,''\r\n"
+	    		+ " from [payout].[dbo].[payoutfile] \r\n"
+	    		+ " where remark !='ONE RS NOT DONE' and mandate_flag is not null and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+	 
+			return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {
+				@Override
+				public List<Export_MandateAttachFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+					List<Export_MandateAttachFile> studentList = new ArrayList<Export_MandateAttachFile>();
+					while (rs.next()) {
+						Export_MandateAttachFile student = new Export_MandateAttachFile(rs.getString(1), rs.getString(2),
+								rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+								rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+								rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),rs.getString(17),rs.getString(18));
+						studentList.add(student);
+					}
+					return studentList;
+				}
+			});
+		}
+
+
+	
 
 
 

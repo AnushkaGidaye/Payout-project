@@ -94,6 +94,9 @@
 			<ul class="menu">
 				<li>T - 180
 					<ul class="sub-menu">
+					
+					<li><a href="../basefileprocess/dataEntry?status=dataEntry"> Data Entry </a></li>
+								
 						<li><a href="../basefileprocess/partialOk?status=partialOk">Partial
 								Ok</a></li>
 						<li><a
@@ -284,7 +287,8 @@
 													<option>Co-initiated Payoutfile</option>
 													<option>Co-initiated Epm Payoutfile</option>
 													<option>Mandate Attach </option>
-													<option>Mandate Detach </option>
+													<option>Mandate Attach T180 Cases</option>
+										 			<option>Mandate Detach </option>
 													<option>Bulk Call Creation Format</option>
 
 												</select>

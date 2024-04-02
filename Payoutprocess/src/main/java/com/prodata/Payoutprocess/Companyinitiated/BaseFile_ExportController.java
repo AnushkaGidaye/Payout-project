@@ -82,7 +82,14 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(Co_initiated_Epm_Payoutfile.class);
 
-			} else if ("Mandate Attach".equalsIgnoreCase(coinitiateddropdown)) {
+			} 
+			else if ("Mandate Attach T180 Cases".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(MandateAttachExportT180.class);
+
+			}
+
+			else if ("Mandate Attach".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateAttachExport.class);
 
