@@ -185,6 +185,19 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	}
 
 	@Override
+	public BaseFile searchpolicyDataEntry(String policyData) {
+
+		BaseFile getdata = null;
+
+		getdata = jdbctemplate.queryForObject(
+				"select nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='DataEntryPool' and current_Status = 'DATA ENTRY POOL' and [accno remark] != 'No Mandate'",
+				new BaseFileRowMapper(), policyData);
+
+		return getdata;
+	}
+
+	
+	@Override
 	public BaseFile searchpolicyPartialOk(String policyData) {
 
 		BaseFile getdata = null;
@@ -308,6 +321,58 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 		return i;
 	}
+	
+	@Override
+	public int getLatestCountDataEntry(String empId, String currentdate) {
+
+		return jdbctemplate.queryForObject(
+				"select count(*) from  [payout].[dbo].[payoutfile] where assignto=? and processdate=? and remark = 'DataEntryPool'",
+				Integer.class, empId, currentdate);
+	}
+
+	@Override
+	public int updateDataEntry(String empId) {
+
+		int i = 0;
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set [assignto] = NULL where ContractNo =(SELECT TOP (1) [ContractNo] FROM  [payout].[dbo].[payoutfile] where  [assignto] = ? and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL')",
+				empId);
+
+		return i;
+	}
+
+	@Override
+	public BaseFile getappDetailsDataEntry(String empId) {
+
+		BaseFile getData = null;
+
+		try {
+			int count = jdbctemplate.queryForObject(
+					"select count(*) from [payout].[dbo].[payoutfile] where flag='Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL'",
+					Integer.class);
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL'");
+
+			if (count > 0) {
+				getData = jdbctemplate.queryForObject(
+						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL' order by maturitydate Asc",
+						new BaseFileRowMapper());
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(select top(1) contractno from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL' order by maturitydate Asc)",
+						empId);
+
+				jdbctemplate.update(
+						"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL'");
+			}
+
+		} catch (Exception e) {
+			getData = null;
+			e.printStackTrace();
+		}
+
+		return getData;
+	}
+	
 
 	@Override
 	public int getLatestCountNtbc(String empId, String currentdate) {
@@ -456,6 +521,176 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		return jdbctemplate.queryForList(
 				"select distinct [disc_tag] from [payout].[dbo].[tbl_discripancytag] where remark = 'sampling'",
 				String.class);
+	}
+	
+	
+	@Override
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno) {
+
+		try {
+
+			if (coinitiated.getDiscripancytag() != "") {
+
+				jdbctemplate.update(
+						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? , "
+						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,  [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , "
+						+ "[discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark=?, [current_Status] = 'DISCREPANCY POOL',remark = 'DISCREPANCY POOL' ,Bank_Proof = ? where contractno = ",
+						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
+						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),
+						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+						coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+						coinitiated.getRemarks(), coinitiated.getDiscripancytag(), coinitiated.getBankproof(),
+						coinitiated.getPolicyno());
+
+				if (coinitiated.getDiscripancytag().equals("NRE BANK ACCOUNT HOLDER")) {
+					jdbctemplate.update(
+							"update [payout].[dbo].[payoutfile] set RepatFlag = 'Repat Case' where contractno=?",
+							policyno);
+
+				}
+
+			} else if (coinitiated.getAdddiscr() != "") {
+	 				
+//				BaseFile checkName = jdbctemplate.queryForObject("select bankaccno,reqntype,ifsccode from payoutfile where contractno = ?",new BaseFileRowMapper(), policyno);
+ 				jdbctemplate.update(
+						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? ,"
+						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,"
+						+ "[kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ?, [discripancyreason] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark=?,[current_Status] = 'DISCREPANCY POOL' ,remark = 'DISCREPANCY POOL' ,Bank_Proof = ? where contractno = ? ",
+						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
+						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+						coinitiated.getAdddiscr(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
+						coinitiated.getRemarks(), coinitiated.getAdddiscr(), coinitiated.getBankproof(),
+						coinitiated.getPolicyno());
+
+			} 
+			else if (coinitiated.getCheckName().equals("Name matched")) {
+				
+				String updateQuery = "UPDATE [payout].[dbo].[payoutfile]\r\n"
+						+ "SET mandate_flag = \r\n"
+						+ "    CASE   \r\n"
+						+ "        WHEN bankaccno <> ? AND ifsccode <> ? AND reqntype <> ? THEN 'Change in account number ' + bankaccno + ', Change in IFSC ' + ifsccode + ', Change in REQN Type ' + reqntype\r\n"
+						+ "        WHEN reqntype <> ? AND bankaccno <> ? THEN 'Change in REQN ' + reqntype + ', Change in Account Number ' + bankaccno\r\n"
+						+ "        WHEN ifsccode <> ? AND reqntype <> ? THEN 'Change in IFSC ' + ifsccode + ', Change in REQN ' + reqntype\r\n"
+						+ "        WHEN bankaccno <> ? AND ifsccode <> ? THEN 'Change in account number ' + bankaccno + ', Change in IFSC ' + ifsccode\r\n"
+						+ "        WHEN bankaccno <> ? THEN 'Change in Account Number ' + bankaccno  \r\n"
+						+ "        WHEN ifsccode <> ? THEN 'Change In IFSC ' + ifsccode \r\n"
+						+ "        WHEN reqntype <> ? THEN 'Change In REQN ' + reqntype \r\n"
+						+ "        ELSE mandate_flag  \r\n"
+						+ "    END \r\n"
+						+ "WHERE contractno = ?";
+
+				jdbctemplate.update(updateQuery, coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),
+						coinitiated.getMainPaymentMode(),  coinitiated.getMainPaymentMode(), coinitiated.getVaccountnumber(),
+						coinitiated.getIfsccode(),coinitiated.getMainPaymentMode(),coinitiated.getVaccountnumber(),
+						coinitiated.getIfsccode(),coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),
+						coinitiated.getMainPaymentMode(), policyno);
+			
+				
+				jdbctemplate.update(
+						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? ,"
+						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,  flag = 'Y' , status = ? ,"
+						+ " finalRemark = 'OK TO PROCESS ONE RS',remark = 'Ok To Process', [current_Status] = 'REONE DONE',Bank_Proof = ?, "
+						+ "nmcode = ? ,[assignto] = ? , [processdate] = ? where contractno = ?",
+						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
+						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),coinitiated.getBankStatus(),
+						coinitiated.getBankproof(),coinitiated.getNmcode(), coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getPolicyno());
+
+			}
+			else if (coinitiated.getCheckName().equals("Partial Ok")) {
+				
+				String updateQuery = "UPDATE [payout].[dbo].[payoutfile]\r\n"
+						+ "SET mandate_flag = \r\n"
+						+ "    CASE   \r\n"
+						+ "        WHEN bankaccno <> ? AND ifsccode <> ? AND reqntype <> ? THEN 'Change in account number ' + bankaccno + ', Change in IFSC ' + ifsccode + ', Change in REQN Type ' + reqntype\r\n"
+						+ "        WHEN reqntype <> ? AND bankaccno <> ? THEN 'Change in REQN ' + reqntype + ', Change in Account Number ' + bankaccno\r\n"
+						+ "        WHEN ifsccode <> ? AND reqntype <> ? THEN 'Change in IFSC ' + ifsccode + ', Change in REQN ' + reqntype\r\n"
+						+ "        WHEN bankaccno <> ? AND ifsccode <> ? THEN 'Change in account number ' + bankaccno + ', Change in IFSC ' + ifsccode\r\n"
+						+ "        WHEN bankaccno <> ? THEN 'Change in Account Number ' + bankaccno  \r\n"
+						+ "        WHEN ifsccode <> ? THEN 'Change In IFSC ' + ifsccode \r\n"
+						+ "        WHEN reqntype <> ? THEN 'Change In REQN ' + reqntype \r\n"
+						+ "        ELSE mandate_flag  \r\n"
+						+ "    END \r\n"
+						+ "WHERE contractno = ?";
+
+				jdbctemplate.update(updateQuery, coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),
+						coinitiated.getMainPaymentMode(),  coinitiated.getMainPaymentMode(), coinitiated.getVaccountnumber(),
+						coinitiated.getIfsccode(),coinitiated.getMainPaymentMode(),coinitiated.getVaccountnumber(),
+						coinitiated.getIfsccode(),coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),
+						coinitiated.getMainPaymentMode(), policyno);
+			
+				
+				jdbctemplate.update(
+						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? ,"
+						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,  flag = 'Y' , status = ? , "
+						+ "remark = 'Partial OK', [current_Status] = 'REONE DONE',Bank_Proof = ?,nmcode = ? , [assignto] = ? , [processdate] = ? where contractno = ?",
+						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
+						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),coinitiated.getBankStatus(),
+						coinitiated.getBankproof(),coinitiated.getNmcode(), coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getPolicyno());
+
+				
+				
+			}
+
+			else if (coinitiated.getCheckName().equals("Need To Check")) {
+				
+				String updateQuery = "UPDATE [payout].[dbo].[payoutfile]\r\n"
+						+ "SET mandate_flag = \r\n"
+						+ "    CASE   \r\n"
+						+ "        WHEN bankaccno <> ? AND ifsccode <> ? AND reqntype <> ? THEN 'Change in account number ' + bankaccno + ', Change in IFSC ' + ifsccode + ', Change in REQN Type ' + reqntype\r\n"
+						+ "        WHEN reqntype <> ? AND bankaccno <> ? THEN 'Change in REQN ' + reqntype + ', Change in Account Number ' + bankaccno\r\n"
+						+ "        WHEN ifsccode <> ? AND reqntype <> ? THEN 'Change in IFSC ' + ifsccode + ', Change in REQN ' + reqntype\r\n"
+						+ "        WHEN bankaccno <> ? AND ifsccode <> ? THEN 'Change in account number ' + bankaccno + ', Change in IFSC ' + ifsccode\r\n"
+						+ "        WHEN bankaccno <> ? THEN 'Change in Account Number ' + bankaccno  \r\n"
+						+ "        WHEN ifsccode <> ? THEN 'Change In IFSC ' + ifsccode \r\n"
+						+ "        WHEN reqntype <> ? THEN 'Change In REQN ' + reqntype \r\n"
+						+ "        ELSE mandate_flag  \r\n"
+						+ "    END \r\n"
+						+ "WHERE contractno = ?";
+
+				jdbctemplate.update(updateQuery, coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),
+						coinitiated.getMainPaymentMode(),  coinitiated.getMainPaymentMode(), coinitiated.getVaccountnumber(),
+						coinitiated.getIfsccode(),coinitiated.getMainPaymentMode(),coinitiated.getVaccountnumber(),
+						coinitiated.getIfsccode(),coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),
+						coinitiated.getMainPaymentMode(), policyno);
+			
+				
+				jdbctemplate.update(
+						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? ,"
+						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,  flag = 'Y' , status = ? , "
+						+ "remark = 'Need To Be Check', [current_Status] = 'REONE PENDING',Bank_Proof = ?,nmcode = ?,[assignto] = ? ,"
+						+ " [processdate] = ? where contractno = ?",
+						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
+						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),coinitiated.getBankStatus(),
+						coinitiated.getBankproof(), coinitiated.getNmcode(),coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getPolicyno());
+
+				
+				
+			}
+//			else if (coinitiated.getReason().equals("Refer To Ipru")) {
+//
+//				jdbctemplate.update(
+//						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark='REFER TO IPRU' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
+//						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
+//						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+//						coinitiated.getBankproof(), coinitiated.getPolicyno());
+//
+//			} 
+//			else {
+//
+//				jdbctemplate.update(
+//						"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ?  , [namediscripancy] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , finalRemark = 'OK TO PROCESS' ,  [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and remark='Partial OK' and [accno remark] != 'No Mandate'",
+//						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
+//						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+//						coinitiated.getBankproof(), coinitiated.getPolicyno());
+//
+//			}
+//
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return false;
 	}
 
 	@Override
@@ -648,5 +883,10 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			return mainCount;
 		}
 	}
+
+	
+
+
+	
 
 }

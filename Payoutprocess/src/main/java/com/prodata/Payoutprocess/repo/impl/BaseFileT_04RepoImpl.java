@@ -461,8 +461,8 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 						+ "WHEN clientnumber <> ? THEN 'Y' " + "WHEN reqntype <> ? THEN 'Y' " + "ELSE mandate_flag "
 						+ "END " + "WHERE contractno = ?";
 
-				jdbctemplate.update(updateQuery, coinitiated.getAccountnumber(), coinitiated.getIfsccode(),
-						coinitiated.getClientid(), coinitiated.getMainPaymentMode(), policyno);
+				jdbctemplate.update(updateQuery, coinitiated.getT04_AccNo(), coinitiated.getIfsccode(),
+						coinitiated.getClientid(), coinitiated.getReqntype(), policyno);
 
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"

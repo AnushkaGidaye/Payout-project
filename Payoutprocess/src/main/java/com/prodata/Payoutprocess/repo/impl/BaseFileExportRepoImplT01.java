@@ -52,7 +52,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
 
-		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set T01_discripancyreason=T04_finalRemarks where T01_Remarks like'%Discre%' and T01_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set T01_discripancyreason=T04_discripancyreason where T01_Remarks like'%Disc%' and T01_Flag = 'Y' and T01_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
   		
 		final String query = "select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%dis%' and T01_Flag = 'Y' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 

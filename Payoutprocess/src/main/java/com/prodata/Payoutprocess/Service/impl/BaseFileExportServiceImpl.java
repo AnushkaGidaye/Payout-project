@@ -22,9 +22,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
-import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
-import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
-import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
@@ -33,6 +30,9 @@ import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
+import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
+import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
 import com.prodata.Payoutprocess.model.ExportcallClosure;
@@ -532,6 +532,17 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	public List<Export_SamplingFile> needToBeCheckPendingStatusFile() {
 		return companyinitiatedexportrepo.needToBeCheckPendingStatusFile();
 	}
+	@Override
+	public List<Export_SamplingFile> dataEntryStatusFile() {
+		return companyinitiatedexportrepo.dataEntryStatusFile();
+		}
+
+
+	@Override
+	public List<Export_SamplingFile> dataEntryPendingStatusFile() {
+		return companyinitiatedexportrepo.dataEntryPendingStatusFile();
+		}
+
 
 	@Override
 	public List<Export_SamplingFile> SamplingConsoReport() {
@@ -660,6 +671,12 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.BulkCallCreationReport(startdate, enddate);
 		}
 
+	@Override
+	public List<Export_MandateAttachFile> MandateAttachedT180(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateAttachedT180(startdate, enddate);
+		}
+
+	
 
 
 	

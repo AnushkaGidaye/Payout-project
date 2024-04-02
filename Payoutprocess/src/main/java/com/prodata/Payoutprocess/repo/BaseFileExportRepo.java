@@ -120,4 +120,10 @@ public interface BaseFileExportRepo {
 	List<ExportReferToIpru> refertoIpru(String startdate, String enddate);
 
 	List<ExportcallClosure> BulkCallCreationReport(String startdate, String enddate);
+
+	List<Export_MandateAttachFile> MandateAttachedT180(String startdate, String enddate);
+
+	List<Export_SamplingFile> dataEntryStatusFile();
+
+	List<Export_SamplingFile> dataEntryPendingStatusFile();
 }

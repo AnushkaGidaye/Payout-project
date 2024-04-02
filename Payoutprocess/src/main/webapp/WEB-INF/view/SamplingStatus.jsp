@@ -184,6 +184,20 @@
 
 							</tr>
 							<tr>
+								<td scope="row" align="left"><b>DATA ENTRY PENDING</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getDataEntryPending() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/dataEntryPending">Download</a></td>
+
+							</tr>
+							<tr>
+								<td scope="row" align="left"><b>DATA ENTRY</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getDataEntry() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/dataEntry">Download</a></td>
+
+							</tr>
+							<tr>
 								<td scope="row" align="left"><b>CONSO COUNT</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getConsoCount() }</td>
 								<td data-title="Studio" align="center"><a id=""
