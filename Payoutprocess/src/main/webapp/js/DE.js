@@ -2,7 +2,9 @@ $(document).ready(function() {
 
 $("#mifscCode").attr("maxlength", 11);
 	
-
+$('#mAccount').change('click', function() {
+		$(this).attr('type', 'password');
+	});
 	
     var ContractSuspence_amount = $('#ContractSuspence_amount').val() ;  
    var stampDuty =  $('#stampDuty').val() ;  
@@ -315,7 +317,7 @@ $(document).ready(function() {
 				 * return true; } } }); return false; }
 				 */
 
-				
+				if ($('#selectchoice').val() == 'yes') {
 				var chequeSelected = $("input[name='Cheque']:checked").length > 0;
 				var passbookSelected = $("input[name='Passbook']:checked").length > 0;
 				var bankSelected = $("input[name='Bank']:checked").length > 0;
@@ -332,7 +334,7 @@ $(document).ready(function() {
 					});
 					return false;
 				}
-
+}
 				/*------------------------- SRU CASE ALERT VALIDATION ---------------------------*/
 
 				var prn = $('#prnNo').val();
@@ -358,12 +360,7 @@ $(document).ready(function() {
 				/*------------------------- if discrepency yes then check discrepency checked or not ---------------------------*/
 				if ($('#selectchoice').val() == 'yes') {
 
-					if ($(
-						"input[name='discrepancyTag']")
-						.is(":checked")
-						|| $(
-							"input[name='othersreason']")
-							.is(":checked")) {
+					if ($("input[name='discrepancyTag']") .is(":checked") || $("input[name='othersreason']") .is(":checked")) {
 								var addsidcr = $('#adddiscr').val();
 								if(addsidcr == ""){
 									alert("Please Insert Discrepancy Reason");
@@ -411,10 +408,7 @@ $(document).ready(function() {
 					}
 				}*/
 
-				if ($("input[name='discrepancyTag']")
-					.is(":checked")
-					|| $("input[name='othersreason']")
-						.is(":checked")) {
+				if ($("input[name='discrepancyTag']").is(":checked") || $("input[name='othersreason']") .is(":checked")) {
 					if ($('#selectchoice').val() == 'yes') {
 						// return true;
 					} else {
@@ -768,6 +762,17 @@ $(document).ready(function() {
 });
   	 
  
+
+
+
+function getmaccountnopass(x) {  
+	x.type = "password";
+}
+
+function getmaccountnotest(x) {
+	x.type = "text";
+}
+
 
 	function myFunctioncharge() {
 		var charge = document.getElementById("showcharge");

@@ -153,7 +153,7 @@
 														<tr>
 															<td>Cross Application No. :</td>
 															<td><input type="text" name="capplicationNo"
-																value=" " readonly tabindex=-1 onDrag="return false"
+																value="${policylist.getApplicationno() }" readonly tabindex=-1 onDrag="return false"
 																onDrop="return false" onPaste="return false"></td>
 														</tr>
 
@@ -408,8 +408,10 @@
 														<%-- 															value="${policylist.getMasterBankAccount()}"> --%>
 
 														<td>M-account No. :<span class="starmark"></span></td>
-														<td><input type="hidden" id="mAccount" value=" "><input
-															type="text" id="mAccountNumber" value=" "
+														<td><input type="hidden" id="mAccount" value=""><input
+														 onblur="getmaccountnopass(this)"
+															onfocus="getmaccountnotest(this)" 
+															type="text" id="mAccountNumber" 
 															name="accountNumber" onCopy="return false"
 															onDrag="return false" onDrop="return false"
 															onPaste="return false" autocomplete="off"></td>
@@ -420,11 +422,11 @@
 														<td>V-Account No. :<span class="starmark"></span></td>
 														<td><input type="text" id="vAccountNumber"
 															name="Vaccount" onkeypress="return IsAlphaNumeric(event)"
-															value=" " oninput="validatePassword()"
+															value="" oninput="validatePassword()"
 															onCopy="return false" onDrag="return false"
 															onDrop="return false" onPaste="return false"
 															autocomplete="off"><input type="hidden"
-															id="vAccount" value=" "></td>
+															id="vAccount"></td>
 													</tr>
 
 													<tr>
@@ -648,8 +650,25 @@
 													<tr>
 													<tr>
 
+<td>Discrepancy Tag :</td>
+														<td>
+															<div class="disctag" id="reasonsdis"
+																style="display: none;">
 
-														<td>Discrepancy Tag :</td>
+																<form:checkboxes var="displaydata" id="discripancytag"
+																	name="discrepancyTag" items="${ displaydata }"
+																	path="displaydata" />
+																<!-- </br>  -->
+																<input type="checkbox" name="discrepancyTag"
+																	value="" id="othersreason"> 
+																	<span
+																	id="others">OTHER</span> <input type="text"
+																	name="discrepancyTag" autocomplete="off"
+																	style="width: 650px;">
+
+															</div>
+														</td>
+													<%-- 	<td>Discrepancy Tag :</td>
 														<td>
 															<div class="disctag" id="reasonsdis"
 																style="display: none;">
@@ -664,7 +683,7 @@
 																	name="DiscrepancyTag" id="adddiscr" autocomplete="off">
 
 															</div>
-														</td>
+														</td> --%>
 													</tr>
 
 													<tr>
