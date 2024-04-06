@@ -24,7 +24,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 
 	@Override
 	public List<String> fetchFileName() {
-		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where flag='Y'",
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[AnnuityFileName] where flag='Y'",
 				String.class);
 	}
 

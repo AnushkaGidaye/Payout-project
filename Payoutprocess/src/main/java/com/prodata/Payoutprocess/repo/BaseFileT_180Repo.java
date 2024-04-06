@@ -70,4 +70,8 @@ public interface BaseFileT_180Repo {
 
 	public boolean insertDataEntry(BaseFile coinitiated, String policyno);
 
+	boolean exequeryAnnuityEpm();
+
+	public BaseFile insertoneRsNotDoneT180(BaseFile coinitiated, String policyno);
+
 }

@@ -111,6 +111,10 @@
 										<div class="hideshow">
 											<div class="row readonlydata">
 
+
+	<input type="hidden" id="currentstatus" name ="current_Status"
+															value="${policylist.getCurrent_Status()}">
+
 												<div class="col-sm-6 col-md-6 p-5">
 													<table class="cncd">
 														<tr>

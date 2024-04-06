@@ -231,9 +231,18 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //					"update a set a.current_Status = 'DISCREPANCY POOL',a.discripancyreason='Wrong Mode',a.flag='D',remark='Discrepancy',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and [accno remark] != 'No Mandate'");
 
 			
+////=========================already used but changes after UAT testing ======================
+			
 			jdbctemplate.update(
-					"update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and [accno remark] != 'No Mandate'");
- 			
+ 				" update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and  a.ifscCode not like '%ICIC%' and a.bankacc != '000229000'  and [accno remark] != 'No Mandate'");
+			
+//			jdbctemplate.update(
+//					"update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and [accno remark] != 'No Mandate'");
+// 			
+
+//======================================================================================================================			
+			
+			
 			
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE' where reqntype='F' and ifsccode like '%ICIC%'");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO' where reqntype='5' and ifsccode like '%ICIC%'");
@@ -1216,6 +1225,18 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	public BaseFile searchpolicyDataEntry(String policyData) {
 		return companyinitiatedrepo.searchpolicyDataEntry(policyData);
 		}
+
+	@Override
+	public boolean exequeryAnnuityEpm() {
+		return companyinitiatedrepo.exequeryAnnuityEpm();
+		}
+
+	@Override
+	public BaseFile oneRsNotDoneT180(BaseFile coinitiated, String policyno) {
+		return companyinitiatedrepo.insertoneRsNotDoneT180(coinitiated, policyno);
+		}
+
+	
 
 
 }

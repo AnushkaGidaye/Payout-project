@@ -42,10 +42,10 @@ public class Annuity_FileUpload implements UploadProcessor {
 			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
-			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
+			for (int rowIndx = 0; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
-				if (row.getCell(1) == null)
-					break;
+//				if (row.getCell(1) == null)
+//					break;
 				String contractno = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
 				String repNum = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 				String ApplicationNo = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
