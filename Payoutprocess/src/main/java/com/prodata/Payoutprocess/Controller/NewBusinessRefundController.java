@@ -395,7 +395,7 @@ public class NewBusinessRefundController {
 		
 		
 
-		if(nbr.getCurrent_Status().equals("RE1_PENDING")) {
+		if(nbr.getCurrent_Status().equals("RE1_PENDING, ")) {
 	  		
 			if(nbr.getReserve() != null && !nbr.getReserve().equals("")) {
 				
@@ -418,7 +418,7 @@ public class NewBusinessRefundController {
 		
 				
 		
-		else if(nbr.getCurrent_Status().equals("DISCREPANCY POOL")) {
+		else if(nbr.getCurrent_Status().equals("DISCREPANCY POOL, ")) {
 	  		
 			if(nbr.getReserve() != null && !nbr.getReserve().equals("")) {
 				
@@ -438,7 +438,7 @@ public class NewBusinessRefundController {
 			
 			}
 
-		else if (nbr.getCurrent_Status().equals("WEB EFT POOL")) {
+		else if (nbr.getCurrent_Status().equals("WEB EFT POOL, ")) {
 
 				if (nbr.getReserve() != null && !nbr.getReserve().equals("")) {
 
