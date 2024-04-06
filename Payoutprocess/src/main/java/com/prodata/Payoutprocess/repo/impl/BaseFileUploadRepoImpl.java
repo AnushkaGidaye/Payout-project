@@ -26,6 +26,12 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	JdbcTemplate jdbctemplate;
 
 	@Override
+	public String insertbasicd_file_Annuity(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
 	public String insertbasicd_file(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
@@ -37,6 +43,13 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return rowAff.toString();
 	}
 
+	@Override
+	public String insertAnnuityemp_file(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	
 	@Override
 	public String insertemp_file(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
@@ -54,6 +67,10 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+	
+	
+
+	
 
 	@Override
 	public String insertpayinpayout_fileR1(String query, List<MapSqlParameterSource> params) {
@@ -67,6 +84,35 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return rowAff.toString();
 	}
 
+	@Override
+	public String insertglquery_fileR1_Annuity(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR2_Annuity(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR3_Annuity(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR4_Annuity(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR5_Annuity(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
 	@Override
 	public String insertglquery_fileR1(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
@@ -87,6 +133,12 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 
 	@Override
 	public String insertglquery_fileR4(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertAnnutiyIApayoutUpl(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
@@ -116,6 +168,13 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 				String.class);
 
 	}
+	
+	@Override
+	public String insert_Annuity_Basefile(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
 
 	@Override
 	public List<UserModel> fetchEmpId() {
@@ -301,6 +360,11 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 			return marque;
 		}
 	}
+
+	
+	
+	
+	
 	
 
 }

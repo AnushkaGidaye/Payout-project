@@ -51,4 +51,22 @@ public interface BaseFileUploadRepo {
 
 	List<BaseFileStatus> marqueCount01();
 
+	public String insertAnnuityemp_file(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertglquery_fileR1_Annuity(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertglquery_fileR2_Annuity(String sql, List<MapSqlParameterSource> paramList1);
+
+	public String insertglquery_fileR3_Annuity(String sql, List<MapSqlParameterSource> paramList2);
+
+	public String insertglquery_fileR4_Annuity(String sql, List<MapSqlParameterSource> paramList3);
+
+	public String insertglquery_fileR5_Annuity(String sql, List<MapSqlParameterSource> paramList4);
+
+	public String insertbasicd_file_Annuity(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertAnnutiyIApayoutUpl(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insert_Annuity_Basefile(String sql, List<MapSqlParameterSource> paramList);
+
 }

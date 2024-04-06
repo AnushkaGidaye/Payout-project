@@ -466,13 +466,13 @@ public class NbrMISExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 				 
-				"//C://Users/DELL/Desktop/branch/MISNBR" + today + ".xlsx")) {
+//				"//C://Users/DELL/Desktop/branch/MISNBR" + today + ".xlsx")) {
 
-//				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
+				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
 		
 			workbook.write(outputStream);
 			
-			String fileName = "//C://Users/DELL/Desktop/branch/MISNBR" + today
+			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
 					+ ".xlsx";
 			
 //			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR " + today

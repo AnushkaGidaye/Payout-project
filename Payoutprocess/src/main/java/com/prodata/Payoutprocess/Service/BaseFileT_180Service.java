@@ -69,4 +69,8 @@ public interface BaseFileT_180Service {
 
 	public boolean insertDataEntry(BaseFile coinitiated, String policyno);
 
+	public boolean exequeryAnnuityEpm();
+
+	public BaseFile oneRsNotDoneT180(BaseFile coinitiated, String policyno);
+
 }

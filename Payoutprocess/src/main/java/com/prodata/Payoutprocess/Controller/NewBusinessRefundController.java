@@ -373,7 +373,7 @@ public class NewBusinessRefundController {
 			HttpSession s, RedirectAttributes attributes) 
 	{
 		
-		if(nbr.getCurrent_Status().equals("DATAENTRY POOL")) {
+		if(nbr.getCurrent_Status().equals("DATAENTRY POOL, ")) {
   		
 		if(nbr.getReserve() != null && !nbr.getReserve().equals("")) {
 			

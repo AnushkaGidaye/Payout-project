@@ -512,6 +512,13 @@ public class BaseFile_T180Controller {
 			
 			if ("dataEntry".equalsIgnoreCase(status)) {
 				System.out.println("inn");
+				
+				
+				if (coinitiated.getOnersaccno().equals("") || coinitiated.getOnersifsc().equals("") ) {
+					baseFileServices.oneRsNotDoneT180(coinitiated, policyno);
+					return "redirect:/basefileprocess/dataEntry?status=" + status;
+
+				}
 
 				baseFileServices.insertDataEntry(coinitiated, policyno);
 

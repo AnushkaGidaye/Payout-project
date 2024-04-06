@@ -92,4 +92,52 @@ public interface BaseFileUploadService {
 	public String insertNmCodeList(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertNmCodeList(String ifscCode, String NM_Code, List<MapSqlParameterSource> list);
+
+	public void insertAnnuityemp_file(String policyno, String callid, String calltype, String subtype, String calldesc,
+			Date recvdate, List<MapSqlParameterSource> paramList);
+
+	public String insertAnnuityemp_file(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertglquery_fileR1_Annuity(String contractno, String productcode, String statcode,
+			String custindicato, String deathdate, String srcebus, List<MapSqlParameterSource> paramList);
+
+	public String insertglquery_fileR1_Annuity(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertglquery_fileR2_Annuity(String contractno, String clntnum, String rolediscription,
+			List<MapSqlParameterSource> paramList1);
+
+	public String insertglquery_fileR2_Annuity(List<MapSqlParameterSource> paramList1, HttpSession s);
+
+	public void insertglquery_fileR3_Annuity(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList2);
+
+	public String insertglquery_fileR3_Annuity(List<MapSqlParameterSource> paramList2, HttpSession s);
+
+	public void insertglquery_fileR4_Annuity(String chdrnum, String role, String clntnum,
+			List<MapSqlParameterSource> paramList3);
+
+	public String insertglquery_fileR4_Annuity(List<MapSqlParameterSource> paramList3, HttpSession s);
+
+	public void insertglquery_fileR5_Annuity(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList4);
+
+	public String insertglquery_fileR5_Annuity(List<MapSqlParameterSource> paramList4, HttpSession s);
+
+	public void insertbasicd_file_Annuity(String contractno, String customerclientno, String custfullname,
+			String policystatus, String applicationno, List<MapSqlParameterSource> paramList);
+
+	public String insertbasicd_file_Annuity(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertAnnutiyIApayoutUpl(String contractNo, String seqno, String clntnum, String mandateRefNo,
+			String reqntype, String effectiveDate, String currto, String bankAcc, String bankAccountNo, String crdtCard,
+			String datefrm, String mandateStatus, String ddpayloc, String anncardno, String chgdte, String currCode,
+			String description, String datime, String zinpusr, String createDate, String updateDate, String createdBy,
+			String recordKey, List<MapSqlParameterSource> paramList);
+
+	public String insertAnnutiyIApayoutUpl(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insert_Annuity_Basefile(String chdrunm, String repNum, String applicationNo, String remark,
+			String totalAmt, String remark2, String nextPayDate, List<MapSqlParameterSource> paramList);
+
+	public String insert_Annuity_Basefile(List<MapSqlParameterSource> paramList, HttpSession s);
 }

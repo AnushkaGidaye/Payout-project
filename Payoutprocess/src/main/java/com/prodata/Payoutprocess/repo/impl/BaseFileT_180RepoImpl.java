@@ -131,6 +131,17 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	}
 
 	@Override
+	public boolean exequeryAnnuityEpm() {
+
+		jdbctemplate
+				.update("update [payout].[dbo].[Annuity_emp] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
+		jdbctemplate.update("delete from [payout].[dbo].[Annuity_emp] where recvdate is NULL");
+		jdbctemplate.update(
+				"with cte as(select * from [payout].[dbo].[Annuity_emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[Annuity_emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+
+		return false;
+	}
+	@Override
 	public boolean exequeryemp() {
 
 		jdbctemplate
@@ -524,6 +535,25 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	}
 	
 	
+	
+	@Override
+	public BaseFile insertoneRsNotDoneT180(BaseFile coinitiated, String policyno) {
+
+		BaseFile getdata = null;
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , remark='One Rs Not Found' WHERE contractno=? ",
+				coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),coinitiated.getPolicyno());
+
+//		getdata = jdbctemplate.queryForObject(
+//				"select ifsccode,T04_AccNo from tbl_payoutfileT04 where contractno=?",
+//				new BaseFileRemarkUpdate(), policyno);
+
+		return getdata;
+
+	}
+
+	
 	@Override
 	public boolean insertDataEntry(BaseFile coinitiated, String policyno) {
 
@@ -883,6 +913,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			return mainCount;
 		}
 	}
+
 
 	
 
