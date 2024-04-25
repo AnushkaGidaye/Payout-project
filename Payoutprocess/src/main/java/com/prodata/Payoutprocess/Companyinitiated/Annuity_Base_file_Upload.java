@@ -52,11 +52,12 @@ public class Annuity_Base_file_Upload implements UploadProcessor{
 				String repNum = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 				String applicationNo = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 				String remark = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
-				String totalAmt = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
-				String remark2 = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
-				String nextPayDate = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
+				String regPayRef = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
+				String totalAmt = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
+				String remark2 = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
+				String nextPayDate = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 
-				uplfilesservice.insert_Annuity_Basefile(chdrunm, repNum, applicationNo, remark, totalAmt,
+				uplfilesservice.insert_Annuity_Basefile(chdrunm, repNum, applicationNo, remark, regPayRef , totalAmt,
 						remark2,nextPayDate, paramList);
 
 			}

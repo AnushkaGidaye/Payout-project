@@ -79,9 +79,11 @@ public class Annuity_IA_Payout_Upload implements UploadProcessor {
 				long datef =  row.getCell(10) == null ? 0 : (long)row.getCell(10).getNumericCellValue();
     			String datefrm = datef == 0 ? "" : datef + "";
     		 
-    			String mansts =  row.getCell(11) == null ? "" : row.getCell(11).getRawValue();
-  			 	String mandateStatus = "".equals(mansts) || mansts == null ? null : new String(mansts);
-				String ddpayloc = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
+//				String mansts =  row.getCell(11) == null ? "" : row.getCell(11).getRawValue();
+//  		 	String mandateStatus = "".equals(mansts) || mansts == null ? null : new String(mansts);
+    			
+  				String mandateStatus = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
+  				String ddpayloc = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
 				String anncardno = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
   				String chg =  row.getCell(14) == null ? "" : row.getCell(14).getRawValue();
  				String chgdte =  "".equals(chg) || chg == null ? null : new String(chg);

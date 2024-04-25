@@ -330,7 +330,10 @@ public class BaseFile_T01Controller {
 			if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
 				dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 			}
-
+			else if (coinitiated.getT01_onersaccno().equals("") || coinitiated.getT01_onersifsc().equals("")) {
+				dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			}  
+  
 			if (!ValidateSession.validateUser(s)) {
 				return "redirect:/user/validateUser";
 			}

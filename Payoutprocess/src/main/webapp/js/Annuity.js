@@ -41,5 +41,23 @@ $(document).ready(function() {
 		});
 
 	});
+ 	
+		   $("#cheqdisbtn").hide();
+	   $("#dropdownfiles").change(function() {
+
+		var selectedValue = $("#dropdownfiles").val();
+		if(selectedValue=='CHQ NAME CHKEICNG Status'){
+			$("#choose, #upload").hide();
+			 $("#cheqdisbtn").show();
+			}
+			else{
+				$("#choose, #upload").show();
+				$("#cheqdisbtn").hide();
+			}
+
+	});
 
 });
+
+
+	

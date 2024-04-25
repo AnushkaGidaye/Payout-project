@@ -59,6 +59,7 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell13 = rowHeader.createCell(12);
 		XSSFCell headerCell14 = rowHeader.createCell(13);
 		XSSFCell headerCell15 = rowHeader.createCell(14);
+		XSSFCell headerCell16 = rowHeader.createCell(15);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -120,6 +121,10 @@ public class SamplingCansoExport implements ExportProcessor {
 
 		headerCell15.setCellValue("Sampling Date");
 		headerCell15.setCellStyle(style1);
+		
+		headerCell16.setCellValue("Due Date");
+		headerCell15.setCellStyle(style1);
+		
 
 		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.samplingConsoReport(startdate,
 				enddate);
@@ -141,6 +146,8 @@ public class SamplingCansoExport implements ExportProcessor {
 			XSSFCell discrepancyReason = empDataRow.createCell(12);
 			XSSFCell processByName = empDataRow.createCell(13);
 			XSSFCell processByDate = empDataRow.createCell(14);
+			XSSFCell dueDate = empDataRow.createCell(15);
+			
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
 			applicationNo.setCellValue(transactionList.get(row - 1).getApplicationNo());
@@ -153,10 +160,11 @@ public class SamplingCansoExport implements ExportProcessor {
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
 			clientNumber.setCellValue(transactionList.get(row - 1).getClientNumber());
 			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
-			finalRemarks.setCellValue(transactionList.get(row - 1).getSetdiscrepancy());
+			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
 			discrepancyReason.setCellValue(transactionList.get(row - 1).getDiscrepancyReason());
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
+			dueDate.setCellValue(transactionList.get(row - 1).getDeuDate());
 
 			contractNo.setCellStyle(style1);
 			applicationNo.setCellStyle(style1);
@@ -173,7 +181,9 @@ public class SamplingCansoExport implements ExportProcessor {
 			discrepancyReason.setCellStyle(style1);
 			processByName.setCellStyle(style1);
 			processByDate.setCellStyle(style1);
+			dueDate.setCellStyle(style1);
 
+			
 		}
 
 		Date date = Calendar.getInstance().getTime();

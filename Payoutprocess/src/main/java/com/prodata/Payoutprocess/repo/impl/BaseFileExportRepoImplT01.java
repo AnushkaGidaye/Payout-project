@@ -54,6 +54,37 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 
 		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set T01_discripancyreason=T04_discripancyreason where T01_Remarks like'%Disc%' and T01_Flag = 'Y' and T01_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
   		
+		jdbcTemplate.update("update [SheetKraft].[dbo].[tbl_SamplingOneRs] set formattedDate = CAST(RIGHT(upldate , 4 ) + SUBSTRING(upldate , 3 , 2 ) + LEFT (upldate , 2 ) as Date ) where formattedDate is null");
+ 	
+		jdbcTemplate.update(
+				"UPDATE a SET a.T01_SheetUplDate = (select max(formattedDate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.T01_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[tbl_payoutfileT01] a where a.T01_Remarks like '%ONE%'");
+
+		jdbcTemplate.update(
+				"UPDATE a SET a.T01_sheet_BeneName = b.Bene_Name, a.T01_onersaccno=b.CREDIT_ACCOUNT_NO,a.T01_onersifsc=b.IFSC_CODE,a.T01_bank_status=b.CURRENT_STATUS,a.T01_bank_remark=b.Remarks FROM [payout].[dbo].[tbl_payoutfileT01] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.T01_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.T01_SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate and  a.T01_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT01] set custfullname = LOWER(custfullname) , T01_sheet_BeneName = LOWER(T01_sheet_BeneName) where custfullname is NOT NULL and T01_sheet_BeneName is NOT NULL and  T01_Remarks like '%ONE%' ");
+		
+		jdbcTemplate.update(
+				  "UPDATE a SET a.T01_finalRemarks = 'OK TO PROCESS ONE RS', a.T01_Remarks = 'Ok To Process', \r\n"
+				+ "a.current_Status = 'REONE DONE', a.T01_Flag = 'Y', a.assignto = 'System Done' FROM \r\n"
+				+ "[payout].[dbo].[tbl_payoutfileT01] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b  \r\n"
+				+ "ON a.T01_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND  \r\n"
+				+ "a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T01_SheetUplDate   \r\n"
+				+ "COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T01_Remarks like '%ONE%'");
+		 
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks = 'Need To Be Check' \r\n"
+			   +"where T01_sheet_BeneName='NA' and T01_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T01_Flag='Y'  WHERE (SUBSTRING(custfullname,LEN(custfullname)-5,LEN(custfullname)) = SUBSTRING(T01_sheet_BeneName,LEN(T01_sheet_BeneName)-5,LEN(T01_sheet_BeneName)) or SUBSTRING(custfullname,0,7) = SUBSTRING(T01_sheet_BeneName,0,7) or SUBSTRING(T01_sheet_BeneName,0,LEN(T04_sheet_BeneName)/2) = SUBSTRING(custfullname,0,LEN(custfullname)/2))  and T01_Remarks like '%ONE%'");
+		 
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks = 'Need To Be Check' , T01_Flag='Y'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T01_sheet_BeneName) and T01_Remarks like '%ONE%'");
+		
+	
+		
 		final String query = "select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%dis%' and T01_Flag = 'Y' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query2 " + query);

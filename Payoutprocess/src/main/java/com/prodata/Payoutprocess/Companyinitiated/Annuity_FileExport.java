@@ -67,6 +67,19 @@ public class Annuity_FileExport implements ExportProcessor {
 		XSSFCell headerCell20 = rowHeader.createCell(19);
 		XSSFCell headerCell21 = rowHeader.createCell(20);
 		XSSFCell headerCell22 = rowHeader.createCell(21);
+		XSSFCell headerCell23 = rowHeader.createCell(22);
+		XSSFCell headerCell24 = rowHeader.createCell(23);
+		XSSFCell headerCell25 = rowHeader.createCell(24);
+		XSSFCell headerCell26 = rowHeader.createCell(25);
+		XSSFCell headerCell27 = rowHeader.createCell(26);
+		XSSFCell headerCell28 = rowHeader.createCell(27);
+		XSSFCell headerCell29 = rowHeader.createCell(28);
+		XSSFCell headerCell30 = rowHeader.createCell(29);
+		XSSFCell headerCell31 = rowHeader.createCell(30);
+		XSSFCell headerCell32 = rowHeader.createCell(31);
+		XSSFCell headerCell33 = rowHeader.createCell(32);
+		XSSFCell headerCell34 = rowHeader.createCell(33);
+
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -156,63 +169,102 @@ public class Annuity_FileExport implements ExportProcessor {
 		headerCell3.setCellValue("Application no");
 		headerCell3.setCellStyle(style3);
 
-		headerCell4.setCellValue("REGPAYFREQ");
+ 		headerCell4.setCellValue("NEXT_PAYDATE");
 		headerCell4.setCellStyle(style3);
-
-		headerCell5.setCellValue("NEXT_PAYDATE");
+		
+		headerCell5.setCellValue("REGPAYFREQ");
 		headerCell5.setCellStyle(style3);
 
-		headerCell6.setCellValue("DUE DATE");
+		headerCell6.setCellValue("Calldesc");
 		headerCell6.setCellStyle(style3);
 
-		headerCell7.setCellValue("Calldesc");
+  		headerCell7.setCellValue("Recvd(D)");
 		headerCell7.setCellStyle(style3);
 
-		headerCell8.setCellValue("Recvd(D)");
-		headerCell8.setCellStyle(style3);
+		headerCell8.setCellValue("Mandate Ref No.");
+		headerCell8.setCellStyle(style4);
 
-		headerCell9.setCellValue("Mandate Ref No.");
+		headerCell9.setCellValue("Reqntype");
 		headerCell9.setCellStyle(style4);
 
-		headerCell10.setCellValue("Reqntype");
+		headerCell10.setCellValue("Effective Date");
 		headerCell10.setCellStyle(style4);
 
-		headerCell11.setCellValue("Effective Date");
+		headerCell11.setCellValue("Bank Acc");
 		headerCell11.setCellStyle(style4);
 
-		headerCell12.setCellValue("Bank Acc");
+		headerCell12.setCellValue("Bank AccNo/CrdtCardNo/AnnCardNo/DD");
 		headerCell12.setCellStyle(style4);
 
-		headerCell13.setCellValue("Bank AccNo/CrdtCardNo/AnnCardNo/DD");
+		headerCell13.setCellValue("Mandate Status");
 		headerCell13.setCellStyle(style4);
 
-		headerCell14.setCellValue("Mandate Status");
-		headerCell14.setCellStyle(style4);
+		headerCell14.setCellValue("IFSC");
+		headerCell14.setCellStyle(style3);
 
-		headerCell15.setCellValue("IFSC");
-		headerCell15.setCellStyle(style3);
+		headerCell15.setCellValue("Merger ifsc");
+		headerCell15.setCellStyle(style);
 
-		headerCell16.setCellValue("Merger ifsc");
+		headerCell16.setCellValue("Death Date");
 		headerCell16.setCellStyle(style);
 
-		headerCell17.setCellValue("Death Date");
+		headerCell17.setCellValue("NM Code");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("Customer Client Number");
+		headerCell18.setCellValue("Mode");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("Cust Full Name");
+		headerCell19.setCellValue("Remark");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("RS1_Name");
-		headerCell20.setCellStyle(style3);
+		headerCell20.setCellValue("TR Client Number");
+		headerCell20.setCellStyle(style);
+		
+		headerCell21.setCellValue("TR Customer Name");
+		headerCell21.setCellStyle(style);
+		
+		headerCell22.setCellValue("Customer Client Number");
+		headerCell22.setCellStyle(style);
+		
+		headerCell23.setCellValue("Customer Client Number");
+		headerCell23.setCellStyle(style);
+		  
+		headerCell24.setCellValue("Cust Full Name");
+		headerCell24.setCellStyle(style);
 
-		headerCell21.setCellValue("RemarkOners");
-		headerCell21.setCellStyle(style5);
+		headerCell25.setCellValue("Sampling Account Number");
+		headerCell25.setCellStyle(style3);
 
-		headerCell22.setCellValue("Remark");
-		headerCell22.setCellStyle(style5);
+		headerCell26.setCellValue("Original Status");
+		headerCell26.setCellStyle(style5);
 
+		headerCell27.setCellValue("Original Name Status");
+		headerCell27.setCellStyle(style5);
+
+		headerCell28.setCellValue("Sampling");
+		headerCell28.setCellStyle(style5);
+
+		headerCell29.setCellValue("Remark");
+		headerCell29.setCellStyle(style5);
+
+		headerCell30.setCellValue("Remark");
+		headerCell30.setCellStyle(style5);
+
+		headerCell31.setCellValue("True/False");
+		headerCell31.setCellStyle(style5);
+
+		headerCell32.setCellValue("One Rs Name");
+		headerCell32.setCellStyle(style5);
+
+		headerCell33.setCellValue("One Rs Account Number");
+		headerCell33.setCellStyle(style5);
+
+		headerCell34.setCellValue("One Rs Remark");
+		headerCell34.setCellStyle(style5);
+
+ 
+
+		
 		List<Export_AnnuityFile> transactionList = annuityServices.annuityFile(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
@@ -220,55 +272,79 @@ public class Annuity_FileExport implements ExportProcessor {
 			XSSFCell chdrnum = empDataRow.createCell(0);
 			XSSFCell repnum = empDataRow.createCell(1);
 			XSSFCell applicationno = empDataRow.createCell(2);
-			XSSFCell regpayfreq = empDataRow.createCell(3);
-			XSSFCell nextpaydate = empDataRow.createCell(4);
-			XSSFCell duedate = empDataRow.createCell(5);
-			XSSFCell calldesc = empDataRow.createCell(6);
-			XSSFCell recvd = empDataRow.createCell(7);
-			XSSFCell mandaterefno = empDataRow.createCell(8);
-			XSSFCell reqntype = empDataRow.createCell(9);
-			XSSFCell effectivedate = empDataRow.createCell(10);
-			XSSFCell bankacc = empDataRow.createCell(11);
-			XSSFCell bankaccno = empDataRow.createCell(12);
-			XSSFCell mandatestatus = empDataRow.createCell(13);
-			XSSFCell ifsc = empDataRow.createCell(14);
-			XSSFCell mergerifsc = empDataRow.createCell(15);
-			XSSFCell deathdate = empDataRow.createCell(16);
-			XSSFCell customerclientnumber = empDataRow.createCell(17);
-			XSSFCell custfullname = empDataRow.createCell(18);
-			XSSFCell rs1name = empDataRow.createCell(19);
-			XSSFCell remarkoners = empDataRow.createCell(20);
-			XSSFCell remark = empDataRow.createCell(21);
-
+			XSSFCell nextpaydate = empDataRow.createCell(3);
+			XSSFCell regpayfreq = empDataRow.createCell(4);
+			XSSFCell calldesc = empDataRow.createCell(5);
+			XSSFCell recvd = empDataRow.createCell(6);
+ 			XSSFCell mandaterefno = empDataRow.createCell(7);
+			XSSFCell reqntype = empDataRow.createCell(8);
+			XSSFCell effectivedate = empDataRow.createCell(9);
+			XSSFCell bankacc = empDataRow.createCell(10);
+			XSSFCell bankaccno = empDataRow.createCell(11);
+			XSSFCell mandatestatus = empDataRow.createCell(12);
+			XSSFCell ifsc = empDataRow.createCell(13);
+			XSSFCell mergerifsc = empDataRow.createCell(14);
+			XSSFCell deathdate = empDataRow.createCell(15);
+			XSSFCell nmcode = empDataRow.createCell(16);
+			XSSFCell mode = empDataRow.createCell(17);
+			XSSFCell remark = empDataRow.createCell(18);
+			XSSFCell trclientid = empDataRow.createCell(19);
+			XSSFCell trname = empDataRow.createCell(20);
+			XSSFCell deathdate2 = empDataRow.createCell(21);
+ 			XSSFCell customerclientnumber = empDataRow.createCell(22);
+			XSSFCell custfullname = empDataRow.createCell(23);
+			XSSFCell samplingAcno = empDataRow.createCell(24);
+			XSSFCell ogStatus = empDataRow.createCell(25);
+			XSSFCell ogNameStatus = empDataRow.createCell(26);
+			XSSFCell sampling = empDataRow.createCell(27);
+			XSSFCell remark1 = empDataRow.createCell(28);
+			XSSFCell remark2 = empDataRow.createCell(29);
+			XSSFCell trueFalse = empDataRow.createCell(30);
+			XSSFCell oneRsName = empDataRow.createCell(31);
+			XSSFCell oneRsAccountNo = empDataRow.createCell(32);
+			XSSFCell oneRsRemark = empDataRow.createCell(33);
+  
 			chdrnum.setCellValue(transactionList.get(row - 1).getChdrnum());
 			repnum.setCellValue(transactionList.get(row - 1).getRepnum());
 			applicationno.setCellValue(transactionList.get(row - 1).getApplicationno());
-			regpayfreq.setCellValue(transactionList.get(row - 1).getRegpayfreq());
 			nextpaydate.setCellValue(transactionList.get(row - 1).getNextpaydate());
-			duedate.setCellValue(transactionList.get(row - 1).getDuedate());
+			regpayfreq.setCellValue(transactionList.get(row - 1).getRegpayfreq());
 			calldesc.setCellValue(transactionList.get(row - 1).getCalldesc());
 			recvd.setCellValue(transactionList.get(row - 1).getRecvd());
 			mandaterefno.setCellValue(transactionList.get(row - 1).getMandaterefno());
 			reqntype.setCellValue(transactionList.get(row - 1).getReqntype());
 			effectivedate.setCellValue(transactionList.get(row - 1).getEffectivedate());
-			bankacc.setCellValue(transactionList.get(row - 1).getBankacc());
+			bankacc.setCellValue(transactionList.get(row - 1).getNmcode());
 			bankaccno.setCellValue(transactionList.get(row - 1).getBankaccno());
 			mandatestatus.setCellValue(transactionList.get(row - 1).getMandatestatus());
 			ifsc.setCellValue(transactionList.get(row - 1).getIfsc());
 			mergerifsc.setCellValue(transactionList.get(row - 1).getMergerifsc());
 			deathdate.setCellValue(transactionList.get(row - 1).getDeathdate());
+			nmcode.setCellValue(transactionList.get(row - 1).getNmcode());
+			mode.setCellValue(transactionList.get(row - 1).getMode());
+			remark.setCellValue(transactionList.get(row - 1).getRemark());
+			trclientid.setCellValue(transactionList.get(row - 1).getTrclientid());
+			trname.setCellValue(transactionList.get(row - 1).getTrname());
+			deathdate2.setCellValue(transactionList.get(row - 1).getDeathdate2());
 			customerclientnumber.setCellValue(transactionList.get(row - 1).getCustomerclientnumber());
 			custfullname.setCellValue(transactionList.get(row - 1).getCustfullname());
-			rs1name.setCellValue(transactionList.get(row - 1).getRs1name());
-			remarkoners.setCellValue(transactionList.get(row - 1).getRemarkoners());
-			remark.setCellValue(transactionList.get(row - 1).getRemark());
-
+ 			samplingAcno.setCellValue(transactionList.get(row - 1).getSamplingAcno());
+			ogStatus.setCellValue(transactionList.get(row - 1).getOgStatus());
+			ogNameStatus.setCellValue(transactionList.get(row - 1).getOgNameStatus());
+			sampling.setCellValue(transactionList.get(row - 1).getSampling());
+			remark1.setCellValue(transactionList.get(row - 1).getRemark1());
+			remark2.setCellValue(transactionList.get(row - 1).getRemark2());
+			trueFalse.setCellValue(transactionList.get(row - 1).getTrueFalse());
+			oneRsName.setCellValue(transactionList.get(row - 1).getRs1name());
+			oneRsAccountNo.setCellValue(transactionList.get(row - 1).getOnersAccNo());
+			oneRsRemark.setCellValue(transactionList.get(row - 1).getRemarkoners());
+			
+			
 			chdrnum.setCellStyle(style1);
 			repnum.setCellStyle(style1);
 			applicationno.setCellStyle(style1);
-			regpayfreq.setCellStyle(style1);
 			nextpaydate.setCellStyle(style1);
-			duedate.setCellStyle(style1);
+			regpayfreq.setCellStyle(style1);
 			calldesc.setCellStyle(style1);
 			recvd.setCellStyle(style1);
 			mandaterefno.setCellStyle(style1);
@@ -280,11 +356,26 @@ public class Annuity_FileExport implements ExportProcessor {
 			ifsc.setCellStyle(style1);
 			mergerifsc.setCellStyle(style1);
 			deathdate.setCellStyle(style1);
-			customerclientnumber.setCellStyle(style1);
-			custfullname.setCellStyle(style1);
-			rs1name.setCellStyle(style1);
-			remarkoners.setCellStyle(style1);
+			nmcode.setCellStyle(style1);
+			mode.setCellStyle(style1);
 			remark.setCellStyle(style1);
+			trclientid.setCellStyle(style1);
+			trname.setCellStyle(style1);
+			deathdate2.setCellStyle(style1);
+			customerclientnumber.setCellStyle(style1);
+			samplingAcno.setCellStyle(style1);
+			ogStatus.setCellStyle(style1);
+			ogNameStatus.setCellStyle(style1);
+			sampling.setCellStyle(style1);
+			remark1.setCellStyle(style1);
+			remark2.setCellStyle(style1);
+			trueFalse.setCellStyle(style1);
+			oneRsName.setCellStyle(style1);
+			oneRsAccountNo.setCellStyle(style1);
+			oneRsRemark.setCellStyle(style1);
+			
+		
+			
 
 		}
 

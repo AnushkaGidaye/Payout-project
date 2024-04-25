@@ -4,7 +4,7 @@ public class decrypt {
 
 	 	    public static void main(String[] args) {
 
-	        String encryptedPassword = "pCcx5PduC5357";
+	        String encryptedPassword = "7Lv8aXvhuC4343";
 
  	        String decryptedPassword = PasswordEncryption.decryptPassword(encryptedPassword);
 
