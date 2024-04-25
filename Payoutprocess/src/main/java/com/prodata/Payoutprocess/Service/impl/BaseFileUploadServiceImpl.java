@@ -501,13 +501,14 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 
 	@Override
-	public void insert_Annuity_Basefile(String chdrunm, String repNum, String applicationNo, String remark,
+	public void insert_Annuity_Basefile(String chdrunm, String repNum, String applicationNo, String remark, String regPayRef,
 			String totalAmt, String remark2, String nextPayDate, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("chdrunm", chdrunm);
 		param.addValue("repNum", repNum);
 		param.addValue("applicationNo", applicationNo);
 		param.addValue("remark", remark);
+		param.addValue("regPayRef", regPayRef);
 		param.addValue("totalAmt", totalAmt);
 		param.addValue("remark2", remark2);
 		param.addValue("nextPayDate", nextPayDate);
@@ -521,8 +522,8 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[AnnuityBaseFile]");
 
-		String sql = "insert into [payout].[dbo].[AnnuityBaseFile](chdrunm,repNum,applicationNo,remark,totalAmt,remark2,nextPayDate) \r\n"
-				+ " values	(:chdrunm,:repNum,:applicationNo,:remark,:totalAmt,:remark2,:nextPayDate)";
+		String sql = "insert into [payout].[dbo].[AnnuityBaseFile](chdrunm,repNum,applicationNo,remark,regPayRef,totalAmt,remark2,nextPayDate) \r\n"
+				+ " values	(:chdrunm,:repNum,:applicationNo,:remark,:regPayRef,:totalAmt,:remark2,:nextPayDate)";
 		return companyinitiateduplrepo.insert_Annuity_Basefile(sql, paramList);
 	}
 

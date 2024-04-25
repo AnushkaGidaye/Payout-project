@@ -155,8 +155,7 @@
  
 		<section style="margin-top: 132px;">
 			<div class="container h-80">
-				<div
-					class="row d-flex justify-content-center align-items-center h-80">
+				<div class="row d-flex justify-content-center align-items-center h-80">
 					<div class="col col-xl-10">
 						<div class="card" style="border-radius: 1rem;">
 							<div class="row g-0">

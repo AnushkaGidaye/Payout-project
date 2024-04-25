@@ -1,9 +1,13 @@
 package com.prodata.Payoutprocess.repo.impl;
 
+import java.sql.CallableStatement;
+import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -21,6 +25,9 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
+	
+	@Autowired
+	private DataSource dataSource;
 
 	@Override
 	public List<String> fetchFileName() {
@@ -36,7 +43,10 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 	@Override
 	public List<Export_AnnuityFile> annuityFile(String startdate, String enddate) {
 
-		final String query = "select chdrNum,repNum,applicationNo,regPay,nextPayDate,deuDate,callDesc,recvDate,mandateRefNo,reqType,effectiveDate,nmCode,bankAccNo,mandateStatus,ifsc_code,mergeIfsc,deathDate,clientNumber,custFullName,oneRsName,BankRemark,remark from [payout].[dbo].[Annity_File]";
+		final String query = "select chdrNum,repNum,applicationNo,nextPayDate,regPay,callDesc,recvDate,mandateRefNo,reqType,effectiveDate, \r\n"
+				+ " nmCode,bankAccNo,mandateStatus,ifsc_code,mergeIfsc,deathDate,nmCode,payMode,remark,trusteeclientid,trusteename,deathDate, \r\n"
+				+ " clientNumber,custFullName, samplingAccountNo,originalStatus,originalNameStatus,sampling,samplingRemark,'REAMARK2',true_false, oneRsName,OneRsAccNo,BankRemark \r\n"
+				+ " from  [payout].[dbo].[Annity_File] where  convert(date,nextPayDate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_AnnuityFile>>() {
 			@Override
@@ -47,7 +57,9 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
-							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22)
+							, rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27)
+							, rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31),rs.getString(32),rs.getString(33),rs.getString(34));
 					studentList.add(student);
 				}
 				return studentList;
@@ -59,7 +71,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 	public int getLatestCountPartial(String empId, String currentdate) {
 
 		return jdbctemplate.queryForObject(
-				"select count(*) from  [payout].[dbo].[Annity_File] where [assignto]=? and [ProcessDate]=? and flag='N' and remark = 'PARTIAL OK'",
+				"select  count(*) from  [payout].[dbo].[Annity_File] where  remark  = 'Partial OK' and assignto = ? and upl_date = ?",
 				Integer.class, empId, currentdate);
 	}
 
@@ -71,21 +83,21 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 		try {
 
 			int count = jdbctemplate.queryForObject(
-					"select count(*) from [payout].[dbo].[Annity_File] where flag='Y' and remark = 'PARTIAL OK'",
+					"select count(*) from [payout].[dbo].[Annity_File] where remark  = 'Partial OK' ",
 					Integer.class);
 			jdbctemplate.update(
-					"update [payout].[dbo].[Annity_File] set appLockedDate=null,[assignto]=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'PARTIAL OK'");
+					"update [payout].[dbo].[Annity_File] set appLockedDate=null,[assignto]=NULL where remark  = 'Partial OK'");
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) [chdrNum],applicationNo,deuDate,deathDate,mandateRefNo,reqType,clientNumber,callDesc,bankAccNo,ifsc_code,MICR_Code,mergeIfsc,Bank_Name,nmCode,Branch_Name,custFullName,oneRsName,OneRsAccNo,OneRsIfscCode,BankStatus,BankRemark  from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'PARTIAL OK' order by deuDate desc",
+						"select top(1) [chdrNum],applicationNo,deuDate,deathDate,mandateRefNo,reqType,clientNumber,callDesc,bankAccNo,ifsc_code,MICR_Code,mergeIfsc,Bank_Name,nmCode,Branch_Name,custFullName,oneRsName,OneRsAccNo,OneRsIfscCode,BankStatus,BankRemark  from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '')  and remark  = 'Partial OK' order by deuDate desc",
 						new AnnuityFileRowMapper());
 				jdbctemplate.update(
-						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(select top(1) [chdrNum] from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'PARTIAL OK' order by deuDate desc)",
+						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(select top(1) [chdrNum] from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and remark  = 'Partial OK' order by deuDate desc)",
 						empId);
 
 				jdbctemplate.update(
-						"update [payout].[dbo].[Annity_File] set [appLockedDate]=null,[assignto]=NULL where [appLockedDate] < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'PARTIAL OK'");
+						"update [payout].[dbo].[Annity_File] set [appLockedDate]=null,[assignto]=NULL where [appLockedDate] < dateadd(mi,-15,getdate()) and remark  = 'Partial OK'");
 			}
 
 		} catch (Exception e) {
@@ -104,21 +116,21 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 		try {
 
 			int count = jdbctemplate.queryForObject(
-					"select count(*) from [payout].[dbo].[Annity_File] where flag='Y' and remark = 'NEED TO BE CHECK'",
+					"select count(*) from [payout].[dbo].[Annity_File] where  remark = 'NEED TO BE CHECK'",
 					Integer.class);
 			jdbctemplate.update(
-					"update [payout].[dbo].[Annity_File] set appLockedDate=null,[assignto]=NULL where appLockedDate < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'NEED TO BE CHECK'");
+					"update [payout].[dbo].[Annity_File] set appLockedDate=null,[assignto]=NULL where remark = 'NEED TO BE CHECK'");
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) [chdrNum],applicationNo,deuDate,deathDate,mandateRefNo,reqType,clientNumber,callDesc,bankAccNo,ifsc_code,MICR_Code,mergeIfsc,Bank_Name,nmCode,Branch_Name,custFullName,oneRsName,OneRsAccNo,OneRsIfscCode,BankStatus,BankRemark  from [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'NEED TO BE CHECK' order by deuDate desc",
+						"select top(1) [chdrNum],applicationNo,deuDate,deathDate,mandateRefNo,reqType,clientNumber,callDesc,bankAccNo,ifsc_code,MICR_Code,mergeIfsc,Bank_Name,nmCode,Branch_Name,custFullName,oneRsName,OneRsAccNo,OneRsIfscCode,BankStatus,BankRemark  from [payout].[dbo].[Annity_File] where   remark = 'NEED TO BE CHECK' order by deuDate desc",
 						new AnnuityFileRowMapper());
 				jdbctemplate.update(
-						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(SELECT TOP (1) [chdrNum] FROM [payout].[dbo].[Annity_File] where (assignto is null or assignto = '') and flag='Y' and remark = 'NEED TO BE CHECK')",
+						"update [payout].[dbo].[Annity_File] set [assignto]=?,appLockedDate=GETDATE() where [chdrNum]=(SELECT TOP (1) [chdrNum] FROM [payout].[dbo].[Annity_File] where remark = 'NEED TO BE CHECK')",
 						empId);
 
 				jdbctemplate.update(
-						"update [payout].[dbo].[Annity_File] set [appLockedDate]=null,[assignto]=NULL where [appLockedDate] < dateadd(mi,-15,getdate()) and flag='Y' and remark = 'NEED TO BE CHECK'");
+						"update [payout].[dbo].[Annity_File] set [appLockedDate]=null,[assignto]=NULL where remark = 'NEED TO BE CHECK'");
 			}
 
 		} catch (Exception e) {
@@ -208,7 +220,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 	public int getLatestCountNTBC(String empId, String currentdate) {
 
 		return jdbctemplate.queryForObject(
-				"select count(*) from  [payout].[dbo].[Annity_File] where [assignto]=? and [ProcessDate]=? and flag='N' and remark = 'NEED TO BE CHECK'",
+				"select count(*) from  [payout].[dbo].[Annity_File] where [assignto]=? and  upl_date=? and remark  = 'Need To Be Check'",
 				Integer.class, empId, currentdate);
 	}
 
@@ -217,7 +229,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 
 		int i = 0;
 		jdbctemplate.update(
-				"update [payout].[dbo].[Annity_File] set [assignto] = NULL where [chdrNum] =(SELECT TOP (1) [chdrNum] FROM  [payout].[dbo].[Annity_File] where [assignto] = ? and flag = 'Y' and remark = 'NEED TO BE CHECK')",
+				"update [payout].[dbo].[Annity_File] set [assignto] = NULL where [chdrNum] =(SELECT TOP (1) [chdrNum] FROM  [payout].[dbo].[Annity_File] where [assignto] = ?  and remark  = 'Need To Be Check')",
 				empId);
 
 		return i;
@@ -276,7 +288,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 			if (annuity.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[Annity_File] set [KYC_Name] = ? , [Bank_ProofName] = ? , [Name_Discrepancy] = ? , [Discrepancy_Reason] = ? , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? ,final_Remarks = 'DISCREPANCY CASE'  where [chdrNum] = ? and [remark]='NEED TO BE CHECK'",
+						"Update [payout].[dbo].[Annity_File] set [KYC_Name] = ? , [Bank_ProofName] = ? , [Name_Discrepancy] = ? , [Discrepancy_Reason] = ? , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? ,final_Remarks = 'DISCREPANCY CASE'  where [chdrNum] = ? and remark  = 'Need To Be Check'",
 						annuity.getKycName(), annuity.getBankProofName(), annuity.getReason(),
 						annuity.getDiscripancytag(), annuity.getRemarkby(), annuity.getRemarkdate(),
 						annuity.getRemarks(), annuity.getPolicyNo());
@@ -284,7 +296,7 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 			} else if (annuity.getAdddiscr() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[Annity_File] set [KYC_Name] = ? , [Bank_ProofName] = ? , [Name_Discrepancy] = ? , [Discrepancy_Reason] = ? , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? , final_Remarks = 'DISCREPANCY CASE'  where [chdrNum] = ? and [remark]='NEED TO BE CHECK'",
+						"Update [payout].[dbo].[Annity_File] set [KYC_Name] = ? , [Bank_ProofName] = ? , [Name_Discrepancy] = ? , [Discrepancy_Reason] = ? , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? , final_Remarks = 'DISCREPANCY CASE'  where [chdrNum] = ? and remark  = 'Need To Be Check'",
 						annuity.getKycName(), annuity.getBankProofName(), annuity.getReason(),
 						annuity.getDiscripancytag(), annuity.getRemarkby(), annuity.getRemarkdate(),
 						annuity.getRemarks(), annuity.getPolicyNo());
@@ -292,14 +304,14 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 			} else if (annuity.getReason().equals("Refer To Ipru")) {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[Annity_File] set [KYC_Name] = ? , [Bank_ProofName] = ? , [Name_Discrepancy] = ?  , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? ,final_Remarks = 'REFER TO IPRU'  where [chdrNum] = ? and [remark]='NEED TO BE CHECK'",
+						"Update [payout].[dbo].[Annity_File] set [KYC_Name] = ? , [Bank_ProofName] = ? , [Name_Discrepancy] = ?  , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? ,final_Remarks = 'REFER TO IPRU'  where [chdrNum] = ? and remark  = 'Need To Be Check'",
 						annuity.getKycName(), annuity.getBankProofName(), annuity.getReason(), annuity.getRemarkby(),
 						annuity.getRemarkdate(), annuity.getRemarks(), annuity.getPolicyNo());
 
 			} else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[Annity_File] set [Name_Discrepancy] = ? , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? , final_Remarks = 'OK TO PROCESS' where [chdrNum] = ? and [remark]='NEED TO BE CHECK'",
+						"Update [payout].[dbo].[Annity_File] set [Name_Discrepancy] = ? , [assignto] = ? , [ProcessDate] = ? ,  [flag] = 'N' , status = ? , final_Remarks = 'OK TO PROCESS' where [chdrNum] = ? and remark  = 'Need To Be Check'",
 						annuity.getCheckName(), annuity.getRemarkby(), annuity.getRemarkdate(), annuity.getRemarks(),
 						annuity.getPolicyNo());
 
@@ -321,6 +333,28 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 //				"select (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOk,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheck,(select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark = 'OK TO PROCESS' and [accno remark] != 'No Mandate') as okToProcess,(select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate') as oneRsNotFound,(select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate') as discrepancy",
 //				new MarqueRowMapper());
 //		return li;
+	}
+
+	@Override
+	public boolean uploadDisbursalSpool(String string) {
+
+		try {
+			Connection con = dataSource.getConnection();
+			CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[Sp_AnnuitySamplingConso](?) }"); // store
+																											// procedure
+																											// name
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+			con.close();
+		} catch (Exception e) {
+
+			e.printStackTrace();
+			return false;
+
+		}
+		return true;
+
 	}
 	
 //	private static class MarqueRowMapper implements RowMapper<BaseFileStatus> {

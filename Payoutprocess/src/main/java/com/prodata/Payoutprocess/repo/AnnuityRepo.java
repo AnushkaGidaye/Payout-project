@@ -40,4 +40,6 @@ public interface AnnuityRepo {
 	
 	List<AnnuityFile> marqueCount();
 
+	boolean uploadDisbursalSpool(String string);
+
 }

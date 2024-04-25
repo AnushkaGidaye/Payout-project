@@ -1,8 +1,13 @@
 package com.prodata.Payoutprocess.Companyinitiated;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
+import javax.websocket.server.PathParam;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -33,22 +38,54 @@ public class Annuity_Controller {
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
-	@GetMapping("/annuityPage")
-	public String annuityPage(Model m) {
+	
+	
+	@GetMapping("/sheetkraft")
+	public void Storeprocedure(@RequestParam String no) {
+		
+		 try (BufferedReader reader = new BufferedReader(new FileReader("d://account.txt"))) {
+	            String line;
+	            while ((line = reader.readLine()) != null) {
+	                System.out.println(line);
+	                String queryString = "insert into [SheetKraft].[dbo].[tbl_SamplingOneRs]\r\n"
+	        		 		+ "select top(1) * from \r\n"
+	        		 		+ " [SheetKraft].[dbo].[tbl_SamplingOneRs_bk_19-04-2024]\r\n"
+	        		 		+ "where  CREDIT_ACCOUNT_NO = ? \r\n"
+	        		 		+ "and formattedDate = (select max(formattedDate) from  [SheetKraft].[dbo].[tbl_SamplingOneRs_bk_19-04-2024] where  CREDIT_ACCOUNT_NO = ?)";
+	        		 
+	        		 
+	        		 jdbctemplate.update(queryString, line, line);
+	            }
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        }
+		
+		
+		 
+		 
+		 System.out.println("herllo");
 
-		try {
-
-			List<String> uploadList = annuityRepo.fetchFileName();
-			m.addAttribute("uploadList", uploadList);
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-		}
-
-		return "Annuity";
-
+		   
 	}
+	
+	
+//	
+//	@GetMapping("/annuityPage")
+//	public String annuityPage(Model m) {
+//
+//		try {
+//
+//			List<String> uploadList = annuityRepo.fetchFileName();
+//			m.addAttribute("uploadList", uploadList);
+//
+//		} catch (Exception e) {
+//
+//			e.printStackTrace();
+//		}
+//
+//		return "Annuity";
+//
+//	}
 
 	@PostMapping("/exeQuery")
 	public String exeQuery(Model m) {

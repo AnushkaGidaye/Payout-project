@@ -509,7 +509,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update [payoutfile] set setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,discripancyreason,setdiscrepancy,assignto,processdate from [payout].[dbo].[payoutfile] where [accno remark] != 'No Mandate' and convert(date,processdate,105) between '"	+ startdate + "' and '" + enddate + "'";
+//		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,discripancyreason,assignto,processdate,maturitydate from [payout].[dbo].[payoutfile] where   convert(date,maturitydate,105) between '"+ startdate +"' and '" + enddate + "'";
+		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,discripancyreason,assignto,processdate,maturitydate FROM [payout].[dbo].[payoutfile] WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
+
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -519,7 +521,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13), rs.getString(14), rs.getString(15),null,null);
+							rs.getString(13), rs.getString(14), rs.getString(15),rs.getString(16),null);
 					studentList.add(student);
 				}
 				return studentList;
@@ -600,8 +602,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
 
 		
-		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks='Ok To Process' and convert(date,maturitydate,105) between '"
-				+ startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks='Ok To Process' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query " + query);
 

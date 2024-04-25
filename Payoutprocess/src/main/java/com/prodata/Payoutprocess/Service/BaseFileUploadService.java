@@ -136,7 +136,7 @@ public interface BaseFileUploadService {
 
 	public String insertAnnutiyIApayoutUpl(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insert_Annuity_Basefile(String chdrunm, String repNum, String applicationNo, String remark,
+	public void insert_Annuity_Basefile(String chdrunm, String repNum, String applicationNo, String remark, String regPayRef ,
 			String totalAmt, String remark2, String nextPayDate, List<MapSqlParameterSource> paramList);
 
 	public String insert_Annuity_Basefile(List<MapSqlParameterSource> paramList, HttpSession s);

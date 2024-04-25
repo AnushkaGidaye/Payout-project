@@ -99,7 +99,7 @@
 							<div class="col-sm-6 col-md-6">
 								<table class="">
 									<tr>
-										<td><b>Manate Ref No.</b></td>
+										<td><b>Mandate Ref No.</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											value="${getData.getMandateRefNo() }" id="mandateRefNo"
 											name="mandateRefNo" readonly class="readonly"></td>
