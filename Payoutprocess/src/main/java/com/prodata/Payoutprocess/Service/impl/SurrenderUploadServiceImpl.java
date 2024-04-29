@@ -177,7 +177,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 						+ "and Current_Status != 'Payment Process done-Disbursal Pending' and CordysStatus is not null and Vendor !='CAMS'");
 
 		jdbctemplate.update(
-				"update  [payout].[dbo].[tbl_surrender] set re_pending ='Y', Remark='Waiting For 1rs Output', Mapp_Flag='RE1 PENDING' , Current_Status='Waiting For 1rs Output'\r\n"
+				"update  [payout].[dbo].[tbl_surrender] set re_pending ='Y', Remark='Waiting for Rs.1 Authentication', Mapp_Flag='RE1 PENDING' , Current_Status='Waiting for Rs.1 Authentication'\r\n"
 						+ "where Mapp_Flag='CordysY' and OneRsRemarkFinal is null and Current_Status != 'Payment Process done-Disbursal Pending' and CordysStatus is not null and Vendor !='CAMS'");
 
 		jdbctemplate.update(
@@ -441,6 +441,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
+		jdbctemplate.update(
+				"update tbl_surrender set InwardDate =FORMAT(GETDATE(), 'yyyy-MM-dd') where InwardDate  is null and Current_Status !='Allocation Pending' ");
+
 		return rowAff.toString();
 	}
 
@@ -541,21 +544,21 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 						+ "from tbl_surrender a, tbl_SurrenderOneRsInput b\r\n"
 						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS')\r\n"
 						+ "and a.OneRsRemarkFinal not in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU') and  \r\n"
-						+ "a.OneRsRemarkFinal is not null and a.Current_Status in ('Payment Creation pending', 'Waiting For 1rs Output', 'Fresh Allocate')");
+						+ "a.OneRsRemarkFinal is not null and a.Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication', 'Fresh Allocate')");
 
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='Payment_Y' , a.Current_Status='Payment Creation pending', a.Remark='Payment Creation pending'  \r\n"
 						+ "from tbl_surrender a, tbl_SurrenderOneRsInput b\r\n"
 						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS') and \r\n"
 						+ "OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU') \r\n"
-						+ "and Current_Status in ('Payment Creation pending', 'Waiting For 1rs Output', 'Fresh Allocate')");
+						+ "and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication', 'Fresh Allocate')");
 
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='Hold_Y' , a.Current_Status='Policy on Hold', a.Remark='Policy on Hold'  \r\n"
 						+ "from tbl_surrender a, tbl_SurrenderOneRsInput b\r\n"
 						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS') and \r\n"
 						+ "OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU') \r\n"
-						+ "and Current_Status in ('Payment Creation pending', 'Waiting For 1rs Output', 'Fresh Allocate') and a.holdflag='Y'");
+						+ "and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication', 'Fresh Allocate') and a.holdflag='Y'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
@@ -1311,7 +1314,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update tbl_surrender set Current_Status='Fresh Allocate' , Mapp_Flag='de_flag_Y', Remark='Fresh Allocate', de_flag='Y'  where Current_Status ='Allocation Pending' and lpps_amount is not null and Vendor is not null");
 
 		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Allocation Done - Transaction Not Triggered' , Mapp_Flag='Transaction Not Triggered', Remark='Allocation Done - Transaction Not Triggered'  where Current_Status ='Fresh Allocate' and lpps_amount is null and Vendor is not null  and TOF_Cases !='Transfer of Funds'");
+				"update tbl_surrender set Current_Status='Allocation Done - Transaction Not Triggered' , Mapp_Flag='Transaction Not Triggered', Remark='Allocation Done - Transaction Not Triggered'  where Current_Status ='Fresh Allocate' and lpps_amount is null and Vendor is not null  and (TOF_Cases !='Transfer of Funds' or TOF_Cases is null)");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");

@@ -345,7 +345,7 @@ public class SurrenderReUploadController {
 			jdbctemplate.update(
 					"update SurrenderDisbursalSpool  set upl_date = CONVERT(nvarchar(10),GETDATE(),120) where upl_date is null");
 
-			jdbctemplate.update("update  SurrenderDisbursalSpool set upl_name = ? where upl_name is null", userName);
+			jdbctemplate.update("update SurrenderDisbursalSpool set upl_name = ? where upl_name is null", userName);
 
 			jdbctemplate.update(
 					" update SurrenderDisbursalSpool set AUTHDATE=FORMAT(CONVERT(date,AUTHDATE, 105), 'dd-MMM-yyyy')");
@@ -353,6 +353,10 @@ public class SurrenderReUploadController {
 			jdbctemplate.update(
 					"with cte as( select * from SurrenderDisbursalSpool  t1 where t1.REQNNO = (select max(REQNNO) from SurrenderDisbursalSpool t2\r\n"
 							+ "where t2.CHDRNUM = t1.CHDRNUM and t1.PYMTSURC in ('SU','PW','RP_SU','RP_PW')) )update cte set flag='Y'");
+
+			jdbctemplate.update("update a set flag='Y' from SurrenderDisbursalSpool a, tbl_surrender b \r\n"
+					+ "	where a.CHDRNUM=b.policyno and  a.PYMTSURC   in ('SU','PW','RP_SU','RP_PW') and a.DISBURSAL_FINAL_STATUS='DISBURSED' and \r\n"
+					+ "	b. Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.flag is null");
 
 			jdbctemplate
 					.update("update a set a.PRN_NUMBER=b.REQNNO from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
@@ -489,7 +493,7 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update(
 					"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date],\r\n"
-							+ "	a.Hold_till_date=b.[till date], a.holdflag= null, \r\n"
+							+ "	a.Hold_till_date=b.[till date], a.holdflag= 'Y', \r\n"
 							+ "	a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender] b where a.policyno = b.[contract no] \r\n"
 							+ "	and Current_Status not in ('Belong to CAMS')");
 
