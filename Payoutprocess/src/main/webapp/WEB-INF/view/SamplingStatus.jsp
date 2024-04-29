@@ -108,67 +108,26 @@
 			<div class="col-md-6 col-sm-6">
 				<table class="responsive-table" id="statusTable">
 
-					<thead>
+						<c:forEach var="marqueCount" items="${ marqueCount }">
+  					<thead>
 						<tr>
-							<th align="center"><b>Pool Name</b></th>
+						  	<th align="center"><b>Status</b></th>
 							<th align="center"><b>Count</b></th>
 							<th align="center"><b>Download Report</b></th>
 						</tr>
 					</thead>
 
 					<tbody>
-						<c:forEach var="marqueCount" items="${ marqueCount }">
 
+						
 							<tr>
-								<td scope="row" align="left"><b>OK TO PROCESS ONE RS</b></td>
+								<td scope="row" align="left"><b>OK TO PROCESS</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getOkToProcessOneRs() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/okToProcessExport">Download</a></td>
 
 							</tr>
-							<tr>
-								<td scope="row" align="left"><b>CHECKING DONE</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getCheckingDone() }</td>
-								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/chekingDone">Download</a></td>
 
-							</tr>
-							<tr>
-								<td scope="row" align="left"><b>PARTIAL OK DONE</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getPartialOk() }</td>
-								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/partialOKExport">Download</a></td>
-
-							</tr>
-							<tr>
-								<td scope="row" align="left"><b>PARTIAL OK PENDING</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getPartialOkPending() }</td>
-								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/partialOKPending">Download</a></td>
-
-							</tr>
-							<tr>
-								<td scope="row" align="left"><b>NEED TO BE CHECK DONE</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheck() }</td>
-								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/needToBeCheck">Download</a></td>
-
-							</tr>
-							<tr>
-								<td scope="row" align="left"><b>NEED TO BE CHECK
-										PENDING</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheckPending() }</td>
-								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/needToBeCheckPending">Download</a></td>
-
-							</tr>
-							<tr>
-								<td scope="row" align="left"><b>ONE RS NOT DONE</b></td>
-								<td data-title="Released" align="center">${ marqueCount.getOneRsNotFound() }</td>
-								<td data-title="Studio" align="center"><a id=""
-									href="../statusExportBaseFile/oneRsNotDone">Download</a></td>
-
-							</tr>
 							<tr>
 								<td scope="row" align="left"><b>NO MANDATE</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getNoMandate() }</td>
@@ -176,35 +135,108 @@
 									href="../statusExportBaseFile/noMandate">Download</a></td>
 
 							</tr>
+
+							<input type="hidden" id="PartialPendingCount"
+								value="${marqueCount.getPartialOkPending()}">
+
+							<tr id="PartialOkPending">
+								<td scope="row" align="left"><b>PARTIAL OK PENDING</b></td>
+								<td data-title="Released" align="center"
+									id="PartialPendingCount">
+									${marqueCount.getPartialOkPending()}</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/partialOKPending">Download</a></td>
+							</tr>
+
+							<input type="hidden" id="NeedToBeCheckPending"
+								value="${marqueCount.getNeedToBeCheckPending()}">
+
+							<tr id="needtobecheckpending" >
+								<td scope="row" align="left"><b>NEED TO BE CHECK
+										PENDING</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheckPending() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/needToBeCheckPending">Download</a></td>
+
+							</tr>
+							
+							<input type="hidden" id="OneRsNotFound"
+								value="${marqueCount.getOneRsNotFound()}">
+							
+							
+							<tr id="oneRsNotDone">
+								<td scope="row" align="left"><b>ONE RS NOT DONE</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getOneRsNotFound() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/oneRsNotDone">Download</a></td>
+
+							</tr>
 							<tr>
-								<td scope="row" align="left"><b>DISCREPANCY CASE</b></td>
+								<td scope="row" align="left"><b>DETACHMENT PENDING</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDiscrepancyCases() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/discrepancyCase">Download</a></td>
 
 							</tr>
-							<tr>
+							
+							<input type="hidden" id="DEPending"
+								value="${marqueCount.getDataEntryPending()}">
+							
+							
+							<tr id="dataEntryPending" >
 								<td scope="row" align="left"><b>DATA ENTRY PENDING</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDataEntryPending() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/dataEntryPending">Download</a></td>
 
 							</tr>
-							<tr>
+
+
+							<input type="hidden" id="DEDone"
+								value="${marqueCount.getDataEntry()}">
+
+							<tr id="DataEntryDone" >
 								<td scope="row" align="left"><b>DATA ENTRY</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getDataEntry() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/dataEntry">Download</a></td>
 
 							</tr>
+
+
 							<tr>
-								<td scope="row" align="left"><b>CONSO COUNT</b></td>
+								<td scope="row" align="left"><b>BASEFILE COUNT ${MonthName} 2024</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getConsoCount() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/ConsoReport">Download</a></td>
 
 							</tr>
 
+
+							<%-- <tr>
+								<td scope="row" align="left"><b>CHECKING DONE</b></td>
+								<td data-title="Released" align="center">${ marqueCount.getCheckingDone() }</td>
+								<td data-title="Studio" align="center"><a id=""
+									href="../statusExportBaseFile/chekingDone">Download</a></td>
+
+							</tr>
+ --%>
+<!--  							<tr> -->
+<!-- 								<td scope="row" align="left"><b>PARTIAL OK DONE</b></td> -->
+<%-- 								<td data-title="Released" align="center">${ marqueCount.getPartialOk() }</td> --%>
+<!-- 								<td data-title="Studio" align="center"><a id="" -->
+<!-- 									href="../statusExportBaseFile/partialOKExport">Download</a></td> -->
+
+<!-- 							</tr> -->
+
+<!-- 							<tr> -->
+<!-- 								<td scope="row" align="left"><b>NEED TO BE CHECK DONE</b></td> -->
+<%-- 								<td data-title="Released" align="center">${ marqueCount.getNeedToBeCheck() }</td> --%>
+<!-- 								<td data-title="Studio" align="center"><a id="" -->
+<!-- 									href="../statusExportBaseFile/needToBeCheck">Download</a></td> -->
+
+<!-- 							</tr> -->
+								
 
 						</c:forEach>
 					</tbody>
