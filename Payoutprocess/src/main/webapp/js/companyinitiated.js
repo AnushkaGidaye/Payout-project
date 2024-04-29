@@ -30,6 +30,67 @@ $(document).ready(function() {
 		
 });
 
+
+//	var PartialPending = $("#PartialPendingCount").val();
+//	if (PartialPending == '0') {
+//		$("#PartialOkPending").hide();
+//	}
+//	else
+//		$("#PartialOkPending").show();
+//
+//
+//	var NeedToBeCheckPending = $("#NeedToBeCheckPending").val();
+//	if (NeedToBeCheckPending == '0') {
+//		$("#needtobecheckpending").hide();
+//	}
+//	else
+//		$("#needtobecheckpending").show();
+//
+//
+//	var OneRsNotFound = $("#OneRsNotFound").val();
+//	if (OneRsNotFound == '0') {
+//		$("#oneRsNotDone").hide();
+//	}
+//	else
+//		$("#oneRsNotDone").show();
+//
+//
+//	var DEPending = $("#DEPending").val();
+//	if (DEPending == '0') {
+//		$("#dataEntryPending").hide();
+//	}
+//	else
+//		$("#dataEntryPending").show();
+//		
+//		
+//		var DEDone = $("#DEDone").val();
+//	if (DEDone == '0') {
+//		$("#DataEntryDone").hide();
+//	}
+//	else
+//		$("#DataEntryDone").show();
+		
+
+ // Define an array of objects containing information about each item
+var items = [
+    { id: "#PartialPendingCount", target: "#PartialOkPending" },
+    { id: "#NeedToBeCheckPending", target: "#needtobecheckpending" },
+    { id: "#OneRsNotFound", target: "#oneRsNotDone" },
+    { id: "#DEPending", target: "#dataEntryPending" },
+    { id: "#DEDone", target: "#DataEntryDone" }
+];
+
+// Loop through each item and apply the logic
+items.forEach(function(item) {
+    var value = $(item.id).val();
+    if (value === '0') {
+        $(item.target).fadeOut();
+    } else {
+        $(item.target).fadeIn();
+    }
+});
+
+
 //$("#ifscCode").blur(function()
 //	 {
 //		  let text = data[i].ifscCode;

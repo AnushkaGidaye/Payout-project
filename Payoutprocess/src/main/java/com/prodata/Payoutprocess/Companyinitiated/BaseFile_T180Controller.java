@@ -60,6 +60,17 @@ public class BaseFile_T180Controller {
 
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
+			
+			
+			String MonthName = jdbctemplate.queryForObject(
+					"SELECT top(1)CASE WHEN maturitydate like ('%-10%') THEN 'OCTOBER' END AS maturitydate from payoutfile",
+					String.class);
+			
+			m.addAttribute("MonthName", MonthName);
+			
+			System.out.println("mon= " + MonthName);
+ 
+			
 
 		} catch (Exception e) {
 
@@ -88,6 +99,14 @@ public class BaseFile_T180Controller {
 			List<BaseFileStatus> reportlist1 = new ArrayList<BaseFileStatus>();
 			BaseFileStatus p = new BaseFileStatus();
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			 
+ //           String queryString = "SELECT CASE WHEN maturitydate like ('%-10%') THEN 'October' END AS maturitydate from payoutfile";
+
+//            
+//			String monthName = jdbctemplate.queryForObject(
+//				    "SELECT CASE WHEN EXTRACT(MONTH FROM maturitydate) = 10 THEN 'October' END AS monthName FROM payoutfile", String.class);
+
+			
 
 			if (empList.equals("all")) {
 
@@ -110,7 +129,7 @@ public class BaseFile_T180Controller {
 				m.addAttribute("report", reportlist1);
 				m.addAttribute("empIdList", empIdList);
 				m.addAttribute("marqueCount", marqueCount);
-
+ 
 			} else {
 				reportlist = baseFileUploadRepo.getReport(startDate, endDate, empList);
 				try {
