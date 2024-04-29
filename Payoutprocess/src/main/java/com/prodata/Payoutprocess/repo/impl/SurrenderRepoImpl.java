@@ -175,7 +175,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public String updateOneRupee(SurrenderModel surrender) {
 
-		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting For 1rs Output', Mapp_Flag='Re1_flag_Y', "
+		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
 				+ "Branch_name=?, StandardRemark=?, [customer fullname]=?, BANK_ACCOUNT_NO=?, IFSC_CODE=?,BankName=?, nmcode=?, nro_Amount=?, nre_Amount=? where policyno=?";
 		jdbctemplate.update(sql, surrender.getNrenroind(), surrender.getPaymentMode(), surrender.getModeofdispatch(),
@@ -227,7 +227,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public String updateOneRupeeDisc(SurrenderModel surrender) {
 
-		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting For 1rs Output', Mapp_Flag='Re1_flag_Y', "
+		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
 				+ "Branch_name=?, StandardRemark=?, [customer fullname]=?, BANK_ACCOUNT_NO=?, IFSC_CODE=?,BankName=?, nmcode=?, nro_Amount=?, nre_Amount=? where policyno=?";
 		jdbctemplate.update(sql, surrender.getNrenroind(), surrender.getPaymentMode(), surrender.getModeofdispatch(),
@@ -260,7 +260,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public String updateOneRupeeResolve(SurrenderModel surrender) {
 
-//		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting For 1rs Output', Mapp_Flag='Re1_flag_Y', "
+//		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 //				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
 //				+ "Branch_name=?, StandardRemark=?, [customer fullname]=?, BANK_ACCOUNT_NO=?, IFSC_CODE=?,BankName=?, nmcode=?, nro_Amount=?, nre_Amount=? where policyno=?";
 //		jdbctemplate.update(sql, surrender.getNrenroind(), surrender.getPaymentMode(), surrender.getModeofdispatch(),
@@ -333,7 +333,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public String updateonersSplit(SurrenderModel surrender) {
 
-		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag_NRO='Y', Current_Status_NRO='Waiting For 1rs Output', Mapp_Flag_NRO='Re1_flag_Y', "
+		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag_NRO='Y', Current_Status_NRO='Waiting for Rs.1 Authentication', Mapp_Flag_NRO='Re1_flag_Y', "
 				+ "PAY_TYPE_NRO=?, paymentMode_NRO=?, modeofdispatch_NRO=?, INSTRUCTIONS_NRO =?, [assignid_NRO]=?, [assignname_NRO]=?, clientID_NRO=?, MICRCode_NRO=?,  "
 				+ "Branch_name_NRO=?, StandardRemark_NRO=?, [customerfullname_NRO]=?, BANK_ACCOUNT_NO_NRO=?, IFSC_CODE_NRO=?,BankName_NRO=?, nmcode_NRO=? where policyno=?";
 		jdbctemplate.update(sql, surrender.getNrenroind(), surrender.getPaymentMode(), surrender.getModeofdispatch(),
@@ -505,11 +505,52 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		jdbctemplate.update("delete from tbl_surrender where countif!='1'");
 
-//		jdbctemplate.update(
-//				"update tbl_surrender set Current_Status='Allocation Pending' , Mapp_Flag='Pending' where Mapp_Flag is null");
-
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Transaction not triggered' , Current_Status='Transaction not triggered', Mapp_Flag='Transaction not triggered' where Mapp_Flag is null");
+
+		//////////////////////////////////////////////////// Cordys
+		//////////////////////////////////////////////////// PRN/
+		//////////////////////////////////////////////////// MAPP//////////////////////////////
+
+		jdbctemplate.update(
+				"update a set a.[callid]=b.[CALL_ID], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE],\r\n"
+						+ "						 a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER],  \r\n"
+						+ "						 a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], \r\n"
+						+ "						 a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS],\r\n"
+						+ "						 a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[upl_date]=b.[upl_date], \r\n"
+						+ "						 a.[upl_name]=b.[upl_name], a.Mapp_Flag='Cordys_PRN_Y', a.Current_Status='Fresh Allocate' \r\n"
+						+ "						 from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b \r\n"
+						+ "						 where a.callid=b.CALL_ID and a.Current_Status ='Allocation Pending' and a.Mapp_Flag='Pending'");
+
+		jdbctemplate.update(
+				"update a set a.[callid]=b.[CALL_ID], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE],\r\n"
+						+ "						 a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER],  \r\n"
+						+ "						 a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], \r\n"
+						+ "						 a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS],\r\n"
+						+ "						 a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[upl_date]=b.[upl_date], \r\n"
+						+ "						 a.[upl_name]=b.[upl_name], a.Mapp_Flag='Cordys_PRN_Y', a.Current_Status='Fresh Allocate' \r\n"
+						+ "						 from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b \r\n"
+						+ "						 where a.callid=b.CALL_ID and a.Mapp_Flag='Transaction not triggered'");
+
+		jdbctemplate.update(
+				"update a set a.[CordysVendor]=b.[VENDOR],  a.Vendor=b.VENDOR  from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b where a.callid=b.CALL_ID ");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
+						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor !='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
+						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor in ('PRO DATA','CAMS')");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool', Remark='Discrepancy Pool', Disc_flag='Y'\r\n"
+						+ "where Mapp_Flag='Cordys_PRN_Y' \r\n"
+						+ "and Current_Status not in ('Belong to CAMS') and (SPAARCREMARKS is not null and  SPAARCREMARKS !='') \r\n"
+						+ "and Mapp_Flag='Cordys_PRN_Y'  and InwardDate is null and Vendor !='CAMS'");
 
 		////////////////////////////////////////////////// COrdys
 		////////////////////////////////////////////////// Mapp///////////////////////////////////
@@ -526,19 +567,6 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 						+ "a.[INSTRUCTIONS]=b.[INSTRUCTIONS], a.[MEDICAL]=b.[MEDICAL],	a.[STAMP_DUTY]=b.[STAMP_DUTY], a.Vendor=b.VENDOR,a.[upl_date]=b.[upl_date], \r\n"
 						+ "a.[upl_name]=b.[upl_name],a.Mapp_Flag='CordysY' , a.Current_Status='Fresh Allocate' from [payout].[dbo].[tbl_surrender] a, [payout].[dbo].[Cordys_Case_Status_Report_Surrender] b\r\n"
 						+ "	where a.callid=b.CALL_ID  and a.Mapp_Flag in ('Transaction not triggered','de_flag_Y')");
-
-//		jdbctemplate.update(
-//				"update a set a.[callid]=b.[CALL_ID], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE], \r\n"
-//						+ "a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER], \r\n"
-//						+ "a.[SPAARCSTATUS]=b.[SPAARC_STATUS],	a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[BankName]=b.[BANK_NAME], a.[BANK_ACCOUNT_NO]=b.[BANK_ACCOUNT_NO], \r\n"
-//						+ "a.[MICRCode]=b.[MICR_CODE], a.[IFSC_CODE]=b.[IFSC_CODE], a.[SACSCode]=b.[SACS_CODE], a.[SacsType]=b.[SACS_TYPE], \r\n"
-//						+ "a.[PayoutType]=b.[PAYOUT_TYPE],	a.[PAYOUTAMOUNT]=b.[PAYOUT_AMOUNT], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], a.[clientID]=b.[CLIENT_ID],\r\n"
-//						+ "a.[customer fullname]=b.[CUSTOMER_NAME], a.[PAY_TYPE]=b.[PAY_TYPE], a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], \r\n"
-//						+ "a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS], a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], \r\n"
-//						+ "a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[ASSIGNEE_NAME]=b. [ASSIGNEE_NAME], a.[ASSIGNEE_NO]=b.[ASSIGNEE_NO],\r\n"
-//						+ "a.[INSTRUCTIONS]=b.[INSTRUCTIONS], a.[MEDICAL]=b.[MEDICAL],	a.[STAMP_DUTY]=b.[STAMP_DUTY], a.Vendor=b.VENDOR,a.[upl_date]=b.[upl_date], \r\n"
-//						+ "a.[upl_name]=b.[upl_name],a.Mapp_Flag='CordysY' , a.Current_Status='Fresh Allocate' from [payout].[dbo].[tbl_surrender] a, [payout].[dbo].[Cordys_Case_Status_Report_Surrender] b\r\n"
-//						+ "	where a.callid=b.CALL_ID  and a.Mapp_Flag='de_flag_Y'");
 
 		jdbctemplate.update(
 				"update a set  a.[CordysVendor]=b.[VENDOR], a.Vendor=b.VENDOR from [payout].[dbo].[tbl_surrender] a, [payout].[dbo].[Cordys_Case_Status_Report_Surrender] b where a.callid=b.CALL_ID  ");
@@ -571,7 +599,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 						+ "and Current_Status != 'Payment Process done-Disbursal Pending' and CordysStatus is not null and Vendor !='CAMS'");
 
 		jdbctemplate.update(
-				"update  [payout].[dbo].[tbl_surrender] set re_pending ='Y', Remark='Waiting For 1rs Output', Mapp_Flag='RE1 PENDING' , Current_Status='Waiting For 1rs Output'\r\n"
+				"update  [payout].[dbo].[tbl_surrender] set re_pending ='Y', Remark='Waiting for Rs.1 Authentication', Mapp_Flag='RE1 PENDING' , Current_Status='Waiting for Rs.1 Authentication'\r\n"
 						+ "where Mapp_Flag='CordysY' and OneRsRemarkFinal is null and Current_Status != 'Payment Process done-Disbursal Pending' and CordysStatus is not null and Vendor !='CAMS'");
 
 		jdbctemplate.update(
@@ -581,46 +609,6 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		jdbctemplate.update(
 				"update a set a.[assign id]=b.assigneeid, a.[assign name]=b.assigneename from tbl_surrender a, [dbo].[payout contract level BO_Surrender] b where a.policyno=b.contractno");
-
-		//////////////////////////////////////////////////// Cordys
-		//////////////////////////////////////////////////// PRN/
-		//////////////////////////////////////////////////// MAPP//////////////////////////////
-
-		jdbctemplate.update(
-				"update a set a.[callid]=b.[CALL_ID], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE],\r\n"
-						+ "						 a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER],  \r\n"
-						+ "						 a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], \r\n"
-						+ "						 a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS],\r\n"
-						+ "						 a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[upl_date]=b.[upl_date], \r\n"
-						+ "						 a.[upl_name]=b.[upl_name], a.Mapp_Flag='Cordys_PRN_Y' \r\n"
-						+ "						 from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b \r\n"
-						+ "						 where a.callid=b.CALL_ID and a.Current_Status ='Allocation Pending' and a.Mapp_Flag='Pending'");
-
-		jdbctemplate.update(
-				"update a set a.[callid]=b.[CALL_ID], a.[calltype]=b. [CALL_TYPE], a.[subtype]=b.[SUB_TYPE],\r\n"
-						+ "						 a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.[VENDOR], a.[MANDATENUMBER]=b.[MANDATE_NUMBER], a.[PRN_NUMBER]=b.[PRN_NUMBER],  \r\n"
-						+ "						 a.[SPAARCSTATUS]=b.[SPAARC_STATUS],a.[SPAARCREMARKS]=b.[SPAARC_REMARKS], a.[PROCESSEDDATE]=b.[PROCESSED_DATE], \r\n"
-						+ "						 a.[ALLOCATION_DATE]=b.[ALLOCATION_DATE], a.[MODIFIED_BY]=b.[MODIFIED_BY],a.[CNTRL_M_STATUS]=b.[CNTRL_M_STATUS],\r\n"
-						+ "						 a.[CNTRL_M_PRN_NO]=b.[CNTRL_M_PRN_NO], a.[CNTRL_M_MANDATE_NO]=b.[CNTRL_M_MANDATE_NO], a.[upl_date]=b.[upl_date], \r\n"
-						+ "						 a.[upl_name]=b.[upl_name], a.Mapp_Flag='Cordys_PRN_Y' \r\n"
-						+ "						 from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b \r\n"
-						+ "						 where a.callid=b.CALL_ID and a.Mapp_Flag='Transaction not triggered'");
-
-		jdbctemplate.update(
-				"update a set a.[CordysVendor]=b.[VENDOR],  a.Vendor=b.VENDOR  from [payout].[dbo].tbl_surrender  a,[payout].[dbo].Cordys_Status_Allocation_PRN_Surrender b where a.callid=b.CALL_ID ");
-
-		jdbctemplate.update(
-				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
-
-		jdbctemplate.update(
-				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
-						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor !='CAMS'");
-
-		jdbctemplate.update(
-				"update tbl_surrender set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool', Remark='Discrepancy Pool', Disc_flag='Y'\r\n"
-						+ "where Mapp_Flag='Cordys_PRN_Y' \r\n"
-						+ "and Current_Status not in ('Belong to CAMS') and (SPAARCREMARKS is not null and  SPAARCREMARKS !='') \r\n"
-						+ "and Mapp_Flag='Cordys_PRN_Y'  and InwardDate is null and Vendor !='CAMS'");
 
 		////////////////////////////////////////////////////////// Policy Status From
 		////////////////////////////////////////////////////////// BO/////////////////////
@@ -661,7 +649,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //		jdbctemplate.update("");
 
 		jdbctemplate.update(
-				"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y', a.Remark ='Reversed' from tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date='PRN REVERSED' and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending', 'Waiting For 1rs Output') and a.PRN_NUMBER=b.PRN  AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+				"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y', a.Remark ='Reversed' from tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date='PRN REVERSED' and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending', 'Waiting for Rs.1 Authentication') and a.PRN_NUMBER=b.PRN  AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
 				"update a set a.Reversal_reason=b.StatusDecision from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date='PRN REVERSED' and Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
@@ -1030,7 +1018,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				+ "        lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
 				+ "		from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%'\r\n"
 				+ "		and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and oneRs_flag='Y' \r\n"
-				+ "	 and Current_Status in ('Payment Creation pending', 'Waiting For 1rs Output')";
+				+ "	 and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication')";
 
 		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderPaymentFileModel>>() {
@@ -1381,7 +1369,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 ////				"UPDATE tbl_surrender SET owner = 'CALL CLOSED' WHERE Current_Status in ('100% TOF Done', 'Surrender Reinstatment Done')");
 //
 //		jdbctemplate.update(
-//				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
+//				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting for Rs.1 Authentication', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
 //
 //		jdbctemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
 //
@@ -1513,7 +1501,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public String updateOneRupeeReservedpool(SurrenderModel surrender) {
 
-		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting For 1rs Output', Mapp_Flag='Re1_flag_Y', "
+		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
 				+ "Branch_name=?, StandardRemark=?, [customer fullname]=?, BANK_ACCOUNT_NO=?, IFSC_CODE=?,BankName=?, nmcode=?, nro_Amount=?, nre_Amount=? where policyno=?";
 		jdbctemplate.update(sql, surrender.getNrenroind(), surrender.getPaymentMode(), surrender.getModeofdispatch(),
@@ -1543,7 +1531,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public String updateOneRupeetotReversepool(SurrenderModel surrender) {
 
-		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting For 1rs Output', Mapp_Flag='Re1_flag_Y', "
+		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
 				+ "Branch_name=?, StandardRemark=?, [customer fullname]=?, BANK_ACCOUNT_NO=?, IFSC_CODE=?,BankName=?, nmcode=?, nro_Amount=?, nre_Amount=? where policyno=?";
 		jdbctemplate.update(sql, surrender.getNrenroind(), surrender.getPaymentMode(), surrender.getModeofdispatch(),

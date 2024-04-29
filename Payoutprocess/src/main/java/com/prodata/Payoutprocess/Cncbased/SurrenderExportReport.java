@@ -175,7 +175,7 @@ public class SurrenderExportReport implements ExportProcessor {
 //				"UPDATE tbl_surrender SET owner = 'CALL CLOSED' WHERE Current_Status in ('100% TOF Done', 'Surrender Reinstatment Done')");
 
 		jdbcTemplate.update(
-				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting For 1rs Output', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
+				"UPDATE tbl_surrender SET owner = 'PRODATA' WHERE Current_Status in ('Reversed','Payment Disbursed','Hold Release','Assignement Resolved','Fresh Allocate', 'Payment Creation pending','Payment Process done-Disbursal Pending', 'Waiting for Rs.1 Authentication', 'OneRs Dicrepancy', 'Name Mismatch', 'Payment Process Done - Policy on Hold', 'Discrepancy Pool', '100% TOF Done', 'Surrender Reinstatment Done')");
 
 		jdbcTemplate.update("UPDATE tbl_surrender SET owner = 'Call Closed' WHERE Current_Status = 'Call Closed'");
 
