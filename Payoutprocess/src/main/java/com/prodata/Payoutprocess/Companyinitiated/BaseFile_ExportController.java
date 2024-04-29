@@ -95,6 +95,10 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(BulkCallCreationExport.class);
 
+			}else if ("Coinitiated Mis Summery".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(CoinitedMisPivotController.class);
+
 			}
 			
 

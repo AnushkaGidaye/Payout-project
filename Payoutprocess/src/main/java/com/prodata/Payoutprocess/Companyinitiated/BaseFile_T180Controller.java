@@ -71,6 +71,33 @@ public class BaseFile_T180Controller {
 	}
 	
 	
+	
+	@GetMapping("/baseFileSummeryStatus")
+	public String baseFileSummeryStatus(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
+			m.addAttribute("empIdList", empIdList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "CoIniPivotStatus";
+
+	}
+	
+	
 
 	@PostMapping("/showDashBorad")
 	public String dashBorad(Model m, @RequestParam("sdate") String startDate, @RequestParam("edate") String endDate,

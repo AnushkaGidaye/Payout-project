@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
@@ -145,6 +145,15 @@
 				</li>
 
 
+				<li>Base File
+					<ul class="sub-menu">
+
+						<li><a href="../basefileprocess/baseFileSummeryStatus">Summary</a></li>
+					
+				 </ul>
+				</li>
+
+
 				<!-- 				<li><a href="../basefileprocess/status">Status</a></li> -->
 				<!-- 				<li><a href="../basefileprocess/baseFileStatus">Dashboard</a></li> -->
 			</ul>
@@ -286,7 +295,7 @@
 													<option>Mandate Attach </option>
 													<option>Mandate Detach </option>
 													<option>Bulk Call Creation Format</option>
-
+                                                     <option>Coinitiated Mis Summery</option>
 												</select>
 											</div>
 
