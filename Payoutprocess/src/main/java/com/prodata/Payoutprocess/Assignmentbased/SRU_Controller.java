@@ -114,20 +114,20 @@ public class SRU_Controller {
 	// =========================Split Data Insert============================
 	@PostMapping("/savesplit")
 	public String split(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute SruModel sru,
-			@RequestParam("policyno") String policyno, @RequestParam("callid") String callId,Model m, HttpSession s,
+			@RequestParam("policyno") String policyno, @RequestParam("callid") String callId, Model m, HttpSession s,
 			RedirectAttributes attributes) {
 		String sr = sru.getId();
 		if (sru.getSplitadddiscr() != null && !sru.getSplitadddiscr().equals("")) {
 
 			srurepo.updateSplitDiscrepancy(sru, s);
-			return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr ;
+			return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
 		}
 		if (sru.getSplitadddiscr() == null || sru.getSplitadddiscr().equals("")) {
 
-			 srurepo.updateSplitPayment(sru, s);
+			srurepo.updateSplitPayment(sru, s);
 //			String sr = sru.getId();
-			
-			return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr ;
+
+			return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
 
 		}
 

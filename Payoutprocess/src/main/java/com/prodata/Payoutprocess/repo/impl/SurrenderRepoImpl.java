@@ -152,9 +152,13 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	 * 
 	 * ); return null ; }
 	 */
+//////////////////////////////////Saved Document Checking Pool
 
 	@Override
-	public String updateReserved(SurrenderModel surrender) {
+	public String updateReserved(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='Reserved_Y', Current_Status='Reserved Pool' where  policyno=?",
@@ -169,11 +173,15 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				surrender.getCustomerFullName(), surrender.getAccountNumber(), surrender.getIfsc(),
 				surrender.getBankname(), surrender.getNmcode(), surrender.getNroAmount(), surrender.getNroAmount(),
 				surrender.getReservedPool(), surrender.getPolicyno());
+
 		return sql;
 	}
 
 	@Override
-	public String updateOneRupee(SurrenderModel surrender) {
+	public String updateOneRupee(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
@@ -184,11 +192,18 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				surrender.getCustomerFullName(), surrender.getAccountNumber(), surrender.getIfsc(),
 				surrender.getBankname(), surrender.getNmcode(), surrender.getNroAmount(), surrender.getNroAmount(),
 				surrender.getPolicyno());
+
+		jdbctemplate.update("update tbl_surrender set DC_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+
 		return sql;
 	}
 
 	@Override
-	public String saveDis(SurrenderDiscModel discrepancy) {
+	public String saveDis(SurrenderDiscModel discrepancy, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set   [customer fullname]=?,clientID=?,[StandardRemark]=? where policyno=?";
 		jdbctemplate.update(sql, discrepancy.getCustomerName(), discrepancy.getClientId(),
@@ -199,14 +214,22 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientId(),
 				discrepancy.getDiscrepancyTag());
 
+		jdbctemplate.update("update tbl_surrender set DC_user = ? where policyno = ?", username,
+				discrepancy.getPolicyno());
+
 //		String sql = "insert into [payout].[dbo].[tbl_discrepancyCases_surrender]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)";
 //		jdbctemplate.update(sql, discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientID(),
 //				discrepancy.getDiscrepancyTag());
 		return null;
 	}
 
+	///////////////////////////////// Discrepancy Pool Saved
+
 	@Override
-	public String updateReservedDisc(SurrenderModel surrender) {
+	public String updateReservedDisc(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='Reserved_Y', Current_Status='Reserved Pool' where  policyno=?",
@@ -221,11 +244,18 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				surrender.getCustomerFullName(), surrender.getAccountNumber(), surrender.getIfsc(),
 				surrender.getBankname(), surrender.getNmcode(), surrender.getNroAmount(), surrender.getNroAmount(),
 				surrender.getReservedPool(), surrender.getPolicyno());
+
+		jdbctemplate.update("update tbl_surrender set disc_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+
 		return sql;
 	}
 
 	@Override
-	public String updateOneRupeeDisc(SurrenderModel surrender) {
+	public String updateOneRupeeDisc(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
@@ -236,11 +266,18 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				surrender.getCustomerFullName(), surrender.getAccountNumber(), surrender.getIfsc(),
 				surrender.getBankname(), surrender.getNmcode(), surrender.getNroAmount(), surrender.getNroAmount(),
 				surrender.getPolicyno());
+
+		jdbctemplate.update("update tbl_surrender set disc_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+
 		return sql;
 	}
 
 	@Override
-	public String saveDisDisc(SurrenderDiscModel discrepancy) {
+	public String saveDisDisc(SurrenderDiscModel discrepancy, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set   [customer fullname]=?,clientID=?,[StandardRemark]=? where policyno=?";
 		jdbctemplate.update(sql, discrepancy.getCustomerName(), discrepancy.getClientId(),
@@ -251,14 +288,30 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientId(),
 				discrepancy.getDiscrepancyTag());
 
-//		String sql = "insert into [payout].[dbo].[tbl_discrepancyCases_surrender]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)";
-//		jdbctemplate.update(sql, discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientID(),
-//				discrepancy.getDiscrepancyTag());
+		jdbctemplate.update("update tbl_surrender set disc_user = ? where policyno = ?", username,
+				discrepancy.getPolicyno());
+
 		return null;
 	}
 
+	//////////////////////////// Saved Assignment Resolved Cases
+
 	@Override
-	public String updateOneRupeeResolve(SurrenderModel surrender) {
+	public String updateHoldStatus(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		String sql = "update [payout].[dbo].[tbl_surrender] set Remark='Policy on Hold' , Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' ,StandardRemark=? where policyno=?";
+		jdbctemplate.update(sql, surrender.getStandardremark(), surrender.getPolicyno());
+
+		jdbctemplate.update("update tbl_surrender set Assi_resolve_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+		return sql;
+	}
+
+	@Override
+	public String updateOneRupeeResolve(SurrenderModel surrender, HttpSession s) {
 
 //		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 //				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
@@ -271,22 +324,23 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //				surrender.getPolicyno());
 //		return sql;
 
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
 		String sql = "update [payout].[dbo].[tbl_surrender] set Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved' ,StandardRemark=? where policyno=?";
 		jdbctemplate.update(sql, surrender.getStandardremark(), surrender.getPolicyno());
 
+		jdbctemplate.update("update tbl_surrender set Assi_resolve_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+
 		return sql;
 	}
 
 	@Override
-	public String updateHoldStatus(SurrenderModel surrender) {
+	public String saveDisResolved(SurrenderDiscModel discrepancy, HttpSession s) {
 
-		String sql = "update [payout].[dbo].[tbl_surrender] set Remark='Policy on Hold' , Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' ,StandardRemark=? where policyno=?";
-		jdbctemplate.update(sql, surrender.getStandardremark(), surrender.getPolicyno());
-		return sql;
-	}
-
-	@Override
-	public String saveDisResolved(SurrenderDiscModel discrepancy) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set   [customer fullname]=?,clientID=?,[StandardRemark]=? where policyno=?";
 		jdbctemplate.update(sql, discrepancy.getCustomerName(), discrepancy.getClientId(),
@@ -297,14 +351,19 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientId(),
 				discrepancy.getDiscrepancyTag());
 
-//		String sql = "insert into [payout].[dbo].[tbl_discrepancyCases_surrender]([policyno],[CustomerName],[ClientID],[DiscrepancyTag]) values (?,?,?,?)";
-//		jdbctemplate.update(sql, discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientID(),
-//				discrepancy.getDiscrepancyTag());
+		jdbctemplate.update("update tbl_surrender set Assi_resolve_user = ? where policyno = ?", username,
+				discrepancy.getPolicyno());
+
 		return null;
 	}
 
+	///////////////////////////////////// MWPA Saved policy
+
 	@Override
-	public String updateHoldStatusmwpa(SurrenderModel surrender) {
+	public String updateHoldStatusmwpa(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set Remark='Policy on Hold' , Current_Status='Policy on Hold', Mapp_Flag='Hold_Y' , mwpa_Name = ?, "
 				+ "mwpa_client_ID =? , lpps_amount =?, clientID = ?, "
@@ -313,13 +372,17 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				surrender.getClientID(), surrender.getAccountNumber(), surrender.getIfsc(), surrender.getNmcode(),
 				surrender.getPaymentMode(), surrender.getPolicyno());
 
-//		jdbctemplate.update("update tbl_surrender set mwpA_flag='N' where policyno =?", );
+		jdbctemplate.update("update tbl_surrender set mwpa_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
 
 		return sql;
 	}
 
 	@Override
-	public String updatemwpaResolve(SurrenderModel surrender) {
+	public String updatemwpaResolve(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set Remark='Payment Creation pending' , Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' , "
 				+ "mwpa_Name = ?, mwpa_client_ID =? , lpps_amount =?, clientID = ?, "
@@ -327,6 +390,10 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(sql, surrender.getMwpaName(), surrender.getMwpaclientID(), surrender.getLpps_amount(),
 				surrender.getClientID(), surrender.getAccountNumber(), surrender.getIfsc(), surrender.getNmcode(),
 				surrender.getPaymentMode(), surrender.getPolicyno());
+
+		jdbctemplate.update("update tbl_surrender set mwpa_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+
 		return sql;
 	}
 
@@ -544,7 +611,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
-						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor in ('PRO DATA','CAMS')");
+						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor in ('PRO DATA','OCR')");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool', Remark='Discrepancy Pool', Disc_flag='Y'\r\n"
@@ -1479,8 +1546,13 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		});
 	}
 
+	///////////////////////////// Saved Reserved pool
+
 	@Override
-	public String updateReservedpool(SurrenderModel surrender) {
+	public String updateReservedpool(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='Reserved_Y', Current_Status='Reserved Pool' where  policyno=?",
@@ -1495,11 +1567,18 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				surrender.getCustomerFullName(), surrender.getAccountNumber(), surrender.getIfsc(),
 				surrender.getBankname(), surrender.getNmcode(), surrender.getNroAmount(), surrender.getNroAmount(),
 				surrender.getReservedPool(), surrender.getPolicyno());
+
+		jdbctemplate.update("update tbl_surrender set reserved_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+
 		return sql;
 	}
 
 	@Override
-	public String updateOneRupeeReservedpool(SurrenderModel surrender) {
+	public String updateOneRupeeReservedpool(SurrenderModel surrender, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
@@ -1510,11 +1589,20 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				surrender.getCustomerFullName(), surrender.getAccountNumber(), surrender.getIfsc(),
 				surrender.getBankname(), surrender.getNmcode(), surrender.getNroAmount(), surrender.getNroAmount(),
 				surrender.getPolicyno());
+
+		jdbctemplate.update("update tbl_surrender set reserved_user = ? where policyno = ?", username,
+				surrender.getPolicyno());
+
 		return sql;
 	}
 
+	/////////////////////////// Saved Reserved pool
+
 	@Override
-	public String saveReservedDiscpool(SurrenderDiscModel discrepancy) {
+	public String saveReservedDiscpool(SurrenderDiscModel discrepancy, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set   [customer fullname]=?,clientID=?,[StandardRemark]=? where policyno=?";
 		jdbctemplate.update(sql, discrepancy.getCustomerName(), discrepancy.getClientId(),
@@ -1525,11 +1613,14 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				discrepancy.getPolicyno(), discrepancy.getCustomerName(), discrepancy.getClientId(),
 				discrepancy.getDiscrepancyTag());
 
+		jdbctemplate.update("update tbl_surrender set reserved_user = ? where policyno = ?", username,
+				discrepancy.getPolicyno());
+
 		return null;
 	}
 
 	@Override
-	public String updateOneRupeetotReversepool(SurrenderModel surrender) {
+	public String updateOneRupeetotReversepool(SurrenderModel surrender, HttpSession s) {
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set OneRupeeFlag='Y', Current_Status='Waiting for Rs.1 Authentication', Mapp_Flag='Re1_flag_Y', "
 				+ "PAY_TYPE=?, paymentMode=?, modeofdispatch=?, INSTRUCTIONS =?, [assign id]=?, [assign name]=?, clientID=?, MICRCode=?,  "
@@ -1544,7 +1635,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	}
 
 	@Override
-	public String savetotReverseDiscpool(SurrenderDiscModel discrepancy) {
+	public String savetotReverseDiscpool(SurrenderDiscModel discrepancy, HttpSession s) {
 
 		String sql = "update [payout].[dbo].[tbl_surrender] set   [customer fullname]=?,clientID=?,[StandardRemark]=? where policyno=?";
 		jdbctemplate.update(sql, discrepancy.getCustomerName(), discrepancy.getClientId(),

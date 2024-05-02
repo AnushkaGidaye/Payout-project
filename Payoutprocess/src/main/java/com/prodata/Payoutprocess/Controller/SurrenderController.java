@@ -277,7 +277,7 @@ public class SurrenderController {
 
 		if (surrender.getReservedPool() != null && !surrender.getReservedPool().equals("")) {
 
-			String updateReserved = surrenderRepo.updateReserved(surrender);
+			String updateReserved = surrenderRepo.updateReserved(surrender, s);
 			return "redirect:/surrender/SurrenderCases";
 		}
 
@@ -285,7 +285,7 @@ public class SurrenderController {
 
 		else if (discrepancy.getDiscrepancyTag().isEmpty() || discrepancy.getDiscrepancyTag() == null) {
 
-			String updateOneRupee = surrenderRepo.updateOneRupee(surrender);
+			String updateOneRupee = surrenderRepo.updateOneRupee(surrender, s);
 			return "redirect:/surrender/SurrenderCases";
 		}
 
@@ -293,7 +293,7 @@ public class SurrenderController {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
-			String insertdiscr = surrenderRepo.saveDis(discrepancy);
+			String insertdiscr = surrenderRepo.saveDis(discrepancy, s);
 
 			return "redirect:/surrender/SurrenderCases";
 
@@ -308,19 +308,19 @@ public class SurrenderController {
 
 		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
 
-			surrenderRepo.updateReserved(surrender);
+			surrenderRepo.updateReserved(surrender, s);
 		}
 
 		else if (discrepancy.getDiscrepancyTag().isEmpty() || discrepancy.getDiscrepancyTag() == null) {
 
-			surrenderRepo.updateOneRupee(surrender);
+			surrenderRepo.updateOneRupee(surrender, s);
 		}
 
 		else {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
-			surrenderRepo.saveDis(discrepancy);
+			surrenderRepo.saveDis(discrepancy, s);
 
 		}
 
@@ -354,13 +354,13 @@ public class SurrenderController {
 
 		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
 
-			String updateReserved = surrenderRepo.updateReservedDisc(surrender);
+			String updateReserved = surrenderRepo.updateReservedDisc(surrender, s);
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
 		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
-			String updateOneRupee = surrenderRepo.updateOneRupeeDisc(surrender);
+			String updateOneRupee = surrenderRepo.updateOneRupeeDisc(surrender, s);
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
@@ -368,7 +368,7 @@ public class SurrenderController {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
-			String insertdiscr = surrenderRepo.saveDisDisc(discrepancy);
+			String insertdiscr = surrenderRepo.saveDisDisc(discrepancy, s);
 
 			return "redirect:/surrender/SurrenderDiscCases";
 
@@ -390,13 +390,13 @@ public class SurrenderController {
 		if (surrender.getHoldflag() == "Y" && discrepancy.getDiscrepancyTag().isEmpty()
 				|| discrepancy.getDiscrepancyTag() == null) {
 
-			String updateHold = surrenderRepo.updateHoldStatus(surrender);
+			String updateHold = surrenderRepo.updateHoldStatus(surrender, s);
 			return "redirect:/surrender/SurrenderAssignmentResolved";
 		}
 
 		else if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
-			String updateOneRupee = surrenderRepo.updateOneRupeeResolve(surrender);
+			String updateOneRupee = surrenderRepo.updateOneRupeeResolve(surrender, s);
 			return "redirect:/surrender/SurrenderAssignmentResolved";
 		}
 
@@ -404,7 +404,7 @@ public class SurrenderController {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
-			String insertdiscr = surrenderRepo.saveDisResolved(discrepancy);
+			String insertdiscr = surrenderRepo.saveDisResolved(discrepancy, s);
 
 			return "redirect:/surrender/SurrenderAssignmentResolved";
 
@@ -445,13 +445,13 @@ public class SurrenderController {
 
 		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
 
-			String updateReserved = surrenderRepo.updateReservedpool(surrender);
+			String updateReserved = surrenderRepo.updateReservedpool(surrender, s);
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
 		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
-			String updateOneRupee = surrenderRepo.updateOneRupeeReservedpool(surrender);
+			String updateOneRupee = surrenderRepo.updateOneRupeeReservedpool(surrender, s);
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
@@ -459,7 +459,7 @@ public class SurrenderController {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
-			String insertdiscr = surrenderRepo.saveReservedDiscpool(discrepancy);
+			String insertdiscr = surrenderRepo.saveReservedDiscpool(discrepancy, s);
 
 			return "redirect:/surrender/SurrenderDiscCases";
 
@@ -602,13 +602,13 @@ public class SurrenderController {
 //		if (surrender.getHoldflag().equals("Y")) {
 		if (surrender != null && "Y".equals(surrender.getHoldflag())) {
 
-			String updateHold = surrenderRepo.updateHoldStatusmwpa(surrender);
+			String updateHold = surrenderRepo.updateHoldStatusmwpa(surrender, s);
 			return "redirect:/surrender/SurrenderMWPACases";
 		}
 
 		else if (surrender.getHoldflag() == null) {
 
-			String updateOneRupee = surrenderRepo.updatemwpaResolve(surrender);
+			String updateOneRupee = surrenderRepo.updatemwpaResolve(surrender, s);
 			return "redirect:/surrender/SurrenderMWPACases";
 		}
 
@@ -748,13 +748,13 @@ public class SurrenderController {
 
 		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
 
-			String updateReserved = surrenderRepo.updateReservedpool(surrender);
+			String updateReserved = surrenderRepo.updateReservedpool(surrender, s);
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
 		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
-			String updateOneRupee = surrenderRepo.updateOneRupeetotReversepool(surrender);
+			String updateOneRupee = surrenderRepo.updateOneRupeetotReversepool(surrender, s);
 			return "redirect:/surrender/SurrenderDiscCases";
 		}
 
@@ -762,7 +762,7 @@ public class SurrenderController {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool' where [policyno] = ? ",
 					discrepancy.getPolicyno());
-			String insertdiscr = surrenderRepo.savetotReverseDiscpool(discrepancy);
+			String insertdiscr = surrenderRepo.savetotReverseDiscpool(discrepancy, s);
 
 			return "redirect:/surrender/SurrenderDiscCases";
 
