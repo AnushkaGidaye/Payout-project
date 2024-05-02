@@ -427,7 +427,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
-						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor !='CAMS'");
+						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor in ('PRO DATA','OCR')");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Allocation Done - Transaction Not Triggered' , Mapp_Flag='Transaction Not Triggered', Remark='Allocation Done - Transaction Not Triggered'  where Current_Status ='Fresh Allocate' and lpps_amount is null and Vendor is not null  and TOF_Cases !='Transfer of Funds'");

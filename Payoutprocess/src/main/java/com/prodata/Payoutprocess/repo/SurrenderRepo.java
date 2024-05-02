@@ -32,7 +32,6 @@ public interface SurrenderRepo {
 
 	boolean exeQuery();
 
-
 	/*
 	 * boolean insertDiscrCases(FreelookModel freelook);
 	 */
@@ -41,7 +40,7 @@ public interface SurrenderRepo {
 	 */
 	List<SurrenderDiscModel> DiscrepancyList(HttpSession s);
 
-	String updateOneRupee(SurrenderModel freelook);
+	String updateOneRupee(SurrenderModel freelook, HttpSession s);
 
 	/*
 	 * String insertDiscrCases(String policyno);
@@ -79,13 +78,13 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> searchCase(HttpSession s, String policyno);
 
-	String saveDis(SurrenderDiscModel discrepancy);
+	String saveDis(SurrenderDiscModel discrepancy, HttpSession s);
 
 	String updateonersSplit(SurrenderModel surrender);
 
 	String savediscSplit(SurrenderDiscModel discrepancy);
 
-	String updateReserved(SurrenderModel surrender);
+	String updateReserved(SurrenderModel surrender, HttpSession s);
 
 	List<SurrenderModel> assignToBranchfile();
 
@@ -101,9 +100,9 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> fetchSurrenderResolvedPolicy(String policyNo, HttpSession s, String callID);
 
-	String updateOneRupeeResolve(SurrenderModel surrender);
+	String updateOneRupeeResolve(SurrenderModel surrender, HttpSession s);
 
-	String saveDisResolved(SurrenderDiscModel discrepancy);
+	String saveDisResolved(SurrenderDiscModel discrepancy, HttpSession s);
 
 	List<String> fetchFileNameRE();
 
@@ -111,19 +110,19 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> surrenderReservedPoolCaseList(HttpSession s);
 
-	String updateReservedDisc(SurrenderModel surrender);
+	String updateReservedDisc(SurrenderModel surrender, HttpSession s);
 
-	String updateOneRupeeDisc(SurrenderModel surrender);
+	String updateOneRupeeDisc(SurrenderModel surrender, HttpSession s);
 
-	String saveDisDisc(SurrenderDiscModel discrepancy);
+	String saveDisDisc(SurrenderDiscModel discrepancy, HttpSession s);
 
 	List<SurrenderModel> fetchSurrenderResservedPolicy(String policyNo, HttpSession s, String callID);
 
-	String updateReservedpool(SurrenderModel surrender);
+	String updateReservedpool(SurrenderModel surrender, HttpSession s);
 
-	String updateOneRupeeReservedpool(SurrenderModel surrender);
+	String updateOneRupeeReservedpool(SurrenderModel surrender, HttpSession s);
 
-	String saveReservedDiscpool(SurrenderDiscModel discrepancy);
+	String saveReservedDiscpool(SurrenderDiscModel discrepancy, HttpSession s);
 
 	List<SurrenderModel> SUBulkCallCloseExport(String startdate, String enddate);
 
@@ -133,9 +132,9 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> fetchTOTReversePolicy(String policyNo, HttpSession s, String callID);
 
-	String updateOneRupeetotReversepool(SurrenderModel surrender);
+	String updateOneRupeetotReversepool(SurrenderModel surrender, HttpSession s);
 
-	String savetotReverseDiscpool(SurrenderDiscModel discrepancy);
+	String savetotReverseDiscpool(SurrenderDiscModel discrepancy, HttpSession s);
 
 	int surrenderOneRupeeCount(HttpSession s);
 
@@ -155,7 +154,7 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno);
 
-	String updateHoldStatus(SurrenderModel surrender);
+	String updateHoldStatus(SurrenderModel surrender, HttpSession s);
 
 	List<SurrenderModel> searchoneCase(String policyno, HttpSession s);
 
@@ -171,15 +170,13 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID);
 
-	String updateHoldStatusmwpa(SurrenderModel surrender);
+	String updateHoldStatusmwpa(SurrenderModel surrender, HttpSession s);
 
-	String updatemwpaResolve(SurrenderModel surrender);
+	String updatemwpaResolve(SurrenderModel surrender, HttpSession s);
 
 	SurrenderModel getIFSC(String iFSCCode);
 
 	List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyno, HttpSession s);
-
-
 
 	List<SurrenderModel> MisPivot(String owner);
 
@@ -194,8 +191,5 @@ public interface SurrenderRepo {
 	List<SurrenderModel> MisPivotcl(String owner);
 
 	List<SurrenderModel> MisPivotStatuscl(String owner);
-	
-	
-	
 
 }
