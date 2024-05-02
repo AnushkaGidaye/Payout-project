@@ -44,6 +44,10 @@
 </head>
 <body>
 	<div class="container border" style="margin-top: -30px;">
+	
+	
+	<h1 style=" text-align: center; font-weight: 900">Base File Report For The Month Of November 2024</h1>
+	<br>
 		<div class="row ">
 			<div class="col-md-6 col-sm-6">
 				<div align="center">
@@ -205,7 +209,7 @@
 
 
 							<tr>
-								<td scope="row" align="left"><b>BASEFILE COUNT ${MonthName} 2024</b></td>
+								<td scope="row" align="left" style="font-weight: 900"><b>BASEFILE COUNT ${MonthName} 2024</b></td>
 								<td data-title="Released" align="center">${ marqueCount.getConsoCount() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportBaseFile/ConsoReport">Download</a></td>

@@ -788,7 +788,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		for (int indx = 0; indx < RegIciList.size(); indx++) {
 
 			if (!remark1.equalsIgnoreCase(RegIciList.get(indx).getOwnerWiseSubtypes())
-					|| !payoutSpoc.equalsIgnoreCase(RegIciList.get(indx).getPayoutSpoc())) {
+					||payoutSpoc != null && !payoutSpoc.equalsIgnoreCase(RegIciList.get(indx).getPayoutSpoc())) {
 //		if (!remark1.equals("") && !payoutSpoc.equals("")) {
 				if ((payoutSpoc == null)
 						|| (remark1 != null && payoutSpoc != null && !remark1.equals("") && !payoutSpoc.equals(""))) {
@@ -860,7 +860,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			}
 		}
 
-		if (!remark1.equals("") && !payoutSpoc.equals("")) {
+		if (remark1 != null && payoutSpoc != null && !remark1.equals("") && !payoutSpoc.equals("")) {
 			XSSFRow rowHeaderpv = sheet1.createRow(prorow++);
 			XSSFCell headerCellpro = rowHeaderpv.createCell(0);
 			XSSFCell headerCellpro1 = rowHeaderpv.createCell(1);

@@ -63,7 +63,7 @@ public class BaseFile_T180Controller {
 			
 			
 			String MonthName = jdbctemplate.queryForObject(
-					"SELECT top(1)CASE WHEN maturitydate like ('%-10%') THEN 'OCTOBER' END AS maturitydate from payoutfile",
+					"SELECT top(1)CASE WHEN maturitydate like ('%-11%') THEN 'NOVEMBER' END AS maturitydate from payoutfile",
 					String.class);
 			
 			m.addAttribute("MonthName", MonthName);
