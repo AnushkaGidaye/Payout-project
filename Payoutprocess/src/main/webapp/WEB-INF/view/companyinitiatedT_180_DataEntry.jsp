@@ -96,7 +96,7 @@
 										<td><b>Payment mode</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											value="${getData.getMainPaymentMode() }" id="mainPaymentMode"
-											name="mainPaymentMode" readonly class="readonly"></td>
+											name="mainPaymentMode2" readonly class="readonly"></td>
 									</tr>
 
 									<tr>
@@ -283,7 +283,6 @@
 <!-- 											type="radio" id="yesIfsc" name="ifsc" value="Yes" -->
 <!-- 											style="width: 30px">Yes <input style="width: 30px" -->
 <!-- 											type="radio" id="noIfsc" name="ifsc" value="No" checked>No -->
-											</td>
 									</tr>
 
 									<tr>
@@ -513,37 +512,87 @@
 				</div>
 
 
-				<div class="panel panel-primary" id="box">
-					<div class="panel-body" id="border">
-						<div class="panel-heading" align="center">
-							<b>Discrepancy Details</b>
-						</div>
-						<div class="row scriteria" id="content">
-							<div class="col-sm-8 col-md-8">
-								<br> <label id="discrepancyraised"><b>Discrepancy
-										Raised</b></label> <select id="selectchoice">
-									<option value="yes">Yes</option>
-									<option value="no" selected>No</option>
-								</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy
-										Reason</b></label> <select name="discripancytag" id="discripancytag"
-									id="discripancytag">
-									<option value="">----select Discrepancy----</option>
-									<c:forEach var="displaydata" items="${displaydata }">
-										<option value="${displaydata}">${displaydata}</option>
-									</c:forEach>
-								</select> <br> <br>
 
-								<lable id="othersreason"> <b>Other Reason</b></lable>
-								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"
-									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input
-									type="text" name="adddiscr" id="adddiscr" autocomplete="off"
-									style="width: 650px;"> <br> <br>
+<div class="panel panel-primary" id="box">
+    <div class="panel-body" id="border">
+        <div class="panel-heading" align="center">
+            <b>Discrepancy Details</b>
+        </div>
+        <div class="row scriteria" id="content">
+            <div class="col-sm-8 col-md-8">
+                <br>
+                     <div class="">
+                        <label for="bankRemark"><b>Discrepancy Reason</b></label>
+                        <input type="text" id="disreason" readonly value="${getData.getBankRemarks()}" name="disreason" 
+                        onDrag="return false" onDrop="return false" autocomplete="off" class="readonly">
+                    </div>
+                    <br> 
+<label id="discrepancyraised"><b>Discrepancy  
+ 										Raised</b></label> <select id="selectchoice"> 
+ 									<option value="yes">Yes</option>  
+ 									<option value="no" selected>No</option>  
+ 								</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy  
+ 										Reason</b></label> <select name="discripancytag" id="discripancytag">  
+ 									<option value="">----select Discrepancy----</option>  
+ 									<c:forEach var="displaydata" items="${displaydata }">  
+ 										<option value="${displaydata}">${displaydata}</option>  
+ 									</c:forEach>  
+ 								</select> <br> <br>  
+
+ 								<lable id="othersreason"> <b>Other Reason</b></lable> 
+  								&nbsp;&nbsp;<input type="checkbox" id="others" name="others"  
+  									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input  
+  									type="text" name="adddiscr" id="adddiscr" autocomplete="off" 
+  									style="width: 650px;">
+             </div>
+        </div>
+    </div>
+</div>
 
 
-							</div>
-						</div>
-					</div>
-				</div>
+<!-- 				<div class="panel panel-primary" id="box"> -->
+<!-- 					<div class="panel-body" id="border"> -->
+<!-- 						<div class="panel-heading" align="center"> -->
+<!-- 							<b>Discrepancy Details</b> -->
+<!-- 						</div> -->
+<!-- 						<div class="row scriteria" id="content"> -->
+<!-- 							<div class="col-sm-8 col-md-8"> -->
+<!-- 								<br> -->
+								
+<!-- 									<tr> -->
+<!-- 										<td><b>Bank Remark </b></td> -->
+<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+<!-- 											style="width: 360px" id="bankRemark" readonly -->
+<%-- 											value="${getData.getBankRemarks() }" name="bankRemarks" --%>
+<!-- 											onDrag="return false" onDrop="return false" -->
+<!-- 											autocomplete="off" class="readonly"></td> -->
+<!-- 									</tr> -->
+<!-- 									<br> -->
+<!-- 										<br> -->
+<!-- 								<tr> -->
+<!-- 								 <label id="discrepancyraised"><b>Discrepancy -->
+<!-- 										Raised</b></label> <select id="selectchoice"> -->
+<!-- 									<option value="yes">Yes</option> -->
+<!-- 									<option value="no" selected>No</option> -->
+<!-- 								</select> <br> <br> <label id="lablediscripancy"><b>Discrepancy -->
+<!-- 										Reason</b></label> <select name="discripancytag" id="discripancytag"> -->
+<!-- 									<option value="">----select Discrepancy----</option> -->
+<%-- 									<c:forEach var="displaydata" items="${displaydata }"> --%>
+<%-- 										<option value="${displaydata}">${displaydata}</option> --%>
+<%-- 									</c:forEach> --%>
+<!-- 								</select> <br> <br> -->
+
+<!-- 								<lable id="othersreason"> <b>Other Reason</b></lable> -->
+<!-- 								&nbsp;&nbsp;<input type="checkbox" id="others" name="others" -->
+<!-- 									class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input -->
+<!-- 									type="text" name="adddiscr" id="adddiscr" autocomplete="off" -->
+<!-- 									style="width: 650px;"> <br> <br> -->
+
+<!-- </tr> -->
+<!-- 							</div> -->
+<!-- 						</div> -->
+<!-- 					</div> -->
+<!-- 				</div> -->
 
 
 				<div class="panel panel-primary">

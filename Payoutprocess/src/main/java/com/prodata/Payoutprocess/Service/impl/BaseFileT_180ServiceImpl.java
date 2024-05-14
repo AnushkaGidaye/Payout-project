@@ -233,8 +233,38 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			
 ////=========================already used but changes after UAT testing ======================
 			
+//			jdbctemplate.update(
+// 				"update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and  a.ifscCode not like '%ICIC%' and a.bankacc != '000229000'  and [accno remark] != 'No Mandate'");
+			
 			jdbctemplate.update(
- 				" update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and  a.ifscCode not like '%ICIC%' and a.bankacc != '000229000'  and [accno remark] != 'No Mandate'");
+	 				" update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','9') and  a.ifscCode is null and [accno remark] != 'No Mandate'");
+			
+			jdbctemplate.update(
+	 				" update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.ifscCode is null and LEN(a.bankaccno) > 5 and [accno remark] != 'No Mandate'");
+	 		
+			jdbctemplate.update(
+	 				"update a set a.current_Status = 'DISCREPANCY POOL',a.finalRemark= null, a.discripancyreason='ACCOUNT NUMBER LESS THAN 5 DIGIT EFT CASE', a.flag='D', remark='DataEntryPool' from [payout].[dbo].[payoutfile] a, [payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('A') and LEN(a.bankaccno) <= 5 and   [accno remark] != 'No Mandate'");
+		
+  			jdbctemplate.update(
+	 				"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL', finalRemark= null, discripancyreason='ACCOUNT NUMBER LESS THAN 5 DIGIT', flag='D', remark='DataEntryPool' where LEN(bankaccno) <= 5 and [accno remark] != 'No Mandate'");
+
+  			jdbctemplate.update(
+	 				" update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL', \r\n"
+	 				+ " finalRemark= null, discripancyreason='ACCOUNT NUMBER MISMATCH.', \r\n"
+	 				+ " flag='D', remark='Discrepancy'\r\n"
+	 				+ " where  bankAccNo LIKE '%[a-zA-Z]%'");
+
+  			
+  			jdbctemplate.update(
+	 				"update [payout].[dbo].[payoutfile] set reqntype = '5' , nrenro ='NRO'\r\n"
+	 				+ "WHERE LEFT(ifsccode, 4) = 'ICIC' \r\n"
+	 				+ "AND bankacc = '000229000' and LEN(bankaccno) = 12");
+  			
+
+  			
+ 			jdbctemplate.update(
+	 				"update  [payout].[dbo].[payoutfile]  set current_Status = 'DATA ENTRY POOL', discripancyreason= null , flag='Y', remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] where   ifscCode is null and LEN(bankaccno) > 5 and [accno remark] != 'No Mandate'");
+
 			
 //			jdbctemplate.update(
 //					"update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('1','8','A','9') and [accno remark] != 'No Mandate'");
@@ -741,8 +771,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("delete from [payout].[dbo].[tbl_payoutfileT01] where countif!='1'");
 
 			
-			
-			
+			jdbctemplate.update("update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname  from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[basic_d] b where a.contractno=b.contractno");
+ 			 
 			System.out.println("Dateflag");
 			jdbctemplate.update("update [payout].[dbo].[emp] set conDate=recvdate where recvdate is not null");
 			jdbctemplate.update("update [payout].[dbo].[emp] set conDate= REPLACE(conDate, '/', '-') where  recvdate is not null");

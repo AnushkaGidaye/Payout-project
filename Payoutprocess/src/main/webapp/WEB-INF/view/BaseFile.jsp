@@ -283,6 +283,7 @@
 													<option>Base File Report</option>
 													<option>180 Daily Status</option>
 													<option>180 Conso Report</option>
+													<option>Discrepancy Checking Status</option>
 													<option>Co-initiated Payoutfile</option>
 													<option>Co-initiated Epm Payoutfile</option>
 													<option>Mandate Attach </option>

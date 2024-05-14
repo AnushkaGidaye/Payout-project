@@ -831,6 +831,8 @@ public class NbrModel {
 	 */
 	
 	
+	
+	
 	public NbrModel(String recvddatedateformat, String callLogDate, String calltype, String subtype,
 			String callcategory, String callid, String policyno, String owner, String callsource, String location1,
 			String state, String custid, String applicationno, String expectedclosuredatetime, String days,
@@ -839,7 +841,7 @@ public class NbrModel {
 			String contractPolicy_status, String blank ,String holdReason, String holdDate, String holdcallid, String holdowner,
 			String prn, String prnCreatedDate, String prnauthDate, String disbursalDT, String reprocessPrn,
 			String reprocessPrnCreationDate, String authDate, String disbursalDate, String assignmentRemark,
-			String callCloseDate, String assignmentDate, String channel) {
+			String callCloseDate, String assignmentDate, String channel,String current_Status) {
 		this.recvddatedateformat = recvddatedateformat;
 		this.callLogDate = callLogDate;
 		this.calltype = calltype;
@@ -883,10 +885,12 @@ public class NbrModel {
 		CallCloseDate = callCloseDate;
 		this.assignmentDate = assignmentDate;
 		this.channel = channel;
+		this.current_Status = current_Status;
+
 	}
 
 
-
+ 
 	/**
 	 * @param callid
 	 * @param policyno

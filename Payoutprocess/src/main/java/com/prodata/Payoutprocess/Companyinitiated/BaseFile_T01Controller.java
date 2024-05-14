@@ -57,6 +57,7 @@ public class BaseFile_T01Controller {
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount01();
 			m.addAttribute("marqueCount", marqueCount);
 
+		
 		} catch (Exception e) {
 
 			e.printStackTrace();

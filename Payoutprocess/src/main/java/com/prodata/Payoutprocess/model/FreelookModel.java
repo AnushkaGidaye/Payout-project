@@ -1491,7 +1491,7 @@ public class FreelookModel {
 			String reprocessPrnCreationDate, String authDate, String disbursalDate, 
 			String assignmentRemark,String remark, String callCloseDate,
 			String cordyHoldCase,String assignmentDate,String holdcallid,
-			String holdowner, String disbursalStatus, String channel) {
+			String holdowner, String disbursalStatus, String channel,String current_Status) {
 		this.recvddatedateformat = recvddatedateformat;
 		this.callLogDate = callLogDate;
 		this.calltype = calltype;
@@ -1542,6 +1542,8 @@ public class FreelookModel {
 		this.holdowner = holdowner;
 		this.disbursalStatus = disbursalStatus;
 		this.channel = channel;
+		Current_Status = current_Status;
 	}
 
+ 
 }

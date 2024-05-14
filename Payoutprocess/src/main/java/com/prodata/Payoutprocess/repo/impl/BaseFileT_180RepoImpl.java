@@ -456,8 +456,8 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 					Integer.class);
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'");
-
 			if (count > 0) {
+
 				getData = jdbctemplate.queryForObject(
 						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason,finalRemark from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate' order by maturitydate desc",
 						new discrepancyRowMapper());

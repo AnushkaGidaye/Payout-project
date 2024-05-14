@@ -455,14 +455,17 @@ public class NbrRepoImpl implements NbrRepo {
 				"insert into [payout].[dbo].[tbl_Nbr] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno] \r\n"
 						+ " ,[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus],[tatdate],[expectedclosuredatetime]  \r\n"
 						+ " ,[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref],[prodcode],[nri],[recvdtime]  \r\n"
-						+ " ,[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[upl_date],[upl_name]  \r\n"
-						+ " ,[customer fullname],[assign id],[assign name],[Mapp_Flag]) select [callid],[recvddatedateformat],[calltype]  \r\n"
+						+ " ,[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity] ,[customer fullname],[assign id],[assign name],[Mapp_Flag]) select [callid],[recvddatedateformat],[calltype]  \r\n"
 						+ " ,[subtype],[callcategory],[policyno],[owner],[callsource],[location1],[state],[calldesc],[custid],[applicationno],[callstatus]  \r\n"
 						+ " ,[tatdate],[expectedclosuredatetime],[todadate],[committat],[days],[ageing],[escage],[tatstatus],[recvdby],[callsourceref]  \r\n"
-						+ " ,[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity]  \r\n"
-						+ " ,[upl_date],[upl_name],[customer fullname],[assign id],[assign name],[Mapp_Flag] from [payout].[dbo].[cncfile] c  \r\n"
+						+ " ,[prodcode],[nri],[recvdtime],[callalerts],[modeofdispatch],[expresspayout],[agentid],[advisorname],[affinitynonaffinity],[customer fullname],[assign id],[assign name],[Mapp_Flag] from [payout].[dbo].[cncfile] c  \r\n"
 						+ " where owner = 'Finops - Payouts' and  subtype in ('New Business Refund') \r\n"
 						+ " and not exists (select 1 from [payout].[dbo].[tbl_Nbr] s where s.callid=c.callid)");
+		
+		jdbctemplate.update(
+				 "update [payout].[dbo].[tbl_Nbr] set upl_date='"+ today +"' where upl_date is null");
+
+		
 
 		jdbctemplate.update("delete from [payout].[dbo].[tbl_Nbr] where prodcode like '%G%'");
 		
@@ -555,7 +558,7 @@ public class NbrRepoImpl implements NbrRepo {
 				+ " CollectionCheque_Type,ContractPolicy_status,holdReason,holdDate, PRN_NUMBER,tot_Ele_PayDate,authDate, \r\n"
 				+ " tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate, \r\n"
 				+ " tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date', \r\n"
-				+ " holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel', * from [payout].[dbo].[tbl_Nbr]\r\n"
+				+ " holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' , current_status from [payout].[dbo].[tbl_Nbr]\r\n"
 				+ "";
 
 		System.out.println(" " + query);
@@ -579,7 +582,7 @@ public class NbrRepoImpl implements NbrRepo {
 						    rs.getString(34), rs.getString(35), rs.getString(36),
 						    rs.getString(37), rs.getString(38), rs.getString(39),
 						    rs.getString(40), rs.getString(41), rs.getString(42),
-						    rs.getString(43));
+						    rs.getString(43),rs.getString(44));
 
 					studentList.add(student);
 				}

@@ -120,4 +120,6 @@ public interface BaseFileExportService {
 	List<Export_SamplingFile> dataEntryStatusFile();
 
 	List<Export_SamplingFile> dataEntryPendingStatusFile();
+
+	List<Export_SamplingFile> DiscrepancyStatusReport(String startdate, String enddate);
 }

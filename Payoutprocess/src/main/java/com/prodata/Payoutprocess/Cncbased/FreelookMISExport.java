@@ -98,6 +98,7 @@ public class FreelookMISExport implements ExportProcessor {
 		XSSFCell headerCell51 = rowHeader.createCell(50);
 		XSSFCell headerCell52 = rowHeader.createCell(51);
 		XSSFCell headerCell53 = rowHeader.createCell(52);
+		XSSFCell headerCell54 = rowHeader.createCell(53);
 
 		
 		//		XSSFCell headerCell19 = rowHeader.createCell(18);
@@ -296,6 +297,10 @@ public class FreelookMISExport implements ExportProcessor {
 
 		headerCell53.setCellValue("chennal");
 		headerCell53.setCellStyle(style);
+		
+		headerCell54.setCellValue("Current Status");
+		headerCell54.setCellStyle(style);
+		
 				
 		
 		List<FreelookModel> transactionList = freelookRepo.MISExport(startdate, enddate);
@@ -356,6 +361,8 @@ public class FreelookMISExport implements ExportProcessor {
 			XSSFCell holdowner = empDataRow.createCell(50);
 			XSSFCell disbursalstatus = empDataRow.createCell(51);
 			XSSFCell chennal = empDataRow.createCell(52);
+			XSSFCell currentStatus = empDataRow.createCell(53);
+			
 			
 			
 				
@@ -412,6 +419,7 @@ public class FreelookMISExport implements ExportProcessor {
 			holdowner.setCellValue(transactionList.get(row - 1).getHoldowner());
 			disbursalstatus.setCellValue(transactionList.get(row - 1).getDisbursalStatus());
 			chennal.setCellValue(transactionList.get(row - 1).getChannel());
+			currentStatus.setCellValue(transactionList.get(row - 1).getCurrent_Status());
 			
 		
 			recvdate.setCellStyle(style1);
@@ -467,6 +475,7 @@ public class FreelookMISExport implements ExportProcessor {
 			holdowner.setCellStyle(style1);
 			disbursalstatus.setCellStyle(style1);
 			chennal.setCellStyle(style1);
+			currentStatus.setCellStyle(style1);
  			
 
 		  

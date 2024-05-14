@@ -28,7 +28,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
 
 		
-		final String query = "  select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%Ok%' and T01_Flag = 'Y' and convert(date,maturitydate,105) between '"
+		final String query = "select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%Ok%' and T01_Flag = 'Y' and convert(date,maturitydate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		System.out.println("query " + query);

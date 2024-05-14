@@ -455,7 +455,7 @@ items.forEach(function(item) {
 								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
 								$("#Vaccountnumber").val(data.accountnumber);
-								$("#ifsccode").val(data.ifsccode);
+								$("#ifscCode").val(data.ifsccode);
 								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);

@@ -54,7 +54,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 								+ " where T04_Remarks='DataEntryPool'  and T04_Flag = 'N'  order by T04_DueDate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
-						"  [payout].[dbo].[tbl_payoutfileT04] set T04_assignto=?,appLockedDate=GETDATE() \r\n"
+						" update [payout].[dbo].[tbl_payoutfileT04] set T04_assignto=?,appLockedDate=GETDATE() \r\n"
 								+ " where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[payoutfile] \r\n"
 								+ " where (T04_assignto is null or T04_assignto = '') and T04_flag = 'N' and  T04_Remarks = 'DataEntryPool' \r\n"
 								+ " order by T04_DueDate Asc)",
@@ -281,7 +281,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks = 'Partial OK' and [contractno] =  ?",
+				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks = 'Partial OK' and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
@@ -293,7 +293,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where  T04_Remarks = 'Need To Be Check' and [contractno] =  ?",
+				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where  T04_Remarks = 'Need To Be Check' and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
@@ -305,7 +305,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where  T04_Remarks = 'Discrepacy' and [contractno] =  ?",
+				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where  T04_Remarks = 'Discrepacy' and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
@@ -317,7 +317,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks = 'DataEntryPool' and [contractno] =  ?",
+				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks = 'DataEntryPool' and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
