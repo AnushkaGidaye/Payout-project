@@ -1323,6 +1323,8 @@ public class ReversalReprocessFileConsoExport implements ReversalExport {
 		XSSFCell headerCell20 = rowHeader.createCell(19);
 		XSSFCell headerCell21 = rowHeader.createCell(20);
 		XSSFCell headerCell22 = rowHeader.createCell(21);
+		XSSFCell headerCell23 = rowHeader.createCell(22);
+
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -1386,43 +1388,49 @@ public class ReversalReprocessFileConsoExport implements ReversalExport {
 
 		headerCell10.setCellValue("Decision Reason");
 		headerCell10.setCellStyle(style);
+		
 
-		headerCell11.setCellValue("Reprocess Request Date");
+		headerCell11.setCellValue("Auth Date");
 		headerCell11.setCellStyle(style);
 
-		headerCell12.setCellValue("Vendor");
+
+		headerCell12.setCellValue("Reprocess Request Date");
 		headerCell12.setCellStyle(style);
 
-		headerCell13.setCellValue("DESCR");
+		headerCell13.setCellValue("Vendor");
 		headerCell13.setCellStyle(style);
 
-		headerCell14.setCellValue("OWNERSHIP");
+		headerCell14.setCellValue("DESCR");
 		headerCell14.setCellStyle(style);
 
-		headerCell15.setCellValue("Final Remark");
+		headerCell15.setCellValue("OWNERSHIP");
 		headerCell15.setCellStyle(style);
 
-		headerCell16.setCellValue("Till date");
+		headerCell16.setCellValue("Final Remark");
 		headerCell16.setCellStyle(style);
 
-		headerCell17.setCellValue("Ageing");
+		headerCell17.setCellValue("Till date");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("Aging Tat");
+		headerCell18.setCellValue("Ageing");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("New PRN");
+		headerCell19.setCellValue("Aging Tat");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("PRN Auth date");
+		headerCell20.setCellValue("New PRN");
 		headerCell20.setCellStyle(style);
 
-		headerCell21.setCellValue("Reprocess pending Reason");
+		headerCell21.setCellValue("PRN Auth date");
 		headerCell21.setCellStyle(style);
 
-		headerCell22.setCellValue("Final Reprocess status");
+		headerCell22.setCellValue("Reprocess pending Reason");
 		headerCell22.setCellStyle(style);
 
+	
+		headerCell23.setCellValue("Final Reprocess status");
+		headerCell23.setCellStyle(style);
+		
 		List<ReversalReprocessModel> transactionList = reprocessReversalRepo.reversalReprocessExportfile(startdate,
 				enddate ,ownership);
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -1439,18 +1447,20 @@ public class ReversalReprocessFileConsoExport implements ReversalExport {
 			XSSFCell productCode = empDataRow.createCell(8);
 			XSSFCell decisionReason = empDataRow.createCell(9);
 			XSSFCell reprocessRequestDate = empDataRow.createCell(10);
-			XSSFCell vendor = empDataRow.createCell(11);
-			XSSFCell dESCR = empDataRow.createCell(12);
-			XSSFCell ownership1 = empDataRow.createCell(13);
-			XSSFCell finalRemark = empDataRow.createCell(14);
-			XSSFCell tillDate = empDataRow.createCell(15);
-			XSSFCell ageing = empDataRow.createCell(16);
-			XSSFCell agingTat = empDataRow.createCell(17);
-			XSSFCell newPRN = empDataRow.createCell(18);
-			XSSFCell prnAuthDate = empDataRow.createCell(19);
-			XSSFCell reprocessPendingReason = empDataRow.createCell(20);
-			XSSFCell finalReprocessStatus = empDataRow.createCell(21);
+			XSSFCell authDate = empDataRow.createCell(11);
+			XSSFCell vendor = empDataRow.createCell(12);
+			XSSFCell dESCR = empDataRow.createCell(13);
+			XSSFCell ownership1 = empDataRow.createCell(14);
+			XSSFCell finalRemark = empDataRow.createCell(15);
+			XSSFCell tillDate = empDataRow.createCell(16);
+			XSSFCell ageing = empDataRow.createCell(17);
+			XSSFCell agingTat = empDataRow.createCell(18);
+			XSSFCell newPRN = empDataRow.createCell(19);
+			XSSFCell prnAuthDate = empDataRow.createCell(20);
+			XSSFCell reprocessPendingReason = empDataRow.createCell(21);
+			XSSFCell finalReprocessStatus = empDataRow.createCell(22);
 
+			
 			spoolDate.setCellValue(transactionList.get(row - 1).getSpoolDate());
 			customerName.setCellValue(transactionList.get(row - 1).getCustomerName());
 			prnNO.setCellValue(transactionList.get(row - 1).getPrnNO());
@@ -1462,6 +1472,7 @@ public class ReversalReprocessFileConsoExport implements ReversalExport {
 			productCode.setCellValue(transactionList.get(row - 1).getProductCode());
 			decisionReason.setCellValue(transactionList.get(row - 1).getDecisionReason());
 			reprocessRequestDate.setCellValue(transactionList.get(row - 1).getReprocessRequestDate());
+			authDate.setCellValue(transactionList.get(row - 1).getAuthDate());
 			vendor.setCellValue(transactionList.get(row - 1).getVendor());
 			dESCR.setCellValue(transactionList.get(row - 1).getdESCR());
 			ownership1.setCellValue(transactionList.get(row - 1).getOwnership());
@@ -1485,6 +1496,7 @@ public class ReversalReprocessFileConsoExport implements ReversalExport {
 			productCode.setCellStyle(style1);
 			decisionReason.setCellStyle(style1);
 			reprocessRequestDate.setCellStyle(style1);
+			authDate.setCellStyle(style1);
 			vendor.setCellStyle(style1);
 			dESCR.setCellStyle(style1);
 			ownership1.setCellStyle(style1);
