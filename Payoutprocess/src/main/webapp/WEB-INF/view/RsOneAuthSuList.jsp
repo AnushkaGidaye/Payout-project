@@ -107,6 +107,8 @@
 										<th><b>Serial No.</b></th>
 										<th><b>Policy no</b></th>
 										<th><b>Call id</b></th>
+										<th><b>Remark</b></th>
+
 										<!-- 											<th><b>SubType</b></th> -->
 										<!-- 											<th><b>Aging</b></th> -->
 									</tr>
@@ -121,6 +123,8 @@
 												href="/Payoutprocess/surrender/fetchData?policyNo=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
+											<td>${list.getCurrentStatus() }</td>
+
 											<%-- 											<td>${list.getCallsource() }</td> --%>
 										</tr>
 									</c:forEach>

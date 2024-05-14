@@ -144,6 +144,12 @@ public class SurrenderReUploadController {
 
 		}
 
+		else if ("Follow up File".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(FollupwithFileSU.class);
+
+		}
+
 		else if ("MWPA Query".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(MWPAQueryUploadSurrender.class);
@@ -166,7 +172,9 @@ public class SurrenderReUploadController {
 
 			fileProcessor = context.getBean(SurrenderReinstatementApproval.class);
 
-		} else {
+		}
+
+		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
 
@@ -398,16 +406,19 @@ public class SurrenderReUploadController {
 							+ "");
 
 			jdbctemplate.update(
+					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Policy on Hold' \r\n"
+							+ "							from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and\r\n"
+							+ "							a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
+							+ "							and a.holdflag='Y' \r\n"
+							+ "							AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106)\r\n"
+							+ "							and a.PRN_NUMBER=b.REQNNO");
+
+			jdbctemplate.update(
 					"update a set a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending'\r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and \r\n"
 							+ "a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed') \r\n"
 							+ "and a.holdflag ='Y' and a.holdsubtype='Retention Hold' and days not in ('0','1')\r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
-
-//			jdbctemplate.update(
-//					"update tbl_surrender set Current_Status='Reversed' , Mapp_Flag='Reverse_Y',Remark='Reversed' \r\n"
-//							+ "where Final_decision in ('REVERSED','REVERSAL_FAILED','REVERSAL', 'Cordys Reversed') \r\n"
-//							+ "and Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending')");
 
 			jdbctemplate.update(
 					"update a set a.Current_Status='Reversed - Policy on hold' , a.Mapp_Flag='Reverse_Y', a.Remark='Reversed'\r\n"
@@ -603,6 +614,11 @@ public class SurrenderReUploadController {
 					+ "  WHERE \r\n" + "  lpps_amount IS NULL\r\n" + "  AND Vendor IS NOT NULL\r\n"
 					+ "  AND holdsubtype is null\r\n"
 					+ "  AND (holdsubtype_old LIKE '% TOF Hold'  OR holdsubtype_old LIKE '%TOF Hold%' OR holdsubtype_old LIKE 'TOF Hold%');");
+
+			jdbctemplate.update(
+					"update  [payout].[dbo].[tbl_surrender] set   Remark='Policy on Hold', Mapp_Flag='Hold_Y' , Current_Status='Policy on Hold' \r\n"
+							+ "where OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')\r\n"
+							+ "and Current_Status = 'Payment Creation pending' and CordysStatus is not null and Vendor !='CAMS' and holdflag='Y'");
 
 			jdbctemplate.update(
 					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");

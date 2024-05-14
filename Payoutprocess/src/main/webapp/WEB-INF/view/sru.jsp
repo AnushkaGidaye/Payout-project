@@ -330,6 +330,7 @@
 										<td style="padding-left: 10px;"><input type="text"
 											class="readonly" readonly name="ifsccode" id="ifscCode"
 											onblur="getIfscDetails(this)"
+											oninput="this.value=this.value.toUpperCase()"
 											onkeypress="getIfscDetails(this)"
 											value="${policylist.getIfsccode() }" autocomplete="off"
 											tabindex=5><label id="radiobtnifsc"><input

@@ -44,7 +44,7 @@ public class SRUUpload_Controller {
 		if ("Assignment Report".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(SRUMaterFile_Upload.class);
-			System.out.println("file name "  + dropdownfiles );
+//			System.out.println("file name "  + dropdownfiles );
 
 		} else if ("Re1RepositoryMIS".equalsIgnoreCase(dropdownfiles)) {
 
@@ -88,7 +88,7 @@ public class SRUUpload_Controller {
 
 			model.addAttribute("listOfCount", l);
 
-			model.addAttribute("validationMessageass", "File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessageass", "Assignment Report File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("oners sucess")) {
 
@@ -114,7 +114,7 @@ public class SRUUpload_Controller {
 
 			model.addAttribute("listOfCount", l);
 
-			model.addAttribute("validationMessageass", "File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessageass", "BO REPORT File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("filesucess")) {
 
@@ -127,7 +127,7 @@ public class SRUUpload_Controller {
 
 			model.addAttribute("listOfCount", l);
 
-			model.addAttribute("validationMessageass", "File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessageass", "Mail Cases File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("paymandate sucess")) {
 
@@ -140,9 +140,24 @@ public class SRUUpload_Controller {
 
 			model.addAttribute("listOfCount", l);
 
-			model.addAttribute("validationMessageass", "File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessageass", "Payment Report File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("column")) {
+		} else if (response.equals("onersfile sucess")) {
+
+			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
+			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
+
+			List<SruModel> l = new ArrayList<SruModel>();
+
+			l = sruUploadRepo.sruFileCount();
+
+			model.addAttribute("listOfCount", l);
+
+			model.addAttribute("validationMessageass", "RE1 MIS File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("column")) {
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
