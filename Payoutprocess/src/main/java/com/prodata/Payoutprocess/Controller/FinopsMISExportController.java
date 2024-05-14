@@ -38,14 +38,14 @@ public class FinopsMISExportController {
 			if ("FinopsMIS".equalsIgnoreCase(finopsdropdown)) { 
 
 				export = context.getBean(FinopsMisControllerExport.class);
+
+			}else if ("FinopsMIS Pivot".equalsIgnoreCase(finopsdropdown)) {
+				
+				export = context.getBean(FinopsMisPivotFileController.class);
 			}
 
-//			}else if ("FinopsMIS Pivot".equalsIgnoreCase(finopsdropdown)) {
-//				
-//				export = context.getBean(FinopsMisPivotFileController.class);
-//			}
-
 			response = export.fileexport(startdate, enddate, s);
+			
 		} catch (Exception e) {
 
 			e.printStackTrace();

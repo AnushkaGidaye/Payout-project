@@ -2,8 +2,18 @@ package com.prodata.Payoutprocess.model;
 
 public class ReversalReprocessModel {
 	String spoolDate, customerName,	prnNO,mode,policyNo,amount,clientID,paymentType,productCode,decisionReason,
-	reprocessRequestDate,vendor,dESCR,	ownership,finalRemark,tillDate,ageing,agingTat,newPRN,prnAuthDate,reprocessPendingReason,
+	reprocessRequestDate,authDate,vendor,dESCR,	ownership,finalRemark,tillDate,ageing,agingTat,newPRN,prnAuthDate,reprocessPendingReason,
 	finalReprocessStatus;
+
+	
+	
+	public String getAuthDate() {
+		return authDate;
+	}
+
+	public void setAuthDate(String authDate) {
+		this.authDate = authDate;
+	}
 
 	public String getSpoolDate() {
 		return spoolDate;
@@ -181,22 +191,25 @@ public class ReversalReprocessModel {
 		this.finalReprocessStatus = finalReprocessStatus;
 	}
 
+
 	@Override
 	public String toString() {
 		return "ReversalReprocessModel [spoolDate=" + spoolDate + ", customerName=" + customerName + ", prnNO=" + prnNO
 				+ ", mode=" + mode + ", policyNo=" + policyNo + ", amount=" + amount + ", clientID=" + clientID
 				+ ", paymentType=" + paymentType + ", productCode=" + productCode + ", decisionReason=" + decisionReason
-				+ ", reprocessRequestDate=" + reprocessRequestDate + ", vendor=" + vendor + ", dESCR=" + dESCR
-				+ ", ownership=" + ownership + ", finalRemark=" + finalRemark + ", tillDate=" + tillDate + ", ageing="
-				+ ageing + ", agingTat=" + agingTat + ", newPRN=" + newPRN + ", prnAuthDate=" + prnAuthDate
-				+ ", reprocessPendingReason=" + reprocessPendingReason + ", finalReprocessStatus="
+				+ ", reprocessRequestDate=" + reprocessRequestDate + ", authDate=" + authDate + ", vendor=" + vendor
+				+ ", dESCR=" + dESCR + ", ownership=" + ownership + ", finalRemark=" + finalRemark + ", tillDate="
+				+ tillDate + ", ageing=" + ageing + ", agingTat=" + agingTat + ", newPRN=" + newPRN + ", prnAuthDate="
+				+ prnAuthDate + ", reprocessPendingReason=" + reprocessPendingReason + ", finalReprocessStatus="
 				+ finalReprocessStatus + "]";
 	}
 
+	
+
 	public ReversalReprocessModel(String spoolDate, String customerName, String prnNO, String mode, String policyNo,
 			String amount, String clientID, String paymentType, String productCode, String decisionReason,
-			String reprocessRequestDate, String vendor, String dESCR, String ownership, String finalRemark,
-			String tillDate, String ageing, String agingTat, String newPRN, String prnAuthDate,
+			String reprocessRequestDate, String authDate, String vendor, String dESCR, String ownership,
+			String finalRemark, String tillDate, String ageing, String agingTat, String newPRN, String prnAuthDate,
 			String reprocessPendingReason, String finalReprocessStatus) {
 		super();
 		this.spoolDate = spoolDate;
@@ -210,6 +223,7 @@ public class ReversalReprocessModel {
 		this.productCode = productCode;
 		this.decisionReason = decisionReason;
 		this.reprocessRequestDate = reprocessRequestDate;
+		this.authDate = authDate;
 		this.vendor = vendor;
 		this.dESCR = dESCR;
 		this.ownership = ownership;

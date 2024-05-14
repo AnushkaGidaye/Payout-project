@@ -32,7 +32,7 @@ public interface FinopsMisRepo {
 
     List<FinopsPayoutMisModel> MisRegPenRemIcPDCHCount(String regulatoryTAT);
     
-    List<FinopsPayoutMisModel> MisRegPenRemIcDGCLCount(String regulatoryTAT);
+
     
     List<FinopsPayoutMisModel> MisRegPenRemOthDGCLCount(String regulatoryTAT);
 
@@ -89,11 +89,14 @@ public interface FinopsMisRepo {
     
 
 
+
     
 	List<FinopsPayoutMisModel> MisRegPenRemIcPDMUCount(String regulatoryTAT);
 	
     List<FinopsPayoutMisModel> MisPivotRegPenReasonIcCACHList(String regulatoryTAT);
     
+    List<FinopsPayoutMisModel> MisPivotNonRegPenReasonIcCACHList(String regulatoryTAT);
+
     List<FinopsPayoutMisModel> MisPivotRegPenReasonIcPDCHList(String regulatoryTAT);
     
     List<FinopsPayoutMisModel> MisPivotRegPenReasonIcDGCLList(String regulatoryTAT);
@@ -138,6 +141,9 @@ public interface FinopsMisRepo {
 	List<FinopsPayoutMisModel> MisNonRegPenRemIcPDMUCount(String regulatoryTAT);
 	
     List<FinopsPayoutMisModel> MisPivotNonRegPenRemIcList(String regulatoryTAT);
+    
+    List<FinopsPayoutMisModel> MisPivotNonRegPenReasIcList(String regulatoryTAT);
+
 
 
     List<FinopsPayoutMisModel> MisNonRegPenRemOthIPRUCount(String regulatoryTAT);
@@ -164,6 +170,27 @@ public interface FinopsMisRepo {
          List<FinopsPayoutMisModel> MisNonRegPenRemOthDGCLCount(String regulatoryTAT);
 
          List<FinopsPayoutMisModel> MisNonRegPenRemOthDGCLList(String regulatoryTAT);
+         
+
+         List<FinopsPayoutMisModel> MisPivotNonRegPenReasonIcPDCHList(String regulatoryTAT);
+         
+         
+         List<FinopsPayoutMisModel> MisNonRegPenReasonIcDGCLCount(String regulatoryTAT);
+
+		List<FinopsPayoutMisModel> MisRegPenRemIcDGCLCount(String regulatoryTAT);
+		
+	    List<FinopsPayoutMisModel> MisNonRegPenReasonIcDGCLList(String regulatoryTAT);
+	    
+	    List<FinopsPayoutMisModel> MisRegPenRemIcCAMUCount(String regulatoryTAT);
+	    
+	    List<FinopsPayoutMisModel> MisPivotNonRegPenResIcCAMUList(String regulatoryTAT);
+
+	    List<FinopsPayoutMisModel> MisPivotNonRegPenResIcIPRUList(String regulatoryTAT);
+
+
+
+
+
 
 
 
