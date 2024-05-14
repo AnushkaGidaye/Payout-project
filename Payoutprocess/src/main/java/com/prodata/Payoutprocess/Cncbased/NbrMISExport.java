@@ -99,6 +99,7 @@ public class NbrMISExport implements ExportProcessor {
 		XSSFCell headerCell52 = rowHeader.createCell(51);
 		XSSFCell headerCell53 = rowHeader.createCell(52);
 		XSSFCell headerCell54 = rowHeader.createCell(53);
+		XSSFCell headerCell55 = rowHeader.createCell(54);
  
 		
 		//		XSSFCell headerCell19 = rowHeader.createCell(18);
@@ -306,7 +307,9 @@ public class NbrMISExport implements ExportProcessor {
  		headerCell54.setCellValue("Chennal");
 		headerCell54.setCellStyle(style);
 				
-				
+ 		headerCell55.setCellValue("Current Status");
+		headerCell55.setCellStyle(style);
+								
 		
 		List<NbrModel> transactionList = NbrRepo.MISExport(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -358,6 +361,7 @@ public class NbrMISExport implements ExportProcessor {
 			XSSFCell Hholdcall = empDataRow.createCell(43);
 			XSSFCell holdowner = empDataRow.createCell(44);
  			XSSFCell chennal = empDataRow.createCell(45);
+ 			XSSFCell currentStatus = empDataRow.createCell(46);
 			
 			
 				
@@ -406,6 +410,8 @@ public class NbrMISExport implements ExportProcessor {
 			Hholdcall.setCellValue(transactionList.get(row - 1).getHoldcallid());
 			holdowner.setCellValue(transactionList.get(row - 1).getHoldowner());
  			chennal.setCellValue(transactionList.get(row - 1).getChannel());
+ 			currentStatus.setCellValue(transactionList.get(row - 1).getCurrent_Status());
+
 			
 		
 			recvdate.setCellStyle(style1);
@@ -454,7 +460,7 @@ public class NbrMISExport implements ExportProcessor {
 			Hholdcall.setCellStyle(style1);
 			holdowner.setCellStyle(style1);
  			chennal.setCellStyle(style1);
- 			
+ 			currentStatus.setCellStyle(style1);
 
 		  
 		  	}
