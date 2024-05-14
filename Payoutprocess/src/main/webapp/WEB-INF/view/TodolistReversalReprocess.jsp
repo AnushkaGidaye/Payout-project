@@ -43,21 +43,20 @@
 			<br>
 			<form action="#" method="post">
 				<div class="row task">
-					
-					
-				<div class="col-sm-6 col-md-6" style="text-align: center;">
-							<label><b>Policy No :</b></label> <input type="text"
-								name="policyno" id="policyno">
-							<button type="submit"
-								formaction="../surrender/searchReversalTOTCase" name="search">Search</button>
-							<br> <br>
-							<div align="center">
-								<button type="submit"
-									formaction="../surrender/surrenderhomepage" name="back"
-									style="margin-right: 45px;" formmethod="get">Back</button>
 
-							</div>
+
+					<div class="col-sm-6 col-md-6" style="text-align: center;">
+						<label><b>Policy No :</b></label> <input type="text"
+							name="policyno" id="policyno">
+						<button type="submit"
+							formaction="../surrender/searchReversalTOTCase" name="search">Search</button>
+						<br> <br>
+						<div align="center">
+							<button type="submit" formaction="../surrender/surrenderhomepage"
+								name="back" style="margin-right: 45px;" formmethod="get">Back</button>
+
 						</div>
+					</div>
 				</div>
 			</form>
 		</div>
@@ -91,6 +90,7 @@
 												href="/Payoutprocess/freelook/Reversalcases?policyno=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
+
 											<td id="subtype"
 												style="text-align: left; padding-left: 13px; width: 300px;">${list.getSubtype()}</td>
 											<%-- 											<td>${list.getSubtype()}</td> --%>

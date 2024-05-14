@@ -114,6 +114,16 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> searchAssignCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchAssignCase(s, policyno);
 	}
+	
+	@Override
+	public List<SurrenderModel> searchDCCase(HttpSession s, String policyno) {
+		return surrenderRepo.searchDCCase(s, policyno);
+	}
+	
+	@Override
+	public List<SurrenderModel> searchMWPACase(HttpSession s, String policyno) {
+		return surrenderRepo.searchMWPACase(s, policyno);
+	}
 
 	@Override
 	public List<SurrenderModel> searchReprocessCase(HttpSession s, String policyno) {

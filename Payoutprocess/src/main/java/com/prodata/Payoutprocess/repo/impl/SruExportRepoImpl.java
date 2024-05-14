@@ -31,8 +31,9 @@ public class SruExportRepoImpl implements SruExportRepo {
 
 	@Override
 	public List<ExportSruMasterfile> srufile(String startdate, String enddate) {
-		
-		jdbcTemplate.update("update a set a.Holdreason=b.[source] from [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[holdfile] b where a.policyno=b.[contract no] and a.Holdreason is null");
+
+		jdbcTemplate.update(
+				"update a set a.Holdreason=b.[source] from [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[holdfile] b where a.policyno=b.[contract no] and a.Holdreason is null");
 
 		final String query = "select mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where convert(date,[upl_date],105) between '"
 				+ startdate + "' and '" + enddate + "' ";
@@ -42,11 +43,11 @@ public class SruExportRepoImpl implements SruExportRepo {
 			public List<ExportSruMasterfile> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<ExportSruMasterfile> studentList = new ArrayList<ExportSruMasterfile>();
 				while (rs.next()) {
-					ExportSruMasterfile student = new ExportSruMasterfile(rs.getString(1), rs.getString(2), rs.getString(3),
-							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
-							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
-							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19), rs.getString(20),rs.getString(21),rs.getString(22));
+					ExportSruMasterfile student = new ExportSruMasterfile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
 					studentList.add(student);
 				}
 				return studentList;

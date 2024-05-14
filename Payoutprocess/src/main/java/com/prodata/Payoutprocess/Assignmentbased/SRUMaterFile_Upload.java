@@ -69,7 +69,12 @@ public class SRUMaterFile_Upload implements UploadProcessor {
 				String tracker = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
 				String CallSourceRef = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";
 				String status = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
-				String aging = row.getCell(17) != null ? row.getCell(17).getStringCellValue() : "";
+//				String aging = row.getCell(17) != null ? row.getCell(17).getStringCellValue() : "";
+
+				long agingLong = row.getCell(17) == null ? 0 : (long) row.getCell(17).getNumericCellValue();
+
+				String aging = agingLong == 0 ? "" : agingLong + "";
+
 				String agingHHMM = row.getCell(18) != null ? row.getCell(18).getStringCellValue() : "";
 				String hni = row.getCell(19) != null ? row.getCell(19).getStringCellValue() : "";
 				String prodcode = row.getCell(20) != null ? row.getCell(20).getStringCellValue() : "";
@@ -87,11 +92,11 @@ public class SRUMaterFile_Upload implements UploadProcessor {
 //				String phone1 = row.getCell(32) != null ? row.getCell(32).getStringCellValue() : "";
 //				String phone2 = row.getCell(33) != null ? row.getCell(33).getStringCellValue() : "";
 //				String location = row.getCell(34) != null ? row.getCell(34).getStringCellValue() : "";
-				
-				assignmentbasedservice.insertsrufile(callid, custType, recvddate,recvdTime, assigneddate, assignedtime, assignedby,
-						 callcategory, masterCallType, calltype, subtype, owner, commitTat, escDate,
-						 tracker, CallSourceRef, status,aging,agingHHMM,hni,prodcode,nri,applicationno,policyno,channelDiscreption, paramList, s);
 
+				assignmentbasedservice.insertsrufile(callid, custType, recvddate, recvdTime, assigneddate, assignedtime,
+						assignedby, callcategory, masterCallType, calltype, subtype, owner, commitTat, escDate, tracker,
+						CallSourceRef, status, aging, agingHHMM, hni, prodcode, nri, applicationno, policyno,
+						channelDiscreption, paramList, s);
 
 //				if (assignee.equalsIgnoreCase("Finops - Payouts")
 //						|| assignee.equalsIgnoreCase("Finops-Payouts Escalation")) {

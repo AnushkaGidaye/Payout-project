@@ -248,7 +248,7 @@
 					formmethod="post">Save and Next</button>
 
 				<button type="submit" class="back backdata" id="back" name="back"
-					formaction="../surrender/surrenderhomepage" formmethod="post">Back</button>
+					formaction="../surrender/surrenderhomepage" formmethod="get">Back</button>
 
 
 

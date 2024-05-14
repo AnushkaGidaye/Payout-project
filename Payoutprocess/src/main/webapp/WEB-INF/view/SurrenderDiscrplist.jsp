@@ -115,6 +115,7 @@
 											<th><b>Serial No.</b></th>
 											<th><b>Policy no</b></th>
 											<th><b>Call id</b></th>
+											<th><b>Remark</b></th>
 											<th><b>SubType</b></th>
 											<th><b>Aging</b></th>
 
@@ -131,6 +132,8 @@
 													href="/Payoutprocess/surrender/fetchDiscData?policyno=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
 												</td>
 												<td>${list.getCallid() }</td>
+												<td>${list.getCurrentStatus() }</td>
+
 												<td id="subtype"
 													style="text-align: left; padding-left: 13px; width: 300px;">${list.getSubtype()}</td>
 												<%-- 											<td>${list.getSubtype()}</td> --%>

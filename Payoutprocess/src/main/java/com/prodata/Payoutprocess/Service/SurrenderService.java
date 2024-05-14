@@ -69,5 +69,9 @@ public interface SurrenderService {
 
 	List<SurrenderModel> fetchSurrenderMWPAPolicySearch(String policyno, HttpSession s);
 
+	List<SurrenderModel> searchDCCase(HttpSession s, String policyno);
+
+	List<SurrenderModel> searchMWPACase(HttpSession s, String policyno);
+
 
 }

@@ -15,13 +15,19 @@ public class SurrenderModel {
 			pdr, payoutAmount, nreAmount, nroAmount, nrenroind, reservedPool, assigneeId, assigneename, vendor,
 			ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
 			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason, mwpaName,
-			mwpaclientID, tofCase, policyStatus, reason, holdsubtypeold, ldrDate, callClosedreason, holdTilldate;
+			mwpaclientID, tofCase, policyStatus, reason, holdsubtypeold, ldrDate, callClosedreason, holdTilldate,
+			currentStatus;
 	int count;
 
 	Double lpps_amount;
-	
-	
-	
+
+	public String getCurrentStatus() {
+		return currentStatus;
+	}
+
+	public void setCurrentStatus(String currentStatus) {
+		this.currentStatus = currentStatus;
+	}
 
 	public int getCount() {
 		return count;
@@ -975,10 +981,6 @@ public class SurrenderModel {
 		this.atandardRemark = atandardRemark;
 	}
 
-
-
-
-
 	@Override
 	public String toString() {
 		return "SurrenderModel [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype="
@@ -1019,8 +1021,8 @@ public class SurrenderModel {
 				+ nameconfirmation + ", reversalReason=" + reversalReason + ", mwpaName=" + mwpaName + ", mwpaclientID="
 				+ mwpaclientID + ", tofCase=" + tofCase + ", policyStatus=" + policyStatus + ", reason=" + reason
 				+ ", holdsubtypeold=" + holdsubtypeold + ", ldrDate=" + ldrDate + ", callClosedreason="
-				+ callClosedreason + ", holdTilldate=" + holdTilldate + ", count=" + count + ", lpps_amount="
-				+ lpps_amount + "]";
+				+ callClosedreason + ", holdTilldate=" + holdTilldate + ", currentStatus=" + currentStatus + ", count="
+				+ count + ", lpps_amount=" + lpps_amount + "]";
 	}
 
 	public SurrenderModel(String callid, String recvddatedateformat, String calltype, String subtype,
@@ -1118,11 +1120,11 @@ public class SurrenderModel {
 	public SurrenderModel(String todaydate, String recvddatedateformat, String subtype, String callcategory,
 			String callid, String policyno, String policyStatus, String callsource, String location1, String state,
 			String applicationno, String days, String ageing, String prodcode, Double lpps_amount, String vendor,
-			String owner, String remark, String reason, String prn, String patmentDate, String paymentReason,
-			String reversalReason, String assignmentremark, String assignmentdate, String emailoutdate, String ldrDate,
-			String tofCase, String tofprn, String onersstatus, String repatstatus, String mwpa, String holdsubtype,
-			String holdTilldate, String holdcallid, String holdsubtypeold, String channel, String clientchanges,
-			String nameconfirmation, String callClosedreason) {
+			String owner, String remark, String currentStatus, String reason, String prn, String patmentDate,
+			String paymentReason, String reversalReason, String assignmentremark, String assignmentdate,
+			String emailoutdate, String ldrDate, String tofCase, String tofprn, String onersstatus, String repatstatus,
+			String mwpa, String holdsubtype, String holdTilldate, String holdcallid, String holdsubtypeold,
+			String channel, String clientchanges, String nameconfirmation, String callClosedreason) {
 
 		super();
 		this.callid = callid;
@@ -1142,6 +1144,8 @@ public class SurrenderModel {
 		this.holdsubtype = holdsubtype;
 		this.holdsubtypeold = holdsubtypeold;
 		this.remark = remark;
+
+		this.currentStatus = currentStatus;
 		this.reason = reason;
 		this.lpps_amount = lpps_amount;
 		this.vendor = vendor;

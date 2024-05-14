@@ -86,7 +86,7 @@
 
 						<div class="panel-body" id="rstask">
 							<h3 id="err_msg">${ error1 }</h3>
-							<form action="../surrender/save" method="post">
+							<form action="../surrender/saveDisc" method="post">
 
 								<div>
 									<table id="POITable1" border="1">

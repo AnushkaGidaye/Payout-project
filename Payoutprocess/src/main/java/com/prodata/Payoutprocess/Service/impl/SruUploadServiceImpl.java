@@ -95,7 +95,9 @@ public class SruUploadServiceImpl implements SruUploadService {
 					+ " values (:callid,:custType,:recvddate,:recvdTime,:assigneddate,:assignedtime,:assignedby,"
 					+ ":callcategory,:masterCallType,:calltype,:subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef,:status,:aging,:agingHHMM,:hni,:prodcode,:nri,:applicationno,:policyno,:channelDiscreption,'Y',('"
 					+ username + "'),'" + today + "',('" + username + "'),'DE POOL')";
-	
+
+//			jdbctemplate.update("delete from sru_UploadFile where owner !='SRU'");
+
 //			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[policyno],[applicationno],[assigneddate],[assignedtime],"
 //					+ "[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],"
 //					+ "[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],"
@@ -121,7 +123,8 @@ public class SruUploadServiceImpl implements SruUploadService {
 			String assignedtime, String assignedby, String callcategory, String masterCallType, String calltype,
 			String subtype, String owner, int commitTat, String escDate, String tracker, String CallSourceRef,
 			String status, String aging, String agingHHMM, String hni, String prodcode, String nri,
-			String applicationno, String policyno,String channelDiscreption, List<MapSqlParameterSource> paramList, HttpSession s) {
+			String applicationno, String policyno, String channelDiscreption, List<MapSqlParameterSource> paramList,
+			HttpSession s) {
 
 		try {
 
@@ -223,6 +226,8 @@ public class SruUploadServiceImpl implements SruUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
+		jdbctemplate.update("delete from sru_UploadFile where owner !='SRU'");
+
 		jdbctemplate.update(
 				"update a set a.remarks='Assign to SRU' , a.flag='Y' , a.CurrentStatus='DE POOL' FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[sru_UploadFile] b where a.policyno=b.policyno and a.callid=b.callid and a.CurrentStatus='DISCREPANCY POOL'");
 		jdbctemplate.update(
@@ -241,9 +246,15 @@ public class SruUploadServiceImpl implements SruUploadService {
 
 		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set emp_id='" + username
 				+ "' where fileName='Assignment Report'");
+
+		jdbctemplate.update(
+				"update a set a.CurrentStatus='Call Closed', a.remarks='Call Closed', a.callclose_flag='Y' from sru_masterfile a, cncfile b where a.callid=b.callid and b.owner not in ('SRU') and  a.CurrentStatus !='Call Closed'");
+
 		jdbctemplate.update("update [payout].[dbo].[sru_masterfile] set Hold_flag = NULL");
+
 		jdbctemplate.update(
 				"update a set a.Hold_callId=b.[call id],a.Hold_contractNo=b.[contract no],a.Hold_Source=b.source,a.Hold_Subtype=b.subtype,a.Hold_ownership=b.ownership,a.Hold_Department=b.department,a.Hold_flag='Yes' FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].holdfile b where a.policyno=b.[contract no]");
+
 		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='N' where fileName='Assignment Report'");
 
 		return null;
@@ -378,6 +389,5 @@ public class SruUploadServiceImpl implements SruUploadService {
 	public List<SruModel> sruFileCount() {
 		return assignmentbasedrepo.sruFileCount();
 	}
-
 
 }

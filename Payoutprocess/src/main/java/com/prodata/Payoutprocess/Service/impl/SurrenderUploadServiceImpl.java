@@ -177,6 +177,11 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 						+ "and Current_Status != 'Payment Process done-Disbursal Pending' and CordysStatus is not null and Vendor !='CAMS'");
 
 		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_surrender] set   Remark='Policy on Hold', Mapp_Flag='Hold_Y' , Current_Status='Policy on Hold' \r\n"
+						+ "where  OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')\r\n"
+						+ "and Current_Status = 'Payment Creation pending' and CordysStatus is not null and Vendor !='CAMS' and holdflag='Y'");
+
+		jdbctemplate.update(
 				"update  [payout].[dbo].[tbl_surrender] set re_pending ='Y', Remark='Waiting for Rs.1 Authentication', Mapp_Flag='RE1 PENDING' , Current_Status='Waiting for Rs.1 Authentication'\r\n"
 						+ "where Mapp_Flag='CordysY' and OneRsRemarkFinal is null and Current_Status != 'Payment Process done-Disbursal Pending' and CordysStatus is not null and Vendor !='CAMS'");
 
@@ -427,7 +432,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
-						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor in ('PRO DATA','OCR')");
+						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor in ('PRO DATA','OCR') and lpps_amount is not null");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Allocation Done - Transaction Not Triggered' , Mapp_Flag='Transaction Not Triggered', Remark='Allocation Done - Transaction Not Triggered'  where Current_Status ='Fresh Allocate' and lpps_amount is null and Vendor is not null  and TOF_Cases !='Transfer of Funds'");
@@ -1319,6 +1324,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Fresh Allocate' , Mapp_Flag='de_flag_Y', Remark='Fresh Allocate', de_flag='Y' where Current_Status='100% TOF Done' and lpps_amount is not null and Vendor is not null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Allocation Pending' , Mapp_Flag='Pending', Remark='Allocation Pending' where Current_Status ='100% TOF Done' and lpps_amount is not null and Vendor is null");
+
 		return rowAff.toString();
 	}
 
@@ -1414,11 +1425,48 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		return rowAff.toString();
 	}
 
+	
+	@Override
+	public void insertFollowup(String policyno, String callid, String remark, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyno", policyno);
+		param.addValue("callid", callid);
+		param.addValue("remark", remark);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertFollowup(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[FolloupwithSurrender]");
+
+		String sql = "insert into FolloupwithSurrender (callid, policyno, remark, upl_date, upl_name)"
+				+ " values (:callid, :policyno, :remark, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a.Current_Status=b.remark from FolloupwithSurrender b, tbl_surrender a where a.policyno=b.policyno and a.callid=b.callid");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+//		jdbctemplate.update("");
+
+		return rowAff.toString();
+	}
+	
 	@Override
 	public void insertApprovalName(String policyno, String callid, String remark,
 			List<MapSqlParameterSource> paramList) {
-		// TODO Auto-generated method stub
-
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyno", policyno);
+		param.addValue("callid", callid);
+		param.addValue("remark", remark);
+		paramList.add(param);
 	}
 
 	@Override
@@ -1429,7 +1477,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[NameMistchAppSurrender]");
 
-		String sql = "insert into TOF_PRN_SURRENDER (callid, policyno, remark, upl_date, upl_name)"
+		String sql = "insert into NameMistchAppSurrender (callid, policyno, remark, upl_date, upl_name)"
 				+ " values (:callid, :policyno, :remark, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
@@ -1694,5 +1742,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		return rowAff.toString();
 	}
+
+	
 
 }

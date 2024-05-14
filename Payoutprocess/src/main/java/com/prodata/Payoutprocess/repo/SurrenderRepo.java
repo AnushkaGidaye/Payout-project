@@ -192,4 +192,27 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> MisPivotStatuscl(String owner);
 
+	List<SurrenderModel> SurrenderBranchExport();
+
+	List<SurrenderModel> SurrenderSPCExport();
+
+	List<SurrenderModel> SurrenderCSUExport();
+
+	List<SurrenderModel> searchDCCase(HttpSession s, String policyno);
+
+	List<SurrenderModel> searchMWPACase(HttpSession s, String policyno);
+
+	List<String> exportDC(HttpSession s);
+
+	List<String> exportMWPA(HttpSession s);
+
+	List<String> exportReverseCases(HttpSession s);
+
+	List<SurrenderModel> SurrenderDCExport();
+
+	List<SurrenderModel> SurrenderMWPAExport();
+
+	List<SurrenderModel> SurrenderReverseExport();
+
+
 }

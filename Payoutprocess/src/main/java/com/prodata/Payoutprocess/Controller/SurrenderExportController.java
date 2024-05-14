@@ -23,13 +23,19 @@ import com.prodata.Payoutprocess.Cncbased.FreelookDiscrepancyExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToBranchExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToCSUExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderAssignToSPCController;
+import com.prodata.Payoutprocess.Cncbased.SurrenderBranchExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkAssignmentCreationExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderBulkCallCloseExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderCSUExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderDataEntryPendingExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderExportReport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderHoldPolicyExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderMWPACasesExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderPaymentFile;
 import com.prodata.Payoutprocess.Cncbased.SurrenderRe1RendingExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderReverseCasesExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderSPCExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderTransactionNotTriggerdExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
@@ -101,16 +107,46 @@ public class SurrenderExportController {
 
 			}
 
+			else if ("Assign To Branch Cases".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderBranchExport.class);
+
+			}
+
+			else if ("Assign To SPC Cases".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderSPCExport.class);
+
+			}
+
+			else if ("Assign To CSU Cases".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderCSUExport.class);
+
+			}
+
 			else if ("Assignment Resolved".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderAssignmentResolvedExport.class);
 
 			}
-			
+
+			else if ("Data Entry Pending".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderDataEntryPendingExport.class);
+
+			}
+
+			else if ("MWPA CASES".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderMWPACasesExport.class);
+
+			}
+
+			else if ("Reverse Cases".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderReverseCasesExport.class);
+
+			}
+
 			else if ("Transaction not Triggered".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderTransactionNotTriggerdExport.class);
 
 			}
-			
+
 			else if ("Policy on Hold".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderHoldPolicyExport.class);
 
@@ -120,9 +156,7 @@ public class SurrenderExportController {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
-		
-		
+
 		return response;
 	}
 
