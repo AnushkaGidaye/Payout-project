@@ -371,12 +371,17 @@ public class SurrenderController {
 			return "redirect:/surrender/SurrenderMWPACases";
 		}
 
+		else if (surrender.getHoldflag() == null && surrender.getOnersstatus() == null) {
+
+			String updateOneRupeepe = surrenderRepo.updatemwpaRe1Pending(surrender, s);
+			return "redirect:/surrender/SurrenderMWPACases";
+		}
+
 		else if (surrender.getHoldflag() == null) {
 
 			String updateOneRupee = surrenderRepo.updatemwpaResolve(surrender, s);
 			return "redirect:/surrender/SurrenderMWPACases";
 		}
-
 		return "redirect:/surrender/SurrenderMWPACases";
 
 	}
@@ -668,7 +673,7 @@ public class SurrenderController {
 		m.addAttribute("list", list);
 		m.addAttribute("count", list.size());
 
-		return "ToDoListSurrenderAssignmentResol";
+		return "ReversalPoolSuToDoLIST";
 
 	}
 
@@ -702,7 +707,7 @@ public class SurrenderController {
 		s.setAttribute("currentdate", currentdate);
 		m.addAttribute("displaydatadisc", displaydatadisc);
 
-		return "ReservedPoolSurrender";
+		return "ReversalPoolSurrender";
 	}
 
 	@PostMapping("/saveTOTreversePool")
@@ -717,13 +722,13 @@ public class SurrenderController {
 		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
 
 			String updateReserved = surrenderRepo.updateReservedpool(surrender, s);
-			return "redirect:/surrender/SurrenderDiscCases";
+			return "redirect:/surrender/SurrenderTOTReverseCases";
 		}
 
 		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
 			String updateOneRupee = surrenderRepo.updateOneRupeetotReversepool(surrender, s);
-			return "redirect:/surrender/SurrenderDiscCases";
+			return "redirect:/surrender/SurrenderTOTReverseCases";
 		}
 
 		else {
@@ -732,7 +737,7 @@ public class SurrenderController {
 					discrepancy.getPolicyno());
 			String insertdiscr = surrenderRepo.savetotReverseDiscpool(discrepancy, s);
 
-			return "redirect:/surrender/SurrenderDiscCases";
+			return "redirect:/surrender/SurrenderTOTReverseCases";
 
 		}
 

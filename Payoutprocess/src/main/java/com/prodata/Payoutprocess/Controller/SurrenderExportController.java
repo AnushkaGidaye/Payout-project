@@ -32,6 +32,7 @@ import com.prodata.Payoutprocess.Cncbased.SurrenderDataEntryPendingExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderExportReport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderHoldPolicyExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderMWPACasesExport;
+import com.prodata.Payoutprocess.Cncbased.SurrenderOnersExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderPaymentFile;
 import com.prodata.Payoutprocess.Cncbased.SurrenderRe1RendingExport;
 import com.prodata.Payoutprocess.Cncbased.SurrenderReverseCasesExport;
@@ -149,6 +150,11 @@ public class SurrenderExportController {
 
 			else if ("Policy on Hold".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderHoldPolicyExport.class);
+
+			}
+			
+			else if ("One Rs Discrepancy".equalsIgnoreCase(surrenderdropdown)) {
+				export = context.getBean(SurrenderOnersExport.class);
 
 			}
 

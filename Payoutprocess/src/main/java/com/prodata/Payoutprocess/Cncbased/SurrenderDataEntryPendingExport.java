@@ -346,13 +346,13 @@ public class SurrenderDataEntryPendingExport implements ExportProcessor {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\Assignment Resolved Export_" + today
+				"\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\Data entry Pending_" + today
 						+ ".xlsx")) {
 //				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today + ".xlsx")) {
 			workbook.write(outputStream);
 //			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today
 //					+ ".xlsx";
-			String fileName = "\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\Assignment Resolved Export_"
+			String fileName = "\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Export\\Data entry Pending_"
 					+ today + ".xlsx";
 			File file = new File(fileName);
 			System.out.println("file name is............. " + file);
