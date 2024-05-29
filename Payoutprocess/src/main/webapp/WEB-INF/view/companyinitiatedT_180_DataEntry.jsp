@@ -523,7 +523,7 @@
                 <br>
                      <div class="">
                         <label for="bankRemark"><b>Discrepancy Reason</b></label>
-                        <input type="text" id="disreason" readonly value="${getData.getBankRemarks()}" name="disreason" 
+                        <input type="text" id="disreason" readonly value="${getData.getDiscripancyreason()}" name="disreason" 
                         onDrag="return false" onDrop="return false" autocomplete="off" class="readonly">
                     </div>
                     <br> 

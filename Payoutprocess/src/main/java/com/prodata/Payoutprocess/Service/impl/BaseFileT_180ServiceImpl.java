@@ -165,12 +165,16 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set custname= replace(custname,' ', '') , onersname= replace(onersname,' ', '') where custname is NOT NULL and onersname is NOT NULL");
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(onersname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', ''),' ','') where onersname is NOT NULL");
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,4,LEN(onersname)-1) where (onersname like 'mrs%') and onersname is NOT NULL");
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,3,LEN(onersname)-1) where (onersname like 'mr%' OR onersname like 'ms%') and onersname is NOT NULL");
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set onersname = SUBSTRING(onersname,5,LEN(onersname)-1) where (onersname like 'miss%') and onersname is NOT NULL");
 			// =============================New query added(29.11.2023)===========================================
@@ -223,8 +227,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[payoutfile]\r\n"
 					+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Account Number',flag='D',remark='Discrepancy',finalRemark=null \r\n"
 					+ " where ifsccode like 'ICIC%' and len_AccNo not in ('12','15') and  [accno remark] != 'No Mandate'");
-			
-			
+ 			
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL',discripancyreason='Invalid Ifsc Code',flag='D',remark='Discrepancy',finalRemark=null where ifsccode like 'PMC%' and [accno remark] != 'No Mandate'");
 //			jdbctemplate.update(
@@ -243,24 +246,32 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	 				" update a set a.current_Status = 'DATA ENTRY POOL',a.discripancyreason= null ,a.flag='Y',remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.ifscCode is null and LEN(a.bankaccno) > 5 and [accno remark] != 'No Mandate'");
 	 		
 			jdbctemplate.update(
-	 				"update a set a.current_Status = 'DISCREPANCY POOL',a.finalRemark= null, a.discripancyreason='ACCOUNT NUMBER LESS THAN 5 DIGIT EFT CASE', a.flag='D', remark='DataEntryPool' from [payout].[dbo].[payoutfile] a, [payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('A') and LEN(a.bankaccno) <= 5 and   [accno remark] != 'No Mandate'");
+	 				"update a set a.current_Status = 'DISCREPANCY POOL',a.finalRemark= null, a.discripancyreason='ACCOUNT NUMBER LESS THAN 5 DIGIT EFT CASE', a.flag='D', remark='Discrepancy' from [payout].[dbo].[payoutfile] a, [payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('A') and LEN(a.bankaccno) <= 5 and   [accno remark] != 'No Mandate'");
 		
-  			jdbctemplate.update(
-	 				"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL', finalRemark= null, discripancyreason='ACCOUNT NUMBER LESS THAN 5 DIGIT', flag='D', remark='DataEntryPool' where LEN(bankaccno) <= 5 and [accno remark] != 'No Mandate'");
+			jdbctemplate.update(
+	 				" update payoutfile set discripancyreason='Wrong Mode' , current_Status = 'DISCREPANCY POOL', finalRemark= null,  flag='D', remark='Discrepancy' where reqntype in ('A')  and remark != 'Discrepancy' ");
+		 
+			
+			jdbctemplate.update(
+	 				"update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL', finalRemark= null, discripancyreason='ACCOUNT NUMBER LESS THAN 5 DIGIT', flag='D', remark='Discrepancy' where LEN(bankaccno) <= 5 and [accno remark] != 'No Mandate'");
 
   			jdbctemplate.update(
 	 				" update [payout].[dbo].[payoutfile] set current_Status = 'DISCREPANCY POOL', \r\n"
 	 				+ " finalRemark= null, discripancyreason='ACCOUNT NUMBER MISMATCH.', \r\n"
 	 				+ " flag='D', remark='Discrepancy'\r\n"
-	 				+ " where  bankAccNo LIKE '%[a-zA-Z]%'");
+	 				+ " where  bankAccNo LIKE '[a-zA-Z]%'");
 
+  			
   			
   			jdbctemplate.update(
 	 				"update [payout].[dbo].[payoutfile] set reqntype = '5' , nrenro ='NRO'\r\n"
 	 				+ "WHERE LEFT(ifsccode, 4) = 'ICIC' \r\n"
 	 				+ "AND bankacc = '000229000' and LEN(bankaccno) = 12");
   			
-
+  			jdbctemplate.update(
+	 				"update [payout].[dbo].[payoutfile] set reqntype = '5' , nrenro ='NRO'\r\n"
+	 				+ "WHERE LEFT(ifsccode, 4) = 'ICIC' \r\n"
+	 				+ "AND bankacc = '000229000' and LEN(bankaccno) = 12");
   			
  			jdbctemplate.update(
 	 				"update  [payout].[dbo].[payoutfile]  set current_Status = 'DATA ENTRY POOL', discripancyreason= null , flag='Y', remark='DataEntryPool',finalRemark=null from [payout].[dbo].[payoutfile] where   ifscCode is null and LEN(bankaccno) > 5 and [accno remark] != 'No Mandate'");
@@ -284,6 +295,41 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO',reqntype='5' where ifsccode like '%ICIC%' and reqntype is null");
 			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRE',reqntype='G' where ifsccode not like '%ICIC%' and reqntype is null");
 			jdbctemplate.update("update [payout].[dbo].[payoutfile] set nrenro='NRO',reqntype='B' where ifsccode not like '%ICIC%' and reqntype is null");
+			
+  			jdbctemplate.update(
+	 				"update payoutfile set current_Status = 'DATA ENTRY POOL',  flag='Y',discripancyreason='IFSC Code Mismatched',\r\n"
+	 				+ "	remark='DataEntryPool',finalRemark=null WHERE reqntype = 'B' \r\n"
+	 				+ "    AND LEFT(ifsccode, 4) not LIKE '[A-Za-z]%'");
+  			
+			jdbctemplate.update("UPDATE [payout].[dbo].[payoutfile]\r\n"
+  					+ "SET \r\n"
+  					+ "    mandate_flag = \r\n"
+  					+ "        CASE \r\n"
+  					+ "            WHEN reqntype <> '5' OR nrenro <> 'NRO' THEN \r\n"
+  					+ "                CONCAT('reqntype was = ', reqntype, ' and nrenro = ', nrenro)\r\n"
+  					+ "            ELSE mandate_flag\r\n"
+  					+ "        END,\r\n"
+  					+ "    reqntype = '5',\r\n"
+  					+ "    nrenro = 'NRO'\r\n"
+  					+ "WHERE \r\n"
+  					+ "	LEFT(ifsccode, 4) = 'ICIC' \r\n"
+  					+ "    AND bankacc = '000229000' \r\n"
+  					+ "    AND LEN(bankaccno) = 12;");
+  			
+  			jdbctemplate.update("UPDATE [payout].[dbo].[payoutfile]\r\n"
+  					+ "     SET  \r\n"
+  					+ "	 mandate_flag = \r\n"
+  					+ "     CASE \r\n"
+  					+ "     WHEN reqntype <> 'B' OR nrenro <> 'NRO' THEN \r\n"
+  					+ "     CONCAT('reqntype was = ', reqntype, ' and nrenro = ', nrenro)\r\n"
+  					+ "     ELSE mandate_flag\r\n"
+  					+ "	 END,\r\n"
+  					+ "	 reqntype = 'B',\r\n"
+  					+ "     nrenro = 'NRO'\r\n"
+  					+ "WHERE\r\n"
+  					+ "	 LEFT(ifsccode, 4) != 'ICIC' \r\n"
+  					+ "	 AND bankacc != '000229000'");
+  			
 
 		} 
 		
@@ -554,8 +600,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set deathdate='-' where deathdate='99999999' and convert(date,maturitydate,105) = '" + DateT01 +"'");
 
 
-		jdbctemplate
-				.update("UPDATE [payout].[dbo].[tbl_payoutfileT04] SET reqntype='5'  where ifsccode like '%ICIC%' and LEN(T04_AccNo)='12' and convert(date,maturitydate,105) = '"+ DateT01 +"'");
+		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT04] SET reqntype='5'  where ifsccode like '%ICIC%' and LEN(T04_AccNo)='12' and convert(date,maturitydate,105) = '"+ DateT01 +"'");
 
 	  	
 		

@@ -201,7 +201,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='DataEntryPool' and current_Status = 'DATA ENTRY POOL' and [accno remark] != 'No Mandate'",
+				"select nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='DataEntryPool' and current_Status = 'DATA ENTRY POOL' and [accno remark] != 'No Mandate'",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
@@ -318,6 +318,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			baseFileModel.setEpmRecevDate(rs.getString("recvd"));
 			baseFileModel.setEpmAccNumber(rs.getString("epmac"));
 			baseFileModel.setEpmCallDesc(rs.getString("calldesc"));
+			baseFileModel.setDiscripancyreason(rs.getString("discripancyreason"));
 			return baseFileModel;
 		}
 	}
@@ -366,7 +367,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL' order by maturitydate Asc",
+						" select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL' order by maturitydate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(select top(1) contractno from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL' order by maturitydate Asc)",
