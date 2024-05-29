@@ -38,11 +38,18 @@ public class Export_SamplingFile {
 		this.processByDate = processByDate;
 
 	}
+	
+	
+	/**
+	 * @param maturitydate
+	 */
+ 
+
 	// ---------------Sampling Conso report without Date--------------------------
 		public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 				String ifscCode, String nmCode, String bankName, String branchName, String custFullName, String bankStatus,
 				String bankremark, String re1custName, String clientNumber, String remarks, String finalRemarks,
-				String processByName, String processByDate, String discrepancyReason) {
+				String processByName, String processByDate,String maturitydate) {
 			super();
 			this.contractNo = contractNo;
  			this.applicationNo = applicationNo;
@@ -61,6 +68,7 @@ public class Export_SamplingFile {
 			this.finalRemarks = finalRemarks;
 			this.processByName = processByName;
 			this.processByDate = processByDate;
+			this.maturitydate = maturitydate;
 
 		}
 	// -------------------------------End------------------------------------------

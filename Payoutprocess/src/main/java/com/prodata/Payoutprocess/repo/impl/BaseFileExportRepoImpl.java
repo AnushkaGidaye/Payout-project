@@ -296,7 +296,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> okToProcessStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS ONE RS' and [accno remark] != 'No Mandate'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where finalRemark like'OK%' and [accno remark] != 'No Mandate'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -508,9 +508,15 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate) {
 		jdbcTemplate.update("update [payoutfile] set setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
-
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'Discrepancy' ,finalRemark = 'Discrepancy' where remark = 'Discrepancy'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'Discrepancy' ,finalRemark = 'Discrepancy' where discripancyreason is not null");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'No Mandate' ,finalRemark = 'No Mandate'  where remark = 'No Mandate'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
+		
 //		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,discripancyreason,assignto,processdate,maturitydate from [payout].[dbo].[payoutfile] where   convert(date,maturitydate,105) between '"+ startdate +"' and '" + enddate + "'";
-		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,discripancyreason,assignto,processdate,maturitydate FROM [payout].[dbo].[payoutfile] WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
+		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,setdiscrepancy,finalRemark,discripancyreason,assignto,processdate,maturitydate FROM [payout].[dbo].[payoutfile] WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
 
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
@@ -599,7 +605,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update payoutfile set finaldisreason=finalRemark where finalRemark is not null");
 		jdbcTemplate.update("update payoutfile set finaldisreason=discripancyreason where discripancyreason is not null");
 		jdbcTemplate.update("update payoutfile set finaldisreason='No Mandate' where remark='No Mandate'");
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finaldisreason,assignto,processdate from [payout].[dbo].[payoutfile]";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finaldisreason,assignto,processdate,maturitydate from [payout].[dbo].[payoutfile]";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -609,7 +615,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),rs.getString(17),null);
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),rs.getString(17),rs.getString(18));
 					studentList.add(student);
 				}
 				return studentList;

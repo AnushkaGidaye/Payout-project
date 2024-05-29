@@ -469,8 +469,8 @@ items.forEach(function(item) {
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
 								$("#customername").val(data.customername);
-
-							
+								$("#disreason").val(data.discripancyreason);
+ 
 								
 								var mainpaymentmode = $("#mainpaymentmode").val();
 
