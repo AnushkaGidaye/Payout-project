@@ -93,8 +93,8 @@
 
 											<td id="subtype"
 												style="text-align: left; padding-left: 13px; width: 300px;">${list.getSubtype()}</td>
-											<%-- 											<td>${list.getSubtype()}</td> --%>
-											<td>${list.getAgeing()}</td>
+											<td id="ageingValue" data-ageing="${list.getAgeing()}">${list.getAgeing()}</td>
+<%-- 											<td>${list.getAgeing()}</td> --%>
 
 										</tr>
 									</c:forEach>

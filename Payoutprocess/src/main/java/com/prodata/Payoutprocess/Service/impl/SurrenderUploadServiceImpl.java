@@ -541,8 +541,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update(
-				"update a set a.OneRsRemarkFinal=b.Remark2, a.oneRs_flag='Y' from tbl_surrender a, tbl_SurrenderOneRsInput b \r\n"
-						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS')");
+				"update a set a.OneRsRemarkFinal=b.Remark2, a.oneRs_flag='Y', a.One_Remark=b.RemarkOners, a.one_rsName=b.RS1_Name from tbl_surrender a, tbl_SurrenderOneRsInput b \r\n"
+						+ "		where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS')");
 
 		jdbctemplate.update(
 				"update a set  a.Mapp_Flag='DiscrepancyY' , a.Current_Status='OneRs Dicrepancy', a.Remark='OneRs Dicrepancy' \r\n"
@@ -1425,7 +1425,6 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		return rowAff.toString();
 	}
 
-	
 	@Override
 	public void insertFollowup(String policyno, String callid, String remark, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -1458,7 +1457,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		return rowAff.toString();
 	}
-	
+
 	@Override
 	public void insertApprovalName(String policyno, String callid, String remark,
 			List<MapSqlParameterSource> paramList) {
@@ -1613,7 +1612,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				paramList2.toArray(new SqlParameterSource[paramList2.size()]));
 
 		jdbctemplate.update(
-				"update a set a.mwpa='MWPA', a.mwpA_flag='Y' from tbl_surrender a,  [dbo].[tbl_MwpaQuery2_Surrender] b where a.policyno=b.[Contract] and b.[Srcebus]='MW'");
+				"update a set a.mwpa='MWPA', a.mwpA_flag='Y' from tbl_surrender a,  [dbo].[tbl_MwpaQuery2_Surrender] b where a.policyno=b.[Contract] and b.[Srcebus]='MW' 	and a.Current_Status not in ('Payment Process done-Disbursal Pending','100% TOF Done','Payment Disbursed','Payment Process Done - Policy on Hold','Belong to CAMS')");
 
 		return rowAff.toString();
 	}
@@ -1742,7 +1741,5 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		return rowAff.toString();
 	}
-
-	
 
 }

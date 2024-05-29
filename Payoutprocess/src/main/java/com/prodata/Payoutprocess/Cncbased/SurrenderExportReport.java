@@ -186,6 +186,16 @@ public class SurrenderExportReport implements ExportProcessor {
 		jdbcTemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
+		jdbcTemplate.update("	update tbl_surrender set Remark=Current_Status");
+
+		jdbcTemplate.update("UPDATE \r\n" + "    tbl_surrender\r\n" + "SET \r\n" + "    Final_remark = CASE \r\n"
+				+ "        WHEN Current_Status = 'Payment Process Done - Policy on Hold' THEN 'Policy on Hold'\r\n"
+				+ "        WHEN Current_Status = 'Allocation Done - Transaction Not Triggered' THEN 'Transaction Not Triggered'\r\n"
+				+ "        WHEN Current_Status IN ('Payment Disbursed', '100% TOF Done') THEN 'Need To Call close'\r\n"
+				+ "        WHEN Current_Status = 'Reversed - Policy on hold' THEN 'Policy on hold' "
+				+ "        WHEN Current_Status = 'Reassigned by CSU without resolution' THEN 'Assignment closed by CSU without resolution'\r\n"
+				+ "        ELSE Current_Status\r\n" + "    END ;");
+
 		List<SurrenderModel> camslist = surrenderRepoImpl.MisPivot("CAMS");
 
 		List<SurrenderModel> iprulist = surrenderRepoImpl.MisPivotIp("IPRU");
@@ -1205,7 +1215,7 @@ public class SurrenderExportReport implements ExportProcessor {
 			ownership.setCellValue(transactionList.get(row - 1).getOwner());
 			remark.setCellValue(transactionList.get(row - 1).getRemark());
 
-			remarkFinal.setCellValue(transactionList.get(row - 1).getRemark());
+			remarkFinal.setCellValue(transactionList.get(row - 1).getFinalRemark());
 			reason.setCellValue(transactionList.get(row - 1).getReason());
 			prn.setCellValue(transactionList.get(row - 1).getPrn());
 			paymentdate.setCellValue(transactionList.get(row - 1).getPatmentDate());

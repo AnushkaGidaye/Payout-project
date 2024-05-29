@@ -214,5 +214,10 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> SurrenderReverseExport();
 
+	String updatemwpaRe1Pending(SurrenderModel surrender, HttpSession s);
+
+	List<SurrenderModel> SurrenderOneRsDiscExport();
+
+
 
 }

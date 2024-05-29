@@ -29,6 +29,10 @@
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
+<spring:url value="../js/surrender.js" var="dejs" />
+<script src="${ dejs }"></script>
+
+
 <link rel="stylesheet" href="../css/Todolist.css">
 </head>
 <jsp:include page="onlyheader.jsp"></jsp:include>
@@ -70,7 +74,7 @@
 							<div align="center">
 								<button type="submit"
 									formaction="../surrender/surrenderhomepage" name="back"
-									style="margin-right: 45px;" formmethod="get">Back</button>
+									style="margin-right: 45px;" formmethod="get">Surrender Home</button>
 
 							</div>
 						</div>
@@ -139,8 +143,8 @@
 
 												<td id="subtype"
 													style="text-align: left; padding-left: 13px; width: 300px;">${list.getSubtype()}</td>
-												<%-- 											<td>${list.getSubtype()}</td> --%>
-												<td>${list.getAgeing()}</td>
+											<td class="ageingValue" data-ageing="${list.getAgeing()}">${list.getAgeing()}</td>
+<%-- 												<td>${list.getAgeing()}</td> --%>
 
 											</tr>
 										</c:forEach>

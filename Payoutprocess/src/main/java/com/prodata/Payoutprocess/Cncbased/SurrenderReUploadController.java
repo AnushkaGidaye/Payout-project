@@ -398,7 +398,7 @@ public class SurrenderReUploadController {
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
 			jdbctemplate.update(
-					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Policy on Hold' \r\n"
+					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and \r\n"
 							+ "a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
 							+ "and a.holdflag='Y' and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')\r\n"
@@ -406,7 +406,7 @@ public class SurrenderReUploadController {
 							+ "");
 
 			jdbctemplate.update(
-					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Policy on Hold' \r\n"
+					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold' \r\n"
 							+ "							from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and\r\n"
 							+ "							a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
 							+ "							and a.holdflag='Y' \r\n"
@@ -421,13 +421,13 @@ public class SurrenderReUploadController {
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
 			jdbctemplate.update(
-					"update a set a.Current_Status='Reversed - Policy on hold' , a.Mapp_Flag='Reverse_Y', a.Remark='Reversed'\r\n"
+					"update a set a.Current_Status='Reversed - Policy on hold' , a.Mapp_Flag='Reverse_Y', a.Remark='Reversed', a.reversal_flag='Y'\r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b  where a.Final_decision in ('REVERSED','REVERSAL_FAILED','REVERSAL', 'Cordys Reversed') \r\n"
 							+ "and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending','Payment Process Done - Policy on Hold') and a.holdflag='Y'\r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
 			jdbctemplate.update(
-					"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y'  , a.Remark='Reversed' \r\n"
+					"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y'  , a.Remark='Reversed', a.reversal_flag='Y' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b  where a.Final_decision in ('REVERSED','REVERSAL_FAILED','REVERSAL', 'Cordys Reversed') \r\n"
 							+ "and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending','Payment Process Done - Policy on Hold') and holdflag is null\r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
