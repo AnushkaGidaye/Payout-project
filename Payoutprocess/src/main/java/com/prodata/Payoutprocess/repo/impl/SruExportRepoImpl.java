@@ -100,7 +100,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 //		jdbcTemplate.update(
 //				"update [payout].[dbo].[sru_masterfile] set reason = CONCAT('Payment Process Done ' , prn) where reason is NULL");
 
-		final String query = "select callid,callsource from [payout].[dbo].tbl_freelook where Mapp_Flag='DiscrepancyY' and Remark='Payment Process Done'";
+		final String query = "select callid,'CustomerService', 'SRU', 'SRU', 'Payment processed done via PRN - ' + prn, 'J2' from [payout].[dbo].sru_masterfile where Payment_flag='Done' and CurrentStatus='Payment Process Done' and utrn is not null";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkAssignCreation>>() {
 			@Override
@@ -119,8 +119,13 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<Export_BulkAssignClosure> blukassignmentclosure(String startdate, String enddate) {
 
-		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts','',reason from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
-				+ startdate + "' and '" + enddate + "'";
+//		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts','',reason from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
+//				+ startdate + "' and '" + enddate + "'";
+
+//		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',reason,'PDR' from [payout].[dbo].sru_masterfile where CurrentStatus='DISCREPANCY POOL' and convert(date,[processdate],105) between '"
+//				+ startdate + "' and '" + enddate + "'";
+
+		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',reason,'PDR' from [payout].[dbo].sru_masterfile where Payment_flag='Done' and CurrentStatus='Payment Process Done' and utrn is not null";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_BulkAssignClosure>>() {
 			@Override

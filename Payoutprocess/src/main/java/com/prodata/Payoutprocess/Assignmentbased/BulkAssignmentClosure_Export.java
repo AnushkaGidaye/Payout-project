@@ -84,7 +84,7 @@ public class BulkAssignmentClosure_Export implements ExportProcessor {
 		headerCell4.setCellValue("Assignee");
 		headerCell4.setCellStyle(style);
 
-		headerCell5.setCellValue("NotesByAssignor");
+		headerCell5.setCellValue("NotesByAssignee");
 		headerCell5.setCellStyle(style);
 
 		headerCell6.setCellValue("Document Received");

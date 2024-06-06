@@ -15,7 +15,7 @@ public class SruModel {
 			needToBeCheck, stopPayment, unclaim, paymentCreationPool, splitProductCode, splitPaymentReason,
 			splitPaymentType, splitRemarks, splitBankProof, Splitdiscripancytag, Splitadddiscr, Splitlocation,
 			Splitgroupname, Splitassignee, Splitsubgroup, otherRemarks, SplitTransactionNo, splitPrnNO,
-			SplitotherRemarks,chqueType;
+			SplitotherRemarks,chqueType, notesbyAssignee ;
 
 	public SruModel() {
 
@@ -139,6 +139,16 @@ public class SruModel {
 		this.splitRemarks = splitRemarks;
 		this.splitBankProof = splitBankProof;
 		this.chqueType = chqueType;
+	}
+
+	
+	
+	public String getNotesbyAssignee() {
+		return notesbyAssignee;
+	}
+
+	public void setNotesbyAssignee(String notesbyAssignee) {
+		this.notesbyAssignee = notesbyAssignee;
 	}
 
 	public String getSplitTransactionNo() {
@@ -1043,8 +1053,11 @@ public class SruModel {
 				+ ", Splitadddiscr=" + Splitadddiscr + ", Splitlocation=" + Splitlocation + ", Splitgroupname="
 				+ Splitgroupname + ", Splitassignee=" + Splitassignee + ", Splitsubgroup=" + Splitsubgroup
 				+ ", otherRemarks=" + otherRemarks + ", SplitTransactionNo=" + SplitTransactionNo + ", splitPrnNO="
-				+ splitPrnNO + ", SplitotherRemarks=" + SplitotherRemarks + ", chqueType=" + chqueType + "]";
+				+ splitPrnNO + ", SplitotherRemarks=" + SplitotherRemarks + ", chqueType=" + chqueType
+				+ ", notesbyAssignee=" + notesbyAssignee + "]";
 	}
+
+	
 
 
 

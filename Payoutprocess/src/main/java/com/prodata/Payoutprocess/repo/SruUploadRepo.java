@@ -45,4 +45,6 @@ public interface SruUploadRepo {
 
 	public int countOfPaymentCreation();
 
+	public String insertpaymentData(String sql, List<MapSqlParameterSource> paramList);
+
 }
