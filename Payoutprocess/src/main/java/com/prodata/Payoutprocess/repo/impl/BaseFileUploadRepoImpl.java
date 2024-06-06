@@ -349,6 +349,37 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 				+ "",	new MarqueRowMapperT01());
 		return li;
 	}
+	
+	@Override
+	public List<BaseFileStatus> marqueCountT30() {
+
+		List<BaseFileStatus> li = jdbctemplate.query("select \r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ "  where T01_Remarks='Ok To Process'and T01_Flag = 'Y') as okToProcessOneRs,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] \r\n"
+				+ " where T01_Flag='Y' and T01_Remarks in ('Need To Be Check','Partial OK') and T01_Remarks != 'No Mandate Found') as checkingDone,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks='Partial OK'  and T01_Flag='N') as partialOkPending,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks='Partial OK' and status != 'Discrepancy' and T01_Flag = 'Y') as partialOkDone,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks='Need To Be Check' and T01_Flag='Y') as needToBeCheckPending,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks='Need To Be Check'\r\n"
+				+ " and T01_Remarks='Need To Be Check' and T01_Flag = 'Y`') as needToBeCheckDone,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] \r\n"
+				+ " where T01_Remarks='One Rs Not Found' and T01_Flag != 'Y') as oneRsNotFound,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks like '%Dis%' and T01_Flag = 'Y' ) as discrepancy,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks = 'No Mandate Found' and  T01_Flag = 'Y') as noMandate,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01]\r\n"
+				+ " where T01_Remarks = 'DataEntryPool' and  T01_Flag = 'Y') as dataEntry,\r\n"
+				+ " (select count(*) as count from [payout].[dbo].[tbl_payoutfileT01] where T01_Flag = 'Y' ) as consoCount\r\n"
+				+ "",	new MarqueRowMapperT01());
+		return li;
+	}
+
+	
 	private static class MarqueRowMapperT01 implements RowMapper<BaseFileStatus> {
 		@Override
 		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -367,6 +398,95 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 			return marque;
 		}
 	}
+
+	@Override
+	public String insertbasicd_fileT30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR1T30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR2T30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR3T30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR4T30(String query, List<MapSqlParameterSource>params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR5T30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayinpayout_fileR1T30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayinpayout_fileR2T30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertemp_fileT30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+
+ 
+	@Override
+	public List<String> fetchFileNameT180() {
+
+		return jdbctemplate.queryForList(" select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File') and flag = 'Y'",
+				String.class);
+
+	}
+
+	@Override
+	public List<String> fetchFileNameT30() {
+
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30') and flag = 'Y'",
+				String.class);
+
+	}
+
+	@Override
+	public List<String> fetchFileNameT04() {
+
+		return jdbctemplate.queryForList(" select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-04') and flag = 'Y'",
+				String.class);
+
+	}
+
+	@Override
+	public List<String> fetchFileNameT01() {
+
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-01') and flag = 'Y'",
+				String.class);
+
+	}
+
 
 	
 	
