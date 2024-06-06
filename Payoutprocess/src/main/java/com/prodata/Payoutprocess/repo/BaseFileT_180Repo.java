@@ -74,4 +74,6 @@ public interface BaseFileT_180Repo {
 
 	public BaseFile insertoneRsNotDoneT180(BaseFile coinitiated, String policyno);
 
+	public boolean exeQueryEmpT_30();
+
 }
