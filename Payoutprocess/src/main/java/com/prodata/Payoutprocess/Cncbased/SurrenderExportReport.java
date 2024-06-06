@@ -184,7 +184,13 @@ public class SurrenderExportReport implements ExportProcessor {
 		jdbcTemplate.update("UPDATE tbl_surrender SET owner = 'CAMS' WHERE Current_Status in ('Belong to CAMS')");
 
 		jdbcTemplate.update(
+				"UPDATE tbl_surrender SET owner = 'DATAMATICS' WHERE Current_Status in ('Belong to DATAMATICS')");
+
+		jdbcTemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbcTemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 		jdbcTemplate.update("	update tbl_surrender set Remark=Current_Status");
 
@@ -197,6 +203,8 @@ public class SurrenderExportReport implements ExportProcessor {
 				+ "        ELSE Current_Status\r\n" + "    END ;");
 
 		List<SurrenderModel> camslist = surrenderRepoImpl.MisPivot("CAMS");
+
+		List<SurrenderModel> camslistDM = surrenderRepoImpl.MisPivotDM("DATAMATICS");
 
 		List<SurrenderModel> iprulist = surrenderRepoImpl.MisPivotIp("IPRU");
 
