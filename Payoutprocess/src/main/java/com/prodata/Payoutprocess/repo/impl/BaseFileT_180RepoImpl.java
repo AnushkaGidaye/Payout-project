@@ -267,7 +267,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc",
+						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(select top(1) contractno from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Partial OK' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc)",
@@ -408,7 +408,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc",
+						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(select top(1) contractno from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'Need To Be Check' and [accno remark] != 'No Mandate' and current_Status = 'REONE PENDING' order by maturitydate Asc)",
@@ -913,6 +913,19 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 			mainCount.setTotalNeedToBeCheck_T180(rs.getString("needToBeCheck"));
 			return mainCount;
 		}
+	}
+
+	@Override
+	public boolean exeQueryEmpT_30() {
+
+		jdbctemplate
+				.update("update [payout].[dbo].[emp] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
+		jdbctemplate.update("delete from [payout].[dbo].[emp] where recvdate is NULL");
+		jdbctemplate.update(
+				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+
+		return false;
+	
 	}
 
 

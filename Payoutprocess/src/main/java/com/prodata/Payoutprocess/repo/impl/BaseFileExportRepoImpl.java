@@ -514,9 +514,17 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'No Mandate' ,finalRemark = 'No Mandate'  where remark = 'No Mandate'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
+		jdbcTemplate.update("update payoutfile set finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where remark = 'Need To Be Check' and assignto is null ");
+		jdbcTemplate.update("update payoutfile set finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where remark = 'Partial OK' and assignto is null ");
+		jdbcTemplate.update("update payoutfile set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
+		jdbcTemplate.update("update payoutfile set setdiscrepancy = 'Discrepancy' where discripancyreason is not null");
+	 	
+		
 		
 //		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,remark,finalRemark,discripancyreason,assignto,processdate,maturitydate from [payout].[dbo].[payoutfile] where   convert(date,maturitydate,105) between '"+ startdate +"' and '" + enddate + "'";
-		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,setdiscrepancy,finalRemark,discripancyreason,assignto,processdate,maturitydate FROM [payout].[dbo].[payoutfile] WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
+		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,setdiscrepancy,CASE\r\n"
+				+ "    WHEN discripancyreason IS not NULL AND assignto IS not NULL THEN 'Discrepancy'  ELSE finalremark\r\n"
+				+ "  END AS finalremark,discripancyreason,assignto,processdate,maturitydate FROM payoutfile WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
 
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
