@@ -15,7 +15,7 @@ $(document)
 								var ageingText = $(this).text().trim();
 								var ageing = parseInt(ageingText);
 
-								if ((ageing >= 8 && ageing <= 15)
+								if ((ageing >= 10 && ageing <= 15)
 										|| (ageing >= 11 && ageing <= 13)
 										|| ageingText === '>15 Days'
 										|| ageingText === '15 Days') {

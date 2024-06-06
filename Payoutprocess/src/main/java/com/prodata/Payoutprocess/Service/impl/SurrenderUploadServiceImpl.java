@@ -193,6 +193,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
 		return rowAff.toString();
 	}
 
@@ -431,6 +434,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
 		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
+		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Fresh Allocate', Mapp_Flag='de_flag_Y' , Remark='Fresh Allocate', de_flag='Y' \r\n"
 						+ "where Mapp_Flag='Cordys_PRN_Y' and InwardDate is null and (SPAARCREMARKS is null  or SPAARCREMARKS ='') and Vendor in ('PRO DATA','OCR') and lpps_amount is not null");
 
@@ -440,11 +446,13 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool', Remark='Discrepancy Pool', Disc_flag='Y'\r\n"
 						+ "where  Mapp_Flag='Cordys_PRN_Y' \r\n"
-						+ "and Current_Status not in ('Belong to CAMS') and (SPAARCREMARKS is not null and  SPAARCREMARKS !='') \r\n"
+						+ "and Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS') and (SPAARCREMARKS is not null and  SPAARCREMARKS !='') \r\n"
 						+ "and Mapp_Flag='Cordys_PRN_Y'  and InwardDate is null and Vendor !='CAMS'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set InwardDate =FORMAT(GETDATE(), 'yyyy-MM-dd') where InwardDate  is null and Current_Status !='Allocation Pending' ");
@@ -542,31 +550,34 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.OneRsRemarkFinal=b.Remark2, a.oneRs_flag='Y', a.One_Remark=b.RemarkOners, a.one_rsName=b.RS1_Name from tbl_surrender a, tbl_SurrenderOneRsInput b \r\n"
-						+ "		where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS')");
+						+ "		where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
 
 		jdbctemplate.update(
 				"update a set  a.Mapp_Flag='DiscrepancyY' , a.Current_Status='OneRs Dicrepancy', a.Remark='OneRs Dicrepancy' \r\n"
 						+ "from tbl_surrender a, tbl_SurrenderOneRsInput b\r\n"
-						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS')\r\n"
+						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')\r\n"
 						+ "and a.OneRsRemarkFinal not in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU') and  \r\n"
 						+ "a.OneRsRemarkFinal is not null and a.Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication', 'Fresh Allocate')");
 
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='Payment_Y' , a.Current_Status='Payment Creation pending', a.Remark='Payment Creation pending'  \r\n"
 						+ "from tbl_surrender a, tbl_SurrenderOneRsInput b\r\n"
-						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS') and \r\n"
+						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and \r\n"
 						+ "OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU') \r\n"
 						+ "and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication', 'Fresh Allocate')");
 
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='Hold_Y' , a.Current_Status='Policy on Hold', a.Remark='Policy on Hold'  \r\n"
 						+ "from tbl_surrender a, tbl_SurrenderOneRsInput b\r\n"
-						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS') and \r\n"
+						+ "where a.policyno=b.CHDRNUM and a.BANK_ACCOUNT_NO=b.BANKACCKEY and a.Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and \r\n"
 						+ "OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU') \r\n"
 						+ "and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication', 'Fresh Allocate') and a.holdflag='Y'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 		return rowAff.toString();
 
@@ -755,13 +766,16 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update assignment_CallClosed_Surrender  set UpldDate = CONVERT(nvarchar(10),GETDATE(),120) where [UpldDate] is null");
 
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='Call Closed', a.Current_Status='Call Closed', a.owner='Closed', a.Remark='Call Closed', callclosed_flag='Y' from tbl_surrender a, [assignment_CallClosed_Surrender] b where a.callid=b.callid and a.Current_Status not in ('Belong to CAMS')");
+				"update a set a.Mapp_Flag='Call Closed', a.Current_Status='Call Closed', a.owner='Closed', a.Remark='Call Closed', callclosed_flag='Y' from tbl_surrender a, [assignment_CallClosed_Surrender] b where a.callid=b.callid and a.Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
 
 		jdbctemplate.update(
-				"update a set a.call_CloseDate=CONVERT(nvarchar(10),GETDATE(),120) from tbl_surrender a, [assignment_CallClosed_Surrender] b where a.callid=b.callid and a.Current_Status not in ('Belong to CAMS') and call_CloseDate is null");
+				"update a set a.call_CloseDate=CONVERT(nvarchar(10),GETDATE(),120) from tbl_surrender a, [assignment_CallClosed_Surrender] b where a.callid=b.callid and a.Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and call_CloseDate is null");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 //		String sql = "INSERT INTO assignment_CallClosed (callid, calltype, tracker, callstatus, closedby, closeddate, recvdby, subtype, "
 //				+ "committat, originaltat, closereason, location1, owner, defectreason, callcategory, custid, custtype, applicationno, "
@@ -929,6 +943,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
 //		String sql = "insert into [payout].[dbo].[payout contract level BO](contractno,assigneeid,assigneename,clientnumber,policystatus,suspenseamount,custfullname,custindicator,dateofdeath,upl_date,upl_name) values "
 //				+ "(:contractno,:assigneId,:assigneName,:clientNumber,:policyStatus,:suspensAmt,:custFullName,:custIndicator,:dateOfDeath,'"
 //				+ today + "',('" + username + "'))";
@@ -1046,6 +1063,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 		return rowAff.toString();
 	}
@@ -1187,13 +1206,13 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update a set a.AssignToFinopsUpload = b.subtype, a.Mapp_Flag='DiscrepancyY', a.Current_Status='Discrepancy Pool',  \r\n"
 						+ "a.assignmetRemark=b.[notes by assignor] from  tbl_surrender a, [assignebyfinops_surrender] b\r\n"
 						+ "where  a.callid=b.callid and Mapp_Flag is not null and \r\n"
-						+ "Current_Status not in ('Payment Disbursed','Payment Process done-Disbursal Pending', 'Belong to CAMS', '100% Tof Done', 'Transaction not triggered', 'Allocation pending', 'Call Closed')\r\n"
+						+ "Current_Status not in ('Payment Disbursed','Payment Process done-Disbursal Pending', 'Belong to CAMS','Belong to DATAMATICS', '100% Tof Done', 'Transaction not triggered', 'Allocation pending', 'Call Closed')\r\n"
 						+ "");
 
 		jdbctemplate.update(
 				"update a set a.assignMentDate =b.dateassign from  tbl_surrender a, [assignebyfinops_surrender] b \r\n"
 						+ "where  a.callid=b.callid and Mapp_Flag is not null and a.assignMentDate is null and \r\n"
-						+ "Current_Status not in ('Payment Disbursed','Payment Process done-Disbursal Pending', 'Belong to CAMS', '100% Tof Done', \r\n"
+						+ "Current_Status not in ('Payment Disbursed','Payment Process done-Disbursal Pending', 'Belong to CAMS', 'Belong to DATAMATICS', '100% Tof Done', \r\n"
 						+ "'Transaction not triggered', 'Allocation pending', 'Call Closed')");
 
 		jdbctemplate.update(
@@ -1207,6 +1226,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 		return rowAff.toString();
 	}
@@ -1264,6 +1285,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 		return rowAff.toString();
 	}
@@ -1323,6 +1347,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Fresh Allocate' , Mapp_Flag='de_flag_Y', Remark='Fresh Allocate', de_flag='Y' where Current_Status='100% TOF Done' and lpps_amount is not null and Vendor is not null");
@@ -1453,6 +1480,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
 //		jdbctemplate.update("");
 
 		return rowAff.toString();
@@ -1508,7 +1538,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
-//		jdbctemplate.update("");
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
 
 		return rowAff.toString();
 	}
@@ -1692,9 +1724,6 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.Current_Status='Surrender Reinstatement Triggered', a.Remark='Surrender Reinstatement Triggered',a.Mapp_Flag='Call Closed',  Call_closed_reason='Surrender Reinstatement Triggered'  from [dbo].[SurrenderReinstatementMIS_SU] b, [dbo].[tbl_surrender] a where a.policyno=b.Policyno and b.Remark='Call Closed' and b.SubRemark='Surrender Reinstatement Triggered'");
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
 
 		return rowAff.toString();
 	}
@@ -1735,9 +1764,6 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.Current_Status='Call Closed', a.Remark='Call Closed', a.Mapp_Flag='Call Closed', Call_closed_reason='Surrender Reinstatement Triggered' from [dbo].[tbl_surrender] a, [dbo].[SurrenderReinstaApproval_SU] b where a.policyno=b.Policyno and b.Remark='Call Closed' and b.SubRemark='Surrender Reinstatement Triggered'");
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
-//		jdbctemplate.update("");
 
 		return rowAff.toString();
 	}

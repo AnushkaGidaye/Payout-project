@@ -204,4 +204,10 @@ public class SruUploadRepoImpl implements SruUploadRepo {
 			return sruModel;
 		}
 	}
+
+	@Override
+	public String insertpaymentData(String sql, List<MapSqlParameterSource> paramList) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

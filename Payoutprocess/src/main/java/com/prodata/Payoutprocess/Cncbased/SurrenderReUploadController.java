@@ -364,43 +364,43 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update("update a set flag='Y' from SurrenderDisbursalSpool a, tbl_surrender b \r\n"
 					+ "	where a.CHDRNUM=b.policyno and  a.PYMTSURC   in ('SU','PW','RP_SU','RP_PW') and a.DISBURSAL_FINAL_STATUS='DISBURSED' and \r\n"
-					+ "	b. Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.flag is null");
+					+ "	b. Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending') and a.flag is null");
 
 			jdbctemplate
 					.update("update a set a.PRN_NUMBER=b.REQNNO from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
-							+ "where a.policyno=b.CHDRNUM and b.flag='Y' and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending')"
+							+ "where a.policyno=b.CHDRNUM and b.flag='Y' and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending')"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106)");
 
 			jdbctemplate.update(
 					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
-							+ "where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending') \r\n"
+							+ "where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending') \r\n"
 							+ "and b.flag='Y'"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106)");
 
 			jdbctemplate.update("\r\n"
 					+ "update a set Mapp_Flag='Processed', a.Current_Status='Payment Disbursed', a.Remark='Payment Disbursed', a.Call_closed_reason='Payment Disbursed'				\r\n"
 					+ "from  tbl_surrender a, SurrenderDisbursalSpool b  where a.Final_decision in ('DISBURSED') and a.PRN_NUMBER=b.REQNNO \r\n"
-					+ "and a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed')\r\n"
+					+ "and a.Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed')\r\n"
 					+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) ");
 
 			jdbctemplate.update(
 					"update a set  Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
 							+ "where a.Final_decision in ('DISBURSAL_ELIGIBLE','CONFIRMATION','AUTO_SAMPLING_FAILED', 'MANUAL_CONFIRMATION') and a.PRN_NUMBER=b.REQNNO\r\n"
-							+ "and a.Current_Status not in ('Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Closed', 'Payment Disbursed')\r\n"
+							+ "and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Closed', 'Payment Disbursed')\r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106)");
 
 			jdbctemplate.update(
 					"update a set  a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone',	a.Remark='Payment Process done-Disbursal Pending'\r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b  where a.Final_decision in ('HOLD') and \r\n"
-							+ "a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null \r\n"
+							+ "a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null \r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
 			jdbctemplate.update(
 					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and \r\n"
-							+ "a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
+							+ "a.Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
 							+ "and a.holdflag='Y' and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')\r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO\r\n"
 							+ "");
@@ -408,7 +408,7 @@ public class SurrenderReUploadController {
 			jdbctemplate.update(
 					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold' \r\n"
 							+ "							from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and\r\n"
-							+ "							a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
+							+ "							a.Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
 							+ "							and a.holdflag='Y' \r\n"
 							+ "							AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106)\r\n"
 							+ "							and a.PRN_NUMBER=b.REQNNO");
@@ -416,7 +416,7 @@ public class SurrenderReUploadController {
 			jdbctemplate.update(
 					"update a set a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending'\r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and \r\n"
-							+ "a.Current_Status not in ('Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed') \r\n"
+							+ "a.Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed') \r\n"
 							+ "and a.holdflag ='Y' and a.holdsubtype='Retention Hold' and days not in ('0','1')\r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
@@ -438,6 +438,9 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update(
 					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+			
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 			jdbctemplate.update(
 					"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y'  , a.Remark='Reversed' \r\n"
@@ -506,7 +509,7 @@ public class SurrenderReUploadController {
 					"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date],\r\n"
 							+ "	a.Hold_till_date=b.[till date], a.holdflag= 'Y', \r\n"
 							+ "	a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender] b where a.policyno = b.[contract no] \r\n"
-							+ "	and Current_Status not in ('Belong to CAMS')");
+							+ "	and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
 
 			/////////////////////////// TOF
 			/////////////////////////// Hold//////////////////////////////////////////
@@ -516,14 +519,14 @@ public class SurrenderReUploadController {
 					+ "a.holdReason=a.subtype + ' / ' + b.subtype , a.holdDate = b.[hold date], \r\n"
 					+ "a.Hold_calltype=a.calltype + ' / ' + b.calltype  , a.holdflag='Y', a.Hold_till_date=b.[till date], \r\n"
 					+ "a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender_TOF] b where a.policyno = b.[contract no] \r\n"
-					+ "and Current_Status not in ('Belong to CAMS') and a.holdsubtype is not null and\r\n"
+					+ "and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and a.holdsubtype is not null and\r\n"
 					+ "b.calltype='Transfer of Funds' and b.department like '%Payout%' and holdsubtype !='TOF Hold'");
 
 			jdbctemplate.update(
 					"update a set a.holdcallid=b.[call id], a.holdsubtype= 'Transfer of Funds', a.holdReason=b.subtype, a.holdDate=b.[hold date], \r\n"
 							+ "a.Hold_calltype=b.calltype , a.holdflag='Y', a.Hold_till_date=b.[till date],\r\n"
 							+ "a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender_TOF] b where a.policyno = b.[contract no] \r\n"
-							+ "and Current_Status not in ('Belong to CAMS') and (a.holdsubtype is null OR holdsubtype='TOF Hold' ) and\r\n"
+							+ "and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and (a.holdsubtype is null OR holdsubtype='TOF Hold' ) and\r\n"
 							+ "b.calltype='Transfer of Funds' and b.department like '%Payout%'");
 
 			jdbctemplate.update(
@@ -598,7 +601,7 @@ public class SurrenderReUploadController {
 					+ "						END;\r\n" + "");
 
 			jdbctemplate.update(
-					"update tbl_surrender set holdsubtype=holdReason where holdflag ='Y' and holdsubtype is null and Current_Status not in ('Belong to CAMS')");
+					"update tbl_surrender set holdsubtype=holdReason where holdflag ='Y' and holdsubtype is null and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
 
 			jdbctemplate.update(
 					"update a set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , [holdfileSurrender] b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
@@ -622,6 +625,9 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update(
 					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
