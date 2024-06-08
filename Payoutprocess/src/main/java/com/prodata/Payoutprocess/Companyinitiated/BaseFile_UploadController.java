@@ -121,6 +121,10 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(GlQuery_UploadT30.class);
 
+ 	}else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
+ 
 		}else if ("Detachment Done".equalsIgnoreCase(dropdownfiles)) {
 			
 			fileProcessor = context.getBean(DetachmentDoneUploadCon.class);
@@ -128,8 +132,7 @@ public class BaseFile_UploadController {
 		} else if ("Repat Confirmation".equalsIgnoreCase(dropdownfiles)) {
 			
 			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
-			
-		}
+		 	}
 		
 		
 		
@@ -161,7 +164,13 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "EMP File Sucessfully Uploaded");
 
-		} else if (response.equals("glquery sucess")) {
+		} 
+		else if (response.equals("NameMissMatch T180 sucess")) {
+
+			model.addAttribute("validationMessageass", "Name Mismatch File Sucessfully Uploaded");
+
+		} 
+		else if (response.equals("glquery sucess")) {
 
 			model.addAttribute("validationMessageass", "Gl Query File Sucessfully Uploaded");
 

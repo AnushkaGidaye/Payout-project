@@ -506,6 +506,12 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 
 	}
 
+	@Override
+	public String insertnameMisMarchIpru(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
 
 
 	

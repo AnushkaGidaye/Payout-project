@@ -203,8 +203,8 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			List<String> uploadList = baseFileUploadRepo.fetchFileName();
-			m.addAttribute("uploadList", uploadList);
+//			List<String> uploadList = baseFileUploadRepo.fetchFileName();
+//			m.addAttribute("uploadList", uploadList);
 
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
