@@ -503,22 +503,21 @@ public class ExceptionServiceImpl {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
-		File directory = new File("//192.168.6.211/Upload/Exception automation file/Discrepancy"); // path thevycha
-
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/Discrepancy"); 
 		String[] n = directory.list();
 		File file = null;
 
 		String str = "";
 		for (String string : n) {
-			if (string.contains("Exception Discrepancy Report PRODATA") && string.contains(today)) { // file name thevycha jo file
-																					// manager
+			if (string.contains("Exception Discrepancy Report PRODATA") && string.contains(today)) { 
+																				
 
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
 
 						exceptionRepo.uploadExceptionDiscrepancyReport(string, username);
-						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
+						int count = jdbcTemplate.queryForObject( 
 								"select count(*) from [payout].[dbo].[Exception_Discrepancy_Report_PRODATA]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
@@ -585,6 +584,9 @@ public class ExceptionServiceImpl {
 		// ha controller la return hoto
 		return str;
 	}
+	
+	
+	
 	public String MailRequestReversalPRN(String username) {
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");

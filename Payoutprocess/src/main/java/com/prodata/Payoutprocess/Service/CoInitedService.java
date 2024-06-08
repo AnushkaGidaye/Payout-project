@@ -48,6 +48,12 @@ public interface CoInitedService {
 				String reason, String approvalbyIPRU, String newACNo, String newIFSCCode,String nMCode, String oneRsName, String remark, String oneRsStatus, String paymentCreatioinDate,
 				String finalRemark, String delayRemark,String reprocessPRN,
 				List<MapSqlParameterSource> list); 
+		
+//================================================================================================================================================
+		 public String insertClientMargerBo(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		  public void insertClientMargerBo(String customerClientNumber, String contractNumber,List<MapSqlParameterSource> list);
+
 }
 
 

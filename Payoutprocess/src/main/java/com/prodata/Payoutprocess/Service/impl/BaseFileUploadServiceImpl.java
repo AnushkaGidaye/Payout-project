@@ -608,6 +608,81 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		paramList.add(param);
 	}
 
+
+	
+//--------------------------------------------------------------------------------------------------------------------------------------------
+
+
+	@Override
+	public void insertDeatchment(String policy, String type, String payoutDate, String callid,
+			List<MapSqlParameterSource> paramList) {
+
+	
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policy", policy);
+		param.addValue("type", type);
+		param.addValue("payoutDate", payoutDate);
+		param.addValue("callid", callid);
+		paramList.add(param);
+		}
+
+
+	@Override
+	public String insertDeatchment(List<MapSqlParameterSource> paramList, HttpSession s) {
+	
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+	
+		
+		
+		
+		
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_DetachmentDone]");
+
+		String sql = "insert into [payout].[dbo].[tbl_DetachmentDone](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"+ today + "',('" + username + "'))";
+		
+		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
+	
+	}
+
+	//--------------------------------------------------------------------------------------------------------------------------------------------
+
+	@Override
+	public void insertRepatConFile(String policy, String type, String payoutDate, String remark, String reason,
+			List<MapSqlParameterSource> paramList) {
+    MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policy", policy);
+		param.addValue("type", type);
+		param.addValue("payoutDate", payoutDate);
+		param.addValue("remark", remark);
+		param.addValue("reason", reason);
+		paramList.add(param);
+		}
+
+
+	@Override
+	public String insertRepatConFile(List<MapSqlParameterSource> paramList, HttpSession s) {
+	
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+	
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_RepatConfirmation]");
+
+		String sql = "insert into [payout].[dbo].[tbl_RepatConfirmation](Policy,TYPE,PAYOUT_DATE,Remark,Reason,Upl_date,upl_name) values(:policy,:type,:payoutDate,:remark,:reason,'"+ today + "',('" + username + "'))";
+		
+		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
+	
+	}
+
+
 	@Override
 	public void insertbasicd_fileT30(String contractno, String customerclientno, String custfullname,
 			String policystatus, String applicationno, List<MapSqlParameterSource> paramList) {
