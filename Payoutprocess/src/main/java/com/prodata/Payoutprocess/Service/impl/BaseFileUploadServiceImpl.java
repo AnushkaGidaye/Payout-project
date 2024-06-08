@@ -11,6 +11,8 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileUploadService;
@@ -26,6 +28,9 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
+	@Autowired
+	NamedParameterJdbcTemplate namedJdbcTemplate;
+	
 	@Override
 	public void insertbasicd_file_Annuity(String contractno, String customerclientno, String custfullname,
 			String policystatus, String applicationno, List<MapSqlParameterSource> paramList) {
@@ -645,6 +650,13 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		String sql = "insert into [payout].[dbo].[tbl_DetachmentDone](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"+ today + "',('" + username + "'))";
 		
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update("update a set a.Final_Remark='Discrepancy-Detachment Done', a.detachementCallId = b.CALLID from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+				+ " [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and a.detachementCallId is not null");
+
+		
 		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
 	
 	}
@@ -678,6 +690,15 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		String sql = "insert into [payout].[dbo].[tbl_RepatConfirmation](Policy,TYPE,PAYOUT_DATE,Remark,Reason,Upl_date,upl_name) values(:policy,:type,:payoutDate,:remark,:reason,'"+ today + "',('" + username + "'))";
 		
+		
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				" update a set a.Final_Remark='Discrepancy-Detachment Done', a.Reason = b.Reason from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+				+ " [payout].[dbo].[tbl_RepatConfirmation] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and  b.Remark like '%Not Ok For Repat%'");
+
+		 
 		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
 	
 	}
@@ -905,7 +926,29 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		String sql = "insert into [payout].[dbo].[NameismatchIpruT180](contractno,applicationno,payoutdate,accountno,ifsccode,custname,clientno,onersname,makersremark,samplerremark,ipruremark) \r\n"
 				+ "values(:contractno,:applicationno,:payoutdate,:accountno,:ifsccode,:custname,:clientno,:onersname,:makersremark,:samplerremark,:ipruremark)";
+		
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				" update a set a.Final_Remark='OK TO PROCESS', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+				+ " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Ok to process%'");
+
+		jdbctemplate.update(
+				"  update a set a.Final_Remark='Discrepancy-Detachment Pending', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+				+ " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Not Ok%'");
+		
+		jdbctemplate.update(
+				"update a set a.Final_Remark='Discrepancy-Detachment Pending', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+				+ " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Death Claim%'");
+		
+		
+		
 		return companyinitiateduplrepo.insertnameMisMarchIpru(sql, paramList);
+		
+		
+
+		
 	}
 
 }
