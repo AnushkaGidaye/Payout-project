@@ -716,8 +716,10 @@
 		<div id="xyz">
 			<div id="popupContact1">
 				<!-- 				<form id="cvform" name="form"> -->
-				<form action="../SruProcess/savesplit" id="cvform" method="post"
-					name="form">
+				<form action="../SruProcess/savesplitpooja" id="cvform"
+					method="post" name="form">
+					<input type="hidden" name="status" id="status" value="${ status }">
+
 					<img id="close1" src="../image/3.png" onclick="div_hide()">
 					<c:forEach var="policylist" items="${ policylist }">
 						<h2>Split Payment</h2>
@@ -770,7 +772,12 @@
 												<td><b>Account No<span class="starmark">*</span></b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													id="splitAccNo" name="accountnumber" onDrag="return false"
-													onDrop="return false" autocomplete="off" tabindex=3></td>
+													onDrop="return false" autocomplete="off" tabindex=3>
+													<label id="radiobtnacc"> <input type="radio"
+														id="yesAccSplit" name="accNo" value="Yes" style="width: 30px">Yes
+														<input style="width: 30px" type="radio" id="noAccSplit"
+														name="accNo" value="No" checked />No
+												</label></td>
 											</tr>
 
 											<tr>
@@ -901,30 +908,41 @@
 												<td><b>Remark </b></td>
 												<td style="padding-left: 10px;"><select tabindex=9
 													style="width: 200px; height: 35px" name="splitRemarks"
-													id="splitRemarks" onchange="onChangeSplitDisc()"><option
-															value="Assigne To SRU">---- Select ----</option>
+													id="splitRemarks" onchange="onChangeSplitDisc()">
+														<option value="Assigne To SRU">---- Select ----</option>
+
+														<option value="Assigned to SRU for requirement"
+															id="assignedToSruForRequirement">Assigned to SRU
+															for requirement</option>
+
+														<option value="Sent for Re.1 authentication"
+															id="sentForRe1Authentication">Sent for Re.1
+															authentication</option>
 														<option value="Stop Payment" id="stopPayment">Stop
 															Payment</option>
-														<option value="Unclaim" id="unclaim">Unclaim</option>
+														<option value="Unclaim" id="unclaim">Unclaim
+															reversal</option>
 														<option value="Stale Reversal" id="staleReversal">Stale
 															Reversal</option>
 														<option value="Assigned to SRU for closure"
 															id="assignedToSruForClosure">Assigned to SRU for
 															closure</option>
-														<option value="Assigned to SRU for requirement"
-															id="assignedToSruForRequirement">Assigned to SRU
-															for requirement</option>
+
 														<option value="sent to stop payment"
-															id="sentToStopPayment">sent to stop payment</option>
+															id="sentToStopPayment">Sent to stop payment</option>
 														<option value="sent to unclaimed reinstatement"
-															id="sentToUnclaimedReinstatement">sent to
+															id="sentToUnclaimedReinstatement">Sent to
 															unclaimed reinstatement</option>
-														<option value="Sent for Re.1 authentication"
-															id="sentForRe1Authentication">Sent for Re.1
-															authentication</option>
 														<option value="Follow up with IPRU" id="followUpWithIpru">Follow
 															up with IPRU</option>
+
+														<option value="eft" id="eft">EFT</option>
+														<option value="wip" id="wip">WIP</option>
+														<option value="sendtorepat" id="sendtorepat">Send
+															to repat</option>
+
 														<option value="splitotherRemarks" id="splitotherRemarks">Others</option>
+
 
 												</select></td>
 											</tr>
@@ -955,52 +973,52 @@
 								<div class="row scriteria" id="content">
 									<div class="col-sm-8 col-md-8">
 										<br> <label id="discrepancyraised"><b>Discrepancy
-												Raised</b></label> <select id="SplitSelectChoice">
+												Raised</b></label> <select id="splitSelectChoice">
 											<option value="yes">Yes</option>
 											<option value="no" selected>No</option>
-										</select> <br> <br> <label id="Splitlablediscripancy"><b>Discrepancy
-												Reason</b></label> <select name="Splitdiscripancytag"
-											id="Splitdiscripancytag" style="width: 250px; height: 25px">
+										</select> <br> <br> <label id="splitlablediscripancy"><b>Discrepancy
+												Reason</b></label> <select name="splitdiscripancytag"
+											id="splitdiscripancytag" style="width: 250px; height: 25px">
 											<option value="">----select Discrepancy----</option>
 											<c:forEach var="displaydata" items="${displaydata }">
 												<option value="${displaydata}">${displaydata}</option>
 											</c:forEach>
 										</select> <br> <br>
 
-										<lable id="Splitothersreason"> <b>Other Reason</b></lable>
-										&nbsp;&nbsp;<input type="checkbox" id="Splitothers"
-											name="Splitothers" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-										<input type="text" name="Splitadddiscr" id="Splitadddiscr"
+										<lable id="splitothersreason"> <b>Other Reason</b></lable>
+										&nbsp;&nbsp;<input type="checkbox" id="splitothers"
+											name="splitothers" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+										<input type="text" name="splitadddiscr" id="splitadddiscr"
 											autocomplete="off" style="width: 650px;"> <br> <br>
 
 
 									</div>
 									<div class="col-sm-4 col-md-4">
 										<table class="fdetails">
-											<tr id="SplitTrlocation">
+											<tr id="splitTrlocation">
 												<td><b>Location</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="Splitlocation" style="width: 308px"
-													id="Splitlocation" tabindex=-1 onblur="fetchlocation1()"
+													name="splitlocation" style="width: 308px"
+													id="splitlocation" tabindex=-1 onblur="fetchlocation1()"
 													autocomplete="off"></td>
 											</tr>
-											<tr id="SplitTrgrpname">
+											<tr id="splitTrgrpname">
 												<td><b>Assignee Group</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="Splitgroupname" style="width: 308px"
-													id="Splitgroupname" readonly tabindex=-1 class="readonly"></td>
+													name="splitgroupname" style="width: 308px"
+													id="splitgroupname" readonly tabindex=-1 class="readonly"></td>
 											</tr>
-											<tr id="SplitTrassignee">
+											<tr id="splitTrassignee">
 												<td><b>Assignee</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="Splitassignee" style="width: 308px"
-													id="Splitassignee" readonly tabindex=-1 class="readonly"></td>
+													name="splitassignee" style="width: 308px"
+													id="splitassignee" readonly tabindex=-1 class="readonly"></td>
 											</tr>
-											<tr id="SplitTrsubgrp">
+											<tr id="splitTrsubgrp">
 												<td><b>Sub Group</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="Splitsubgroup" style="width: 308px"
-													id="Splitsubgroup" readonly tabindex=-1 class="readonly"></td>
+													name="splitsubgroup" style="width: 308px"
+													id="splitsubgroup" readonly tabindex=-1 class="readonly"></td>
 											</tr>
 										</table>
 									</div>
@@ -1010,8 +1028,8 @@
 						<div id="show4">
 							<dialog id="myFirstDialog4"> <img id="close"
 								src="../image/3.png" onclick="dialogbox4_hide()"> <label><b>Transaction
-									No.</b></label> <input type="text" id="SplitTransactionNo"
-								name="SplitTransactionNo" autocomplete="off"> </dialog>
+									No.</b></label> <input type="text" id="splitTransactionNo"
+								name="splitTransactionNo" autocomplete="off"> </dialog>
 
 						</div>
 

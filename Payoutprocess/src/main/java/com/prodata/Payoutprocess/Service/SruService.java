@@ -72,6 +72,8 @@ public interface SruService {
 	
 	List<SruModel> sruWebEftResolveList(HttpSession s);
 
+	boolean insertSruDataSplit(SruModel assignment, String policyno, String callId, HttpSession s);
+
 
 
 }
