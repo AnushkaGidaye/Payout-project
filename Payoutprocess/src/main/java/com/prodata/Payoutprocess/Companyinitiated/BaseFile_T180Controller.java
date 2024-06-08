@@ -61,9 +61,10 @@ public class BaseFile_T180Controller {
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
 			
-			
 			String MonthName = jdbctemplate.queryForObject(
-					"SELECT top(1)CASE WHEN maturitydate like ('%-11%') THEN 'NOVEMBER' END AS maturitydate from payoutfile",
+					"SELECT top(1)\r\n"
+					+ "  CASE WHEN maturitydate like ('%-12%') THEN 'DECEMBER' END AS maturitydate \r\n"
+					+ "  from payoutfile where maturitydate like '%-12%'",
 					String.class);
 			
 			m.addAttribute("MonthName", MonthName);
@@ -637,4 +638,120 @@ public class BaseFile_T180Controller {
 		return "BaseFileStatus";
 
 	}
+	
+	
+	@GetMapping("/UploadFIleT180")
+	public String basefileUploadFileT180(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+ 
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File')");
+			
+			List<String> uploadList = baseFileUploadRepo.fetchFileNameT180();
+			m.addAttribute("uploadList", uploadList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFile";
+
+	}
+
+	@GetMapping("/UploadFIleT30")
+	public String basefileUploadFileT30(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+ 
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30')");
+			
+			List<String> uploadList = baseFileUploadRepo.fetchFileNameT30();
+			m.addAttribute("uploadList", uploadList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFile";
+
+	}
+
+
+	@GetMapping("/UploadFIleT04")
+	public String basefileUploadFileT04(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+ 
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("  update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-04')");
+			
+			List<String> uploadList = baseFileUploadRepo.fetchFileNameT04();
+			m.addAttribute("uploadList", uploadList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFile";
+
+	}
+
+
+	@GetMapping("/UploadFIleT01")
+	public String basefileUploadFileT01(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+ 
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-01') ");
+			
+			List<String> uploadList = baseFileUploadRepo.fetchFileNameT01();
+			m.addAttribute("uploadList", uploadList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFile";
+
+	}
+
 }

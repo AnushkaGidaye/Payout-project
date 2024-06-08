@@ -1743,6 +1743,7 @@ public class BaseFileStatus_Export {
 		XSSFCell headerCell15 = rowHeader.createCell(14);
 		XSSFCell headerCell16 = rowHeader.createCell(15);
 		XSSFCell headerCell17 = rowHeader.createCell(16);
+		XSSFCell headerCell18 = rowHeader.createCell(17);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -1810,6 +1811,9 @@ public class BaseFileStatus_Export {
 
 		headerCell17.setCellValue("Sampling Date");
 		headerCell17.setCellStyle(style1);
+		
+		headerCell18.setCellValue("Due Date");
+		headerCell18.setCellStyle(style1);
 
 		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.SamplingConsoReport();
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -1832,6 +1836,7 @@ public class BaseFileStatus_Export {
 			XSSFCell finalRemarks = empDataRow.createCell(14);
 			XSSFCell processByName = empDataRow.createCell(15);
 			XSSFCell processByDate = empDataRow.createCell(16);
+			XSSFCell DueDate = empDataRow.createCell(17);
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
 			applicationNo.setCellValue(transactionList.get(row - 1).getApplicationNo());
@@ -1850,6 +1855,7 @@ public class BaseFileStatus_Export {
 			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
+			DueDate.setCellValue(transactionList.get(row - 1).getMaturitydate());
 
 			contractNo.setCellStyle(style1);
 			applicationNo.setCellStyle(style1);
@@ -1868,6 +1874,7 @@ public class BaseFileStatus_Export {
 			finalRemarks.setCellStyle(style1);
 			processByName.setCellStyle(style1);
 			processByDate.setCellStyle(style1);
+			DueDate.setCellStyle(style1);
 
 		}
 

@@ -140,6 +140,7 @@ public interface BaseFileUploadService {
 			String totalAmt, String remark2, String nextPayDate, List<MapSqlParameterSource> paramList);
 
 	public String insert_Annuity_Basefile(List<MapSqlParameterSource> paramList, HttpSession s);
+
 	
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 	public void insertDeatchment(String policy, String type, String payoutDate, String callid,List<MapSqlParameterSource> paramList);
@@ -151,4 +152,57 @@ public interface BaseFileUploadService {
 
 	public String insertRepatConFile(List<MapSqlParameterSource> paramList, HttpSession s);
 	
+
+
+	public void insertbasicd_fileT30(String contractno, String customerclientno, String custfullname,
+			String policystatus, String applicationno, List<MapSqlParameterSource> paramList);
+
+	public String insertbasicd_fileT30(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertglquery_fileR1T30(String contractno, String productcode, String statcode, String custindicato,
+			String deathdate, String srcebus, List<MapSqlParameterSource> paramList);
+
+	public String insertglquery_fileR1T30(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertglquery_fileR2T30(String contractno, String clntnum, String rolediscription,
+			List<MapSqlParameterSource> paramList1);
+
+	public String insertglquery_fileR2T30(List<MapSqlParameterSource> paramList1, HttpSession s);
+
+	public void insertglquery_fileR3T30(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList2);
+
+	public String insertglquery_fileR3T30(List<MapSqlParameterSource> paramList2, HttpSession s);
+
+	public void insertglquery_fileR4T30(String chdrnum, String role, String clntnum,
+			List<MapSqlParameterSource> paramList3);
+
+	public String insertglquery_fileR4T30(List<MapSqlParameterSource> paramList3, HttpSession s);
+
+	public void insertglquery_fileR5T30(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList4);
+
+	public String insertglquery_fileR5T30(List<MapSqlParameterSource> paramList4, HttpSession s);
+
+	public void insertpayinpayout_fileR1T30(String contractno, String mandateref, String reqntype, String effdate,
+			String bankacc, String bankaccno, String mandatestatus, List<MapSqlParameterSource> paramList);
+
+	public String insertpayinpayout_fileR1T30(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertpayinpayout_fileR2T30(String chdrnum, String bankacckey, String bankkey, String effdate,
+			String mandatestatus, String mandateref, String facthous, String ifsc,
+			List<MapSqlParameterSource> paramList1);
+
+	public String insertpayinpayout_fileR2T30(List<MapSqlParameterSource> paramList1, HttpSession s);
+
+	public void insertemp_fileT30(String policyno, String callid, String calltype, String subtype, String calldesc,
+			Date recvdate, List<MapSqlParameterSource> paramList);
+
+	public String insertemp_fileT30(List<MapSqlParameterSource> paramList, HttpSession s);
+
 }
+
+
+
+
+ 

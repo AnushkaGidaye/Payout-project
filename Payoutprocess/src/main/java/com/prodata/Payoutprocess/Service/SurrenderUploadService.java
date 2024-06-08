@@ -222,4 +222,8 @@ public interface SurrenderUploadService {
 
 	public String SuReistApproval(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertFollowup(String policyno, String callid, String remark, List<MapSqlParameterSource> paramList);
+
+	public String insertFollowup(List<MapSqlParameterSource> paramList, HttpSession s);
+
 }

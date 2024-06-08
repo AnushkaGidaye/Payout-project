@@ -381,7 +381,7 @@
 									<tr>
 										<td><b>Re1 Account Number </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="t04_onersaccno" readonly value="${getData.getT04_onersaccno() }"
+											id="onersaccno" readonly value="${getData.getT04_onersaccno() }"
 											name="t04_onersaccno" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>

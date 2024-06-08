@@ -74,7 +74,13 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(SamplingCansoExport.class);
 
-			} else if ("Co-initiated Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} 
+			else if ("Discrepancy Checking Status".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(DiscrepancyCheckingExport.class);
+
+			} 
+			else if ("Co-initiated Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(Co_Initiated_Export.class);
 

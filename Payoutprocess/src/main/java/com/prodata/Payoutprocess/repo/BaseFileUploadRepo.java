@@ -56,6 +56,8 @@ public interface BaseFileUploadRepo {
 
 	List<BaseFileStatus> marqueCount01();
 
+	List<BaseFileStatus> marqueCountT30();
+
 	public String insertAnnuityemp_file(String sql, List<MapSqlParameterSource> paramList);
 
 	public String insertglquery_fileR1_Annuity(String sql, List<MapSqlParameterSource> paramList);
@@ -73,5 +75,32 @@ public interface BaseFileUploadRepo {
 	public String insertAnnutiyIApayoutUpl(String sql, List<MapSqlParameterSource> paramList);
 
 	public String insert_Annuity_Basefile(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertbasicd_fileT30(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertglquery_fileR1T30(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertglquery_fileR2T30(String sql, List<MapSqlParameterSource> paramList1);
+
+	public String insertglquery_fileR3T30(String sql, List<MapSqlParameterSource> paramList2);
+
+	public String insertglquery_fileR4T30(String sql, List<MapSqlParameterSource> paramList3);
+
+	public String insertglquery_fileR5T30(String sql, List<MapSqlParameterSource> paramList4);
+
+	public String insertpayinpayout_fileR1T30(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertpayinpayout_fileR2T30(String sql, List<MapSqlParameterSource> paramList1);
+
+	public String insertemp_fileT30(String sql, List<MapSqlParameterSource> paramList);
+
+	public List<String> fetchFileNameT180();
+
+	public List<String> fetchFileNameT30();
+
+	public List<String> fetchFileNameT04();
+
+	public List<String> fetchFileNameT01();
+
 
 }

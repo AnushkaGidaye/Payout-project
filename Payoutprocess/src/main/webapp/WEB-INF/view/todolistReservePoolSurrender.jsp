@@ -29,6 +29,10 @@
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
+<spring:url value="../js/surrender.js" var="dejs" />
+<script src="${ dejs }"></script>
+
+
 <link rel="stylesheet" href="../css/Todolist.css">
 </head>
 <jsp:include page="onlyheader.jsp"></jsp:include>
@@ -91,8 +95,9 @@
 								name="search">Search</button>
 							<br> <br>
 							<div align="center">
-								<button type="submit" formaction="../surrender/SurrenderReservedPool"
-									name="back" style="margin-right: 45px;" formmethod="get">Back</button>
+								<button type="submit"
+									formaction="../surrender/SurrenderReservedPool" name="back"
+									style="margin-right: 45px;" formmethod="get">Back</button>
 								<button type="submit" formaction="../surrender/SurrenderCases"
 									name="reset" style="margin-right: 20px;" formmethod="get">Reset</button>
 							</div>
@@ -114,6 +119,7 @@
 											<th><b>Serial No.</b></th>
 											<th><b>Policy no</b></th>
 											<th><b>Call id</b></th>
+											<th><b>Remark</b></th>
 											<th><b>SubType</b></th>
 											<th><b>Aging</b></th>
 
@@ -130,10 +136,12 @@
 													href="/Payoutprocess/surrender/fetchReservedPoolData?policyno=${list.getPolicyno()}&callid=${list.getCallid()}">${list.getPolicyno() }</a>
 												</td>
 												<td>${list.getCallid() }</td>
+												<td>${list.getCurrentStatus() }</td>
+
 												<td id="subtype"
 													style="text-align: left; padding-left: 13px; width: 300px;">${list.getSubtype()}</td>
-												<%-- 											<td>${list.getSubtype()}</td> --%>
-												<td>${list.getAgeing()}</td>
+											<td class="ageingValue" data-ageing="${list.getAgeing()}">${list.getAgeing()}</td>
+												<%-- 												<td>${list.getAgeing()}</td> --%>
 
 											</tr>
 										</c:forEach>

@@ -620,3 +620,8 @@ li.dropdown-submenu ul.dropdown-menu li {
 .panel {
 	position: relative;
 }
+
+
+.redText {
+    color: red;
+}

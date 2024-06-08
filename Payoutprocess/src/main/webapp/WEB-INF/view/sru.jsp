@@ -63,8 +63,14 @@
 											name="policyno" id="policyno" class="readonly" readonly
 											value="${policylist.getPolicyno() }"></td>
 									</tr>
+
+
 									<input type="hidden" name="id" id="id" class="readonly"
-										value="${policylist.getId() }">
+										readonly value="${policylist.getId() }">
+
+
+
+
 									<tr>
 										<td><b>Call Id </b></td>
 										<td style="padding-left: 10px;"><input type="text"
@@ -108,7 +114,7 @@
 								<table class="">
 
 									<tr>
-										<td><b>Note By Assigner </b></td>
+										<td><b>Note By Assignor </b></td>
 										<td style="padding-left: 10px;"><textarea
 												id="notesbyassignor" name="notesbyassignor" rows="2"
 												class="readonly" readonly cols="50">${policylist.getNotesbyassignor() }</textarea>
@@ -330,6 +336,7 @@
 										<td style="padding-left: 10px;"><input type="text"
 											class="readonly" readonly name="ifsccode" id="ifscCode"
 											onblur="getIfscDetails(this)"
+											oninput="this.value=this.value.toUpperCase()"
 											onkeypress="getIfscDetails(this)"
 											value="${policylist.getIfsccode() }" autocomplete="off"
 											tabindex=5><label id="radiobtnifsc"><input
@@ -540,6 +547,15 @@
 										</select></td>
 									</tr>
 
+									<!-- 										<tr> -->
+									<!-- 										<td><b>Notes by Assignee </b></td> -->
+									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+									<!-- 											name="notesbyAssignee" id="notesbyAssignee" readonly -->
+									<%-- 											value="${policylist.getNotesbyAssignee() }" autocomplete="off" --%>
+									<!-- 											class="readonly"></td> -->
+									<!-- 									</tr> -->
+
+
 								</table>
 							</div>
 						</div>
@@ -647,7 +663,7 @@
 
 									<tr id="trId">
 										<td style="padding-left: 10px; margin-top: 5px;"><input
-											type="hidden" value="${policylist.getId() }" name="id"
+											type="hidden" value="${policylist.getId() }" name="trid"
 											id="id" class="readonly" readonly></td>
 									</tr>
 

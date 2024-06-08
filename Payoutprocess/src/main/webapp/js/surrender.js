@@ -9,6 +9,21 @@ $(document)
 					//
 					// }
 
+					// Iterate over each row in the table
+					$("#print .ageingValue").each(
+							function() {
+								var ageingText = $(this).text().trim();
+								var ageing = parseInt(ageingText);
+
+								if ((ageing >= 10 && ageing <= 15)
+										|| (ageing >= 11 && ageing <= 13)
+										|| ageingText === '>15 Days'
+										|| ageingText === '15 Days') {
+									$(this).addClass("redText");
+									$(this).css("border", "3px solid red");
+								}
+							});
+
 					$("#spoolbtn").hide();
 					$("#clientbtn").hide();
 					$("#holdbtn").hide();

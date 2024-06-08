@@ -6,6 +6,13 @@
 $(document).ready(function() {
    
     $('#submit').click(function(){
+		
+		
+		if($('#password').val() == ''){
+				 
+				   alert('PLEASE INSERT NEW PASSWORD');
+				 		return false;
+				}
 		//alert('hiii');
 		
 		const characters ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';

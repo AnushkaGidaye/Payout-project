@@ -455,7 +455,7 @@ items.forEach(function(item) {
 								$("#epmAccNumber").val(data.epmAccNumber);
 								$("#accountnumber").val(data.accountnumber);
 								$("#Vaccountnumber").val(data.accountnumber);
-								$("#ifsccode").val(data.ifsccode);
+								$("#ifscCode").val(data.ifsccode);
 								$("#nmcode").val(data.nmcode);
 								$("#assigneeId").val(data.assignedid);
 								$("#assignname").val(data.assignedname);
@@ -469,8 +469,8 @@ items.forEach(function(item) {
 								$("#bankStatus").val(data.bankStatus);
 								$("#bankRemark").val(data.bankRemarks);
 								$("#customername").val(data.customername);
-
-							
+								$("#disreason").val(data.discripancyreason);
+ 
 								
 								var mainpaymentmode = $("#mainpaymentmode").val();
 

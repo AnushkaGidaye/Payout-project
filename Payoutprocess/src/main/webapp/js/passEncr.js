@@ -4,7 +4,14 @@
 $(document).ready(function() {
   
     $('#login').click(function(){
-		//alert('hiii');
+		
+			if($('#password').val() == ''){
+				 
+				   alert('Please Insert Password');
+				 		return false;
+				
+			}  
+				
 		
 		const characters ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 		let result = '';
