@@ -40,7 +40,7 @@ function dialogbox3_hide() {
 
 }
 
-function onChangeSplitDisc() {
+function onChangeDisc() {
 
 	var remarks = $("#splitRemarks").val();
 
@@ -147,13 +147,13 @@ $(document)
 
 					});
 
-					if ($("#yesAcc").is(":checked")) {
+					$("#vsavebtn")
+							.click(
+									function() {
 
-						$("#vsavebtn")
-								.click(
-										function() {
+										if ($("#yesAccSplit").is(":checked")) {
 
-											if ($("#SplitSelectChoice").val() == 'no'
+											if ($("#splitSelectChoice").val() == 'no'
 													&& $('#splitNreNro').val() == 'select') {
 												$
 														.confirm({
@@ -172,7 +172,7 @@ $(document)
 												if ($("#splitPaymentMode")
 														.val() == 'select'
 														&& $(
-																"#SplitSelectChoice")
+																"#splitSelectChoice")
 																.val() == 'no') {
 													$
 															.confirm({
@@ -215,7 +215,7 @@ $(document)
 
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
-											if ($("#SplitSelectChoice").val() == 'no'
+											if ($("#splitSelectChoice").val() == 'no'
 													&& $('#splitAccNo').val() == '') {
 
 												$
@@ -239,7 +239,7 @@ $(document)
 															.val() == 'F') {
 												if ($("#splitAccNo").val().length != 12
 														&& $(
-																"#SplitSelectChoice")
+																"#splitSelectChoice")
 																.val() == 'no') {
 													$
 															.confirm({
@@ -263,7 +263,7 @@ $(document)
 											}
 
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
-											if ($("#SplitSelectChoice").val() == 'no'
+											if ($("#splitSelectChoice").val() == 'no'
 													&& $("#splitIfscCode")
 															.val() == '') {
 												$
@@ -299,7 +299,7 @@ $(document)
 
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
-											if ($("#SplitSelectChoice").val() == 'no'
+											if ($("#splitSelectChoice").val() == 'no'
 													&& $("#splitFinalAmt")
 															.val() == '') {
 												$
@@ -315,7 +315,7 @@ $(document)
 												return false;
 											}
 
-											if ($("#SplitSelectChoice").val() == 'no'
+											if ($("#splitSelectChoice").val() == 'no'
 													&& $("#splitPaymentReason")
 															.val() == '') {
 												$
@@ -332,7 +332,7 @@ $(document)
 											}
 
 											if ($("#splitBankProof").val() == 'select'
-													&& $("#SplitSelectChoice")
+													&& $("#splitSelectChoice")
 															.val() == 'no') {
 												$
 														.confirm({
@@ -383,25 +383,25 @@ $(document)
 											var splitBankProof = $(
 													"#splitBankProof").val();
 											var Splitdiscripancytag = $(
-													"#Splitdiscripancytag")
+													"#splitdiscripancytag")
 													.val();
-											var Splitadddiscr = $(
-													"#Splitadddiscr").val();
-											var Splitlocation = $(
-													"#Splitlocation").val();
-											var Splitgroupname = $(
-													"#Splitgroupname").val();
-											var Splitassignee = $(
-													"#Splitassignee").val();
-											var Splitsubgroup = $(
-													"#Splitsubgroup").val();
-											var SplitTransactionNo = $(
-													"#SplitTransactionNo")
+											var splitadddiscr = $(
+													"#splitadddiscr").val();
+											var splitlocation = $(
+													"#splitlocation").val();
+											var splitgroupname = $(
+													"#splitgroupname").val();
+											var splitassignee = $(
+													"#splitassignee").val();
+											var splitsubgroup = $(
+													"#splitsubgroup").val();
+											var splitTransactionNo = $(
+													"#splitTransactionNo")
 													.val();
 											var splitPrnNO = $("#splitPrnNO")
 													.val();
-											var SplitotherRemarks = $(
-													"#SplitotherRemarks").val();
+											var splitotherRemarks = $(
+													"#splitotherRemarks").val();
 
 											$
 													.ajax({
@@ -426,15 +426,15 @@ $(document)
 															"splitPaymentType" : splitPaymentType,
 															"splitRemarks" : splitRemarks,
 															"splitBankProof" : splitBankProof,
-															"Splitdiscripancytag" : Splitdiscripancytag,
-															"Splitadddiscr" : Splitadddiscr,
-															"Splitlocation" : Splitlocation,
-															"Splitgroupname" : Splitgroupname,
-															"Splitassignee" : Splitassignee,
-															"Splitsubgroup" : Splitsubgroup,
-															"SplitTransactionNo" : SplitTransactionNo,
+															"splitdiscripancytag" : splitdiscripancytag,
+															"splitadddiscr" : splitadddiscr,
+															"splitlocation" : splitlocation,
+															"splitgroupname" : splitgroupname,
+															"splitassignee" : splitassignee,
+															"splitsubgroup" : splitsubgroup,
+															"splitTransactionNo" : splitTransactionNo,
 															"splitPrnNO" : splitPrnNO,
-															"SplitotherRemarks" : SplitotherRemarks
+															"splitotherRemarks" : splitotherRemarks
 
 														},
 
@@ -460,10 +460,9 @@ $(document)
 													});
 
 											return false;
+										}
 
-										});
-
-					}
+									});
 
 					$('#nrenroind')
 							.change(
@@ -962,40 +961,40 @@ $(document)
 					// Split Discrepancy hide and show
 					// -------------------------------------------------------------
 
-					$("#Splitlablediscripancy").hide();
-					$("#Splitdiscripancytag").hide();
-					$("#Splitothersreason").hide();
-					$("#Splitothers").hide();
-					$("#Splitadddiscr").hide();
-					$("#SplitTrlocation").hide();
-					$("#SplitTrgrpname").hide();
-					$("#SplitTrsubgrp").hide();
-					$("#SplitTrassignee").hide();
+					$("#splitlablediscripancy").hide();
+					$("#splitdiscripancytag").hide();
+					$("#splitothersreason").hide();
+					$("#splitothers").hide();
+					$("#splitadddiscr").hide();
+					$("#splitTrlocation").hide();
+					$("#splitTrgrpname").hide();
+					$("#splitTrsubgrp").hide();
+					$("#splitTrassignee").hide();
 					// $("#onersstatus").hide();
 
-					$("#SplitSelectChoice").change(function() {
-						if ($("#SplitSelectChoice").val() == 'yes') {
-							$("#Splitlablediscripancy").show();
-							$("#Splitdiscripancytag").show();
-							$("#Splitothersreason").show();
-							$("#Splitothers").show();
-							$("#SplitTrlocation").show();
-							$("#SplitTrgrpname").show();
-							$("#SplitTrsubgrp").show();
-							$("#SplitTrassignee").show();
+					$("#splitSelectChoice").change(function() {
+						if ($("#splitSelectChoice").val() == 'yes') {
+							$("#splitlablediscripancy").show();
+							$("#splitdiscripancytag").show();
+							$("#splitothersreason").show();
+							$("#splitothers").show();
+							$("#splitTrlocation").show();
+							$("#splitTrgrpname").show();
+							$("#splitTrsubgrp").show();
+							$("#splitTrassignee").show();
 							// document.getElementById("statusCase").value =
 							// "Discrepancy";
 
-						} else if ($('#SplitSelectChoice').val() == 'no') {
+						} else if ($('#splitSelectChoice').val() == 'no') {
 
-							$("#Splitlablediscripancy").hide();
-							$("#Splitdiscripancytag").hide();
-							$("#Splitothersreason").hide();
-							$("#Splitothers").hide();
-							$("#SplitTrlocation").hide();
-							$("#SplitTrgrpname").hide();
-							$("#SplitTrsubgrp").hide();
-							$("#SplitTrassignee").hide();
+							$("#splitlablediscripancy").hide();
+							$("#splitdiscripancytag").hide();
+							$("#splitothersreason").hide();
+							$("#splitothers").hide();
+							$("#splitTrlocation").hide();
+							$("#splitTrgrpname").hide();
+							$("#splitTrsubgrp").hide();
+							$("#splitTrassignee").hide();
 							// document.getElementById("statusCase").value =
 							// "Process";
 
@@ -1003,11 +1002,11 @@ $(document)
 
 					});
 
-					$("#others").click(function() {
-						if ($("input[name='others']").is(":checked")) {
-							$("#adddiscr").show();
+					$("#splitothers").click(function() {
+						if ($("input[name='splitothers']").is(":checked")) {
+							$("#splitadddiscr").show();
 						} else {
-							$("#adddiscr").hide();
+							$("#splitadddiscr").hide();
 						}
 
 					});
@@ -1503,7 +1502,7 @@ function fetchlocation() {
 
 function fetchlocation1() {
 	var Str = {};
-	Str["Splitlocation"] = $("#Splitlocation").val();
+	Str["Splitlocation"] = $("#splitlocation").val();
 	$.ajax({
 		type : "GET",
 		dataType : 'json',
@@ -1513,9 +1512,9 @@ function fetchlocation1() {
 		success : function(data) {
 			for (var i = 0; i < data.length; i++) {
 
-				$("#Splitgroupname").val(data[i].splitgroupname), $(
-						"#Splitassignee").val(data[i].splitassignee), $(
-						"#Splitsubgroup").val(data[i].splitsubgroup)
+				$("#splitgroupname").val(data[i].splitgroupname), $(
+						"#splitassignee").val(data[i].splitassignee), $(
+						"#splitsubgroup").val(data[i].splitsubgroup)
 
 			}
 		}

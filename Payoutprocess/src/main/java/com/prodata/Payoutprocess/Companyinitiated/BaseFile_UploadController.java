@@ -121,14 +121,19 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(GlQuery_UploadT30.class);
 
-		}else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
+ 	}else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
-
-			System.out.println("test");
-		}
-		
-		
+			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class); 
+ 
+		}else if ("Detachment Done".equalsIgnoreCase(dropdownfiles)) {
+			
+			fileProcessor = context.getBean(DetachmentDoneUploadCon.class);
+			
+		} else if ("Repat Confirmation".equalsIgnoreCase(dropdownfiles)) {
+			
+			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
+		 	}
+		 
 		else {
 
 			model.addAttribute("notvalidationMessageass", "Plase Select Dropdown");
@@ -197,6 +202,14 @@ public class BaseFile_UploadController {
 		} else if(response.equals("BasicDEpm")) {
 			
 			model.addAttribute("validationMessageass", "Basic D Epm File Sucessfully Uploaded");
+			
+		}else if(response.equals("successRepat")) {
+			
+			model.addAttribute("validationMessageass", "Repat Confirmation File Sucessfully Uploaded");
+			
+		}else if(response.equals("successDetach")) {
+			
+			model.addAttribute("validationMessageass", "Detachment File Sucessfully Uploaded");
 			
 		}
 		else if (response.equals("column")) {

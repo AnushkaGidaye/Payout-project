@@ -35,12 +35,12 @@ public class FinopsStopPaymentFile implements UploadProcessor{
 	public String processFile(MultipartFile file, HttpSession s) {
 		try {
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(0);
+			XSSFSheet sheet = workbook.getSheetAt(2);
 			List<String> excelColums = new ArrayList<String>();
-			XSSFRow headerRow = sheet.getRow(0);
-			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
-				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
-			}
+//			XSSFRow headerRow = sheet.getRow(2);
+//			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
+//				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
+//			}
 //			if (!validateHeader(excelColums)) {
 //				return "failed";
 //			}
