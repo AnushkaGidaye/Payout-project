@@ -70,7 +70,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 //			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE FinalReprocessStatus='Pending'and convert(date,ReprocessRequestDate,105)  between '"
 //					+ startdate + "' and '" + enddate + "'";
 
-			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,ReprocessRequestDate,AuthDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE convert(date,ReprocessRequestDate,105)  between '"
+			query = "select SpoolDate,CustomerName,PRNNo,Mode,PolicyNo,Amount,ClientID,PaymentType,ProductCode,DecisionReason,AuthDate,ReprocessRequestDate,Vendor,DESCR,OWNERSHIP,FinalRemark,TillDate,Ageing,[Aging Tat],NewPRN,[PRNAuthdate],ReprocessPendingReason,FinalReprocessStatus from [payout].[dbo].[ReversalReprocess] WHERE convert(date,ReprocessRequestDate,105)  between '"
 					+ startdate + "' and '" + enddate + "'";
 
 		}
@@ -102,143 +102,143 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		String today = Formatter.format(date);
 
 		jdbctemplate.update(
-				"INSERT INTO [payout].[dbo].[ReversalReprocesscopy] (SpoolDate, CustomerName, PRNNo,Mode, PolicyNo, Amount,\r\n"
+				"INSERT INTO [payout].[dbo].[ReversalReprocess] (SpoolDate, CustomerName, PRNNo,Mode, PolicyNo, Amount,\r\n"
 						+ " ClientID, PaymentType, ProductCode,DecisionReason, FinalRemark,DESCR,AuthDate) \r\n"
 						+ "SELECT Date, CustomerName, PRNNo, PaymentType,contractNo, PaymentAmount, ClientNo, PaymentReason, Productcode,FinalDestination,\r\n"
 						+ " StandardRemarks,INSTRUCTIONS,AuthDate\r\n" + "FROM [payout].[dbo].[tbl_totcheque] AS ttc\r\n"
 						+ "WHERE StandardRemarks = '1 - PRN Reversed'\r\n" + "AND NOT EXISTS (\r\n"
-						+ "    SELECT 1 \r\n" + "    FROM [payout].[dbo].[ReversalReprocesscopy] AS rr\r\n"
+						+ "    SELECT 1 \r\n" + "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n"
 						+ "    WHERE rr.PRNNo = ttc.PRNNo\r\n" + ")");
 
-		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocesscopy] (\r\n"
+		jdbctemplate.update("\r\n" + "INSERT INTO [payout].[dbo].[ReversalReprocess] (\r\n"
 				+ "    SpoolDate, CustomerName, PRNNo, mode, PolicyNo, Amount,\r\n"
 				+ "    ClientID, PaymentType,ProductCode, FinalRemark,DESCR,DecisionReason,AuthDate\r\n" + ") \r\n"
 				+ "SELECT \r\n" + "    Date, CustomerName, PRN, ReqnType, contractNo, NetAmt,\r\n"
 				+ "    ClientID,PaymentReason,Productcode, FinalRemark,DESCR,StatusDecision,AuthDate FROM [payout].[dbo].[tbl_TotElectronic] AS tte\r\n"
 				+ "WHERE DisbursalDate = 'PRN REVERSED'\r\n" + "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n"
-				+ "    FROM [payout].[dbo].[ReversalReprocesscopy] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
+				+ "    FROM [payout].[dbo].[ReversalReprocess] AS rr\r\n" + "    WHERE rr.PRNNo = tte.PRN\r\n"
 				+ ");\r\n" + "");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set ReprocessRequestDate=CONVERT(varchar, GETDATE(), 105)  where ReprocessRequestDate is null");
-		jdbctemplate.update("update [payout].[dbo].[ReversalReprocesscopy] set TillDate=CONVERT(varchar, GETDATE(), 105)");
-		jdbctemplate.update("UPDATE [payout].[dbo].[ReversalReprocesscopy]\r\n" + "SET [ageing] = \r\n" + "    CASE \r\n"
+				"update [payout].[dbo].[ReversalReprocess] set ReprocessRequestDate=CONVERT(varchar, GETDATE(), 105)  where ReprocessRequestDate is null");
+	    jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set TillDate=CONVERT(varchar, GETDATE(), 105)");
+		jdbctemplate.update("UPDATE [payout].[dbo].[ReversalReprocess]\r\n" + "SET [ageing] = \r\n" + "    CASE \r\n"
 				+ "        WHEN TRY_CONVERT(DATE, [TillDate], 120) IS NOT NULL AND TRY_CONVERT(DATE, [ReprocessRequestDate], 120) IS NOT NULL \r\n"
 				+ "        THEN DATEDIFF(DAY, CONVERT(DATE, [TillDate], 120), CONVERT(DATE, [ReprocessRequestDate], 120))\r\n"
 				+ "        ELSE 0 \r\n" + "    END\r\n" + "");
 		
-		jdbctemplate.update("update [payout].[dbo].[ReversalReprocesscopy] set Ageing=DATEDIFF(day, CONVERT(DATE, ReprocessRequestDate, 103), CONVERT(DATE, TillDate, 103))");
+		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set Ageing=DATEDIFF(day, CONVERT(DATE, ReprocessRequestDate, 103), CONVERT(DATE, TillDate, 103))");
 		jdbctemplate.update(
-				"update a set a.[Aging Tat] = b.AgingTat from [payout].[dbo].[ReversalReprocesscopy] a,[payout].[dbo].[PayoutAging] b where a.Ageing=b.Aging");
+				"update a set a.[Aging Tat] = b.AgingTat from [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[PayoutAging] b where a.Ageing=b.Aging");
 //     	jdbctemplate.update(
-//				"update [payout].[dbo].ReversalReprocesscopy set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where PaymentType in ('SU','RP_SU','PW','RP_PW')");
+//				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where PaymentType in ('SU','RP_SU','PW','RP_PW')");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where DESCR  like '%MMT%' ");
+				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where DESCR  like '%MMT%' ");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where DESCR  like '%SRU%' ");
+				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where DESCR  like '%SRU%' ");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor ='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI'  where  DESCR like '%SUPW%' or  DESCR like '%EX Call%'");
+				"update [payout].[dbo].ReversalReprocess set Vendor ='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI'  where  DESCR like '%SUPW%' or  DESCR like '%EX Call%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor='CAMS - MUMBAI',OWNERSHIP='Vasant Chavan' where DESCR  like '%GL%'");
+				"update [payout].[dbo].ReversalReprocess set Vendor='CAMS - MUMBAI',OWNERSHIP='Vasant Chavan' where DESCR  like '%GL%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR  like '%CHQ RPS%'");
+				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR  like '%CHQ RPS%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%NBEX%'"); 
+				"update [payout].[dbo].ReversalReprocess set Vendor='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%NBEX%'"); 
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor='PRODATA - CHENNAI',OWNERSHIP='Priya P' where DESCR  like '%NBR%'");
+				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - CHENNAI',OWNERSHIP='Priya P' where DESCR  like '%NBR%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocesscopy set Vendor='PRODATA - CHENNAI',OWNERSHIP='Priya P' where DESCR  like '%NBIT%'");
+				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - CHENNAI',OWNERSHIP='Priya P' where DESCR  like '%NBIT%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%SUSPENSE CLEANUP%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%SUSPENSE CLEANUP%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%CONTRACT SUSPENSE%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%CONTRACT SUSPENSE%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='DATAMATICS',OWNERSHIP='DATAMATICS' where DESCR  like '%UN-CLAIM DATA%'"); // check in file 
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='DATAMATICS' where DESCR  like '%UN-CLAIM DATA%'"); // check in file 
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='Vilas Gad' where DESCR  like '%STALE CLEANUP%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='Vilas Gad' where DESCR  like '%STALE CLEANUP%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA',OWNERSHIP='Akshata Labde' where DESCR  like '%I BANK ACTIVITY%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Akshata Labde' where DESCR  like '%I BANK ACTIVITY%'");
 //		jdbctemplate
-//				.update("update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA' where DESCR  like '%CSB TO %'");
+//				.update("update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA' where DESCR  like '%CSB TO %'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%SUPW %' OR  DESCR  like '%SU/PW %'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%SUPW %' OR  DESCR  like '%SU/PW %'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='Siddhant Baniya' where DESCR  like '%PENAL INTEREST%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='Siddhant Baniya' where DESCR  like '%PENAL INTEREST%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%SBMAFC%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%SBMAFC%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR  like '%CHEQUE REPROCESS%' or  DESCR like '%CHEQUE REPROCESSING%' or DESCR like '%cheques reprocessing%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR  like '%CHEQUE REPROCESS%' or  DESCR like '%CHEQUE REPROCESSING%' or DESCR like '%cheques reprocessing%'");
 //		jdbctemplate.update(
-//				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like '%CHEQUE REPROCESSING%'");
+//				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like '%CHEQUE REPROCESSING%'");
 //		jdbctemplate.update(
-//				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like '%cheques reprocessing%'");
+//				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like '%cheques reprocessing%'");
 	    jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='Mangesh Ghatge' where DESCR like 'AN CASE%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='Mangesh Ghatge' where DESCR like 'AN CASE%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR like 'EX CALL ID%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR like 'EX CALL ID%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like 'DG%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like 'DG%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='IPRU' where DESCR like 'INTERIM BOUNS%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='IPRU' where DESCR like 'INTERIM BOUNS%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='IPRU' where DESCR like 'DISHONOR CHARGES%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='IPRU' where DESCR like 'DISHONOR CHARGES%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='DATAMATICS',OWNERSHIP='DATAMATICS' where DESCR='CLAIM CASE'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='DATAMATICS' where DESCR='CLAIM CASE'");
 	
 		
 		
 		
 		
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='DATAMATICS',OWNERSHIP='DATAMATICS' where DESCR like '%L&T%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='DATAMATICS' where DESCR like '%L&T%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Amruta Shivgan' where DESCR like '%PD%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Amruta Shivgan' where DESCR like '%PD%'");
 //		jdbctemplate.update(
-//				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA',OWNERSHIP='Anjali Pataye' where DESCR  like 'REPROCESS CLAIM CASE%'");
+//				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Anjali Pataye' where DESCR  like 'REPROCESS CLAIM CASE%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='DATAMATICS',OWNERSHIP='Naresh Mhatre' where DESCR  like '%TOF%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='Naresh Mhatre' where DESCR  like '%TOF%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='Vilas Gad' where DESCR  like '%STALE%' or DESCR  like '%UNCLAIM%' or DESCR  like '%SMART KID%' or DESCR  like '%CAMS DATA%' or DESCR  like '%EPM DATA%'  ");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='Vilas Gad' where DESCR  like '%STALE%' or DESCR  like '%UNCLAIM%' or DESCR  like '%SMART KID%' or DESCR  like '%CAMS DATA%' or DESCR  like '%EPM DATA%'  ");
 		
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='Makrand Kulkarni' where  PaymentType not in ('RP_CL','CL') and  vendor is null and ( DESCR  like 'LAN#%' or DESCR  like '%CALLID#%' or DESCR  like '%CALL ID #%' or DESCR  like '%CALLID #%' or  DESCR  like '%CALL ID#%' or DESCR  like '%CALL ID # %' )");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='Makrand Kulkarni' where  PaymentType not in ('RP_CL','CL') and  vendor is null and ( DESCR  like 'LAN#%' or DESCR  like '%CALLID#%' or DESCR  like '%CALL ID #%' or DESCR  like '%CALLID #%' or  DESCR  like '%CALL ID#%' or DESCR  like '%CALL ID # %' )");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where  vendor is null and  PaymentType in ('SU','RP_SU','PW','RP_PW')");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Akshata Labde' where  vendor is null and  PaymentType in ('SU','RP_SU','PW','RP_PW')");
 	
-		jdbctemplate.update("update [payout].[dbo].[ReversalReprocesscopy] set Vendor='DATAMATICS' ,OWNERSHIP='DATAMATICS' where OWNERSHIP='Siddhant Baniya' and DESCR like '%CLAIM %'");
+		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS' ,OWNERSHIP='DATAMATICS' where OWNERSHIP='Siddhant Baniya' and DESCR like '%CLAIM %'");
 
-		jdbctemplate.update("update [payout].[dbo].[ReversalReprocesscopy] set Vendor='DATAMATICS' ,OWNERSHIP='DATAMATICS' where vendor='3I - INFOTECH' and ProductCode  like '%G%'");
+		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS' ,OWNERSHIP='DATAMATICS' where vendor='3I - INFOTECH' and ProductCode  like '%G%'");
 
 		
-		jdbctemplate.update("update a set a.Vendor = b.vendor, a.OWNERSHIP=b.ownership from [payout].[dbo].[ReversalReprocesscopy] a, \r\n"
+		jdbctemplate.update("update a set a.Vendor = b.vendor, a.OWNERSHIP=b.ownership from [payout].[dbo].[ReversalReprocess] a, \r\n"
 				+ "[payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor is null and a.OWNERSHIP is null");
 		
 //		jdbctemplate.update(
 //				"update a set a.Vendor = b.vendor from [payout].[dbo].[ReversalReprocesscopy] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor is null	");
 //	
 //		jdbctemplate.update(
-//				"update a set a.OWNERSHIP = b.ownership from [payout].[dbo].[ReversalReprocesscopy] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor='Prodata' and b.vendor='Prodata' and a.OWNERSHIP is null");
+//				"update a set a.OWNERSHIP = b.ownership from [payout].[dbo].[ReversalReprocess] a, [payout].[dbo].[tbl_Nature_OF_Refund] b where a.PaymentType=b.Type and a.Vendor='Prodata' and b.vendor='Prodata' and a.OWNERSHIP is null");
 //		
 //		jdbctemplate.update(
-//				"update  [payout].[dbo].[ReversalReprocesscopy] set OWNERSHIP=Vendor where OWNERSHIP is null and Vendor !='PRODATA/CAMS'");
+//				"update  [payout].[dbo].[ReversalReprocess] set OWNERSHIP=Vendor where OWNERSHIP is null and Vendor !='PRODATA/CAMS'");
 		jdbctemplate.update(
-				"update  [payout].[dbo].[ReversalReprocesscopy] set Vendor='PRODATA' ,OWNERSHIP='Shrimant Belvekar' where CAST(Amount AS decimal(18, 2)) >= 200000 and Vendor='PRODATA/CAMS'");
+				"update  [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA' ,OWNERSHIP='Shrimant Belvekar' where CAST(Amount AS decimal(18, 2)) >= 200000 and Vendor='PRODATA/CAMS'");
 		jdbctemplate.update(
-				"update  [payout].[dbo].[ReversalReprocesscopy] set Vendor='CAMS' ,OWNERSHIP='CAMS' where CAST(Amount AS decimal(18, 2)) < 200000 and Vendor='PRODATA/CAMS'");
+				"update  [payout].[dbo].[ReversalReprocess] set Vendor='CAMS' ,OWNERSHIP='CAMS' where CAST(Amount AS decimal(18, 2)) < 200000 and Vendor='PRODATA/CAMS'");
 		jdbctemplate.update(
-				"update  [payout].[dbo].[ReversalReprocesscopy] set Vendor='IPRU',OWNERSHIP='IPRU' where PaymentType is null or PaymentType=''");
+				"update  [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='IPRU' where PaymentType is null or PaymentType=''");
 
 		jdbctemplate.update(
 				"update a set a.NewPRN=b.NewPRN,a.PrnAuthDate=b.PrnAuthDate,a.ReprocessPendingReason=b.ReprocessPendingReason,\r\n"
-						+ "a.FinalReprocessStatus=b.FinalReprocesStatus from  [payout].[dbo].[ReversalReprocesscopy] a,[payout].[dbo].[ReprocessUploadFile] b where a.PRNNo=b.OldPRNNo");
+						+ "a.FinalReprocessStatus=b.FinalReprocesStatus from  [payout].[dbo].[ReversalReprocess] a,[payout].[dbo].[ReprocessUploadFile] b where a.PRNNo=b.OldPRNNo");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set ReprocessPendingReason='Reprocess Pending' where ReprocessPendingReason is null");
+				"update [payout].[dbo].[ReversalReprocess] set ReprocessPendingReason='Reprocess Pending' where ReprocessPendingReason is null");
 		jdbctemplate.update(
-				"update  [payout].[dbo].[ReversalReprocesscopy] set FinalReprocessStatus='Pending' where ReprocessPendingReason='Reprocess Pending'");
+				"update  [payout].[dbo].[ReversalReprocess] set FinalReprocessStatus='Pending' where ReprocessPendingReason='Reprocess Pending'");
 		jdbctemplate.update(
-				"update  [payout].[dbo].[ReversalReprocesscopy]  set [Aging Tat]='30 days above' where [Aging Tat] is null");
+				"update  [payout].[dbo].[ReversalReprocess]  set [Aging Tat]='30 days above' where [Aging Tat] is null");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocesscopy] set DecisionReason='Cordys Reversal' where Mode='1' and (DecisionReason is null  or DecisionReason='')");
+				"update [payout].[dbo].[ReversalReprocess] set DecisionReason='Cordys Reversal' where Mode='1' and (DecisionReason is null  or DecisionReason='')");
 
 
 

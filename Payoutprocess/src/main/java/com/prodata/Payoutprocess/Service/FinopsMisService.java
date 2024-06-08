@@ -47,7 +47,7 @@ public interface FinopsMisService {
 
 	public void insertcordysData(BigInteger date, String CHDRNUM, String CNTTYPE, String STATCODE, String BATCTRCDE,
 			String SPLINDIC, BigInteger TRANSACTION_DATE, BigInteger OCCDATE, BigInteger PTDATE, String USER_PROFILE,
-			String SURNAME1, String GIVENAME, BigInteger CLNTNUM, String TTMPRCNO, String SURNAME, String GIVNAME,
+			String SURNAME1, String GIVENAME, BigInteger CLNTNUM, BigInteger TTMPRCNO, String SURNAME, String GIVNAME,
 			BigInteger CLNTNUM1, BigDecimal SACSCURBAL, String Vender, List<MapSqlParameterSource> paramList);
 
 	public String insertcordysData(List<MapSqlParameterSource> paramList, HttpSession s);

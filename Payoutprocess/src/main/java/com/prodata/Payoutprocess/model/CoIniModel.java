@@ -4,7 +4,9 @@ public class CoIniModel {
 
 	String authDate, dueDate, policyNo, appNo, clientNo, ownerBeneficiaryName, assigneeName, amount, mode, type,
 			bifurcation, productCode, productName, prn, payeeName, reprocessPrn, reason, PayeeName2,accountNo, ifsc,
-			beneficiaryNameAsPerBank, rsStatus, remark, status, finalRemark, holdReason, actionedBy;
+			beneficiaryNameAsPerBank, rsStatus, remark, status, finalRemark, holdReason, actionedBy,
+			
+			seqNo,payDate,authDateClientMarger,clntNum,reqnNo,cheqNo,payAmt,reqnType,pymtSurc,chdrNum,remarkClientMarger;
 
 	public String getAuthDate() {
 		return authDate;
@@ -222,6 +224,96 @@ public class CoIniModel {
 		this.actionedBy = actionedBy;
 	}
 
+	
+	
+	public String getSeqNo() {
+		return seqNo;
+	}
+
+	public void setSeqNo(String seqNo) {
+		this.seqNo = seqNo;
+	}
+
+	public String getPayDate() {
+		return payDate;
+	}
+
+	public void setPayDate(String payDate) {
+		this.payDate = payDate;
+	}
+
+	public String getAuthDateClientMarger() {
+		return authDateClientMarger;
+	}
+
+	public void setAuthDateClientMarger(String authDateClientMarger) {
+		this.authDateClientMarger = authDateClientMarger;
+	}
+
+	public String getClntNum() {
+		return clntNum;
+	}
+
+	public void setClntNum(String clntNum) {
+		this.clntNum = clntNum;
+	}
+
+	public String getReqnNo() {
+		return reqnNo;
+	}
+
+	public void setReqnNo(String reqnNo) {
+		this.reqnNo = reqnNo;
+	}
+
+	public String getCheqNo() {
+		return cheqNo;
+	}
+
+	public void setCheqNo(String cheqNo) {
+		this.cheqNo = cheqNo;
+	}
+
+	public String getPayAmt() {
+		return payAmt;
+	}
+
+	public void setPayAmt(String payAmt) {
+		this.payAmt = payAmt;
+	}
+
+	public String getReqnType() {
+		return reqnType;
+	}
+
+	public void setReqnType(String reqnType) {
+		this.reqnType = reqnType;
+	}
+
+	public String getPymtSurc() {
+		return pymtSurc;
+	}
+
+	public void setPymtSurc(String pymtSurc) {
+		this.pymtSurc = pymtSurc;
+	}
+
+	public String getChdrNum() {
+		return chdrNum;
+	}
+
+	public void setChdrNum(String chdrNum) {
+		this.chdrNum = chdrNum;
+	}
+
+	public String getRemarkClientMarger() {
+		return remarkClientMarger;
+	}
+
+	public void setRemarkClientMarger(String remarkClientMarger) {
+		this.remarkClientMarger = remarkClientMarger;
+	}
+
 	@Override
 	public String toString() {
 		return "CoIniModel [authDate=" + authDate + ", dueDate=" + dueDate + ", policyNo=" + policyNo + ", appNo="
@@ -232,7 +324,10 @@ public class CoIniModel {
 				+ ", PayeeName2=" + PayeeName2 + ", accountNo=" + accountNo + ", ifsc=" + ifsc
 				+ ", beneficiaryNameAsPerBank=" + beneficiaryNameAsPerBank + ", rsStatus=" + rsStatus + ", remark="
 				+ remark + ", status=" + status + ", finalRemark=" + finalRemark + ", holdReason=" + holdReason
-				+ ", actionedBy=" + actionedBy + "]";
+				+ ", actionedBy=" + actionedBy + ", seqNo=" + seqNo + ", payDate=" + payDate + ", authDateClientMarger="
+				+ authDateClientMarger + ", clntNum=" + clntNum + ", reqnNo=" + reqnNo + ", cheqNo=" + cheqNo
+				+ ", payAmt=" + payAmt + ", reqnType=" + reqnType + ", pymtSurc=" + pymtSurc + ", chdrNum=" + chdrNum
+				+ ", remarkClientMarger=" + remarkClientMarger + "]";
 	}
 
 	public CoIniModel(String authDate, String dueDate, String policyNo, String appNo, String clientNo,
@@ -274,6 +369,22 @@ public class CoIniModel {
 	public CoIniModel() {
 		super();
 		// TODO Auto-generated constructor stub
+	}
+
+	public CoIniModel(String payDate, String authDateClientMarger, String clntNum, String reqnNo,
+			String cheqNo, String payAmt, String reqnType, String pymtSurc, String chdrNum, String remarkClientMarger) {
+		super();
+	
+		this.payDate = payDate;
+		this.authDateClientMarger = authDateClientMarger;
+		this.clntNum = clntNum;
+		this.reqnNo = reqnNo;
+		this.cheqNo = cheqNo;
+		this.payAmt = payAmt;
+		this.reqnType = reqnType;
+		this.pymtSurc = pymtSurc;
+		this.chdrNum = chdrNum;
+		this.remarkClientMarger = remarkClientMarger;
 	}
 
 	

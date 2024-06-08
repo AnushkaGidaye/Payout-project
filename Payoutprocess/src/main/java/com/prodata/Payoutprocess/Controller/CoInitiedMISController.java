@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Companyinitiated.ClientMargerBoController;
+import com.prodata.Payoutprocess.Companyinitiated.ClientMargerExport;
 import com.prodata.Payoutprocess.Companyinitiated.CoIniContractBoUpload;
 import com.prodata.Payoutprocess.Companyinitiated.CoIniMISExport;
 import com.prodata.Payoutprocess.Companyinitiated.CoIniReversalUploadContro;
@@ -105,6 +107,10 @@ public class CoInitiedMISController {
 
 			fileProcessor = context.getBean(CoIniReversalUploadContro.class);
 
+		}else if ("ClientMargerBo".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ClientMargerBoController.class);
+
 		}
 
 		else {
@@ -136,6 +142,10 @@ public class CoInitiedMISController {
 		}else if (response.equals("RevSucess")) {
 
 			model.addAttribute("validationMessage", "Reversal Reprocess File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("clientMargerBoSucess")) {
+
+			model.addAttribute("validationMessage", "ClientMargerBo File Sucessfully Uploaded ...!");
 
 		}
 
@@ -188,6 +198,10 @@ public class CoInitiedMISController {
 			if ("CoInitiatedMIS".equalsIgnoreCase(conInidropdown)) { // done
 
 				export = context.getBean(CoIniMISExport.class);
+
+			}else if ("Client Merger".equalsIgnoreCase(conInidropdown)) { 
+
+				export = context.getBean(ClientMargerExport.class);
 
 			}
 

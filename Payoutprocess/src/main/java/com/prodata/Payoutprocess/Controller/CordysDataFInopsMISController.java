@@ -79,11 +79,16 @@ public class CordysDataFInopsMISController implements UploadProcessor {
 				String cnum = row.getCell(12).getRawValue();
 				BigInteger CLNTNUM = "".equals(cnum) ||cnum==null? null : new BigInteger(cnum);
 //				String CLNTNUM = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
-				String TTMPRCNO = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
+				
+				String tnum = row.getCell(13).getRawValue();
+				BigInteger TTMPRCNO = "".equals(tnum) ||tnum==null? null : new BigInteger(tnum);
+//				String TTMPRCNO = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
 				String SURNAME = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
 				String GIVNAME = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
+				
+//
 				String cnu = row.getCell(16).getRawValue();
-				BigInteger CLNTNUM1 = "".equals(cnu) ||cnu==null? null : new BigInteger(cnu);
+                BigInteger CLNTNUM1 = "".equals(cnu) ||cnu==null? null : new BigInteger(cnu);
 //				String CLNTNUM1 = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
 				
 				String sal = row.getCell(17).getRawValue();
@@ -92,7 +97,7 @@ public class CordysDataFInopsMISController implements UploadProcessor {
 //				String x1 = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 //				String x2 = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
 //				String x3 = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
-				String Vender = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
+				String Vender = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();
 
 				finopsMisService.insertcordysData(date, CHDRNUM, CNTTYPE, STATCODE, BATCTRCDE, SPLINDIC,
 						TRANSACTION_DATE, OCCDATE, PTDATE, USER_PROFILE, SURNAME1, GIVENAME, CLNTNUM, TTMPRCNO, SURNAME,

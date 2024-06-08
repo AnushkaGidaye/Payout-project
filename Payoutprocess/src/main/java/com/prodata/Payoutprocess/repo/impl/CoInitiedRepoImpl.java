@@ -157,6 +157,13 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 
 	
 	@Override
+	public String insertClientMargerBo(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	
+	@Override
 	public List<CoIniModel> coIniMISExportfile(String startdate, String enddate) {
 
 		final String query = "select AuthDate,DueDate,PolicyNo,AppNo,ClientNo,OwnerBeneficiaryName,AssigneeName,Amount,Mode,Type,Bifurcation,ProductCode,ProductName,PRN,PayeeName,ReprocessPRN,Reason,PayeeName,\r\n"
@@ -200,6 +207,33 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 		}
 		return true;
 	}
+
+	@Override
+	public List<CoIniModel> clientMargerExportfile(String startdate, String enddate) {
+		
+		jdbctemplate.update("update a set a.OwnRemark=b.BoOwnRemark from [payout].[dbo].[tbl_ClientMargerExport] a ,[payout].[dbo].[tbl_ClientMargerBo] b where a.CHDRNUM=b.ContractNumber");
+
+		final String query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,'',AMOUNT,REQNTYPE,PYMTSURC,CHDRNUM,OwnRemark from [payout].[dbo].[tbl_ClientMargerExport] where OwnRemark='CM' and   upl_date  between '"
+				+ startdate + "' and '" + enddate + "'"; 
+
+		System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<CoIniModel>>() {
+			@Override
+			public List<CoIniModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<CoIniModel> studentList = new ArrayList<CoIniModel>();
+				while (rs.next()) {
+					CoIniModel student = new CoIniModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
 
 
 }

@@ -175,7 +175,20 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return rowAff.toString();
 	}
 
+	@Override
+	public String insertDetachmentList(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
 
+	
+	@Override
+	public String insertRepatconList(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+	
 	@Override
 	public List<UserModel> fetchEmpId() {
 
@@ -367,6 +380,10 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 			return marque;
 		}
 	}
+
+
+
+	
 
 	
 	

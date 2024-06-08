@@ -140,4 +140,15 @@ public interface BaseFileUploadService {
 			String totalAmt, String remark2, String nextPayDate, List<MapSqlParameterSource> paramList);
 
 	public String insert_Annuity_Basefile(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+	public void insertDeatchment(String policy, String type, String payoutDate, String callid,List<MapSqlParameterSource> paramList);
+
+	public String insertDeatchment(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+	public void insertRepatConFile(String policy, String type, String payoutDate, String remark,String reason ,List<MapSqlParameterSource> paramList);
+
+	public String insertRepatConFile(List<MapSqlParameterSource> paramList, HttpSession s);
+	
 }
