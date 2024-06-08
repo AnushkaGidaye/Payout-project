@@ -121,7 +121,17 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(GlQuery_UploadT30.class);
 
+		}else if ("Detachment Done".equalsIgnoreCase(dropdownfiles)) {
+			
+			fileProcessor = context.getBean(DetachmentDoneUploadCon.class);
+			
+		} else if ("Repat Confirmation".equalsIgnoreCase(dropdownfiles)) {
+			
+			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
+			
 		}
+		
+		
 		
 		
 		else {
@@ -186,6 +196,14 @@ public class BaseFile_UploadController {
 		} else if(response.equals("BasicDEpm")) {
 			
 			model.addAttribute("validationMessageass", "Basic D Epm File Sucessfully Uploaded");
+			
+		}else if(response.equals("successRepat")) {
+			
+			model.addAttribute("validationMessageass", "Repat Confirmation File Sucessfully Uploaded");
+			
+		}else if(response.equals("successDetach")) {
+			
+			model.addAttribute("validationMessageass", "Detachment File Sucessfully Uploaded");
 			
 		}
 		else if (response.equals("column")) {
