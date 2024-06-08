@@ -29,6 +29,11 @@ public class SruServiceImpl implements SruService {
 	public boolean insertSruData(SruModel assignment, String policyno) {
 		return assignmentbasedrepo.insertSruData(assignment, policyno);
 	}
+	
+	@Override
+	public boolean insertSruDataSplit(SruModel assignment, String policyno, String callId, HttpSession s) {
+		return assignmentbasedrepo.insertSruDataSplit(assignment, policyno,callId,s);
+		}
 
 	@Override
 	public boolean insertNameChecking(SruModel assignment, String policyno) {
@@ -134,5 +139,7 @@ public class SruServiceImpl implements SruService {
 	public List<SruModel> sruWebEftResolveList(HttpSession s) {
 		return assignmentbasedrepo.sruWebEftResolveList(s);
 	}
+
+	
 
 }

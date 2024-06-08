@@ -217,6 +217,28 @@ public class CoInitedServiceImpl implements CoInitedService {
 	
 	// ================================================================================================================================================================================================
 
+	@Override
+	public String insertClientMargerBo(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_ClientMargerBo]");
+        String sql = "insert into [payout].[dbo].[tbl_ClientMargerBo]([CustomerClientNumber],[ContractNumber],[upl_date],[upl_name]) values "
+				+ "(:customerClientNumber,:contractNumber,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		return coInitedRepo.insertReversalReprocess(sql, paramList);
+	}
+
+	@Override
+	public void insertClientMargerBo(String customerClientNumber, String contractNumber,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("customerClientNumber", customerClientNumber);
+		param.addValue("contractNumber", contractNumber);
+		paramList.add(param);
+
+	}
+	
+	// ================================================================================================================================================================================================
+
 	public int uplSamplingStatus() {
 
 		int flag = 0;
@@ -250,6 +272,8 @@ public class CoInitedServiceImpl implements CoInitedService {
 		}
 		return flag;
 	}
+
+
 
 
 

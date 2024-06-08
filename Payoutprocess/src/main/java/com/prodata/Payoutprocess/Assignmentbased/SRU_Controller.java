@@ -118,10 +118,17 @@ public class SRU_Controller {
 			RedirectAttributes attributes) {
 		String sr = sru.getId();
 		if (sru.getSplitadddiscr() != null && !sru.getSplitadddiscr().equals("")) {
+// Other Disc Reason
+			srurepo.updateSplitDiscrepancy(sru, s);
+			return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
+		}
+
+		if (sru.getSplitdiscripancytag() != null && !sru.getSplitdiscripancytag().equals("")) {
 
 			srurepo.updateSplitDiscrepancy(sru, s);
 			return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
 		}
+
 		if (sru.getSplitadddiscr() == null || sru.getSplitadddiscr().equals("")) {
 
 			srurepo.updateSplitPayment(sru, s);
@@ -408,6 +415,44 @@ public class SRU_Controller {
 		return null;
 
 	}
+
+	// =========================Split Data Insert============================
+	@PostMapping("/savesplitpooja")
+	public String savesplitpooja(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute SruModel assignment,
+			@RequestParam("policyno") String policyno, @RequestParam("callid") String callId,
+			@RequestParam("status") String status, Model m, HttpSession s, RedirectAttributes attributes) {try {
+
+				String sr = assignment.getId();
+
+				if (status.equals("dePool")) {
+
+					assignmentservice.insertSruDataSplit(assignment, policyno, callId, s);
+
+					return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
+
+				} 
+//				else if (status.equals("discrepancyPool")) {
+//
+//					assignmentservice.insertSruData(assignment, policyno);
+//
+//					return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
+//
+//				} else if (status.equals("others")) {
+//
+//					assignmentservice.insertOtherData(assignment, policyno);
+//
+//					return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
+//
+//				}
+
+			} catch (Exception e) {
+
+				e.printStackTrace();
+			}
+
+			return null;
+
+		}
 
 	// ================================================================================================================================================================================================================
 

@@ -28,10 +28,16 @@ public interface CoInitedRepo {
 	public String insert_payoutContractLevel(String query, List<MapSqlParameterSource> params); 
 	
 	public String insertReversalReprocess(String query, List<MapSqlParameterSource> params); 
+	
+	public String insertClientMargerBo(String query, List<MapSqlParameterSource> params); 
+
 
 
 	//=====================Export============================
 	
 	List<CoIniModel> coIniMISExportfile(String startdate, String enddate);
+	
+	List<CoIniModel> clientMargerExportfile(String startdate, String enddate);
+
 
 }

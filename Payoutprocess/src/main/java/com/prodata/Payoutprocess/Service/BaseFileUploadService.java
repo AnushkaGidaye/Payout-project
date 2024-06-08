@@ -141,6 +141,19 @@ public interface BaseFileUploadService {
 
 	public String insert_Annuity_Basefile(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+	public void insertDeatchment(String policy, String type, String payoutDate, String callid,List<MapSqlParameterSource> paramList);
+
+	public String insertDeatchment(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+	public void insertRepatConFile(String policy, String type, String payoutDate, String remark,String reason ,List<MapSqlParameterSource> paramList);
+
+	public String insertRepatConFile(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+
+
 	public void insertbasicd_fileT30(String contractno, String customerclientno, String custfullname,
 			String policystatus, String applicationno, List<MapSqlParameterSource> paramList);
 
@@ -186,12 +199,13 @@ public interface BaseFileUploadService {
 			Date recvdate, List<MapSqlParameterSource> paramList);
 
 	public String insertemp_fileT30(List<MapSqlParameterSource> paramList, HttpSession s);
-
-	public void insertnameMisMarchIpru(String contractno, String applicationno, String payoutdate, String accountno,
+ 
+  public void insertnameMisMarchIpru(String contractno, String applicationno, String payoutdate, String accountno,
 			String ifsccode, String custname, String clientno, String onersname, String makersremark,
 			String samplerremark, String ipruremark, List<MapSqlParameterSource> paramList);
 
 	public String insertnameMisMarchIpru(List<MapSqlParameterSource> paramList, HttpSession s);
+
 }
 
 

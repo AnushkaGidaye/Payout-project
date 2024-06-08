@@ -75,6 +75,9 @@ public interface SruRepo {
 	String updateSplitDiscrepancy(SruModel sru,HttpSession s);
 
 	String updateSplitPayment(SruModel sru,HttpSession s);
+
+
+	boolean insertSruDataSplit(SruModel assignment, String policyno, String callId, HttpSession s);
 	
 //	/List<SruModel> sruWebEftResolveList(HttpSession s);
 
