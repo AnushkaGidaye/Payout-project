@@ -1692,6 +1692,8 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 
 
+	  
+ 
 
 
 
@@ -1711,7 +1713,6 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		  
 		  fourthRegSubyTypeTable (workbook, sheet1) ;
 		  
-		 
 
 
 		
