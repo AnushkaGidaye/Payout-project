@@ -97,5 +97,7 @@ public interface BaseFileUploadRepo {
 
 	public List<String> fetchFileNameT01();
 
+	public String insertnameMisMarchIpru(String sql, List<MapSqlParameterSource> paramList);
+
 
 }

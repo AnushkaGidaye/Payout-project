@@ -15,8 +15,96 @@ $(document).ready(function() {
 //			  $("#nrenroind").val('NRO');
 //			  
 //         }
+
+ 
+//    var optionsToHide = [
+////		"MandateVerificationFile",
+////        "PaymentCreationFile",
+////        "Re1AuthenticationFile",
+////        "IBankManualFile",
+////        "HoldBifurcationFile",
+////        "BulkCallCreationFile",
+////        "DiscrepancyCheckingStatus",
+//        "180SummaryFile",
+//        "BaseFileReport",
+//        "180DailyStatus",
+//        "180ConsoReport",
+//        "CoinitiatedPayoutfile",
+//        "CoinitiatedEpmPayoutfile",
+//        "MandateAttach",
+////        "MandateAttachT180Cases",
+//        "MandateDetach"
+////        "BulkCallCreationFormat",
+////        "CoinitiatedMisSummery"
+//    ];
+//
+//    var optionsToShowT180 = ["180SummaryFile", "180ConsoReport", "180DailyStatus"];
+//    var optionsToShowT04 = ["CoinitiatedPayoutfile", "CoinitiatedEpmPayoutfile", "MandateAttach","MandateDetach"];
+//	var optionsToShowT01 = ["CoinitiatedEpmPayoutfile"];
+//
+//    function updateDropdown() {
+//		var T180options = $("#dropdownfilesupl option");
+//		var optionsValues = [];
+//
+//		T180options.each(function() {
+//			optionsValues.push($(this).val()); // Add each option's value to the array
+//		});
+//		    var fourthOptionValue = optionsValues[4];
+//
+//        var selectedValue = $("#dropdownfilesupl").val();
+//
+//        if (fourthOptionValue == 'Epm File-180') {
+//            $('#dropdownfiles option').each(function() {
+//                if (optionsToShowT180.includes($(this).val())) {
+//                    $(this).show();
+//                } else {
+//                    $(this).hide();
+//                }
+//            });
+//            
+//        } 
+// 
+//		else if (fourthOptionValue == 'Epm File-04') {
+//			$('#dropdownfiles option').each(function() {
+//				if (optionsToShowT04.includes($(this).val())) {
+//					$(this).show();
+//				} else {
+//					$(this).hide();
+//				}
+//			});
+//
+//		} 
+//		else if (fourthOptionValue == 'Epm File-01') {
+//			$('#dropdownfiles option').each(function() {
+//				if (optionsToShowT01.includes($(this).val())) {
+//					$(this).show();
+//				} else {
+//					$(this).hide();
+//				}
+//			});
+//
+//		} 
+//        else {
+//            $('#dropdownfiles option').each(function() {
+//                $(this).hide();
+//            });
+//        }
+//        
+//      
+//       
+//    }
+//    
+// 
+//
+//    // Initial update on page load
+//    updateDropdown();
+//
+//    // Update on change
+//    $('#dropdownfilesupl').change(function() {
+//        updateDropdown();
+//    });
     
-	
+        
 	$("#coinidisbtn").hide();
 	$("#dropdownfiles").change(function() {
 		var selectedValue = $("#dropdownfiles").val();

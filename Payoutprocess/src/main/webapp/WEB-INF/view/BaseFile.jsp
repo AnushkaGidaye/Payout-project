@@ -106,27 +106,27 @@
 					<li><a
 						href="../basefileprocess/discrepancyCase?status=discrepancyCase">Discrepancy
 							Pool</a></li>
-<!-- 					<li><a href="../basefileprocess/UploadFIleT180">Upload FIle</a></li> -->
+					<li><a href="../basefileprocess/UploadFIleT180">Upload FIle</a></li>
 
 				</ul>
 			</li>
 
-<!-- 			<li>T - 30 -->
-<!-- 				<ul class="sub-menu"> -->
-<!-- 					<li><a href="../baseFileT_30/DataEntry?status=DataEntry">Data -->
-<!-- 							Entry Pool</a></li> -->
+			<li>T - 30
+				<ul class="sub-menu">
+					<li><a href="../baseFileT_30/DataEntry?status=DataEntry">Data
+							Entry Pool</a></li>
 
-<!-- 					<li><a href="../baseFileT_30/partialOk?status=partialOk">Partial -->
-<!-- 							Ok</a></li> -->
-<!-- 					<li><a -->
-<!-- 						href="../baseFileT_30/NeedToBeCheck?status=NeedToBeCheck">Need -->
-<!-- 							To Be Check</a></li> -->
-<!-- 					<li><a href="../baseFileT_30/Discrepancy?status=Discrepancy">Discrepancy</a></li> -->
+					<li><a href="../baseFileT_30/partialOk?status=partialOk">Partial
+							Ok</a></li>
+					<li><a
+						href="../baseFileT_30/NeedToBeCheck?status=NeedToBeCheck">Need
+							To Be Check</a></li>
+					<li><a href="../baseFileT_30/Discrepancy?status=Discrepancy">Discrepancy</a></li>
 
-<!-- 					<li><a href="../basefileprocess/UploadFIleT30">Upload FIle</a></li> -->
+					<li><a href="../basefileprocess/UploadFIleT30">Upload FIle</a></li>
 
-<!-- 				</ul> -->
-<!-- 			</li> -->
+				</ul>
+			</li>
 
 			<li>T - 04
 				<ul class="sub-menu">
@@ -139,7 +139,7 @@
 						href="../baseFileT_04/NeedToBeCheck?status=NeedToBeCheck">Need
 							To Be Check</a></li>
 					<li><a href="../baseFileT_04/Discrepancy?status=Discrepancy">Discrepancy</a></li>
-<!-- 					<li><a href="../basefileprocess/UploadFIleT04">Upload FIle</a></li> -->
+					<li><a href="../basefileprocess/UploadFIleT04">Upload FIle</a></li>
 
 
 				</ul>
@@ -157,7 +157,7 @@
 
 					<li><a href="../baseFileT_01/Discrepancy?status=Discrepancy">Discrepancy</a></li>
 
-<!-- 					<li><a href="../basefileprocess/UploadFIleT01">Upload FIle</a></li> -->
+					<li><a href="../basefileprocess/UploadFIleT01">Upload FIle</a></li>
 
 				</ul>
 			</li>
@@ -213,10 +213,11 @@
 										<div class="row">
 											<div class="col-md-6 mb-4">
 												<div class="form-outline">
-													<select name="dropdownfiles" id="dropdownfiles"
+													<select name="dropdownfiles" id="dropdownfilesupl"
 														class="selectpicker show-menu-arrow form-control form-control-md ">
 
-														<option>--------select--------</option>
+     												<option value="Upload">-----Upload-----</option>  
+ 
 														<c:forEach var="uploadList" items="${uploadList}">
 															<option value="${uploadList}">${uploadList}</option>
 														</c:forEach>
@@ -299,32 +300,58 @@
 
 										<h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Download
 											Your Excel</h5>
+											
+											<div class="form-outline" style="margin-bottom: 20px;">
+  											  <select name="coinitiateddropdown" id="dropdownfiles" 
+    											class="selectpicker show-menu-arrow form-control form-control-md ">
+    												<option value="Download">-----Download-----</option>  
+<!--         									
+<!--         										<option value="MandateVerificationFile">Mandate Verification File</option> -->
+<!--         										<option value="PaymentCreationFile">Payment Creation File</option> -->
+<!--         										<option value="Re1AuthenticationFile">Re1 Authentication File</option> -->
+<!--         										<option value="IBankManualFile">IBank Manual File</option> -->
+<!--         										<option value="HoldBifurcationFile">Hold Bifurcation File</option> -->
+<!--        											<option value="BulkCallCreationFile">Bulk Call Creation File</option> -->
+<!--         										<option value="BaseFileReport">Base File Report</option> -->
+<!--         										<option value="DiscrepancyCheckingStatus">Discrepancy Checking Status</option> -->
+        										<option >180 Summary File</option>
+        										<option >180 Daily Status</option>
+        										<option>180 Conso Report</option>
+        										<option>Co-initiated Payoutfile</option>
+        										<option>Co-initiated Epm Payoutfile</option>
+        										<option value="MandateAttach">Mandate Attach</option>
+<!--         										<option value="MandateAttachT180Cases">Mandate Attach T180 Cases</option> -->
+        										<option value="MandateDetach">Mandate Detach</option>
+<!--         										<option value="BulkCallCreationFormat">Bulk Call Creation Format</option> -->
+<!--         										<option value="CoinitiatedMisSummery">Coinitiated Mis Summery</option> -->
+    </select>
+</div>
 
-										<div class="form-outline" style="margin-bottom: 20px;">
+<!-- 										<div class="form-outline" style="margin-bottom: 20px;"> -->
 
-											<select name="coinitiateddropdown" id="dropdownfiles"
-												class="selectpicker show-menu-arrow form-control form-control-md ">
+<!-- 											<select name="coinitiateddropdown" id="dropdownfiles" -->
+<!-- 												class="selectpicker show-menu-arrow form-control form-control-md "> -->
 
-												<option>Mandate Verification File</option>
-												<option>Payment Creation File</option>
-												<option>Re1 Authentication File</option>
-												<option>I Bank Manual File</option>
-												<option>Hold Bifurcation File</option>
-												<option>Bulk call Creation File</option>
-												<option>180 Summary File</option>
-												<option>Base File Report</option>
-												<option>180 Daily Status</option>
-												<option>180 Conso Report</option>
-												<option>Discrepancy Checking Status</option>
-												<option>Co-initiated Payoutfile</option>
-												<option>Co-initiated Epm Payoutfile</option>
-												<option>Mandate Attach</option>
-												<option>Mandate Attach T180 Cases</option>
-												<option>Mandate Detach</option>
-												<option>Bulk Call Creation Format</option>
-												<option>Coinitiated Mis Summery</option>
-											</select>
-										</div>
+<!-- 												<option>Mandate Verification File</option> -->
+<!-- 												<option>Payment Creation File</option> -->
+<!-- 												<option>Re1 Authentication File</option> -->
+<!-- 												<option>I Bank Manual File</option> -->
+<!-- 												<option>Hold Bifurcation File</option> -->
+<!-- 												<option>Bulk call Creation File</option> -->
+<!-- 												<option>180 Summary File</option> -->
+<!-- 												<option>Base File Report</option> -->
+<!-- 												<option>180 Daily Status</option> -->
+<!-- 												<option>180 Conso Report</option> -->
+<!-- 												<option>Discrepancy Checking Status</option> -->
+<!-- 												<option>Co-initiated Payoutfile</option> -->
+<!-- 												<option>Co-initiated Epm Payoutfile</option> -->
+<!-- 												<option>Mandate Attach</option> -->
+<!-- 												<option>Mandate Attach T180 Cases</option> -->
+<!-- 												<option>Mandate Detach</option> -->
+<!-- 												<option>Bulk Call Creation Format</option> -->
+<!-- 												<option>Coinitiated Mis Summery</option> -->
+<!-- 											</select> -->
+<!-- 										</div> -->
  
 										<div class="row">
 											<div class="col-md-6 mb-4">

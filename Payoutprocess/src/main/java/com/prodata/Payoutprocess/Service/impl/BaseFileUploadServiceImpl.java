@@ -803,4 +803,34 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertemp_fileT30(sql, paramList);
 	}
 
+	@Override
+	public void insertnameMisMarchIpru(String contractno, String applicationno, String payoutdate, String accountno,
+			String ifsccode, String custname, String clientno, String onersname, String makersremark,
+			String samplerremark, String ipruremark, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("applicationno", applicationno);
+		param.addValue("payoutdate", payoutdate);
+		param.addValue("accountno", accountno);
+		param.addValue("ifsccode", ifsccode);
+		param.addValue("custname", custname);
+		param.addValue("clientno", clientno);
+		param.addValue("onersname", onersname);
+		param.addValue("makersremark", makersremark);
+		param.addValue("samplerremark", samplerremark);
+		param.addValue("ipruremark", ipruremark);
+		
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertnameMisMarchIpru(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[NameismatchIpruT180]");
+
+		String sql = "insert into [payout].[dbo].[NameismatchIpruT180](contractno,applicationno,payoutdate,accountno,ifsccode,custname,clientno,onersname,makersremark,samplerremark,ipruremark) \r\n"
+				+ "values(:contractno,:applicationno,:payoutdate,:accountno,:ifsccode,:custname,:clientno,:onersname,:makersremark,:samplerremark,:ipruremark)";
+		return companyinitiateduplrepo.insertnameMisMarchIpru(sql, paramList);
+	}
+
 }

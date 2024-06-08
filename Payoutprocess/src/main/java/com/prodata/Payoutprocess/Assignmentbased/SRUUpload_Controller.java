@@ -62,7 +62,15 @@ public class SRUUpload_Controller {
 
 			fileProcessor = context.getBean(EmailCase_Upload.class);
 
-		} else {
+		}
+
+		else if ("PRN Upload".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PRN_Upload_SRU.class);
+
+		}
+
+		else {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File Name");
 
@@ -154,6 +162,12 @@ public class SRUUpload_Controller {
 			model.addAttribute("listOfCount", l);
 
 			model.addAttribute("validationMessageass", "RE1 MIS File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("PRNfilesucess")) {
+
+			model.addAttribute("validationMessageass", "PRN File Sucessfully Uploaded ...!");
 
 		}
 
