@@ -123,7 +123,7 @@ public class BaseFile_UploadController {
 
  	}else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
+			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class); 
  
 		}else if ("Detachment Done".equalsIgnoreCase(dropdownfiles)) {
 			
@@ -133,10 +133,7 @@ public class BaseFile_UploadController {
 			
 			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
 		 	}
-		
-		
-		
-		
+		 
 		else {
 
 			model.addAttribute("notvalidationMessageass", "Plase Select Dropdown");
