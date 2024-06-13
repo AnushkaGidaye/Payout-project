@@ -1096,6 +1096,27 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 			});
 		}
 
+	@Override
+	public List<Export_SamplingFile> co_InitiatedMISSummary(String startdate, String enddate) {
+
+	 		final String query = "select contractno,maturitydate,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark, sheet_BeneName,clientnumber,T04_Remarks,remark,assignto,processdate from [payout].[dbo].[payoutfile] where  contractno in ('62181869','63057374','63276207','63247295','62225651','62161740','62193328','62228158','63122843','62166824','62280331','48829167')";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),rs.getString(17),rs.getString(18),null);
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
 	
 
 

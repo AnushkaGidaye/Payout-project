@@ -113,6 +113,13 @@ public class BaseFile_ExportController {
 				export = context.getBean(CoinitedMisPivotController.class);
 
 			}
+
+			else if ("T180 Mis Report".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(T180MISExport.class);
+
+			}
+
 			
 
 			response = export.fileexport(startdate, enddate, s);
