@@ -104,7 +104,186 @@ $(document).ready(function() {
 //        updateDropdown();
 //    });
     
-        
+    function getValue(id) {
+        var text = $("#" + id).text();
+        var num = parseFloat(text.replace(/,/g, '')); // Remove commas and convert to float
+        return isNaN(num) ? 0 : num;
+    }
+  
+    var first = getValue("1P");
+    var sec = getValue("2P");
+    var third = getValue("3P");
+    var fourth = getValue("4P");
+    var fifth = getValue("5P");
+    var six = getValue("6P");
+    var seven = getValue("7P");
+    var eight = getValue("8P");
+    var nine = getValue("9P");
+
+    var total = first + sec + third + fourth + fifth + six + seven + eight + nine;
+
+    $("#total").text(total.toLocaleString());
+    
+     var firstok = getValue("ok1");
+    var secok = getValue("ok2");
+    var thirdok = getValue("ok3");
+    var fourthok = getValue("ok4");
+    var fifthok = getValue("ok5");
+    var sixok = getValue("ok6");
+    var sevenok = getValue("ok7");
+    var eightok = getValue("ok8");
+    var nineok = getValue("ok9");
+    
+     var totalok = firstok + secok + thirdok + fourthok + fifthok + sixok + sevenok + eightok + nineok;
+
+    $("#totalok").text(totalok.toLocaleString());
+
+  var firstnoman = getValue("noman1");
+    var secnoman = getValue("noman2");
+    var thirdnoman = getValue("noman3");
+    var fourthnoman = getValue("noman4");
+    var fifthnoman = getValue("noman5");
+    var sixnoman = getValue("noman6");
+    var sevennoman = getValue("noman7");
+    var eightnoman = getValue("noman8");
+    var ninenoman = getValue("noman9");
+    
+     var totalnoman = firstnoman + secnoman + thirdnoman + fourthnoman + fifthnoman + sixnoman + sevennoman + eightnoman + ninenoman;
+
+    $("#totalnoman").text(totalnoman.toLocaleString());
+
+  var firstde = getValue("detach1");
+    var secde = getValue("detach2");
+    var thirdde = getValue("detach3");
+    var fourthde = getValue("detach4");
+    var fifthde = getValue("detach5");
+    var sixde = getValue("detach6");
+    var sevende = getValue("detach7");
+    var eightde = getValue("detach8");
+    var ninede = getValue("detach9");
+    
+     var totalde = firstde + secde + thirdde + fourthde + fifthde + sixde + sevende + eightde + ninede;
+
+    $("#totaldetach").text(totalde.toLocaleString());
+    
+	var firstepm = getValue("epm1");
+	var secepm = getValue("epm2");
+	var thirdepm = getValue("epm3");
+	var fourthepm = getValue("epm4");
+	var fifthepm = getValue("epm5");
+	var sixepm = getValue("epm6");
+	var sevenepm = getValue("epm7");
+	var eightepm = getValue("epm8");
+	var nineepm = getValue("epm9");
+    
+     var totalepm = firstepm + secepm + thirdepm + fourthepm + fifthepm + sixepm + sevenepm + eightepm + nineepm;
+
+    $("#totalepmpen").text(totalepm.toLocaleString());
+    
+    var firstdetpen = getValue("detpen1");
+	var secdetpen = getValue("detpen2");
+	var thirddetpen = getValue("detpen3");
+	var fourthdetpen = getValue("detpen4");
+	var fifthdetpen = getValue("detpen5");
+	var sixdetpen = getValue("detpen6");
+	var sevendetpen = getValue("detpen7");
+	var eightdetpen = getValue("detpen8");
+	var ninedetpen = getValue("detpen9");
+    
+     var totaldetpen = firstdetpen + secdetpen + thirddetpen + fourthdetpen + fifthdetpen + sixdetpen + sevendetpen + eightdetpen + ninedetpen;
+
+    $("#totaldetpen").text(totaldetpen.toLocaleString());
+
+
+    var firstrep = getValue("rep1");
+	var secrep = getValue("rep2");
+	var thirdrep = getValue("rep3");
+	var fourthrep = getValue("rep4");
+	var fifthrep = getValue("rep5");
+	var sixrep = getValue("rep6");
+	var sevenrep = getValue("rep7");
+	var eightrep = getValue("rep8");
+	var ninerep = getValue("rep9");
+    
+     var totalrep = firstrep + secrep + thirdrep + fourthrep + fifthrep + sixrep + sevenrep + eightrep + ninerep;
+
+    $("#totalreppen").text(totalrep.toLocaleString());
+    
+    var firstrec = getValue("rec1");
+	var secrec = getValue("rec2");
+	var thirdrec = getValue("rec3");
+	var fourthrec = getValue("rec4");
+	var fifthrec = getValue("rec5");
+	var sixrec = getValue("rec6");
+	var sevenrec = getValue("rec7");
+	var eightrec = getValue("rec8");
+	var ninerec = getValue("rec9");
+    
+     var totalrec = firstrec + secrec + thirdrec + fourthrec + fifthrec + sixrec + sevenrec + eightrec + ninerec;
+
+    $("#totalrecpen").text(totalrec.toLocaleString());
+  
+    
+    var firstrsone = getValue("rsone1");
+	var secrsone = getValue("rsone2");
+	var thirdrsone = getValue("rsone3");
+	var fourthrsone = getValue("rsone4");
+	var fifthrsone = getValue("rsone5");
+	var sixrsone = getValue("rsone6");
+	var sevenrsone = getValue("rsone7");
+	var eightrsone = getValue("rsone8");
+	var ninersone = getValue("rsone9");
+    
+     var totalrsone = firstrsone + secrsone + thirdrsone + fourthrsone + fifthrsone + sixrsone + sevenrsone + eightrsone + ninersone;
+
+    $("#totalrsone").text(totalrsone.toLocaleString());
+    
+    
+	var firstipru = getValue("ipru1");
+	var secipru = getValue("ipru2");
+	var thirdipru = getValue("ipru3");
+	var fourthipru = getValue("ipru4");
+	var fifthipru = getValue("ipru5");
+	var sixipru = getValue("ipru6");
+	var sevenipru = getValue("ipru7");
+	var eightipru = getValue("ipru8");
+	var nineipru = getValue("ipru9");
+
+	var totalipru = firstipru + secipru + thirdipru + fourthipru + fifthipru + sixipru + sevenipru + eightipru + nineipru;
+
+	$("#totalIpru").text(totalipru.toLocaleString());
+	
+		var firstnamemis = getValue("namemis1");
+	var secnamemis = getValue("namemis2");
+	var thirdnamemis = getValue("namemis3");
+	var fourthnamemis = getValue("namemis4");
+	var fifthnamemis = getValue("namemis5");
+	var sixnamemis = getValue("namemis6");
+	var sevennamemis = getValue("namemis7");
+	var eightnamemis = getValue("namemis8");
+	var ninenamemis = getValue("namemis9");
+
+	var totalnamemis = firstnamemis + secnamemis + thirdnamemis + fourthnamemis + fifthnamemis + sixnamemis + sevennamemis + eightnamemis + ninenamemis;
+
+	$("#totalNameMis").text(totalnamemis.toLocaleString());
+  
+  
+  	var firstgt = getValue("GT1");
+	var secgt = getValue("GT2");
+	var thirdgt = getValue("GT3");
+	var fourthgt = getValue("GT4");
+	var fifthgt = getValue("GT5");
+	var sixgt = getValue("GT6");
+	var sevengt = getValue("GT7");
+	var eightgt = getValue("GT8");
+	var ninegt = getValue("GT9");
+
+	var totalgt = firstgt + secgt + thirdgt + fourthgt + fifthgt + sixgt + sevengt + eightgt + ninegt;
+
+	$("#totalGT").text(totalgt.toLocaleString());
+/* var total = first + sec + third + fourth + fifth + six + seven + eight + nine;
+  $("#total").val() == total;*/
+         
 	$("#coinidisbtn").hide();
 	$("#dropdownfiles").change(function() {
 		var selectedValue = $("#dropdownfiles").val();

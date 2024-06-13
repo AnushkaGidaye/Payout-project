@@ -4,6 +4,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -510,6 +512,703 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	public String insertnameMisMarchIpru(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
+	}
+
+	@Override
+	public int baseProAugProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark!='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugOkToProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='OK TO PROCESS' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugNoMandateCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='No Mandate' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugDeatDoneCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugNoDetEpmCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where   Final_Remark='Discrepancy-EPM Request' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugDeatPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Deatchment Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugRepPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Repat Confirmation Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugRectPenount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugNotOneRsCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugIpruCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProAugCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+//==========================================jun========================================================================================================================================================================================================
+	@Override
+	public int baseProjunProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark!='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunOkToProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='OK TO PROCESS' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunNoMandateCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='No Mandate'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunDeatDoneCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunNoDetEpmCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where   Final_Remark='Discrepancy-EPM Request' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunDeatPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Deatchment Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunRepPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Repat Confirmation Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunRectPenount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunNotOneRsCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='One Rs Not Found' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunIpruCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjunCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	//=======================================jul=========================================
+	@Override
+	public int baseProjulProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark!='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulOkToProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='OK TO PROCESS' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulNoMandateCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='No Mandate'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulDeatDoneCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulNoDetEpmCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where   Final_Remark='Discrepancy-EPM Request' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulDeatPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where   Final_Remark='Discrepancy-Deatchment Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulRepPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Repat Confirmation Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulRectPenount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulNotOneRsCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='One Rs Not Found' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulIpruCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProjulCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+	//=======================================Sep=====================================================
+
+	@Override
+	public int baseProSepProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark!='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepOkToProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='OK TO PROCESS' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepNoMandateCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='No Mandate'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepDeatDoneCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepNoDetEpmCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where   Final_Remark='Discrepancy-EPM Request' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepDeatPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Deatchment Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepRepPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Repat Confirmation Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepRectPenount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepNotOneRsCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='One Rs Not Found' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepIpruCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProSepCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+	//=======================================Oct=========================================
+
+	@Override
+	public int baseProOctProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark!='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctOkToProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='OK TO PROCESS' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctNoMandateCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='No Mandate'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctDeatDoneCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctNoDetEpmCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where   Final_Remark='Discrepancy-EPM Request' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctDeatPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Deatchment Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctRepPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Repat Confirmation Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctRectPenount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctNotOneRsCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='One Rs Not Found' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctIpruCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+	//=======================================Nov=========================================
+
+	@Override
+	public int baseProNovProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark!='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProNovOkToProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='OK TO PROCESS' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProNovNoMandateCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark='No Mandate'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProNovDeatDoneCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProNovNoDetEpmCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where   Final_Remark='Discrepancy-EPM Request' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProNovDeatPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where    Final_Remark='Discrepancy-Deatchment Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseNovRepPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Repat Confirmation Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseNovRectPenount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseNovNotOneRsCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='One Rs Not Found' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseNovIpruCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Refer To IPRU' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseNovCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+//===================================================================================================================================================
+	@Override
+	public int baseProDecProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where finalRemark!='Refer To IPRU' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProDecOkToProCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProDecNoMandateCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where finalRemark='No Mandate'  AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProDecDeatDoneCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where  finalRemark='Discrepancy-Detachment Done' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProDecNoDetEpmCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where   finalRemark='Discrepancy-EPM Request' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProDecDeatPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where    finalRemark='Discrepancy-Deatchment Pending' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseDecRepPenCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where  finalRemark='Repat Confirmation Pending' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseDecRectPenount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where  finalRemark='DataEntryPool' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseDecNotOneRsCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where  finalRemark='One Rs Not Found' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseDecIpruCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where discripancyreason like '%Name Mismatch%' and finalRemark='Discrepancy' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseDecCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+				+ "", Integer.class);
+		
+		return count;
 	}
 
 

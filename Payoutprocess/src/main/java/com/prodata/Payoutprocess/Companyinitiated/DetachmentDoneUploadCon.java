@@ -52,11 +52,11 @@ public class DetachmentDoneUploadCon implements UploadProcessor {
 					break;
 							 
 
-				String policy = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
-				String type=row.getCell(2).getRawValue();
-//				String type = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
-				String payoutDate = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
-				String callId = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
+				String policy = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
+//				String type=row.getCell(1).getRawValue();
+				String type = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+				String payoutDate = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+				String callId = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 
 				uplfilesservice.insertDeatchment(policy, type, payoutDate, callId, paramList);;
 						
