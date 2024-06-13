@@ -122,4 +122,6 @@ public interface BaseFileExportService {
 	List<Export_SamplingFile> dataEntryPendingStatusFile();
 
 	List<Export_SamplingFile> DiscrepancyStatusReport(String startdate, String enddate);
+
+	List<Export_SamplingFile> co_InitiatedMISSummary(String startdate, String enddate);
 }

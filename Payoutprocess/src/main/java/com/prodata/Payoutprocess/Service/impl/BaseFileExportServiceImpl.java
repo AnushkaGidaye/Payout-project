@@ -681,6 +681,11 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.DiscrepancyStatusReport(startdate, enddate);
 		}
 
+	@Override
+	public List<Export_SamplingFile> co_InitiatedMISSummary(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedMISSummary(startdate, enddate);
+		}
+
 	
 
 
