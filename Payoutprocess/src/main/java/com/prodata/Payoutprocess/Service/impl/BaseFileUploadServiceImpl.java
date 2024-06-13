@@ -651,7 +651,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[tbl_DetachmentDone](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"+ today + "',('" + username + "'))";
 		
 		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update("update a set a.Final_Remark='Discrepancy-Detachment Done', a.detachementCallId = b.CALLID from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
 				+ " [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and a.detachementCallId is not null");
@@ -692,7 +692,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		
 		
 		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update(
 				" update a set a.Final_Remark='Discrepancy-Detachment Done', a.Reason = b.Reason from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"

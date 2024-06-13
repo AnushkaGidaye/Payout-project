@@ -43,7 +43,6 @@ public class BaseFile_T180Controller {
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
-	
 
 	@GetMapping("/baseFileStatus")
 	public String baseFileStatus(Model m, HttpSession s) {
@@ -60,18 +59,14 @@ public class BaseFile_T180Controller {
 
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
-			
-			String MonthName = jdbctemplate.queryForObject(
-					"SELECT top(1)\r\n"
+
+			String MonthName = jdbctemplate.queryForObject("SELECT top(1)\r\n"
 					+ "  CASE WHEN maturitydate like ('%-12%') THEN 'DECEMBER' END AS maturitydate \r\n"
-					+ "  from payoutfile where maturitydate like '%-12%'",
-					String.class);
-			
+					+ "  from payoutfile where maturitydate like '%-12%'", String.class);
+
 			m.addAttribute("MonthName", MonthName);
-			
+
 			System.out.println("mon= " + MonthName);
- 
-			
 
 		} catch (Exception e) {
 
@@ -81,9 +76,7 @@ public class BaseFile_T180Controller {
 		return "SamplingStatus";
 
 	}
-	
-	
-	
+
 	@GetMapping("/baseFileSummeryStatus")
 	public String baseFileSummeryStatus(Model m, HttpSession s) {
 
@@ -100,6 +93,292 @@ public class BaseFile_T180Controller {
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
 
+			int proJunPro = baseFileUploadRepo.baseProjunProCount(s);
+
+			int proJunOKProcess = baseFileUploadRepo.baseProjunOkToProCount(s);
+
+			int proJunNoMandate = baseFileUploadRepo.baseProjunNoMandateCount(s);
+
+			int proJunDeatDone = baseFileUploadRepo.baseProjunDeatDoneCount(s);
+
+			int proJunNoDeatEPMReq = baseFileUploadRepo.baseProjunNoDetEpmCount(s);
+
+			int proJunDeatPen = baseFileUploadRepo.baseProjunDeatPenCount(s);
+
+			int proJunRepatPen = baseFileUploadRepo.baseProjunRepPenCount(s);
+
+			int proJunRectPen = baseFileUploadRepo.baseProjunRectPenount(s);
+
+			int proJunOneRsNot = baseFileUploadRepo.baseProjunNotOneRsCount(s);
+
+			int proJunIpru = baseFileUploadRepo.baseProjunIpruCount(s);
+			
+			int proJun = baseFileUploadRepo.baseProjunCount(s);
+			
+			
+			//July 
+			int proJulPro = baseFileUploadRepo.baseProjulProCount(s);
+			
+			int proJulOKProcess = baseFileUploadRepo.baseProjulOkToProCount(s);
+
+			int proJulNoMandate = baseFileUploadRepo.baseProjulNoMandateCount(s);
+
+			int proJulDeatDone = baseFileUploadRepo.baseProjulDeatDoneCount(s);
+
+			int proJulNoDeatEPMReq = baseFileUploadRepo.baseProjulNoDetEpmCount(s);
+
+			int proJulDeatPen = baseFileUploadRepo.baseProjulDeatPenCount(s);
+
+			int proJulRepatPen = baseFileUploadRepo.baseProjulRepPenCount(s);
+
+			int proJulRectPen = baseFileUploadRepo.baseProjulRectPenount(s);
+
+			int proJulOneRsNot = baseFileUploadRepo.baseProjulNotOneRsCount(s);
+
+			int proJulIpru = baseFileUploadRepo.baseProjulIpruCount(s);
+			
+			int proJul = baseFileUploadRepo.baseProjulCount(s);
+			
+			//Aug
+			
+             int proAugPro = baseFileUploadRepo.baseProAugProCount(s);
+			
+			int proAugOKProcess = baseFileUploadRepo.baseProAugOkToProCount(s);
+
+			int proAugNoMandate = baseFileUploadRepo.baseProAugNoMandateCount(s);
+
+			int proAugDeatDone = baseFileUploadRepo.baseProAugDeatDoneCount(s);
+
+			int proAugNoDeatEPMReq = baseFileUploadRepo.baseProAugNoDetEpmCount(s);
+
+			int proAugDeatPen = baseFileUploadRepo.baseProAugDeatPenCount(s);
+
+			int proAugRepatPen = baseFileUploadRepo.baseProAugRepPenCount(s);
+
+			int proAugRectPen = baseFileUploadRepo.baseProAugRectPenount(s);
+
+			int proAugOneRsNot = baseFileUploadRepo.baseProAugNotOneRsCount(s);
+
+			int proAugIpru = baseFileUploadRepo.baseProAugIpruCount(s);
+			
+			int proAug = baseFileUploadRepo.baseProAugCount(s);
+			
+			
+			//Sep
+			
+            int proSepPro = baseFileUploadRepo.baseProSepProCount(s);
+			
+			int proSepOKProcess = baseFileUploadRepo.baseProSepOkToProCount(s);
+
+			int proSepNoMandate = baseFileUploadRepo.baseProSepNoMandateCount(s);
+
+			int proSepDeatDone = baseFileUploadRepo.baseProSepDeatDoneCount(s);
+
+			int proSepNoDeatEPMReq = baseFileUploadRepo.baseProSepNoDetEpmCount(s);
+
+			int proSepDeatPen = baseFileUploadRepo.baseProSepDeatPenCount(s);
+
+			int proSepRepatPen = baseFileUploadRepo.baseProSepRepPenCount(s);
+
+			int proSepRectPen = baseFileUploadRepo.baseProSepRectPenount(s);
+
+			int proSepOneRsNot = baseFileUploadRepo.baseProSepNotOneRsCount(s);
+
+			int proSepIpru = baseFileUploadRepo.baseProSepIpruCount(s);
+			
+			int proSep = baseFileUploadRepo.baseProSepCount(s);
+
+
+			//Oct
+			
+            int proOctPro = baseFileUploadRepo.baseProOctProCount(s);
+			
+			int proOctOKProcess = baseFileUploadRepo.baseProOctOkToProCount(s);
+
+			int proOctNoMandate = baseFileUploadRepo.baseProOctNoMandateCount(s);
+
+			int proOctDeatDone = baseFileUploadRepo.baseProOctDeatDoneCount(s);
+
+			int proOctNoDeatEPMReq = baseFileUploadRepo.baseProOctNoDetEpmCount(s);
+
+			int proOctDeatPen = baseFileUploadRepo.baseProOctDeatPenCount(s);
+
+			int proOctRepatPen = baseFileUploadRepo.baseProOctRepPenCount(s);
+
+			int proOctRectPen = baseFileUploadRepo.baseProOctRectPenount(s);
+
+			int proOctOneRsNot = baseFileUploadRepo.baseProOctNotOneRsCount(s);
+
+			int proOctIpru = baseFileUploadRepo.baseProOctIpruCount(s);
+			
+			int proOct = baseFileUploadRepo.baseProOctCount(s);
+			
+			//Nov
+			
+            int proNovPro = baseFileUploadRepo.baseProNovProCount(s);
+			
+			int proNovOKProcess = baseFileUploadRepo.baseProNovOkToProCount(s);
+
+			int proNovNoMandate = baseFileUploadRepo.baseProNovNoMandateCount(s);
+
+			int proNovDeatDone = baseFileUploadRepo.baseProNovDeatDoneCount(s);
+
+			int proNovNoDeatEPMReq = baseFileUploadRepo.baseProNovNoDetEpmCount(s);
+
+			int proNovDeatPen = baseFileUploadRepo.baseProNovDeatPenCount(s);
+
+			int proNovRepatPen = baseFileUploadRepo.baseNovRepPenCount(s);
+
+			int proNovRectPen = baseFileUploadRepo.baseNovRectPenount(s);
+
+			int proNovOneRsNot = baseFileUploadRepo.baseNovNotOneRsCount(s);
+
+			int proNovIpru = baseFileUploadRepo.baseNovIpruCount(s);
+			
+			int proNov = baseFileUploadRepo.baseNovCount(s);
+			
+			
+//Dec
+			
+            int proDecPro = baseFileUploadRepo.baseProDecProCount(s);
+			
+			int proDecOKProcess = baseFileUploadRepo.baseProDecOkToProCount(s);
+
+			int proDecNoMandate = baseFileUploadRepo.baseProDecNoMandateCount(s);
+
+			int proDecDeatDone = baseFileUploadRepo.baseProDecDeatDoneCount(s);
+
+			int proDecNoDeatEPMReq = baseFileUploadRepo.baseProDecNoDetEpmCount(s);
+
+			int proDecDeatPen = baseFileUploadRepo.baseProDecDeatPenCount(s);
+
+			int proDecRepatPen = baseFileUploadRepo.baseDecRepPenCount(s);
+
+			int proDecRectPen = baseFileUploadRepo.baseDecRectPenount(s);
+
+			int proDecOneRsNot = baseFileUploadRepo.baseDecNotOneRsCount(s);
+
+			int proDecIpru = baseFileUploadRepo.baseDecIpruCount(s);
+			
+			int proDec = baseFileUploadRepo.baseDecCount(s);
+			
+			
+//Total
+			
+            int proTPro = baseFileUploadRepo.baseProDecProCount(s);
+			
+			int proTOKProcess = baseFileUploadRepo.baseProDecOkToProCount(s);
+
+			int proTNoMandate = baseFileUploadRepo.baseProDecNoMandateCount(s);
+
+			int proTDeatDone = baseFileUploadRepo.baseProDecDeatDoneCount(s);
+
+			int proTNoDeatEPMReq = baseFileUploadRepo.baseProDecNoDetEpmCount(s);
+
+			int proTDeatPen = baseFileUploadRepo.baseProDecDeatPenCount(s);
+
+			int proTRepatPen = baseFileUploadRepo.baseDecRepPenCount(s);
+
+			int proTRectPen = baseFileUploadRepo.baseDecRectPenount(s);
+
+			int proTOneRsNot = baseFileUploadRepo.baseDecNotOneRsCount(s);
+
+			int proTIpru = baseFileUploadRepo.baseDecIpruCount(s);
+			
+			int proT = baseFileUploadRepo.baseDecCount(s);
+
+
+			
+			m.addAttribute("proJunPro", proJunPro);
+			m.addAttribute("proJunOKProcess", proJunOKProcess);
+			m.addAttribute("proJunNoMandate", proJunNoMandate);
+			m.addAttribute("proJunDeatDone", proJunDeatDone);
+			m.addAttribute("proJunNoDeatEPMReq", proJunNoDeatEPMReq);
+			m.addAttribute("proJunDeatPen", proJunDeatPen);
+			m.addAttribute("proJunRepatPen", proJunRepatPen);
+			m.addAttribute("proJunRectPen", proJunRectPen);
+			m.addAttribute("proJunOneRsNot", proJunOneRsNot);
+			m.addAttribute("proJunIpru", proJunIpru);
+			m.addAttribute("proJun", proJun);
+			
+			m.addAttribute("proJulPro", proJulPro);
+			m.addAttribute("proJulOKProcess", proJulOKProcess);
+			m.addAttribute("proJulNoMandate", proJulNoMandate);
+			m.addAttribute("proJulDeatDone", proJulDeatDone);
+			m.addAttribute("proJulNoDeatEPMReq", proJulNoDeatEPMReq);
+			m.addAttribute("proJulDeatPen", proJulDeatPen);
+			m.addAttribute("proJulRepatPen", proJulRepatPen);
+			m.addAttribute("proJulRectPen", proJulRectPen);
+			m.addAttribute("proJulOneRsNot", proJulOneRsNot);
+			m.addAttribute("proJulIpru", proJulIpru);
+			m.addAttribute("proJul", proJul);
+			
+			
+			m.addAttribute("proAugPro", proAugPro);
+			m.addAttribute("proAugOKProcess", proAugOKProcess);
+			m.addAttribute("proAugNoMandate", proAugNoMandate);
+			m.addAttribute("proAugDeatDone", proAugDeatDone);
+			m.addAttribute("proAugNoDeatEPMReq", proAugNoDeatEPMReq);
+			m.addAttribute("proAugDeatPen", proAugDeatPen);
+			m.addAttribute("proAugRepatPen", proAugRepatPen);
+			m.addAttribute("proAugRectPen", proAugRectPen);
+			m.addAttribute("proAugOneRsNot", proAugOneRsNot);
+			m.addAttribute("proAugIpru", proAugIpru);
+			m.addAttribute("proAug", proAug);
+			
+			
+			m.addAttribute("proSepPro", proSepPro);
+			m.addAttribute("proSepOKProcess", proSepOKProcess);
+			m.addAttribute("proSepNoMandate", proSepNoMandate);
+			m.addAttribute("proSepDeatDone", proSepDeatDone);
+			m.addAttribute("proSepNoDeatEPMReq", proSepNoDeatEPMReq);
+			m.addAttribute("proSepDeatPen", proSepDeatPen);
+			m.addAttribute("proSepRepatPen", proSepRepatPen);
+			m.addAttribute("proSepRectPen", proSepRectPen);
+			m.addAttribute("proSepOneRsNot", proSepOneRsNot);
+			m.addAttribute("proSepIpru", proSepIpru);
+			m.addAttribute("proSep", proSep);
+			
+			
+			m.addAttribute("proOctPro", proOctPro);
+			m.addAttribute("proOctOKProcess", proOctOKProcess);
+			m.addAttribute("proOctNoMandate", proOctNoMandate);
+			m.addAttribute("proOctDeatDone", proOctDeatDone);
+			m.addAttribute("proOctNoDeatEPMReq", proOctNoDeatEPMReq);
+			m.addAttribute("proOctDeatPen", proOctDeatPen);
+			m.addAttribute("proOctRepatPen", proOctRepatPen);
+			m.addAttribute("proOctRectPen", proOctRectPen);
+			m.addAttribute("proOctOneRsNot", proOctOneRsNot);
+			m.addAttribute("proOctIpru", proOctIpru);
+			m.addAttribute("proOct", proOct);
+			
+			
+			m.addAttribute("proNovPro", proNovPro);
+			m.addAttribute("proNovOKProcess", proNovOKProcess);
+			m.addAttribute("proNovNoMandate", proNovNoMandate);
+			m.addAttribute("proNovDeatDone", proNovDeatDone);
+			m.addAttribute("proNovNoDeatEPMReq", proNovNoDeatEPMReq);
+			m.addAttribute("proNovDeatPen", proNovDeatPen);
+			m.addAttribute("proNovRepatPen", proNovRepatPen);
+			m.addAttribute("proNovRectPen", proNovRectPen);
+			m.addAttribute("proNovOneRsNot", proNovOneRsNot);
+			m.addAttribute("proNovIpru", proNovIpru);
+			m.addAttribute("proNov", proNov);
+			
+			
+			
+			m.addAttribute("proDecPro", proDecPro);
+			m.addAttribute("proDecOKProcess", proDecOKProcess);
+			m.addAttribute("proDecNoMandate", proDecNoMandate);
+			m.addAttribute("proDecDeatDone", proDecDeatDone);
+			m.addAttribute("proDecNoDeatEPMReq", proDecNoDeatEPMReq);
+			m.addAttribute("proDecDeatPen", proDecDeatPen);
+			m.addAttribute("proDecRepatPen", proDecRepatPen);
+			m.addAttribute("proDecRectPen", proDecRectPen);
+			m.addAttribute("proDecOneRsNot", proDecOneRsNot);
+			m.addAttribute("proDecIpru", proDecIpru);
+			m.addAttribute("proDec", proDec);
+			
 		} catch (Exception e) {
 
 			e.printStackTrace();
@@ -108,8 +387,6 @@ public class BaseFile_T180Controller {
 		return "CoIniPivotStatus";
 
 	}
-	
-	
 
 	@PostMapping("/showDashBorad")
 	public String dashBorad(Model m, @RequestParam("sdate") String startDate, @RequestParam("edate") String endDate,
@@ -127,14 +404,13 @@ public class BaseFile_T180Controller {
 			List<BaseFileStatus> reportlist1 = new ArrayList<BaseFileStatus>();
 			BaseFileStatus p = new BaseFileStatus();
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
-			 
- //           String queryString = "SELECT CASE WHEN maturitydate like ('%-10%') THEN 'October' END AS maturitydate from payoutfile";
+
+			// String queryString = "SELECT CASE WHEN maturitydate like ('%-10%') THEN
+			// 'October' END AS maturitydate from payoutfile";
 
 //            
 //			String monthName = jdbctemplate.queryForObject(
 //				    "SELECT CASE WHEN EXTRACT(MONTH FROM maturitydate) = 10 THEN 'October' END AS monthName FROM payoutfile", String.class);
-
-			
 
 			if (empList.equals("all")) {
 
@@ -157,7 +433,7 @@ public class BaseFile_T180Controller {
 				m.addAttribute("report", reportlist1);
 				m.addAttribute("empIdList", empIdList);
 				m.addAttribute("marqueCount", marqueCount);
- 
+
 			} else {
 				reportlist = baseFileUploadRepo.getReport(startDate, endDate, empList);
 				try {
@@ -220,8 +496,7 @@ public class BaseFile_T180Controller {
 
 	@PostMapping("/updateRemark")
 	public String updateremark(Model m, HttpSession s) {
-		
-		
+
 //		jdbctemplate.update("UPDATE a SET a.SheetUplDate = (select max(upldate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[payoutfile] a where a.remark !='Ok To Process'");
 //		jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO,a.onersifsc=b.IFSC_CODE,a.bank_status=b.CURRENT_STATUS,a.bank_remark=b.Remarks FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.remark!='Ok To Process'");
 //		
@@ -232,7 +507,7 @@ public class BaseFile_T180Controller {
 //		jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' where sheet_BeneName='NA' and remark != 'Ok To Process'");
 //		jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING' WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(sheet_BeneName,LEN(sheet_BeneName)-5,LEN(sheet_BeneName)) or SUBSTRING(custname,0,7) = SUBSTRING(sheet_BeneName,0,7) or SUBSTRING(sheet_BeneName,0,LEN(sheet_BeneName)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark != 'Ok To Process'");
 //		jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check', [current_Status] = 'REONE PENDING' where custname != sheet_BeneName and remark != 'Ok To Process'");
-		
+
 //		jdbctemplate.update("UPDATE a SET a.SheetUplDate = (select max(upldate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[payoutfile] a where a.remark !='Ok To Process'");
 //		jdbctemplate.update("UPDATE a SET a.sheet_BeneName = b.Bene_Name, a.onersaccno=b.CREDIT_ACCOUNT_NO,a.onersifsc=b.IFSC_CODE,a.bank_status=b.CURRENT_STATUS,a.bank_remark=b.Remarks FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.remark!='Ok To Process'");
 //		jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'One Rs Not Found' where sheet_BeneName is null and remark is null and  [accno remark]!='No Mandate'");
@@ -281,7 +556,7 @@ public class BaseFile_T180Controller {
 		}
 
 		return "BaseFile";
-		
+
 	}
 
 	@GetMapping("/partialOk")
@@ -425,7 +700,6 @@ public class BaseFile_T180Controller {
 
 	}
 
-	
 	@GetMapping("/discrepancyCase")
 	public String discrepancyCase(Model m, HttpSession s, @RequestParam("status") String status) {
 
@@ -489,7 +763,7 @@ public class BaseFile_T180Controller {
 				m.addAttribute("status", status);
 
 			}
-			
+
 			if ("partialOk".equalsIgnoreCase(status)) {
 
 				getData = baseFileServices.searchpolicyPartialOk(policyData);
@@ -556,12 +830,11 @@ public class BaseFile_T180Controller {
 
 				return "redirect:/user/validateUser";
 			}
-			
+
 			if ("dataEntry".equalsIgnoreCase(status)) {
 				System.out.println("inn");
-				
-				
-				if (coinitiated.getOnersaccno().equals("") || coinitiated.getOnersifsc().equals("") ) {
+
+				if (coinitiated.getOnersaccno().equals("") || coinitiated.getOnersifsc().equals("")) {
 					baseFileServices.oneRsNotDoneT180(coinitiated, policyno);
 					return "redirect:/basefileprocess/dataEntry?status=" + status;
 
@@ -572,7 +845,6 @@ public class BaseFile_T180Controller {
 				return "redirect:/basefileprocess/dataEntry?status=" + status;
 
 			}
-			
 
 			if ("partialOk".equalsIgnoreCase(status)) {
 				System.out.println("inn");
@@ -638,8 +910,7 @@ public class BaseFile_T180Controller {
 		return "BaseFileStatus";
 
 	}
-	
-	
+
 	@GetMapping("/UploadFIleT180")
 	public String basefileUploadFileT180(Model m, HttpSession s) {
 
@@ -649,10 +920,11 @@ public class BaseFile_T180Controller {
 
 				return "redirect:/user/validateUser";
 			}
- 
+
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File')");
-			
+			jdbctemplate.update(
+					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File')");
+
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT180();
 			m.addAttribute("uploadList", uploadList);
 
@@ -677,10 +949,11 @@ public class BaseFile_T180Controller {
 
 				return "redirect:/user/validateUser";
 			}
- 
+
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30')");
-			
+			jdbctemplate.update(
+					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30')");
+
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT30();
 			m.addAttribute("uploadList", uploadList);
 
@@ -696,7 +969,6 @@ public class BaseFile_T180Controller {
 
 	}
 
-
 	@GetMapping("/UploadFIleT04")
 	public String basefileUploadFileT04(Model m, HttpSession s) {
 
@@ -706,10 +978,11 @@ public class BaseFile_T180Controller {
 
 				return "redirect:/user/validateUser";
 			}
- 
+
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
-			jdbctemplate.update("  update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-04')");
-			
+			jdbctemplate.update(
+					"  update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-04')");
+
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT04();
 			m.addAttribute("uploadList", uploadList);
 
@@ -725,7 +998,6 @@ public class BaseFile_T180Controller {
 
 	}
 
-
 	@GetMapping("/UploadFIleT01")
 	public String basefileUploadFileT01(Model m, HttpSession s) {
 
@@ -735,10 +1007,11 @@ public class BaseFile_T180Controller {
 
 				return "redirect:/user/validateUser";
 			}
- 
+
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-01') ");
-			
+			jdbctemplate.update(
+					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-01') ");
+
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT01();
 			m.addAttribute("uploadList", uploadList);
 

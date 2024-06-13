@@ -2,6 +2,8 @@ package com.prodata.Payoutprocess.repo;
 
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 
@@ -104,5 +106,177 @@ public interface BaseFileUploadRepo {
 
 	public String insertnameMisMarchIpru(String sql, List<MapSqlParameterSource> paramList);
 
+	//===============================Jun=================
+	int baseProjunProCount(HttpSession s);
+
+	int baseProjunOkToProCount(HttpSession s);
+	
+	int baseProjunNoMandateCount(HttpSession s);
+
+	int baseProjunDeatDoneCount(HttpSession s);
+	
+	int baseProjunNoDetEpmCount(HttpSession s);
+
+	int baseProjunDeatPenCount(HttpSession s);
+	
+     int baseProjunRepPenCount(HttpSession s);
+	
+	int baseProjunRectPenount(HttpSession s);
+
+	int baseProjunNotOneRsCount(HttpSession s);
+	
+	int baseProjunIpruCount(HttpSession s);
+	
+	int baseProjunCount(HttpSession s);
+	
+	
+	//=====================================july============================
+	
+	
+	int baseProjulProCount(HttpSession s);
+
+	int baseProjulOkToProCount(HttpSession s);
+	
+	int baseProjulNoMandateCount(HttpSession s);
+
+	int baseProjulDeatDoneCount(HttpSession s);
+	
+	int baseProjulNoDetEpmCount(HttpSession s);
+
+	int baseProjulDeatPenCount(HttpSession s);
+	
+     int baseProjulRepPenCount(HttpSession s);
+	
+	int baseProjulRectPenount(HttpSession s);
+
+	int baseProjulNotOneRsCount(HttpSession s);
+	
+	int baseProjulIpruCount(HttpSession s);
+	
+	int baseProjulCount(HttpSession s);
+	
+	//=====================================Aug============================
+	
+	int baseProAugProCount(HttpSession s);
+
+	int baseProAugOkToProCount(HttpSession s);
+	
+	int baseProAugNoMandateCount(HttpSession s);
+
+	int baseProAugDeatDoneCount(HttpSession s);
+	
+	int baseProAugNoDetEpmCount(HttpSession s);
+
+	int baseProAugDeatPenCount(HttpSession s);
+	
+     int baseProAugRepPenCount(HttpSession s);
+	
+	int baseProAugRectPenount(HttpSession s);
+
+	int baseProAugNotOneRsCount(HttpSession s);
+	
+	int baseProAugIpruCount(HttpSession s);
+	
+	int baseProAugCount(HttpSession s);
+	
+	//=====================================Sep============================
+	int baseProSepProCount(HttpSession s);
+
+	int baseProSepOkToProCount(HttpSession s);
+	
+	int baseProSepNoMandateCount(HttpSession s);
+
+	int baseProSepDeatDoneCount(HttpSession s);
+	
+	int baseProSepNoDetEpmCount(HttpSession s);
+
+	int baseProSepDeatPenCount(HttpSession s);
+	
+     int baseProSepRepPenCount(HttpSession s);
+	
+	int baseProSepRectPenount(HttpSession s);
+
+	int baseProSepNotOneRsCount(HttpSession s);
+	
+	int baseProSepIpruCount(HttpSession s);
+	
+	int baseProSepCount(HttpSession s);
+	
+	//=====================================Oct============================
+
+	int baseProOctProCount(HttpSession s);
+
+	int baseProOctOkToProCount(HttpSession s);
+	
+	int baseProOctNoMandateCount(HttpSession s);
+
+	int baseProOctDeatDoneCount(HttpSession s);
+	
+	int baseProOctNoDetEpmCount(HttpSession s);
+
+	int baseProOctDeatPenCount(HttpSession s);
+	
+     int baseProOctRepPenCount(HttpSession s);
+	
+	int baseProOctRectPenount(HttpSession s);
+
+	int baseProOctNotOneRsCount(HttpSession s);
+	
+	int baseProOctIpruCount(HttpSession s);
+	
+	int baseProOctCount(HttpSession s);
+	
+	//=====================================Nov============================
+
+	int baseProNovProCount(HttpSession s);
+
+	int baseProNovOkToProCount(HttpSession s);
+	
+	int baseProNovNoMandateCount(HttpSession s);
+
+	int baseProNovDeatDoneCount(HttpSession s);
+	
+	int baseProNovNoDetEpmCount(HttpSession s);
+
+	int baseProNovDeatPenCount(HttpSession s);
+	
+     int baseNovRepPenCount(HttpSession s);
+	
+	int baseNovRectPenount(HttpSession s);
+
+	int baseNovNotOneRsCount(HttpSession s);
+	
+	int baseNovIpruCount(HttpSession s);
+	
+	int baseNovCount(HttpSession s);
+	
+	//=====================================Dec============================
+
+		int baseProDecProCount(HttpSession s);
+
+		int baseProDecOkToProCount(HttpSession s);
+		
+		int baseProDecNoMandateCount(HttpSession s);
+
+		int baseProDecDeatDoneCount(HttpSession s);
+		
+		int baseProDecNoDetEpmCount(HttpSession s);
+
+		int baseProDecDeatPenCount(HttpSession s);
+		
+	     int baseDecRepPenCount(HttpSession s);
+		
+		int baseDecRectPenount(HttpSession s);
+
+		int baseDecNotOneRsCount(HttpSession s);
+		
+		int baseDecIpruCount(HttpSession s);
+		
+		int baseDecCount(HttpSession s);
+	
+	
+
+	
 
 }
+
