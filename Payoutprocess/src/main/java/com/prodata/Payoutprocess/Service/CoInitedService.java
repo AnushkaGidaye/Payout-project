@@ -53,6 +53,10 @@ public interface CoInitedService {
 		 public String insertClientMargerBo(List<MapSqlParameterSource> paramList, HttpSession s);
 
 		  public void insertClientMargerBo(String customerClientNumber, String contractNumber,List<MapSqlParameterSource> list);
+		//================================================================================================================================================
+			 public String insertBFSFRegisterBo(List<MapSqlParameterSource> paramList, HttpSession s);
+
+			  public void insertBFSFRegisterBo(String contract, String clntnum,String roledescription ,List<MapSqlParameterSource> list);
 
 }
 

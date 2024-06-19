@@ -31,6 +31,8 @@ public interface CoInitedRepo {
 	
 	public String insertClientMargerBo(String query, List<MapSqlParameterSource> params); 
 
+	public String insertRgisterBoBFSF(String query, List<MapSqlParameterSource> params); 
+
 
 
 	//=====================Export============================

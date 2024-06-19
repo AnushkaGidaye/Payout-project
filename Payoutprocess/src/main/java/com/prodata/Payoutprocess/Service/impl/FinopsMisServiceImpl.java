@@ -223,44 +223,26 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 	//========================================================================================================================
 
 	@Override
-	public void insertcordysData(BigInteger date, String CHDRNUM, String CNTTYPE, String STATCODE, String BATCTRCDE,
-			String SPLINDIC, BigInteger TRANSACTION_DATE, BigInteger OCCDATE, BigInteger PTDATE, String USER_PROFILE,
-			String SURNAME1, String GIVENAME, BigInteger CLNTNUM, BigInteger TTMPRCNO, String SURNAME, String GIVNAME,
-			BigInteger CLNTNUM1, BigDecimal SACSCURBAL, String Vender,
-			List<MapSqlParameterSource> paramList) {
+	public void insertcordysData(String contractNo, String callId, String callType, String subType, String status,
+			String vendor, List<MapSqlParameterSource> paramList) {	
 		MapSqlParameterSource param = new MapSqlParameterSource();
-		param.addValue("date", date);
-		param.addValue("CHDRNUM", CHDRNUM);
-		param.addValue("CNTTYPE", CNTTYPE);
-		param.addValue("STATCODE", STATCODE);
-		param.addValue("BATCTRCDE", BATCTRCDE);
-		param.addValue("SPLINDIC", SPLINDIC);
-		param.addValue("TRANSACTION_DATE", TRANSACTION_DATE);
-		param.addValue("OCCDATE", OCCDATE);
-		param.addValue("PTDATE", PTDATE);
-		param.addValue("USER_PROFILE", USER_PROFILE);
-		param.addValue("SURNAME1", SURNAME1);
-		param.addValue("GIVENAME", GIVENAME);
-		param.addValue("CLNTNUM", CLNTNUM);
-		param.addValue("TTMPRCNO", TTMPRCNO);
-		param.addValue("SURNAME", SURNAME);
-		param.addValue("GIVNAME", GIVNAME);
-		param.addValue("CLNTNUM1", CLNTNUM1);
-		param.addValue("SACSCURBAL", SACSCURBAL);
-	    param.addValue("Vender", Vender);
+			param.addValue("contractNo", contractNo);
+			param.addValue("callId", callId);
+			param.addValue("callType", callType);
+			param.addValue("subType", subType);
+			param.addValue("status", status);
+			param.addValue("vendor", vendor);
 		paramList.add(param);
-
-		
-	}
-
+		}
+	
 	@Override
 	public String insertcordysData(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CordysFinopsMIs]");
-		String sql = "insert into [payout].[dbo].[tbl_CordysFinopsMIs] ( [date],[CHDRNUM],[CNTTYPE],[STATCODE],[BATCTRCDE],[SPLINDIC],[TRANSACTION_DATE],[OCCDATE],[PTDATE],[USER_PROFILE],[SURNAME1],[GIVENAME],[CLNTNUM],[TTMPRCNO],[SURNAME],[GIVNAME],[CLNTNUM1],[SACSCURBAL],[Vender],[upl_date],[upl_name]) "
-				+ "values(:date,:CHDRNUM,:CNTTYPE,:STATCODE,:BATCTRCDE,:SPLINDIC,:TRANSACTION_DATE,:OCCDATE,:PTDATE,:USER_PROFILE,:SURNAME1,:GIVENAME,:CLNTNUM,:TTMPRCNO,:SURNAME,:GIVNAME,:CLNTNUM1,:SACSCURBAL,:Vender, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+		String sql = "insert into [payout].[dbo].[tbl_CordysFinopsMIs] ( [CONTRACT_NO],[CALLID],[CALLTYPE],[SUBTYPE],[STATUS],[VENDOR],[upl_date],[upl_name]) "
+				+ "values(:contractNo,:callId,:callType,:subType,:status,:vendor,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
@@ -386,7 +368,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 
 
 	@Override
-	public void insertStopPaymentFinops(String recordid, String instruno, String accno, String amt, String paytrefno,
+	public void insertStopPaymentFinops(String recordid, String instruno, String accno, BigInteger amt, String paytrefno,
 			String prnno, String clarification, String callid, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("recordid", recordid);
@@ -594,6 +576,11 @@ public class FinopsMisServiceImpl implements FinopsMisService {
         return rowAff.toString();
 
 	}
+
+
+
+
+
 
 //========================================================================================================================
 

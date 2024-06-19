@@ -17,6 +17,9 @@ public interface FinopsMisRepo {
     
     List<FinopsPayoutMisModel> finopsMis();
     
+    
+    List<FinopsPayoutMisModel> finopsCallClose();
+    
 //    List<FinopsPayoutMisModel> finopsMis(String startdate, String enddate);
     
     List<FinopsPayoutMisModel> MisPivotIcIp (String regulatoryTAT);
@@ -44,10 +47,19 @@ public interface FinopsMisRepo {
     
     List<FinopsPayoutMisModel> MisRegPenRemOthCACHCount(String regulatoryTAT);
     
+    List<FinopsPayoutMisModel> MisNonRegPenRemOthCACHCount(String regulatoryTAT);
+
+    
 
     List<FinopsPayoutMisModel> MisRegPenRemOthCAMUCount(String regulatoryTAT);
+    
+
 
     List<FinopsPayoutMisModel> MisRegPenRemOthIPRUCount(String regulatoryTAT);
+    
+    
+
+    List<FinopsPayoutMisModel> MisRegPenRemIcIPRUCount(String regulatoryTAT);
 
 
 
@@ -85,8 +97,13 @@ public interface FinopsMisRepo {
     
     List<FinopsPayoutMisModel> MisPivotRegPenRemOthCACHList(String regulatoryTAT);
     
+    List<FinopsPayoutMisModel> MisPivotNonRegPenRemOthCACHList(String regulatoryTAT);
+
+    
     List<FinopsPayoutMisModel> MisPivotRegPenRemOthCAMUList(String regulatoryTAT);
     
+    List<FinopsPayoutMisModel> MisPivotRegPenRemIcCAMUList(String regulatoryTAT);
+
 
 
 
@@ -127,6 +144,9 @@ public interface FinopsMisRepo {
     List<FinopsPayoutMisModel> MisPivotNonRegPenRemIcIPRUList(String regulatoryTAT);
 
 	List<FinopsPayoutMisModel> MisPivotRegPenRemOthIPRUList(String regulatoryTAT);
+	
+	List<FinopsPayoutMisModel> MisPivotRegPenRemIcIPRUList(String regulatoryTAT);
+
 	
 	
     List<FinopsPayoutMisModel> MisNonRegPenRemIcCACHCount(String regulatoryTAT);

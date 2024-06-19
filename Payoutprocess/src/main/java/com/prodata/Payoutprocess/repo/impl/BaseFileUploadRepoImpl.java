@@ -1124,7 +1124,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProDecOkToProCount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where finalRemark like '%OK%' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -1160,7 +1160,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProDecDeatPenCount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where    finalRemark='Discrepancy-Deatchment Pending' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where  discripancyreason is not null  AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;

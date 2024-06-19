@@ -24,6 +24,7 @@ import com.prodata.Payoutprocess.Companyinitiated.ClientMargerExport;
 import com.prodata.Payoutprocess.Companyinitiated.CoIniContractBoUpload;
 import com.prodata.Payoutprocess.Companyinitiated.CoIniMISExport;
 import com.prodata.Payoutprocess.Companyinitiated.CoIniReversalUploadContro;
+import com.prodata.Payoutprocess.Companyinitiated.GLRegisterSFBFUploadController;
 import com.prodata.Payoutprocess.Service.CoInitedService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
@@ -111,6 +112,10 @@ public class CoInitiedMISController {
 
 			fileProcessor = context.getBean(ClientMargerBoController.class);
 
+		}else if ("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(GLRegisterSFBFUploadController.class);
+
 		}
 
 		else {
@@ -146,6 +151,10 @@ public class CoInitiedMISController {
 		}else if (response.equals("clientMargerBoSucess")) {
 
 			model.addAttribute("validationMessage", "ClientMargerBo File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("rgisterBoSucess")) {
+
+			model.addAttribute("validationMessage", "GL regster Query File Sucessfully Uploaded ...!");
 
 		}
 

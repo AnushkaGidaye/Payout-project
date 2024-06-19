@@ -35,9 +35,9 @@ public class OwnershipFinopsMisController implements UploadProcessor {
 			XSSFSheet sheet = workbook.getSheetAt(0);
 			List<String> excelColums = new ArrayList<String>();
 			XSSFRow headerRow = sheet.getRow(0);
-			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
-				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
-			}
+//			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
+//				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
+//			}
 //			if (!validateHeader(excelColums)) {
 //				return "failed";
 //			}
