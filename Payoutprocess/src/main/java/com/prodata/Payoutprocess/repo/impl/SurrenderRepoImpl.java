@@ -348,7 +348,10 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		String sql = "update [payout].[dbo].[tbl_surrender] set Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved' ,StandardRemark=? where policyno=?";
+//		String sql = "update [payout].[dbo].[tbl_surrender] set Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved' ,StandardRemark=? where policyno=?";
+
+		String sql = "update [payout].[dbo].[tbl_surrender] set Current_Status='Payment Creation pending', Mapp_Flag='Payment_Y' ,StandardRemark=? where policyno=?";
+
 		jdbctemplate.update(sql, surrender.getStandardremark(), surrender.getPolicyno());
 
 		jdbctemplate.update("update tbl_surrender set Assi_resolve_user = ? where policyno = ?", username,
@@ -1482,7 +1485,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				new surrenderCaseRowMapperMIS(), owner);
 		return l;
 	}
-	
+
 	public List<SurrenderModel> MisPivotDM(String owner) {
 
 		List<SurrenderModel> l = jdbctemplate.query(
@@ -2180,7 +2183,5 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		}
 
 	}
-
-	
 
 }

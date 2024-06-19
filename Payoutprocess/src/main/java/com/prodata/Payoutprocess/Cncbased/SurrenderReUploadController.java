@@ -450,6 +450,17 @@ public class SurrenderReUploadController {
 							+ "							and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending','Payment Process Done - Policy on Hold') and holdflag is null\r\n"
 							+ "							AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
+			
+			
+			jdbctemplate.update(
+					"update tbl_TotElectronic set PayDate=FORMAT(CONVERT(date,PayDate, 105), 'dd-MMM-yyyy') where PaymentReason in ('PW','SU','RP_PW','RP_SU')");
+
+			jdbctemplate.update(
+					"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y', a.Remark ='Reversed', a.reversal_flag='Y' from tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date='PRN REVERSED' and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending', 'Waiting for Rs.1 Authentication') and a.PRN_NUMBER=b.PRN  AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+
+			jdbctemplate.update(
+					"update tbl_TotElectronic set PayDate=FORMAT(CONVERT(date,PayDate, 105), 'dd-MM-yyyy') where PaymentReason in ('PW','SU','RP_PW','RP_SU')");
+
 //			jdbctemplate.update("");
 
 			if (i == 1) {
