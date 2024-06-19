@@ -164,6 +164,12 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 
 	
 	@Override
+	public String insertRgisterBoBFSF(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+	@Override
 	public List<CoIniModel> coIniMISExportfile(String startdate, String enddate) {
 
 		final String query = "select AuthDate,DueDate,PolicyNo,AppNo,ClientNo,OwnerBeneficiaryName,AssigneeName,Amount,Mode,Type,Bifurcation,ProductCode,ProductName,PRN,PayeeName,ReprocessPRN,Reason,PayeeName,\r\n"
@@ -233,6 +239,8 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 		});
 
 	}
+
+
 
 
 
