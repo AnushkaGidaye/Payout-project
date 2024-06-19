@@ -206,8 +206,8 @@ public class SruUploadRepoImpl implements SruUploadRepo {
 	}
 
 	@Override
-	public String insertpaymentData(String sql, List<MapSqlParameterSource> paramList) {
-		// TODO Auto-generated method stub
-		return null;
+	public String insertpaymentData(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
 	}
 }
