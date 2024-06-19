@@ -312,6 +312,7 @@ public class SruUploadServiceImpl implements SruUploadService {
 	public String insertbo_sap(List<MapSqlParameterSource> paramList, HttpSession s) {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[payout contract level_sru]");
+
 		String sql = "insert into [payout].[dbo].[payout contract level_sru]([contractno],[applicationno],[assigneename],[clientnumber],[policystatus],[suspenseamount],[custfullname],[custindicator],[dateofdeath]) values (:contractno,:applicationno,:assignename,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath)";
 		return assignmentbasedrepo.insertbo_sap(sql, paramList);
 	}
@@ -452,10 +453,7 @@ public class SruUploadServiceImpl implements SruUploadService {
 				"update a  set a.prn=b.prn, a.CurrentStatus='Payment Process Done', a.Payment_flag='Done' from sru_masterfile a , ManualPRN_SRU b where a.callid=b.CallId and a.policyno=b.policy");
 
 //		jdbctemplate.update("");
-//
-//		jdbctemplate.update("");
-//
-//		jdbctemplate.update("");
+
 
 		return null;
 
