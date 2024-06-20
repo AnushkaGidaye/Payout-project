@@ -176,7 +176,7 @@ public class SurrenderReUploadController {
 
 		else {
 
-			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
+			model.addAttribute("notvalidationMessage", "Please Check FileName Or Column..!");
 
 			return "Surrender";
 
@@ -438,7 +438,7 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update(
 					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
-			
+
 			jdbctemplate.update(
 					"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
@@ -450,8 +450,6 @@ public class SurrenderReUploadController {
 							+ "							and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending','Payment Process Done - Policy on Hold') and holdflag is null\r\n"
 							+ "							AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
-			
-			
 			jdbctemplate.update(
 					"update tbl_TotElectronic set PayDate=FORMAT(CONVERT(date,PayDate, 105), 'dd-MMM-yyyy') where PaymentReason in ('PW','SU','RP_PW','RP_SU')");
 
