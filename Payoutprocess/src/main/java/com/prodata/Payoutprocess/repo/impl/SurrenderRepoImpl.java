@@ -765,12 +765,11 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from  tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date in ('PENDING') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold', a.Payment_done='Y'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
-				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
-//		jdbctemplate.update("");
 
 		jdbctemplate.update(
 				"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y', a.Remark ='Reversed', a.reversal_flag='Y' from tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date='PRN REVERSED' and a.Current_Status in ('Payment Process done-Disbursal Pending', 'Payment Disbursed', 'Payment Creation pending', 'Waiting for Rs.1 Authentication') and a.PRN_NUMBER=b.PRN  AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
@@ -1242,7 +1241,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public int surrenderAssigmentResolveCount(HttpSession s) {
 		int count = jdbctemplate.queryForObject(
-				" SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='AssigneeToMe'", Integer.class);
+				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Mapp_Flag='AssigneeToMe'", Integer.class);
 		return count;
 	}
 

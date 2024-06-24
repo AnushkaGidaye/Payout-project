@@ -385,20 +385,20 @@ public class SurrenderReUploadController {
 					+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) ");
 
 			jdbctemplate.update(
-					"update a set  Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' \r\n"
+					"update a set  a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
 							+ "where a.Final_decision in ('DISBURSAL_ELIGIBLE','CONFIRMATION','AUTO_SAMPLING_FAILED', 'MANUAL_CONFIRMATION') and a.PRN_NUMBER=b.REQNNO\r\n"
 							+ "and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS', 'Allocation pending', 'Transaction not triggered', 'Call Closed', 'Payment Disbursed')\r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106)");
 
 			jdbctemplate.update(
-					"update a set  a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone',	a.Remark='Payment Process done-Disbursal Pending'\r\n"
+					"update a set  a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone',	a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b  where a.Final_decision in ('HOLD') and \r\n"
 							+ "a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null \r\n"
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106) and a.PRN_NUMBER=b.REQNNO");
 
 			jdbctemplate.update(
-					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold' \r\n"
+					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold', a.Payment_done='Y' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and \r\n"
 							+ "a.Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
 							+ "and a.holdflag='Y' and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')\r\n"
@@ -406,7 +406,7 @@ public class SurrenderReUploadController {
 							+ "");
 
 			jdbctemplate.update(
-					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold' \r\n"
+					"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold', a.Payment_done='Y' \r\n"
 							+ "							from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and\r\n"
 							+ "							a.Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed')\r\n"
 							+ "							and a.holdflag='Y' \r\n"
@@ -414,7 +414,7 @@ public class SurrenderReUploadController {
 							+ "							and a.PRN_NUMBER=b.REQNNO");
 
 			jdbctemplate.update(
-					"update a set a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending'\r\n"
+					"update a set a.Current_Status='Payment Process done-Disbursal Pending', a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b   where a.Final_decision in ('HOLD') and \r\n"
 							+ "a.Current_Status not in ('Belong to DATAMATICS', 'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call closed') \r\n"
 							+ "and a.holdflag ='Y' and a.holdsubtype='Retention Hold' and days not in ('0','1')\r\n"
