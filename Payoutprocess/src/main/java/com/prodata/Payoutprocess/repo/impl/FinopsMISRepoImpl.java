@@ -86,23 +86,61 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update a set a.Ageing=b.Ageing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.Days=b.Days");
 		
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.prn,\r\n"
-				+ "	ELETOTSTATUS=tot.Remarks, Remarks = tot.Remarks\r\n" + "    from (select max(prn) prn,ContractNo,Remarks\r\n"
-				+ "				from [tbl_TotElectronic] group by ContractNo,ContractNo, Remarks,Remarks) tot\r\n"
-				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo  AND [payout].[dbo].[tbl_FinopsMISBaseFile].days IN (0, 1)");
 		
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.PRNNo,\r\n"
-				+ "	 CPD_SPOOL=tot.StandardRemarks,Remarks = tot.StandardRemarks\r\n"
-				+ "    from ( select max(PRNNo) PRNNo,ContractNo,StandardRemarks\r\n"
-				+ "				from [tbl_totcheque] group by ContractNo, StandardRemarks) tot\r\n" 
-				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo  AND [payout].[dbo].[tbl_FinopsMISBaseFile].days IN (0, 1)");
-		
+		jdbctemplate.update("WITH MaxAuthDateCTE AS (\r\n"
+				+ "    SELECT \r\n"
+				+ "        ContractNo, \r\n"
+				+ "        MAX(authdate) AS MaxAuthDate\r\n"
+				+ "    FROM \r\n"
+				+ "        [tbl_TotElectronic]\r\n"
+				+ "    GROUP BY \r\n"
+				+ "        ContractNo\r\n"
+				+ "),\r\n"
+				+ "FilteredTotElectronic AS (\r\n"
+				+ "    SELECT \r\n"
+				+ "        te.prn, \r\n"
+				+ "        te.ContractNo, \r\n"
+				+ "        te.Remarks\r\n"
+				+ "    FROM \r\n"
+				+ "        [tbl_TotElectronic] te\r\n"
+				+ "    INNER JOIN \r\n"
+				+ "        MaxAuthDateCTE mad ON te.ContractNo = mad.ContractNo AND te.authdate = mad.MaxAuthDate\r\n"
+				+ ")\r\n"
+				+ "UPDATE \r\n"
+				+ "    [payout].[dbo].[tbl_FinopsMISBaseFile]\r\n"
+				+ "SET \r\n"
+				+ "    PRN = tot.prn,\r\n"
+				+ "    ELETOTSTATUS = tot.Remarks,\r\n"
+				+ "    Remarks = tot.Remarks\r\n"
+				+ "FROM \r\n"
+				+ "    FilteredTotElectronic AS tot\r\n"
+				+ "WHERE \r\n"
+				+ "    [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo\r\n"
+				+ "    AND [payout].[dbo].[tbl_FinopsMISBaseFile].days IN (0, 1)");
+//		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.prn,\r\n"
+//				+ "	ELETOTSTATUS=tot.Remarks, Remarks = tot.Remarks\r\n" + "    from (select max(prn) prn,ContractNo,Remarks\r\n"
+//				+ "				from [tbl_TotElectronic] group by ContractNo,ContractNo, Remarks,Remarks) tot\r\n"
+//				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo  AND [payout].[dbo].[tbl_FinopsMISBaseFile].days IN (0, 1)");
+//		
+//		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.PRNNo,\r\n"
+//				+ "	 CPD_SPOOL=tot.StandardRemarks,Remarks = tot.StandardRemarks\r\n"
+//				+ "    from ( select max(PRNNo) PRNNo,ContractNo,StandardRemarks\r\n"
+//				+ "				from [tbl_totcheque] group by ContractNo, StandardRemarks) tot\r\n" 
+//				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo  AND [payout].[dbo].[tbl_FinopsMISBaseFile].days IN (0, 1)");
+//		
 		// tbl change in live uncomment query 
 //		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n" + "	set PRN = tot.PRNNo,\r\n"
 //				+ "	 Remarks = tot.StandardRemarks\r\n"
 //				+ "    from ( select max(PRNNo) PRNNo,ContractNo,StandardRemarks\r\n"
 //				+ "				from [tbl_Livetotcheque] group by ContractNo, StandardRemarks) tot\r\n" 
 //				+ "	where [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo");
+		
+		jdbctemplate.update("WITH MaxAuthDateCTE AS (SELECT ContractNo, MAX(authdate) AS MaxAuthDate FROM [tbl_totcheque] GROUP BY  ContractNo),\r\n"
+				+ "FilteredTotElectronic AS (SELECT te.PRNNo, te.ContractNo, te.StandardRemarks FROM [tbl_totcheque] te INNER JOIN MaxAuthDateCTE mad \r\n"
+				+ "ON te.ContractNo = mad.ContractNo AND te.authdate = mad.MaxAuthDate)\r\n"
+				+ "UPDATE [payout].[dbo].[tbl_FinopsMISBaseFile] SET PRN = tot.PRNNo,CPD_SPOOL = tot.StandardRemarks,Remarks = tot.StandardRemarks\r\n"
+				+ "FROM FilteredTotElectronic AS tot WHERE  [payout].[dbo].[tbl_FinopsMISBaseFile].Policyno = tot.ContractNo AND \r\n"
+				+ "[payout].[dbo].[tbl_FinopsMISBaseFile].days IN (0, 1)");
 		
 		jdbctemplate.update(
 				"update a set a.PrnSpool=b.REQNNO from [payout].[dbo].[tbl_FinopsMISBaseFile]  a, [payout].[dbo].[tbl_disbursalspool] b where a.Policyno=b.CHDRNUM");
@@ -163,10 +201,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 //		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Freelook & Refund of Premium(GL)' where Subtype in ('Group-Freelook & Refund of Premium','Groups-Freelook & Refund of Premium')");
 //		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='New Business Refund(GL)' where Subtype in ('Groups - New Business Refund','Groups-New Business Refund')");
 //		
-		//change query now
 		
-//		jdbctemplate.update( if od ownership anika not found then S 
-//				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal(PD)',PD_OWNERSHIP='ANKITA B' ,OWNERSHIP='PRODATA MUMBAI' where allCordysVendor='PRO DATA'");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (PD)',PD_OWNERSHIP='Akshata Labde',OWNERSHIP='PRODATA - MUMBAI' where OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
@@ -212,7 +247,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Fresh Cases Received' ,FinalREMARK='WIP' where STANDARDREMARK is  null and Days  between 0 and 1");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing - Reversal Reprocess' ,FinalREMARK='WIP' where Remarks like '%REVERSED%' and STANDARDREMARK is null");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing - Reversal Reprocess' ,FinalREMARK='WIP' where Remarks like '%REVERSED%' and STANDARDREMARK='Fresh Cases Received'");
 		
 		
 		jdbctemplate.update(
@@ -268,7 +303,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				+ "STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
 				+ "Ageing,HOLD,HOLDReason,ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile]";
 
-		System.out.println(" " + query);
+	
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
 			@Override
 			public List<FinopsPayoutMisModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
