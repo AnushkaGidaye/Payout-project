@@ -686,6 +686,8 @@
 																<option>Disbursal Spool</option>
 																<option>DisbursalTotFile</option>
 															   <option>Aging</option>
+															   <option>CNCSPC</option>
+															   
 
 																<!-- 															    <option>NatureOfRefund</option> -->
 
@@ -718,6 +720,10 @@
 														<form action="../Upload/uplcncFile" method="post">
 															<button id="cncbtn" name="cncVal" class="upload"
 																value="cncVal">Upload File</button>
+														</form>
+														<form action="../Upload/uplcncSPCFile" method="post">
+															<button id="cncspcbtn" name="cncSPCVal" class="upload"
+																value="cncSPCVal">Upload File</button>
 														</form>
 
 														<form action="../Upload/uplIBankcncFile" method="post">

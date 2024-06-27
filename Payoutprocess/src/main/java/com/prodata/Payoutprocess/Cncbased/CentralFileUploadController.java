@@ -111,6 +111,8 @@ public class CentralFileUploadController {
 			fileProcessor = context.getBean(NewMergeIFSCController.class);
 
 		}
+		
+		 
 //			else if("Hold File".equalsIgnoreCase(dropdownfiles)) {
 //			fileProcessor = context.getBean(uploadholdfile.class);
 //			
@@ -255,6 +257,38 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
+	
+	@PostMapping("/uplcncSPCFile")
+	public String uplcncSPCFile(Model m, @RequestParam("cncSPCVal") String cncVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (cncVal.contains("cncSPCVal")) {
+
+			int i;
+			i = uplserviceimpl.uplcncSPC();
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[cnc_SPC_file] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update("update [payout].[dbo].[cnc_SPC_file] set upl_name = '" + userName + "'");
+
+			if (i == 1) {
+				
+				Jdbctemplate.update("update a set a.detachment_done_flag = 'No'  from  [payout].[dbo].[payoutfile] a , [payout].[dbo].[cnc_SPC_file] b where a.callid = b.callid");
+				
+				Jdbctemplate.update("update payoutfile set detachment_done_flag = 'Yes' ,detachment_status='Discrepancy-Detachment Done' where detachment_status='Discrepancy-Detachment Pending' and detachment_done_flag != 'No'");
+				
+				m.addAttribute("validationMessage", "CNC SPC File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "CNC SPC File not uploaded sucessfully");
+			}
+
+		}
+
+		return "header";
+	}
+	
 
 	@PostMapping("/upltotElectrFile")
 	public String upltotElectrFile(Model m, @RequestParam("eleVal") String eleVal, HttpSession s) {

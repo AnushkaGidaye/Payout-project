@@ -65,7 +65,7 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(BasicD_Upload.class);
 
-		} 		else if ("Epm File-180".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Epm File-180".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(EpmFile_180_Upload.class);
 
@@ -79,13 +79,11 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(PayinPayout_Upload.class);
 
-		}
-		else if ("Payin Payout File T30".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Payin Payout File T30".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(PayinPayout_UploadT30.class);
 
-		}
-		else if ("Payout File".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Payout File".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(MainBaseFile_Upload.class);
 
@@ -106,34 +104,34 @@ public class BaseFile_UploadController {
 			fileProcessor = context.getBean(NMCodeFile_Upload.class);
 
 		} else if ("Basic D T-1".equalsIgnoreCase(dropdownfiles)) {
-			
+
 			fileProcessor = context.getBean(basicDuploadT1.class);
-			
+
 		} else if ("Epm File-30".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(EpmFile_30_Upload.class);
 
-		}else if ("Basic D T30".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Basic D T30".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(BasicD_UploadT30.class);
 
-		}else if ("Gl Query T30".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Gl Query T30".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(GlQuery_UploadT30.class);
 
- 	}else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class); 
- 
-		}else if ("Detachment Done".equalsIgnoreCase(dropdownfiles)) {
-			
+			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
+
+		} else if ("Detachment Done".equalsIgnoreCase(dropdownfiles)) {
+
 			fileProcessor = context.getBean(DetachmentDoneUploadCon.class);
-			
+
 		} else if ("Repat Confirmation".equalsIgnoreCase(dropdownfiles)) {
-			
+
 			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
-		 	}
-		 
+		}
+
 		else {
 
 			model.addAttribute("notvalidationMessageass", "Plase Select Dropdown");
@@ -150,44 +148,37 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "BasicD File Sucessfully Uploaded");
 
-		}
-		else if (response.equals("bascidT30 sucess")) {
+		} else if (response.equals("bascidT30 sucess")) {
 
 			model.addAttribute("validationMessageass", "BasicD T30 File Sucessfully Uploaded");
 
 		}
-		
+
 		else if (response.equals("emp sucess")) {
 
 			model.addAttribute("validationMessageass", "EMP File Sucessfully Uploaded");
 
-		} 
-		else if (response.equals("NameMissMatch T180 sucess")) {
+		} else if (response.equals("NameMissMatch T180 sucess")) {
 
 			model.addAttribute("validationMessageass", "Name Mismatch File Sucessfully Uploaded");
 
-		} 
-		else if (response.equals("glquery sucess")) {
+		} else if (response.equals("glquery sucess")) {
 
 			model.addAttribute("validationMessageass", "Gl Query File Sucessfully Uploaded");
 
-		} 
-		else if (response.equals("glquery T30 sucess")) {
+		} else if (response.equals("glquery T30 sucess")) {
 
 			model.addAttribute("validationMessageass", "Gl Query T30 File Sucessfully Uploaded");
 
-		} 
-		else if (response.equals("payoutpayin sucess")) {
+		} else if (response.equals("payoutpayin sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");
 
-		}
-		else if (response.equals("payoutpayin T30 sucess")) {
+		} else if (response.equals("payoutpayin T30 sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin T30 File Sucessfully Uploaded");
 
-		}
-		else if (response.equals("payout sucess")) {
+		} else if (response.equals("payout sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout File Sucessfully Uploaded");
 
@@ -199,20 +190,19 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "NM Code File Sucessfully Uploaded");
 
-		} else if(response.equals("BasicDEpm")) {
-			
+		} else if (response.equals("BasicDEpm")) {
+
 			model.addAttribute("validationMessageass", "Basic D Epm File Sucessfully Uploaded");
-			
-		}else if(response.equals("successRepat")) {
-			
+
+		} else if (response.equals("successRepat")) {
+
 			model.addAttribute("validationMessageass", "Repat Confirmation File Sucessfully Uploaded");
-			
-		}else if(response.equals("successDetach")) {
-			
+
+		} else if (response.equals("successDetach")) {
+
 			model.addAttribute("validationMessageass", "Detachment File Sucessfully Uploaded");
-			
-		}
-		else if (response.equals("column")) {
+
+		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 

@@ -52,6 +52,13 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 
 	
+
+	@Override
+	public String insertemp_fileT3(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
 	@Override
 	public String insertemp_file(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
@@ -254,7 +261,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		
 		// List<BaseFileStatus> li = jdbctemplate.query("select (select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS ONE RS' and [accno remark] != 'No Mandate') as okToProcessOneRs, (select count(*) as count from [payout].[dbo].[payoutfile] where flag='N' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') as checkingDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOkPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'N') as partialOkDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheckPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'N') as needToBeCheckDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate' and flag != 'D') as oneRsNotFound, (select count(*) as count from [payout].[dbo].[payoutfile] where current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate') as discrepancy, (select count(*) as count from [payout].[dbo].[payoutfile] where [accno remark] = 'No Mandate') as noMandate, (select count(*) as count from [payout].[dbo].[payoutfile] where remark = 'DataEntryPool' and flag = 'Y') as dataEntryPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark = 'DataEntryPool' and flag = 'N') as dataEntry,(select count(*) as count from [payout].[dbo].[payoutfile]) as consoCount",	new MarqueRowMapper());
 	
-		List<BaseFileStatus> li = jdbctemplate.query("select (select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark like 'OK%' and  [accno remark] != 'No Mandate') as okToProcessOneRs,(select count(*) as count from [payout].[dbo].[payoutfile] where flag='N' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate') as checkingDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y') as partialOkPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'N') as partialOkDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y') as needToBeCheckPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'N') as needToBeCheckDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate' and flag != 'D') as oneRsNotFound, (select count(*) as count from [payout].[dbo].[payoutfile] where  discripancyreason not like 'OK%' and [accno remark] != 'No Mandate') as discrepancy, (select count(*) as count from [payout].[dbo].[payoutfile] where [accno remark] = 'No Mandate') as noMandate, (select count(*) as count from [payout].[dbo].[payoutfile] where remark = 'DataEntryPool' and flag = 'Y') as dataEntryPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark = 'DataEntryPool' and flag = 'N') as dataEntry,(select count(*) as count from [payout].[dbo].[payoutfile]) as consoCount",	new MarqueRowMapper());
+		List<BaseFileStatus> li = jdbctemplate.query("select (select count(*) as count from [payout].[dbo].[payoutfile] where finalRemark like 'OK%' and  [accno remark] != 'No Mandate' and maturitydate not like '%-11%') as okToProcessOneRs,(select count(*) as count from [payout].[dbo].[payoutfile] where flag='N' and remark in ('Need To Be Check','Partial OK') and [accno remark] != 'No Mandate' and maturitydate not like '%-11%') as checkingDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y' and maturitydate not like '%-11%') as partialOkPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'N' and maturitydate not like '%-11%') as partialOkDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'Y' and maturitydate not like '%-11%') as needToBeCheckPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='Need To Be Check' and [accno remark] != 'No Mandate' and flag = 'N' and maturitydate not like '%-11%') as needToBeCheckDone, (select count(*) as count from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] != 'No Mandate' and flag != 'D' and maturitydate not like '%-11%') as oneRsNotFound, (select count(*) as count from [payout].[dbo].[payoutfile] where   finalRemark = 'Discrepancy' AND  callid is null and [accno remark] != 'No Mandate' and maturitydate not like '%-11%') as discrepancy, (select count(*) as count from [payout].[dbo].[payoutfile] where [accno remark] = 'No Mandate' and maturitydate not like '%-11%') as noMandate, (select count(*) as count from [payout].[dbo].[payoutfile] where remark = 'DataEntryPool' and flag = 'Y' and maturitydate not like '%-11%') as dataEntryPending, (select count(*) as count from [payout].[dbo].[payoutfile] where remark = 'DataEntryPool' and flag = 'N' and maturitydate not like '%-11%') as dataEntry, (select count(*) as count from [payout].[dbo].[payoutfile] where detachment_status = 'Discrepancy-Detachment Pending' and maturitydate not like '%-11%') as detachmentPending, (select count(*) as count from [payout].[dbo].[payoutfile] where detachment_status = 'Discrepancy-Detachment Done' and maturitydate not like '%-11%') as detachmentDone,(select count(*) as count from [payout].[dbo].[payoutfile] where maturitydate not like '%-11%') as consoCount",	new MarqueRowMapper());
 		
 		return li;
 	}
@@ -275,6 +282,8 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 			marque.setDataEntryPending(rs.getString("dataEntryPending"));
 			marque.setDataEntry(rs.getString("dataEntry"));
 			marque.setConsoCount(rs.getString("consoCount"));
+			marque.setDetachmentPending(rs.getString("detachmentPending"));
+			marque.setDetachmentDone(rs.getString("detachmentDone"));
 			return marque;
 		}
 	}
@@ -414,11 +423,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		}
 	}
 
-
-
-
-	
-
+  
 
 	@Override
 	public String insertbasicd_fileT30(String query, List<MapSqlParameterSource> params) {
@@ -469,14 +474,6 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 
 	@Override
-	public String insertemp_fileT30(String query, List<MapSqlParameterSource> params) {
-		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
-		return rowAff.toString();
-	}
-	
-
- 
-	@Override
 	public List<String> fetchFileNameT180() {
 
 		return jdbctemplate.queryForList(" select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File') and flag = 'Y'",
@@ -514,6 +511,17 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return rowAff.toString();
 	}
 
+	//AUG
+	
+	@Override
+	public int baseProAugDisCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark  in('Discrepancy')  and PAYOUT_DATE like'%-08%'", Integer.class);
+		
+		return count;
+	}
+
+	
 	@Override
 	public int baseProAugProCount(HttpSession s) {
 	
@@ -544,8 +552,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProAugDeatDoneCount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
-				+ "", Integer.class);
+		int count=jdbctemplate.queryForObject("select COUNT (*) from [payout].[dbo].[BaseFileMISAllData] where Final_Remark = 'Discrepancy-Deatchment Done' and PAYOUT_DATE like'%-08%'", Integer.class);
 		
 		return count;
 	}
@@ -580,7 +587,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProAugRectPenount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Rectification Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '08' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -613,6 +620,16 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return count;
 	}
 //==========================================jun========================================================================================================================================================================================================
+	
+	
+	@Override
+	public int baseProJunDisCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark  in('Discrepancy')  and PAYOUT_DATE like'%-06%'", Integer.class);
+		
+		return count;
+	}
+	
 	@Override
 	public int baseProjunProCount(HttpSession s) {
 	
@@ -643,8 +660,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProjunDeatDoneCount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Discrepancy-Detachment Done' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
-				+ "", Integer.class);
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark = 'Discrepancy-Deatchment Done' and PAYOUT_DATE like'%-06%'", Integer.class);
 		
 		return count;
 	}
@@ -679,7 +695,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProjunRectPenount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Rectification Pending'  AND SUBSTRING(PAYOUT_DATE, 4, 2) = '06' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -721,6 +737,15 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		
 		return count;
 	}
+	
+	@Override
+	public int baseProJulDisCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark  in('Discrepancy') and PAYOUT_DATE like'%-07%'", Integer.class);
+		
+		return count;
+	}
+
 
 	@Override
 	public int baseProjulOkToProCount(HttpSession s) {
@@ -779,7 +804,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProjulRectPenount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Rectification Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '07' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -879,7 +904,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProSepRectPenount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Rectification Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '09' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -979,7 +1004,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProOctRectPenount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Rectification Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '10' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -1079,7 +1104,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseNovRectPenount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='DataEntryPool' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where  Final_Remark='Rectification Pending' AND SUBSTRING(PAYOUT_DATE, 4, 2) = '11' AND SUBSTRING(PAYOUT_DATE, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -1124,7 +1149,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProDecOkToProCount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where finalRemark='OK TO PROCESS' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where finalRemark like 'OK%' and  [accno remark] != 'No Mandate'  AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
 				+ "", Integer.class);
 		
 		return count;
@@ -1142,8 +1167,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProDecDeatDoneCount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where  finalRemark='Discrepancy-Detachment Done' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
-				+ "", Integer.class);
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where  detachment_status='Discrepancy-Detachment Done' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'", Integer.class);
 		
 		return count;
 	}
@@ -1160,8 +1184,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public int baseProDecDeatPenCount(HttpSession s) {
 	
-		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where    finalRemark='Discrepancy-Deatchment Pending' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'\r\n"
-				+ "", Integer.class);
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[payoutfile] where detachment_status='Discrepancy-Detachment Pending' AND SUBSTRING(maturitydate, 4, 2) = '12' AND SUBSTRING(maturitydate, 7, 4) = '2024'", Integer.class);
 		
 		return count;
 	}
@@ -1211,7 +1234,68 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return count;
 	}
 
+	@Override
+	public List<BaseFileStatus> allCountAsPerMaturityDate() {
+ 
+		List<BaseFileStatus> li = jdbctemplate.query("SELECT  CASE \r\n"
+				+ " WHEN  finalRemark not in ('OK TO PROCESS ONE RS','OK TO PROCESS','Discrepancy','No Mandate') and maturitydate not like '%-11%' \r\n"
+				+ " THEN CONCAT('maturity date is ', maturitydate, ' and remark is ', finalRemark) \r\n"
+				+ " ELSE 'Condition Not Met' \r\n"
+				+ " END AS remark_status \r\n"
+				+ "FROM payoutfile where finalRemark not in ('OK TO PROCESS ONE RS','OK TO PROCESS','Discrepancy','No Mandate')   and maturitydate not like '%-11%' order by maturitydate ",	new MarqueRowMapperForAllData());
+		
+		return li;
+	}
 
+	private static class MarqueRowMapperForAllData implements RowMapper<BaseFileStatus> {
+		@Override
+		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {
+			BaseFileStatus marque = new BaseFileStatus(); 
+		//	marque.setMaturitydate(rs.getString("maturitydate"));
+		//	marque.setFinalRemark(rs.getString("finalRemark"));
+			marque.setRemarkStatus(rs.getString("remark_status"));
+			return marque;
+		}
+	}
+
+	@Override
+	public int baseProDecDisCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject(" select COUNT (*) from  [payout].[dbo].[payoutfile] where detachment_status in ('Discrepancy-Detachment' , 'Discrepancy-Detachment Pending') and maturitydate not like '%-11%'", Integer.class);
+		
+		return count;
+	}
+
+	
+ 
+	@Override
+	public int baseProSepDisCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark  in('Discrepancy')  and PAYOUT_DATE like'%-09%'", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProOctDisCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark  in('Discrepancy')  and PAYOUT_DATE like'%-10%'", Integer.class);
+		
+		return count;
+	}
+
+	@Override
+	public int baseProNovDisCount(HttpSession s) {
+	
+		int count=jdbctemplate.queryForObject("select COUNT (*) from  [payout].[dbo].[BaseFileMISAllData] where Final_Remark  in('Discrepancy')  and PAYOUT_DATE like'%-11%'", Integer.class);
+		
+		return count;
+	}
+
+
+	
+
+ 
 
 	
 	

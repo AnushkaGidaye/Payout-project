@@ -119,7 +119,32 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[Annuity_emp](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
 		return companyinitiateduplrepo.insertAnnuityemp_file(sql, paramList);
 	}
+ 
+	
+	
+	@Override
+	public void insertemp_fileT3(String policyno, String callid, String calltype, String subtype, String calldesc,
+			Date recvdate, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyno", policyno);
+		param.addValue("callid", callid);
+		param.addValue("calltype", calltype);
+		param.addValue("subtype", subtype);
+		param.addValue("calldesc", calldesc);
+		param.addValue("recvdate", recvdate);
+		paramList.add(param);
+	}
 
+	@Override
+	public String insertemp_fileT03(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[emp]");
+
+		String sql = "insert into [payout].[dbo].[emp](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
+		return companyinitiateduplrepo.insertemp_fileT3(sql, paramList);
+	}
+
+	
 	@Override
 	public String insertemp_file(List<MapSqlParameterSource> paramList, HttpSession s) {
 
@@ -651,11 +676,16 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[tbl_DetachmentDone](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"+ today + "',('" + username + "'))";
 		
 		
-//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
-
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+		 
+		jdbctemplate.update("update payoutfile set detachment_status='Discrepancy-Detachment' where detachment_status is null and finalRemark = 'Discrepancy'");
+		
+		jdbctemplate.update("update a set a.detachment_status='Discrepancy-Detachment Pending', a.callid = b.CALLID from  [payout].[dbo].[payoutfile] a , [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.maturitydate = b.PAYOUT_DATE  and a.callid is null");
+		  
 		jdbctemplate.update("update a set a.Final_Remark='Discrepancy-Detachment Done', a.detachementCallId = b.CALLID from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
 				+ " [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and a.detachementCallId is not null");
-
+		
+		
 		
 		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
 	
@@ -693,12 +723,14 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		
 		
 //		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
-
-		jdbctemplate.update(
-				" update a set a.Final_Remark='Discrepancy-Detachment Done', a.Reason = b.Reason from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
-				+ " [payout].[dbo].[tbl_RepatConfirmation] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and  b.Remark like '%Not Ok For Repat%'");
-
-		 
+		/*
+		 * jdbctemplate.update(
+		 * " update a set a.Final_Remark='Discrepancy-Detachment Done', a.Reason = b.Reason from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+		 * +
+		 * " [payout].[dbo].[tbl_RepatConfirmation] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and  b.Remark like '%Not Ok For Repat%'"
+		 * );
+		 * 
+		 */		 
 		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
 	
 	}
@@ -876,30 +908,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertpayinpayout_fileR2T30(sql, paramList1);
 	}
 	
- 
-   @Override
-	public void insertemp_fileT30(String policyno, String callid, String calltype, String subtype, String calldesc,
-			Date recvdate, List<MapSqlParameterSource> paramList) {
-		MapSqlParameterSource param = new MapSqlParameterSource();
-		param.addValue("policyno", policyno);
-		param.addValue("callid", callid);
-		param.addValue("calltype", calltype);
-		param.addValue("subtype", subtype);
-		param.addValue("calldesc", calldesc);
-		param.addValue("recvdate", recvdate);
-		paramList.add(param);
-	}
-
-	@Override
-	public String insertemp_fileT30(List<MapSqlParameterSource> paramList, HttpSession s) {
-
-		jdbctemplate.update("truncate table [payout].[dbo].[EPMT30]");
-
-		String sql = "insert into [payout].[dbo].[EPMT30](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
-		return companyinitiateduplrepo.insertemp_fileT30(sql, paramList);
-	}
-
-	@Override
+   	@Override
 	public void insertnameMisMarchIpru(String contractno, String applicationno, String payoutdate, String accountno,
 			String ifsccode, String custname, String clientno, String onersname, String makersremark,
 			String samplerremark, String ipruremark, List<MapSqlParameterSource> paramList) {
@@ -927,21 +936,28 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[NameismatchIpruT180](contractno,applicationno,payoutdate,accountno,ifsccode,custname,clientno,onersname,makersremark,samplerremark,ipruremark) \r\n"
 				+ "values(:contractno,:applicationno,:payoutdate,:accountno,:ifsccode,:custname,:clientno,:onersname,:makersremark,:samplerremark,:ipruremark)";
 		
-		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
-
-		jdbctemplate.update(
-				" update a set a.Final_Remark='OK TO PROCESS', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
-				+ " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Ok to process%'");
-
-		jdbctemplate.update(
-				"  update a set a.Final_Remark='Discrepancy-Detachment Pending', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
-				+ " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Not Ok%'");
-		
-		jdbctemplate.update(
-				"update a set a.Final_Remark='Discrepancy-Detachment Pending', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
-				+ " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Death Claim%'");
-		
+		/*
+		 * int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new
+		 * SqlParameterSource[paramList.size()]));
+		 * 
+		 * jdbctemplate.update(
+		 * " update a set a.Final_Remark='OK TO PROCESS', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+		 * +
+		 * " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Ok to process%'"
+		 * );
+		 * 
+		 * jdbctemplate.update(
+		 * "  update a set a.Final_Remark='Discrepancy-Detachment Pending', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+		 * +
+		 * " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Not Ok%'"
+		 * );
+		 * 
+		 * jdbctemplate.update(
+		 * "update a set a.Final_Remark='Discrepancy-Detachment Pending', a.Reason = b.samplerremark from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+		 * +
+		 * " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Death Claim%'"
+		 * );
+		 */
 		
 		
 		return companyinitiateduplrepo.insertnameMisMarchIpru(sql, paramList);
@@ -950,5 +966,10 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		
 	}
+
+	
+
+
+	
 
 }

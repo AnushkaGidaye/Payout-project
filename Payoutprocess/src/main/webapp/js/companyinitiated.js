@@ -1,4 +1,13 @@
 $(document).ready(function() {
+	
+	               function toggleSection(sectionId) {
+        $('#' + sectionId).toggle();
+    }
+    
+       $('#okToProcessSection').hide();
+        $('#actionRequiredSection').hide();
+        $('#noActionSection').hide();
+        
 //	$("#executebtn").hide();
 //
 //        if ($("#dropdownfiles option").length === 2) {
@@ -281,6 +290,22 @@ $(document).ready(function() {
 	var totalgt = firstgt + secgt + thirdgt + fourthgt + fifthgt + sixgt + sevengt + eightgt + ninegt;
 
 	$("#totalGT").text(totalgt.toLocaleString());
+	
+	
+	var firstdis = getValue("dis1");
+	var secdis = getValue("dis2");
+	var thirddis = getValue("dis3");
+	var fourthdis = getValue("dis4");
+	var fifthdis = getValue("dis5");
+	var sixdis = getValue("dis6");
+	var sevendis = getValue("dis7");
+	var eightdis = getValue("dis8");
+	var ninedis = getValue("dis9");
+
+	var totaldis = firstdis + secdis + thirddis + fourthdis + fifthdis + sixdis + sevendis + eightdis + ninedis;
+
+	$("#totaldis").text(totaldis.toLocaleString());
+	
 /* var total = first + sec + third + fourth + fifth + six + seven + eight + nine;
   $("#total").val() == total;*/
          
@@ -339,7 +364,28 @@ $(document).ready(function() {
 		
 
  // Define an array of objects containing information about each item
-var items = [
+ 
+ 
+ 
+ var items = [
+    { id: "#PartialPendingCount", target: "#PartialOkPending" },
+    { id: "#NeedToBeCheckPending", target: "#needtobecheckpending" },
+    { id: "#OneRsNotFound", target: "#oneRsNotDone" },
+    { id: "#DEPending", target: "#dataEntryPending" },
+    { id: "#DEDone", target: "#DataEntryDone" }
+];
+
+// Loop through each item and apply the logic
+items.forEach(function(item) {
+    var value = $(item.id).text().trim(); // Change .val() to .text() for td elements
+    if (value === '0') {
+        $(item.target).fadeOut();
+    } else {
+        $(item.target).fadeIn();
+    }
+});
+
+/*var items = [
     { id: "#PartialPendingCount", target: "#PartialOkPending" },
     { id: "#NeedToBeCheckPending", target: "#needtobecheckpending" },
     { id: "#OneRsNotFound", target: "#oneRsNotDone" },
@@ -355,7 +401,7 @@ items.forEach(function(item) {
     } else {
         $(item.target).fadeIn();
     }
-});
+});*/
 
 
 //$("#ifscCode").blur(function()

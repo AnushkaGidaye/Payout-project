@@ -8,6 +8,8 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.CoInitedService;
@@ -23,6 +25,9 @@ public class CoInitedServiceImpl implements CoInitedService {
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
+	
+	@Autowired
+	NamedParameterJdbcTemplate namedJdbcTemplate;
 	
 
 	@Override
@@ -55,6 +60,12 @@ public class CoInitedServiceImpl implements CoInitedService {
 		String sql = "insert into [payout].[dbo].[tbl_CoiniCpdEle] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[AMOUNT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SAP_NAME],[CNTTYPE],[PYMTSURC],[BANKACCKEY],[IFSC],[BANKDESC],[BANKKEY],[REMARK],[upl_date],[upl_name]) values"
 				+ " (:payDate,:authDate,:clntNum,:reqnNo,:amount,:reqnType,:chdrNum,:ttmprcNo,:sapName,:cntType,:pymtSurc,:bankAccKey,:ifsc,:bankDesc,:bankKey,:remark,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_CoiniCpdEle] SET updPayDate = FORMAT(CONVERT(DATE, LEFT(PAYDATE, 10), 120), 'dd-MM-yyyy')");
+	
+		
 		return coInitedRepo.insertCpdELE(sql, paramList);
 	}
 	

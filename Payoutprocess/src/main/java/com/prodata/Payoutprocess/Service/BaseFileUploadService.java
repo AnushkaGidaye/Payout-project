@@ -194,11 +194,6 @@ public interface BaseFileUploadService {
 			List<MapSqlParameterSource> paramList1);
 
 	public String insertpayinpayout_fileR2T30(List<MapSqlParameterSource> paramList1, HttpSession s);
-
-	public void insertemp_fileT30(String policyno, String callid, String calltype, String subtype, String calldesc,
-			Date recvdate, List<MapSqlParameterSource> paramList);
-
-	public String insertemp_fileT30(List<MapSqlParameterSource> paramList, HttpSession s);
  
   public void insertnameMisMarchIpru(String contractno, String applicationno, String payoutdate, String accountno,
 			String ifsccode, String custname, String clientno, String onersname, String makersremark,
@@ -206,6 +201,12 @@ public interface BaseFileUploadService {
 
 	public String insertnameMisMarchIpru(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertemp_fileT3(String policyno, String callid, String calltype, String subtype, String calldesc,
+			Date recvdate, List<MapSqlParameterSource> paramList);
+
+	public String insertemp_fileT03(List<MapSqlParameterSource> paramList, HttpSession s);
+ 
+	 
 }
 
 

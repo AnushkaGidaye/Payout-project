@@ -98,7 +98,7 @@ public class BaseFile_T180Controller {
 			int proJunOKProcess = baseFileUploadRepo.baseProjunOkToProCount(s);
 
 			int proJunNoMandate = baseFileUploadRepo.baseProjunNoMandateCount(s);
-
+			
 			int proJunDeatDone = baseFileUploadRepo.baseProjunDeatDoneCount(s);
 
 			int proJunNoDeatEPMReq = baseFileUploadRepo.baseProjunNoDetEpmCount(s);
@@ -115,6 +115,8 @@ public class BaseFile_T180Controller {
 			
 			int proJun = baseFileUploadRepo.baseProjunCount(s);
 			
+			int proJunDis = baseFileUploadRepo.baseProJunDisCount(s);
+	
 			
 			//July 
 			int proJulPro = baseFileUploadRepo.baseProjulProCount(s);
@@ -139,6 +141,8 @@ public class BaseFile_T180Controller {
 			
 			int proJul = baseFileUploadRepo.baseProjulCount(s);
 			
+			int proJulDis = baseFileUploadRepo.baseProJulDisCount(s);
+			
 			//Aug
 			
              int proAugPro = baseFileUploadRepo.baseProAugProCount(s);
@@ -162,6 +166,8 @@ public class BaseFile_T180Controller {
 			int proAugIpru = baseFileUploadRepo.baseProAugIpruCount(s);
 			
 			int proAug = baseFileUploadRepo.baseProAugCount(s);
+			
+			int proAugDis = baseFileUploadRepo.baseProAugDisCount(s);
 			
 			
 			//Sep
@@ -188,6 +194,8 @@ public class BaseFile_T180Controller {
 			
 			int proSep = baseFileUploadRepo.baseProSepCount(s);
 
+			int proSepDis = baseFileUploadRepo.baseProSepDisCount(s);
+			
 
 			//Oct
 			
@@ -213,6 +221,8 @@ public class BaseFile_T180Controller {
 			
 			int proOct = baseFileUploadRepo.baseProOctCount(s);
 			
+			int proOctDis = baseFileUploadRepo.baseProOctDisCount(s);
+			
 			//Nov
 			
             int proNovPro = baseFileUploadRepo.baseProNovProCount(s);
@@ -237,6 +247,9 @@ public class BaseFile_T180Controller {
 			
 			int proNov = baseFileUploadRepo.baseNovCount(s);
 			
+			int proNovDis = baseFileUploadRepo.baseProNovDisCount(s);
+			
+			
 			
 //Dec
 			
@@ -245,7 +258,9 @@ public class BaseFile_T180Controller {
 			int proDecOKProcess = baseFileUploadRepo.baseProDecOkToProCount(s);
 
 			int proDecNoMandate = baseFileUploadRepo.baseProDecNoMandateCount(s);
-
+			
+			int proDecDis = baseFileUploadRepo.baseProDecDisCount(s);
+			
 			int proDecDeatDone = baseFileUploadRepo.baseProDecDeatDoneCount(s);
 
 			int proDecNoDeatEPMReq = baseFileUploadRepo.baseProDecNoDetEpmCount(s);
@@ -378,6 +393,17 @@ public class BaseFile_T180Controller {
 			m.addAttribute("proDecOneRsNot", proDecOneRsNot);
 			m.addAttribute("proDecIpru", proDecIpru);
 			m.addAttribute("proDec", proDec);
+			m.addAttribute("proDecDis", proDecDis);
+			
+			m.addAttribute("proNovDis", proNovDis);
+			m.addAttribute("proOctDis", proOctDis);
+			m.addAttribute("proSepDis", proSepDis);
+			m.addAttribute("proAugDis", proAugDis);
+			m.addAttribute("proJulDis", proJulDis);
+			m.addAttribute("proJunDis", proJunDis);
+			
+			 
+			 
 			
 		} catch (Exception e) {
 
@@ -479,11 +505,13 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-//			List<String> uploadList = baseFileUploadRepo.fetchFileName();
-//			m.addAttribute("uploadList", uploadList);
+ 			List<String> uploadList = baseFileUploadRepo.fetchFileName();
+ 			m.addAttribute("uploadList", uploadList);
 
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			List<BaseFileStatus> allcount = baseFileUploadRepo.allCountAsPerMaturityDate();
 			m.addAttribute("marqueCount", marqueCount);
+			m.addAttribute("allcount", allcount);
 
 		} catch (Exception e) {
 

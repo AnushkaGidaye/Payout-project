@@ -465,7 +465,7 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 
 			}
 
-			if (isOneRupeeNotDone) {
+			if (isOneRupeeNotDone) {	
 				jdbctemplate.update(
 						"update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks='ONE RS NOT DONE' WHERE contractno=? ",
 						coinitiated.getPolicyno());
@@ -723,7 +723,7 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT01] set T01_AccNo = ? , ifsccode = ? , T01_Remarks='ONE RS NOT DONE' WHERE contractno=? ",
-				 coinitiated.getT04_AccNo(),coinitiated.getIfsccode(),coinitiated.getPolicyno());
+				 coinitiated.getT01_AccNo(),coinitiated.getIfsccode(),coinitiated.getPolicyno());
  
 		return getdata;
 

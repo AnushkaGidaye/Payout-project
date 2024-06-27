@@ -44,6 +44,12 @@ public class BaseFileExportServiceImplT01 implements BaseFileExportServiceT01 {
 		return companyinitiatedexportrepo.refertoIpru(startdate, enddate);
 		}
 
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 
   
 

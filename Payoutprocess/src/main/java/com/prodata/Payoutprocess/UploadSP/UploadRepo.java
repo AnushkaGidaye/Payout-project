@@ -19,5 +19,7 @@ public interface UploadRepo {
 	
 	boolean uplDisTotfile(String string);
 
+	boolean uplcncSPCFile(String string);
+
 	
 }

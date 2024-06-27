@@ -65,9 +65,12 @@
 }
 
 .navigation {
-	position: fixed;
-	width: 100%;
-	z-index: 1;
+    position: relative;
+    left: 0px;
+    top: 0px;
+    z-index: -1;
+    z-index: 1;
+
 }
 </style>
 </head>
@@ -90,6 +93,17 @@
 	<%-- 					"${ marqueCount.getNeedToBeCheck() }" </b> --%>
 	<%-- 			</c:forEach> --%>
 	<!-- 		</marquee> -->
+
+ 
+<%-- 
+<div class="timeline">
+    <div class="marquee">
+        <c:forEach var="allcount" items="${allcount}">
+            <h2>${allcount.getRemarkStatus()}</h2>
+        </c:forEach>
+    </div>
+</div>  --%>
+
 	<nav class="navigation">
 		<ul class="menu">
 			<li>T - 180
@@ -186,7 +200,7 @@
 		</ul>
 	</nav>
 
-	<section style="margin-top: 132px;">
+	<section >
 		<div class="container h-80">
 			<div
 				class="row d-flex justify-content-center align-items-center h-80">
