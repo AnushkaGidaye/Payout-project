@@ -45,10 +45,8 @@ public interface FinopsMisService {
 
 //====================================================================================================================================================
 
-	public void insertcordysData(BigInteger date, String CHDRNUM, String CNTTYPE, String STATCODE, String BATCTRCDE,
-			String SPLINDIC, BigInteger TRANSACTION_DATE, BigInteger OCCDATE, BigInteger PTDATE, String USER_PROFILE,
-			String SURNAME1, String GIVENAME, BigInteger CLNTNUM, BigInteger TTMPRCNO, String SURNAME, String GIVNAME,
-			BigInteger CLNTNUM1, BigDecimal SACSCURBAL, String Vender, List<MapSqlParameterSource> paramList);
+	public void insertcordysData(String contractNo, String callId, String callType, String subType,
+			String status, String vendor,  List<MapSqlParameterSource> paramList);
 
 	public String insertcordysData(List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -71,7 +69,7 @@ public interface FinopsMisService {
 	public String lppsfileuplaodSU(List<MapSqlParameterSource> paramList, HttpSession s);
 //====================================================================================================================================================
 
-	public void insertStopPaymentFinops(String recordid, String instruno, String accno, String amt, String paytrefno,
+	public void insertStopPaymentFinops(String recordid, String instruno, String accno, BigInteger amt, String paytrefno,
 			String prnno, String clarification, String callid, List<MapSqlParameterSource> paramList);
 
 	public String insertStopPaymentFinops(List<MapSqlParameterSource> paramList, HttpSession s);

@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -22,9 +23,13 @@ public class PRN_Upload_SRU implements UploadProcessor {
 	@Autowired
 	SruUploadService assignmentbasedservice;
 
+	@Autowired
+	JdbcTemplate jdbctemplate;
+	
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
 		try {
+
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
 			XSSFSheet sheet = workbook.getSheetAt(0);
 			List<String> excelColums = new ArrayList<String>();
@@ -39,13 +44,19 @@ public class PRN_Upload_SRU implements UploadProcessor {
 				XSSFRow row = sheet.getRow(rowIndx);
 //				if (row.getCell(1) == null)
 //					break;
-				String callid = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
-				String policyno = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String prn = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+				
+				String callid = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
+				String policyno = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+				String prn = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+				
+//				String callid = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+//				String policyno = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+//				String prn = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 
 				assignmentbasedservice.insertpaymentData(callid, policyno,prn, paramList, s);
 			
 			}
+			
 			assignmentbasedservice.insertpaymentData(paramList, s);
 			
 			assignmentbasedservice.prnmanualExe(s);

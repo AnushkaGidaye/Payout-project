@@ -69,12 +69,14 @@ public class FinopsUploadController {
 			fileProcessor = context.getBean(OwnershipFinopsMisController.class);
 
 
-		}else  if ("LPPS File".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(LPPSFileFinopsMis.class);
-
-
-		}else  if ("Stop_payment_27012024JCR_New ac".equalsIgnoreCase(dropdownfiles.trim())) {
+		}
+//		else  if ("LPPS File".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			fileProcessor = context.getBean(LPPSFileFinopsMis.class);
+//
+//
+//		}
+		else  if ("Stop_payment_27012024JCR_New ac".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(FinopsStopPaymentFile.class);
 

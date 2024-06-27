@@ -1,5 +1,7 @@
 package com.prodata.Payoutprocess.Controller;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -53,11 +55,26 @@ public class FinopsStopPaymentFile implements UploadProcessor{
 				String recordid = row.getCell(0).getStringCellValue().equals("null") ? "" : row.getCell(0).getStringCellValue();
 				String instruno = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
 				String accno = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();
-				String amt = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
+				String amount = row.getCell(3).getRawValue();
+//				BigInteger amt = "".equals(amount) ||amount==null? null : new BigInteger(amount);
+
+                 BigInteger amt = null;
+				if (!"".equals(amount) && amount != null) {
+			
+				        BigDecimal bd = new BigDecimal(amount);
+				        amt = bd.toBigInteger();
+				}
+//				String amt = row.getCell(1) == null ? "" : row.getCell(2).getRawValue();
+//				BigInteger totalSumInsured = "".equals(tsi) ||tsi==null? null : new BigInteger(tsi);
+//				String amt = row.getCell(3).getStringCellValue().equals("null") ? "" : row.getCell(3).getStringCellValue();
 				String paytrefno = row.getCell(4).getStringCellValue().equals("null") ? "" : row.getCell(4).getStringCellValue();
 				String prnno = row.getCell(5).getStringCellValue().equals("null") ? "" : row.getCell(5).getStringCellValue();
 				String clarification = row.getCell(6).getStringCellValue().equals("null") ? "" : row.getCell(6).getStringCellValue();
 				String callid = row.getCell(7).getStringCellValue().equals("null") ? "" : row.getCell(7).getStringCellValue();
+
+//				String cid = row.getCell(7).getRawValue();
+//		        BigInteger callid = "".equals(cid) ||cid==null? null : new BigInteger(cid);
+		      
 				
 				finopsMisService.insertStopPaymentFinops(recordid, instruno, accno, amt, paytrefno, prnno, clarification, callid, paramList);
 			}

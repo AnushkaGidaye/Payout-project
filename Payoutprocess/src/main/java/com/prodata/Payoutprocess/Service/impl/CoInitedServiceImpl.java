@@ -283,6 +283,28 @@ public class CoInitedServiceImpl implements CoInitedService {
 		}
 		return flag;
 	}
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertBFSFRegisterBo(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_RegisterBoBFSF]");
+        String sql = "insert into [payout].[dbo].[tbl_RegisterBoBFSF]([Contract],[Clntnum],[Roledescription],[upl_date],[upl_name]) values "
+				+ "(:contract,:clntnum,:roledescription,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		return coInitedRepo.insertClientMargerBo(sql, paramList);
+	}
+
+	@Override
+	public void insertBFSFRegisterBo(String contract, String clntnum, String roledescription,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contract", contract);
+		param.addValue("clntnum", clntnum);
+		param.addValue("roledescription", roledescription);
+        paramList.add(param);
+
+	}
 
 
 
