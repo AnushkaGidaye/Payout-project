@@ -13,13 +13,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
 import com.prodata.Payoutprocess.Service.BaseFileUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 
 @Service
+@RequestMapping("/emp_30")
 public class EpmFile_30_Upload implements UploadProcessor {
 
 	@Autowired
@@ -27,7 +32,10 @@ public class EpmFile_30_Upload implements UploadProcessor {
 
 	@Autowired
 	BaseFileT_180Service companyinitiatedservice;
-	
+
+	@Autowired
+	BaseFileUploadRepo baseFileUploadRepo;
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
@@ -61,12 +69,12 @@ public class EpmFile_30_Upload implements UploadProcessor {
 				String calldesc = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 				Date recvdate = row.getCell(6) != null ? row.getCell(6).getDateCellValue() : null;
 
-				uplfilesservice.insertemp_fileT30(policyno, callid, calltype, subtype, calldesc, recvdate, paramList);
+				uplfilesservice.insertemp_fileT3(policyno, callid, calltype, subtype, calldesc, recvdate, paramList);
 
 			}
 
-			uplfilesservice.insertemp_fileT30(paramList, s);
-			companyinitiatedservice.exeQueryEmpT_30();
+			uplfilesservice.insertemp_fileT03(paramList, s);
+			companyinitiatedservice.exeQueryEmpT_3();
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Epm File-30'");
 
 		} catch (Exception e) {
@@ -74,6 +82,16 @@ public class EpmFile_30_Upload implements UploadProcessor {
 			return "column";
 		}
 		return "emp sucess";
+	}
+
+	@PostMapping("/exeQuery")
+	public String exeQuery(Model m) {
+
+		List<String> uploadList = baseFileUploadRepo.fetchFileName();
+		m.addAttribute("uploadList", uploadList);
+		companyinitiatedservice.exeQueryEmpT_01();
+
+		return "BaseFile";
 	}
 
 	public boolean validateHeader(List<String> allHeader) {

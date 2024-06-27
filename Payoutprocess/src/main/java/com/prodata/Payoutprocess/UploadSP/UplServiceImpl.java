@@ -263,6 +263,43 @@ public int uplIBankcnc() {
 		}
 		return flag;
 	}
+
+
+
+
+	public int uplcncSPC() {
+
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+		File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		String[] n = directory.list();
+
+    File file = null;
+		for (String string : n) {
+			if (string.contains("SPC_File")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = upldrepo.uplcncSPCFile(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
 	
 	
 	

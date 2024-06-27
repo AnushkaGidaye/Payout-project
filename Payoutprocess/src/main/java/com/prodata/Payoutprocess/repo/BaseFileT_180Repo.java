@@ -73,7 +73,7 @@ public interface BaseFileT_180Repo {
 	boolean exequeryAnnuityEpm();
 
 	public BaseFile insertoneRsNotDoneT180(BaseFile coinitiated, String policyno);
-
-	public boolean exeQueryEmpT_30();
+ 
+	public boolean exeQueryEmpT_03();
 
 }

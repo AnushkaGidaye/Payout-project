@@ -7,10 +7,50 @@ public class BaseFileStatus {
 			totalPartialOk_T04, totalNeedToBeCheck_T04, totalCount_T01, totalPartialOk_T01, totalNeedToBeCheck_T01;
 	String userName, partialOkDone, needToBeCheckDone, total;
 	String okToProcess, partialOk, needToBeCheck, oneRsNotFound, discrepancyCases, okToProcessOneRs, checkingDone,
-			noMandate, consoCount, partialOkPending, needToBeCheckPending,dataEntry,dataEntryPending;
+			noMandate, consoCount, partialOkPending, needToBeCheckPending,dataEntry,dataEntryPending,finalRemark,maturitydate,remarkStatus,detachmentPending,detachmentDone;
 
 	public BaseFileStatus() {
 
+	}
+
+	public String getRemarkStatus() {
+		return remarkStatus;
+	}
+
+	public void setRemarkStatus(String remarkStatus) {
+		this.remarkStatus = remarkStatus;
+	}
+
+	public String getFinalRemark() {
+		return finalRemark;
+	}
+
+	public void setFinalRemark(String finalRemark) {
+		this.finalRemark = finalRemark;
+	}
+
+	public String getMaturitydate() {
+		return maturitydate;
+	}
+
+	public void setMaturitydate(String maturitydate) {
+		this.maturitydate = maturitydate;
+	}
+	
+	public String getDetachmentPending() {
+		return detachmentPending;
+	}
+
+	public void setDetachmentPending(String detachmentPending) {
+		this.detachmentPending = detachmentPending;
+	}
+
+	public String getDetachmentDone() {
+		return detachmentDone;
+	}
+
+	public void setDetachmentDone(String detachmentDone) {
+		this.detachmentDone = detachmentDone;
 	}
 
 	public BaseFileStatus(String total_T180, String done_T180, String pending_T180, String type, String total_T04,
@@ -352,7 +392,9 @@ public class BaseFileStatus {
 				+ ", oneRsNotFound=" + oneRsNotFound + ", discrepancyCases=" + discrepancyCases + ", okToProcessOneRs="
 				+ okToProcessOneRs + ", checkingDone=" + checkingDone + ", noMandate=" + noMandate + ", consoCount="
 				+ consoCount + ", partialOkPending=" + partialOkPending + ", needToBeCheckPending="
-				+ needToBeCheckPending + ", dataEntry=" + dataEntry + ", dataEntryPending=" + dataEntryPending + "]";
+				+ needToBeCheckPending + ", dataEntry=" + dataEntry + ", dataEntryPending=" + dataEntryPending
+				+ ", finalRemark=" + finalRemark + ", maturitydate=" + maturitydate + ", remarkStatus=" + remarkStatus
+				+ ", detachmentPending=" + detachmentPending + ", detachmentDone=" + detachmentDone + "]";
 	}
 
 }

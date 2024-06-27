@@ -77,9 +77,9 @@
 						<tr>
 							<td scope="row" style="background-color: yellow;" align="left"><b>PRODATA</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b
-								id="1P">35,353</b></td>
+								id="1P">35353</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b
-								id="2P">37,038</b></td>
+								id="2P">37286</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b
 								id="3P">${proJunPro}</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b
@@ -108,8 +108,8 @@
 
 						<tr>
 							<td scope="row" align="left"><b>OK To Process</b></td>
-							<td scope="row" align="center"><b id="ok1">25,473</b></td>
-							<td scope="row" align="center"><b id="ok2">28,222</b></td>
+							<td scope="row" align="center"><b id="ok1">25478</b></td>
+							<td scope="row" align="center"><b id="ok2">29703</b></td>
 							<td scope="row" align="center"><b id="ok3">${proJunOKProcess}</b></td>
 							<td scope="row" align="center"><b id="ok4">${proJulOKProcess}</b></td>
 							<td scope="row" align="center"><b id="ok5">${proAugOKProcess}</b></td>
@@ -126,8 +126,8 @@
 						</tr>
 						<tr>
 							<td scope="row" align="left"><b>No Mandate</b></td>
-							<td scope="row" align="center"><b id="noman1">8,272</b></td>
-							<td scope="row" align="center"><b id="noman2">4,950</b></td>
+							<td scope="row" align="center"><b id="noman1">8271</b></td>
+							<td scope="row" align="center"><b id="noman2">4582</b></td>
 							<td scope="row" align="center"><b id="noman3">${proJunNoMandate}</b></td>
 							<td scope="row" align="center"><b id="noman4">${proJulNoMandate}</b></td>
 							<td scope="row" align="center"><b id="noman5">${proAugNoMandate}</b></td>
@@ -142,10 +142,30 @@
 							<%-- 								<td data-title="Released" align="center">${ marqueCount.getCheckingDone() }</td> --%>
 
 						</tr>
+						
+							<tr>
+							<td scope="row" align="left"><b>Discrepancy</b></td>
+							<td scope="row" align="center"><b id="dis1">0</b></td>
+							<td scope="row" align="center"><b id="dis2">0</b></td>
+							<td scope="row" align="center"><b id="dis3">${proJunDis}</b></td>
+							<td scope="row" align="center"><b id="dis4">${proJulDis}</b></td>
+							<td scope="row" align="center"><b id="dis5">${proAugDis}</b></td>
+							<td scope="row" align="center"><b id="dis6">${proSepDis}</b></td>
+							<td scope="row" align="center"><b id="dis7">${proOctDis}</b></td>
+							<td scope="row" align="center"><b id="dis8">${proNovDis}</b></td>
+							<td scope="row" align="center"><b id="dis9">${proDecDis}</b></td>
+							<td colspan="9" id="totaldis" align="center"
+								style="font-weight: bold; background-color: yellow;"></td>
+
+
+							<%-- 								<td data-title="Released" align="center">${ marqueCount.getCheckingDone() }</td> --%>
+
+						</tr>
+						
 						<tr>
 							<td scope="row" align="left"><b>Detachment Done</b></td>
-							<td scope="row" align="center"><b id="detach1">1,608</b></td>
-							<td scope="row" align="center"><b id="detach2">2,661</b></td>
+							<td scope="row" align="center"><b id="detach1">1604</b></td>
+							<td scope="row" align="center"><b id="detach2">3001</b></td>
 							<td scope="row" align="center"><b id="detach3">${proJunDeatDone}</b></td>
 							<td scope="row" align="center"><b id="detach4">${proJulDeatDone}</b></td>
 							<td scope="row" align="center"><b id="detach5">${proAugDeatDone}</b></td>
@@ -164,7 +184,7 @@
 							<td scope="row" align="left"><b>Detachment Not Done Due
 									To New EPM Request Received</b></td>
 							<td scope="row" align="center"><b id="epm1">0</b></td>
-							<td scope="row" align="center"><b id="epm2">689</b></td>
+							<td scope="row" align="center"><b id="epm2">0</b></td>
 							<td scope="row" align="center"><b id="epm3">${proJunNoDeatEPMReq}</b></td>
 							<td scope="row" align="center"><b id="epm4">${proJulNoDeatEPMReq}</b></td>
 							<td scope="row" align="center"><b id="epm5">${proAugNoDeatEPMReq}</b></td>
@@ -183,7 +203,7 @@
 						<tr>
 							<td scope="row" align="left"><b>Detachment Pending</b></td>
 							<td scope="row" align="center"><b  id="detpen1">0</b></td>
-							<td scope="row" align="center"><b  id="detpen2">689</b></td>
+							<td scope="row" align="center"><b  id="detpen2">0</b></td>
 							<td scope="row" align="center"><b  id="detpen3">${proJunDeatPen}</b></td>
 							<td scope="row" align="center"><b  id="detpen4">${proJulDeatPen}</b></td>
 							<td scope="row" align="center"><b  id="detpen5">${proAugDeatPen}</b></td>
@@ -204,7 +224,7 @@
 							<td scope="row" align="left"><b>Confirmation Pending
 									From Repat Team</b></td>
 							<td scope="row" align="center"><b  id="rep1">0</b></td>
-							<td scope="row" align="center"><b id="rep2">56</b></td>
+							<td scope="row" align="center"><b id="rep2">0</b></td>
 							<td scope="row" align="center"><b id="rep3">${proJunRepatPen}</b></td>
 							<td scope="row" align="center"><b id="rep4">${proJulRepatPen}</b></td>
 							<td scope="row" align="center"><b id="rep5">${proAugRepatPen}</b></td>
@@ -223,7 +243,7 @@
 						<tr>
 							<td scope="row" align="left"><b>Rectification Pending</b></td>
 							<td scope="row" align="center"><b id="rec1">0</b></td>
-							<td scope="row" align="center"><b id="rec2">460</b></td>
+							<td scope="row" align="center"><b id="rec2">0</b></td>
 							<td scope="row" align="center"><b id="rec3">${proJunRectPen}</b></td>
 							<td scope="row" align="center"><b id="rec4">${proJulRectPen}</b></td>
 							<td scope="row" align="center"><b id="rec5">${proAugRectPen}</b></td>
@@ -243,7 +263,7 @@
 						<tr>
 							<td scope="row" align="left"><b>One Rs Not Found</b></td>
 							<td scope="row" align="center"><b id="rsone1">0</b></td>
-							<td scope="row" align="center"><b id="rsone2">460</b></td>
+							<td scope="row" align="center"><b id="rsone2">0</b></td>
 							<td scope="row" align="center"><b id="rsone3">${proJunOneRsNot}</b></td>
 							<td scope="row" align="center"><b id="rsone4">${proJulOneRsNot}</b></td>
 							<td scope="row" align="center"><b id="rsone5">${proAugOneRsNot}</b></td>
@@ -260,7 +280,7 @@
 						<tr>
 							<td scope="row" align="left" style="background-color: yellow;"><b>IPRU</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b id="ipru1">0</b></td>
-							<td scope="row" align="center" style="background-color: yellow;"><b id="ipru2">248</b></td>
+							<td scope="row" align="center" style="background-color: yellow;"><b id="ipru2">0</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b id="ipru3">${proJunIpru}</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b id="ipru4">${proJulIpru}</b></td>
 							<td scope="row" align="center" style="background-color: yellow;"><b id="ipru5">${proAugIpru}</b></td>
@@ -280,7 +300,7 @@
 							<td scope="row" align="left"><b>Pending From IPRU For
 									Name Mismatch Confirmation </b></td>
 							<td scope="row" align="center"><b id="namemis1">0</b></td>
-							<td scope="row" align="center"><b id="namemis2">248</b></td>
+							<td scope="row" align="center"><b id="namemis2">0</b></td>
 							<td scope="row" align="center"><b id="namemis3">${proJunIpru}</b></td>
 							<td scope="row" align="center"><b id="namemis4">${proJulIpru}</b></td>
 							<td scope="row" align="center"><b id="namemis5">${proAugIpru}</b></td>

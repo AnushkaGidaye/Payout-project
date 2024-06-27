@@ -62,7 +62,8 @@ $("#mifscCode").blur(
 
 	$("#holdbtn").hide();
 	$("#cncbtn").hide();
-	$("#IBankcncbtn").hide();
+ 	$("#cncspcbtn").hide();
+ 	$("#IBankcncbtn").hide();
 	$("#totelcbtn").hide();
 	$("#totcheqbtn").hide();
 	$("#disbtn").hide();
@@ -80,6 +81,7 @@ $("#mifscCode").blur(
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
+ 	$("#cncspcbtn").hide();	
 
 			
 		}
@@ -92,6 +94,7 @@ $("#mifscCode").blur(
 			$("#cncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
+			 	$("#cncspcbtn").hide();
 		}
 
 		else if (selectedValue == 'Hold File') {
@@ -102,6 +105,7 @@ $("#mifscCode").blur(
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
+			 	 	$("#cncspcbtn").hide();
 		}
 		else if (selectedValue == 'TOT Electronic') {
 			$("#choose, #upload").hide();
@@ -112,6 +116,7 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#totcheqbtn").hide();
 			$("#distotbtn").hide();
+			 	 	$("#cncspcbtn").hide();
 
 		}
 		else if (selectedValue == 'TOT Cheque') {
@@ -123,6 +128,7 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").show();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
+			  	$("#cncspcbtn").hide();
 			
 		}else if (selectedValue == 'Disbursal Spool') {
 			$("#choose, #upload").hide();
@@ -133,6 +139,7 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").show();
 			$("#distotbtn").hide();
+			 	$("#cncspcbtn").hide();
 		}else if (selectedValue == 'DisbursalTotFile') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
@@ -142,6 +149,18 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").show();
+		 	$("#cncspcbtn").hide();
+		}
+		else if (selectedValue == 'CNCSPC') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").hide();
+			$("#disbtn").hide();
+			$("#distotbtn").hide();
+		 	$("#cncspcbtn").show();
 		}
 		else {
 			$("#choose, #upload").show();
@@ -151,6 +170,7 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#totcheqbtn").hide();
 			$("#distotbtn").hide();
+			  	$("#cncspcbtn").hide();
 
 		}
 	});

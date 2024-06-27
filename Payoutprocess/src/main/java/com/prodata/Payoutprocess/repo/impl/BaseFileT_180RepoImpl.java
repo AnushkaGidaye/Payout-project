@@ -916,7 +916,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	}
 
 	@Override
-	public boolean exeQueryEmpT_30() {
+	public boolean exeQueryEmpT_03() {
 
 		jdbctemplate
 				.update("update [payout].[dbo].[emp] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
@@ -925,7 +925,6 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
 
 		return false;
-	
 	}
 
 

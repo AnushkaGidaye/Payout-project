@@ -94,8 +94,7 @@ public interface BaseFileUploadRepo {
 
 	public String insertpayinpayout_fileR2T30(String sql, List<MapSqlParameterSource> paramList1);
 
-	public String insertemp_fileT30(String sql, List<MapSqlParameterSource> paramList);
-
+ 
 	public List<String> fetchFileNameT180();
 
 	public List<String> fetchFileNameT30();
@@ -273,6 +272,24 @@ public interface BaseFileUploadRepo {
 		int baseDecIpruCount(HttpSession s);
 		
 		int baseDecCount(HttpSession s);
+
+		public List<BaseFileStatus> allCountAsPerMaturityDate();
+
+		public int baseProDecDisCount(HttpSession s);
+
+		public int baseProJunDisCount(HttpSession s);
+
+		public int baseProJulDisCount(HttpSession s);
+
+		public int baseProAugDisCount(HttpSession s);
+
+		public int baseProSepDisCount(HttpSession s);
+
+		public int baseProOctDisCount(HttpSession s);
+
+		public int baseProNovDisCount(HttpSession s);
+
+		public String insertemp_fileT3(String query, List<MapSqlParameterSource> params);
 	
 	
 
