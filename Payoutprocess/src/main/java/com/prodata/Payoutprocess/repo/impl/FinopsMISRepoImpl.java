@@ -258,7 +258,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing - Payment Creation' ,FinalREMARK='WIP' where STANDARDREMARK is null");
 		
-	    jdbctemplate.update("update [tbl_FinopsMISBaseFile] set STANDARDREMARK='Send for Stop Payment/Unclaimed',FinalREMARK='WIP'  where STANDARDREMARK in ('Under Processing - Payment Creation','Payment Processed / Disbursal Pending') and StopCallID is not null");
+	    jdbctemplate.update("update [tbl_FinopsMISBaseFile] set STANDARDREMARK='Send To Stop Payment/Unclaimed',FinalREMARK='WIP'  where STANDARDREMARK in ('Under Processing - Payment Creation','Payment Processed / Disbursal Pending') and StopCallID is not null");
 
 		
 	    
@@ -269,6 +269,10 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI'  where UNCLAIMSTATUS='Belong to CAMS'");
+		
+		//new query
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under processing-Resolution Received'  where callidSparc is not null and STANDARDREMARK='Under Processing - Payment Creation'");
+
 		
 		jdbctemplate.update("update a set a.PayoutSpoc=b.PayoutSpoc from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsMisSPOCRegICICI] b where a.OwnerWiseSubtypes=b.RegulatorySubType and a.RegulatoryTAT='Regulatory' and a.ChannelDescription='ICICI Channel'");
 		
