@@ -279,6 +279,11 @@ public class CentralFileUploadController {
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set upl_name = '" + userName + "'");
+			
+			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_TotConso] (ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate,"
+					+ " upl_date, upl_Name) SELECT ContractNo, PRN, NetAmt, PaymentReason, AuthDate, upl_date, upl_name "
+					+ "FROM [payout].[dbo].[tbl_TotElectronic] e WHERE e.PaymentReason LIKE 'RP%' AND NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_TotConso]  c "
+					+ "WHERE c.PRNNo = e.PRN )");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "TOT Electronic File uploaded sucessfully");
@@ -315,6 +320,10 @@ public class CentralFileUploadController {
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_totcheque] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set upl_name = '" + userName + "'");
+			
+			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_TotConso] (ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate, upl_date, "
+					+ "upl_Name) SELECT ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate, upl_date, upl_name FROM [payout].[dbo].[tbl_totcheque] t"
+					+ " WHERE t.PaymentReason LIKE 'RP%' AND NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_TotConso] c WHERE c.PRNNo = t.PRNNo );");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Cheque ToT File uploaded sucessfully");
