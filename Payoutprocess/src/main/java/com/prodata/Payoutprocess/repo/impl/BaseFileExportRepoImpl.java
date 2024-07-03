@@ -317,7 +317,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> partialOkStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'N'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,finalRemark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='Partial OK' and [accno remark] != 'No Mandate' and flag = 'Y'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -402,7 +402,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and [accno remark] = 'Mandate Acc' and flag != 'D'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='One Rs Not Found'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -565,7 +565,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> partialOkPendingStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] WHERE T04_Remarks='Partial OK' and T04_Flag = 'Y'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] WHERE remark='Partial OK' and flag = 'Y'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -586,7 +586,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> needToBeCheckPendingStatusFile() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] WHERE T04_Remarks='Need To Be Check' and  T04_Flag = 'Y'";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] WHERE remark='Need To Be Check' and  flag = 'Y'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -613,6 +613,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update payoutfile set finaldisreason=finalRemark where finalRemark is not null");
 		jdbcTemplate.update("update payoutfile set finaldisreason=discripancyreason where discripancyreason is not null");
 		jdbcTemplate.update("update payoutfile set finaldisreason='No Mandate' where remark='No Mandate'");
+		jdbcTemplate.update("update payoutfile set finaldisreason = 'Partial OK' where finalRemark = 'Partial OK' and remark = 'Partial OK' and  finaldisreason = 'One Rs Not Found'");
+		jdbcTemplate.update(" update payoutfile set finaldisreason = 'Need To Be Check' where finalRemark = 'Need To Be Check' and remark = 'Need To Be Check' and  finaldisreason = 'One Rs Not Found'");
+
 		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finaldisreason,assignto,processdate,maturitydate from [payout].[dbo].[payoutfile]";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
