@@ -72,7 +72,7 @@
 	<div class="container border" style="margin-top: -30px;">
 	
 	
-	<h1 style=" text-align: center; font-weight: 900">Base File Report For The Month Of December 2024</h1>
+	<h1 style=" text-align: center; font-weight: 900">Base File Report For The Month Of January 2024</h1>
 	<br>
 		<div class="row ">
 			<div class="col-md-6 col-sm-6">
@@ -151,7 +151,7 @@
                 <thead>
                     <tr>
                         <th colspan="3" style="background-color: #29c3a4; font-size: larger;">
-                              <p align="left" style="padding-left: 60px;">Total Basefile Count <b style=" padding-left: 170px;"> ${ marqueCount.getConsoCount() }</b> </p> 
+                              <p align="left" style="padding-left: 5px" >Total Basefile Count <b style=" padding-left: 230px;"> ${ marqueCount.getConsoCount() }</b> </p> 
                         </th>
                     </tr>
                 </thead>
@@ -165,7 +165,7 @@
                 <thead onclick="toggleSection('okToProcessSection')" style="cursor: pointer; padding: 10px 0;">
                     <tr>
                         <th colspan="3" align="center" style="background-color: #29c3a4; font-size: larger;">
-                           <p align="left" style="padding-left: 60px;">OK TO PROCESS Total Count  <b style=" padding-left: 85px;">  ${ marqueCount.getOkToProcessOneRs() }</b></p>
+                           <p align="left" style="padding-left: 5px" >OK TO PROCESS Total Count  <b style=" padding-left: 145px;">  ${ marqueCount.getOkToProcessOneRs() }</b></p>
                         </th>
                     </tr>
                 </thead>
@@ -182,7 +182,7 @@
                 <thead onclick="toggleSection('actionRequiredSection')" style="cursor: pointer; padding: 10px 0;">
                     <tr>
                         <th colspan="3" align="center" style="background-color: #29c3a4; font-size: larger;">
-                            <p align="left" style="padding-left: 60px;">Action Required Total Count   <b style=" padding-left: 100px;">  ${ 
+                            <p align="left" style="padding-left: 5px" >Action Required Total Count<b style=" padding-left: 160px;">  ${ 
                                 marqueCount.getPartialOkPending() + 
                                 marqueCount.getNeedToBeCheckPending() + 
                                 marqueCount.getOneRsNotFound() + 
@@ -236,7 +236,7 @@
                 <thead onclick="toggleSection('noActionSection')" style="cursor: pointer; padding: 10px 0;">
                     <tr>
                         <th colspan="3" align="center" style="background-color: #29c3a4; font-size: larger;">
-                            <p align="left" style="padding-left: 60px;">No Action Total Count   <b style=" padding-left: 160px;">    ${ 
+                            <p align="left" style="padding-left: 5px" >No Action Total Count   <b style=" padding-left: 220px;">    ${ 
                                 marqueCount.getNoMandate() + 
                                 marqueCount.getDetachmentDone()}</b></p>
                         </th>

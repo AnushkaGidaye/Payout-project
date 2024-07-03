@@ -89,6 +89,16 @@ public class UserController {
 	public String login(@ModelAttribute("user") UserModel user,@RequestParam("empid") String empid,@RequestParam("password") String password, Model m, HttpSession s) {
 		
 	 
+		String status1 = jdbctemplate.queryForObject(
+				"select status from [UserManagement].[dbo].[ManageUser] where employeeId=? ", String.class,
+				user.getEmpid());
+		
+		if ( s.getAttribute("user") != null && (status1.equalsIgnoreCase("lock"))) {
+			
+			jdbctemplate.update("update [UserManagement].[dbo].[ManageUser] set status='lock' , loginAttempts='0' where employeeId = ?",
+					user.getEmpid());
+				return "header";
+		}
 		 
 		String passDate = userrepo.passdate(empid);
 		 
