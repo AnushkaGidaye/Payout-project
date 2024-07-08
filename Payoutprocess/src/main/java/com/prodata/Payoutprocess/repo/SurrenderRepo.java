@@ -218,6 +218,8 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> SurrenderOneRsDiscExport();
 
+	List<SurrenderModel> searchDiscRemark(HttpSession s, String surrenderdropdown);
+
 
 
 }
