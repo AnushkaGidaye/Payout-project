@@ -1561,6 +1561,47 @@ function getIfscDetails(x) {
 	}
 }
 
+// function getIfscDetails(x) {
+// var ifsc = x.value;
+//
+// // Check if IFSC code starts with "ICIC"
+// if (ifsc.startsWith("ICIC")) {
+// $("#mmicrCode").val('');
+// $("#bankname").val('ICICI BANK');
+// $("#nmcode").val('000229000');
+// $("#mergeifsc").val('');
+// $("#branchname").val('');
+// } else if (ifsc.length == 11) {
+// $.get("/Payoutprocess/validation/getIfscDetails", {
+// "ifsc" : ifsc
+// }, function(data) {
+// if (!data) {
+// $.confirm({
+// title : 'Error !',
+// content : 'Invalid Dc Mode',
+// buttons : {
+// OK : function() {
+// $("#ifscCode").val('');
+// $("#mmicrCode").val('');
+// $("#bankname").val('');
+// $("#nmcode").val('');
+// $("#mergeifsc").val('');
+// $("#branchname").val('');
+// }
+// }
+// });
+// return false;
+// } else {
+// $("#mmicrCode").val(data.micrcode);
+// $("#bankname").val(data.bankname);
+// $("#nmcode").val(data.nmcode);
+// $("#mergeifsc").val(data.mergeifsc);
+// $("#branchname").val(data.branchname);
+// }
+// });
+// }
+// }
+
 function getsplitIfscCode(x) {
 	var splitIfsc = x.value;
 

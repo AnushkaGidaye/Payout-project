@@ -332,6 +332,38 @@ public class SRU_Controller {
 		return null;
 
 	}
+	
+	@PostMapping("/backSruhome")
+	public String backSruhome(@RequestParam("status") String status) {
+
+		try {
+
+			if (status.equals("dePool")) {
+
+				return "redirect:/SruProcess/SruPage?status=" + status;
+
+			} else if (status.equals("discrepancyPool")) {
+
+				return "redirect:/SruProcess/SruPage?status=" + status;
+
+			} else if (status.equals("others")) {
+
+				return "redirect:/SruProcess/SruPage?status=" + status;
+
+			} else if (status.equals("others")) {
+
+				return "redirect:/SruProcess/SruPage?status=" + status;
+
+			}
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return null;
+
+	}
 
 	@GetMapping("/policyDetailsSru")
 	public String policyDetails(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callId,

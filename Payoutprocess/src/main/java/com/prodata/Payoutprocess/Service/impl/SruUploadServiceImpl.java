@@ -247,8 +247,11 @@ public class SruUploadServiceImpl implements SruUploadService {
 		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set emp_id='" + username
 				+ "' where fileName='Assignment Report'");
 
+//		jdbctemplate.update(
+//				"update sru_masterfile set sru_masterfile.CurrentStatus='Call Closed', sru_masterfile.remarks='Call Closed', sru_masterfile.callclose_flag='Y'  where sru_masterfile.callid not in (select callid from cncfile)");
+
 		jdbctemplate.update(
-				"update a set a.CurrentStatus='Call Closed', a.remarks='Call Closed', a.callclose_flag='Y' from sru_masterfile a, cncfile b where a.callid=b.callid and b.owner not in ('SRU') and  a.CurrentStatus !='Call Closed'");
+				"update sru_masterfile set  sru_masterfile.callclose_flag='Y' where sru_masterfile.callid not in (select callid from cncfile)");
 
 		jdbctemplate.update("update [payout].[dbo].[sru_masterfile] set Hold_flag = NULL");
 
@@ -450,10 +453,9 @@ public class SruUploadServiceImpl implements SruUploadService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update(
-				"update a  set a.prn=b.prn, a.CurrentStatus='Payment Process Done', a.Payment_flag='Done' from sru_masterfile a , ManualPRN_SRU b where a.callid=b.CallId and a.policyno=b.policy");
+				"update a  set a.prn=b.prn, a.CurrentStatus='Payment Process Done', a.Payment_flag='Done', a.remarks='Payment Process Done', a.reason=null from sru_masterfile a , ManualPRN_SRU b where a.callid=b.CallId and a.policyno=b.policy");
 
 //		jdbctemplate.update("");
-
 
 		return null;
 

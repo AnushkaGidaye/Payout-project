@@ -33,6 +33,11 @@ public class SruExportServiceImpl implements SruExportService {
 		return assignmentrepo.srufile(startdate, enddate);
 	}
 
+	
+	@Override
+	public List<ExportSruMasterfile> srufileCallClosed(String startdate, String enddate) {
+		return assignmentrepo.srufileCallClosed(startdate, enddate);
+		}
 	@Override
 	public List<ExportFC24> paymentcreation(String startdate, String enddate) {
 		return assignmentrepo.paymentcreation(startdate, enddate);
@@ -54,8 +59,8 @@ public class SruExportServiceImpl implements SruExportService {
 	}
 
 	@Override
-	public List<Export_Re1authentication> re1exportfile(String startdate, String enddate) {
-		return assignmentrepo.re1exportfile(startdate, enddate);
+	public List<Export_Re1authentication> re1exportfile() {
+		return assignmentrepo.re1exportfile();
 	}
 
 	@Override
@@ -122,5 +127,7 @@ public class SruExportServiceImpl implements SruExportService {
 	public List<Export_srufile> needToBeCheck() {
 		return assignmentrepo.needToBeCheck();
 	}
+
+	
 
 }
