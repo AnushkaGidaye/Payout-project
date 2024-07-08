@@ -468,6 +468,24 @@ public class SurrenderController {
 		return "SurrenderDiscrplist";
 	}
 
+	@PostMapping("/searchDiscRemark")
+	public String searchDiscRemark(@RequestParam("surrenderdropdown") String surrenderdropdown, HttpSession s, Model m,
+			UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchDiscRemark(s, surrenderdropdown);
+
+		System.out.println(surrenderdropdown);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "SurrenderDiscrplist";
+	}
+
 	@GetMapping("/getDisFile")
 	public String getDiscrepancy(Model m, RedirectAttributes redirect, HttpSession s) {
 		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y' where flag='N' ");

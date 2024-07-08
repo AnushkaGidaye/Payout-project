@@ -110,6 +110,11 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return surrenderRepo.searchDiscCase(s, policyno);
 	}
 
+	
+	@Override
+	public List<SurrenderModel> searchDiscRemark(HttpSession s, String surrenderdropdown) {
+		return surrenderRepo.searchDiscRemark(s, surrenderdropdown);
+	}
 	@Override
 	public List<SurrenderModel> searchAssignCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchAssignCase(s, policyno);

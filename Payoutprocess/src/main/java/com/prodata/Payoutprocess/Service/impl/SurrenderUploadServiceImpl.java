@@ -169,7 +169,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update  [payout].[dbo].[tbl_surrender] set Mapp_Flag='DiscrepancyY' , Current_Status='Discrepancy Pool', Remark='Discrepancy Pool', Disc_flag='Y' where (SPAARCREMARKS is not null and  SPAARCREMARKS !='') and Mapp_Flag='CordysY' and Vendor !='CAMS'");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_surrender] set Payment_done='Y', Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal' where CordysStatus like '%PAYMENT AUTHORIZATION DONE%' and Mapp_Flag='CordysY' and Vendor !='CAMS'");
+				"update [payout].[dbo].[tbl_surrender] set Payment_done='Y', Current_Status='Payment Process done-Disbursal Pending', Mapp_Flag='PaymentDone', Remark='Payment Process done-Disbursal Pending' where CordysStatus like '%PAYMENT AUTHORIZATION DONE%' and Mapp_Flag='CordysY' and Vendor !='CAMS'");
 
 		jdbctemplate.update(
 				"update  [payout].[dbo].[tbl_surrender] set Payment_pending='Y',  Remark='Payment Creation pending', Mapp_Flag='Payment_Y' , Current_Status='Payment Creation pending' \r\n"

@@ -78,20 +78,20 @@ public class SurrenderExportController {
 
 			}
 
-			else if ("Assign To Branch".equalsIgnoreCase(surrenderdropdown)) {
-
-				export = context.getBean(SurrenderAssignToBranchExport.class); // done
-			}
-
-			else if ("Assign To SPC".equalsIgnoreCase(surrenderdropdown)) {
-
-				export = context.getBean(SurrenderAssignToSPCController.class); // done
-			}
-
-			else if ("Assign To CSU".equalsIgnoreCase(surrenderdropdown)) {
-
-				export = context.getBean(SurrenderAssignToCSUExport.class); // done
-			}
+//			else if ("Assign To Branch SPPARC".equalsIgnoreCase(surrenderdropdown)) {
+//
+//				export = context.getBean(SurrenderAssignToBranchExport.class); // done
+//			}
+//
+//			else if ("Assign To SPC SPPARC".equalsIgnoreCase(surrenderdropdown)) {
+//
+//				export = context.getBean(SurrenderAssignToSPCController.class); // done
+//			}
+//
+//			else if ("Assign To CSU SPPARC".equalsIgnoreCase(surrenderdropdown)) {
+//
+//				export = context.getBean(SurrenderAssignToCSUExport.class); // done
+//			}
 
 			else if ("Surrender Export".equalsIgnoreCase(surrenderdropdown)) {
 
@@ -108,17 +108,17 @@ public class SurrenderExportController {
 
 			}
 
-			else if ("Assign To Branch Cases".equalsIgnoreCase(surrenderdropdown)) {
+			else if ("Assign To Branch".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderBranchExport.class);
 
 			}
 
-			else if ("Assign To SPC Cases".equalsIgnoreCase(surrenderdropdown)) {
+			else if ("Assign To SPC".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderSPCExport.class);
 
 			}
 
-			else if ("Assign To CSU Cases".equalsIgnoreCase(surrenderdropdown)) {
+			else if ("Assign To CSU".equalsIgnoreCase(surrenderdropdown)) {
 				export = context.getBean(SurrenderCSUExport.class);
 
 			}
