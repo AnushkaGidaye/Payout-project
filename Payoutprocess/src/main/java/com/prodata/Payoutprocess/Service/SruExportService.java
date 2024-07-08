@@ -45,12 +45,14 @@ public interface SruExportService {
 
 	List<Export_BulkAssignClosure> blukassignmentclosure(String startdate, String enddate);
 
-	List<Export_Re1authentication> re1exportfile(String startdate, String enddate);
+	List<Export_Re1authentication> re1exportfile();
 
 	List<Export_StopPayment> stopPayment(String startdate, String enddate);
 
 	List<Export_Unclaim> unclaimPayment(String startdate, String enddate);
 
 	List<Export_BoSru> boformatexport();
+
+	List<ExportSruMasterfile> srufileCallClosed(String startdate, String enddate);
 
 }

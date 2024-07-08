@@ -706,6 +706,9 @@
 
 					<button type="submit" class="back backdata" id="back" name="back"
 						formmethod="post" formaction="../SruProcess/backSru">Back</button>
+						
+						<button type="submit" class="back backdata" id="back" name="backh" 
+						formmethod="post" formaction="../SruProcess/backSruhome">Home</button>
 
 				</div>
 			</c:forEach>
