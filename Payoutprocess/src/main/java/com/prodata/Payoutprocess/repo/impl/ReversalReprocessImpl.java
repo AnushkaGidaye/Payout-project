@@ -265,8 +265,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 						+ "AND a.AuthDate = b.AuthDate AND a.ReprocessPrn is null JOIN NextMaxPRN c ON a.PolicyNo = c.ContractNo AND a.PRNNo = c.PRNNo "
 						+ "JOIN [payout].[dbo].[tbl_TotConso]  d ON c.ContractNo = d.ContractNo AND c.NextPRNNo = d.PRNNo WHERE c.NextPRNNo IS NOT NULL");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocess] set ReprocessPendingReason='Reprocess done',FinalReprocessStatus='Process'"
-						+ "where PRNNo != ReprocessPrn AND CONVERT(date, AuthDate, 103) <= CONVERT(date, ReprocessAuthDate, 103) and ReprocessAmount=Amount WHERE c.NextPRNNo IS NOT NULL and  ReprocessPendingReason='Reprocess Pending'");
+				"UPDATE [payout].[dbo].[ReversalReprocess] SET ReprocessPendingReason = 'Reprocess done', FinalReprocessStatus = 'Process' WHERE PRNNo != ReprocessPrn AND CONVERT(date, AuthDate, 103) <= CONVERT(date, ReprocessAuthDate, 103) AND ReprocessAmount = Amount AND ReprocessPendingReason = 'Reprocess Pending'");
 
 		jdbctemplate.update(
 				"WITH SeqNumbers AS ( SELECT ReprocessPrn, PRNNo, ROW_NUMBER() OVER (PARTITION BY ReprocessPrn ORDER BY PRNNo ASC) AS seq FROM [payout].[dbo].[ReversalReprocess] WHERE ReprocessPrn IS NOT NULL ) UPDATE t SET t.CountReproPrn = CAST(s.seq AS NVARCHAR(10)) FROM [payout].[dbo].[ReversalReprocess] t JOIN SeqNumbers s ON t.ReprocessPrn = s.ReprocessPrn AND t.PRNNo = s.PRNNo WHERE t.ReprocessPrn IS NOT NULL");

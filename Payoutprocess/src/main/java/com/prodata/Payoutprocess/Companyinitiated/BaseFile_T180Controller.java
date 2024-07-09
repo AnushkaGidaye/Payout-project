@@ -888,8 +888,14 @@ public class BaseFile_T180Controller {
 				return "redirect:/basefileprocess/NeedToBeCheck?status=" + status;
 
 			} else if ("discrepancyCase".equalsIgnoreCase(status)) {
+				
+				if (coinitiated.getOnersaccno().equals("") || coinitiated.getOnersifsc().equals("")) {
+					baseFileServices.oneRsNotDoneT180(coinitiated, policyno);
+					return "redirect:/basefileprocess/discrepancyCase?status=" + status;
+				}
 
 				baseFileServices.insertdiscrepancyCase(coinitiated, policyno);
+				
 
 				return "redirect:/basefileprocess/discrepancyCase?status=" + status;
 
