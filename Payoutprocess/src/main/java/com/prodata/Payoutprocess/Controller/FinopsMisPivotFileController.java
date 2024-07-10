@@ -860,7 +860,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
         	regIciciList.add(regModel);
         		}
 
-			System.out.println(" remark " + RegIciList.get(indx).getOwnerWiseSubtypes());
+//			System.out.println(" remark " + RegIciList.get(indx).getOwnerWiseSubtypes());
 
 			remark1 = RegIciList.get(indx).getOwnerWiseSubtypes();
 			payoutSpoc = RegIciList.get(indx).getPayoutSpoc();
@@ -887,12 +887,24 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		}
 	}
 
+	FinOppsModel regModel = new FinOppsModel(remark1, payoutSpoc,
+	        String.valueOf(dri15),
+	        String.valueOf(dri11),
+	        String.valueOf(dri7),
+	        String.valueOf(dri5),
+	        String.valueOf(dri2),
+	        String.valueOf(dri),
+	        String.valueOf(dri15 + dri11 + dri7 + dri5 + dri2 + dri));
+	regIciciList.add(regModel);
+	
 	Collections.sort(regIciciList, new Comparator<FinOppsModel>() {
 	    @Override
 	    public int compare(FinOppsModel a1, FinOppsModel a2) {
 	        return Integer.parseInt(a2.getgTotal()) - Integer.parseInt( a1.getgTotal());
 	    }
 	});
+	
+	
 	
 	
 	for(FinOppsModel model : regIciciList) {
@@ -945,7 +957,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 	String heading = "Other Channel";
 	String rocPayoutsub = "";
 
-	prorow +=2;
+	++prorow;
 
 	for (int indx = 0; indx < RegOthCount.size(); indx++) {
 
@@ -1026,7 +1038,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			if ((payoutSpocRo == null) || (remarkro != null && payoutSpocRo != null && !remarkro.equals("")
 					&& !payoutSpocRo.equals(""))) {
 
-				FinOppsModel regModel = new FinOppsModel(remarkro, payoutSpocRo, 
+				FinOppsModel ModelRegSub = new FinOppsModel(remarkro, payoutSpocRo, 
 	        			String.valueOf(dro15), 
 	        			String.valueOf(dro11), 
 	        			String.valueOf(dro7), 
@@ -1034,7 +1046,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 	        			String.valueOf(dro2),
 	        			String.valueOf(dro),
 	        			String.valueOf(dro15 + dro11 + dro7 + dro5 + dro2 + dro));
-				regOthList.add(regModel);
+				regOthList.add(ModelRegSub);
 						
 			
 			}
@@ -1065,6 +1077,19 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			dro += RegOthList.get(indx).getCount();
 		}
 	}
+	
+	
+
+	FinOppsModel ModelRegSub = new FinOppsModel(remarkro, payoutSpocRo, 
+			String.valueOf(dro15), 
+			String.valueOf(dro11), 
+			String.valueOf(dro7), 
+			String.valueOf(dro5), 
+			String.valueOf(dro2),
+			String.valueOf(dro),
+			String.valueOf(dro15 + dro11 + dro7 + dro5 + dro2 + dro));
+	regOthList.add(ModelRegSub);
+			
 	
 	Collections.sort(regOthList, new Comparator<FinOppsModel>() {
 	    @Override
