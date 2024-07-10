@@ -126,7 +126,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 
 
 		String[] n = directory.list();
@@ -163,7 +163,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 
 		int flag = 0;
 //		File directory = new File("C:\\ChequeAutomation\\");
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
     File file = null;
@@ -197,7 +197,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 
 		int flag = 0;
 //		File directory = new File("C:\\ChequeAutomation\\");
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
     File file = null;
@@ -231,7 +231,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 
 		int flag = 0;
 //		File directory = new File("C:\\ChequeAutomation\\");
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
     File file = null;
@@ -265,7 +265,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 
 		int flag = 0;
 //		File directory = new File("C:\\ChequeAutomation\\");
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
     File file = null;

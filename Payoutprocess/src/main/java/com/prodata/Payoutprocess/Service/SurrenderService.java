@@ -73,5 +73,7 @@ public interface SurrenderService {
 
 	List<SurrenderModel> searchMWPACase(HttpSession s, String policyno);
 
+	List<SurrenderModel> searchDiscRemark(HttpSession s, String surrenderdropdown);
+
 
 }

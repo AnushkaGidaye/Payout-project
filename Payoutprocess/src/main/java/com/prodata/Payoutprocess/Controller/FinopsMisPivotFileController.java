@@ -858,46 +858,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
         			String.valueOf(dri),
         			String.valueOf(dri15 + dri11 + dri7 + dri5 + dri2 + dri));
         	regIciciList.add(regModel);
-        	
-//				XSSFRow rowHeaderpv = sheet1.createRow(++prorow);
-//				XSSFCell headerCellpro = rowHeaderpv.createCell(0);
-//				XSSFCell headerCellpro1 = rowHeaderpv.createCell(1);
-//				XSSFCell headerCellpro2 = rowHeaderpv.createCell(2);
-//				XSSFCell headerCellpro3 = rowHeaderpv.createCell(3);
-//				XSSFCell headerCellpro4 = rowHeaderpv.createCell(4);
-//				XSSFCell headerCellpro5 = rowHeaderpv.createCell(5);
-//				XSSFCell headerCellpro6 = rowHeaderpv.createCell(6);
-//				XSSFCell headerCellpro7 = rowHeaderpv.createCell(7);
-//				XSSFCell headerCellpro8 = rowHeaderpv.createCell(8);
-//
-//				headerCellpro.setCellValue(remark1);
-//				headerCellpro.setCellStyle(style31);
-//
-//				headerCellpro1.setCellValue(payoutSpoc);
-//				headerCellpro1.setCellStyle(style31);
-//
-//				headerCellpro2.setCellValue(dri15 == 0 ? "" : dri15 + "");
-//				headerCellpro2.setCellStyle(style31);
-//
-//				headerCellpro3.setCellValue(dri11 == 0 ? "" : dri11 + "");
-//				headerCellpro3.setCellStyle(style31);
-//
-//				headerCellpro4.setCellValue(dri7 == 0 ? "" : dri7 + "");
-//				headerCellpro4.setCellStyle(style31);
-//
-//				headerCellpro5.setCellValue(dri5 == 0 ? "" : dri5 + "");
-//				headerCellpro5.setCellStyle(style31);
-//
-//				headerCellpro6.setCellValue(dri2 == 0 ? "" : dri2 + "");
-//				headerCellpro6.setCellStyle(style31);
-//
-//				headerCellpro7.setCellValue(dri == 0 ? "" : dri + "");
-//				headerCellpro7.setCellStyle(style31);
-//
-//				headerCellpro8.setCellValue(dri15 + dri11 + dri7 + dri5 + dri2 + dri);
-//				headerCellpro8.setCellStyle(style31);
-
-			}
+        		}
 
 //			//System.out.println(" remark " + RegIciList.get(indx).getOwnerWiseSubtypes());
 
@@ -926,12 +887,24 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		}
 	}
 
+	FinOppsModel regModel = new FinOppsModel(remark1, payoutSpoc,
+	        String.valueOf(dri15),
+	        String.valueOf(dri11),
+	        String.valueOf(dri7),
+	        String.valueOf(dri5),
+	        String.valueOf(dri2),
+	        String.valueOf(dri),
+	        String.valueOf(dri15 + dri11 + dri7 + dri5 + dri2 + dri));
+	regIciciList.add(regModel);
+	
 	Collections.sort(regIciciList, new Comparator<FinOppsModel>() {
 	    @Override
 	    public int compare(FinOppsModel a1, FinOppsModel a2) {
 	        return Integer.parseInt(a2.getgTotal()) - Integer.parseInt( a1.getgTotal());
 	    }
 	});
+	
+	
 	
 	
 	for(FinOppsModel model : regIciciList) {
@@ -973,56 +946,17 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 		headerCellpro8.setCellValue(model.getgTotal());
 		headerCellpro8.setCellStyle(styleRighAlign);
+
 	}
 	
-//	if ((payoutSpoc == null)
-//			|| (remark1 != null && payoutSpoc != null && !remark1.equals("") && !payoutSpoc.equals(""))) {
-//		XSSFRow rowHeaderpv = sheet1.createRow(++prorow);
-//		XSSFCell headerCellpro = rowHeaderpv.createCell(0);
-//		XSSFCell headerCellpro1 = rowHeaderpv.createCell(1);
-//		XSSFCell headerCellpro2 = rowHeaderpv.createCell(2);
-//		XSSFCell headerCellpro3 = rowHeaderpv.createCell(3);
-//		XSSFCell headerCellpro4 = rowHeaderpv.createCell(4);
-//		XSSFCell headerCellpro5 = rowHeaderpv.createCell(5);
-//		XSSFCell headerCellpro6 = rowHeaderpv.createCell(6);
-//		XSSFCell headerCellpro7 = rowHeaderpv.createCell(7);
-//		XSSFCell headerCellpro8 = rowHeaderpv.createCell(8);
-//
-//		headerCellpro.setCellValue(remark1);
-//		headerCellpro.setCellStyle(style31);
-//
-//		headerCellpro1.setCellValue(payoutSpoc);
-//		headerCellpro1.setCellStyle(style31);
-//
-//		headerCellpro2.setCellValue(dri15 == 0 ? "" : dri15 + "");
-//		headerCellpro2.setCellStyle(style31);
-//
-//		headerCellpro3.setCellValue(dri11 == 0 ? "" : dri11 + "");
-//		headerCellpro3.setCellStyle(style31);
-//
-//		headerCellpro4.setCellValue(dri7 == 0 ? "" : dri7 + "");
-//		headerCellpro4.setCellStyle(style31);
-//
-//		headerCellpro5.setCellValue(dri5 == 0 ? "" : dri5 + "");
-//		headerCellpro5.setCellStyle(style31);
-//
-//		headerCellpro6.setCellValue(dri2 == 0 ? "" : dri2 + "");
-//		headerCellpro6.setCellStyle(style31);
-//
-//		headerCellpro7.setCellValue(dri == 0 ? "" : dri + "");
-//		headerCellpro7.setCellStyle(style31);
-//
-//		headerCellpro8.setCellValue(dri15 + dri11 + dri7 + dri5 + dri2 + dri);
-//		headerCellpro8.setCellStyle(style31);
-//
-//	}
+
 
 //Regulatory Other channel count
 
 	int droc15 = 0, droc11 = 0, droc7 = 0, droc5 = 0, droc2 = 0, droc1 = 0;
 	String heading = "Other Channel";
 	String rocPayoutsub = "";
-//int prorow1 = prorow;
+
 	++prorow;
 
 	for (int indx = 0; indx < RegOthCount.size(); indx++) {
@@ -1104,7 +1038,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			if ((payoutSpocRo == null) || (remarkro != null && payoutSpocRo != null && !remarkro.equals("")
 					&& !payoutSpocRo.equals(""))) {
 
-				FinOppsModel regModel = new FinOppsModel(remarkro, payoutSpocRo, 
+				FinOppsModel ModelRegSub = new FinOppsModel(remarkro, payoutSpocRo, 
 	        			String.valueOf(dro15), 
 	        			String.valueOf(dro11), 
 	        			String.valueOf(dro7), 
@@ -1112,7 +1046,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 	        			String.valueOf(dro2),
 	        			String.valueOf(dro),
 	        			String.valueOf(dro15 + dro11 + dro7 + dro5 + dro2 + dro));
-				regOthList.add(regModel);
+				regOthList.add(ModelRegSub);
 						
 			
 			}
@@ -1143,6 +1077,19 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			dro += RegOthList.get(indx).getCount();
 		}
 	}
+	
+	
+
+	FinOppsModel ModelRegSub = new FinOppsModel(remarkro, payoutSpocRo, 
+			String.valueOf(dro15), 
+			String.valueOf(dro11), 
+			String.valueOf(dro7), 
+			String.valueOf(dro5), 
+			String.valueOf(dro2),
+			String.valueOf(dro),
+			String.valueOf(dro15 + dro11 + dro7 + dro5 + dro2 + dro));
+	regOthList.add(ModelRegSub);
+			
 	
 	Collections.sort(regOthList, new Comparator<FinOppsModel>() {
 	    @Override

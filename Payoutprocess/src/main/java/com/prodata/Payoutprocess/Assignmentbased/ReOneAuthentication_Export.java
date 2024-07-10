@@ -102,10 +102,10 @@ public class ReOneAuthentication_Export implements ExportProcessor {
 		headerCell5.setCellValue("ADDITIONAL_REF_NO");
 		headerCell5.setCellStyle(style);
 
-		headerCell6.setCellValue("");
+		headerCell6.setCellValue("PAYMENT REASON");
 		headerCell6.setCellStyle(style);
 
-		List<Export_Re1authentication> transactionList = assignmentbasedservice.re1exportfile(startdate, enddate);
+		List<Export_Re1authentication> transactionList = assignmentbasedservice.re1exportfile();
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -137,9 +137,9 @@ public class ReOneAuthentication_Export implements ExportProcessor {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Re1Upload " + today + ".xls")) {
+				"//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Re1Upload " + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Re1Upload " + today + ".xls";
+			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Re1Upload " + today + ".xlsx";
 			File file = new File(fileName);
 //			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

@@ -44,7 +44,7 @@ public class SRUMaterFile_Export implements ExportProcessor {
 			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
-		XSSFSheet sheet = workbook.createSheet("Sheet1");
+		XSSFSheet sheet = workbook.createSheet("Processing Master");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
 		XSSFCell headerCell2 = rowHeader.createCell(1);
@@ -68,6 +68,31 @@ public class SRUMaterFile_Export implements ExportProcessor {
 		XSSFCell headerCell20 = rowHeader.createCell(19);
 		XSSFCell headerCell21 = rowHeader.createCell(20);
 		XSSFCell headerCell22 = rowHeader.createCell(21);
+		
+		XSSFSheet sheet1 = workbook.createSheet("Master closed data");
+		XSSFRow rowHeader1 = sheet1.createRow(0);
+		XSSFCell headerCellcl1 = rowHeader1.createCell(0);
+		XSSFCell headerCellcl2 = rowHeader1.createCell(1);
+		XSSFCell headerCellcl3 = rowHeader1.createCell(2);
+		XSSFCell headerCellcl4 = rowHeader1.createCell(3);
+		XSSFCell headerCellcl5 = rowHeader1.createCell(4);
+		XSSFCell headerCellcl6 = rowHeader1.createCell(5);
+		XSSFCell headerCellcl7 = rowHeader1.createCell(6);
+		XSSFCell headerCellcl8 = rowHeader1.createCell(7);
+		XSSFCell headerCellcl9 = rowHeader1.createCell(8);
+		XSSFCell headerCellcl10 = rowHeader1.createCell(9);
+		XSSFCell headerCellcl11 = rowHeader1.createCell(10);
+		XSSFCell headerCellcl12 = rowHeader1.createCell(11);
+		XSSFCell headerCellcl13 = rowHeader1.createCell(12);
+		XSSFCell headerCellcl14 = rowHeader1.createCell(13);
+		XSSFCell headerCellcl15 = rowHeader1.createCell(14);
+		XSSFCell headerCellcl16 = rowHeader1.createCell(15);
+		XSSFCell headerCellcl17 = rowHeader1.createCell(16);
+		XSSFCell headerCellcl18 = rowHeader1.createCell(17);
+		XSSFCell headerCellcl19 = rowHeader1.createCell(18);
+		XSSFCell headerCellcl20 = rowHeader1.createCell(19);
+		XSSFCell headerCellcl21 = rowHeader1.createCell(20);
+		XSSFCell headerCellcl22 = rowHeader1.createCell(21);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -242,7 +267,156 @@ public class SRUMaterFile_Export implements ExportProcessor {
 			holdreason.setCellStyle(style1);
 			holdcallId.setCellStyle(style1);
 			utrn.setCellStyle(style1);
+		}
+			
+			
+			////////////////////////////
+			
+			
+			headerCellcl1.setCellValue("Received Date");
+			headerCellcl1.setCellStyle(style);
 
+			headerCellcl2.setCellValue("Ageing");
+			headerCellcl2.setCellStyle(style);
+
+			headerCellcl3.setCellValue("Product code");
+			headerCellcl3.setCellStyle(style);
+
+			headerCellcl4.setCellValue("Subtype");
+			headerCellcl4.setCellStyle(style);
+
+			headerCellcl5.setCellValue("Call id");
+			headerCellcl5.setCellStyle(style);
+
+			headerCellcl6.setCellValue("Policy");
+			headerCellcl6.setCellStyle(style);
+
+			headerCellcl7.setCellValue("Client id");
+			headerCellcl7.setCellStyle(style);
+
+			headerCellcl8.setCellValue("Client name");
+			headerCellcl8.setCellStyle(style);
+
+			headerCellcl9.setCellValue("Payment Reason");
+			headerCellcl9.setCellStyle(style);
+
+			headerCellcl10.setCellValue("GL Type");
+			headerCellcl10.setCellStyle(style);
+
+			headerCellcl11.setCellValue("Final Amount");
+			headerCellcl11.setCellStyle(style);
+
+			headerCellcl12.setCellValue("Bank Account no");
+			headerCellcl12.setCellStyle(style);
+
+			headerCellcl13.setCellValue("IFSC Code");
+			headerCellcl13.setCellStyle(style);
+
+			headerCellcl14.setCellValue("NM code");
+			headerCellcl14.setCellStyle(style);
+
+			headerCellcl15.setCellValue("Mode");
+			headerCellcl15.setCellStyle(style);
+
+			headerCellcl16.setCellValue("Re.1 Status");
+			headerCellcl16.setCellStyle(style);
+
+			headerCellcl17.setCellValue("Remark");
+			headerCellcl17.setCellStyle(style);
+
+			headerCellcl18.setCellValue("Assingment Remark");
+			headerCellcl18.setCellStyle(style);
+
+			headerCellcl19.setCellValue("PRN");
+			headerCellcl19.setCellStyle(style);
+
+			headerCellcl20.setCellValue("Hold reason");
+			headerCellcl20.setCellStyle(style);
+			
+			headerCellcl21.setCellValue("Hold call id");
+			headerCellcl21.setCellStyle(style);
+			
+			headerCellcl22.setCellValue("UTRN");
+			headerCellcl22.setCellStyle(style);
+
+			List<ExportSruMasterfile> transactionList1 = assignmentbasedservice.srufileCallClosed(startdate, enddate);
+			for (int row = 1; row <= transactionList1.size(); row++) {
+				XSSFRow empDataRow1 = sheet1.createRow(row);
+				
+				//mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,gltype,finalamt,bankaccno,
+				//ifsc,nmcode,mode,onersstatus,remarks,assigneeRemark,prn,holdreason,hold_callId,utrn
+
+				XSSFCell mailreceiveddate = empDataRow1.createCell(0);
+				XSSFCell aging = empDataRow1.createCell(1);
+				XSSFCell productcode = empDataRow1.createCell(2);
+				XSSFCell subtype = empDataRow1.createCell(3);
+				XSSFCell callid = empDataRow1.createCell(4);
+				XSSFCell policyno = empDataRow1.createCell(5);
+				XSSFCell clientid = empDataRow1.createCell(6);
+				XSSFCell clientname = empDataRow1.createCell(7);
+				XSSFCell paymentreason = empDataRow1.createCell(8);
+				XSSFCell gltype = empDataRow1.createCell(9);
+				XSSFCell finalamt = empDataRow1.createCell(10);
+				XSSFCell bankaccno = empDataRow1.createCell(11);
+				XSSFCell ifsc = empDataRow1.createCell(12);
+				XSSFCell nmcode = empDataRow1.createCell(13);
+				XSSFCell mode = empDataRow1.createCell(14);
+				XSSFCell onersstatus = empDataRow1.createCell(15);
+				XSSFCell remark = empDataRow1.createCell(16);
+				XSSFCell assigneeRemark = empDataRow1.createCell(17);
+				XSSFCell prn = empDataRow1.createCell(18);
+				XSSFCell holdreason = empDataRow1.createCell(19);
+				XSSFCell holdcallId = empDataRow1.createCell(20);
+				XSSFCell utrn = empDataRow1.createCell(21);
+				
+				
+				mailreceiveddate.setCellValue(transactionList.get(row - 1).getMailrecdate());
+				aging.setCellValue(transactionList.get(row - 1).getAging());
+				productcode.setCellValue(transactionList.get(row - 1).getProductcode());
+				subtype.setCellValue(transactionList.get(row - 1).getSubtype());
+				callid.setCellValue(transactionList.get(row - 1).getCallid());
+				policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
+				clientid.setCellValue(transactionList.get(row - 1).getClientid());
+				clientname.setCellValue(transactionList.get(row - 1).getClientname());
+				paymentreason.setCellValue(transactionList.get(row - 1).getPaymentreason());
+				gltype.setCellValue(transactionList.get(row - 1).getGltype());
+				finalamt.setCellValue(transactionList.get(row - 1).getFinalamt());
+				bankaccno.setCellValue(transactionList.get(row - 1).getBankaccno());
+				ifsc.setCellValue(transactionList.get(row - 1).getIfsc());
+				nmcode.setCellValue(transactionList.get(row - 1).getNmcode());
+				mode.setCellValue(transactionList.get(row - 1).getMode());
+				onersstatus.setCellValue(transactionList.get(row - 1).getOnersstatus());
+				remark.setCellValue(transactionList.get(row - 1).getRemarks());
+				assigneeRemark.setCellValue(transactionList.get(row - 1).getAssigneeRemark());
+				prn.setCellValue(transactionList.get(row - 1).getPrn());
+				holdreason.setCellValue(transactionList.get(row - 1).getHoldreason());
+				holdcallId.setCellValue(transactionList.get(row - 1).getHold_callId());
+				utrn.setCellValue(transactionList.get(row - 1).getUtrn());
+
+				mailreceiveddate.setCellStyle(style1);
+				aging.setCellStyle(style1);
+				productcode.setCellStyle(style1);
+				subtype.setCellStyle(style1);
+				callid.setCellStyle(style1);
+				policyno.setCellStyle(style1);
+				clientid.setCellStyle(style1);
+				clientname.setCellStyle(style1);
+				paymentreason.setCellStyle(style1);
+				gltype.setCellStyle(style1);
+				finalamt.setCellStyle(style1);
+				bankaccno.setCellStyle(style1);
+				ifsc.setCellStyle(style1);
+				nmcode.setCellStyle(style1);
+				mode.setCellStyle(style1);
+				onersstatus.setCellStyle(style1);
+				remark.setCellStyle(style1);
+				assigneeRemark.setCellStyle(style1);
+				prn.setCellStyle(style1);
+				holdreason.setCellStyle(style1);
+				holdcallId.setCellStyle(style1);
+				utrn.setCellStyle(style1);
+
+				
 			
 		}
 

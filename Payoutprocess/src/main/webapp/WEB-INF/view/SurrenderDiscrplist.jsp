@@ -82,11 +82,17 @@
 							<div>
 								<label style="margin-left: 100px"><b>Export :</b></label> <select
 									name="surrenderdropdown" id="dropdownfiles">
-									<option>--select--</option>
+
+
 									<c:forEach var="downloadlist" items="${downloadlist}">
 										<option value="${downloadlist}">${downloadlist}</option>
 									</c:forEach>
-								</select> <br> <br> <label style="margin-left: 100px"></label>
+
+								</select>
+
+								<button type="submit" formaction="../surrender/searchDiscRemark"
+									name="search1">Search</button>
+								<br> <br> <label style="margin-left: 100px"></label>
 
 
 
