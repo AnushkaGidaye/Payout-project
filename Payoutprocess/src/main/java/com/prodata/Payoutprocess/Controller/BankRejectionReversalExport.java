@@ -184,7 +184,7 @@ public class BankRejectionReversalExport implements DisREVRepo {
 				revdate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 
-			System.out.println("out =========");
+			//System.out.println("out =========");
 			XSSFRow empDataRow = sheet.createRow(row);
 			XSSFCell customername = empDataRow.createCell(0);
 			XSSFCell prnno = empDataRow.createCell(1);
@@ -278,9 +278,9 @@ public class BankRejectionReversalExport implements DisREVRepo {
 			String fileName = "//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Output/BankRejectionReversal"
 					+ today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

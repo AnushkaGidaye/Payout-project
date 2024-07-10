@@ -340,7 +340,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				+ "STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
 				+ "Ageing,HOLD,HOLDReason,ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFileCallClose] where FinalREMARK='Call Closed'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
 			@Override
 			public List<FinopsPayoutMisModel> extractData(ResultSet rs) throws SQLException, DataAccessException {

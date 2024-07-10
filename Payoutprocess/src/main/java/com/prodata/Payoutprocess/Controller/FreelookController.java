@@ -260,8 +260,8 @@ public class FreelookController {
 //	public String fetchTppData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 //			HttpSession s) {
 //
-//		System.out.println("policy " + policyNo);
-//		System.out.println("callId" + callID);
+//		//System.out.println("policy " + policyNo);
+//		//System.out.println("callId" + callID);
 //		String currentdate = jdbctemplate.queryForObject(
 //				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 //				String.class);
@@ -270,7 +270,7 @@ public class FreelookController {
 //		List<TppCaseModel> policylist = freelookService.fetchfreelookPolicy(policyNo, s, callID);
 //		List<String> displaydata = freelookService.fetchdiscripancytag();
 //		
-//		System.out.println(policylist );
+//		//System.out.println(policylist );
 //
 //		m.addAttribute("policylist", policylist);
 //		m.addAttribute("displaydata", displaydata);
@@ -341,8 +341,8 @@ public class FreelookController {
 	public String ReversalReprocess(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
  		
- 		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+ 		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject("declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
 
@@ -350,7 +350,7 @@ public class FreelookController {
 		List<FreelookModel> policylist = freelookService.fetchReversalCases(policyNo, s, callID);
 		List<String> displaydata = freelookService.fetchdiscripancytag();
 		
-		System.out.println(policylist );
+		//System.out.println(policylist );
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -366,8 +366,8 @@ public class FreelookController {
 	public String fetchData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -376,7 +376,7 @@ public class FreelookController {
 		List<FreelookModel> policylist = freelookService.fetchfreelookPolicy(policyNo, s, callID);
 		List<String> displaydata = freelookService.fetchdiscripancytag();
 		
-		System.out.println(policylist );
+		//System.out.println(policylist );
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -390,8 +390,8 @@ public class FreelookController {
 	public String dataReserve(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -400,7 +400,7 @@ public class FreelookController {
 		List<FreelookModel> policylist = freelookService.fetchReservePolicy(policyNo, s, callID);
 		List<String> displaydata = freelookService.fetchdiscripancytag();
 		
-		System.out.println(policylist );
+		//System.out.println(policylist );
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -417,8 +417,8 @@ public class FreelookController {
 	public String DiscrepancyDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -427,7 +427,7 @@ public class FreelookController {
 		List<FreelookModel> policylist = freelookService.fetchDiscrepancyDE(policyNo, s, callID);
 		List<String> displaydata = freelookService.fetchdiscripancytag();
 		
-		System.out.println(policylist );
+		//System.out.println(policylist );
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -441,8 +441,8 @@ public class FreelookController {
 	public String webeftDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		//System.out.println("policy " + policyNo);
-		//System.out.println("callId" + callID);
+		////System.out.println("policy " + policyNo);
+		////System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -452,7 +452,7 @@ public class FreelookController {
 		List<String> displaydata = freelookService.fetchdiscripancytag();
 		List<String> displaydatadisc = freelookService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -651,7 +651,7 @@ public class FreelookController {
 		try {
 			getchequeDetail = freelookService.getChequeType(chequetype);
 			
-			System.out.println("chequetype ===="+ chequetype);
+			//System.out.println("chequetype ===="+ chequetype);
 
 			return  getchequeDetail;
 

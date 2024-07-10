@@ -706,7 +706,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_freelook] set Current_Status='Assigned to SPC' where Mapp_Flag='DiscrepancyY' and  Current_Status = 'DISCREPANCY POOL' and Remark in ('Policy cancellation not done')");
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -735,7 +735,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ "	Mapp_Flag = 'DiscrepancyY' AND  Current_Status = 'DISCREPANCY POOL' and  upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -759,7 +759,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts', 'This Third Party Case Please Create Third Party Client Id','PDR' from [payout].[dbo].[tbl_freelook] where Mapp_Flag = 'TPP'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -790,7 +790,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ " WHERE Mapp_Flag='DiscrepancyY' \r\n"
 				+ " and Remark not in ('Policy cancellation not done') and Remark ='' or Remark is null and Mapp_Flag = 'DiscrepancyY'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -813,7 +813,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		final String query = "SELECT callid,CASE WHEN Remark in ('Policy cancellation not done') THEN  'CustomerService' Else 'CustomerService' END AS AssigneeGroup, CASE WHEN Remark in ('Policy cancellation not done') THEN 'SPC' WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, CASE WHEN Remark in ('Policy cancellation not done') THEN 'SPC' WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee, Remark, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision, policyno FROM tbl_freelook WHERE Mapp_Flag='TPP'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -872,7 +872,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		jdbctemplate.update(
 				" UPDATE [payout].[dbo].[tbl_freelook] SET Assignement_date = CONVERT(varchar, GETDATE(), 127) WHERE Assignement_date IS NULL and Mapp_Flag='DiscrepancyY'");
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -907,7 +907,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ " CASE WHEN days > '10' THEN 'Delay in Assignment closure' else '' END AS DefectReason   \r\n"
 				+ " FROM tbl_freelook WHERE Remark = 'Payment Process Done' and PRN_NUMBER != '' ";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1304,7 +1304,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	/*
 	 * @Override public boolean upldholdfile(String string) { try {
-	 * System.out.println("in sP"); Connection con = dataSource.getConnection();
+	 * //System.out.println("in sP"); Connection con = dataSource.getConnection();
 	 * CallableStatement cs = con.prepareCall("{ call [uplHoldFile](?) }");
 	 * cs.setString(1, string); // cs.setString(2, userName); cs.execute();
 	 * cs.close(); con.close(); } catch (Exception e) {
@@ -1322,7 +1322,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplHoldFile](?) }");
 
 //			CallableStatement cs = jdbcTemplate.getDataSource().getConnection().prepareCall("{ call [dbo].[uplHoldFile](?) }");
-			// System.out.println("new file name: "+file.getOriginalFilename());
+			// //System.out.println("new file name: "+file.getOriginalFilename());
 			cs.setString(1, file);
 			cs.execute();
 			cs.close();
@@ -1340,7 +1340,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	public boolean uplcncfile(String string) {
 
 		try {
-			System.out.println(string + "input of sp");
+			//System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplCNCFile](?) }");
 			cs.setString(1, string);
@@ -1361,7 +1361,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	public boolean uplIBankcncfile(String string) {
 
 		try {
-			System.out.println(string + "input of sp");
+			//System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplIBankCNCFile](?) }");
 			cs.setString(1, string);
@@ -1391,7 +1391,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ "THEN 'This Third Party Case Please Create Third Party Client Id' END AS Remark, CASE \r\n"
 				+ "WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision, \r\n"
 				+ "policyno\r\n" + "FROM tbl_freelook \r\n" + "WHERE Mapp_Flag = 'TPP'";
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1433,7 +1433,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	public List<FreelookModel> ReOneFile(String startdate, String enddate) {
 		final String query = "select policyno, [customer fullname], BANK_ACCOUNT_NO, IFSC_CODE, custid, paymentMode, paymentMode,callid from [payout].[dbo].[tbl_freelook] where OneRupeeFlag='Y'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1467,7 +1467,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ "where Mapp_Flag in ('PaymentPending','EFT_RESOLVE') \r\n"
 				+ "and ContractPolicy_status = 'FL'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1490,7 +1490,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	public List<FreelookModel> FC24Export(String startdate, String enddate) {
 		final String query = "select policyno, paymentMode, CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN '01' END AS FactoryHouse,nmcode,IFSC_CODE, BANK_ACCOUNT_NO,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'S' END AS AccountType,[customer fullname],ContractSuspence_amount,ContractPolicy_status,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'COURIER' END AS DispatchBy,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN '' END AS Branch,INSTRUCTIONS = 'Call Id -'+ callid,callid,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'LP' END AS SASCODE,CASE WHEN Mapp_Flag = 'EFT_RESOLVE' THEN 'S' END AS SASTYPE,clientID from [payout].[dbo].[tbl_freelook] where Mapp_Flag in ('PaymentPending','EFT_RESOLVE')";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1512,7 +1512,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	public List<FreelookModel> DiscrepancyExport(String startdate, String enddate) {
 		final String query = "select callid,policyno,[customer fullname],callsource,Remark from tbl_freelook where Mapp_Flag='DiscrepancyY'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1532,7 +1532,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	public List<FreelookModel> OtherVendorExport(String startdate, String enddate) {
 		final String query = "select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' from tbl_freelook where Mapp_Flag = 'IBankCases'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1563,7 +1563,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 		final String query = "select upl_date as recvddatedateformat ,callLogDate,calltype,subtype,callcategory,callid,policyno, owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime, days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname], CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty, MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'','',authDate,tot_Ele_DisbursalDate,'',Remark,'','','', holdcallid,holdowner,tot_Ele_DisbursalStatus,'',Mapp_Flag from tbl_freelook where Mapp_Flag not in ('IBankCases')  and  upl_date  between '"
 				+ startdate + "' and '" + enddate + "' ";
     
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 			@Override
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1590,7 +1590,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 //
 //		final String query = "select * from tbl_freelook where Mapp_Flag is not null and Mapp_Flag not in ('CordysY','Cordys_PRN_Y')";
 //
-//		System.out.println(" " + query);
+//		//System.out.println(" " + query);
 //		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
 //			@Override
 //			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1646,7 +1646,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public boolean PRNExport(String file) {
 
-		System.out.println("in exportUserCount...........");
+		//System.out.println("in exportUserCount...........");
 		try {
 			Connection con = dataSource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[PRNEXPORT](?) }");

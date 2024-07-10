@@ -339,7 +339,7 @@ public class Co_Initiated_Export implements ExportProcessor {
 		XSSFCell headerCell57 = rowHeader11.createCell(27);
 		XSSFCell headerCell58 = rowHeader11.createCell(28);
 		XSSFCell headerCell59 = rowHeader11.createCell(29);
-
+ 
 		XSSFFont font11 = workbook.createFont();
 		font11.setFontName("Calibri");
 		font11.setFontHeightInPoints((short) 11);
@@ -445,7 +445,9 @@ public class Co_Initiated_Export implements ExportProcessor {
 
 		headerCell59.setCellValue("Remark");
 		headerCell59.setCellStyle(style2);
+ 
 
+		
 		List<ExportPayoutFile> transactionList2 = companyinitiateexportservice.co_initiatedAllData(startdate, enddate);
 		for (int row = 1; row <= transactionList2.size(); row++) {
 			XSSFRow empDataRow = sheet11.createRow(row);
@@ -744,9 +746,9 @@ public class Co_Initiated_Export implements ExportProcessor {
 			workbook.write(outputStream);
 			String fileName = "Co-Initiated Export_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

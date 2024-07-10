@@ -100,7 +100,7 @@ public class SurrenderController {
 		try {
 			ifscdetails = surrenderService.getIFSC(ifscCode);
 
-			System.out.println("Ifsc ====" + ifscCode);
+			//System.out.println("Ifsc ====" + ifscCode);
 
 			return ifscdetails;
 
@@ -362,7 +362,7 @@ public class SurrenderController {
 			@RequestParam("holdflag") String holdFlag, Model m, HttpSession s, RedirectAttributes attributes) {
 
 		String holdflag = surrender.getHoldflag();
-		System.out.println("Hold Flag" + holdflag);
+		//System.out.println("Hold Flag" + holdflag);
 
 //		if (surrender.getHoldflag().equals("Y")) {
 		if (surrender != null && "Y".equals(surrender.getHoldflag())) {

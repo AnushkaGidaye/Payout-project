@@ -59,7 +59,7 @@ public class FreelookUploadController {
 		UploadProcessor fileProcessor = null;
 
 		// FileProcessor filePr= null;
-		System.out.println("file  " + dropdownfiles);
+		//System.out.println("file  " + dropdownfiles);
 
 		if ("Cordys Case Status Report".equalsIgnoreCase(dropdownfiles)) {
 
@@ -241,7 +241,7 @@ public class FreelookUploadController {
 		UploadProcessor fileProcessor = null;
 
 		// FileProcessor filePr= null;
-		System.out.println("file  " + dropdownfiles);
+		//System.out.println("file  " + dropdownfiles);
 
 		if ("Cordys Case Status Report".equalsIgnoreCase(dropdownfiles)) {
 

@@ -128,8 +128,8 @@ public class NewBusinessRefundController {
 	public String TppDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -137,7 +137,7 @@ public class NewBusinessRefundController {
 		List<NbrModel> policylist = NbrService.fetchTppDE(policyNo, s, callID);
 		List<String> displaydata = NbrService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -173,8 +173,8 @@ public class NewBusinessRefundController {
 	public String ReversalReprocessDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -182,7 +182,7 @@ public class NewBusinessRefundController {
 		List<NbrModel> policylist = NbrService.fetchReversalReprocessDE(policyNo, s, callID);
 		List<String> displaydata = NbrService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -196,8 +196,8 @@ public class NewBusinessRefundController {
 	public String OneRupeeDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -205,7 +205,7 @@ public class NewBusinessRefundController {
 		List<NbrModel> policylist = NbrService.fetchOneRupeeDE(policyNo, s, callID);
 		List<String> displaydata = NbrService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -237,8 +237,8 @@ public class NewBusinessRefundController {
 	public String DiscrepancyDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -246,7 +246,7 @@ public class NewBusinessRefundController {
 		List<NbrModel> policylist = NbrService.fetchDiscrepancyDE(policyNo, s, callID);
 		List<String> displaydata = NbrService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -259,8 +259,8 @@ public class NewBusinessRefundController {
 	public String fetchData(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -268,7 +268,7 @@ public class NewBusinessRefundController {
 		List<NbrModel> policylist = NbrService.fetchNbrDEPolicy(policyNo, s, callID);
 		List<String> displaydata = NbrService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -318,8 +318,8 @@ public class NewBusinessRefundController {
 	public String TppResolveDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
-		System.out.println("callId" + callID);
+		//System.out.println("policy " + policyNo);
+		//System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -327,7 +327,7 @@ public class NewBusinessRefundController {
 		List<NbrModel> policylist = NbrService.fetchTppResolveDE(policyNo, s, callID);
 		List<String> displaydata = NbrService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);
@@ -342,8 +342,8 @@ public class NewBusinessRefundController {
 	public String webeftDE(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callID, Model m,
 			HttpSession s) {
 
-		//System.out.println("policy " + policyNo);
-		//System.out.println("callId" + callID);
+		////System.out.println("policy " + policyNo);
+		////System.out.println("callId" + callID);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -353,7 +353,7 @@ public class NewBusinessRefundController {
 		List<String> displaydata = NbrService.fetchdiscripancytag();
 		List<String> displaydatadisc = NbrService.fetchdiscripancytag();
 
-		System.out.println(policylist);
+		//System.out.println(policylist);
 
 		m.addAttribute("policylist", policylist);
 		m.addAttribute("displaydata", displaydata);

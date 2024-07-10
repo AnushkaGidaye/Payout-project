@@ -58,7 +58,7 @@ public class AssigneeMWPAController implements ExceptionAssigneeMWPARepo {
 				// return "failed";
 				// }
 
-				System.out.println("inn----------fileupload TotElec " + sheetIndx);
+				//System.out.println("inn----------fileupload TotElec " + sheetIndx);
 
 				List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 				for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {

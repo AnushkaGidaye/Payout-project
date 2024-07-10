@@ -36,7 +36,7 @@ public class MedicalTriggerCasesUpload  implements UploadProcessor{
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
             XSSFSheet report1Sheet = workbook.getSheet("Sum Assured"); // Replace "Report 1" with the actual name of your
  			
- 			System.out.println("Sum Assured");
+ 			//System.out.println("Sum Assured");
 			if (report1Sheet != null) {
 				List<String> excelColumns1 = new ArrayList<String>();
 				XSSFRow headerRow1 = report1Sheet.getRow(0);

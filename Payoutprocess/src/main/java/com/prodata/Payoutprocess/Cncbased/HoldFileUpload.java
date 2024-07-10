@@ -43,7 +43,7 @@ public class HoldFileUpload implements FileProcessor {
 			if (!validateHeader(excelColums)) {
 				return "failed";
 			}
-			System.out.println(sheet.getPhysicalNumberOfRows()+"sheet.getPhysicalNumberOfRows()");
+			//System.out.println(sheet.getPhysicalNumberOfRows()+"sheet.getPhysicalNumberOfRows()");
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
@@ -69,12 +69,12 @@ public class HoldFileUpload implements FileProcessor {
 			}
 			cncbaseduplservice.insertholdfile(paramList, s);
 			cncbasedservice.mapquery();
-           System.out.println("complete");
+           //System.out.println("complete");
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
-		System.out.println("hold sucess");
+		//System.out.println("hold sucess");
 		return "hold sucess";
 	}
 

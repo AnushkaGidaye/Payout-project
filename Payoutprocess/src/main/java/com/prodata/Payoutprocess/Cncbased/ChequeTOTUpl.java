@@ -70,7 +70,7 @@ public class ChequeTOTUpl implements FileProcessor {
 				// return "failed";
 				// }
 
-				System.out.println("inn----------fileupload  " + sheetIndx);
+				//System.out.println("inn----------fileupload  " + sheetIndx);
 
 				List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 				for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {

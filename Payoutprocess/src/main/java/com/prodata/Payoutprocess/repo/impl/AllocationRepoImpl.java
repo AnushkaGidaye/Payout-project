@@ -19,7 +19,7 @@ public class AllocationRepoImpl implements AllocationRepo {
 		int al = JdbcTemplate.update("update LoanMasterFile set assignTo=? where policyno in(select top " + task
 				+ " policyno from LoanMasterFile where assignTo=? and dataEntryflag is null) and dataEntryflag is null", assignee, employee);
 		//JdbcTemplate.update("update a set a.assignTo=b.[emp id] from [payout].[dbo].[LoanMasterFile] a,[payout].[dbo].[tbl_user] b where a.assignTo=b.username and a.dataEntryflag is null");
-		System.out.println(al);
+		//System.out.println(al);
 		return al;
 	}
 
@@ -27,7 +27,7 @@ public class AllocationRepoImpl implements AllocationRepo {
 	public int chequeAssignTask(String employee, String assignee, int task) {
 		int  assign=JdbcTemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set assignTo=? where policyno in (select top " + task
 				+ " policyno from [payout].[dbo].[cheque_reprocessing_revalidation] where assignTo=? and DataEntryFlag is null) and DataEntryFlag is null",assignee,employee);
-			System.out.println(assign);
+			//System.out.println(assign);
          return assign;
 		
 	}

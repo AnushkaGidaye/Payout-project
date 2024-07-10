@@ -67,7 +67,7 @@ public class ReOneAuthenticationImpl implements ReOneAuthenticationService {
 		String remark;
 
 		if (isAlpha(ifscCode.substring(0, 4)) == true) {
-			System.out.println("valid");
+			//System.out.println("valid");
 		}
 
 		MapSqlParameterSource param = new MapSqlParameterSource();

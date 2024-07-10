@@ -69,7 +69,7 @@ public class CentralFileUploadController {
 //
 //			UserModel user = (UserModel) s.getAttribute("user");
 //			String userName = user.getEmpid();
-//			System.out.println("userName" + userName);
+//			//System.out.println("userName" + userName);
 
 			fileProcessor = context.getBean(CentralHoldFileUpload.class);
 //			j = freelookServiceImpl.uploadholdfile(userName);

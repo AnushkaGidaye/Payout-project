@@ -57,7 +57,7 @@ public class ExceptionExportServiceImpl implements ExceptionExportService {
 	public void createexcelfc24(List<UploadSingleExceptionBulkModel> transactionList, String startdate, String enddate,
 			String vendname, String splname, int index, String fileName) {
 
-		System.out.println("1800 file");
+		//System.out.println("1800 file");
 		XSSFWorkbook workbook = new XSSFWorkbook();
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
