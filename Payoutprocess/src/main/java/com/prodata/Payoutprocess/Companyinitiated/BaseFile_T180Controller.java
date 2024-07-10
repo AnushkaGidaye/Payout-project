@@ -66,7 +66,7 @@ public class BaseFile_T180Controller {
 
 			m.addAttribute("MonthName", MonthName);
 
-			System.out.println("mon= " + MonthName);
+			//System.out.println("mon= " + MonthName);
 
 		} catch (Exception e) {
 
@@ -561,7 +561,7 @@ public class BaseFile_T180Controller {
 	@PostMapping("/exeQuery")
 	public String exeQuery(Model m, HttpSession s, @RequestParam("dateT01") String DateT01) {
 
-		System.out.println("date " + DateT01);
+		//System.out.println("date " + DateT01);
 		try {
 
 			if (!ValidateSession.validateUser(s)) {
@@ -752,7 +752,7 @@ public class BaseFile_T180Controller {
 
 			int countOfuser = baseFileServices.getLatestCountDiscrepancy(userName, currentdate);
 
-			baseFileServices.updateUserDiscrepancy(empId);
+//			baseFileServices.updateUserDiscrepancy(empId);
 			getData = baseFileServices.getappDetailsDiscrepancy(u.getEmpid());
 
 			List<String> displaydata = baseFileServices.discripancytag();
@@ -860,7 +860,7 @@ public class BaseFile_T180Controller {
 			}
 
 			if ("dataEntry".equalsIgnoreCase(status)) {
-				System.out.println("inn");
+				//System.out.println("inn");
 
 				if (coinitiated.getOnersaccno().equals("") || coinitiated.getOnersifsc().equals("")) {
 					baseFileServices.oneRsNotDoneT180(coinitiated, policyno);
@@ -875,7 +875,7 @@ public class BaseFile_T180Controller {
 			}
 
 			if ("partialOk".equalsIgnoreCase(status)) {
-				System.out.println("inn");
+				//System.out.println("inn");
 
 				baseFileServices.insertpartialok(coinitiated, policyno);
 
@@ -888,12 +888,12 @@ public class BaseFile_T180Controller {
 				return "redirect:/basefileprocess/NeedToBeCheck?status=" + status;
 
 			} else if ("discrepancyCase".equalsIgnoreCase(status)) {
-				
+ 
 				if (coinitiated.getOnersaccno().equals("") || coinitiated.getOnersifsc().equals("")) {
 					baseFileServices.oneRsNotDoneT180(coinitiated, policyno);
 					return "redirect:/basefileprocess/discrepancyCase?status=" + status;
 				}
-
+ 
 				baseFileServices.insertdiscrepancyCase(coinitiated, policyno);
 				
 

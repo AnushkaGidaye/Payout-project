@@ -1082,7 +1082,7 @@ public class SruRepoImpl implements SruRepo {
 				"SELECT ID FROM [payout].[dbo].[sru_masterfile] where policyno=? and callid=? and bankaccno=?",
 				String.class, sru.getPolicyno(), sru.getCallid(), sru.getAccountnumber());
 
-		System.out.println(count + "count");
+		//System.out.println(count + "count");
 		return count;
 
 	}

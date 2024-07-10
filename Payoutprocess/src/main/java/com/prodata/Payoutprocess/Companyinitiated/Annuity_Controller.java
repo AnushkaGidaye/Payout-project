@@ -46,7 +46,7 @@ public class Annuity_Controller {
 		 try (BufferedReader reader = new BufferedReader(new FileReader("d://account.txt"))) {
 	            String line;
 	            while ((line = reader.readLine()) != null) {
-	                System.out.println(line);
+	                //System.out.println(line);
 	                String queryString = "insert into [SheetKraft].[dbo].[tbl_SamplingOneRs]\r\n"
 	        		 		+ "select top(1) * from \r\n"
 	        		 		+ " [SheetKraft].[dbo].[tbl_SamplingOneRs_bk_19-04-2024]\r\n"
@@ -63,7 +63,7 @@ public class Annuity_Controller {
 		
 		 
 		 
-		 System.out.println("herllo");
+		 //System.out.println("herllo");
 
 		   
 	}

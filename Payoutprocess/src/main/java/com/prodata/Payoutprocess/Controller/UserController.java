@@ -41,11 +41,12 @@ public class UserController {
 	}
 
 	@GetMapping("validateUser")
-	public String validateUser() {
+	public String validateUser(@ModelAttribute("user") UserModel user, HttpSession s) {
 
-		jdbctemplate.update("update [payout].[dbo].[tbl_user] set [Valid Status]='Offline'");
-		
-		return "login";
+	 	String userid = user.getEmpid();
+		jdbctemplate.update("update [UserManagement].[dbo].[ManageUser] set status='lock' where employeeId = ?",
+				userid);
+		 return "login";
 
 	}
 	
@@ -81,6 +82,7 @@ public class UserController {
 		String username = loginuser.getEmpid();
 		jdbctemplate.update("update [UserManagement].[dbo].[ManageUser] set status='Unblock' where employeeId = ?",
 				username);
+		s.removeAttribute("user");
 
 		return "redirect:/user/login";
 	}

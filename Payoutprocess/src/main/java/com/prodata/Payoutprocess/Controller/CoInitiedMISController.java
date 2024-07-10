@@ -86,7 +86,7 @@ public class CoInitiedMISController {
 
 		UploadProcessor fileProcessor = null;
 
-		System.out.println("file  " + dropdownfiles);
+		//System.out.println("file  " + dropdownfiles);
 
 		if ("Base File".equalsIgnoreCase(dropdownfiles.trim())) {
 

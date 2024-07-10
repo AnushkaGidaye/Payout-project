@@ -175,7 +175,7 @@ public class ChequeReprocessingExport {
 
 		int i;
 
-		System.out.println("in exportReport.............");
+		//System.out.println("in exportReport.............");
 
 		Date date1 = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -225,9 +225,9 @@ public class ChequeReprocessingExport {
 
 		
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 

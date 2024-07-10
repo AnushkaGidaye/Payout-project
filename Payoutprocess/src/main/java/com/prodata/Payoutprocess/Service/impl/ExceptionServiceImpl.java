@@ -61,7 +61,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("DisbursalSpoolCases") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -533,7 +533,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("Exception Discrepancy Report PRODATA") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -577,7 +577,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("Exception Mail Action File") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -624,7 +624,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("Mail Request Reversal PRN File") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -668,7 +668,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("TOT Electronic") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -690,7 +690,7 @@ public class ExceptionServiceImpl {
 		for (String string : n) {
 			if (string.contains("Assignee BO") && string.contains(today)) { 
 				
-				System.out.println("Assignee BO file");
+				//System.out.println("Assignee BO file");
 			//	jdbcTemplate.update("truncate table [payout].[dbo].[tbl_BoAssignee]");
 				file = new File(directory, string);
 				if (file.exists()) {
@@ -713,7 +713,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("Assignee BO") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -757,7 +757,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("Finops Payout Closure MIS") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -843,7 +843,7 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("CordysVendor") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}

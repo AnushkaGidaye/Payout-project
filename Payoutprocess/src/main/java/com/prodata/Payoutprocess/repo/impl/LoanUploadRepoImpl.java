@@ -96,7 +96,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts','','PDR',policyno,[customer fullname] from LoanMasterFile where upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
@@ -127,7 +127,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select upl_date,policyno,callid,amount,custid,[customer fullname],mode,NmCode,ifsc,accountNo,PRN,finalRemark,discrepancyRemark,* from [payout].[dbo].[LoanMasterFile] where upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
@@ -166,7 +166,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select CHDRNUM,REQNTYPE,'01',BANKKEY,'',BANKACCKEY,'S',BRANCHDESC,amount,'LN','COURIER','',concat('CALL ID-',callid),'00000000','LP','LT',CLNTNUM,'' from tbl_LoanNameCheckingStatus where NameCheckingflag='Y' and amount is not null and uplDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
@@ -192,7 +192,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select recvddatedateformat,ReinstReqstdate,callid,policyno,trn_No1,Amt1,trn_No2,Amt2,trn_No3,Amt3,trn_No4,Amt4,trn_No5,Amt5,upl_name,'','','','','Only send for unclaimed Reinstatment' from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE UnclaimFlag = 'Y' AND Amt1 != '' and holdflag='N'and OneRupeeFlag='Y' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000)  and convert(date,currentdate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
@@ -215,7 +215,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select policyno,[customer fullname],accountNo,ifsc,custid,concat('Loan_PRODATA_',dataEntryDate) from [payout].[dbo].[LoanMasterFile] where DataEntryFlag is not null and (discrepancyRemark is null or discrepancyRemark='') and dataEntryDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
@@ -238,7 +238,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select callid,'CustomerService','SPC','SPC',discrepancyRemark,'',policyno from [LoanMasterFile] where disremarks='Discrepancy' and upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
@@ -276,7 +276,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 	@Override
 	public boolean executquery() {
 
-		System.out.println("inn query");
+		//System.out.println("inn query");
 //		jdbctemplate.update("update a set a.Loanflag='Y' from [payout].[dbo].[cncfile] a,[tbl_SpaarcAssignmentReportDaily] b where a.callid=b.CallID and  a.subtype='Loan Issuance'");
 		jdbctemplate.update("update [payout].[dbo].[cncfile] set Loanflag='Y' where subtype='Loan Issuance'");
 		// jdbctemplate.update("insert into [payout].[dbo].[LoanMasterFile]
@@ -325,7 +325,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select policyno,Modeupdate,'01',NmCode,ifsc,accountNo,'S',[customer fullname],'','','',instruction,callid,'','',clientNumber,'',dataEntryDate,discrepancyRemark,disremarks,'','Loan',RemarksBY,'','','','','',ChequeCopy,Passbook,BankStatement,'' from LoanMasterFile where dataEntryflag='Y' and dataEntryDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
@@ -372,7 +372,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		final String query = "select FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),FORMAT(CONVERT(DATE, upl_date), 'yyyyMMdd'),clientNumber,'000000000','','0',Modeupdate,policyno,'','',[customer fullname],'','','','','','','','000000','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','LOAN','','','','','','','','','','','','',AccountNo,ifsc,NMCode,'',[customer fullname],'','','','0.000000000000000','005','','','','','','','','','','','','','','','','','','','' from [payout].[dbo].[LoanMasterFile] where  DataEntryFlag='Y' and (discrepancyRemark is null or discrepancyRemark='') and dataEntryDate between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<LoanReprocessingModel>>() {
 			@Override
 			public List<LoanReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -445,7 +445,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 		//return jdbctemplate.query("select distinct (select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ?) as completedTask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and (dataEntryflag is null or dataEntryflag='')) as pendingtask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and dataEntryflag='Y') as completedTask,(select distinct assignTo from LoanMasterFile where upl_date BETWEEN ? AND ? and assignTo=?) as username",new reportRowMapper(), sdate, edate, employee, sdate, edate, employee, sdate, edate, employee, sdate, edate, employee);
 		return jdbctemplate.query("select distinct (select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ?) as completedTask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and (dataEntryflag is null or dataEntryflag='')) as pendingtask,(select count(*) as count from LoanMasterFile where upl_date between ? AND ? and assignTo = ? and dataEntryflag='Y') as completedTask,(select distinct userName from LoanMasterFile lm inner join [UserManagement].[dbo].[ManageUser] master on lm.assignTo=master.employeeId where upl_date BETWEEN ? AND ? and assignTo=?) as username",new reportRowMapper(), sdate, edate, employee, sdate, edate, employee, sdate, edate, employee, sdate, edate, employee);
 
-//		System.out.println("getReport" + employee);
+//		//System.out.println("getReport" + employee);
 //		return jdbcTemplate.query(
 //				"select distinct (select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='Y' and FinalRemarkOners='Partial Ok') as partialpending,(select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='Y' and FinalRemarkOners='Need To Check') as needtobecheckpending,(select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='N' and FinalRemarkOners='Partial Ok') as partialDone,(select count(*) as count from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=? and flag='N' and FinalRemarkOners='Need To Check') as needtobecheckdone,(select distinct assign_to from tbl_samplingInput where date BETWEEN ? AND ? and assign_to=?) as username,"
 //						+ addtotalcount + " from tbl_samplingInput",
@@ -465,7 +465,7 @@ public class LoanUploadRepoImpl implements LoanRepo {
 			pd.setUsername(rs.getString(4));
 
 
-			System.out.println("productivity report:get report" + pd);
+			//System.out.println("productivity report:get report" + pd);
 			return pd;
 		}
 	}

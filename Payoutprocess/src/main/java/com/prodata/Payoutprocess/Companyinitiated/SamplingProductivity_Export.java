@@ -290,9 +290,9 @@ public class SamplingProductivity_Export implements ExportProcessor {
 			workbook.write(outputStream);
 			String fileName = "Sampling Productivity_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

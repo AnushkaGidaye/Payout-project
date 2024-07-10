@@ -742,7 +742,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		System.out.println("Call closed" + username);
+		//System.out.println("Call closed" + username);
 
 		jdbctemplate.update("Truncate table [assignment_CallClosed_Surrender]");
 
@@ -1073,7 +1073,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplclientfile(String string) {
 
 		try {
-			System.out.println(string + "input of sp");
+			//System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[ClientLevelChangesFile](?) }");
 			cs.setString(1, string);
@@ -1093,7 +1093,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplDisbusalSP(String string) {
 
 		try {
-			System.out.println(string + "input of sp");
+			//System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[SP_SurrenderDisbursaSpool](?) }");
 			cs.setString(1, string);
@@ -1113,7 +1113,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplholdSU(String string) {
 
 		try {
-			System.out.println(string + "input of sp");
+			//System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplHoldFileSurrender](?) }");
 			cs.setString(1, string);
@@ -1133,7 +1133,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplIBankSU(String string) {
 
 		try {
-			System.out.println(string + "input of sp");
+			//System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplIBankCNCFileSurrender](?) }");
 			cs.setString(1, string);

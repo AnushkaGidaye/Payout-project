@@ -66,7 +66,7 @@ public class DisExportController {
 
 			throws IOException, IndexOutOfBoundsException {
 
-		System.out.println("start disdate " + startdate);
+		//System.out.println("start disdate " + startdate);
 
 		ResponseEntity<InputStreamResource> response = null;
 		try {
@@ -114,7 +114,7 @@ public class DisExportController {
 
 			} else if ("BARE".equalsIgnoreCase(DisbursalElcDropdown)) {
 
-				System.out.println("in  ============");
+				//System.out.println("in  ============");
 
 				exportBREX = context.getBean(BankRejectionReversalExport.class);
 				response = exportBREX.fileExportWithDisREVRepo(startdate, enddate, s, revdate);
@@ -331,9 +331,9 @@ public class DisExportController {
 				String fileName = "//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Output/Searchdatafile"
 						+ today + ".xlsx";
 				File file = new File(fileName);
-				System.out.println("file name is............. " + file);
+				//System.out.println("file name is............. " + file);
 				String filename = file.toString();
-				System.out.println("filename is............. " + filename);
+				//System.out.println("filename is............. " + filename);
 				outputStream.flush();
 				outputStream.close();
 				InputStreamResource resource = new InputStreamResource(new FileInputStream(file)); // ha ui vr responce

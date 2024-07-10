@@ -133,7 +133,7 @@ public class TOFExportController {
 	@GetMapping("/exportbounmatch")
 	public ResponseEntity<InputStreamResource> exportbounmatch() throws FileNotFoundException, IOException {
 
-		System.out.println("in exportbounmatch.............");
+		//System.out.println("in exportbounmatch.............");
 
 		Date date1 = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -210,9 +210,9 @@ public class TOFExportController {
 //			String fileName = "//192.168.6.211/upload/Payout/TOF Export/BO Duplicate Cases/BoDuplicateCases "
 //					+ today + ".xlsx";
 			File file1 = new File(fileName);
-			System.out.println("file name is............. " + file1);
+			//System.out.println("file name is............. " + file1);
 			String filename = file1.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 

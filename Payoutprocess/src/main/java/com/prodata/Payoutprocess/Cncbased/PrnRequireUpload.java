@@ -42,7 +42,7 @@ public class PrnRequireUpload implements UploadProcessor {
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 			for (int rowIndx = 4; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
-                   System.out.println(" "+rowIndx);
+                   //System.out.println(" "+rowIndx);
 				XSSFRow row = sheet.getRow(rowIndx);
 //				if (row.getCell(0) == null)
 //					break;

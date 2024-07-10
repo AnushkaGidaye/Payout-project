@@ -43,7 +43,7 @@ public class BranchExportRepoImpl implements branchRepo {
 
 		final String query = "select subType,CallID,PolicyNo,Location1,state,Days,Ageing,Remark,'','',''  from [payout].[dbo].[BranchMasterTable] where AssignResolveFlag is NULL";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<BranchModel>>() {
 			@Override
 			public List<BranchModel> extractData(ResultSet rs) throws SQLException, DataAccessException {

@@ -75,7 +75,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 
 		}
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ReversalReprocessModel>>() {
 			@Override
@@ -286,7 +286,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		l = jdbctemplate.query(
 				"select DISTINCT ownership from [payout].[dbo].[ReversalReprocess] where ownership is not null",
 				new showownership());
-		System.out.println("list " + l);
+		//System.out.println("list " + l);
 		return l;
 	}
 

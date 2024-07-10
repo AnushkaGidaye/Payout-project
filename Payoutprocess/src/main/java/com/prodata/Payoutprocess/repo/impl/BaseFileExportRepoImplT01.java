@@ -85,7 +85,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 		
 		final String query = "select contractno,appno,reqntype,T01_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T01_discripancyreason,T01_finalRemarks,T01_assignto,T01_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%dis%' and T01_Flag = 'Y' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
-		System.out.println("query2 " + query);
+		//System.out.println("query2 " + query);
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_DiscrepancyFile>>() {
 			@Override
@@ -97,7 +97,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15),  "","");
 					
-					System.out.println("Name="+rs.getString(12));
+					//System.out.println("Name="+rs.getString(12));
 					studentList.add(student);
 				}
 				return studentList;
@@ -112,7 +112,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,T01_Remarks FROM [payout].[dbo].[tbl_payoutfileT01] WHERE T01_Flag = 'Y' and convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println("query3 " + query);
+		//System.out.println("query3 " + query);
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportPayoutFile>>() {
 			@Override
@@ -139,7 +139,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 		final String query = "select contractno,custfullname,T01_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like '%One%' and T01_Flag = 'Y' and convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println("query4 " + query);
+		//System.out.println("query4 " + query);
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportOneRsData>>() {
 
 			@Override
@@ -164,7 +164,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 
 		final String query = "select  FORMAT (getdate(), 'dd-MM-yy'),contractno,appno,'','','',custfullname,T01_bankProof_Name,T01_sheet_BeneName,T01_KYCName,'Name Mis Matched' from [payout].[dbo].[tbl_payoutfileT01] where T01_finalRemarks='REFER TO IPRU' and T01_Flag = 'Y' AND convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
 
-		System.out.println("query4 " + query);
+		//System.out.println("query4 " + query);
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportReferToIpru>>() {
 
 			@Override

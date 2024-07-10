@@ -45,7 +45,7 @@ public class ExceptionController {
 		List<String> FileNameList = exceptionRepo.exceptionFileName();
 		m.addAttribute("FileNameList", FileNameList);
 
-		System.out.println("list =" + FileNameList);
+		//System.out.println("list =" + FileNameList);
 
 		return "Exception";
 	}
@@ -74,7 +74,7 @@ public class ExceptionController {
 		List<String> FileNameList = exceptionRepo.exceptionFileName();
 		m.addAttribute("FileNameList", FileNameList);
 
-		System.out.println("list =" + FileNameList);
+		//System.out.println("list =" + FileNameList);
 
 		return "Discrapancy";
 	}
@@ -87,7 +87,7 @@ public class ExceptionController {
 	@GetMapping("/excepupload")
 	public String excepupload(@RequestParam("dropdownfiles") String dropdownfiles, Model m, HttpSession s) {
 
-		System.out.println("inn------------------------------");
+		//System.out.println("inn------------------------------");
 
 		List<String> FileNameList = exceptionRepo.exceptionFileName();
 		m.addAttribute("FileNameList", FileNameList);
@@ -96,7 +96,7 @@ public class ExceptionController {
 			String i = ""; 
 			i = ExceptionService.UploadDisbursalSpool();
 
-			System.out.println("===" + i);
+			//System.out.println("===" + i);
 			if (i == "sucess_disbursalspool") { 
 				m.addAttribute("validationMessageass", "Disbursal Spool File Uploaded Sucessfully ...");
 			} else if (i == "wrong") {
@@ -116,7 +116,7 @@ public class ExceptionController {
 //
 //		} else if ("BulkSingleExptProcessingPoolCases".equals(dropdownfiles)) {
 //
-//			System.out.println("inn+++++++++++++++++++++++++++++++++");
+//			//System.out.println("inn+++++++++++++++++++++++++++++++++");
 //			// String k = "";
 //			String k = ExceptionService.uplBulkExptCasefile();  sucessBulkSingle
 //
@@ -128,7 +128,7 @@ public class ExceptionController {
 //			}
 		} else if ("BulkSingleExptProcessingPoolCases".equals(dropdownfiles)) {
 
-			System.out.println("inn+++++++++++++++++++++++++++++++++");
+			//System.out.println("inn+++++++++++++++++++++++++++++++++");
 			// String k = "";
 			String k = ExceptionService.uplBulkExptCasefile();
 
@@ -150,13 +150,13 @@ public class ExceptionController {
 			}
 
 		} else if ("Medical Trigger Cases".equals(dropdownfiles)) {
-			System.out.println("Instru");
+			//System.out.println("Instru");
 			String p = "";
 			p = ExceptionService.uplMedicalTriggerCasesfile();
-			System.out.println("in instru");
+			//System.out.println("in instru");
 
 			if (p == "sucessMedicalTrigger") {
-				System.out.println("instru success");
+				//System.out.println("instru success");
 				m.addAttribute("validationMessageass", "Medical Trigger Cases File Uploaded Sucessfully ...");
 			} else if (p == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
@@ -168,7 +168,7 @@ public class ExceptionController {
 			String q = "";
 			q = ExceptionService.uplPayoutCollectionPromptfile();
 
-			System.out.println("inn******************");
+			//System.out.println("inn******************");
 
 			if (q == "sucessPayoutCollection") {
 				m.addAttribute("validationMessageass", "Payout Collection Prompt File Uploaded Sucessfully ...");
@@ -282,8 +282,8 @@ public class ExceptionController {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 
-		System.out.println(userName + "User Name");
-		System.out.println("in");
+		//System.out.println(userName + "User Name");
+		//System.out.println("in");
 
 		if ("Exception Discrepancy Report PRODATA".equalsIgnoreCase(dropdownfiles)) { // database madhe jo name ahe file
 																						// cha to samme
@@ -337,18 +337,18 @@ public class ExceptionController {
 //		UserModel user =(UserModel) s.getAttribute("user");
 //		String userName=user.getEmpid();		
 //
-//		System.out.println(userName+"User Name");
-		System.out.println("in");
+//		//System.out.println(userName+"User Name");
+		//System.out.println("in");
 
 		String filePath = "//192.168.6.211/Upload/Exception automation file/Assignee & MWPA input/";
-		System.out.println("path" + dropdownfiles);
+		//System.out.println("path" + dropdownfiles);
 		
 		if ("TOT Electronic".equalsIgnoreCase(dropdownfiles)) { 
           String i = "";
 
          i = ExceptionService.UploadTotElectronic();
 
-         System.out.println("===" + i);
+         //System.out.println("===" + i);
           if (i == "TOTElectronicsucess") { 
            m.addAttribute("validationMessageass", "TOT Electronic File Uploaded Sucessfully ...");
             } else if (i == "wrong") {
@@ -360,7 +360,7 @@ public class ExceptionController {
 
              p = ExceptionService.UploadAssigneeBO();
 
-             System.out.println("===" + p);
+             //System.out.println("===" + p);
               if (p == "AssigneeBOsucess") { 
                m.addAttribute("validationMessageass", "Assignee BO File Uploaded Sucessfully ...");
                 } else if (p == "wrong") {
@@ -412,7 +412,7 @@ public class ExceptionController {
 //           else if ("TOT Electronic".equalsIgnoreCase(dropdownfiles)) {
 //			// name
 //			String i = "";
-//			System.out.println("filein");
+//			//System.out.println("filein");
 //			// String filePath = "//192.168.6.211/upload/Web
 //			// Reversal/ElectronicDisbursal/Input/";
 //			ExceptionAssigneeMWPARepo fileupload = null;

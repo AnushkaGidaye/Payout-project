@@ -44,7 +44,7 @@ public class SRUUpload_Controller {
 		if ("Assignment Report".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(SRUMaterFile_Upload.class);
-//			System.out.println("file name "  + dropdownfiles );
+//			//System.out.println("file name "  + dropdownfiles );
 
 		} else if ("Re1RepositoryMIS".equalsIgnoreCase(dropdownfiles)) {
 

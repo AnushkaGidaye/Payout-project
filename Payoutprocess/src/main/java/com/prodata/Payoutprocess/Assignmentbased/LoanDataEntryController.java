@@ -69,7 +69,7 @@ public class LoanDataEntryController {
 
 	@GetMapping("/excuteQuery")
 	public String excuteQuery() {
-		System.out.println("inn executequery+++");
+//		//System.out.println("inn executequery+++");
 
 		loanrepo.executquery();
 		return "LoanPage";
@@ -111,7 +111,7 @@ public class LoanDataEntryController {
 	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
+//		//System.out.println("policy " + policyNo);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -174,7 +174,7 @@ public class LoanDataEntryController {
 		try {
 			ifscdetails = loanDataEntryCnc.getifsccode(ifscCode);
 
-			System.out.println("Ifsc ====" + ifscCode);
+//			//System.out.println("Ifsc ====" + ifscCode);
 
 			return ifscdetails;
 
@@ -260,27 +260,27 @@ public class LoanDataEntryController {
 		LoanReportModel p = new LoanReportModel();
 		if (employee.equals("all")) {
 
-			System.out.println("ulist size value............... " + ulist.size());
+//			//System.out.println("ulist size value............... " + ulist.size());
 			for (int i = 0; i < ulist.size(); i++) {
 				UserModel u1 = ulist.get(i);
 				// String uname = u1.getUsername();
 				String uname = u1.getEmpid();
-				System.out.println("employee value............... " + uname);
+//				//System.out.println("employee value............... " + uname);
 				reportlist = loanuplod.getReport(sdate, edate, uname);
 				for (int j = 0; j < reportlist.size(); j++) {
 					p = reportlist.get(j);
 					if (p.getUsername() != null) {
 						reportlist1.add(p);
-						System.out.println("reportlist1.add(p)............" + reportlist1);
+//						//System.out.println("reportlist1.add(p)............" + reportlist1);
 					}
 				}
 
 			}
-			System.out.println("reportlist:all............ " + reportlist);
+//			//System.out.println("reportlist:all............ " + reportlist);
 			m.addAttribute("report", reportlist1);
 			m.addAttribute("ulist", ulist);
 
-			System.out.println("all list" + reportlist1);
+//			//System.out.println("all list" + reportlist1);
 		} else {
 			reportlist = loanuplod.getReport(sdate, edate, employee);
 			try {

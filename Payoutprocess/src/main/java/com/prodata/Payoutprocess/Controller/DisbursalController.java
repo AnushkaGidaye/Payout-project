@@ -66,7 +66,7 @@ public class DisbursalController {
 	public String upldisbursalfile(Model m) {
 
 		List<String> listFileName = disbursalrepo.disbursalFileName();
-		System.out.println("listFileName " + listFileName);
+		//System.out.println("listFileName " + listFileName);
 		m.addAttribute("listFileName", listFileName);
 
 		return "DisbursalUPL";
@@ -93,7 +93,7 @@ public class DisbursalController {
 			HttpSession s) throws IOException, SQLException {
 
 		if (upload.equalsIgnoreCase("upload")) {
-			System.out.println("CCcontroller");
+			//System.out.println("CCcontroller");
 			Jdbctemplate.update("truncate table  [payout].[dbo]..[NOTEPAD]");
 			Jdbctemplate.update(
 					"BULK INSERT [payout].[dbo].[NOTEPAD] FROM '//192.168.6.211/Upload/Notepad-conversion/notpad1.txt' WITH (FIELDTERMINATOR = '\t',  ROWTERMINATOR = '0x0a')");
@@ -108,7 +108,7 @@ public class DisbursalController {
 	public String DisUpload(@RequestParam("dropdownvalue") String dropdownvalue, Model m, HttpSession s) { 
 
 		List<String> listFileName = disbursalrepo.disbursalFileName(); 
-		System.out.println("listFileName " + listFileName);
+		//System.out.println("listFileName " + listFileName);
 		m.addAttribute("listFileName", listFileName);
 
 		String filePath = "//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Input/";
@@ -119,7 +119,7 @@ public class DisbursalController {
 
 		// String i = "";
 
-//		System.out.println("ddd " + dropdownvalue);
+//		//System.out.println("ddd " + dropdownvalue);
 
 		if ("Disbursal Spool Cases".equalsIgnoreCase(dropdownvalue)) { 
 																		
@@ -155,7 +155,7 @@ public class DisbursalController {
 
 			UserModel user = (UserModel) s.getAttribute("user");
 			String userName = user.getEmpid();
-			System.out.println("userName" + userName);
+			//System.out.println("userName" + userName);
 
 			j = disbursalService.uploaddisbursaltotfile(userName);
 			Jdbctemplate.update("delete from [payout].[dbo].[tbl_Disbursal_TOTFile] where REQNTYPE='1'");
@@ -222,13 +222,13 @@ public class DisbursalController {
 
 
 		} else if ("Instrument Issued Report".equals(dropdownvalue)) {
-			System.out.println("Instru");
+			//System.out.println("Instru");
 			String p = "";
 			p = disbursalService.uploadinstrumentalissuedreportfile();
-			System.out.println("in instru");
+			//System.out.println("in instru");
 
 			if (p == "sucessInstrumentalIssuedReportFile") {
-				System.out.println("instru success");
+				//System.out.println("instru success");
 				m.addAttribute("validationMessageass", "Instrumental Issued Report File Uploaded Sucessfully ...");
 			} else if (p == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");

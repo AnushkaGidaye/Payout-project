@@ -410,7 +410,7 @@ public class ChequeController {
 	public String fetchData(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
+		//System.out.println("policy " + policyNo);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -430,7 +430,7 @@ public class ChequeController {
 	public String SearchhData(@RequestParam("policyNo") String policyNo, @RequestParam("callId") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
+		//System.out.println("policy " + policyNo);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -481,7 +481,7 @@ public class ChequeController {
 	public String repatDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
+		//System.out.println("policy " + policyNo);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -503,7 +503,7 @@ public class ChequeController {
 	public String reconsileDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
+		//System.out.println("policy " + policyNo);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -523,7 +523,7 @@ public class ChequeController {
 	public String oneRsDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
 
-		System.out.println("policy " + policyNo);
+		//System.out.println("policy " + policyNo);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -542,7 +542,7 @@ public class ChequeController {
 	@GetMapping("/mwpaDE")
 	public String mwpaDE(@RequestParam("policyNo") String policyNo, @RequestParam("Callid") String callID, Model m,
 			HttpSession s) {
-		System.out.println("policy " + policyNo);
+		//System.out.println("policy " + policyNo);
 		String currentdate = jdbctemplate.queryForObject(
 				"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 				String.class);
@@ -622,7 +622,7 @@ public class ChequeController {
 		try {
 			ifscdetails = checkReprocessingService.getifsccode(ifscCode);
 
-			System.out.println("Ifsc ====" + ifscCode);
+			//System.out.println("Ifsc ====" + ifscCode);
 
 			return ifscdetails;
 

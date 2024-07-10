@@ -279,7 +279,7 @@ public class TOF_repoimpl implements TOF_repo {
 		b = jdbctemplate.query(
 				"select top (1) [Approver DNP Renewal]  from [payout].[dbo].[TI Report] where  Callid=? ",
 				new reversalRowMapper(), callid);
-		// System.out.println("b...." + b);
+		// //System.out.println("b...." + b);
 		return b;
 	}
 
@@ -320,17 +320,17 @@ public class TOF_repoimpl implements TOF_repo {
 			DateFormat formatter2 = new SimpleDateFormat("yyyy-MM-dd");
 			String d1 = formatter2.format(date);
 
-			System.out.println("tofmodel1 - " + tofmodel);
+			//System.out.println("tofmodel1 - " + tofmodel);
 
-			System.out.println("sourcedetails - " + sourcedetails);
+			//System.out.println("sourcedetails - " + sourcedetails);
 
 			if (status.equalsIgnoreCase("NAME MISMATCH")) {
 				if (tofmodel.getNamecheck().equalsIgnoreCase("Name Mismatch")
 						|| tofmodel.getApprovalcheck().equalsIgnoreCase("Approval Required")
 						|| (tofmodel.getDiscrepancydrop().equalsIgnoreCase("No Money"))) {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set Name_Mismatch_Reason=?,[Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , LPPS_Amount=?,current_Status = ?,discrepancyflag=?,Name_Mismatch_Flag=?, [TOFDoneDate]=?,[TOFDoneUser]=? ,[User_Selected_GLCode]=?, Transaction_No = ?,PRN_No=?, Discrepancy=?,Discuser=? where Policyno=? and Callid=?",
@@ -342,8 +342,8 @@ public class TOF_repoimpl implements TOF_repo {
 
 				} else {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set [Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , Source_Amount=?,current_Status=?,oktoprocessflag=?,Name_Mismatch_Flag=?, [TOFDoneDate]=?,[TOFDoneUser]=?,[User_Selected_GLCode]=?,Transaction_No=?,PRN_No=?,Discrepancy=?,Namecheckuser=? where Policyno=? and Callid=?",
@@ -422,8 +422,8 @@ public class TOF_repoimpl implements TOF_repo {
 						|| tofmodel.getApprovalcheck().equalsIgnoreCase("Approval Required")
 						|| (tofmodel.getDiscrepancydrop().equalsIgnoreCase("No Money"))) {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set Name_Mismatch_Reason=?,[Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , LPPS_Amount=?,current_Status = ?,discrepancyflag=?,assigneflag=?, [TOFDoneDate]=?,[TOFDoneUser]=? ,[User_Selected_GLCode]=?, Transaction_No = ?,PRN_No=?, Discrepancy=?,Discuser=? where Policyno=? and Callid=?",
@@ -435,8 +435,8 @@ public class TOF_repoimpl implements TOF_repo {
 
 				} else {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set [Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , Source_Amount=?,current_Status=?,oktoprocessflag=?,assigneflag=?, [TOFDoneDate]=?,[TOFDoneUser]=?,[User_Selected_GLCode]=?,Transaction_No=?,PRN_No=?,Discrepancy=? ,Assigneeuser=? where Policyno=? and Callid=?",
@@ -458,8 +458,8 @@ public class TOF_repoimpl implements TOF_repo {
 						|| tofmodel.getApprovalcheck().equalsIgnoreCase("Approval Required")
 						|| (tofmodel.getDiscrepancydrop().equalsIgnoreCase("No Money"))) {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set Name_Mismatch_Reason=?,[Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , LPPS_Amount=?,current_Status = ?,discrepancyflag=?,assigneflag=?, [TOFDoneDate]=?,[TOFDoneUser]=? ,[User_Selected_GLCode]=?, Transaction_No = ?,PRN_No=?, Discrepancy=?,Discuser=? where Policyno=? and Callid=?",
@@ -471,8 +471,8 @@ public class TOF_repoimpl implements TOF_repo {
 
 				} else {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set [Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , Source_Amount=?,current_Status=?,oktoprocessflag=?,assigneflag=?, [TOFDoneDate]=?,[TOFDoneUser]=?,[User_Selected_GLCode]=?,Transaction_No=?,PRN_No=?,Discrepancy=? ,mwpauser=? where Policyno=? and Callid=?",
@@ -494,8 +494,8 @@ public class TOF_repoimpl implements TOF_repo {
 						|| tofmodel.getApprovalcheck().equalsIgnoreCase("Approval Required")
 						|| (tofmodel.getDiscrepancydrop().equalsIgnoreCase("No Money"))) {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set Name_Mismatch_Reason=?,[Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , LPPS_Amount=?,current_Status = ?,discrepancyflag=?,assigneflag=?, [TOFDoneDate]=?,[TOFDoneUser]=? ,[User_Selected_GLCode]=?, Transaction_No = ?,PRN_No=?, Discrepancy=?,Discuser=? where Policyno=? and Callid=?",
@@ -507,8 +507,8 @@ public class TOF_repoimpl implements TOF_repo {
 
 				} else {
 
-					System.out.println("sourceamt " + tofmodel.getSourceamount());
-					System.out.println("Transactionno " + tofmodel.getTransactionno());
+					//System.out.println("sourceamt " + tofmodel.getSourceamount());
+					//System.out.println("Transactionno " + tofmodel.getTransactionno());
 
 					jdbctemplate.update(
 							"update [payout].[dbo].[TI Report] set [Name_Match_Status]=?,Approval_Check_Status=?, Created_By = ?, Created_Date = ? , Source_Amount=?,current_Status=?,oktoprocessflag=?,assigneflag=?, [TOFDoneDate]=?,[TOFDoneUser]=?,[User_Selected_GLCode]=?,Transaction_No=?,PRN_No=?,Discrepancy=? ,managerqueueuser=? where Policyno=? and Callid=?",
@@ -539,7 +539,7 @@ public class TOF_repoimpl implements TOF_repo {
 		List<Tof_model> b = new ArrayList<>();
 		b = jdbctemplate.query("select top (1) [Name_Match_Status]  from [payout].[dbo].[TI Report] where  Policyno=?",
 				new NameCheckRowMapper(), policyno);
-		System.out.println("list" + b);
+		//System.out.println("list" + b);
 		return b;
 	}
 
@@ -564,7 +564,7 @@ public class TOF_repoimpl implements TOF_repo {
 					approval1, stateheadapproval, approval2, dnpapproval1, approvaldiscreason, username, date, policyno,
 					callid);
 
-			System.out.println(username + ' ' + date + ' ' + policyno + ' ' + approvaldiscreason);
+			//System.out.println(username + ' ' + date + ' ' + policyno + ' ' + approvaldiscreason);
 			return 1;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -630,7 +630,7 @@ public class TOF_repoimpl implements TOF_repo {
 
 		} else {
 
-			System.out.println("callid " + callid);
+			//System.out.println("callid " + callid);
 			List<Tof_model> list = jdbctemplate.query(
 					"select policyno,callid,calltype,subtype,Received_Date,mainageing,[Name_Match_Status] from [payout].[dbo].[TI Report] where subtype in ('Direct Policy Transfer','Freelook Refund - Salvage','Payout chq towards IssuancePayout chq towards Lapse Reinstatement','Payout Chq towards Reinvestment','Payout chq towards Renewal','Payout chq towards Top-up','Refund Cheque Resubmitted') and Mapp_Flag = 'Mapped' and current_Status='APPROVAL CHECKING' and approval_Flag='Y' and callid ='"
 							+ callid + "'",
@@ -665,7 +665,7 @@ public class TOF_repoimpl implements TOF_repo {
 		List<Tof_model> b = new ArrayList<>();
 		b = jdbctemplate.query("select top (1) Approver  from [payout].[dbo].[TI Report] where  Callid=? ",
 				new approwmapper(), callid);
-		// System.out.println("b...." + b);
+		// //System.out.println("b...." + b);
 		return b;
 	}
 
@@ -819,7 +819,7 @@ public class TOF_repoimpl implements TOF_repo {
 
 		} else {
 
-			System.out.println("callid " + callid);
+			//System.out.println("callid " + callid);
 			List<Tof_model> list = jdbctemplate.query(
 					"select policyno,callid,calltype,subtype,Received_Date,mainageing,[Name_Match_Status] from [payout].[dbo].[TI Report] where subtype in ('Direct Policy Transfer','Freelook Refund - Salvage','Payout chq towards IssuancePayout chq towards Lapse Reinstatement','Payout Chq towards Reinvestment','Payout chq towards Renewal','Payout chq towards Top-up','Refund Cheque Resubmitted') and Mapp_Flag = 'Mapped' and current_Status='DISCREPANCY' and discrepancyflag='Y' and callid ='"
 							+ callid + "'",
@@ -912,7 +912,7 @@ public class TOF_repoimpl implements TOF_repo {
 
 		} else {
 
-			System.out.println("callid " + callid);
+			//System.out.println("callid " + callid);
 			List<Tof_model> list = jdbctemplate.query(
 					"select policyno,callid,calltype,subtype,Received_Date,mainageing,[Name_Match_Status] from [payout].[dbo].[TI Report] where subtype in ('Direct Policy Transfer','Freelook Refund - Salvage','Payout chq towards IssuancePayout chq towards Lapse Reinstatement','Payout Chq towards Reinvestment','Payout chq towards Renewal','Payout chq towards Top-up','Refund Cheque Resubmitted') and Mapp_Flag = 'Mapped' and current_Status='MANAGER QUEUE' and managerqueueflag='Y' and callid ='"
 							+ callid + "'",

@@ -10,7 +10,7 @@ public class DemoAccVaidation {
 	 public static void main(String[] args)
 	    {
 	        String s = "NMIF0";
-	        System.out.println("IsAlpha: " + isAlpha(s));
+//	        //System.out.println("IsAlpha: " + isAlpha(s));
 	    }
 
 }

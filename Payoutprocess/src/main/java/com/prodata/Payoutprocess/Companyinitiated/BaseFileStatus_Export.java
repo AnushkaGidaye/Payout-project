@@ -168,9 +168,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Ok TO PROCESS_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -429,9 +429,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Sampling Status_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -571,9 +571,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "PartialOk_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -713,9 +713,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "PartialOk Pending_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -855,9 +855,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Need To Be Check_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -997,9 +997,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Need To Be Check Pending_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1139,9 +1139,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "One Rs Not Done_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1281,9 +1281,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Discrepancy File_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1423,9 +1423,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "No Mandate_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1565,9 +1565,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Data Entry_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1708,9 +1708,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Data Entry Pending_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1744,6 +1744,7 @@ public class BaseFileStatus_Export {
 		XSSFCell headerCell16 = rowHeader.createCell(15);
 		XSSFCell headerCell17 = rowHeader.createCell(16);
 		XSSFCell headerCell18 = rowHeader.createCell(17);
+		XSSFCell headerCell19 = rowHeader.createCell(18);
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -1814,6 +1815,9 @@ public class BaseFileStatus_Export {
 		
 		headerCell18.setCellValue("Due Date");
 		headerCell18.setCellStyle(style1);
+		
+		headerCell19.setCellValue("Type");
+		headerCell19.setCellStyle(style1);
 
 		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.SamplingConsoReport();
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -1837,6 +1841,7 @@ public class BaseFileStatus_Export {
 			XSSFCell processByName = empDataRow.createCell(15);
 			XSSFCell processByDate = empDataRow.createCell(16);
 			XSSFCell DueDate = empDataRow.createCell(17);
+			XSSFCell type = empDataRow.createCell(18);
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
 			applicationNo.setCellValue(transactionList.get(row - 1).getApplicationNo());
@@ -1856,6 +1861,7 @@ public class BaseFileStatus_Export {
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
 			DueDate.setCellValue(transactionList.get(row - 1).getMaturitydate());
+ 			type.setCellValue(transactionList.get(row - 1).getType());
 
 			contractNo.setCellStyle(style1);
 			applicationNo.setCellStyle(style1);
@@ -1875,6 +1881,7 @@ public class BaseFileStatus_Export {
 			processByName.setCellStyle(style1);
 			processByDate.setCellStyle(style1);
 			DueDate.setCellStyle(style1);
+ 			type.setCellStyle(style1);
 
 		}
 
@@ -1886,9 +1893,9 @@ public class BaseFileStatus_Export {
 			workbook.write(outputStream);
 			String fileName = "Conso Report_" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

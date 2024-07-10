@@ -332,6 +332,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
   					+ "	 LEFT(ifsccode, 4) != 'ICIC' \r\n"
   					+ "	 AND bankacc != '000229000'");
   			
+  			jdbctemplate.update("update [payout].[dbo].[payoutfile] set finalRemark = 'Discrepancy Maker' where remark='Discrepancy'"); 			
 
 		} 
 		
@@ -617,13 +618,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 				+ "    AND (bankaccno != '' AND bankaccno IS NOT NULL)\r\n"
 				+ "    AND (bankaccno = T30_AccNo)\r\n"
 				+ "    AND TRY_CONVERT(date, maturitydate, 105) = '" + DateT01 + "'");
-		System.out.println("flag-----49");
+		//System.out.println("flag-----49");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks = 'Discrepacy' , [current_Status] = 'DISCREPANCY POOL'  , T30_finalRemarks = 'Discrepacy' , T30_Flag='N' , T30_assignto = 'System Done' WHERE remark like '%Dis%' and  \r\n"
 				+ " (bankaccno IS NOT NULL AND bankaccno != '') AND (T30_AccNo != '' AND T30_AccNo IS NOT NULL) \r\n"
 				+ " AND (bankaccno != '' AND bankaccno IS NOT NULL) AND (bankaccno = T04_AccNo) AND (recvd = '' OR recvd IS NULL) AND convert(date,maturitydate,105) = '" + DateT01 + "'");
-		System.out.println("flag-----49");
+		//System.out.println("flag-----49");
 
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[tbl_payoutfileT30] SET T30_Remarks = 'Ok To Process',  T30_finalRemarks = 'OK TO PROCESS ONE RS',  T30_Flag = 'N'\r\n"
@@ -916,7 +917,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 		
 		
 //		jdbctemplate.update("update payoutfile set T04_Remarks = 'Ok To Process' , [current_Status] = 'REONE DONE'  , T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_Flag='N' , T04_assignto = 'System Done' where  recvd != '' and recvd  is not null AND maturitydate != '' and maturitydate is not null AND bankaccno = T04_AccNo  and remark = 'OK TO PROCESS' and  DATEDIFF(DAY, CONVERT(DATETIME, recvd, 105), maturitydate) > 90 and convert(date,maturitydate,105)='"+ DateT01 +"'"); 
-//		System.out.println("flag-----48");
+//		//System.out.println("flag-----48");
 //		
 		
 
@@ -1016,7 +1017,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 				+ " AND (bankaccno != '' AND bankaccno IS NOT NULL)   \r\n"
 				+ " AND (bankaccno = T04_AccNo)   \r\n"
 				+ " AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
-		System.out.println("flag-----49");
+		//System.out.println("flag-----49");
 		
 		jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' , [current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' , T04_Flag='N' , T04_assignto = 'System Done' WHERE remark like '%Dis%' and  \r\n"
 				+ " (bankaccno IS NOT NULL AND bankaccno != '')  \r\n"
@@ -1025,7 +1026,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 				+ " AND (bankaccno = T04_AccNo)  \r\n"
 				+ " AND (recvd = '' OR recvd IS NULL) \r\n"
 				+ " AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
-		System.out.println("flag-----49");
+		//System.out.println("flag-----49");
 		
 		jdbctemplate.update(" UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'N'  WHERE  (T04_AccNo = bankaccno)  \r\n"
 				+ " AND (T04_AccNo = epmac)  \r\n"
@@ -1128,7 +1129,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			
 			jdbctemplate.update("update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname  from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[basic_d] b where a.contractno=b.contractno");
  			 
-			System.out.println("Dateflag");
+			//System.out.println("Dateflag");
 			jdbctemplate.update("update [payout].[dbo].[emp] set conDate=recvdate where recvdate is not null");
 			jdbctemplate.update("update [payout].[dbo].[emp] set conDate= REPLACE(conDate, '/', '-') where  recvdate is not null");
 			jdbctemplate.update("update  [payout].[dbo].[emp] set ThreeMonthsAgoDate=CONVERT(NVARCHAR(10), DATEADD(MONTH, -3, GETDATE()), 105) where  recvdate is not null");

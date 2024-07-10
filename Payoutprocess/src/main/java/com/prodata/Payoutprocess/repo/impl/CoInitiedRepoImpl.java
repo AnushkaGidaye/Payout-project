@@ -176,7 +176,7 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 				+ "AccountNo,IFSC,BeneficiaryNameAsPerBank,OneRsStatus,Remark,Status,FinalRemark,HoldReason,'PRODATA' from  [payout].[dbo].[tbl_CoInitiatedMis] where  upl_date  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<CoIniModel>>() {
 			@Override
@@ -222,7 +222,7 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 		final String query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,'',AMOUNT,REQNTYPE,PYMTSURC,CHDRNUM,OwnRemark from [payout].[dbo].[tbl_ClientMargerExport] where OwnRemark='CM' and   upl_date  between '"
 				+ startdate + "' and '" + enddate + "'"; 
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<CoIniModel>>() {
 			@Override

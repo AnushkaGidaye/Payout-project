@@ -159,7 +159,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		final String query = "select  from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE and convert(date,currentdate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<GroupAsiaModel>>() {
 			@Override
@@ -183,7 +183,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		final String query = "select  from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE and convert(date,currentdate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<GroupAsiaModel>>() {
 			@Override
@@ -207,7 +207,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		final String query = "select  from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE and convert(date,currentdate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<GroupAsiaModel>>() {
 			@Override
