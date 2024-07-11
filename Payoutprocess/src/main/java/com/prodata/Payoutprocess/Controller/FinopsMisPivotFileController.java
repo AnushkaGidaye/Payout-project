@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -53,10 +54,14 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 	int prorow = 0;
 
+	DecimalFormat formatter=new DecimalFormat("#,###");
+
 	private void firstTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 		prorow = 0;
 
+
+		
 		int vol1 = jdbctemplate.queryForObject(
 				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='> 15 Days'",
 				Integer.class);
@@ -273,73 +278,73 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		headerCell09.setCellValue("ICICI Channel");
 		headerCell09.setCellStyle(style31);
 
-		headerCellv1.setCellValue(vol1);
+		headerCellv1.setCellValue(formatter.format(vol1));
 		headerCellv1.setCellStyle(styleRighAlign);
 
-		headerCellv2.setCellValue(vol2);
+		headerCellv2.setCellValue(formatter.format(vol2));
 		headerCellv2.setCellStyle(styleRighAlign);
 
-		headerCellv3.setCellValue(vol3);
+		headerCellv3.setCellValue(formatter.format(vol3));
 		headerCellv3.setCellStyle(styleRighAlign);
 
-		headerCellv4.setCellValue(vol4);
+		headerCellv4.setCellValue(formatter.format(vol4));
 		headerCellv4.setCellStyle(styleRighAlign);
 
-		headerCellv5.setCellValue(vol5);
+		headerCellv5.setCellValue(formatter.format(vol5));
 		headerCellv5.setCellStyle(styleRighAlign);
 
-		headerCellv6.setCellValue(vol6);
+		headerCellv6.setCellValue(formatter.format(vol6));
 		headerCellv6.setCellStyle(styleRighAlign);
 
-		headerCelltot1.setCellValue(total1);
+		headerCelltot1.setCellValue(formatter.format(total1));
 		headerCelltot1.setCellStyle(styleRighAlign);
 
 		headerCell010.setCellValue("Other Channel");
 		headerCell010.setCellStyle(style31);
 
-		headerCellv8.setCellValue(vol8);
+		headerCellv8.setCellValue(formatter.format(vol8));
 		headerCellv8.setCellStyle(styleRighAlign);
 
-		headerCellv9.setCellValue(vol9);
+		headerCellv9.setCellValue(formatter.format(vol9));
 		headerCellv9.setCellStyle(styleRighAlign);
 
-		headerCellv10.setCellValue(vol10);
+		headerCellv10.setCellValue(formatter.format(vol10));
 		headerCellv10.setCellStyle(styleRighAlign);
 
-		headerCellv11.setCellValue(vol11);
+		headerCellv11.setCellValue(formatter.format(vol11));
 		headerCellv11.setCellStyle(styleRighAlign);
 
-		headerCellv12.setCellValue(vol12);
+		headerCellv12.setCellValue(formatter.format(vol12));
 		headerCellv12.setCellStyle(styleRighAlign);
 
-		headerCellv13.setCellValue(vol13);
+		headerCellv13.setCellValue(formatter.format(vol13));
 		headerCellv13.setCellStyle(styleRighAlign);
 
-		headerCelltot2.setCellValue(total2);
+		headerCelltot2.setCellValue(formatter.format(total2));
 		headerCelltot2.setCellStyle(styleRighAlign);
 
 		headerCell011.setCellValue("Grand Total");
 		headerCell011.setCellStyle(style30);
 
-		headerCellRegICOT1.setCellValue(totReg15);
+		headerCellRegICOT1.setCellValue(formatter.format(totReg15));
 		headerCellRegICOT1.setCellStyle(styleRighAligngt);
 
-		headerCellRegICOT2.setCellValue(totReg1115);
+		headerCellRegICOT2.setCellValue( formatter.format(totReg1115));
 		headerCellRegICOT2.setCellStyle(styleRighAligngt);
 
-		headerCellRegICOT3.setCellValue(totReg710);
+		headerCellRegICOT3.setCellValue( formatter.format(totReg710));
 		headerCellRegICOT3.setCellStyle(styleRighAligngt);
 
-		headerCellRegICOT4.setCellValue(totReg56);
+		headerCellRegICOT4.setCellValue(formatter.format(totReg56));
 		headerCellRegICOT4.setCellStyle(styleRighAligngt);
 
-		headerCellRegICOT5.setCellValue(totReg24);
+		headerCellRegICOT5.setCellValue(formatter.format(totReg24));
 		headerCellRegICOT5.setCellStyle(styleRighAligngt);
 
-		headerCellRegICOT6.setCellValue(totReg01);
+		headerCellRegICOT6.setCellValue(formatter.format(totReg01));
 		headerCellRegICOT6.setCellStyle(styleRighAligngt);
 
-		headerCellRegICOTall.setCellValue(totregAll);
+		headerCellRegICOTall.setCellValue(formatter.format(totregAll));
 		headerCellRegICOTall.setCellStyle(styleRighAligngt);
 
 
@@ -348,6 +353,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 	private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 		++prorow;
+		
+		
 		int vol14 = jdbctemplate.queryForObject(
 				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='> 15 Days'",
 				Integer.class);
@@ -562,73 +569,73 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		headerCell020.setCellValue("ICICI Channel");
 		headerCell020.setCellStyle(style31);
 
-		headerCellv14.setCellValue(vol14);
+		headerCellv14.setCellValue(formatter.format(vol14));
 		headerCellv14.setCellStyle(styleRighAlign);
 
-		headerCellv15.setCellValue(vol15);
+		headerCellv15.setCellValue(formatter.format(vol15));
 		headerCellv15.setCellStyle(styleRighAlign);
 
-		headerCellv16.setCellValue(vol16);
+		headerCellv16.setCellValue( formatter.format(vol16));
 		headerCellv16.setCellStyle(styleRighAlign);
 
-		headerCellv17.setCellValue(vol17);
+		headerCellv17.setCellValue(formatter.format(vol17));
 		headerCellv17.setCellStyle(styleRighAlign);
 
-		headerCellv18.setCellValue(vol18);
+		headerCellv18.setCellValue(formatter.format(vol18));
 		headerCellv18.setCellStyle(styleRighAlign);
 
-		headerCellv19.setCellValue(vol19);
+		headerCellv19.setCellValue(formatter.format(vol19));
 		headerCellv19.setCellStyle(styleRighAlign);
 
-		headerCelltot3.setCellValue(total3);
+		headerCelltot3.setCellValue( formatter.format(total3));
 		headerCelltot3.setCellStyle(styleRighAlign);
 
 		headerCell021.setCellValue("Other Channel");
 		headerCell021.setCellStyle(style31);
 
-		headerCellv20.setCellValue(vol20);
+		headerCellv20.setCellValue(formatter.format(vol20));
 		headerCellv20.setCellStyle(styleRighAlign);
 
-		headerCellv21.setCellValue(vol21);
+		headerCellv21.setCellValue(formatter.format(vol21));
 		headerCellv21.setCellStyle(styleRighAlign);
 
-		headerCellv22.setCellValue(vol22);
+		headerCellv22.setCellValue(formatter.format(vol22));
 		headerCellv22.setCellStyle(styleRighAlign);
 
-		headerCellv23.setCellValue(vol23);
+		headerCellv23.setCellValue(formatter.format(vol23));
 		headerCellv23.setCellStyle(styleRighAlign);
 
-		headerCellv24.setCellValue(vol24);
+		headerCellv24.setCellValue(formatter.format(vol24));
 		headerCellv24.setCellStyle(styleRighAlign);
 
-		headerCellv25.setCellValue(vol25);
+		headerCellv25.setCellValue(formatter.format(vol25));
 		headerCellv25.setCellStyle(styleRighAlign);
 
-		headerCelltot4.setCellValue(total4);
+		headerCelltot4.setCellValue(formatter.format(total4));
 		headerCelltot4.setCellStyle(styleRighAlign);
 
 		headerCell022.setCellValue("Grand Total");
 		headerCell022.setCellStyle(style30);
 
-		headerCellNonRegICOT1.setCellValue(totNonReg15);
+		headerCellNonRegICOT1.setCellValue(formatter.format(totNonReg15));
 		headerCellNonRegICOT1.setCellStyle(styleRighAligngt);
 
-		headerCellNonRegICOT2.setCellValue(totNonReg1115);
+		headerCellNonRegICOT2.setCellValue(formatter.format(totNonReg1115));
 		headerCellNonRegICOT2.setCellStyle(styleRighAligngt);
 
-		headerCellNonRegICOT3.setCellValue(totNonReg710);
+		headerCellNonRegICOT3.setCellValue(formatter.format(totNonReg710));
 		headerCellNonRegICOT3.setCellStyle(styleRighAligngt);
 
-		headerCellNonRegICOT4.setCellValue(totNonReg56);
+		headerCellNonRegICOT4.setCellValue(formatter.format(totNonReg56));
 		headerCellNonRegICOT4.setCellStyle(styleRighAligngt);
 
-		headerCellNonRegICOT5.setCellValue(totNonReg24);
+		headerCellNonRegICOT5.setCellValue(formatter.format(totNonReg24));
 		headerCellNonRegICOT5.setCellStyle(styleRighAligngt);
 
-		headerCellNonRegICOT6.setCellValue(totNonReg01);
+		headerCellNonRegICOT6.setCellValue(formatter.format(totNonReg01));
 		headerCellNonRegICOT6.setCellStyle(styleRighAligngt);
 
-		headerCellNonRegICOTall.setCellValue(totNonregAll);
+		headerCellNonRegICOTall.setCellValue(formatter.format(totNonregAll));
 		headerCellNonRegICOTall.setCellStyle(styleRighAligngt);
 
 	}
@@ -813,25 +820,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		headerCellRegPenic1.setCellValue(rocPayout);
 		headerCellRegPenic1.setCellStyle(style32);
 
-		headerCellRegPenic2.setCellValue(drpic15 == 0 ? "" : drpic15 + "");
+		headerCellRegPenic2.setCellValue(drpic15 == 0 ? "" :formatter.format(drpic15));
 		headerCellRegPenic2.setCellStyle(styleRighAlignICOTH);
 
-		headerCellRegPenic3.setCellValue(drpic11 == 0 ? "" : drpic11 + "");
+		headerCellRegPenic3.setCellValue(drpic11 == 0 ? "" : formatter.format(drpic11));
 		headerCellRegPenic3.setCellStyle(styleRighAlignICOTH);
 
-		headerCellRegPenic4.setCellValue(drpicp7 == 0 ? "" : drpicp7 + "");
+		headerCellRegPenic4.setCellValue(drpicp7 == 0 ? "" : formatter.format(drpicp7));
 		headerCellRegPenic4.setCellStyle(styleRighAlignICOTH);
 
-		headerCellRegPenic5.setCellValue(drpicp5 == 0 ? "" : drpicp5 + "");
+		headerCellRegPenic5.setCellValue(drpicp5 == 0 ? "" :  formatter.format(drpicp5));
 		headerCellRegPenic5.setCellStyle(styleRighAlignICOTH);
 
-		headerCellRegPenic6.setCellValue(drpic2 == 0 ? "" : drpic2 + "");
+		headerCellRegPenic6.setCellValue(drpic2 == 0 ? "" :formatter.format(drpic2));
 		headerCellRegPenic6.setCellStyle(styleRighAlignICOTH);
 
-		headerCellRegPenic7.setCellValue(drpic == 0 ? "" : drpic + "");
+		headerCellRegPenic7.setCellValue(drpic == 0 ? "" : formatter.format(drpic));
 		headerCellRegPenic7.setCellStyle(styleRighAlignICOTH);
 
-		headerCellRegPenic8.setCellValue(drpic15 + drpic11 + drpicp7 + drpicp5 + drpic2 + drpic);
+		headerCellRegPenic8.setCellValue(formatter.format(drpic15 + drpic11 + drpicp7 + drpicp5 + drpic2 + drpic));
 		headerCellRegPenic8.setCellStyle(styleRighAlignICOTH);
 	}
 
@@ -926,25 +933,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		headerCellpro1.setCellValue(model.getSpocName());
 		headerCellpro1.setCellStyle(style31);
 
-		headerCellpro2.setCellValue(model.getD15().equals("0") ? "" : model.getD15() + "");
+		headerCellpro2.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 		headerCellpro2.setCellStyle(styleRighAlign);
 
-		headerCellpro3.setCellValue(model.getD11_15().equals("0") ? "" : model.getD11_15() + "");
+		headerCellpro3.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
 		headerCellpro3.setCellStyle(styleRighAlign);
 
-		headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" : model.getD7_10() + "");
+		headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
 		headerCellpro4.setCellStyle(styleRighAlign);
 
-		headerCellpro5.setCellValue(model.getD5_6().equals("0") ? "" : model.getD5_6()+ "");
+		headerCellpro5.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
 		headerCellpro5.setCellStyle(styleRighAlign);
 
-		headerCellpro6.setCellValue(model.getD2_4().equals("0") ? "" : model.getD2_4() + "");
+		headerCellpro6.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
 		headerCellpro6.setCellStyle(styleRighAlign);
 
-		headerCellpro7.setCellValue(model.getD0_1().equals("0") ? "": model.getD0_1()+"");
+		headerCellpro7.setCellValue(model.getD0_1().equals("0") ? "": formatter.format(Integer.parseInt(model.getD11_15())));
 		headerCellpro7.setCellStyle(styleRighAlign);
 
-		headerCellpro8.setCellValue(model.getgTotal());
+		headerCellpro8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
 		headerCellpro8.setCellStyle(styleRighAlign);
 
 	}
@@ -1000,25 +1007,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		headerCellrocPaySp.setCellValue(rocPayoutsub);
 		headerCellrocPaySp.setCellStyle(style32);
 
-		headerCellroc1.setCellValue(droc15 == 0 ? "" : droc15 + "");
+		headerCellroc1.setCellValue(droc15 == 0 ? "" :  formatter.format(droc15));
 		headerCellroc1.setCellStyle(styleRighAlignICOTH);
 
-		headerCellroc2.setCellValue(droc11 == 0 ? "" : droc11 + "");
+		headerCellroc2.setCellValue(droc11 == 0 ? "" : formatter.format(droc11));
 		headerCellroc2.setCellStyle(styleRighAlignICOTH);
 
-		headerCellroc3.setCellValue(droc7 == 0 ? "" : droc7 + "");
+		headerCellroc3.setCellValue(droc7 == 0 ? "" :  formatter.format(droc7));
 		headerCellroc3.setCellStyle(styleRighAlignICOTH);
 
-		headerCellroc4.setCellValue(droc5 == 0 ? "" : droc5 + "");
+		headerCellroc4.setCellValue(droc5 == 0 ? "" :  formatter.format(droc5));
 		headerCellroc4.setCellStyle(styleRighAlignICOTH);
 
-		headerCellroc5.setCellValue(droc2 == 0 ? "" : droc2 + "");
+		headerCellroc5.setCellValue(droc2 == 0 ? "" :  formatter.format(droc2));
 		headerCellroc5.setCellStyle(styleRighAlignICOTH);
 
-		headerCellroc6.setCellValue(droc1 == 0 ? "" : droc1 + "");
+		headerCellroc6.setCellValue(droc1 == 0 ? "" :  formatter.format(droc1));
 		headerCellroc6.setCellStyle(styleRighAlignICOTH);
 
-		headerCellroc7.setCellValue(droc15 + droc11 + droc7 + droc5 + droc2 + droc1);
+		headerCellroc7.setCellValue(formatter.format(droc15 + droc11 + droc7 + droc5 + droc2 + droc1));
 		headerCellroc7.setCellStyle(styleRighAlignICOTH);
 
 	}
@@ -1119,25 +1126,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		headerCellpro1.setCellStyle(style31);
 
 
-		headerCellpro2.setCellValue(model.getD15().equals("0") ? "" : model.getD15() + "");
+		headerCellpro2.setCellValue(model.getD15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD15())));
 		headerCellpro2.setCellStyle(styleRighAlign);
 
-		headerCellpro3.setCellValue(model.getD11_15().equals("0") ? "" : model.getD11_15() + "");
+		headerCellpro3.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
 		headerCellpro3.setCellStyle(styleRighAlign);
 
-		headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" : model.getD7_10() + "");
+		headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD7_10())));
 		headerCellpro4.setCellStyle(styleRighAlign);
 
-		headerCellpro5.setCellValue(model.getD5_6().equals("0") ? "" : model.getD5_6()+ "");
+		headerCellpro5.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD5_6())));
 		headerCellpro5.setCellStyle(styleRighAlign);
 
-		headerCellpro6.setCellValue(model.getD2_4().equals("0") ? "" : model.getD2_4() + "");
+		headerCellpro6.setCellValue(model.getD2_4().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD2_4())));
 		headerCellpro6.setCellStyle(styleRighAlign);
 
-		headerCellpro7.setCellValue(model.getD0_1().equals("0") ? "": model.getD0_1()+"");
+		headerCellpro7.setCellValue(model.getD0_1().equals("0") ? "":formatter.format(Integer.parseInt(model.getD0_1())));
 		headerCellpro7.setCellStyle(styleRighAlign);
 
-		headerCellpro8.setCellValue(model.getgTotal());
+		headerCellpro8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
 		headerCellpro8.setCellStyle(styleRighAlign);
 
 	}
@@ -1163,26 +1170,26 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 	grandTotalCell1.setCellValue("");
 	grandTotalCell1.setCellStyle(style30);
 
-	grandTotalCell2.setCellValue(drpic15 + droc15);
+	grandTotalCell2.setCellValue(formatter.format(drpic15+ droc15));
 	grandTotalCell2.setCellStyle(styleRighAligngt);
 
-	grandTotalCell3.setCellValue(drpic11 + droc11);
+	grandTotalCell3.setCellValue(formatter.format(drpic11 + droc11));
 	grandTotalCell3.setCellStyle(styleRighAligngt);
 
-	grandTotalCell4.setCellValue(drpicp7 + droc7);
+	grandTotalCell4.setCellValue(formatter.format(drpicp7 + droc7));
 	grandTotalCell4.setCellStyle(styleRighAligngt);
 
-	grandTotalCell5.setCellValue(drpicp5 + droc5);
+	grandTotalCell5.setCellValue(formatter.format(drpicp5 + droc5));
 	grandTotalCell5.setCellStyle(styleRighAligngt);
 
-	grandTotalCell6.setCellValue(drpic2 + droc2);
+	grandTotalCell6.setCellValue(formatter.format(drpic2 + droc2));
 	grandTotalCell6.setCellStyle(styleRighAligngt);
 
-	grandTotalCell7.setCellValue(drpic + droc1);
+	grandTotalCell7.setCellValue(formatter.format(drpic + droc1));
 	grandTotalCell7.setCellStyle(styleRighAligngt);
 
-	grandTotalCell8.setCellValue((drpic15 + drpic11 + drpicp7 + drpicp5 + drpic2 + drpic)
-			+ (droc15 + droc11 + droc7 + droc5 + droc2 + droc1));
+	grandTotalCell8.setCellValue(formatter.format((drpic15 + drpic11 + drpicp7 + drpicp5 + drpic2 + drpic)
+			+ (droc15 + droc11 + droc7 + droc5 + droc2 + droc1)));
 	grandTotalCell8.setCellStyle(styleRighAligngt);
 
 }
@@ -1380,25 +1387,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			headerCellrocPaySp.setCellValue(nricPayout);
 			headerCellrocPaySp.setCellStyle(style32);
 
-			headerCellnri1.setCellValue(dnric15 == 0 ? "" : dnric15 + "");
+			headerCellnri1.setCellValue(dnric15 == 0 ? "" : formatter.format(dnric15));
 			headerCellnri1.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnri2.setCellValue(dnri11 == 0 ? "" : dnri11 + "");
+			headerCellnri2.setCellValue(dnri11 == 0 ? "" : formatter.format(dnri11));
 			headerCellnri2.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnri3.setCellValue(dnri7 == 0 ? "" : dnri7 + "");
+			headerCellnri3.setCellValue(dnri7 == 0 ? "" : formatter.format(dnri7));
 			headerCellnri3.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnri4.setCellValue(dnri5 == 0 ? "" : dnri5 + "");
+			headerCellnri4.setCellValue(dnri5 == 0 ? "" : formatter.format(dnri5));
 			headerCellnri4.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnri5.setCellValue(dnri2 == 0 ? "" : dnri2 + "");
+			headerCellnri5.setCellValue(dnri2 == 0 ? "" : formatter.format(dnri2));
 			headerCellnri5.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnri6.setCellValue(dnri1 == 0 ? "" : dnri1 + "");
+			headerCellnri6.setCellValue(dnri1 == 0 ? "" : formatter.format(dnri1));
 			headerCellnri6.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnri7.setCellValue(dnric15 + dnri11 + dnri7 + dnri5 + dnri2 + dnri1);
+			headerCellnri7.setCellValue(formatter.format(dnric15 + dnri11 + dnri7 + dnri5 + dnri2 + dnri1));
 			headerCellnri7.setCellStyle(styleRighAlignICOTH);
 
 		}
@@ -1420,7 +1427,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				if ((nripayoutSpoc == null) || (Subnri != null && nripayoutSpoc != null && !Subnri.equals("")
 						&& !nripayoutSpoc.equals(""))) {
 
-					FinOppsModel regModel = new FinOppsModel(Subnri, nripayoutSpoc, 
+					FinOppsModel regModelNon = new FinOppsModel(Subnri, nripayoutSpoc, 
 		        			String.valueOf(dnris15), 
 		        			String.valueOf(dnris11), 
 		        			String.valueOf(dnris7), 
@@ -1428,7 +1435,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		        			String.valueOf(dnris2),
 		        			String.valueOf(dnris),
 		        			String.valueOf(dnris15 + dnris11 + dnris7 + dnris5 + dnris2 + dnris));
-					nonregIciciList.add(regModel);
+					nonregIciciList.add(regModelNon);
 					
 }
 
@@ -1457,6 +1464,16 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			}
 		}
 		
+		FinOppsModel regModelNon = new FinOppsModel(Subnri, nripayoutSpoc, 
+    			String.valueOf(dnris15), 
+    			String.valueOf(dnris11), 
+    			String.valueOf(dnris7), 
+    			String.valueOf(dnris5), 
+    			String.valueOf(dnris2),
+    			String.valueOf(dnris),
+    			String.valueOf(dnris15 + dnris11 + dnris7 + dnris5 + dnris2 + dnris));
+		nonregIciciList.add(regModelNon);
+		
 		Collections.sort(nonregIciciList, new Comparator<FinOppsModel>() {
 		    @Override
 		    public int compare(FinOppsModel a1, FinOppsModel a2) {
@@ -1484,25 +1501,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			headerCellnris1.setCellValue(model.getSpocName());
 			headerCellnris1.setCellStyle(style31);
 
-			headerCellnris2.setCellValue(model.getD15().equals("0") ? "" : model.getD15() + "");
+			headerCellnris2.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 			headerCellnris2.setCellStyle(styleRighAlign);
 
-			headerCellnris3.setCellValue(model.getD11_15().equals("0") ? "" : model.getD11_15() + "");
+			headerCellnris3.setCellValue(model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
 			headerCellnris3.setCellStyle(styleRighAlign);
 
-			headerCellnris4.setCellValue(model.getD7_10().equals("0") ? "" : model.getD7_10() + "");
+			headerCellnris4.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 			headerCellnris4.setCellStyle(styleRighAlign);
 
-			headerCellnris5.setCellValue(model.getD5_6().equals("0") ? "" : model.getD5_6()+ "");
+			headerCellnris5.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD5_6())));
 			headerCellnris5.setCellStyle(styleRighAlign);
 
-			headerCellnris6.setCellValue(model.getD2_4().equals("0") ? "" : model.getD2_4() + "");
+			headerCellnris6.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 			headerCellnris6.setCellStyle(styleRighAlign);
 
-			headerCellnris7.setCellValue(model.getD0_1().equals("0") ? "": model.getD0_1()+"");
+			headerCellnris7.setCellValue(model.getD0_1().equals("0") ? "":formatter.format(Integer.parseInt(model.getD0_1())));
 			headerCellnris7.setCellStyle(styleRighAlign);
 
-			headerCellnris8.setCellValue(model.getgTotal());
+			headerCellnris8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
 			headerCellnris8.setCellStyle(styleRighAlign);
 
 		}
@@ -1555,25 +1572,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			headerCellnrocPaySp.setCellValue(nrocPayout);
 			headerCellnrocPaySp.setCellStyle(style32);
 
-			headerCellnroc1.setCellValue(dnroc15 == 0 ? "" : dnroc15 + "");
+			headerCellnroc1.setCellValue(dnroc15 == 0 ? "" :  formatter.format(dnroc15));
 			headerCellnroc1.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnroc2.setCellValue(dnroc11 == 0 ? "" : dnroc11 + "");
+			headerCellnroc2.setCellValue(dnroc11 == 0 ? "" :  formatter.format(dnroc11));
 			headerCellnroc2.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnroc3.setCellValue(dnroc7 == 0 ? "" : dnroc7 + "");
+			headerCellnroc3.setCellValue(dnroc7 == 0 ? "" :  formatter.format(dnroc7));
 			headerCellnroc3.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnroc4.setCellValue(dnroc5 == 0 ? "" : dnroc5 + "");
+			headerCellnroc4.setCellValue(dnroc5 == 0 ? "" : formatter.format(dnroc5));
 			headerCellnroc4.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnroc5.setCellValue(dnroc2 == 0 ? "" : dnroc2 + "");
+			headerCellnroc5.setCellValue(dnroc2 == 0 ? "" :  formatter.format(dnroc2));
 			headerCellnroc5.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnroc6.setCellValue(dnroc1 == 0 ? "" : dnroc1 + "");
+			headerCellnroc6.setCellValue(dnroc1 == 0 ? "" : formatter.format(dnroc1));
 			headerCellnroc6.setCellStyle(styleRighAlignICOTH);
 
-			headerCellnroc7.setCellValue(dnroc15 + dnroc11 + dnroc7 + dnroc5 + dnroc2 + dnroc1);
+			headerCellnroc7.setCellValue(formatter.format(dnroc15 + dnroc11 + dnroc7 + dnroc5 + dnroc2 + dnroc1));
 			headerCellnroc7.setCellStyle(styleRighAlignICOTH);
 
 		}
@@ -1594,7 +1611,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				if ((payoutSpocNros == null) || (remarknros != null && payoutSpocNros != null && !remarknros.equals("")
 						&& !payoutSpocNros.equals(""))) {
 
-					FinOppsModel regModel = new FinOppsModel(remarknros, payoutSpocNros, 
+					FinOppsModel nonregModelOthSub = new FinOppsModel(remarknros, payoutSpocNros, 
 		        			String.valueOf(dnros15), 
 		        			String.valueOf(dnros11), 
 		        			String.valueOf(dnros7), 
@@ -1602,7 +1619,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		        			String.valueOf(dnros2),
 		        			String.valueOf(dnros),
 		        			String.valueOf(dnros15 + dnros11 + dnros7 + dnros5 + dnros2 + dnros));
-					nonregOthList.add(regModel);
+					nonregOthList.add(nonregModelOthSub);
 							
 					
 				
@@ -1634,6 +1651,17 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				dnros += NonRegOthList.get(indx).getCount();
 			}
 		}
+		
+		FinOppsModel nonregModelOthSub = new FinOppsModel(remarknros, payoutSpocNros, 
+    			String.valueOf(dnros15), 
+    			String.valueOf(dnros11), 
+    			String.valueOf(dnros7), 
+    			String.valueOf(dnros5), 
+    			String.valueOf(dnros2),
+    			String.valueOf(dnros),
+    			String.valueOf(dnros15 + dnros11 + dnros7 + dnros5 + dnros2 + dnros));
+		nonregOthList.add(nonregModelOthSub);
+				
 
 		Collections.sort(nonregOthList, new Comparator<FinOppsModel>() {
 		    @Override
@@ -1661,25 +1689,25 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			headerCellnros1.setCellValue(model.getSpocName());
 			headerCellnros1.setCellStyle(style31);
 
-			headerCellnros2.setCellValue(model.getD15().equals("0") ? "" : model.getD15() + "");
+			headerCellnros2.setCellValue(model.getD15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD15())));
 			headerCellnros2.setCellStyle(styleRighAlign);
 
-			headerCellnros3.setCellValue(model.getD11_15().equals("0") ? "" : model.getD11_15() + "");
+			headerCellnros3.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
 			headerCellnros3.setCellStyle(styleRighAlign);
 
-			headerCellnros4.setCellValue(model.getD7_10().equals("0") ? "" : model.getD7_10() + "");
+			headerCellnros4.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 			headerCellnros4.setCellStyle(styleRighAlign);
 
-			headerCellnros5.setCellValue(model.getD5_6().equals("0") ? "" : model.getD5_6()+ "");
+			headerCellnros5.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
 			headerCellnros5.setCellStyle(styleRighAlign);
 
-			headerCellnros6.setCellValue(model.getD2_4().equals("0") ? "" : model.getD2_4() + "");
+			headerCellnros6.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 			headerCellnros6.setCellStyle(styleRighAlign);
 
-			headerCellnros7.setCellValue(model.getD0_1().equals("0") ? "": model.getD0_1()+"");
+			headerCellnros7.setCellValue(model.getD0_1().equals("0") ? "":formatter.format(Integer.parseInt(model.getD0_1())));
 			headerCellnros7.setCellStyle(styleRighAlign);
 
-			headerCellnros8.setCellValue(model.getgTotal());
+			headerCellnros8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
 			headerCellnros8.setCellStyle(styleRighAlign);
 
 		}
@@ -1704,26 +1732,26 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		grandTotalCellNR1.setCellValue("");
 		grandTotalCellNR1.setCellStyle(style30);
 
-		grandTotalCellNR2.setCellValue(dnric15 + dnroc15);
+		grandTotalCellNR2.setCellValue(formatter.format(dnric15 + dnroc15));
 		grandTotalCellNR2.setCellStyle(styleRighAligngt);
 
-		grandTotalCellNR3.setCellValue(dnri11 + dnroc11);
+		grandTotalCellNR3.setCellValue(formatter.format(dnri11 + dnroc11));
 		grandTotalCellNR3.setCellStyle(styleRighAligngt);
 
-		grandTotalCellNR4.setCellValue(dnri7 + dnroc7);
+		grandTotalCellNR4.setCellValue(formatter.format(dnri7 + dnroc7));
 		grandTotalCellNR4.setCellStyle(styleRighAligngt);
 
-		grandTotalCellNR5.setCellValue(dnri5 + dnroc5);
+		grandTotalCellNR5.setCellValue(formatter.format(dnri5 + dnroc5));
 		grandTotalCellNR5.setCellStyle(styleRighAligngt);
 
-		grandTotalCellNR6.setCellValue(dnri2 + dnroc2);
+		grandTotalCellNR6.setCellValue(formatter.format(dnri2 + dnroc2));
 		grandTotalCellNR6.setCellStyle(styleRighAligngt);
 
-		grandTotalCellNR7.setCellValue(dnri1 + dnroc1);
+		grandTotalCellNR7.setCellValue(formatter.format(dnri1 + dnroc1));
 		grandTotalCellNR7.setCellStyle(styleRighAligngt);
 
-		grandTotalCellNR8.setCellValue((dnric15 + dnri11 + dnri7 + dnri5 + dnri2 + dnri1)
-				+ (dnroc15 + dnroc11 + dnroc7 + dnroc5 + dnroc2 + dnroc1));
+		grandTotalCellNR8.setCellValue(formatter.format((dnric15 + dnri11 + dnri7 + dnri5 + dnri2 + dnri1)
+				+ (dnroc15 + dnroc11 + dnroc7 + dnroc5 + dnroc2 + dnroc1)));
 		grandTotalCellNR8.setCellStyle(styleRighAligngt);
 
 	}
