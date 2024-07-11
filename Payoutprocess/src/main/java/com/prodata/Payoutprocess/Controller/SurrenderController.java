@@ -737,11 +737,11 @@ public class SurrenderController {
 
 //		if (surrender.getReservedPool() != null || surrender.getReservedPool() !='') {
 
-		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
-
-			String updateReserved = surrenderRepo.updateReservedpool(surrender, s);
-			return "redirect:/surrender/SurrenderTOTReverseCases";
-		}
+//		if (surrender.getReservedPool() != null || !surrender.getReservedPool().equals("")) {
+//
+//			String updateReserved = surrenderRepo.updateReservedpool(surrender, s);
+//			return "redirect:/surrender/SurrenderTOTReverseCases";
+//		}
 
 		if (discrepancy.getDiscrepancyTag() == null || discrepancy.getDiscrepancyTag().isEmpty()) {
 
