@@ -238,7 +238,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason,finalRemark from [payout].[dbo].[payoutfile] where [contractno] =  ? and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'",
+				"select reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason,finalRemark from [payout].[dbo].[payoutfile] where [contractno] =  ? and finalRemark = 'Discrepancy' and [accno remark] != 'No Mandate'",
 				new discrepancyRowMapper(), policyData);
 
 		return getdata;
