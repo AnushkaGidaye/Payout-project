@@ -373,7 +373,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 						coinitiated.getBankproof(),coinitiated.getIfsccode(),coinitiated.getBankname(),coinitiated.getBranchname(),coinitiated.getNmcode(),coinitiated.getReqntype(),coinitiated.getNrenro(), coinitiated.getPolicyno());
 
 			} else {
-				System.out.println("insert " + coinitiated.getCheckName());
+				//System.out.println("insert " + coinitiated.getCheckName());
 
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?, T04_onersaccno=?,T04_onersifsc=?, [T04_KYCName] = ? , [T04_bankProof_Name] = ?  , [T04_namediscripancy] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? , [T04_finalRemarks] = 'OK TO PROCESS ONE RS' , [T04_Remarks] = 'OK TO PROCESS' ,   [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks='Partial OK'",

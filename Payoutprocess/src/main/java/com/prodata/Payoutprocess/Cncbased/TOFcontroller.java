@@ -326,7 +326,7 @@ public class TOFcontroller {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		System.out.println("nameRemark " + nameRemark + " " + "username" + username);
+		//System.out.println("nameRemark " + nameRemark + " " + "username" + username);
 		try {
 
 			// String getuser = tofservices.gettofuser(policyno, callid, nameRemark
@@ -337,7 +337,7 @@ public class TOFcontroller {
 //			msg = "exist";
 //		} else {
 //			msg = "Claim in progress... User is..." + getuser;
-//			System.out.println("msg"+msg +"getuser"+getuser);
+//			//System.out.println("msg"+msg +"getuser"+getuser);
 //		}
 
 			tofservices.updateuser(policyno, callid, nameRemark, username);
@@ -373,7 +373,7 @@ public class TOFcontroller {
 	public ResponseEntity<List<Tof_model>> getDipApprover(@RequestParam("callid") String callid, Model m) {
 
 		List<Tof_model> b = new ArrayList<Tof_model>();
-		// System.out.println("INNN Trcker" + callid);
+		// //System.out.println("INNN Trcker" + callid);
 		b = tofservices.getDip(callid);
 		m.addAttribute("tracker", b);
 
@@ -386,7 +386,7 @@ public class TOFcontroller {
 	public ResponseEntity<List<Tof_model>> getApprover(@RequestParam("callId") String callid, Model m) {
 
 		List<Tof_model> b = new ArrayList<Tof_model>();
-		// System.out.println("INNN Trcker" + callid);
+		// //System.out.println("INNN Trcker" + callid);
 		b = tofservices.getapp(callid);
 		m.addAttribute("tracker", b);
 
@@ -400,9 +400,9 @@ public class TOFcontroller {
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callid,
 			@RequestParam("status") String status, HttpSession s) {
 
-		System.out.println("tofmodel - " + tofmodel);
+		//System.out.println("tofmodel - " + tofmodel);
 
-		System.out.println("tofmodel getSourceamount - " + tofmodel.getSourceamount());
+		//System.out.println("tofmodel getSourceamount - " + tofmodel.getSourceamount());
 
 		tofservices.insertTofData(tofmodel, sourcedetails, policyno, callid, status, s);
 
@@ -443,11 +443,11 @@ public class TOFcontroller {
 			int adddata = tofservices.insertApproverChecking(approval1, stateheadapproval, approval2, dnpapproval1,
 					approvaldiscreason, username, date, policyno, callid);
 
-			System.out.println("========= " + username + ' ' + date + ' ' + policyno);
+			//System.out.println("========= " + username + ' ' + date + ' ' + policyno);
 
 			if (adddata > 0) {
 
-				System.out.println("in msg.. ");
+				//System.out.println("in msg.. ");
 
 				msg = "Record Added Successfully...!!!";
 			}
@@ -464,7 +464,7 @@ public class TOFcontroller {
 
 //		User u = (User) s.getAttribute("user");
 //		String username = u.getUsername();
-		System.out.println("addsystemdata:discremark.. " + discremark);
+		//System.out.println("addsystemdata:discremark.. " + discremark);
 		try {
 			int addremark = tofservices.insertremarkdata(discremark);
 			if (addremark > 0) {
@@ -482,7 +482,7 @@ public class TOFcontroller {
 			@RequestParam("dltdiscrepancymark") String dltdiscrepancymark) {
 		String msg = null;
 
-		System.out.println("deletedltdiscrepancymark.. " + dltdiscrepancymark);
+		//System.out.println("deletedltdiscrepancymark.. " + dltdiscrepancymark);
 		try {
 			int deleteremark = tofservices.deleteremarkdata(dltdiscrepancymark);
 			if (deleteremark > 0) {

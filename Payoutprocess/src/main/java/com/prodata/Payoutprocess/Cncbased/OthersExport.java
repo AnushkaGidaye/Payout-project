@@ -354,9 +354,9 @@ public class OthersExport {
 			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Others/Others" + today + ".xlsx";
 			//String fileName = "C://Shubham/Payout/export/Others"+today+".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

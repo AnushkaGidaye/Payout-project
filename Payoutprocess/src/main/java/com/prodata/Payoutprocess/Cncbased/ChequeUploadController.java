@@ -66,7 +66,7 @@ public class ChequeUploadController {
 		UploadProcessor fileProcessor = null;
 
 		// FileProcessor filePr= null;
-//		System.out.println("file  " + dropdownfiles);
+//		//System.out.println("file  " + dropdownfiles);
 
 		if ("Contract Bo".equalsIgnoreCase(dropdownfiles)) {  //done  without texting
 

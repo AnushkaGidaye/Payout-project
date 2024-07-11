@@ -326,7 +326,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 	public boolean upldisbursaltotfile(String string,String username ) {
 
 		try {
-			System.out.println("in sP");
+			//System.out.println("in sP");
 			Connection con = dataSource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[SP_EletctronicDisbursalCordysTot](?,?) }"); // store
 																												// procedure
@@ -471,7 +471,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		final String query = "select Date,DateBR,BeneficiryNameBR,AmountBR,UTRNoBR,ModeofPayBR,StatusNoBR,BatchNoBR,Payment_ref_noBR,UsercreditreferencBR,UsercreditreferencBRcount,REQNNO,Bank_Rejection_Cases_Recon_Remarks,BankRejectionFlag from [payout].[dbo].[working_Base_file] where (Cancellation_Bank_Rejection_reason is not null and convert(date,Date,105)  between '"
 				+ startdate + "' and '" + enddate + "')";
-		System.out.println("query " + query);
+		//System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<BankRejectionCasesConsoModel>>() {
 			@Override
@@ -501,7 +501,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		// + startdate + "' and '" + enddate + "'";
 		final String query = "select RecievedDate,DateBR,AgingTat,dateCan,BeneficiryNameBR,AmountBR,UTRNoBR,ModeofPayBR,StatusNoBR,BatchNoBR,Payment_ref_noBR,UsercreditreferencBR,REQNNO,null,Bank_Rejection_Cases_Recon_Remarks,BankRejectionFlag from [payout].[dbo].[working_Base_file] where (Cancellation_Bank_Rejection_reason is not null and BankRejectionFlag is null) and    between '"
 				+ startdate + "' and '" + enddate + "'";
-		System.out.println("query " + query);
+		//System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<BankRejectionCasesModel>>() {
 			@Override
@@ -559,8 +559,8 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				+ disdate + "') OR (BANKACCKEY='000405000043' AND TRY_CONVERT(date, Date, 105) BETWEEN '" + startdate
 				+ "' and '" + enddate + "')";
 
-		System.out.println("query " + query);
-		System.out.println("dis " + disdate);
+		//System.out.println("query " + query);
+		//System.out.println("dis " + disdate);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<IBANKModel>>() {
 			@Override
@@ -589,7 +589,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		final String query = "select Date,CLNTNUM,REQNNO,CountIf,GROSS,PAYAMT,TDSTOT,REQNTYPE,CHDRNUM,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,PYMTSURC1,BANKACCKEY,AccountLength,IFSC,IFSCLength,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,Disbursal_Date,Status_Decision,Remarks,Status,REJECTION_REASON,Mode,Spool,UTR_No,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,DESCR,Final_Remark,ReprocessStatus from [payout].[dbo].[working_Base_file] where (  mode!='A' and convert(date,Date,105)  between '"
 				+ startdate + "' and '" + enddate + "')";
-		System.out.println("======  " + query);
+		//System.out.println("======  " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NEFT_DC_ECS_MasterConsoModel>>() {
 			@Override
@@ -622,7 +622,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<TotElectronicMonthModel>>() {
 			@Override
 			public List<TotElectronicMonthModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -650,7 +650,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 //		final String query = "select date,Pay_Date,Auth_Date,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,Mode,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC1,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS,Spool from working_Base_file";
 
-		System.out.println("query " + query);
+		//System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<TotElectronicPaymentDataModel>>() {
 			@Override
@@ -683,7 +683,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		final String query = "select Date,month,Customer_Name,REQNNO,CountIf,CHDRNUM,countPo,GROSS,PAYAMT,TDSTOT,CLNTNUM,PYMTSURC1,Pay_Date,REQNTYPE,'-',BANKKEY,BANKACCKEY,countacc,BANKDESC,Status_Decision,Remarks,Status,UTR_No,CheckType,null,null,null,null,null,ARNNo,null,TTMPRCNO,Final_Remark,ReprocessStatus,TTMPRCNO from [payout].[dbo].[working_Base_file] where (  mode='A' and convert(date,Date,105)  between '"
 
 				+ startdate + "' and '" + enddate + "')";
-		System.out.println("query  " + query);
+		//System.out.println("query  " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<WebReversalMasterModel>>() {
 			@Override
@@ -736,7 +736,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				+ startdate + "' and '" + enddate + "') or (REJECTION_REASON = 'BANK REJECTION' and ReprocessStatus='"
 				+ revdate + "')"; // column name change kela standardremarkbr vala
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<BankRejectionReversalModel>>() {
 			@Override
 			public List<BankRejectionReversalModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -764,7 +764,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				+ startdate + "' and '" + enddate + "') or (REJECTION_REASON is null and ReprocessStatus='" + revdate
 				+ "')";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ExceptionSamplingReversalModel>>() {
 			@Override
 			public List<ExceptionSamplingReversalModel> extractData(ResultSet rs)
@@ -790,7 +790,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		final String query = "select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where exportflag ='Y'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<BaseFileModel>>() {
 			@Override
 			public List<BaseFileModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -813,7 +813,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		if (policyNo != "") {
 
-			System.out.println("PolicyNo:" + policyNo);
+			//System.out.println("PolicyNo:" + policyNo);
 
 			List<BaseFileModel> list = jdbctemplate.query(
 					"select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where CHDRNUM = '"
@@ -826,7 +826,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		else if (reqno != "") {
 
-			System.out.println("REQNO:" + reqno);
+			//System.out.println("REQNO:" + reqno);
 
 			List<BaseFileModel> list = jdbctemplate.query(
 					"select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where REQNNO = '"
@@ -839,7 +839,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		else if (utrNo != "") {
 
-			System.out.println("UTRNO:" + utrNo);
+			//System.out.println("UTRNO:" + utrNo);
 
 			List<BaseFileModel> list = jdbctemplate.query(
 					"select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where UTR_No = '"

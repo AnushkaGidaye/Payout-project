@@ -120,7 +120,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		System.out.println("userName" + userName);
+		//System.out.println("userName" + userName);
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");

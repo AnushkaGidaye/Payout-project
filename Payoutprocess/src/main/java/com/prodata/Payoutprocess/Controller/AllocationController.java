@@ -27,7 +27,7 @@ public class AllocationController {
 
 	@PostMapping("/allocateTask")
 	public String allocateTask(HttpSession s,@ModelAttribute allocateTaskModel allocate,UserModel user,Model m,RedirectAttributes attributes){
-		System.out.println(allocate);
+		//System.out.println(allocate);
 //		String pmode =(String) s.getAttribute("pmode");
 //		String oneRsMode =(String) s.getAttribute("oneRsMode");
 		Loan loan = new Loan();

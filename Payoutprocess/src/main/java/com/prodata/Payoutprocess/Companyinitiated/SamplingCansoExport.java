@@ -60,6 +60,8 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell14 = rowHeader.createCell(13);
 		XSSFCell headerCell15 = rowHeader.createCell(14);
 		XSSFCell headerCell16 = rowHeader.createCell(15);
+		XSSFCell headerCell17 = rowHeader.createCell(16);
+		
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -125,6 +127,9 @@ public class SamplingCansoExport implements ExportProcessor {
 		headerCell16.setCellValue("Due Date");
 		headerCell15.setCellStyle(style1);
 		
+		headerCell17.setCellValue("Type");
+		headerCell15.setCellStyle(style1);
+		
 
 		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.samplingConsoReport(startdate,
 				enddate);
@@ -147,6 +152,8 @@ public class SamplingCansoExport implements ExportProcessor {
 			XSSFCell processByName = empDataRow.createCell(13);
 			XSSFCell processByDate = empDataRow.createCell(14);
 			XSSFCell dueDate = empDataRow.createCell(15);
+			XSSFCell type = empDataRow.createCell(16);
+			
 			
 
 			contractNo.setCellValue(transactionList.get(row - 1).getContractNo());
@@ -165,7 +172,10 @@ public class SamplingCansoExport implements ExportProcessor {
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
 			dueDate.setCellValue(transactionList.get(row - 1).getDeuDate());
+			type.setCellValue(transactionList.get(row - 1).getType());
 
+			
+			
 			contractNo.setCellStyle(style1);
 			applicationNo.setCellStyle(style1);
 			paymentMode.setCellStyle(style1);
@@ -182,6 +192,8 @@ public class SamplingCansoExport implements ExportProcessor {
 			processByName.setCellStyle(style1);
 			processByDate.setCellStyle(style1);
 			dueDate.setCellStyle(style1);
+			type.setCellStyle(style1);
+			
 
 			
 		}
@@ -194,9 +206,9 @@ public class SamplingCansoExport implements ExportProcessor {
 			workbook.write(outputStream);
 			String fileName = "180 Conso Status" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

@@ -797,8 +797,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		XSSFCell headerCellRegPenic7 = rowHeaderpd.createCell(7);
 		XSSFCell headerCellRegPenic8 = rowHeaderpd.createCell(8);
 
-//		System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
-//		System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
+//		//System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
+//		//System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
 
 		if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 			drpic15 += RegIcicount.get(indx).getCount();
@@ -867,7 +867,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
         	regIciciList.add(regModel);
         		}
 
-//			System.out.println(" remark " + RegIciList.get(indx).getOwnerWiseSubtypes());
+//			//System.out.println(" remark " + RegIciList.get(indx).getOwnerWiseSubtypes());
 
 			remark1 = RegIciList.get(indx).getOwnerWiseSubtypes();
 			payoutSpoc = RegIciList.get(indx).getPayoutSpoc();
@@ -979,7 +979,7 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 		XSSFCell headerCellroc6 = rowHeaderpv.createCell(7);
 		XSSFCell headerCellroc7 = rowHeaderpv.createCell(8);
 
-// System.out.println("Ageing value: " + RegOthCount.get(indx).getCount());
+// //System.out.println("Ageing value: " + RegOthCount.get(indx).getCount());
 
 		if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 			droc15 += RegOthCount.get(indx).getCount();
@@ -1357,9 +1357,9 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			XSSFCell headerCellnri6 = rowHeaderpv.createCell(7);
 			XSSFCell headerCellnri7 = rowHeaderpv.createCell(8);
 
-//				 System.out.println("Ageing value: " + NonRegIciCount.get(indx).getAgeing());
+//				 //System.out.println("Ageing value: " + NonRegIciCount.get(indx).getAgeing());
 			//
-//				 System.out.println("7 days  "+dnri7);
+//				 //System.out.println("7 days  "+dnri7);
 
 			if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnric15 += NonRegIciCount.get(indx).getCount();
@@ -1914,8 +1914,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 		for (int indx = 0; indx < RegIcicount.size(); indx++) {
 
-//   		 System.out.println("Ageing value: Icic" + RegIcicount.get(indx).getCount());
-//   		 System.out.println("Ageing value: Icic" + RegIcicount.get(indx).getAgeing());
+//   		 //System.out.println("Ageing value: Icic" + RegIcicount.get(indx).getCount());
+//   		 //System.out.println("Ageing value: Icic" + RegIcicount.get(indx).getAgeing());
 
 			if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				drpic15 += RegIcicount.get(indx).getCount();
@@ -2025,8 +2025,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				headerCellRegPenPdMu7.setCellValue(drprpm15 + drprpm11 + drprpm7 + drprpm5 + drprpm2 + drprpm);
 				headerCellRegPenPdMu7.setCellStyle(style32);
 
-//		   				 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-//		   				 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+//		   				 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+//		   				 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 
 			}
 
@@ -2192,8 +2192,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				headerCellRegPenCMCh7.setCellValue(drprcc15 + drprcc11 + drprcc7 + drprcc5 + drprcc2 + drprcc);
 				headerCellRegPenCMCh7.setCellStyle(style32);
 
-//	   	   							 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-//	   	   							 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+//	   	   							 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+//	   	   							 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 
 				if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprcc15 += RegPenRemIcCACHCount.get(indx).getCount();
@@ -2271,8 +2271,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//	   	   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//	   	   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//	   	   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//	   	   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenIcCACHs15 += RegPenRemIcCAChList.get(indx).getCount();
@@ -2352,8 +2352,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				XSSFCell headerCellRegPenIcCMMu6 = rowHeaderpd8.createCell(6);
 				XSSFCell headerCellRegPenIcCMMu7 = rowHeaderpd8.createCell(7);
 
-//	   					 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-//						 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//	   					 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+//						 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 				if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprIccm15 += RegPenRemIcCAMUCount.get(indx).getCount();
@@ -2458,8 +2458,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//	   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//	   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//	   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//	   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenIcCAMUs15 += RegPenRemIcCAMUList.get(indx).getCount();
@@ -2563,8 +2563,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				headerCellRegPenPDCh7.setCellValue(drprpc15 + drprpc11 + drprpc7 + drprpc5 + drprpc2 + drprpc);
 				headerCellRegPenPDCh7.setCellStyle(style32);
 
-//   	   								 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-//   	   								 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//   	   								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+//   	   								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
 
 				if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprpc15 += RegPenRemIcPDCHCount.get(indx).getCount();
@@ -2641,8 +2641,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//   	   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   	   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenIcPDCHs15 += RegPenRemIcPDChList.get(indx).getCount();
@@ -2722,8 +2722,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				XSSFCell headerCellRegPenICip6 = rowHeaderpd9.createCell(6);
 				XSSFCell headerCellRegPenICip7 = rowHeaderpd9.createCell(7);
 
-//   										 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 				if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprICip15 += RegPenRemIcIPRUCount.get(indx).getCount();
@@ -2827,8 +2827,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//   				   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   				   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   				   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   				   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (remarkRegRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenICips15 += remarkRegRemIcipruList.get(indx).getCount();
@@ -2946,8 +2946,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 						.setCellValue(drpricdl15 + drpricdl11 + drpricdl7 + drpricdl5 + drpricdl2 + drpricdl);
 				headerCellRegPenDGCL7.setCellStyle(style32);
 
-//	   								 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
-//	   								 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
+//	   								 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
+//	   								 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
 
 			}
 
@@ -3011,8 +3011,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//	   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//	   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenIcDGCLs15 += RegPenRemIcDGCLList.get(indx).getCount();
@@ -3078,8 +3078,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 		for (int indx = 0; indx < RegOthCount.size(); indx++) {
 
-//   		   		 System.out.println("Ageing value: oth " + RegOthCount.get(indx).getCount());
-//   		   		 System.out.println("Ageing value: oth" + RegOthCount.get(indx).getAgeing());
+//   		   		 //System.out.println("Ageing value: oth " + RegOthCount.get(indx).getCount());
+//   		   		 //System.out.println("Ageing value: oth" + RegOthCount.get(indx).getAgeing());
 //   						
 			if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				droc15 += RegOthCount.get(indx).getCount();
@@ -3182,8 +3182,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 						.setCellValue(drprothpm15 + drprothpm11 + drprothpm7 + drprothpm5 + drprothpm2 + drprothpm);
 				headerCellRegPenOthPdMu7.setCellStyle(style32);
 
-//   						 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-//   						 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+//   						 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+//   						 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 
 				if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprothpm15 += RegPenRemOthPDMuCount.get(indx).getCount();
@@ -3363,8 +3363,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 						.setCellValue(drprothpc15 + drprothpc11 + drprothpc7 + drprothpc5 + drprothpc2 + drprothpc);
 				headerCellRegPenOthPDCh7.setCellStyle(style32);
 
-//   								 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-//   								 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//   								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+//   								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
 
 				if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprothpc15 += RegPenRemOthPDCHCount.get(indx).getCount();
@@ -3442,8 +3442,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenOthPDCHs15 += RegPenRemOthPDChList.get(indx).getCount();
@@ -3548,8 +3548,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 						.setCellValue(drprOthdl15 + drprOthdl11 + drprOthdl7 + drprOthdl5 + drprOthdl2 + drprOthdl);
 				headerCellRegPenDGCL7.setCellStyle(style32);
 
-//   								 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
-//   								 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
+//   								 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
+//   								 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
 
 				if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprOthdl15 += RegPenRemOthDGCLCount.get(indx).getCount();
@@ -3627,8 +3627,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenOthDGCLs15 += RegPenRemOthDGCLList.get(indx).getCount();
@@ -3732,8 +3732,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 						.setCellValue(drprOthcc15 + drprOthcc11 + drprOthcc7 + drprOthcc5 + drprOthcc2 + drprOthcc);
 				headerCellRegPenOthCMCh7.setCellStyle(style32);
 
-//   							 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-//   							 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//   							 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+//   							 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 				if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprOthcc15 += RegPenRemOthCACHCount.get(indx).getCount();
@@ -3811,8 +3811,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenOthCACHs15 += RegPenRemOthCAChList.get(indx).getCount();
@@ -3891,8 +3891,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				XSSFCell headerCellRegPenOthCMMu6 = rowHeaderpd8.createCell(6);
 				XSSFCell headerCellRegPenOthCMMu7 = rowHeaderpd8.createCell(7);
 
-//   					 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-//					 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//   					 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+//					 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 				if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprOthcm15 += RegPenRemOthCAMUCount.get(indx).getCount();
@@ -3997,8 +3997,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (RegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenOthCAMUs15 += RegPenRemOthCAMUList.get(indx).getCount();
@@ -4077,8 +4077,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 				XSSFCell headerCellRegPenOthip6 = rowHeaderpd9.createCell(6);
 				XSSFCell headerCellRegPenOthip7 = rowHeaderpd9.createCell(7);
 
-//						 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-//						 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//						 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+//						 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 				if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					drprOthip15 += RegPenRemOthIPRUCount.get(indx).getCount();
@@ -4182,8 +4182,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 				}
 
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 				if (remarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 					dRegpenOthips15 += remarkRegPenOthipruList.get(indx).getCount();
@@ -4447,8 +4447,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			XSSFCell headerCellNonRegPenic6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenic7 = rowHeaderpd.createCell(7);
 
-//   			 System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
-//   			 System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
+//   			 //System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
+//   			 //System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
 
 			if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrpic15 += NonRegIciCount.get(indx).getCount();
@@ -4514,8 +4514,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 			XSSFCell headerCellRegPenPDCh6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellRegPenPDCh7 = rowHeaderpd.createCell(7);
 
-//   					 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-//   					 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+//   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
 
 			if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
@@ -4617,8 +4617,8 @@ public class FinopsMisPivotFileController implements ExportProcessor {
 
 			}
 
-//			 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//			 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//			 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//			 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 dNonRegpenIcPDCHs15 += NonRegPenRemIcPDChList.get(indx).getCount();
@@ -4700,8 +4700,8 @@ dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
 			XSSFCell headerCellNonRegPenicip6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenicip7 = rowHeaderpd.createCell(7);
 
-//   				 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-//   				 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//   				 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+//   				 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 			if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrpricip15 += NonRegPenRemIcIPRUCount.get(indx).getCount();
@@ -4801,8 +4801,8 @@ dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
 
 			}
 
-//   							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonRegPenRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnonRegpenicips15 += NonRegPenRemIcipruList.get(indx).getCount();
@@ -4879,8 +4879,8 @@ dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
 			XSSFCell headerCellNonRegPenCMCh6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenCMCh7 = rowHeaderpd.createCell(7);
 
-//   				 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-//   				 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+//   				 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+//   				 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 
 			if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrpricc15 += NonRegPenRemIcCACHCount.get(indx).getCount();
@@ -4980,8 +4980,8 @@ dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
 
 			}
 
-//   							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonRegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dNonRegpenIcCACHs15 += NonRegPenRemIcCAChList.get(indx).getCount();
@@ -5061,8 +5061,8 @@ dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
 			XSSFCell headerCellNonRegPenPdMu5 = rowHeaderpd.createCell(5);
 			XSSFCell headerCellNonRegPenPdMu6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenPdMu7 = rowHeaderpd.createCell(7);
-//   						 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-//   						 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+//   						 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+//   						 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 
 			if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrpripm15 += NonRegPenRemPDMuCount.get(indx).getCount();
@@ -5307,8 +5307,8 @@ dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
 			
 			
 			
-//			 System.out.println("Ageing value: 7 7 " + NonRegPenRemOthIPRUCount.get(indx).getCount());
-//			 System.out.println("Ageing value: 88 " + NonRegPenRemOthIPRUCount.get(indx).getAgeing());
+//			 //System.out.println("Ageing value: 7 7 " + NonRegPenRemOthIPRUCount.get(indx).getCount());
+//			 //System.out.println("Ageing value: 88 " + NonRegPenRemOthIPRUCount.get(indx).getAgeing());
 
 if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 dnrprOthip15 += NonRegPenRemOthIPRUCount.get(indx).getCount();
@@ -5416,8 +5416,8 @@ dnrprOthip += NonRegPenRemOthIPRUCount.get(indx).getCount();
 
 			}
 
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonremarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dNRegpenOthips15 += NonremarkRegPenOthipruList.get(indx).getCount();
@@ -5495,8 +5495,8 @@ dnrprOthip += NonRegPenRemOthIPRUCount.get(indx).getCount();
 			XSSFCell headerCellNonRegPenOthCMMu6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenOthCMMu7 = rowHeaderpd.createCell(7);
 
-//   							 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-//   							 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//   							 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+//   							 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 			if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrprOthcm15 += NonRegPenRemOthCAMUCount.get(indx).getCount();
@@ -5598,8 +5598,8 @@ dnrprOthip += NonRegPenRemOthIPRUCount.get(indx).getCount();
 
 			}
 
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonRegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dNRegpenOthCAMUs15 += NonRegPenRemOthCAMUList.get(indx).getCount();
@@ -5675,8 +5675,8 @@ dnrprOthip += NonRegPenRemOthIPRUCount.get(indx).getCount();
 			XSSFCell headerCellNonRegPenOthPDCh7 = rowHeaderpd.createCell(7);
 			
 			
-//			 System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getCount());
-//			 System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getAgeing());
+//			 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getCount());
+//			 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getAgeing());
 
 if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 dnrprothpc15 += NonRegPenRemOthPDCHCount.get(indx).getCount();
@@ -5778,8 +5778,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 
 			}
 
-//   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dNRegpenOthPDCHs15 += NonRegPenRemOthPDChList.get(indx).getCount();
@@ -5854,9 +5854,9 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 			XSSFCell headerCellNonRegPenOthCMCh6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenOthCMCh7 = rowHeaderpd.createCell(7);
 
-			// System.out.println("Ageing value: " +
+			// //System.out.println("Ageing value: " +
 			// RegPenRemOthCACHCount.get(indx).getCount());
-//   							 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//   							 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 			if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrprOthcc15 += NonRegPenRemOthCACHCount.get(indx).getCount();
@@ -5959,8 +5959,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 
 			}
 
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonRegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dNRegpenOthCACHs15 += NonRegPenRemOthCAChList.get(indx).getCount();
@@ -6037,9 +6037,9 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 			XSSFCell headerCellNonRegPenOthPRMU6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenOthPRMU7 = rowHeaderpd.createCell(7);
 
-			// System.out.println("Ageing value: " +
+			// //System.out.println("Ageing value: " +
 			// RegPenRemOthCACHCount.get(indx).getCount());
-//   							 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+//   							 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 
 			if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrprOthpm15 += NonRegPenRemOthPDMuCount.get(indx).getCount();
@@ -6142,8 +6142,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 
 			}
 
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonRegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dNRegpenOthPRMUs15 += NonRegPenRemOthPDMuList.get(indx).getCount();
@@ -6219,8 +6219,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 			XSSFCell headerCellNonRegPenDGCL6 = rowHeaderpd.createCell(6);
 			XSSFCell headerCellNonRegPenDGCL7 = rowHeaderpd.createCell(7);
 
-//   								 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
-//   								 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
+//   								 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
+//   								 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
 
 			if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dnrprOthdl15 += NonRegPenRemOthDGCLCount.get(indx).getCount();
@@ -6322,8 +6322,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 
 			}
 
-//   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 
 			if (NonRegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 				dNRegpenOthDGCLs15 += NonRegPenRemOthDGCLList.get(indx).getCount();
@@ -6624,8 +6624,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   			headerCellRegPenici7.setCellValue(drpic15 + drpic11 + drpicp7 + drpicp5 + drpic2 + drpic);
 //   			headerCellRegPenici7.setCellStyle(style32);
 //
-////   			 System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
-////   			 System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
+////   			 //System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
+////   			 //System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
 //
 //   			
 //   		
@@ -6655,8 +6655,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   				
 //
-////   					 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-////   					 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+////   					 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+////   					 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drprpm15 = RegPenRemPDMuCount.get(indx).getCount();
@@ -6832,8 +6832,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   					XSSFCell headerCellRegPenResCMCh7 = rowHeaderpd.createCell(7);
 //
 //   				
-////   								 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-////   								 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+////   								 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+////   								 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drprcc15 = RegPenRemIcCACHCount.get(indx).getCount();
@@ -6936,8 +6936,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					}
 //
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   					if (RegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						dRegpenResIcCACHs15 += RegPenReasIcCAChList.get(indx).getCount();
@@ -7052,8 +7052,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   					headerCellRegPenPDCh7.setCellValue(drprpc15 + drprpc11 + drprpc7 + drprpc5 + drprpc2 + drprpc);
 //   					headerCellRegPenPDCh7.setCellStyle(style32);
 //
-////   									 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-////   									 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
 //
 //   				
 //   				}
@@ -7121,8 +7121,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					}
 //
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   					if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						dRegpenReasIcPDCHs15 += RegPenReasIcPDChList.get(indx).getCount();
@@ -7199,8 +7199,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   				
 //
-////   									 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
-////   									 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drpricdl15 = RegPenRemIcDGCLCount.get(indx).getCount();
@@ -7304,8 +7304,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					}
 //
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   					if (RegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						dRegpenReasIcDGCLs15 += RegPenReasoIcDGCLList.get(indx).getCount();
@@ -7429,7 +7429,7 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   					headerCellRegPenResOthCount7.setCellValue(drproc15 + drproc11 + drproc7 + drproc5 + drproc2 + drproc1);
 //   					headerCellRegPenResOthCount7.setCellStyle(style32);
 //
-////   							 System.out.println("Ageing value: " + RegOthCount.get(indx).getCount());
+////   							 //System.out.println("Ageing value: " + RegOthCount.get(indx).getCount());
 //
 //   				
 //
@@ -7459,8 +7459,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					
 //
-////   							 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-////   							 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+////   							 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+////   							 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drprothpm15 = RegPenRemOthPDMuCount.get(indx).getCount();
@@ -7639,8 +7639,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   					XSSFCell headerCellRegPenResOthPDCh6 = rowHeaderpd.createCell(6);
 //   					XSSFCell headerCellRegPenResOthPDCh7 = rowHeaderpd.createCell(7);
 //
-//   				//									 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-////   									 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//   				//									 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drprothpc15 = RegPenRemOthPDCHCount.get(indx).getCount();
@@ -7748,8 +7748,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					}
 //
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   					if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						dRegpenResOthPDCHs15 += RegPenReasOthPDChList.get(indx).getCount();
@@ -7828,8 +7828,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   					XSSFCell headerCellRegPenReasDGCL7 = rowHeaderpd.createCell(7);
 //
 //   					
-////   									 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
-////   									 System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getCount());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcDGCLCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drpeReasOthdl15 += RegPenRemOthDGCLCount.get(indx).getCount();
@@ -7938,8 +7938,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					}
 //
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   												 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   					if (RegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						dRegpenReasOthDGCLs15 += RegPenReasOthDGCLList.get(indx).getCount();
@@ -8017,8 +8017,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   			
 //
-////   						 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-////   						 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+////   						 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+////   						 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drprOthcc15 += RegPenRemOthCACHCount.get(indx).getCount();
@@ -8118,8 +8118,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					}
 //
-////   									 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   									 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   					if (RegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						dRegpenReasOthCACHs15 += RegPenReasOthCAChList.get(indx).getCount();
@@ -8200,8 +8200,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					
 //
-////   						 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-////   						 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+////   						 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+////   						 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 //
 //   					if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						drprOthcm15 += RegPenRemOthCAMUCount.get(indx).getCount();
@@ -8302,8 +8302,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   					}
 //
-////   									 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   									 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   									 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   					if (RegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   						dRegpenReasOthCAMUs15 += RegPenReasOthCAMUList.get(indx).getCount();
@@ -8385,8 +8385,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   							XSSFCell headerCellRegPenOthip6 = rowHeaderpd.createCell(6);
 //   							XSSFCell headerCellRegPenOthip7 = rowHeaderpd.createCell(7);
 //
-////   								 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
-////   								 System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
+////   								 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getCount());
+////   								 //System.out.println("Ageing value: " + RegPenRemOthCACHCount.get(indx).getAgeing());
 //
 //   							if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   								drprOthip15 += RegPenRemOthIPRUCount.get(indx).getCount();
@@ -8491,8 +8491,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   							}
 //
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   							if (RegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   								dRegpenReasoOthips15 += RegPenReasonOthipruList.get(indx).getCount();
@@ -8788,8 +8788,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //    			
 //
-////    			 System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
-////    			 System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
+////    			 //System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
+////    			 //System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
 //
 //    			if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //    				dnrpric15 += NonRegIciCount.get(indx).getCount();
@@ -8850,8 +8850,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //					XSSFCell headerCellNonRegPenPdMu5 = rowHeaderpd.createCell(5);
 //					XSSFCell headerCellNonRegPenPdMu6 = rowHeaderpd.createCell(6);
 //					XSSFCell headerCellNonRegPenPdMu7 = rowHeaderpd.createCell(7);
-////					 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-////					 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+////					 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+////					 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 //
 //					if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //						dnrpripm15 += NonRegPenRemPDMuCount.get(indx).getCount();
@@ -9031,8 +9031,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //		   			
 //
-////		   				 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
-////		   				 System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
+////		   				 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getCount());
+////		   				 //System.out.println("Ageing value: " + RegPenRemPDMuCount.get(indx).getAgeing());
 //
 //		   			if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //		   				dnrpricc15 += NonRegPenRemIcCACHCount.get(indx).getCount();
@@ -9133,8 +9133,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //		   			}
 //
-////		   							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////		   							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////		   							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////		   							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //		   			if (nonRegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //		   				dNonRegpenIcCACHs15 += nonRegPenReasIcCAChList.get(indx).getCount();
@@ -9217,8 +9217,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //		   			
 //
-////		   					 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-////		   					 System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+////		   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+////		   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
 //
 //		   			if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //		   				dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
@@ -9318,8 +9318,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //		   			}
 //
-////		   								 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////		   								 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////		   								 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////		   								 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //		   			if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //		   				dNonRegpenIcPDCHs15 += nonRegPenReasIcPDChList.get(indx).getCount();
@@ -9426,8 +9426,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   						headerCellRegPenDGCL7.setCellValue(dnrpricdl15 + dnrpricdl11 + dnrpricdl7 + dnrpricdl5 + dnrpricdl2 + dnrpricdl);
 //   						headerCellRegPenDGCL7.setCellStyle(style32);
 //
-////   								 System.out.println("Ageing value: " + nonRegPenRemIcDGCLCount.get(indx).getCount());
-////   								 System.out.println("Ageing value: " + nonRegPenRemIcDGCLCount.get(indx).getAgeing());
+////   								 //System.out.println("Ageing value: " + nonRegPenRemIcDGCLCount.get(indx).getCount());
+////   								 //System.out.println("Ageing value: " + nonRegPenRemIcDGCLCount.get(indx).getAgeing());
 //
 //   						if (nonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   							dnrpricdl15 += nonRegPenRemIcDGCLCount.get(indx).getCount();
@@ -9504,8 +9504,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   						}
 //
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   											 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   						if (nonRegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   							dNRegpenIcDGCLs15 += nonRegPenReasoIcDGCLList.get(indx).getCount();
@@ -9615,8 +9615,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //   								.setCellValue(drpricm15 + drpricm11 + drpricm7 + drpricm5 + drpricm2 + drpricm);
 //   						headerCellRegPenIcCMMu7.setCellStyle(style32);
 //
-////   							 System.out.println("Ageing value: " + RegPenRemicCAMUCount.get(indx).getCount());
-////   							 System.out.println("Ageing value: " + RegPenRemicCAMUCount.get(indx).getAgeing());
+////   							 //System.out.println("Ageing value: " + RegPenRemicCAMUCount.get(indx).getCount());
+////   							 //System.out.println("Ageing value: " + RegPenRemicCAMUCount.get(indx).getAgeing());
 //
 //   						if (RegPenRemicCAMUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   							drpricm15 += RegPenRemicCAMUCount.get(indx).getCount();
@@ -9693,8 +9693,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   						}
 //
-////   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   										 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   						if (nonRegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   							dNRegpenIcCAMUs15 += nonRegPenReasIcCAMUList.get(indx).getCount();
@@ -9772,8 +9772,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   		    		
 //
-////   		    				 System.out.println("Ageing value: " + NonRegPenRemIcIPRUCount.get(indx).getCount());
-////   		    				 System.out.println("Ageing value: " + NonRegPenRemIcIPRUCount.get(indx).getAgeing());
+////   		    				 //System.out.println("Ageing value: " + NonRegPenRemIcIPRUCount.get(indx).getCount());
+////   		    				 //System.out.println("Ageing value: " + NonRegPenRemIcIPRUCount.get(indx).getAgeing());
 //
 //   		    			if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   		    				dnrpricip15 += NonRegPenRemIcIPRUCount.get(indx).getCount();
@@ -9873,8 +9873,8 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 //
 //   		    			}
 //
-////   		    							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-////   		    							 System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+////   		    							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   		    							 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
 //
 //   		    			if (NonRegPenResIcipruList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
 //   		    				dnonRegpenResicips15 += NonRegPenResIcipruList.get(indx).getCount();
@@ -10404,9 +10404,9 @@ dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
 			workbook.write(outputStream);
 			String fileName = "//192.168.6.211//Upload/FinopsMISAutomation/Output/FinopsMisPivot" + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

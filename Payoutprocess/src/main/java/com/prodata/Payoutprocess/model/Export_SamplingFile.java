@@ -4,7 +4,7 @@ public class Export_SamplingFile {
 
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
 			clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
-			setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate;
+			setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type;
 
 	public Export_SamplingFile() {
 
@@ -39,17 +39,13 @@ public class Export_SamplingFile {
 
 	}
 	
-	
-	/**
-	 * @param maturitydate
-	 */
  
 
 	// ---------------Sampling Conso report without Date--------------------------
 		public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 				String ifscCode, String nmCode, String bankName, String branchName, String custFullName, String bankStatus,
 				String bankremark, String re1custName, String clientNumber, String remarks, String finalRemarks,
-				String processByName, String processByDate,String maturitydate) {
+				String processByName, String processByDate,String maturitydate,String type,String bankremark1) {
 			super();
 			this.contractNo = contractNo;
  			this.applicationNo = applicationNo;
@@ -61,7 +57,7 @@ public class Export_SamplingFile {
 			this.branchName = branchName;
 			this.custFullName = custFullName;
 			this.bankStatus = bankStatus;
-			this.bankremark = bankremark;
+			this.bankremark = bankremark1;
 			this.re1custName = re1custName;
 			this.clientNumber = clientNumber;
 			this.remarks = remarks;
@@ -69,14 +65,18 @@ public class Export_SamplingFile {
 			this.processByName = processByName;
 			this.processByDate = processByDate;
 			this.maturitydate = maturitydate;
-
+			this.type = type;
+			this.bankremark = bankremark1;
+			
 		}
+		
 	// -------------------------------End------------------------------------------
 
+      
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
 			String clientNumber,  String remarks, String finalRemarks,String discrepancyReason, String processByName,
-			String processByDate, String deuDate,  String bankproof  ) {
+			String processByDate, String deuDate,  String type  ) {
 		super();
 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
@@ -94,7 +94,7 @@ public class Export_SamplingFile {
  		this.processByName = processByName;
 		this.processByDate = processByDate;
 		this.deuDate = deuDate;
-		this.bankproof = bankproof;
+		this.type = type;
 
 	}
 
@@ -297,6 +297,15 @@ public class Export_SamplingFile {
 	public void setMaturitydate(String maturitydate) {
 		this.maturitydate = maturitydate;
 	}
+ 	public String getType() {
+		return type;
+	}
+ 	public void setType(String type) {
+		this.type = type;
+	}
+
+ 
+
 
 	@Override
 	public String toString() {
@@ -307,7 +316,7 @@ public class Export_SamplingFile {
 				+ ", discrepancyReason=" + discrepancyReason + ", processByName=" + processByName + ", processByDate="
 				+ processByDate + ", deuDate=" + deuDate + ", bankproof=" + bankproof + ", setdiscrepancy="
 				+ setdiscrepancy + ", bankStatus=" + bankStatus + ", bankremark=" + bankremark + ", re1custName="
-				+ re1custName + ", maturitydate=" + maturitydate + "]";
+				+ re1custName + ", maturitydate=" + maturitydate + ", type=" + type + "]";
 	}
 
 

@@ -909,7 +909,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 //	public List<ChequeDataEntryModel> fetchvalue(String ifscCode) {
 //		int i = jdbctemplate.queryForObject(
 //				"select COUNT(*) from NewBankMergeList where [OldIFSC] = ?", Integer.class);
-//		System.out.println("ifsc count " + i);
+//		//System.out.println("ifsc count " + i);
 //	
 //			List<ChequeDataEntryModel> l = new ArrayList<>();
 //			l = jdbctemplate.query(
@@ -1014,7 +1014,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "'','','','0.000000000000000','005','','','','','','','','','','','','','','','','','','','' from [payout].[dbo].[cheque_reprocessing_revalidation] where  DataEntryFlag='Y' and Discflag='N' and  convert(date,RemarkDate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1151,7 +1151,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select policyno,Reqntype,'01',NMCode,IFSCCode,AccountNo,'S',[customer fullname],Amount,paymentreason,'CHQREP','',CONCAT('CHQ',' ','RPS',' ','CALL',' ','ID',' ',callid),'00000000',SAScode,SAStype,clientNumber,prn from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE paymentreason not in ('RC','RP_RC','RP_CL','CL')  and status like 'To be send Stop Payment%' and convert(date,currentdate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
@@ -1177,7 +1177,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid, policyno,trn_No1 from [payout].[dbo].[cheque_reprocessing_revalidation]  where  OneRupeeFlag='Y' and StaleFlag='Y' and trn_No1 is not null and trn_no1!=''  and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1199,7 +1199,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid, policyno,trn_No1 from [payout].[dbo].[cheque_reprocessing_revalidation] where OneRupeeFlag='Y' and ScwfFlag='Y' and trn_No1 is not null and trn_no1!='' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1223,7 +1223,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select policyno,clientNumber,[customer fullname],dateOfdeath from [payout].[dbo].[cheque_reprocessing_revalidation] where dateOfdeath != '' and dateOfdeath is not null and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1250,7 +1250,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select recvddatedateformat,ReinstReqstdate,callid,policyno,trn_No1,Amt1,trn_No2,Amt2,trn_No3,Amt3,trn_No4,Amt4,trn_No5,Amt5,upl_name,'','','','','Only send for unclaimed Reinstatment' from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE UnclaimFlag = 'Y' AND Amt1 != '' and holdflag='N'and OneRupeeFlag='Y' AND ((Amount >= 25000 AND days > 4) OR Amount < 25000)  and convert(date,currentdate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
@@ -1276,7 +1276,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid, policyno,callsource,location1,state,days from [payout].[dbo].[cheque_reprocessing_revalidation]  where ScwfFlag='Y'  and Amount>5000  and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1299,7 +1299,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select policyno,[assign id],[assign name] from [payout].[dbo].[cheque_reprocessing_revalidation] where  [assign id] is not null and [assign id]!='' and [assign id]!='00161187' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1320,7 +1320,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select policyno,callid,Ownershhip,status,Reason,Status2,days from [payout].[dbo].[cheque_reprocessing_revalidation] where convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1351,7 +1351,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid,policyno,callsource,days,ageing,Ownership,status,Reason,prn from [payout].[dbo].[ChequeReprocessingCallClose] where convert(date,InwardDate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1372,7 +1372,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select currentdate,callid,prn,paymentdate,'','','','','','' from [payout].[dbo].[cheque_reprocessing_revalidation] where procind='Recon' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1393,7 +1393,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select 'C',chequeNo,'000405133635',Amount,'',prn from [payout].[dbo].[cheque_reprocessing_revalidation] Where Status2='Open' and holdflag='N' and OneRupeeFlag='Y' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1413,7 +1413,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid,groupname,subgroup,assignee,DiscrepancyTag,'J2' from [payout].[dbo].[cheque_reprocessing_revalidation] Where Discflag='Y' and callsource='Branch' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1441,7 +1441,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "WHERE (Discflag = 'Y' AND callsource = 'CSU-Corres') OR (status = 'Call Closed' AND callsource = 'CSU-Corres') AND convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1462,7 +1462,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid,'CustomerService','SPC','SPC',DiscrepancyTag,'J2' from [payout].[dbo].[cheque_reprocessing_revalidation]  Where Discflag='Y' and DiscrepancyTag like 'Kindly Created Client ID%' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1496,7 +1496,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[cheque_reprocessing_revalidation] SET Assignement_date = CONVERT(varchar, GETDATE(), 127) WHERE Assignement_date IS NULL and  Discflag='Y'");
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1521,7 +1521,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid,'COPS','Finops - Payouts','Finops - Payouts',DiscrepancyTag,'PDR' from [payout].[dbo].[cheque_reprocessing_revalidation] Where Discflag='Y' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1541,7 +1541,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select callid,CallCloseDesc,CallClosuretype,'' from [payout].[dbo].[cheque_reprocessing_revalidation] Where  callsource!='CSU-Corres' and status='Call Closed' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1561,7 +1561,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select 'C',chequeNo,'000405133635',Amount,'',prn,'SELF DECLERATION',callid from [payout].[dbo].[cheque_reprocessing_revalidation] Where Status2='Open' and holdflag='N' and OneRupeeFlag='Y' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1582,7 +1582,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select policyno,callid from [payout].[dbo].[cheque_reprocessing_revalidation] Where mapflag='CNC' and  convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1603,7 +1603,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "where DataEntryFlag='Y' and Discflag='N'  and convert(date,RemarkDate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
@@ -1630,7 +1630,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 		final String query = "select currentdate,recvddatedateformat,callid,policyno,callsource,holdReason,HoldCallId,HoldCallDesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]  where holdReason='Risk decline hold'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
@@ -1659,7 +1659,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 //				+ "HoldCallId,calldesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]  where  convert(date,currentdate,105)  between '"
 //				+ startdate + "' and '" + enddate + "'";
 //
-//		System.out.println(" " + query);
+//		//System.out.println(" " + query);
 //
 //		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 //			@Override
@@ -1692,7 +1692,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "[assign id],oldPrnRecon,chequeNo,chequeDate,Amount,Status2,paymentreason,RepatAlert,OneRsCreditRemark,OneRsCheckingName,Indicator,holdReason,\r\n"
 				+ "HoldCallId,calldesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
@@ -1749,7 +1749,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ " 'NULL','NULL','NULL','NULL',ChequeCopy,Passbook,BankStatement,BranchName from [payout].[dbo].[cheque_reprocessing_revalidation] where DataEntryFlag='Y'  and  convert(date,RemarkDate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
@@ -2054,7 +2054,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	@Override
 	public String saveChequeReconsile(ChequeReprocessingModel chequerepro) {
-		System.out.println(" " + chequerepro.getRemarksBy());
+		//System.out.println(" " + chequerepro.getRemarksBy());
 		String sql = "update [payout].[dbo].[cheque_reprocessing_revalidation] set ChequeReconcileflag='Y',status=?,oldPrnRecon=?,chequeDate=?,Amount=?,BasePrn=?,ReconsiledRemarkBy=?,Remarks=?,ReconsiledRemarkDate=? where policyno=?";
 		jdbctemplate.update(sql, chequerepro.getStatus(), chequerepro.getOldPrnRecon(), chequerepro.getChequeDate(),
 				chequerepro.getAmt(), chequerepro.getBasePrn(), chequerepro.getReconsiledRemarkBy(),
@@ -2315,7 +2315,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 	@Override
 	public boolean exportUserCount(String fileName) {
 
-		System.out.println("in exportUserCount...........");
+		//System.out.println("in exportUserCount...........");
 		try {
 			Connection con = dataSource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[DataReport](?) }");

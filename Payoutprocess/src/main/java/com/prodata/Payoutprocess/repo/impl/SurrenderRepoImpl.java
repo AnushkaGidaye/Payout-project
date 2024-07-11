@@ -496,7 +496,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'PDR','','' from [payout].[dbo].[tbl_surrender] where  Current_Status in  ('Discrepancy Pool' , 'REVERSED','OneRs Dicrepancy')";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -562,7 +562,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //		jdbctemplate.update(
 //				"UPDATE tbl_surrender SET Assignement_date = CONVERT(varchar, GETDATE(), 127) WHERE Assignement_date IS NULL and Mapp_Flag in ('DiscrepancyY' , 'Reverse_Y')");
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -856,7 +856,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
-		System.out.println("Execute Done" + today);
+		//System.out.println("Execute Done" + today);
 		return false;
 	}
 
@@ -868,7 +868,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplHoldFile](?) }");
 
 //			CallableStatement cs = jdbcTemplate.getDataSource().getConnection().prepareCall("{ call [dbo].[uplHoldFile](?) }");
-			// System.out.println("new file name: "+file.getOriginalFilename());
+			// //System.out.println("new file name: "+file.getOriginalFilename());
 			cs.setString(1, file);
 			cs.execute();
 			cs.close();
@@ -886,7 +886,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	public boolean uplcncfile(String string) {
 
 		try {
-			System.out.println(string + "input of sp");
+			//System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplCNCFile](?) }");
 			cs.setString(1, string);
@@ -1127,7 +1127,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select policyno,  [customer fullname], BANK_ACCOUNT_NO, IFSC_CODE, custid, 'SU', '' from [payout].[dbo].tbl_surrender where Mapp_Flag='RE1 PENDING'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1173,7 +1173,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 				+ "		and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and oneRs_flag='Y' \r\n"
 				+ "	 and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication')";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderPaymentFileModel>>() {
 			@Override
 			public List<SurrenderPaymentFileModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1344,7 +1344,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select policyno,  [customer fullname], BANK_ACCOUNT_NO, IFSC_CODE, paymentMode from [payout].[dbo].tbl_surrender where Current_Status='Discrepancy Pool'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1444,7 +1444,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	public List<SurrenderModel> assignToBranchfile() {
 		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'J2','','' from [payout].[dbo].tbl_surrender Where Mapp_Flag='DiscrepancyY' and callsource='Branch'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1464,7 +1464,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	public List<SurrenderModel> assignToSPC() {
 		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'J2','','' from [payout].[dbo].tbl_surrender Where Mapp_Flag='DiscrepancyY' and callsource='SPC'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1484,7 +1484,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	public List<SurrenderModel> assignToCSU() {
 		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'J2','','' from [payout].[dbo].tbl_surrender Where Mapp_Flag='DiscrepancyY' and callsource in ('CSU', 'CSU-Corres', 'CSU-Fin Tran')";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1600,7 +1600,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //	public List<SurrenderModel> PivotTable() {
 //		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts',SPAARCREMARKS,'J2','','' from [payout].[dbo].tbl_surrender Where Mapp_Flag='DiscrepancyY' and callsource in ('CSU', 'CSU-Corres', 'CSU-Fin Tran')";
 //
-//		System.out.println(" " + query);
+//		//System.out.println(" " + query);
 //		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 //			@Override
 //			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1654,7 +1654,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1688,7 +1688,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='DiscrepancyY'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1722,7 +1722,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Current_Status ='Assigned to Branch'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1756,7 +1756,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Current_Status ='Assigned to SPC'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1790,7 +1790,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Current_Status ='Assigned to CSU'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1824,7 +1824,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='AssigneeToMe';";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1858,7 +1858,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='de_flag_Y'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1892,7 +1892,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where mwpA_flag='Y'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -1926,7 +1926,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='Reverse_Y'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -2072,7 +2072,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //		jdbctemplate.update(
 //				"UPDATE tbl_surrender SET call_CloseDate = CONVERT(varchar, GETDATE(), 127), Mapp_Flag='Call Closed' WHERE call_CloseDate IS NULL   AND Mapp_Flag = 'Processed'   AND Current_Status = 'Payment Disbursed'   AND PRN_NUMBER != ''");
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -2094,7 +2094,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, days, ageing, Current_Status from tbl_surrender where Current_Status='Transaction not triggered'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -2117,7 +2117,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		final String query = "select recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, days, ageing, Vendor, Current_Status, holdsubtype, holdcallid from tbl_surrender where Current_Status='Policy on Hold'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
 			@Override
 			public List<SurrenderModel> extractData(ResultSet rs) throws SQLException, DataAccessException {

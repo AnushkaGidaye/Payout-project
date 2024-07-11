@@ -170,7 +170,7 @@ public class Tofupl_impl implements Tofupl_service {
 		jdbctemplate.update(
 				"update a set a.[HoldReason] = b.[source] ,a.[HoldCallid]=b.[call id] , a.[HoldOwnership]=b.ownership,a.[HoldDepartmentName]=b.department,a.Hold_Discription=b.calldesc from  [payout].[dbo].[TI Report] a,  [payout].[dbo].[holdfile] b  where  a.Policyno=b.[contract no] and a.[Hold Flag]='Y' and b.flag='Y'");
 
-		System.out.println("..in Hold");
+		//System.out.println("..in Hold");
 		// ---------------------------------To concat first name & last
 		// name-t--------------------------------------------------------------
 

@@ -539,7 +539,7 @@ public class NbrRepoImpl implements NbrRepo {
 		jdbctemplate.update("update tbl_Nbr set Remark = 'Amount Zero' where ContractSuspence_amount = '0'");
 
 		
-		System.out.println("Executed");
+		//System.out.println("Executed");
 		
 		return false;
 	}
@@ -561,7 +561,7 @@ public class NbrRepoImpl implements NbrRepo {
 				+ " holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' , current_status from [payout].[dbo].[tbl_Nbr]\r\n"
 				+ "";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
 			@Override
 			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -607,7 +607,7 @@ public class NbrRepoImpl implements NbrRepo {
 
 		
 		
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
 			@Override
 			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -635,7 +635,7 @@ public class NbrRepoImpl implements NbrRepo {
 		final String query = "select callid,'COPS','Finops-Payouts','Finops-Payouts', Discrepancy_Remark,'PDR'from [payout].[dbo].[tbl_Nbr] where  \r\n"
 				+ "  Mapp_Flag = 'DiscrepancyY' AND  Current_Status = 'DISCREPANCY POOL' and  upl_date between '"+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
 			@Override
 			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -662,7 +662,7 @@ public class NbrRepoImpl implements NbrRepo {
 				+ " CASE WHEN days > '10' THEN 'Delay in Assignment closure' else '' END AS DefectReason \r\n"
 				+ " FROM tbl_Nbr WHERE tot_Ele_DisbursalDate is not null and tot_Ele_DisbursalDate !='PRN REVERSED' and PRN_NUMBER != '' ";
 		
-		System.out.println(" " + query);
+		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
 			@Override
 			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {

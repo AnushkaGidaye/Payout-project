@@ -59,7 +59,7 @@ public class DisbursalServicesImpl {
 				}
 
 			} else if (string.contains("DisbursalSpoolCases") && string.contains("Uploaded")) {
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -168,20 +168,20 @@ public class DisbursalServicesImpl {
 				jdbcTemplate.update("truncate table  [payout].[dbo].[tbl_Cancellation]");
 
 				file = new File(directory, string);
-				System.out.println("cancellation file");
+				//System.out.println("cancellation file");
 				if (file.exists()) {
 					try {
 
 						disbursalRepo.uplCancellationFile(string);
 						int count = jdbcTemplate.queryForObject("select count(*) from  [payout].[dbo].[tbl_Cancellation]",
 								Integer.class);
-						System.out.println("cancellation in");
+						//System.out.println("cancellation in");
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
 							file.renameTo(fileRename);
-							System.out.println("can");
+							//System.out.println("can");
 							str = "sucessCancellationFile";
-							System.out.println("success");
+							//System.out.println("success");
 
 						}
 					} catch (Exception e) {
@@ -190,7 +190,7 @@ public class DisbursalServicesImpl {
 				}
 			} else if (string.contains("Cancellation Download") && string.contains("Uploaded")) {
 
-				System.out.println("Inside else if");
+				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 

@@ -324,6 +324,13 @@ public class BaseFile_T01Controller {
 	@PostMapping("/save")
 	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,@ModelAttribute BaseFile coinitiated, HttpSession s) {
 
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
 		
 		try {
 			BaseFile dbBaseFile = null;
@@ -401,6 +408,11 @@ public class BaseFile_T01Controller {
 			}
 		}
 				catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+		 catch (Exception e) {
+
 				e.printStackTrace();
 			}
 

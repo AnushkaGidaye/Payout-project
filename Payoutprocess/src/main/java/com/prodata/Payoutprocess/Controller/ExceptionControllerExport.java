@@ -49,7 +49,7 @@ public class ExceptionControllerExport {
 		}
 
 		ResponseEntity<List<SpoolModel>> responce = new ResponseEntity<List<SpoolModel>>(l, HttpStatus.OK);
-		System.out.println(responce);
+		//System.out.println(responce);
 		return responce;
 
 	}
@@ -61,13 +61,13 @@ public class ExceptionControllerExport {
 
 		try {
 			p = exceptionRepo.vendoronedata();
-			System.out.println("error1");
+			//System.out.println("error1");
 
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		ResponseEntity<List<VendorModel>> responce = new ResponseEntity<List<VendorModel>>(p, HttpStatus.OK);
-		System.out.println(responce);
+		//System.out.println(responce);
 		return responce;
 
 	}
@@ -122,7 +122,7 @@ public class ExceptionControllerExport {
 
 			} else if ("ELE DATA".equalsIgnoreCase(ExceptionElcDropdown)) {
 
-				System.out.println("in  ============");
+				//System.out.println("in  ============");
 
 				export = context.getBean(ELEExport.class);
 				response = export.fileexport(startdate, enddate,s, vendname,splname);

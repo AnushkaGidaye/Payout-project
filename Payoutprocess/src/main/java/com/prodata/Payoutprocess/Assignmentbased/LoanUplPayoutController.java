@@ -70,7 +70,6 @@ public class LoanUplPayoutController {
 		UploadProcessor fileProcessor = null;
 
 		// FileProcessor filePr= null;
-		System.out.println("file  " + dropdownfiles);
 
 		if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles)) {
 

@@ -122,9 +122,9 @@ public class TOFExportBulkAssignmentCreation implements Exportprocess{
 			String fileName = "//192.168.6.211/upload/Payout/TOF Export/Bulk Assignment Creation/Bulk_Asgnmnt_Creation_format "
 					+ today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

@@ -40,12 +40,12 @@ public class FreelookPRNExport implements FileExportServices {
 	@Override
 	public String filexport(String dropdown, Model model, RedirectAttributes attributes, HttpSession s)
 			throws IOException {
-		System.out.println("=================inn++++++++++++export===========");
+		//System.out.println("=================inn++++++++++++export===========");
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter1 = new SimpleDateFormat("dd.MMM.yyyy");
 		String today1 = formatter1.format(date);
 
-		System.out.println("today1 is..........." + today1);
+		//System.out.println("today1 is..........." + today1);
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
 		Sheet sheet = workbook.createSheet("PRN");
@@ -98,7 +98,7 @@ public class FreelookPRNExport implements FileExportServices {
 			e.printStackTrace();
 		}
 
-		System.out.println("PTDFile");
+		//System.out.println("PTDFile");
 		return "Freelook";
 
 	}
