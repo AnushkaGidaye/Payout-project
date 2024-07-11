@@ -842,18 +842,18 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		if (coinitiated.getDiscripancytag() != "") {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ?  , [processdate] = ? ,  flag = 'D', status = ? , finalRemark='Discrepancy' ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?, MakerCheckerStatus = ?    where contractno = ? and [accno remark] != 'No Mandate'",
+					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ?  , [processdate] = ? ,  flag = 'D', status = ? , finalRemark='Discrepancy' ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?, MakerCheckerStatus = ?,assignto = ?    where contractno = ? and [accno remark] != 'No Mandate'",
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getDiscripancytag() , coinitiated.getRemarkdate(),
-					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getPolicyno());
+					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getUsername(),coinitiated.getPolicyno());
 
 		} else if (coinitiated.getAdddiscr() != "") {
 
 			jdbctemplate.update(
-					"UPDATE [payout].[dbo].[payoutfile] SET [kyc_name] = ?, [bankProof_Name] = ?,[namediscripancy] = ?, [discripancyreason] = ? , [processdate] = ?, flag = 'D', status = ?, finalRemark = 'Discrepancy', [current_Status] = 'DISCREPANCY POOL', Bank_Proof = ?, MakerCheckerStatus = ? WHERE  contractno = ?  AND [accno remark] != 'No Mandate'",
+					"UPDATE [payout].[dbo].[payoutfile] SET [kyc_name] = ?, [bankProof_Name] = ?,[namediscripancy] = ?, [discripancyreason] = ? , [processdate] = ?, flag = 'D', status = ?, finalRemark = 'Discrepancy', [current_Status] = 'DISCREPANCY POOL', Bank_Proof = ?, MakerCheckerStatus = ?,assignto = ? WHERE  contractno = ?  AND [accno remark] != 'No Mandate'",
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getAdddiscr() , coinitiated.getRemarkdate(),
-					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(), coinitiated.getPolicyno());
+					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getUsername(), coinitiated.getPolicyno());
 
 		} else {
 
