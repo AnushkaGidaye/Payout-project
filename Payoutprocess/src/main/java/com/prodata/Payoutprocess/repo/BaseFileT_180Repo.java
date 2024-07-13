@@ -38,7 +38,7 @@ public interface BaseFileT_180Repo {
 
 	int getLatestCountNtbc(String empId, String currentdate);
 
-	BaseFile getappDetailsNtbc(String empId);
+	BaseFile getappDetailsNtbc(String userName);
 
 	int updateUserNtbc(String empId);
 

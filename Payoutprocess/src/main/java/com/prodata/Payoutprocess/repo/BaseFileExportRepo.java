@@ -16,6 +16,7 @@ import com.prodata.Payoutprocess.model.ExportPayoutFile;
 import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
+import com.prodata.Payoutprocess.model.Export_SamplingFile_Second;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
 import com.prodata.Payoutprocess.model.ExportcallClosure;
 
@@ -45,7 +46,7 @@ public interface BaseFileExportRepo {
 
 	List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate);
 
-	List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate);
+	List<Export_SamplingFile_Second> samplingConsoReport(String startdate, String enddate);
 
 	// =================================================================================================================================
 

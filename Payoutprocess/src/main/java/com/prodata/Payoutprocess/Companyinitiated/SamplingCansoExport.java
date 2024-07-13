@@ -30,6 +30,7 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
+import com.prodata.Payoutprocess.model.Export_SamplingFile_Second;
 
 @Service
 public class SamplingCansoExport implements ExportProcessor {
@@ -61,6 +62,8 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell15 = rowHeader.createCell(14);
 		XSSFCell headerCell16 = rowHeader.createCell(15);
 		XSSFCell headerCell17 = rowHeader.createCell(16);
+		XSSFCell headerCell18 = rowHeader.createCell(17);
+		XSSFCell headerCell19 = rowHeader.createCell(18);
 		
 
 		XSSFFont font = workbook.createFont();
@@ -121,17 +124,24 @@ public class SamplingCansoExport implements ExportProcessor {
 		headerCell14.setCellValue("Sampler Name");
 		headerCell14.setCellStyle(style1);
 
-		headerCell15.setCellValue("Sampling Date");
+		headerCell15.setCellValue("Maker Name");
 		headerCell15.setCellStyle(style1);
 		
-		headerCell16.setCellValue("Due Date");
-		headerCell15.setCellStyle(style1);
+		headerCell16.setCellValue("Checker Name"); 
+		headerCell16.setCellStyle(style1);
 		
-		headerCell17.setCellValue("Type");
-		headerCell15.setCellStyle(style1);
+		headerCell17.setCellValue("Sampling Date"); 
+		headerCell17.setCellStyle(style1);
+		
+		headerCell18.setCellValue("Due Date"); 
+		headerCell18.setCellStyle(style1);
+		
+		headerCell19.setCellValue("Type");
+		headerCell19.setCellStyle(style1);
+		
 		
 
-		List<Export_SamplingFile> transactionList = Companyinitiateexportservice.samplingConsoReport(startdate,
+		List<Export_SamplingFile_Second> transactionList = Companyinitiateexportservice.samplingConsoReport(startdate,
 				enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
@@ -150,9 +160,11 @@ public class SamplingCansoExport implements ExportProcessor {
 			XSSFCell finalRemarks = empDataRow.createCell(11);
 			XSSFCell discrepancyReason = empDataRow.createCell(12);
 			XSSFCell processByName = empDataRow.createCell(13);
-			XSSFCell processByDate = empDataRow.createCell(14);
-			XSSFCell dueDate = empDataRow.createCell(15);
-			XSSFCell type = empDataRow.createCell(16);
+			XSSFCell makername = empDataRow.createCell(14);
+			XSSFCell checkername = empDataRow.createCell(15);
+ 			XSSFCell processByDate = empDataRow.createCell(16);
+			XSSFCell dueDate = empDataRow.createCell(17);
+			XSSFCell type = empDataRow.createCell(18);
 			
 			
 
@@ -170,8 +182,10 @@ public class SamplingCansoExport implements ExportProcessor {
 			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
 			discrepancyReason.setCellValue(transactionList.get(row - 1).getDiscrepancyReason());
 			processByName.setCellValue(transactionList.get(row - 1).getProcessByName());
+			makername.setCellValue(transactionList.get(row - 1).getMakerCheckerStatus());
+			checkername.setCellValue(transactionList.get(row - 1).getCheckername());
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
-			dueDate.setCellValue(transactionList.get(row - 1).getDeuDate());
+			dueDate.setCellValue(transactionList.get(row - 1).getMaturitydate());
 			type.setCellValue(transactionList.get(row - 1).getType());
 
 			
@@ -190,6 +204,8 @@ public class SamplingCansoExport implements ExportProcessor {
 			finalRemarks.setCellStyle(style1);
 			discrepancyReason.setCellStyle(style1);
 			processByName.setCellStyle(style1);
+			makername.setCellStyle(style1);
+			checkername.setCellStyle(style1);
 			processByDate.setCellStyle(style1);
 			dueDate.setCellStyle(style1);
 			type.setCellStyle(style1);
