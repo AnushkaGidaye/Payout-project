@@ -29,17 +29,17 @@ public interface BaseFileT_180Service {
 
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
 
-	int getLatestCountPartial(String empId, String currentdate);
+	int getLatestCountPartial(String userName, String currentdate);
 
-	BaseFile getappDetailsPartial(String empId);
+	BaseFile getappDetailsPartial(String userName);
 
-	int updateUserPartial(String empId);
+	int updateUserPartial(String userName);
 
 	int getLatestCountNtbc(String empId, String currentdate);
 
 	BaseFile getappDetailsNtbc(String empId);
 
-	int updateUserNtbc(String empId);
+	int updateUserNtbc(String userName);
 
 	public BaseFile searchpolicyPartialOk(String policyData);
 
@@ -61,7 +61,7 @@ public interface BaseFileT_180Service {
 
 	public int getLatestCountDataEntry(String userName, String currentdate);
 
-	public int updateDataEntry(String empId);
+	public int updateDataEntry(String userName);
 
 	public BaseFile getappDetailsDataEntry(String empid);
 

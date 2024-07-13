@@ -74,46 +74,38 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(SamplingCansoExport.class);
 
-			} 
-			else if ("Discrepancy Checking Status".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Discrepancy Checking Status".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(DiscrepancyCheckingExport.class);
 
-			} 
-			else if ("Co-initiated Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Co-initiated Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(Co_Initiated_Export.class);
 
-			}else if ("Co-initiated Epm Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Co-initiated Epm Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(Co_initiated_Epm_Payoutfile.class);
 
-			} 
-			else if ("Co-initiated T30 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Co-initiated T30 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(Co_initiated_T30_Payoutfile.class);
 
-			} 
-			else if ("Mandate Attach T180 Cases".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Mandate Attach T180 Cases".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateAttachExportT180.class);
 
-			}
-
-			else if ("Mandate Attach".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Mandate Attach".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateAttachExport.class);
 
-			}
-			else if ("Mandate Detach".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Mandate Detach".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateDetachedExport.class);
- 			}
-			else if ("Bulk Call Creation Format".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Bulk Call Creation Format".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(BulkCallCreationExport.class);
 
-			}else if ("Coinitiated Mis Summery".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Coinitiated Mis Summery".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(CoinitedMisPivotController.class);
 
@@ -124,8 +116,6 @@ public class BaseFile_ExportController {
 				export = context.getBean(T180MISExport.class);
 
 			}
-
-			
 
 			response = export.fileexport(startdate, enddate, s);
 

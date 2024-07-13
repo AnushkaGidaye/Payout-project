@@ -34,6 +34,7 @@ import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
 import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
 import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
+import com.prodata.Payoutprocess.model.Export_SamplingFile_Second;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
 import com.prodata.Payoutprocess.model.ExportcallClosure;
 import com.prodata.Payoutprocess.repo.BaseFileExportRepo;
@@ -519,7 +520,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	}
 
 	@Override
-	public List<Export_SamplingFile> samplingConsoReport(String startdate, String enddate) {
+	public List<Export_SamplingFile_Second> samplingConsoReport(String startdate, String enddate) {
 		return companyinitiatedexportrepo.samplingConsoReport(startdate, enddate);
 	}
 

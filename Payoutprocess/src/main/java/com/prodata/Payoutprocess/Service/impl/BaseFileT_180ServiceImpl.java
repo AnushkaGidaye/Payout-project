@@ -1492,13 +1492,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsPartial(String empId) {
-		return companyinitiatedrepo.getappDetailsPartial(empId);
+	public BaseFile getappDetailsPartial(String userName) {
+		return companyinitiatedrepo.getappDetailsPartial(userName);
 	}
 
 	@Override
-	public int updateUserPartial(String empId) {
-		return companyinitiatedrepo.updateUserPartial(empId);
+	public int updateUserPartial(String userName) {
+		return companyinitiatedrepo.updateUserPartial(userName);
 	}
 
 	@Override
@@ -1507,13 +1507,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 		}
 
 	@Override
-	public int updateDataEntry(String empId) {
-		return companyinitiatedrepo.updateDataEntry(empId);
+	public int updateDataEntry(String userName) {
+		return companyinitiatedrepo.updateDataEntry(userName);
 		}
 
 	@Override
-	public BaseFile getappDetailsDataEntry(String empId) {
-		return companyinitiatedrepo.getappDetailsDataEntry(empId);
+	public BaseFile getappDetailsDataEntry(String userName) {
+		return companyinitiatedrepo.getappDetailsDataEntry(userName);
 		}
 	
 	@Override
@@ -1522,13 +1522,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsNtbc(String empId) {
-		return companyinitiatedrepo.getappDetailsNtbc(empId);
+	public BaseFile getappDetailsNtbc(String userName) {
+		return companyinitiatedrepo.getappDetailsNtbc(userName);
 	}
 
 	@Override
-	public int updateUserNtbc(String empId) {
-		return companyinitiatedrepo.updateUserNtbc(empId);
+	public int updateUserNtbc(String userName) {
+		return companyinitiatedrepo.updateUserNtbc(userName);
 	}
 
 	@Override
@@ -1557,8 +1557,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsDiscrepancy(String empId) {
-		return companyinitiatedrepo.getappDetailsDiscrepancy(empId);
+	public BaseFile getappDetailsDiscrepancy(String userName) {
+		return companyinitiatedrepo.getappDetailsDiscrepancy(userName);
 	}
 
 	@Override

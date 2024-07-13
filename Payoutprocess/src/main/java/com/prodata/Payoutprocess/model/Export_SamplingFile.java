@@ -4,7 +4,7 @@ public class Export_SamplingFile {
 
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
 			clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
-			setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type;
+			setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,MakerCheckerStatus,checkername,t04assignto,t04_accno,t04_oners;
 
 	public Export_SamplingFile() {
 
@@ -97,6 +97,18 @@ public class Export_SamplingFile {
 		this.type = type;
 
 	}
+
+	/**
+	 * @param makerCheckerStatus
+	 * @param checkername
+	 */
+	public Export_SamplingFile(String makerCheckerStatus, String checkername) {
+		super();
+		MakerCheckerStatus = makerCheckerStatus;
+		this.checkername = checkername;
+	}
+
+
 
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
@@ -304,7 +316,52 @@ public class Export_SamplingFile {
 		this.type = type;
 	}
 
- 
+	public String getMakerCheckerStatus() {
+		return MakerCheckerStatus;
+	}
+
+	public void setMakerCheckerStatus(String makerCheckerStatus) {
+		MakerCheckerStatus = makerCheckerStatus;
+	}
+
+	public String getCheckername() {
+		return checkername;
+	}
+
+	public void setCheckername(String checkername) {
+		this.checkername = checkername;
+	}
+
+	public String getT04assignto() {
+		return t04assignto;
+	}
+
+	public void setT04assignto(String t04assignto) {
+		this.t04assignto = t04assignto;
+	}
+
+	public String getT04_accno() {
+		return t04_accno;
+	}
+
+
+
+	public void setT04_accno(String t04_accno) {
+		this.t04_accno = t04_accno;
+	}
+
+
+
+	public String getT04_oners() {
+		return t04_oners;
+	}
+
+
+
+	public void setT04_oners(String t04_oners) {
+		this.t04_oners = t04_oners;
+	}
+
 
 
 	@Override
@@ -316,7 +373,9 @@ public class Export_SamplingFile {
 				+ ", discrepancyReason=" + discrepancyReason + ", processByName=" + processByName + ", processByDate="
 				+ processByDate + ", deuDate=" + deuDate + ", bankproof=" + bankproof + ", setdiscrepancy="
 				+ setdiscrepancy + ", bankStatus=" + bankStatus + ", bankremark=" + bankremark + ", re1custName="
-				+ re1custName + ", maturitydate=" + maturitydate + ", type=" + type + "]";
+				+ re1custName + ", maturitydate=" + maturitydate + ", type=" + type + ", MakerCheckerStatus="
+				+ MakerCheckerStatus + ", checkername=" + checkername + ", t04assignto=" + t04assignto + ", t04_accno="
+				+ t04_accno + ", t04_oners=" + t04_oners + "]";
 	}
 
 
