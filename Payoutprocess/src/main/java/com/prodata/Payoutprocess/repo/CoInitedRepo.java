@@ -40,6 +40,8 @@ public interface CoInitedRepo {
 	List<CoIniModel> coIniMISExportfile(String startdate, String enddate);
 	
 	List<CoIniModel> clientMargerExportfile(String startdate, String enddate);
+	
+	List<CoIniModel> bankFundedSelfFunded(String startdate,String enddate);
 
 
 }
