@@ -53,8 +53,7 @@ public class CoInitiCPDELEController implements UploadProcessor {
 				String clntNum = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
                 String reqnNo = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
 				String amount = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-
-				String reqnType = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+               String reqnType = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
 				String chdrNum = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String ttmprcNo = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 				String sapName = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();

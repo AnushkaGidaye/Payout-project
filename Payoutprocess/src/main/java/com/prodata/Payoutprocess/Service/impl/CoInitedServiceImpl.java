@@ -56,7 +56,7 @@ public class CoInitedServiceImpl implements CoInitedService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 	
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoiniCpdEle]");
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoiniCpdEle]");
 		String sql = "insert into [payout].[dbo].[tbl_CoiniCpdEle] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[AMOUNT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SAP_NAME],[CNTTYPE],[PYMTSURC],[BANKACCKEY],[IFSC],[BANKDESC],[BANKKEY],[REMARK],[upl_date],[upl_name]) values"
 				+ " (:payDate,:authDate,:clntNum,:reqnNo,:amount,:reqnType,:chdrNum,:ttmprcNo,:sapName,:cntType,:pymtSurc,:bankAccKey,:ifsc,:bankDesc,:bankKey,:remark,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";

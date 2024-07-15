@@ -219,7 +219,9 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 		
 		jdbctemplate.update("update a set a.OwnRemark=b.BoOwnRemark from [payout].[dbo].[tbl_ClientMargerExport] a ,[payout].[dbo].[tbl_ClientMargerBo] b where a.CHDRNUM=b.ContractNumber");
 
-		final String query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,'',AMOUNT,REQNTYPE,PYMTSURC,CHDRNUM,OwnRemark from [payout].[dbo].[tbl_ClientMargerExport] where OwnRemark='CM' and   upl_date  between '"
+		jdbctemplate.update("update a set a.GcbPolicy=b.ContractNo from [payout].[dbo].[tbl_ClientMargerExport] a, [payout].[dbo].[tbl_GcbConso] b where a.CHDRNUM=b.ContractNo");
+		
+		final String query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,'',AMOUNT,REQNTYPE,PYMTSURC,CHDRNUM,OwnRemark from [payout].[dbo].[tbl_ClientMargerExport] where OwnRemark='CM' and GcbPolicy is null and   upl_date  between '"
 				+ startdate + "' and '" + enddate + "'"; 
 
 		//System.out.println(" " + query);
@@ -238,6 +240,12 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 			}
 		});
 
+	}
+
+	@Override
+	public List<CoIniModel> bankFundedSelfFunded(String startdate, String enddate) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 
