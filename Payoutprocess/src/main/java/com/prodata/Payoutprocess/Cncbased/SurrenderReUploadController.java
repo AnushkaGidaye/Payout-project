@@ -488,6 +488,9 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update("update [payout].[dbo].[holdfileSurrender] set upl_name = '" + userName + "'");
 
+//			jdbctemplate.update(
+//					"update tbl_surrender set holdsubtype_old = null where (holdsubtype_old LIKE '% TOF Hold'  OR holdsubtype_old LIKE '%TOF Hold%' OR holdsubtype_old LIKE 'TOF Hold%')");
+
 			jdbctemplate.update("update tbl_surrender set holdsubtype_old = holdsubtype where holdsubtype is not null");
 
 			jdbctemplate.update("truncate table [holdfileSurrender_TOF]");
@@ -543,31 +546,6 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update(
 					"update tbl_surrender set holdsubtype=holdReason where holdsubtype like '%Payout%' and holdReason like '%Hold refund/cancellation of proposal%'");
-//			jdbctemplate.update("");
-//			jdbctemplate.update("");
-
-//			jdbctemplate.update(
-//					"update a set a.holdsubtype= 'Transfer of Funds' from tbl_surrender a, holdfileSurrender b where a.policyno=b.[contract no]\r\n"
-//							+ "and b.calltype='Transfer of Funds' and a.holdsubtype like '%Payout%'");
-//			
-
-//			jdbctemplate.update("UPDATE tbl_surrender\r\n" + "SET holdsubtype = \r\n" + "    CASE \r\n"
-//					+ "        WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Legal' THEN 'Legal Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Payout' THEN 'Surrender reinstatement Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Branch' THEN 'Branch Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Business Solution Group SC' THEN 'Business Solution Group SC Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'SERVICE SC' THEN 'Service SC Hold' -- Corrected here\r\n"
-//					+ "        WHEN holdsubtype = 'CUSTOMER SERVICE & OPS SC' THEN 'CUSTOMER SERVICE & OPS SC Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Legal Team' THEN 'Legal Team Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Retention' THEN 'Retention Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Cops NB' THEN 'Client Merger Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'OMBUDSMAN' THEN 'OMBUDSMAN'\r\n"
-//					+ "        WHEN holdsubtype = 'Shared Services' THEN 'Shared Services Hold'\r\n"
-//					+ "        WHEN holdsubtype = 'Audit' THEN 'Audit Hold'\r\n"
-//					+ "	       WHEN holdsubtype = 'MMT' THEN 'MMT Hold'"
-//					+ "		   WHEN holdsubtype = 'Transfer of Funds' THEN 'TOF Hold'  END;");
 
 			jdbctemplate.update("UPDATE tbl_surrender SET holdsubtype =   CASE \r\n"
 					+ "   WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
@@ -614,6 +592,8 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update(
 					"update a set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , [holdfileSurrender] b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
+
+			///////////////////////// TOF Cases
 
 			jdbctemplate.update("UPDATE tbl_surrender\r\n"
 					+ "SET Current_Status = '100% TOF Done', Remark='100% TOF Done', Mapp_Flag='TOF Done', Call_closed_reason='100% TOF Done'\r\n"

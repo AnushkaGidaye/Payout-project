@@ -268,11 +268,17 @@
 												<table class="fdetails">
 													<tr>
 														<td>LPPS Amount :</td>
-														<td><input type="text" name="clientType"
+														<td><input type="text" name="lppsAmount"
 															id="lppsAmount" value="${policylist.getPayoutAmount()}"
 															onCopy="return false" onDrag="return false"
 															style="text-align: right;" onDrop="return false"
 															onPaste="return false" readonly></td>
+															
+															<td><input type="text" name="clientType"
+																	id="lppsAmount" value="${policylist.getPayoutAmount()}"
+																	onCopy="return false" onDrag="return false"
+																	style="text-align: right;" onDrop="return false"
+																	onPaste="return false" readonly></td>
 													</tr>
 
 													<tr>
