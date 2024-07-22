@@ -107,10 +107,10 @@ public class BankFunSelfFundExport implements ExportProcessor {
 			XSSFCell remark = empDataRow.createCell(2);
 			XSSFCell reason = empDataRow.createCell(3);
 			
-			policyno.setCellValue(transactionList.get(row-1).getPolicyNo());
-			prnno.setCellValue(transactionList.get(row-1).getPrn());
-			remark.setCellValue(transactionList.get(row-1).getRemark());
-			reason.setCellValue(transactionList.get(row-1).getReason());
+			policyno.setCellValue(transactionList.get(row-1).getChdrNum());
+			prnno.setCellValue(transactionList.get(row-1).getReqnNo());
+			remark.setCellValue(transactionList.get(row-1).getRemarkBFSF());
+			reason.setCellValue(transactionList.get(row-1).getReasonBFSF());
 			
 			
 			policyno.setCellStyle(style1);
@@ -126,9 +126,9 @@ public class BankFunSelfFundExport implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//Upload/ClientMargerAutomation/FinopsCallCloseExport" + today + ".xlsx")) {
+				"//192.168.6.211//Upload/ClientMargerAutomation/ExportBFSF" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//Upload/ClientMargerAutomation/FinopsCallCloseExport" + today + ".xlsx";
+			String fileName = "//192.168.6.211//Upload/ClientMargerAutomation/ExportBFSF" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

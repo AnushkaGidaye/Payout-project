@@ -73,21 +73,21 @@ public class CoInitiCPDELEController implements UploadProcessor {
 
 			coInitedService.insertCpdELeUpload(paramList, s);
 			
-			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMargerExport] (\r\n"
-					+ "    PAYDATE, AUTHDATE, CLNTNUM, REQNNO, AMOUNT, REQNTYPE, CHDRNUM, TTMPRCNO, SAP_NAME, CNTTYPE, PYMTSURC,\r\n"
-					+ "    BANKACCKEY, IFSC, BANKDESC, BANKKEY, REMARK, upl_date, upl_name\r\n"
-					+ ")\r\n"
-					+ "SELECT \r\n"
-					+ "    PAYDATE, AUTHDATE, CLNTNUM, REQNNO, AMOUNT, REQNTYPE, CHDRNUM, TTMPRCNO, SAP_NAME, CNTTYPE, PYMTSURC,\r\n"
-					+ "    BANKACCKEY, IFSC, BANKDESC, BANKKEY, REMARK, upl_date, upl_name\r\n"
-					+ "FROM \r\n"
-					+ "    [payout].[dbo].[tbl_CoiniCpdEle] src\r\n"
-					+ "WHERE \r\n"
-					+ "    NOT EXISTS (\r\n"
-					+ "        SELECT 1 \r\n"
-					+ "        FROM [payout].[dbo].[tbl_ClientMargerExport] dest\r\n"
-					+ "        WHERE src.REQNNO = dest.REQNNO\r\n"
-					+ "    )");
+//			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMargerExport] (\r\n"
+//					+ "    PAYDATE, AUTHDATE, CLNTNUM, REQNNO, AMOUNT, REQNTYPE, CHDRNUM, TTMPRCNO, SAP_NAME, CNTTYPE, PYMTSURC,\r\n"
+//					+ "    BANKACCKEY, IFSC, BANKDESC, BANKKEY, REMARK, upl_date, upl_name\r\n"
+//					+ ")\r\n"
+//					+ "SELECT \r\n"
+//					+ "    PAYDATE, AUTHDATE, CLNTNUM, REQNNO, AMOUNT, REQNTYPE, CHDRNUM, TTMPRCNO, SAP_NAME, CNTTYPE, PYMTSURC,\r\n"
+//					+ "    BANKACCKEY, IFSC, BANKDESC, BANKKEY, REMARK, upl_date, upl_name\r\n"
+//					+ "FROM \r\n"
+//					+ "    [payout].[dbo].[tbl_CoiniCpdEle] src\r\n"
+//					+ "WHERE \r\n"
+//					+ "    NOT EXISTS (\r\n"
+//					+ "        SELECT 1 \r\n"
+//					+ "        FROM [payout].[dbo].[tbl_ClientMargerExport] dest\r\n"
+//					+ "        WHERE src.REQNNO = dest.REQNNO\r\n"
+//					+ "    )");
 			
 //			jdbctemplate.update(
 //                      "insert into [payout].[dbo].[tbl_ClientMargerExport] (PAYDATE,AUTHDATE,CLNTNUM,REQNNO,AMOUNT,REQNTYPE,CHDRNUM,TTMPRCNO,SAP_NAME,CNTTYPE,PYMTSURC,\r\n"

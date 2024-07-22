@@ -32,7 +32,7 @@ public class GLRegisterSFBFUploadController implements UploadProcessor{
 		try {
 
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(1);
+			XSSFSheet sheet = workbook.getSheetAt(2);
 			List<String> excelColums = new ArrayList<String>();
 			XSSFRow headerRow = sheet.getRow(3);
 			for (int colIndx = 1; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
@@ -58,7 +58,6 @@ public class GLRegisterSFBFUploadController implements UploadProcessor{
 
 			coInitedService.insertBFSFRegisterBo(paramList, s);
 			
-			jdbcTemplate.update("update a set a.ClntnumRgisterBO=b.CLNTNUM from   [payout].[dbo]. [tbl_CoiniCpdEle] a ,  [payout].[dbo].[tbl_RegisterBoBFSF] b where a.CHDRNUM=b.Contract");
 
 //			jdbcTemplate.update("update  [payout].[dbo].[tbl_ClientMargerBo] set BoOwnRemark='OK'  where clntcount='1' and policycount='1'");
 		} catch (Exception e) {
