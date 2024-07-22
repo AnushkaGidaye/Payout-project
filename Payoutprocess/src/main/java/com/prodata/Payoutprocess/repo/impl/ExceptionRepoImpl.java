@@ -241,9 +241,9 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update a set a.Cont_Status=b.[Status] from [payout].[dbo].[disbursalspoolcases] a, [payout].[dbo].[Policy_status] b where a.AREACDEMV=b.AREACDEMV");
 		jdbctemplate
 				.update("update [payout].[dbo].[disbursalspoolcases] set Cont_Status='NA' where Cont_Status is null");
-		jdbctemplate.update("update disbursalspoolcases set Stampduty='MAIL' where SDUTY='0' and AREACDEMV='FL'");
+		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Stampduty='MAIL' where SDUTY='0' and AREACDEMV='FL'");
 		jdbctemplate.update(
-				"update disbursalspoolcases set GPPPolicy='Need to be check cross number in lifeasia' where AREACDEMV='FL' and CNTTYPE like '%I'  and PYMTSURC not in ('IA','RP_I')");
+				"update [payout].[dbo].[disbursalspoolcases] set GPPPolicy='Need to be check cross number in lifeasia' where AREACDEMV='FL' and CNTTYPE like '%I'  and PYMTSURC not in ('IA','RP_I')");
 		jdbctemplate.update(
 				"update a set a.pymtTypeBoRun ='Bo Run' FROM [payout].[dbo].[disbursalspoolcases]   a, [payout].[dbo].[BO_PAY_TYPE] b where a.PYMTSURC=b.Pymt_type");
 		jdbctemplate.update(
@@ -251,10 +251,10 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		jdbctemplate.update(
 				"update a set  a.Medical='Mail' FROM [payout].[dbo].[disbursalspoolcases] a ,[payout].[dbo].[Medical_Trigger_Cases] b where a.CHDRNUM=b.Contract_Number and a.PMISCCHG='0'");
 		jdbctemplate.update(
-				"update disbursalspoolcases  set REMARK='REVERSAL', ACTION='REVERSAL',REASON='TOF PROCESS' where DESCR like '%TOF%'");
+				"update [payout].[dbo].[disbursalspoolcases]  set REMARK='REVERSAL', ACTION='REVERSAL',REASON='TOF PROCESS' where DESCR like '%TOF%'");
 		jdbctemplate.update(
-				"update disbursalspoolcases  set REMARK='REVERSAL', ACTION='REVERSAL',REASON='NRE  ACCOUNT HOLDER' where PYMTSURC in ('NG','RP_NG') and REQNTYPE not in ('G','F','A')");
-		jdbctemplate.update("update Bulk_Single_EXCP_Cases set ExceptionPoint=CONCAT(PRN_NO,'_', EXCEPTION_NAME)");
+				"update [payout].[dbo].[disbursalspoolcases]  set REMARK='REVERSAL', ACTION='REVERSAL',REASON='NRE  ACCOUNT HOLDER' where PYMTSURC in ('NG','RP_NG') and REQNTYPE not in ('G','F','A')");
+		jdbctemplate.update("update [payout].[dbo].[Bulk_Single_EXCP_Cases] set ExceptionPoint=CONCAT(PRN_NO,'_', EXCEPTION_NAME)");
 		jdbctemplate.update(
 				"insert into  [payout].[dbo].[Exception_Base_File](PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,CREATED_ON,cordys_vendor) select PRN_NO,EXCEPTION_NAME,ExceptionPoint,EXCEPTION_ERROR,EXCEPTION_STATUS,MAX_REC_DATE,VENDOR_ID  from   [payout].[dbo].[Bulk_Single_EXCP_Cases]");
 		jdbctemplate.update(
