@@ -1180,16 +1180,27 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 //		final String query = "select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], PAYOUTAMOUNT, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%' and (PRN_NUMBER is null or PRN_NUMBER='') and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS') and Mapp_Flag='OneRs_Done'";
 
-		final String query = "select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], \r\n"
-				+ "			lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
-				+ "		from [payout].[dbo].tbl_surrender where \r\n"
-				+ "		OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and oneRs_flag='Y' \r\n"
-				+ "		and Current_Status in ('Hold Release') and lpps_amount is not null UNION \r\n"
-				+ "		Select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], \r\n"
-				+ "        lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
-				+ "		from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%'\r\n"
-				+ "		and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and oneRs_flag='Y' \r\n"
-				+ "	 and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication')";
+//		final String query = "select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], \r\n"
+//				+ "			lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
+//				+ "		from [payout].[dbo].tbl_surrender where \r\n"
+//				+ "		OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and oneRs_flag='Y' \r\n"
+//				+ "		and Current_Status in ('Hold Release') and lpps_amount is not null UNION \r\n"
+//				+ "		Select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], \r\n"
+//				+ "        lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
+//				+ "		from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%'\r\n"
+//				+ "		and OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and oneRs_flag='Y' \r\n"
+//				+ "	 and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication')";
+
+//		final String query = "select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], \r\n"
+//				+ "			lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
+//				+ "		from [payout].[dbo].tbl_surrender where \r\n"
+//				+ "		Current_Status in ('Hold Release') and lpps_amount is not null UNION \r\n"
+//				+ "		Select policyno, PAY_TYPE, '01',nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S',[customer fullname], \r\n"
+//				+ "        lpps_amount, PayoutType, 'COURIER', '', 'SU CALL ID' +  callid , callid,'LP', 'PS', clientID ,'' \r\n"
+//				+ "		from [payout].[dbo].tbl_surrender where CordysStatus like '%FAILED%'\r\n"
+//				+ "	  and Current_Status in ('Payment Creation pending', 'Waiting for Rs.1 Authentication')";
+
+		final String query = "SELECT policyno, PAY_TYPE, '01', nmcode, IFSC_CODE, BANK_ACCOUNT_NO, 'S' AS Column7, [customer fullname], lpps_amount, PayoutType, 'COURIER' AS Column11, '' AS Column12, 'SU CALL ID' + callid AS Column13, callid, 'LP' AS Column15, 'PS' AS Column16, clientID, '' AS Column18 FROM [payout].[dbo].tbl_surrender WHERE Hold_Status='Hold Release' AND Current_Status IN ('Payment Creation pending', 'Waiting for Rs.1 Authentication') AND lpps_amount IS NOT NULL";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderPaymentFileModel>>() {
@@ -1288,6 +1299,38 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 						+ "    policyno, callid, Current_Status, subtype, ageing FROM [payout].[dbo].[tbl_surrender]\r\n"
 						+ "WHERE Mapp_Flag = 'AssigneeToMe' ORDER BY srno;\r\n" + "",
 				new surrenderCaseRowMapper());
+		return l;
+	}
+
+	//////////////////////////////////////////// Hold pool
+	@Override
+	public int SurrenderHoldCount(HttpSession s) {
+		int count = jdbctemplate.queryForObject(
+				"SELECT count(*) FROM [payout].[dbo].[tbl_surrender] where Hold_Status is not null", Integer.class);
+		return count;
+	}
+
+	@Override
+	public List<SurrenderModel> SurrenderHoldList(HttpSession s) {
+
+		List<SurrenderModel> l = jdbctemplate.query("SELECT \r\n" + "    ROW_NUMBER() OVER(ORDER BY \r\n"
+				+ "        CASE WHEN days > 15 THEN 1 \r\n" + "            WHEN days = 15 THEN 2 \r\n"
+				+ "            WHEN days = 14 THEN 3 \r\n" + "            WHEN days BETWEEN 11 AND 13 THEN 4 \r\n"
+				+ "            WHEN days BETWEEN 8 AND 10 THEN 5 \r\n"
+				+ "            WHEN days BETWEEN 5 AND 7 THEN 6 \r\n"
+				+ "            WHEN days BETWEEN 3 AND 4 THEN 7 \r\n"
+				+ "            WHEN days BETWEEN 0 AND 2 THEN 8 \r\n"
+				+ "            ELSE 9  END, days DESC) AS srno,\r\n"
+				+ "    policyno, callid, Hold_Status, holdsubtype, ageing FROM [payout].[dbo].[tbl_surrender]\r\n"
+				+ "WHERE Hold_Status is not null ORDER BY srno;\r\n" + "", new surrenderCaseRowMapperHold());
+		return l;
+	}
+
+	@Override
+	public List<SurrenderModel> searchHoldCase(HttpSession s, String policyno) {
+		List<SurrenderModel> l = jdbctemplate.query(
+				"select ROW_NUMBER() over(order by days DESC) as srno,policyno,callid,Hold_Status,subtype,ageing from [payout].[dbo].tbl_surrender where  policyno = ? and Hold_Status is not null",
+				new surrenderCaseRowMapperHold(), policyno);
 		return l;
 	}
 
@@ -2220,6 +2263,44 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 			return surrender;
 		}
 
+	}
+
+	@Override
+	public List<String> exportHold(HttpSession s) {
+		return jdbctemplate.queryForList( // export file
+				"select [filename] from [payout].[dbo].[tbl_SurrenderExportFile] where flag = 'Hold'", String.class);
+	}
+
+	@Override
+	public List<SurrenderModel> searchHoldRemark(HttpSession s, String surrenderdropdown) {
+
+		List<SurrenderModel> l = jdbctemplate.query("select ROW_NUMBER() over(\r\n" + "           ORDER BY \r\n"
+				+ "               CASE \r\n" + "                   WHEN days > 15 THEN 1\r\n"
+				+ "                   WHEN days = 15 THEN 2\r\n" + "                   WHEN days = 14 THEN 3\r\n"
+				+ "                   WHEN days BETWEEN 11 AND 13 THEN 4\r\n"
+				+ "                   WHEN days BETWEEN 8 AND 10 THEN 5\r\n"
+				+ "                   WHEN days BETWEEN 5 AND 7 THEN 6\r\n"
+				+ "                   WHEN days BETWEEN 3 AND 4 THEN 7\r\n"
+				+ "                   WHEN days BETWEEN 0 AND 2 THEN 8\r\n" + "                   ELSE 9\r\n"
+				+ "               END, \r\n" + "               days DESC\r\n"
+				+ "           ) as srno,policyno,callid,Hold_Status,holdsubtype,ageing from [payout].[dbo].tbl_surrender \r\n"
+				+ "where  Hold_Status = ?  ORDER BY srno", new surrenderCaseRowMapperHold(), surrenderdropdown);
+		return l;
+	}
+
+	private static class surrenderCaseRowMapperHold implements RowMapper<SurrenderModel> {
+		@Override
+		public SurrenderModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			SurrenderModel surrender = new SurrenderModel();
+			surrender.setSrno(rs.getString("srno"));
+			surrender.setPolicyno(rs.getString("policyno"));
+			surrender.setCallid(rs.getString("callid"));
+			surrender.setCurrentStatus(rs.getString("Hold_Status"));
+			surrender.setSubtype(rs.getString("holdsubtype"));
+			surrender.setAgeing(rs.getString("ageing"));
+
+			return surrender;
+		}
 	}
 
 }

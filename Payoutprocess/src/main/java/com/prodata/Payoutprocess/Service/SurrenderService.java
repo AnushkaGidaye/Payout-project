@@ -75,5 +75,13 @@ public interface SurrenderService {
 
 	List<SurrenderModel> searchDiscRemark(HttpSession s, String surrenderdropdown);
 
+	int SurrenderHoldCount(HttpSession s);
+
+	List<SurrenderModel> SurrenderHoldList(HttpSession s);
+
+	List<SurrenderModel> searchHoldCase(HttpSession s, String policyno);
+
+	List<SurrenderModel> searchHoldRemark(HttpSession s, String surrenderdropdown);
+
 
 }

@@ -89,6 +89,22 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> surrenderAssigmentResolveCaseList(HttpSession s) {
 		return surrenderRepo.surrenderAssigmentResolveCaseList(s);
 	}
+	
+	@Override
+	public int SurrenderHoldCount(HttpSession s) {
+		return surrenderRepo.SurrenderHoldCount(s);
+		}
+
+	@Override
+	public List<SurrenderModel> SurrenderHoldList(HttpSession s) {
+		return surrenderRepo.SurrenderHoldList(s);
+		}
+
+	@Override
+	public List<SurrenderModel> searchHoldCase(HttpSession s, String policyno) {
+		return surrenderRepo.searchHoldCase(s, policyno);
+		}
+
 
 	@Override
 	public int surrenderOneRupeeCount(HttpSession s) {
@@ -190,4 +206,10 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return surrenderRepo.fetchSurrenderMWPAPolicy(policyno, s);
 		}
 
+	@Override
+	public List<SurrenderModel> searchHoldRemark(HttpSession s, String surrenderdropdown) {
+		return surrenderRepo.searchHoldRemark(s, surrenderdropdown);
+		}
+
+	
 }
