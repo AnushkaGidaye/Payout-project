@@ -659,6 +659,74 @@ public class SurrenderController {
 
 	}
 
+////////////////////////Assignment Resolved Pool////////////////////////
+
+	///////////////////////////////////// Hold Pool///////////////
+
+	@GetMapping("/SurrenderHoldPool") // Discrpancy count
+	public String SurrenderHoldPool(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		int count = surrenderService.SurrenderHoldCount(s);
+		List<SurrenderModel> list = surrenderService.SurrenderHoldList(s);
+
+		m.addAttribute("list", list);
+		m.addAttribute("count", count);
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "Surrender_HoldPool";
+
+	}
+
+	@PostMapping("/searchHoldCase")
+	public String searchHoldCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchHoldCase(s, policyno);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "Surrender_HoldPool";
+
+	}
+
+	@GetMapping("/HoldFile")
+	public String HoldFile(Model m, HttpSession s) {
+		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_SurrenderExportFile] set flag='Y' where flag='N'");
+		List<String> downloadlist = surrenderRepo.exportHold(s);
+		List<SurrenderModel> list = surrenderService.SurrenderHoldList(s);
+		int count = surrenderService.SurrenderHoldCount(s);
+
+		m.addAttribute("count", count);
+		m.addAttribute("list", list);
+		m.addAttribute("downloadlist", downloadlist);
+		return "Surrender_HoldPool";
+	}
+	
+	@PostMapping("/searchHold")
+	public String searchHold(@RequestParam("surrenderdropdown") String surrenderdropdown, HttpSession s, Model m,
+			UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.searchHoldRemark(s, surrenderdropdown);
+
+		System.out.println(surrenderdropdown);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+		m.addAttribute("count", list.size());
+
+		return "Surrender_HoldPool";
+	}
+
 	///////////////////////////////////// Reverse Pool Cases/////////////////
 
 	@GetMapping("/SurrenderTOTReverseCases") // Discrpancy count

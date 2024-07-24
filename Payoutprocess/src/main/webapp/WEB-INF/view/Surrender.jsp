@@ -114,6 +114,11 @@
 								class="title" id="lef">TOT Reversal Pool</span>
 						</a></li>
 
+						<li><a href="../surrender/SurrenderHoldPool"> <span
+								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
+								class="title" id="lef">Hold Pool</span>
+						</a></li>
+
 					</ul>
 				</div>
 
@@ -350,8 +355,8 @@
 														formaction="../ReUploadsurrenderFile/uplHdlFile"
 														formmethod="post" value="holdbtn"
 														style="text-align: center;">Upload File</button>
-														
-														<button id="cncIbanktn" name="cncIbanktn" class="upload"
+
+													<button id="cncIbanktn" name="cncIbanktn" class="upload"
 														formaction="../ReUploadsurrenderFile/uplIBankcncFile"
 														formmethod="post" value="cncIbanktn"
 														style="text-align: center;">Upload File</button>
