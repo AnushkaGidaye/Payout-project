@@ -27,6 +27,23 @@ public class FinOppsModel {
 		this.gTotal = gTotal;
 	}
 	
+	
+	
+	public FinOppsModel(String regChannelSubType, String d15, String d11_15, String d7_10, String d5_6, String d2_4,
+			String d0_1, String gTotal) {
+		super();
+		this.regChannelSubType = regChannelSubType;
+		this.d15 = d15;
+		this.d11_15 = d11_15;
+		this.d7_10 = d7_10;
+		this.d5_6 = d5_6;
+		this.d2_4 = d2_4;
+		this.d0_1 = d0_1;
+		this.gTotal = gTotal;
+	}
+
+
+
 	public String getRegChannelSubType() {
 		return regChannelSubType;
 	}

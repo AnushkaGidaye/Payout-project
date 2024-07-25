@@ -183,13 +183,13 @@ public interface BoUploadService {
 
 	public String insertReconTeamReply(List<MapSqlParameterSource> paramList, HttpSession s);
 
-//	public void insertReconTeamReply(String date, String callId, String paymentRequestNo, String chequeDate,
-//			String chequeNo, String chequeDateF, String customerName, String clientID, String amt, String reconStatus,
-//			List<MapSqlParameterSource> paramList);
-	
-	public void insertReconTeamReply(Date date, String callId, BigInteger paymentRequestNo, Date chequeDate,
-			BigInteger chequeNo, Date chequeDateF, String customerName, BigInteger clientID, Double amt, String reconStatus,
+	public void insertReconTeamReply(String date, String callId, String paymentRequestNo, String chequeDate,
+			String chequeNo, String chequeDateF, String customerName, String clientID, String amt, String reconStatus,
 			List<MapSqlParameterSource> paramList);
+	
+//	public void insertReconTeamReply(Date date, String callId, BigInteger paymentRequestNo, Date chequeDate,
+//			BigInteger chequeNo, Date chequeDateF, String customerName, BigInteger clientID, Double amt, String reconStatus,
+//			List<MapSqlParameterSource> paramList);
 	// ========================================================================================================================
 
 	public String insertSCWFConfirmation(List<MapSqlParameterSource> paramList, HttpSession s);
@@ -248,4 +248,5 @@ public interface BoUploadService {
 
 		public void insertAssignmentResolveChq(String callid,String policyno,String clientno,String name,String finalremark,String remark
 				,List<MapSqlParameterSource> paramList);
+
 }
