@@ -3493,7 +3493,7 @@ public class ChequeReprocessingModel {
 
 
 
-	public ChequeReprocessingModel(String recordId,String chequeNo,String accountNo, String amt, String prn,String paytRefno
+	public ChequeReprocessingModel(String recordId,String chequeNo,String accountNo, String amt, String paytRefno,String prn
 			) {   //6 stop payment file 
 		super();
 		this.recordId = recordId;

@@ -76,21 +76,19 @@ public class ChequeUploadController {
 //
 //			fileProcessor = context.getBean(ChequeTOTUpl.class);
 
-		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {    //done without texting
+		} else if ("PRN req".equalsIgnoreCase(dropdownfiles)) {   
 
 
 			fileProcessor = context.getBean(PrnRequireUpload.class);
 
-		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) {   //done
-
+		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) { 
 
 			fileProcessor = context.getBean(MWPAQueryUpload.class);
 
-		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
-
+		} else if ("SCWF".equalsIgnoreCase(dropdownfiles.trim())) {
 			fileProcessor = context.getBean(SCWFUpload.class);
 
-		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
+		} else if ("Stale".equalsIgnoreCase(dropdownfiles.trim())) { 
 
 			fileProcessor = context.getBean(StaleUpload.class);
 
@@ -108,7 +106,7 @@ public class ChequeUploadController {
 		} else if ("Unclaim Reversal".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(UnclaimReversalChequeUpload.class);
-		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {  //done without texting
+		} else if ("Unclaim".equalsIgnoreCase(dropdownfiles.trim())) {  
 
 			fileProcessor = context.getBean(UnclaimChequeUpload.class);
 		} else if ("SCWF Reversal Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -120,16 +118,16 @@ public class ChequeUploadController {
 		} else if ("IPRU Name Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(IPRUNameConfirmationChequeUpload.class);
-		} else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) { //done  without texting
+		} else if ("ReconReply".equalsIgnoreCase(dropdownfiles.trim())) { 
 
 			fileProcessor = context.getBean(ReconReplyChequeController.class);
-		} else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {  //done without texting
+		} else if ("CHQ NAME CHKEICNG Status".equalsIgnoreCase(dropdownfiles.trim())) {  
 
 			fileProcessor = context.getBean(ChqNameChekicngStatusController.class);
-		} else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
+		} else if ("SCWF Confirmation".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqSCWFConfirmUPlController.class);
-		} else if ("Repat Status".equalsIgnoreCase(dropdownfiles.trim())) { //done without texting
+		} else if ("Repat Status".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqRepatStatusUploadController.class);
 		}else if ("Goukar".equalsIgnoreCase(dropdownfiles.trim())) {

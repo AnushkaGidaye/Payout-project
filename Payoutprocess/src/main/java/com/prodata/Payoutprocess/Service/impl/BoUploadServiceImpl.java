@@ -814,28 +814,9 @@ public class BoUploadServiceImpl implements BoUploadService {
 		return Bouplrepo.insertReconTeamReply(sql, paramList);
 	}
 
-//	@Override
-//	public void insertReconTeamReply(String date, String callId, String paymentRequestNo, String chequeDate,
-//			String chequeNo, String chequeDateF, String customerName, String clientID, String amt, String reconStatus,
-//			List<MapSqlParameterSource> paramList) {
-//		MapSqlParameterSource param = new MapSqlParameterSource();
-//		param.addValue("date", date);
-//		param.addValue("callId", callId);
-//		param.addValue("paymentRequestNo", paymentRequestNo);
-//		param.addValue("chequeDate", chequeDate);
-//		param.addValue("chequeNo", chequeNo);
-//		param.addValue("chequeDateF", chequeDateF);
-//		param.addValue("customerName", customerName);
-//		param.addValue("clientID", clientID);
-//		param.addValue("amt", amt);
-//		param.addValue("reconStatus", reconStatus);
-//		paramList.add(param);
-//
-//	}
-
 	@Override
-	public void insertReconTeamReply(Date date, String callId, BigInteger paymentRequestNo, Date chequeDate,
-			BigInteger chequeNo, Date chequeDateF, String customerName, BigInteger clientID, Double amt, String reconStatus,
+	public void insertReconTeamReply(String date, String callId, String paymentRequestNo, String chequeDate,
+			String chequeNo, String chequeDateF, String customerName, String clientID, String amt, String reconStatus,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("date", date);
@@ -851,6 +832,25 @@ public class BoUploadServiceImpl implements BoUploadService {
 		paramList.add(param);
 
 	}
+
+//	@Override
+//	public void insertReconTeamReply(Date date, String callId, BigInteger paymentRequestNo, Date chequeDate,
+//			BigInteger chequeNo, Date chequeDateF, String customerName, BigInteger clientID, Double amt, String reconStatus,
+//			List<MapSqlParameterSource> paramList) {
+//		MapSqlParameterSource param = new MapSqlParameterSource();
+//		param.addValue("date", date);
+//		param.addValue("callId", callId);
+//		param.addValue("paymentRequestNo", paymentRequestNo);
+//		param.addValue("chequeDate", chequeDate);
+//		param.addValue("chequeNo", chequeNo);
+//		param.addValue("chequeDateF", chequeDateF);
+//		param.addValue("customerName", customerName);
+//		param.addValue("clientID", clientID);
+//		param.addValue("amt", amt);
+//		param.addValue("reconStatus", reconStatus);
+//		paramList.add(param);
+//
+//	}
 
 	// ================================================================================================================================================================================================
 

@@ -1393,7 +1393,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		final String query = "select 'C',chequeNo,'000405133635',Amount,'',prn from [payout].[dbo].[cheque_reprocessing_revalidation] Where Status2='Open' and holdflag='N' and OneRupeeFlag='Y' and convert(date,currentdate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		//System.out.println(" " + query);
+		System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
 			@Override
 			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
