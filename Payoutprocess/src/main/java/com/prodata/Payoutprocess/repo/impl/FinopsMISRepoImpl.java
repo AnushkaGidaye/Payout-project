@@ -293,7 +293,9 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Dinesh Rajbhar' ,OWNERSHIP='CAMS - MUMBAI',OwnerWiseSubtypes=CONCAT (OwnerWiseSubtypes,' (GL)')  "
 				+ "where PD_OWNERSHIP='Priya P' and ChannelDescription='ICICI Channel' and OwnerWiseSubtypes in ('New Business Refund','Freelook & Refund of Premium')");
-		
+	
+	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set PayoutSpoc='Dinesh Rajbhar' where  OwnerWiseSubtypes in ('New Business Refund (GL)','Freelook & Refund of Premium (GL)')");
+	    
 		jdbctemplate.update("INSERT INTO tbl_FinopsMISBaseFileCallClose SELECT * FROM [payout].[dbo].[tbl_FinopsMISBaseFile]   where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
 		
 		jdbctemplate.update("delete [payout].[dbo].[tbl_FinopsMISBaseFile] where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
@@ -580,6 +582,14 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	}
 	
 	
+	@Override
+	public List<FinopsPayoutMisModel> MisRegPenRemOthDaCount(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel' and  OWNERSHIP='DATAMATICS' group by RegulatoryTAT,\r\n"
+				+ "Ageing ,OWNERSHIP order by RegulatoryTAT,Ageing,OWNERSHIP",
+		new FinopsCaseCountRowMapper(),regulatoryTAT);
+	    return l;
+	}
 
 	
 	@Override
@@ -593,9 +603,29 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 
 
 	@Override
+	public List<FinopsPayoutMisModel> MisNonRegPenRemOthDaCount(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel' and  OWNERSHIP='DATAMATICS' group by RegulatoryTAT,\r\n"
+				+ "Ageing ,OWNERSHIP order by RegulatoryTAT,Ageing,OWNERSHIP",
+		new FinopsCaseCountRowMapper(),regulatoryTAT);
+	    return l;
+	}
+
+
+	@Override
 	public List<FinopsPayoutMisModel> MisNonRegPenRemIcIPRUCount(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
 				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel' and  OWNERSHIP='IPRU' group by RegulatoryTAT,\r\n"
+				+ "Ageing ,OWNERSHIP order by RegulatoryTAT,Ageing,OWNERSHIP",
+		new FinopsCaseCountRowMapper(),regulatoryTAT);
+	    return l;
+	}
+
+	
+	@Override
+	public List<FinopsPayoutMisModel> MisNonRegPenRemIcDaCount(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel' and  OWNERSHIP='DATAMATICS' group by RegulatoryTAT,\r\n"
 				+ "Ageing ,OWNERSHIP order by RegulatoryTAT,Ageing,OWNERSHIP",
 		new FinopsCaseCountRowMapper(),regulatoryTAT);
 	    return l;
@@ -700,12 +730,35 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 		return l;
 	}
+	
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegPenRemIcDaList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, FinalREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='DATAMATICS'\r\n"
+				+ "group by RegulatoryTAT,FinalREMARK,Ageing order by RegulatoryTAT, FinalREMARK,Ageing",
+		new FinopsCaseOpenCallRemarkSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
+
+	
+	
 
 
 	@Override
 	public List<FinopsPayoutMisModel> MisRegPenRemIcIPRUCount(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
 				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel' and  OWNERSHIP='IPRU' group by RegulatoryTAT,\r\n"
+				+ "Ageing ,OWNERSHIP order by RegulatoryTAT,Ageing,OWNERSHIP",
+		new FinopsCaseCountRowMapper(),regulatoryTAT);
+	    return l;
+	}
+
+	
+	@Override
+	public List<FinopsPayoutMisModel> MisRegPenRemIcDaCount(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT,Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel' and  OWNERSHIP='DATAMATICS' group by RegulatoryTAT,\r\n"
 				+ "Ageing ,OWNERSHIP order by RegulatoryTAT,Ageing,OWNERSHIP",
 		new FinopsCaseCountRowMapper(),regulatoryTAT);
 	    return l;
@@ -920,6 +973,15 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	}
 
 	
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegPenRemOthDaList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, FinalREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='DATAMATICS'\r\n"
+				+ "group by RegulatoryTAT,FinalREMARK,Ageing order by RegulatoryTAT, FinalREMARK,Ageing",
+		new FinopsCaseOpenCallRemarkSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
 
 	
 	@Override
@@ -932,6 +994,20 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		return l;
 	}
 
+	
+
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotNonRegPenRemOthDaList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, FinalREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='DATAMATICS'\r\n"
+				+ "group by RegulatoryTAT,FinalREMARK,Ageing order by RegulatoryTAT, FinalREMARK,Ageing",
+		new FinopsCaseOpenCallRemarkSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
+
+
+	
 	
 	
 	
@@ -946,6 +1022,16 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	}
 
 
+	
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotNonRegPenRemIcDaList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, FinalREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='DATAMATICS'\r\n"
+				+ "group by RegulatoryTAT,FinalREMARK,Ageing order by RegulatoryTAT, FinalREMARK,Ageing",
+		new FinopsCaseOpenCallRemarkSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
 
 
 	@Override
@@ -1091,7 +1177,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotReasonPenRemIcList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA MUMBAI'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA - MUMBAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1127,7 +1213,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotNonRegPenReasIcList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA MUMBAI'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA - MUMBAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1136,13 +1222,23 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotRegPenReasonIcCACHList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='CAMS Chennai'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='CAMS - CHENNAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
 		return l;
 	}
 
+
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegPenReasonIcCAMUList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='CAMS - MUMBAI'\r\n"
+				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
+		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
 
 
 	
@@ -1161,7 +1257,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotNonRegPenReasonIcPDCHList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA  Chennai'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA - CHENNAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1174,6 +1270,39 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	public List<FinopsPayoutMisModel> MisPivotRegPenReasonIcDGCLList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
 				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='DGSL'\r\n"
+				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
+		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
+	
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegPenReasonIcIPRUList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='IPRU'\r\n"
+				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
+		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
+
+
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegPenReasonIcDataList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='DATAMATICS'\r\n"
+				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
+		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
+
+	
+	
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegPenReasonIcDAList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='DATAMATICS'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1195,7 +1324,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotRegPenReasonOthPDMUList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='PRODATA MUMBAI'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='PRODATA - MUMBAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1205,7 +1334,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotRegPenReasonOthPDCHList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='PRODATA  Chennai'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='PRODATA - Chennai'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1226,7 +1355,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotRegPenReasonOthCACHList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='CAMS Chennai'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='CAMS - CHENNAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1238,7 +1367,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotRegPenReasonOthCAMUList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='CAMS MUMBAI'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='CAMS - MUMBAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1258,10 +1387,21 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	}
 
 	
+
+	@Override
+	public List<FinopsPayoutMisModel> MisPivotRegPenReasonOthDaList(String regulatoryTAT) {
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='Other Channel'  and OWNERSHIP='DATAMATICS'\r\n"
+				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
+		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
+		
+		return l;
+	}
+
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotNonRegPenReasonIcCACHList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='CAMS Chennai'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='CAMS - CHENNAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		
@@ -1283,14 +1423,6 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		return finops;
 	}
 
-	
-
-
-
-
-
-	
-
 	}
 
 
@@ -1303,6 +1435,9 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	    return l;
 	}
 
+
+	
+	
 
 
 	
