@@ -2173,7 +2173,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public List<SurrenderModel> SurrenderPolicyHoldExport() {
 
-		final String query = "select recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, days, ageing, Vendor, Current_Status, holdsubtype, holdcallid from tbl_surrender where Current_Status='Policy on Hold'";
+		final String query = "select recvddatedateformat, subtype, callcategory, callid, policyno, callsource, location1, days, ageing, Vendor, Current_Status, holdsubtype, holdcallid from tbl_surrender where holdflag='Y' and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
