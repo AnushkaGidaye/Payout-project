@@ -1435,18 +1435,86 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	    return l;
 	}
 
+	@Override
+	public List<FinopsPayoutMisModel> holdIcCount() {
+     List<FinopsPayoutMisModel> l=jdbctemplate.query("select Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+     		+ "where ChannelDescription='ICICI Channel' and HOLD is not null  group by  Ageing order by Ageing", new FinopsHoldRowMapper());
+     
+		return l;
+	}
 
+
+	@Override
+	public List<FinopsPayoutMisModel> holdOthCount() {
+	     List<FinopsPayoutMisModel> l=jdbctemplate.query("select Ageing,count(*) as count from tbl_FinopsMISBaseFile \r\n"
+	      		+ "where ChannelDescription='Other Channel' and HOLD is not null  group by  Ageing order by Ageing", new FinopsHoldRowMapper());
+	      
+	 		return l;
+	}
+	
+	private static class FinopsHoldRowMapper implements RowMapper<FinopsPayoutMisModel>{
+
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+              FinopsPayoutMisModel finops=new FinopsPayoutMisModel();
+              finops.setAgeing(rs.getString("Ageing"));
+              finops.setCount(rs.getInt("count"));
+              
+			return finops;
+		}
+		
+	}
 	
 	
 
 
+	@Override
+	public List<FinopsPayoutMisModel> holdIcList() {
+    
+	List<FinopsPayoutMisModel> l=jdbctemplate.query("select [HOLD],Ageing ,COUNT(*) as count from tbl_FinopsMISBaseFile where ChannelDescription='ICICI Channel'\r\n"
+			+ " and [HOLD] is not null group by [HOLD],Ageing order by [HOLD],Ageing",new FinopsHoldListRowMapper());
 	
+		return l;
+	}
+
+	@Override
+	public List<FinopsPayoutMisModel> holdOthList() {
+	    
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select [HOLD],Ageing ,COUNT(*) as count from tbl_FinopsMISBaseFile where ChannelDescription='Other Channel'\r\n"
+				+ " and [HOLD] is not null group by [HOLD],Ageing order by [HOLD],Ageing",new FinopsHoldListRowMapper());
+		
+			return l;
+	}
 	
+	private static class FinopsHoldListRowMapper implements RowMapper<FinopsPayoutMisModel>{
+
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+			FinopsPayoutMisModel finops=new FinopsPayoutMisModel();
+			finops.setHold(rs.getString("HOLD"));
+			finops.setAgeing(rs.getNString("Ageing"));
+			finops.setCount(rs.getInt("count"));
+			return finops;
+		}
+		
+	}
+
+
 
 	
-
 	
-
-	
-
 }
+	
+
+
+	
+	
+
+	
+
+	
+
+	
+
+
