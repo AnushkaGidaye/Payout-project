@@ -251,6 +251,17 @@ public interface FinopsMisRepo {
 	    List<FinopsPayoutMisModel> MisPivotNonRegPenResIcCAMUList(String regulatoryTAT);
 
 	    List<FinopsPayoutMisModel> MisPivotNonRegPenResIcIPRUList(String regulatoryTAT);
+	    
+	    
+	    List<FinopsPayoutMisModel> holdIcCount();
+	    
+	    List<FinopsPayoutMisModel> holdOthCount();
+
+	    
+	    List<FinopsPayoutMisModel> holdIcList();
+	    
+	    List<FinopsPayoutMisModel> holdOthList();
+
 
 
 

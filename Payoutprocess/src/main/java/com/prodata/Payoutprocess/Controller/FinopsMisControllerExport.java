@@ -13679,6 +13679,512 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
     }
 
+    
+    private void nineHoldTable(XSSFWorkbook  workbook,XSSFSheet sheet1){
+		 
+	 
+	 List<FinopsPayoutMisModel> holdIcCount=finopsMISRepoImpl.holdIcCount();
+	    
+	 List<FinopsPayoutMisModel> holdIcList=finopsMISRepoImpl.holdIcList();
+	 
+	 List<FinopsPayoutMisModel> holdOthCount=finopsMISRepoImpl.holdOthCount();
+	    
+	 List<FinopsPayoutMisModel> holdOthList=finopsMISRepoImpl.holdOthList();
+	 
+	 ++prorow;
+	 
+	 XSSFRow rowHeader09 = sheet1.createRow(++prorow);
+	XSSFCell headerCell023 = rowHeader09.createCell(0);
+
+	XSSFRow rowHeader10 = sheet1.createRow(++prorow);
+	XSSFCell headerCell024 = rowHeader10.createCell(0);
+	XSSFCell headerCell026 = rowHeader10.createCell(1);
+	XSSFCell headerCell027 = rowHeader10.createCell(2);
+	XSSFCell headerCell028 = rowHeader10.createCell(3);
+	XSSFCell headerCell029 = rowHeader10.createCell(4);
+	XSSFCell headerCell030 = rowHeader10.createCell(5);
+	XSSFCell headerCell031 = rowHeader10.createCell(6);
+	XSSFCell headerCell032 = rowHeader10.createCell(7);
+
+	XSSFFont font30 = workbook.createFont();
+	font30.setFontName("Mulish SemiBold");
+	font30.setFontHeightInPoints((short) 11);
+	font30.setBold(false);
+
+	XSSFFont font31 = workbook.createFont();
+	font31.setFontName("Mulish SemiBold");
+	font31.setColor(IndexedColors.WHITE.getIndex());
+	font31.setBold(true);
+	font31.setFontHeightInPoints((short) 11);
+
+	XSSFFont font32 = workbook.createFont();
+	font32.setFontName("Mulish SemiBold");
+	font32.setColor(IndexedColors.BLACK.getIndex());
+	font32.setBold(true);
+	font32.setFontHeightInPoints((short) 11);
+
+	DataFormat fmt6 = workbook.createDataFormat();
+	CellStyle cellStyle31 = workbook.createCellStyle();
+	cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+	XSSFCellStyle style30 = workbook.createCellStyle();
+	style30.setFont(font31);
+	style30.setDataFormat(fmt6.getFormat("@"));
+	style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+	style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+	style30.setBorderTop(BorderStyle.THIN);
+	style30.setBorderBottom(BorderStyle.THIN);
+	style30.setBorderRight(BorderStyle.THIN);
+	style30.setBorderLeft(BorderStyle.THIN);
+//sheet1.addMergedRegion(CellRangeAddress.valueOf("E2:H2"));
+
+	XSSFCellStyle style32 = workbook.createCellStyle();
+	style32.setFont(font32);
+	style32.setDataFormat(fmt6.getFormat("@"));
+	style32.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+	style32.setFillPattern(CellStyle.SOLID_FOREGROUND);
+	style32.setBorderTop(BorderStyle.THIN);
+	style32.setBorderBottom(BorderStyle.THIN);
+	style32.setBorderRight(BorderStyle.THIN);
+	style32.setBorderLeft(BorderStyle.THIN);
+
+	XSSFCellStyle style31 = workbook.createCellStyle();
+	style31.setFont(font30);
+	style31.setDataFormat(fmt6.getFormat("@"));
+	style31.setBorderTop(BorderStyle.THIN);
+	style31.setBorderBottom(BorderStyle.THIN);
+	style31.setBorderRight(BorderStyle.THIN);
+	style31.setBorderLeft(BorderStyle.THIN);
+	
+	XSSFCellStyle styleRighAlign = workbook.createCellStyle();
+	styleRighAlign.setFont(font30);
+	styleRighAlign.setAlignment(HorizontalAlignment.RIGHT);
+	styleRighAlign.setDataFormat(fmt6.getFormat("@"));
+	styleRighAlign.setBorderTop(BorderStyle.THIN);
+	styleRighAlign.setBorderBottom(BorderStyle.THIN);
+	styleRighAlign.setBorderRight(BorderStyle.THIN);
+	styleRighAlign.setBorderLeft(BorderStyle.THIN);
+	
+	XSSFCellStyle styleRighAlignICOTH = workbook.createCellStyle();
+	styleRighAlignICOTH.setFont(font32);
+	styleRighAlignICOTH.setDataFormat(fmt6.getFormat("@"));
+	styleRighAlignICOTH.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+	styleRighAlignICOTH.setFillPattern(CellStyle.SOLID_FOREGROUND);
+	styleRighAlignICOTH.setAlignment(HorizontalAlignment.RIGHT);
+	styleRighAlignICOTH.setBorderTop(BorderStyle.THIN);
+	styleRighAlignICOTH.setBorderBottom(BorderStyle.THIN);
+	styleRighAlignICOTH.setBorderRight(BorderStyle.THIN);
+	styleRighAlignICOTH.setBorderLeft(BorderStyle.THIN);
+	
+	
+	XSSFCellStyle styleRighAligngt = workbook.createCellStyle();
+	styleRighAligngt.setFont(font31);
+	styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+	styleRighAligngt.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+	styleRighAligngt.setFillPattern(CellStyle.SOLID_FOREGROUND);
+	styleRighAligngt.setAlignment(HorizontalAlignment.RIGHT);
+	styleRighAligngt.setBorderTop(BorderStyle.THIN);
+	styleRighAligngt.setBorderBottom(BorderStyle.THIN);
+	styleRighAligngt.setBorderRight(BorderStyle.THIN);
+	styleRighAligngt.setBorderLeft(BorderStyle.THIN);
+
+
+	headerCell023.setCellValue("TAT Wise Sub Types Open Call");
+	headerCell023.setCellStyle(style30);
+
+	headerCell024.setCellValue("Hold Reason");
+	headerCell024.setCellStyle(style30);
+
+	
+
+	headerCell026.setCellValue("> 15 Days");
+	headerCell026.setCellStyle(style30);
+
+	headerCell027.setCellValue("11-15 Days");
+	headerCell027.setCellStyle(style30);
+
+	headerCell028.setCellValue("7-10 Days");
+	headerCell028.setCellStyle(style30);
+
+	headerCell029.setCellValue("5-6 Days");
+	headerCell029.setCellStyle(style30);
+
+	headerCell030.setCellValue("2-4 Days");
+	headerCell030.setCellStyle(style30);
+
+	headerCell031.setCellValue("0-1 Days");
+	headerCell031.setCellStyle(style30);
+
+	headerCell032.setCellValue("Grand Total");
+	headerCell032.setCellStyle(style30);
+
+	
+	int dhic15 = 0, dhic11 = 0, dhicp7 = 0, dhicp5 = 0, dhic2 = 0, dhic = 0;
+	String remarkrpic1 = "ICICI Channel";
+
+	++prorow;
+	
+	
+
+	for (int indx = 0; indx < holdIcCount.size(); indx++) {
+		XSSFRow rowHeaderpd = sheet1.createRow(prorow);
+		XSSFCell headerCellhold1 = rowHeaderpd.createCell(0);
+		XSSFCell headerCellhold2 = rowHeaderpd.createCell(1);
+		XSSFCell headerCellhold3 = rowHeaderpd.createCell(2);
+		XSSFCell headerCellhold4 = rowHeaderpd.createCell(3);
+		XSSFCell headerCellhold5 = rowHeaderpd.createCell(4);
+		XSSFCell headerCellhold6 = rowHeaderpd.createCell(5);
+		XSSFCell headerCellhold7 = rowHeaderpd.createCell(6);
+		XSSFCell headerCellhold8 = rowHeaderpd.createCell(7);
+
+//		//System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
+//		//System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
+
+		if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
+			dhic15 += holdIcCount.get(indx).getCount();
+		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+			dhic11 += holdIcCount.get(indx).getCount();
+		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+			dhicp7 += holdIcCount.get(indx).getCount();
+		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			dhicp5 += holdIcCount.get(indx).getCount();
+		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+			dhic2 += holdIcCount.get(indx).getCount();
+		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+			dhic += holdIcCount.get(indx).getCount();
+		}
+
+		headerCellhold1.setCellValue(remarkrpic1);
+		headerCellhold1.setCellStyle(style32);
+
+		
+
+		headerCellhold2.setCellValue(dhic15 == 0 ? "" :formatter.format(dhic15));
+		headerCellhold2.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold3.setCellValue(dhic11 == 0 ? "" : formatter.format(dhic11));
+		headerCellhold3.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold4.setCellValue(dhicp7 == 0 ? "" : formatter.format(dhicp7));
+		headerCellhold4.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold5.setCellValue(dhicp5 == 0 ? "" :  formatter.format(dhicp5));
+		headerCellhold5.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold6.setCellValue(dhic2 == 0 ? "" :formatter.format(dhic2));
+		headerCellhold6.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold7.setCellValue(dhic == 0 ? "" : formatter.format(dhic));
+		headerCellhold7.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold8.setCellValue(formatter.format(dhic15 + dhic11 + dhicp7 + dhicp5 + dhic2 + dhic));
+		headerCellhold8.setCellStyle(styleRighAlignICOTH);
+	}
+
+	// hold ic list 
+	
+	int dhil15 = 0, dhil11 = 0, dhil7 = 0, dhil5 = 0, dhil2 = 0, dhil = 0;
+	String remark1 = "";
+
+	
+	List<FinOppsModel> holdIcLi = new ArrayList<>();
+	
+
+
+	for (int indx = 0; indx < holdIcList.size(); indx++) {
+
+		if (holdIcList.get(indx) != null && !remark1.equalsIgnoreCase(holdIcList.get(indx).getHold())) {
+			if((remark1!=null && !remark1.equals("") )) {
+				
+
+       	FinOppsModel holdModel = new FinOppsModel(remark1,
+       			String.valueOf(dhil15), 
+       			String.valueOf(dhil11), 
+       			String.valueOf(dhil7), 
+       			String.valueOf(dhil5), 
+       			String.valueOf(dhil2),
+       			String.valueOf(dhil),
+       			String.valueOf(dhil15 + dhil11 + dhil7 + dhil5 + dhil2 + dhil));
+       	holdIcLi.add(holdModel);
+       		
+			}
+//			System.out.println(" Hold remark " + holdIcList.get(indx).getHold());
+
+			remark1 = holdIcList.get(indx).getHold();
+			dhil15 = 0;
+			dhil11 = 0;
+			dhil7 = 0;
+			dhil5 = 0;
+			dhil2 = 0;
+			dhil = 0;
+
+		}
+		
+		if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
+			dhil15 += holdIcList.get(indx).getCount();
+		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+			dhil11 += holdIcList.get(indx).getCount();
+		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			dhil7 += holdIcList.get(indx).getCount();
+		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			dhil5 += holdIcList.get(indx).getCount();
+		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+			dhil2 += holdIcList.get(indx).getCount();
+		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+			dhil += holdIcList.get(indx).getCount();
+		}
+	
+}
+
+	
+	FinOppsModel holdModel = new FinOppsModel(remark1,
+			String.valueOf(dhil15), 
+			String.valueOf(dhil11), 
+			String.valueOf(dhil7), 
+			String.valueOf(dhil5), 
+			String.valueOf(dhil2),
+			String.valueOf(dhil),
+			String.valueOf(dhil15 + dhil11 + dhil7 + dhil5 + dhil2 + dhil));
+	holdIcLi.add(holdModel);
+	
+	Collections.sort(holdIcLi, new Comparator<FinOppsModel>() {
+	    @Override
+	    public int compare(FinOppsModel a1, FinOppsModel a2) {
+	        return Integer.parseInt(a2.getgTotal()) - Integer.parseInt( a1.getgTotal());
+	    }
+	});
+	
+	
+	
+	
+	
+	for(FinOppsModel model : holdIcLi) {
+		
+		XSSFRow rowHeaderpv = sheet1.createRow(++prorow);
+		XSSFCell headerCellpro = rowHeaderpv.createCell(0);
+		XSSFCell headerCellpro1 = rowHeaderpv.createCell(1);
+		XSSFCell headerCellpro2 = rowHeaderpv.createCell(2);
+		XSSFCell headerCellpro3 = rowHeaderpv.createCell(3);
+		XSSFCell headerCellpro4 = rowHeaderpv.createCell(4);
+		XSSFCell headerCellpro5 = rowHeaderpv.createCell(5);
+		XSSFCell headerCellpro6 = rowHeaderpv.createCell(6);
+		XSSFCell headerCellpro7 = rowHeaderpv.createCell(7);
+
+		headerCellpro.setCellValue(model.getRegChannelSubType());
+		headerCellpro.setCellStyle(style31);
+
+
+		headerCellpro1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+		headerCellpro1.setCellStyle(styleRighAlign);
+
+		headerCellpro2.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
+		headerCellpro2.setCellStyle(styleRighAlign);
+
+		headerCellpro3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+		headerCellpro3.setCellStyle(styleRighAlign);
+
+		headerCellpro4.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD5_6())));
+		headerCellpro4.setCellStyle(styleRighAlign);
+
+		headerCellpro5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+		headerCellpro5.setCellStyle(styleRighAlign);
+
+		headerCellpro6.setCellValue(model.getD0_1().equals("0") ? "": formatter.format(Integer.parseInt(model.getD0_1())));
+		headerCellpro6.setCellStyle(styleRighAlign);
+
+		headerCellpro7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+		headerCellpro7.setCellStyle(styleRighAlign);
+
+	}
+	
+	
+
+	int dhoth15 = 0, dhoth11 = 0, dhoth7 = 0, dhoth5 = 0, dhoth2 = 0, dhoth = 0;
+	String remarkhold = "Other Channel";
+
+	++prorow;
+	
+	
+
+	for (int indx = 0; indx < holdOthCount.size(); indx++) {
+		XSSFRow rowHeaderpd = sheet1.createRow(prorow);
+		XSSFCell headerCellhold1 = rowHeaderpd.createCell(0);
+		XSSFCell headerCellhold2 = rowHeaderpd.createCell(1);
+		XSSFCell headerCellhold3 = rowHeaderpd.createCell(2);
+		XSSFCell headerCellhold4 = rowHeaderpd.createCell(3);
+		XSSFCell headerCellhold5 = rowHeaderpd.createCell(4);
+		XSSFCell headerCellhold6 = rowHeaderpd.createCell(5);
+		XSSFCell headerCellhold7 = rowHeaderpd.createCell(6);
+		XSSFCell headerCellhold8 = rowHeaderpd.createCell(7);
+
+//		//System.out.println("Ageing value: " + RegIcicount.get(indx).getCount());
+//		//System.out.println("Ageing value: " + RegIcicount.get(indx).getAgeing());
+
+		if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
+			dhoth15 += holdOthCount.get(indx).getCount();
+		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+			dhoth11 += holdOthCount.get(indx).getCount();
+		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+			dhoth7 += holdOthCount.get(indx).getCount();
+		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			dhoth5 += holdOthCount.get(indx).getCount();
+		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+			dhoth2 += holdOthCount.get(indx).getCount();
+		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+			dhoth += holdOthCount.get(indx).getCount();
+		}
+
+		headerCellhold1.setCellValue(remarkhold);
+		headerCellhold1.setCellStyle(style32);
+
+		
+
+		headerCellhold2.setCellValue(dhoth15 == 0 ? "" :formatter.format(dhoth15));
+		headerCellhold2.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold3.setCellValue(dhoth11 == 0 ? "" : formatter.format(dhoth11));
+		headerCellhold3.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold4.setCellValue(dhoth7 == 0 ? "" : formatter.format(dhoth7));
+		headerCellhold4.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold5.setCellValue(dhoth5 == 0 ? "" :  formatter.format(dhoth5));
+		headerCellhold5.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold6.setCellValue(dhoth2 == 0 ? "" :formatter.format(dhoth2));
+		headerCellhold6.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold7.setCellValue(dhoth == 0 ? "" : formatter.format(dhoth));
+		headerCellhold7.setCellStyle(styleRighAlignICOTH);
+
+		headerCellhold8.setCellValue(formatter.format(dhoth15 + dhoth11 + dhoth7 + dhoth5 + dhoth2 + dhoth));
+		headerCellhold8.setCellStyle(styleRighAlignICOTH);
+	}
+
+	// hold Other list 
+	
+	int dhothl15 = 0, dhothl11 = 0, dhothl7 = 0, dhothl5 = 0, dhothl2 = 0, dhothl = 0;
+	String remark = "";
+
+	
+	List<FinOppsModel> holdOthLi = new ArrayList<>();
+	
+
+
+	for (int indx = 0; indx < holdOthList.size(); indx++) {
+
+		if (holdOthList.get(indx) != null && !remark.equalsIgnoreCase(holdOthList.get(indx).getHold())) {
+			
+
+			if((remark!=null && !remark.equals("") )) {
+				
+//				System.out.println(" Hold after  " + holdIcList.get(indx).getHold());
+
+
+       	FinOppsModel holdOthModel = new FinOppsModel(remark,
+       			String.valueOf(dhothl15), 
+       			String.valueOf(dhothl11), 
+       			String.valueOf(dhothl7), 
+       			String.valueOf(dhothl5), 
+       			String.valueOf(dhothl2),
+       			String.valueOf(dhothl),
+       			String.valueOf(dhothl15 + dhothl11 + dhothl7 + dhothl5 + dhothl2 + dhothl));
+       	holdOthLi.add(holdOthModel);
+       		
+			}
+//			System.out.println(" Hold remark " + holdIcList.get(indx).getHold());
+
+			remark = holdOthList.get(indx).getHold();
+			dhothl15 = 0;
+			dhothl11 = 0;
+			dhothl7 = 0;
+			dhothl5 = 0;
+			dhothl2 = 0;
+			dhothl = 0;
+
+		}
+		
+		if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("> 15 Days")) {
+			dhothl15 += holdOthList.get(indx).getCount();
+		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+			dhothl11 += holdOthList.get(indx).getCount();
+		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			dhothl7 += holdOthList.get(indx).getCount();
+		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			dhothl5 += holdOthList.get(indx).getCount();
+		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+			dhothl2 += holdOthList.get(indx).getCount();
+		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+			dhothl += holdOthList.get(indx).getCount();
+		}
+	
+}
+
+	
+	FinOppsModel holdOthModel = new FinOppsModel(remark,
+			String.valueOf(dhothl15), 
+			String.valueOf(dhothl11), 
+			String.valueOf(dhothl7), 
+			String.valueOf(dhothl5), 
+			String.valueOf(dhothl2),
+			String.valueOf(dhothl),
+			String.valueOf(dhothl15 + dhothl11 + dhothl7 + dhothl5 + dhothl2 + dhothl));
+	holdOthLi.add(holdOthModel);
+		
+
+	
+	Collections.sort(holdOthLi, new Comparator<FinOppsModel>() {
+	    @Override
+	    public int compare(FinOppsModel a1, FinOppsModel a2) {
+	        return Integer.parseInt(a2.getgTotal()) - Integer.parseInt( a1.getgTotal());
+	    }
+	});
+	
+	
+	
+	
+	
+	for(FinOppsModel model : holdOthLi) {
+		
+		XSSFRow rowHeaderpv = sheet1.createRow(++prorow);
+		XSSFCell headerCellpro = rowHeaderpv.createCell(0);
+		XSSFCell headerCellpro1 = rowHeaderpv.createCell(1);
+		XSSFCell headerCellpro2 = rowHeaderpv.createCell(2);
+		XSSFCell headerCellpro3 = rowHeaderpv.createCell(3);
+		XSSFCell headerCellpro4 = rowHeaderpv.createCell(4);
+		XSSFCell headerCellpro5 = rowHeaderpv.createCell(5);
+		XSSFCell headerCellpro6 = rowHeaderpv.createCell(6);
+		XSSFCell headerCellpro7 = rowHeaderpv.createCell(7);
+
+		headerCellpro.setCellValue(model.getRegChannelSubType());
+		headerCellpro.setCellStyle(style31);
+
+
+		headerCellpro1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+		headerCellpro1.setCellStyle(styleRighAlign);
+
+		headerCellpro2.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
+		headerCellpro2.setCellStyle(styleRighAlign);
+
+		headerCellpro3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+		headerCellpro3.setCellStyle(styleRighAlign);
+
+		headerCellpro4.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD5_6())));
+		headerCellpro4.setCellStyle(styleRighAlign);
+
+		headerCellpro5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+		headerCellpro5.setCellStyle(styleRighAlign);
+
+		headerCellpro6.setCellValue(model.getD0_1().equals("0") ? "": formatter.format(Integer.parseInt(model.getD0_1())));
+		headerCellpro6.setCellStyle(styleRighAlign);
+
+		headerCellpro7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+		headerCellpro7.setCellStyle(styleRighAlign);
+
+	}
+
+    }
+    
   //==============================================================================================================================================================================================
 
 	@Override
@@ -13700,11 +14206,16 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 		  fifthhRegPenRemSubyTypeTable(workbook, sheet1);
 
-			sixthNonRegPenRemTable(workbook, sheet1);
+		  sixthNonRegPenRemTable(workbook, sheet1);
 			
-			  sevRegPenReasonSubTable (workbook, sheet1) ;
+		  sevRegPenReasonSubTable (workbook, sheet1) ;
 			  
-			  eigNonRegPenReasonSubTable (workbook, sheet1) ;
+		  eigNonRegPenReasonSubTable (workbook, sheet1) ;
+		  
+		   nineHoldTable(workbook,sheet1);
+		   
+		
+		
 		
 	        
 		    XSSFSheet sheet = workbook.createSheet("Sheet1");
