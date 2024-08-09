@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
@@ -38,6 +39,9 @@ public class FreelookSPCCreation implements ExportProcessor{
 
 	@Autowired
 	FreelookRepo freelookRepo;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 	
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
@@ -135,6 +139,7 @@ public class FreelookSPCCreation implements ExportProcessor{
 		  
 		  	}
 		
+
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");

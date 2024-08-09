@@ -5,7 +5,7 @@ public class Export_SamplingFile_Second {
 	
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
 	clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
-	setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,makerCheckerStatus,checkername;
+	setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,makerCheckerStatus,checkername,onersname,bankRemark;
 
 	public String getContractNo() {
 		return contractNo;
@@ -207,37 +207,35 @@ public class Export_SamplingFile_Second {
 		this.checkername = checkername;
 	}
 
+	public String getOnersname() {
+		return onersname;
+	}
+
+	public void setOnersname(String onersname) {
+		this.onersname = onersname;
+	}
+
+	public String getBankRemark() {
+		return bankRemark;
+	}
+
+	public void setBankRemark(String bankRemark) {
+		this.bankRemark = bankRemark;
+	}
+  	 
+
 	/**
-	 * @param contractNo
-	 * @param applicationNo
-	 * @param paymentMode
-	 * @param bankAccNo
-	 * @param ifscCode
-	 * @param nmCode
-	 * @param bankName
-	 * @param branchName
-	 * @param custFullName
-	 * @param clientNumber
-	 * @param remarks
-	 * @param finalRemarks
-	 * @param discrepancyReason
-	 * @param processByName
-	 * @param processByDate
-	 * @param deuDate
-	 * @param bankproof
-	 * @param setdiscrepancy
 	 * @param bankStatus
-	 * @param bankremark
-	 * @param re1custName
-	 * @param maturitydate
-	 * @param type
-	 * @param makerCheckerStatus
-	 * @param checkername
 	 */
+	public Export_SamplingFile_Second(String bankStatus) {
+		super();
+	}
+
 	public Export_SamplingFile_Second(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
-			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
-			String clientNumber, String remarks, String finalRemarks, String discrepancyReason, String processByName,
-			String makerCheckerStatus,String checkername, String processByDate, String maturitydate, String type) {
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,String onersname,
+			String bankStatus, String bankRemark,String clientNumber, String remarks, String finalRemarks, 
+			String discrepancyReason, String processByName,String makerCheckerStatus,String checkername, 
+			String processByDate, String maturitydate, String type) {
  		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
 		this.paymentMode = paymentMode;
@@ -247,6 +245,9 @@ public class Export_SamplingFile_Second {
 		this.bankName = bankName;
 		this.branchName = branchName;
 		this.custFullName = custFullName;
+		this.onersname = onersname;
+		this.bankStatus = bankStatus;
+		this.bankRemark = bankRemark;
 		this.clientNumber = clientNumber;
 		this.remarks = remarks;
 		this.finalRemarks = finalRemarks;
@@ -257,6 +258,7 @@ public class Export_SamplingFile_Second {
 		this.processByDate = processByDate;
  		this.maturitydate = maturitydate;
 		this.type = type;
+
 	}
 
 	@Override
@@ -269,7 +271,8 @@ public class Export_SamplingFile_Second {
 				+ processByDate + ", deuDate=" + deuDate + ", bankproof=" + bankproof + ", setdiscrepancy="
 				+ setdiscrepancy + ", bankStatus=" + bankStatus + ", bankremark=" + bankremark + ", re1custName="
 				+ re1custName + ", maturitydate=" + maturitydate + ", type=" + type + ", makerCheckerStatus="
-				+ makerCheckerStatus + ", checkername=" + checkername + "]";
+				+ makerCheckerStatus + ", checkername=" + checkername + ", onersname=" + onersname + ", bankRemark="
+				+ bankRemark + "]";
 	}
 
 	

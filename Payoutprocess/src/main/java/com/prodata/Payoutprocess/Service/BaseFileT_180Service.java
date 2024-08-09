@@ -31,15 +31,15 @@ public interface BaseFileT_180Service {
 
 	int getLatestCountPartial(String userName, String currentdate);
 
-	BaseFile getappDetailsPartial(String userName);
+	BaseFile getappDetailsPartial(String empId);
 
-	int updateUserPartial(String userName);
+	int updateUserPartial(String empId);
 
 	int getLatestCountNtbc(String empId, String currentdate);
 
 	BaseFile getappDetailsNtbc(String empId);
 
-	int updateUserNtbc(String userName);
+	int updateUserNtbc(String empId);
 
 	public BaseFile searchpolicyPartialOk(String policyData);
 
