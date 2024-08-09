@@ -611,8 +611,8 @@ public class BaseFile_T180Controller {
 
 			int countOfuser = baseFileServices.getLatestCountPartial(userName, currentdate);
 
-			baseFileServices.updateUserPartial(userName);
-			getData = baseFileServices.getappDetailsPartial(userName);
+			baseFileServices.updateUserPartial(empId);
+			getData = baseFileServices.getappDetailsPartial(u.getEmpid());
 
 			List<String> displaydata = baseFileServices.discripancytag();
 
@@ -658,8 +658,8 @@ public class BaseFile_T180Controller {
 
 			int countOfuser = baseFileServices.getLatestCountNtbc(userName, currentdate);
 
-			baseFileServices.updateUserNtbc(userName);
-			getData = baseFileServices.getappDetailsNtbc(userName);
+			baseFileServices.updateUserNtbc(empId);
+			getData = baseFileServices.getappDetailsNtbc(u.getEmpid());
 
 			List<String> displaydata = baseFileServices.discripancytag();
 

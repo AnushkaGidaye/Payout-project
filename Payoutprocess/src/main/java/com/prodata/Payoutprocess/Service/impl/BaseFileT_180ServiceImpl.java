@@ -1492,13 +1492,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsPartial(String userName) {
-		return companyinitiatedrepo.getappDetailsPartial(userName);
+	public BaseFile getappDetailsPartial(String empId) {
+		return companyinitiatedrepo.getappDetailsPartial(empId);
 	}
 
 	@Override
-	public int updateUserPartial(String userName) {
-		return companyinitiatedrepo.updateUserPartial(userName);
+	public int updateUserPartial(String empId) {
+		return companyinitiatedrepo.updateUserPartial(empId);
 	}
 
 	@Override
@@ -1522,13 +1522,13 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsNtbc(String userName) {
-		return companyinitiatedrepo.getappDetailsNtbc(userName);
+	public BaseFile getappDetailsNtbc(String empId) {
+		return companyinitiatedrepo.getappDetailsNtbc(empId);
 	}
 
 	@Override
-	public int updateUserNtbc(String userName) {
-		return companyinitiatedrepo.updateUserNtbc(userName);
+	public int updateUserNtbc(String empId) {
+		return companyinitiatedrepo.updateUserNtbc(empId);
 	}
 
 	@Override

@@ -409,8 +409,8 @@ public class FreelookMISExport implements ExportProcessor {
 			reprndate.setCellValue(transactionList.get(row - 1).getReprocessPrnCreationDate());
 			authdate.setCellValue(transactionList.get(row - 1).getAuthDate());
 			disbursaldate.setCellValue(transactionList.get(row - 1).getDisbursalDate());
-			assignmentremark.setCellValue(transactionList.get(row - 1).getAssignmentRemark());
-			finalremark.setCellValue(transactionList.get(row - 1).getFinalRemarkDate());
+			assignmentremark.setCellValue(transactionList.get(row - 1).getFinalRemarkDate());
+			finalremark.setCellValue(transactionList.get(row - 1).getAssignmentRemark());
 			remark.setCellValue(transactionList.get(row - 1).getRemark());
 			callclosedate.setCellValue(transactionList.get(row - 1).getCallCloseDate());
 			cordyhold.setCellValue(transactionList.get(row - 1).getCordyHoldCase());

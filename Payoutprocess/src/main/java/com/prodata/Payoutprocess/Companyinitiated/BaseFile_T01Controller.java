@@ -394,18 +394,18 @@ public class BaseFile_T01Controller {
 
 			else if ("Discrepancy".equalsIgnoreCase(status)) {
 				
-				if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
-					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-					return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
-  				}
-
-				else {
+//				if (coinitiated.getT01_onersaccno() == null || coinitiated.getT01_onersifsc()== null) {
+//					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+//					return "redirect:/baseFileT_01/dataEntryT1?status=" + status;
+//  				}
+//
+//				else {
 					basefileservices.insertdiscrepancyT01(coinitiated, policyno, false);
 					return "redirect:/baseFileT_01/Discrepancy?status=" + status;
 				}
 
  
-			}
+//			}
 		}
 				catch (Exception e) {
 				e.printStackTrace();

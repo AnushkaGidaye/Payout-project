@@ -64,6 +64,10 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell17 = rowHeader.createCell(16);
 		XSSFCell headerCell18 = rowHeader.createCell(17);
 		XSSFCell headerCell19 = rowHeader.createCell(18);
+		XSSFCell headerCell20 = rowHeader.createCell(19);
+		XSSFCell headerCell21 = rowHeader.createCell(20);
+		XSSFCell headerCell22 = rowHeader.createCell(21);
+		
 		
 
 		XSSFFont font = workbook.createFont();
@@ -108,36 +112,45 @@ public class SamplingCansoExport implements ExportProcessor {
 
 		headerCell9.setCellValue("Cust Full Name");
 		headerCell9.setCellStyle(style1);
-
-		headerCell10.setCellValue("Client Number");
+		
+		headerCell10.setCellValue("One Rs Name");
 		headerCell10.setCellStyle(style1);
-
-		headerCell11.setCellValue("Remarks");
+		
+		headerCell11.setCellValue("Bank Status");
 		headerCell11.setCellStyle(style1);
-
-		headerCell12.setCellValue("Final_Remarks");
+		
+		headerCell12.setCellValue("Bank Remark");
 		headerCell12.setCellStyle(style1);
 
-		headerCell13.setCellValue("Discrepancy Reason");
+		headerCell13.setCellValue("Client Number");
 		headerCell13.setCellStyle(style1);
 
-		headerCell14.setCellValue("Sampler Name");
+		headerCell14.setCellValue("Remarks");
 		headerCell14.setCellStyle(style1);
 
-		headerCell15.setCellValue("Maker Name");
+		headerCell15.setCellValue("Final_Remarks");
 		headerCell15.setCellStyle(style1);
-		
-		headerCell16.setCellValue("Checker Name"); 
+
+		headerCell16.setCellValue("Discrepancy Reason");
 		headerCell16.setCellStyle(style1);
-		
-		headerCell17.setCellValue("Sampling Date"); 
+
+		headerCell17.setCellValue("Sampler Name");
 		headerCell17.setCellStyle(style1);
-		
-		headerCell18.setCellValue("Due Date"); 
+
+		headerCell18.setCellValue("Maker Name");
 		headerCell18.setCellStyle(style1);
 		
-		headerCell19.setCellValue("Type");
+		headerCell19.setCellValue("Checker Name"); 
 		headerCell19.setCellStyle(style1);
+		
+		headerCell20.setCellValue("Sampling Date"); 
+		headerCell20.setCellStyle(style1);
+		
+		headerCell21.setCellValue("Due Date"); 
+		headerCell21.setCellStyle(style1);
+		
+		headerCell22.setCellValue("Type");
+		headerCell22.setCellStyle(style1);
 		
 		
 
@@ -155,16 +168,19 @@ public class SamplingCansoExport implements ExportProcessor {
 			XSSFCell bankName = empDataRow.createCell(6);
 			XSSFCell branchName = empDataRow.createCell(7);
 			XSSFCell custFullName = empDataRow.createCell(8);
-			XSSFCell clientNumber = empDataRow.createCell(9);
-			XSSFCell remarks = empDataRow.createCell(10);
-			XSSFCell finalRemarks = empDataRow.createCell(11);
-			XSSFCell discrepancyReason = empDataRow.createCell(12);
-			XSSFCell processByName = empDataRow.createCell(13);
-			XSSFCell makername = empDataRow.createCell(14);
-			XSSFCell checkername = empDataRow.createCell(15);
- 			XSSFCell processByDate = empDataRow.createCell(16);
-			XSSFCell dueDate = empDataRow.createCell(17);
-			XSSFCell type = empDataRow.createCell(18);
+			XSSFCell onersName = empDataRow.createCell(9);
+			XSSFCell bankStatus = empDataRow.createCell(10);
+			XSSFCell bankRemark = empDataRow.createCell(11);
+			XSSFCell clientNumber = empDataRow.createCell(12);
+			XSSFCell remarks = empDataRow.createCell(13);
+			XSSFCell finalRemarks = empDataRow.createCell(14);
+			XSSFCell discrepancyReason = empDataRow.createCell(15);
+			XSSFCell processByName = empDataRow.createCell(16);
+			XSSFCell makername = empDataRow.createCell(17);
+			XSSFCell checkername = empDataRow.createCell(18);
+ 			XSSFCell processByDate = empDataRow.createCell(19);
+			XSSFCell dueDate = empDataRow.createCell(20);
+			XSSFCell type = empDataRow.createCell(21);
 			
 			
 
@@ -177,6 +193,9 @@ public class SamplingCansoExport implements ExportProcessor {
 			bankName.setCellValue(transactionList.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList.get(row - 1).getBranchName());
 			custFullName.setCellValue(transactionList.get(row - 1).getCustFullName());
+			onersName.setCellValue(transactionList.get(row - 1).getOnersname());
+			bankStatus.setCellValue(transactionList.get(row - 1).getBankStatus());
+			bankRemark.setCellValue(transactionList.get(row - 1).getBankRemark());
 			clientNumber.setCellValue(transactionList.get(row - 1).getClientNumber());
 			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
 			finalRemarks.setCellValue(transactionList.get(row - 1).getFinalRemarks());
@@ -199,6 +218,9 @@ public class SamplingCansoExport implements ExportProcessor {
 			bankName.setCellStyle(style1);
 			branchName.setCellStyle(style1);
 			custFullName.setCellStyle(style1);
+			onersName.setCellStyle(style1);
+			bankStatus.setCellStyle(style1);
+			bankRemark.setCellStyle(style1);
 			clientNumber.setCellStyle(style1);
 			remarks.setCellStyle(style1);
 			finalRemarks.setCellStyle(style1);
