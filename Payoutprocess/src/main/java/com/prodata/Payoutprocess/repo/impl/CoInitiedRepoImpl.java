@@ -66,8 +66,8 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 						+ "WHERE  REQNNO NOT IN (SELECT REQNNO FROM [payout].[dbo].[tbl_CoInitiatedMis]) and PYMTSURC in ('Mu','EO','GCB','FRULIP','IA')");
 		jdbctemplate.update(
 				"update a set a.DueDate=b.[Date] from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoinitiedbaseFile] b where a.PolicyNo=b.[Contract]");
-		jdbctemplate
-				.update("update [payout].[dbo].[tbl_CoInitiatedMis] set Bifurcation='BASE' where DueDate is not null  and  DueDate!='NA'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_CoInitiatedMis] set Bifurcation='BASE' where DueDate is not null  and  DueDate!='NA'");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set DueDate='NA',Bifurcation='NON BASE' where DueDate is null");
@@ -81,20 +81,22 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='REVERSED' where HoldReason is not null");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_CoInitiatedMis] set FinalRemark='Processed' where FinalRemark!='REVERSED'");
-	
-		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_CoInitiatedMis] SET AuthDate = CONVERT(varchar(10), AuthDate, 105)");
+
+		jdbctemplate.update(
+				"UPDATE [payout].[dbo].[tbl_CoInitiatedMis] SET AuthDate = CONVERT(varchar(10), AuthDate, 105)");
 //		jdbctemplate.update(
 //				"update [payout].[dbo].[tbl_CoInitiatedMis] set AuthDate = FORMAT(cast(AuthDate as date),'dd-MM-yyyy')");
 		jdbctemplate.update(
 				"update a set a.BeneficiaryNameAsPerBank=b.RS1_Name,a.OneRsStatus=b.RemarkOners,a.FinRemOnersSampling=b.FinalRemarkOners from  [payout].[dbo].[tbl_CoInitiatedMis]  a ,[payout].[dbo].[tbl_coiniSamplingStatus] b where a.AccountNo=b.BANKACCKEY and  b.PYMTSURC in ('GCB','EO','FRULIP','IA','MU','SB')");
 
-		
 		jdbctemplate.update(
 				"update a set a.AssigneeName=b.AssigneeName from  [payout].[dbo].[tbl_CoInitiatedMis]  a, [payout].[dbo].[tbl_CoIniContractBO] b where a.PolicyNo=b.contractno");
 
-		jdbctemplate.update("update a set a.ReprocessPRN=b.ReprocessPRN,a.Reason=b.DelayRemark from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoiniReversalReprocess] b where a.PolicyNo=b.CHDRNUM");
-		
-		jdbctemplate.update("update [payout].[dbo]. [tbl_CoInitiatedMis] set Reason='Done' where ReprocessPRN is not null");
+		jdbctemplate.update(
+				"update a set a.ReprocessPRN=b.ReprocessPRN,a.Reason=b.DelayRemark from [payout].[dbo].[tbl_CoInitiatedMis] a,[payout].[dbo].[tbl_CoiniReversalReprocess] b where a.PolicyNo=b.CHDRNUM");
+
+		jdbctemplate
+				.update("update [payout].[dbo]. [tbl_CoInitiatedMis] set Reason='Done' where ReprocessPRN is not null");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_CoInitiatedMis]  set Status='Success' , Remark='Matched' where FinRemOnersSampling='Ok To Process OneRS'");
@@ -155,20 +157,18 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 		return rowAff.toString();
 	}
 
-	
 	@Override
 	public String insertClientMargerBo(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
 
-	
 	@Override
 	public String insertRgisterBoBFSF(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
-	
+
 	@Override
 	public List<CoIniModel> coIniMISExportfile(String startdate, String enddate) {
 
@@ -176,7 +176,7 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 				+ "AccountNo,IFSC,BeneficiaryNameAsPerBank,OneRsStatus,Remark,Status,FinalRemark,HoldReason,'PRODATA' from  [payout].[dbo].[tbl_CoInitiatedMis] where  upl_date  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		//System.out.println(" " + query);
+		// System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<CoIniModel>>() {
 			@Override
@@ -217,12 +217,34 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 	@Override
 	public List<CoIniModel> clientMargerExportfile(String startdate, String enddate) {
 		
-		jdbctemplate.update("update a set a.OwnRemark=b.BoOwnRemark from [payout].[dbo].[tbl_ClientMargerExport] a ,[payout].[dbo].[tbl_ClientMargerBo] b where a.CHDRNUM=b.ContractNumber");
+	
+		
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMargerExport] (\r\n"
+				+ "    PAYDATE, AUTHDATE, CLNTNUM, REQNNO, AMOUNT, REQNTYPE, CHDRNUM, TTMPRCNO, SAP_NAME, CNTTYPE, PYMTSURC,\r\n"
+				+ "    BANKACCKEY, IFSC, BANKDESC, BANKKEY, REMARK, upl_date, upl_name\r\n"
+				+ ")\r\n"
+				+ "SELECT \r\n"
+				+ "    PAYDATE, AUTHDATE, CLNTNUM, REQNNO, AMOUNT, REQNTYPE, CHDRNUM, TTMPRCNO, SAP_NAME, CNTTYPE, PYMTSURC,\r\n"
+				+ "    BANKACCKEY, IFSC, BANKDESC, BANKKEY, REMARK, upl_date, upl_name\r\n"
+				+ "FROM \r\n"
+				+ "    [payout].[dbo].[tbl_CoiniCpdEle] src\r\n"
+				+ "WHERE \r\n"
+				+ "    NOT EXISTS (\r\n"
+				+ "        SELECT 1 \r\n"
+				+ "        FROM [payout].[dbo].[tbl_ClientMargerExport] dest\r\n"
+				+ "        WHERE src.REQNNO = dest.REQNNO\r\n"
+				+ "    )");
 
-		final String query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,'',AMOUNT,REQNTYPE,PYMTSURC,CHDRNUM,OwnRemark from [payout].[dbo].[tbl_ClientMargerExport] where OwnRemark='CM' and   upl_date  between '"
-				+ startdate + "' and '" + enddate + "'"; 
+		jdbctemplate.update(
+				"update a set a.OwnRemark=b.BoOwnRemark from [payout].[dbo].[tbl_ClientMargerExport] a ,[payout].[dbo].[tbl_ClientMargerBo] b where a.CHDRNUM=b.ContractNumber");
 
-		//System.out.println(" " + query);
+		jdbctemplate.update(  //GCB Conso file backend store procedure upload  Facilities only
+				"update a set a.GcbPolicy=b.ContractNo from [payout].[dbo].[tbl_ClientMargerExport] a, [payout].[dbo].[tbl_GcbConso] b where a.CHDRNUM=b.ContractNo");
+
+		final String query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,'',AMOUNT,REQNTYPE,PYMTSURC,CHDRNUM,OwnRemark from [payout].[dbo].[tbl_ClientMargerExport] where OwnRemark='CM' and GcbPolicy is null and   upl_date  between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		 System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<CoIniModel>>() {
 			@Override
@@ -240,8 +262,46 @@ public class CoInitiedRepoImpl implements CoInitedRepo {
 
 	}
 
+	@Override
+	public List<CoIniModel> bankFundedSelfFunded(String startdate, String enddate) {
 
+		
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CpdEleToday]");
+		
+		jdbctemplate.update("insert into [payout].[dbo].[tbl_CpdEleToday]([PAYDATE] ,[AUTHDATE] ,[CLNTNUM] ,[REQNNO] ,[AMOUNT] ,[REQNTYPE] ,[CHDRNUM] ,[TTMPRCNO] ,\r\n"
+				+ "[SAP_NAME] ,[CNTTYPE] ,[PYMTSURC] ,[BANKACCKEY] ,[IFSC] ,[BANKDESC] ,[BANKKEY] ,[REMARK] ,[upl_date] ,[upl_name]) select [PAYDATE] ,[AUTHDATE] ,[CLNTNUM] ,[REQNNO] ,[AMOUNT] ,[REQNTYPE] ,\r\n"
+				+ "[CHDRNUM] ,[TTMPRCNO] ,[SAP_NAME] ,[CNTTYPE] ,[PYMTSURC] ,[BANKACCKEY] ,[IFSC] ,[BANKDESC] ,[BANKKEY] ,[REMARK] ,[upl_date]\r\n"
+				+ ",[upl_name]  from [payout].[dbo].[tbl_CoiniCpdEle]  where tbl_CoiniCpdEle.upl_date=(SELECT CAST( GETDATE() AS Date ))");
+		
+		jdbctemplate.update("update a set a.ClntnumRgisterBO=b.CLNTNUM from   [payout].[dbo]. [tbl_CpdEleToday] a ,  [payout].[dbo].[tbl_RegisterBoBFSF] b where a.CHDRNUM=b.Contract");
+		
+		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_CpdEleToday] set RemarkBFSF='Reverse',ReasonBFSF='Self Funded' where ClntnumRgisterBO='00161187' and  CLNTNUM=ClntnumRgisterBO");
+		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_CpdEleToday] set RemarkBFSF='OK'  where ClntnumRgisterBO='00161187' and  CLNTNUM!=ClntnumRgisterBO");
+		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_CpdEleToday] set RemarkBFSF='OK' where ClntnumRgisterBO!='00161187' and  CLNTNUM=ClntnumRgisterBO");
+		jdbctemplate.update(
+				"update  [payout].[dbo].[tbl_CpdEleToday] set RemarkBFSF='Reverse',ReasonBFSF='Bank Funded'  where ClntnumRgisterBO!='00161187' and CLNTNUM!=ClntnumRgisterBO");
 
+		final String query = "select CHDRNUM,REQNNO,RemarkBFSF,ReasonBFSF from [payout].[dbo].[tbl_CpdEleToday] where PYMTSURC!='IA' and RemarkBFSF='Reverse' and  upl_date  between '"
+				+ startdate + "' and '" + enddate + "'";
 
+		// System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<CoIniModel>>() {
+			@Override
+			public List<CoIniModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<CoIniModel> studentList = new ArrayList<CoIniModel>();
+				while (rs.next()) {
+					CoIniModel student = new CoIniModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
 
 }

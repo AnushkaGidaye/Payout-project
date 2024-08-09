@@ -190,7 +190,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='DATAMATICS',OWNERSHIP='DATAMATICS' where DESCR like '%L&T%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Amruta Shivgan' where DESCR like '%PD%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Milind Shinde' where DESCR like '%PD%'");
 //		jdbctemplate.update(
 //				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA',OWNERSHIP='Anjali Pataye' where DESCR  like 'REPROCESS CLAIM CASE%'");
 		jdbctemplate.update(

@@ -39,7 +39,7 @@ public class ExceptionServiceImpl {
 			if (string.contains("DisbursalSpoolCases") && string.contains(today)) { // file name thevycha jo file
 																					// manager
 
-			//	jdbcTemplate.update("truncate table [payout].[dbo].[disbursalspoolcases]");
+				jdbcTemplate.update("truncate table [payout].[dbo].[disbursalspoolcases]");
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
@@ -123,7 +123,7 @@ public class ExceptionServiceImpl {
 		for (String string : n) {
 			if (string.contains("BulkSingleExptProcessingPoolCases") && string.contains(today)) {
 
-			//	jdbcTemplate.update("truncate table [Disbursal].[dbo].[Disbursal_TOTFile]");
+				jdbcTemplate.update("truncate table [payout].[dbo].[Bulk_Single_EXCP_Cases]");
 
 				file = new File(directory, string);
 
@@ -216,7 +216,7 @@ public class ExceptionServiceImpl {
 		for (String string : n) {
 			if (string.contains("Medical Trigger Cases") && string.contains(today)) {
 
-				jdbcTemplate.update("truncate table [payout].[dbo].[Medical_Trigger]");
+				jdbcTemplate.update("truncate table [payout].[dbo].[Medical_Trigger_Cases]");
 
 				file = new File(directory, string);
 

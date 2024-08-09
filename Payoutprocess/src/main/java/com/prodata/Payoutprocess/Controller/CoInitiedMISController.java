@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Companyinitiated.BankFunSelfFundExport;
 import com.prodata.Payoutprocess.Companyinitiated.ClientMargerBoController;
 import com.prodata.Payoutprocess.Companyinitiated.ClientMargerExport;
 import com.prodata.Payoutprocess.Companyinitiated.CoIniContractBoUpload;
@@ -86,7 +87,7 @@ public class CoInitiedMISController {
 
 		UploadProcessor fileProcessor = null;
 
-		//System.out.println("file  " + dropdownfiles);
+		// System.out.println("file " + dropdownfiles);
 
 		if ("Base File".equalsIgnoreCase(dropdownfiles.trim())) {
 
@@ -100,19 +101,19 @@ public class CoInitiedMISController {
 
 			fileProcessor = context.getBean(CoInitiCPDELEController.class);
 
-		}else if ("ContractBo".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("ContractBo".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(CoIniContractBoUpload.class);
 
-		}else if ("Reversal cases".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("Reversal cases".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(CoIniReversalUploadContro.class);
 
-		}else if ("ClientMargerBo".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("ClientMargerBo".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ClientMargerBoController.class);
 
-		}else if ("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
+		} else if ("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(GLRegisterSFBFUploadController.class);
 
@@ -144,15 +145,15 @@ public class CoInitiedMISController {
 
 			model.addAttribute("validationMessage", "Contract Bo File Sucessfully Uploaded ...!");
 
-		}else if (response.equals("RevSucess")) {
+		} else if (response.equals("RevSucess")) {
 
 			model.addAttribute("validationMessage", "Reversal Reprocess File Sucessfully Uploaded ...!");
 
-		}else if (response.equals("clientMargerBoSucess")) {
+		} else if (response.equals("clientMargerBoSucess")) {
 
 			model.addAttribute("validationMessage", "ClientMargerBo File Sucessfully Uploaded ...!");
 
-		}else if (response.equals("rgisterBoSucess")) {
+		} else if (response.equals("rgisterBoSucess")) {
 
 			model.addAttribute("validationMessage", "GL regster Query File Sucessfully Uploaded ...!");
 
@@ -176,9 +177,8 @@ public class CoInitiedMISController {
 
 			int i;
 			i = coInitedServiceImpl.uplSamplingStatus();
-			
-			jdbcTemplate.update(
-					"Truncate table [payout].[dbo].[tbl_coiniSamplingStatus]");
+
+			jdbcTemplate.update("Truncate table [payout].[dbo].[tbl_coiniSamplingStatus]");
 
 			jdbcTemplate.update(
 					"update [payout].[dbo].[tbl_coiniSamplingStatus] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
@@ -204,14 +204,18 @@ public class CoInitiedMISController {
 
 			ExportProcessor export = null;
 
-			if ("CoInitiatedMIS".equalsIgnoreCase(conInidropdown)) { // done
+			if ("CoInitiatedMIS".equalsIgnoreCase(conInidropdown)) {
 
 				export = context.getBean(CoIniMISExport.class);
 
-			}else if ("Client Merger".equalsIgnoreCase(conInidropdown)) { 
+			} else if ("Client Merger".equalsIgnoreCase(conInidropdown)) {
 
 				export = context.getBean(ClientMargerExport.class);
 
+			} else if ("ExportBFSF".equalsIgnoreCase(conInidropdown)) {
+				
+				export = context.getBean(BankFunSelfFundExport.class);
+				
 			}
 
 			response = export.fileexport(startdate, enddate, s);

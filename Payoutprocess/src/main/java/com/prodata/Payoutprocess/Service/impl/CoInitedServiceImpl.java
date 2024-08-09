@@ -56,12 +56,13 @@ public class CoInitedServiceImpl implements CoInitedService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 	
-		jdbctemplate.update("truncate table [payout].[dbo].[tbl_CoiniCpdEle]");
+		jdbctemplate.update("delete from [payout].[dbo].[tbl_CoiniCpdEle] where upl_date=(SELECT CAST( GETDATE() AS Date ))");
+		
 		String sql = "insert into [payout].[dbo].[tbl_CoiniCpdEle] ([PAYDATE],[AUTHDATE],[CLNTNUM],[REQNNO],[AMOUNT],[REQNTYPE],[CHDRNUM],[TTMPRCNO],[SAP_NAME],[CNTTYPE],[PYMTSURC],[BANKACCKEY],[IFSC],[BANKDESC],[BANKKEY],[REMARK],[upl_date],[upl_name]) values"
 				+ " (:payDate,:authDate,:clntNum,:reqnNo,:amount,:reqnType,:chdrNum,:ttmprcNo,:sapName,:cntType,:pymtSurc,:bankAccKey,:ifsc,:bankDesc,:bankKey,:remark,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_CoiniCpdEle] SET updPayDate = FORMAT(CONVERT(DATE, LEFT(PAYDATE, 10), 120), 'dd-MM-yyyy')");
 	

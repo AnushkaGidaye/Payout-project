@@ -48,10 +48,10 @@ public class ClientMargerBoController implements UploadProcessor {
 //				if (row.getCell(0) == null)
 //					break;
 
-				String clntnum = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String reqnno = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+				String customerClientNumber = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+				String contractNumber = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
 				
-				coInitedService.insertClientMargerBo(clntnum, reqnno, paramList);
+				coInitedService.insertClientMargerBo(customerClientNumber, contractNumber, paramList);
 
 			}
 
@@ -82,7 +82,7 @@ public class ClientMargerBoController implements UploadProcessor {
 					+ "FROM  [payout].[dbo].[tbl_ClientMargerBo] t1\r\n"
 					+ "JOIN ContractCounts cc\r\n"
 					+ "ON t1.ContractNumber = cc.ContractNumber");
-			jdbcTemplate.update(" UPDATE  [payout].[dbo].[tbl_ClientMargerBo] SET BoOwnRemark = 'CM' WHERE ContractNumber IN (SELECT DISTINCT ContractNumber FROM  [payout].[dbo].[tbl_ClientMargerExport] WHERE clntcount > 1)");
+			jdbcTemplate.update("UPDATE  [payout].[dbo].[tbl_ClientMargerBo] SET BoOwnRemark = 'CM' WHERE ContractNumber IN (SELECT DISTINCT ContractNumber FROM  [payout].[dbo].[tbl_ClientMargerExport] WHERE clntcount > 1)");
 			
 			jdbcTemplate.update("update  [payout].[dbo].[tbl_ClientMargerBo] set BoOwnRemark='OK'  where clntcount='1' and policycount='1'");
 		} catch (Exception e) {

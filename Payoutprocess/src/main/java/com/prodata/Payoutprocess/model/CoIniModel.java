@@ -6,7 +6,26 @@ public class CoIniModel {
 			bifurcation, productCode, productName, prn, payeeName, reprocessPrn, reason, PayeeName2,accountNo, ifsc,
 			beneficiaryNameAsPerBank, rsStatus, remark, status, finalRemark, holdReason, actionedBy,
 			
-			seqNo,payDate,authDateClientMarger,clntNum,reqnNo,cheqNo,payAmt,reqnType,pymtSurc,chdrNum,remarkClientMarger;
+			seqNo,payDate,authDateClientMarger,clntNum,reqnNo,cheqNo,payAmt,reqnType,pymtSurc,chdrNum,remarkClientMarger,
+			remarkBFSF,reasonBFSF;
+
+	
+	
+	public String getRemarkBFSF() {
+		return remarkBFSF;
+	}
+
+	public void setRemarkBFSF(String remarkBFSF) {
+		this.remarkBFSF = remarkBFSF;
+	}
+
+	public String getReasonBFSF() {
+		return reasonBFSF;
+	}
+
+	public void setReasonBFSF(String reasonBFSF) {
+		this.reasonBFSF = reasonBFSF;
+	}
 
 	public String getAuthDate() {
 		return authDate;
@@ -314,6 +333,9 @@ public class CoIniModel {
 		this.remarkClientMarger = remarkClientMarger;
 	}
 
+	
+
+	
 	@Override
 	public String toString() {
 		return "CoIniModel [authDate=" + authDate + ", dueDate=" + dueDate + ", policyNo=" + policyNo + ", appNo="
@@ -327,7 +349,8 @@ public class CoIniModel {
 				+ ", actionedBy=" + actionedBy + ", seqNo=" + seqNo + ", payDate=" + payDate + ", authDateClientMarger="
 				+ authDateClientMarger + ", clntNum=" + clntNum + ", reqnNo=" + reqnNo + ", cheqNo=" + cheqNo
 				+ ", payAmt=" + payAmt + ", reqnType=" + reqnType + ", pymtSurc=" + pymtSurc + ", chdrNum=" + chdrNum
-				+ ", remarkClientMarger=" + remarkClientMarger + "]";
+				+ ", remarkClientMarger=" + remarkClientMarger + ", remarkBFSF=" + remarkBFSF + ", reasonBFSF="
+				+ reasonBFSF + "]";
 	}
 
 	public CoIniModel(String authDate, String dueDate, String policyNo, String appNo, String clientNo,
@@ -387,6 +410,15 @@ public class CoIniModel {
 		this.remarkClientMarger = remarkClientMarger;
 	}
 
+	public CoIniModel( String chdrNum,String reqnNo,  String remarkBFSF, String reasonBFSF) {
+		super();
+		this.chdrNum = chdrNum;
+		this.reqnNo = reqnNo;
+	    this.remarkBFSF = remarkBFSF;
+		this.reasonBFSF = reasonBFSF;
+	}
+
+	
 	
 	
 }
