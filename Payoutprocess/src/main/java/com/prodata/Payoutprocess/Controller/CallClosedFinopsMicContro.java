@@ -6,6 +6,7 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -57,8 +58,18 @@ public class CallClosedFinopsMicContro implements UploadProcessor {
 				String receivedBy = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String subType = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 				Double committat = row.getCell(8).getNumericCellValue();
-				String oT = row.getCell(9).getRawValue();
-				BigInteger originalTat = "".equals(oT) ||oT==null? null : new BigInteger(oT);
+				XSSFCell cell = row.getCell(9);
+				BigInteger originalTat = null;
+
+				if (cell != null) {
+				    String oT = cell.getRawValue();
+				    originalTat = ("".equals(oT) || oT == null) ? null : new BigInteger(oT);
+				}
+
+				// Now you can safely use originalTat
+
+//				String oT = row.getCell(9).getRawValue();
+//				BigInteger originalTat = "".equals(oT) ||oT==null? null : new BigInteger(oT);
 			
 				String closeReason = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String location1 = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();

@@ -89,7 +89,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set days=DATEDIFF(day, CONVERT(DATE, RecvdDate, 103), CONVERT(DATE, GETDATE(), 103))");
 		jdbctemplate.update(
-				"update a set a.Ageing=b.Ageing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.Days=b.Days");
+				"update a set a.Ageing=b.Ageing,a.bodAging=b.BodAgeing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.Days=b.Days");
 		
 		
 		jdbctemplate.update("WITH MaxAuthDateCTE AS (\r\n"
@@ -308,18 +308,17 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
 
-//		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,\r\n"
-//				+ "Callid,Policyno,LPPS_AMT,PRODATA_MIS,FollowUpRemarks,Owner,Callsource,Location1,State,\r\n"
-//				+ "Calldesc,Custid,Applicationno,Callstatus,ExpectedCloserDate,TodaysDate,Ageing,\r\n"
-//				+ "TATStatus,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
-//				+ "Ageing,HOLD,HOLDReason,ELC_SPOOL,CPD_SPOOL,ELETOTSTATUS,BANKREJECTION,UNAUTHPRN,UNCLAIMSTATUS,STOPPAYMENTSTATUS,\r\n"
-//				+ "ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile] where convert(date,TodaysDate,105) between '" + startdate + "' and '" + enddate + "'";
 
 		
 		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,Owner,Callsource,Location1\r\n"
 				+ ",State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,\r\n"
 				+ "STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
-				+ "Ageing,HOLD,HOLDReason,ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile]";
+				+ "Ageing,HOLD,HOLDReason,ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile] where Subtype not  in ('Return to Origin','Ibank Partial Withdrawal','Release Non Serviceable Hold','Client Level Payout','Payout Not Received','Claim Intimation')";
+		
+//		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,Owner,Callsource,Location1\r\n"
+//				+ ",State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,\r\n"
+//				+ "STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
+//				+ "Ageing,HOLD,HOLDReason,ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile]";
 
 	
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
@@ -346,6 +345,38 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	}
 	
 	
+	@Override
+	public List<FinopsPayoutMisModel> finopsBodMis() {
+
+	
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
+
+		final String query = "select RecvdDate,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,Owner,Callsource,Location1\r\n"
+				+ ",State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,OWNERSHIP,\r\n"
+				+ "STANDARDREMARK,Reason,DateAssign,CAMSREMARK,FinalREMARK,Days,\r\n"
+				+ "Ageing,HOLD,HOLDReason,ChannelDescription from [payout].[dbo].[tbl_FinopsMISBaseFile] where OWNERSHIP in ('PRODATA - CHENNAI','PRODATA - MUMBAI') and Days>6 ";
+
+	
+		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
+			@Override
+			public List<FinopsPayoutMisModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<FinopsPayoutMisModel> studentList = new ArrayList<FinopsPayoutMisModel>();
+				while (rs.next()) {
+					FinopsPayoutMisModel student = new FinopsPayoutMisModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
+							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
 	
 
 	@Override
@@ -379,6 +410,10 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		});
 
 	}
+	
+	
+	
+
 	//===========================Pivot ============================
 
 	@Override
@@ -1465,7 +1500,6 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 	}
 	
-	
 
 
 	@Override
@@ -1500,9 +1534,134 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 	}
 
+	
+	@Override
+	public List<FinopsPayoutMisModel> bodMisPdmuCount() {
+	
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select bodAging,COUNT(*) as count from tbl_FinopsMISBaseFile where OWNERSHIP='PRODATA - MUMBAI' and Days>6\r\n"
+				+ "group by bodAging order by bodAging", new BodMIsCountRowMapper());
+		return l;
+	}
+	
+	@Override
+	public List<FinopsPayoutMisModel> bodMisPdcCount() {
+	
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select bodAging,COUNT(*) as count from tbl_FinopsMISBaseFile where OWNERSHIP='PRODATA - CHENNAI' and Days>6\r\n"
+				+ "group by bodAging order by bodAging", new BodMIsCountRowMapper());
+		return l;
+	}
 
+	private static class BodMIsCountRowMapper implements RowMapper<FinopsPayoutMisModel>{
+
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+			FinopsPayoutMisModel finops=new FinopsPayoutMisModel();
+			finops.setBodAging(rs.getString("bodAging"));
+			finops.setCount(rs.getInt("count"));
+			
+			return finops;
+		}
+		
+	}
 
 	
+	
+
+	@Override
+	public List<FinopsPayoutMisModel> bodMisPdmuList() {
+		
+    List<FinopsPayoutMisModel> l=jdbctemplate.query("select PD_OWNERSHIP,bodAging,COUNT(*) as count from tbl_FinopsMISBaseFile where OWNERSHIP='PRODATA - MUMBAI' and Days>6\r\n"
+		+ "group by PD_OWNERSHIP,bodAging order by PD_OWNERSHIP,bodAging",new  BodMisListRowMapper());
+		return l;
+	}
+	
+	@Override
+	public List<FinopsPayoutMisModel> bodMisPdcList() {
+		
+	    List<FinopsPayoutMisModel> l=jdbctemplate.query("select PD_OWNERSHIP,bodAging,COUNT(*) as count from tbl_FinopsMISBaseFile where OWNERSHIP='PRODATA - CHENNAI' and Days>6\r\n"
+			+ "group by PD_OWNERSHIP,bodAging order by PD_OWNERSHIP,bodAging",new  BodMisListRowMapper());
+			return l;
+		}
+	
+
+	private static class BodMisListRowMapper implements RowMapper<FinopsPayoutMisModel>{
+
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+            FinopsPayoutMisModel finops=new FinopsPayoutMisModel();
+            finops.setPdOwnership(rs.getString("PD_OWNERSHIP"));
+			finops.setBodAging(rs.getString("bodAging"));
+			finops.setCount(rs.getInt("count"));
+			return finops;
+		}
+		
+	}
+
+	@Override
+	public List<FinopsPayoutMisModel> bodMisPdMUSubRem() {
+
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select STANDARDREMARK,bodAging,COUNT(*) as count from tbl_FinopsMISBaseFile where OWNERSHIP='PRODATA - CHENNAI' and Days>6\r\n"
+				+ "group by STANDARDREMARK,bodAging order by STANDARDREMARK,bodAging", new BodMisSubRemRowMapper());
+				
+		return l;
+	}
+	
+	
+	@Override
+	public List<FinopsPayoutMisModel> bodMisPdCheSubRem() {
+
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select STANDARDREMARK,bodAging,COUNT(*) as count from tbl_FinopsMISBaseFile where OWNERSHIP='PRODATA - MUMBAI' and Days>6\r\n"
+				+ "group by STANDARDREMARK,bodAging order by STANDARDREMARK,bodAging", new BodMisSubRemRowMapper());
+				
+		return l;
+	}
+	
+
+
+	private static class BodMisSubRemRowMapper implements RowMapper<FinopsPayoutMisModel>{
+
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+			FinopsPayoutMisModel finops=new FinopsPayoutMisModel();
+			finops.setStandardRemark(rs.getString("STANDARDREMARK"));
+			finops.setBodAging(rs.getString("bodAging"));
+			finops.setCount(rs.getInt("count"));
+			return finops;
+		}
+		
+		
+	}
+
+	@Override
+	public List<FinopsPayoutMisModel> bodMisAllOwnerSubtype() {
+
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select OwnerWiseSubtypes,PD_OWNERSHIP,bodAging,COUNT(*) as count from tbl_FinopsMISBaseFile where OWNERSHIP in ('PRODATA - CHENNAI','PRODATA - MUMBAI') and Days>6\r\n"
+				+ "group by OwnerWiseSubtypes,PD_OWNERSHIP,bodAging order by OwnerWiseSubtypes,PD_OWNERSHIP,bodAging", new BodMisOwnerSubRemRowMapper());
+		return l;
+	}
+
+	
+	private static class BodMisOwnerSubRemRowMapper implements RowMapper<FinopsPayoutMisModel>{
+
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+			FinopsPayoutMisModel finops=new FinopsPayoutMisModel();
+			finops.setOwnerWiseSubtypes(rs.getString("OwnerWiseSubtypes"));
+			finops.setPdOwnership(rs.getString("PD_OWNERSHIP"));
+			finops.setBodAging(rs.getString("bodAging"));
+			finops.setCount(rs.getInt("count"));
+			
+			return finops;
+		}
+		
+		
+		
+	}
+
+
 	
 }
 	

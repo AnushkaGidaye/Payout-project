@@ -47,9 +47,11 @@ public class FiopsAgingController  implements UploadProcessor {
 //					break;
 				String days = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String ageing = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+				String bodAgeing = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+
 		
 
-				finopsMisService.insertFinopsAging(days,ageing,paramList);
+				finopsMisService.insertFinopsAging(days,ageing,bodAgeing,paramList);
 
 			}
 

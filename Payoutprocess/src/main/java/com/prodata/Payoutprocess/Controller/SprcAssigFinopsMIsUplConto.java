@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Controller;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +17,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.FinopsMisService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+
 
 @Service
 public class SprcAssigFinopsMIsUplConto implements UploadProcessor {
@@ -77,31 +81,66 @@ public class SprcAssigFinopsMIsUplConto implements UploadProcessor {
 				Double committat = row.getCell(12).getNumericCellValue();
 //		        String committat = row.getCell(12).getStringCellValue().equals("null") ? ""
 //						: row.getCell(12).getStringCellValue();
-				String escdate = row.getCell(13).getStringCellValue().equals("null") ? ""
-						: row.getCell(13).getStringCellValue();
-				String tracker = row.getCell(14).getStringCellValue().equals("null") ? ""
-						: row.getCell(14).getStringCellValue();
+				
+				XSSFCell cellescdate = row.getCell(13);
+				String escdate = (cellescdate == null || "null".equals(cellescdate.getRawValue())) ? "" : cellescdate.getRawValue();
+//				String escdate = row.getCell(13).getStringCellValue().equals("null") ? ""
+//						: row.getCell(13).getStringCellValue();
+			
+
+				XSSFCell cell = row.getCell(14);
+				String tracker = (cell == null || "null".equals(cell.getRawValue())) ? "" : cell.getRawValue();
+
+				
+//				String tracker = row.getCell(14).getStringCellValue().equals("null") ? ""
+//						: row.getCell(14).getStringCellValue();
 				String callsourceref = row.getCell(15).getStringCellValue().equals("null") ? ""
 						: row.getCell(15).getStringCellValue();
-				String state = row.getCell(16).getStringCellValue().equals("null") ? ""
-						: row.getCell(16).getStringCellValue();
+				
+				XSSFCell cellstate = row.getCell(16);
+				String state = (cellstate == null || cellstate.getStringCellValue().equals("null")) ? "" : cellstate.getStringCellValue();
+//
+//				String state = row.getCell(16).getStringCellValue().equals("null") ? ""
+//						: row.getCell(16).getStringCellValue();
 				Double aging = row.getCell(17).getNumericCellValue();
 //				String aging = row.getCell(17).getStringCellValue().equals("null") ? ""
 //						: row.getCell(17).getStringCellValue();
-				String aginghhmm = row.getCell(18).getStringCellValue().equals("null") ? ""
-						: row.getCell(18).getStringCellValue();
-				String hni = row.getCell(19).getStringCellValue().equals("null") ? ""
-						: row.getCell(19).getStringCellValue();
-				String prodcode = row.getCell(20).getStringCellValue().equals("null") ? ""
-						: row.getCell(20).getStringCellValue();
+				XSSFCell cellaginghhmm = row.getCell(18);
+				String aginghhmm = (cellaginghhmm == null || cellaginghhmm.getStringCellValue().equals("null")) ? "" : cell.getStringCellValue();
+
+//				String aginghhmm = row.getCell(18).getStringCellValue().equals("null") ? ""
+//						: row.getCell(18).getStringCellValue();
+				
+				XSSFCell cellhni = row.getCell(19); // Ensure you are accessing the correct cell index
+				String hni = (cellhni == null || "null".equals(cellhni.getRawValue())) ? "" : cellhni.getRawValue();
+
+
+//				String hni = row.getCell(19).getStringCellValue().equals("null") ? ""
+//						: row.getCell(19).getStringCellValue();
+				
+				XSSFCell cellPC = row.getCell(20); 
+				String prodcode = (cellPC == null || "null".equals(cellPC.getRawValue())) ? "" : cellPC.getRawValue();
+//				String prodcode = row.getCell(20).getStringCellValue().equals("null") ? ""
+//						: row.getCell(20).getStringCellValue();
 				String nri = row.getCell(21).getStringCellValue().equals("null") ? ""
-						: row.getCell(21).getStringCellValue();
-				String applicationno = row.getCell(22).getStringCellValue().equals("null") ? ""
-						: row.getCell(22).getStringCellValue();
-				String policyno = row.getCell(23).getStringCellValue().equals("null") ? ""
-						: row.getCell(23).getStringCellValue();
-				String channelDescription = row.getCell(24).getStringCellValue().equals("null") ? ""
-						: row.getCell(24).getStringCellValue();
+				: row.getCell(21).getStringCellValue();
+				
+				XSSFCell cellAn = row.getCell(22); 
+				String applicationno = (cellAn == null || "null".equals(cellAn.getRawValue())) ? "" : cellAn.getRawValue();
+			
+//				String applicationno = row.getCell(22).getStringCellValue().equals("null") ? ""
+//						: row.getCell(22).getStringCellValue();
+				
+				XSSFCell cellPN = row.getCell(23); 
+				String policyno = (cellPN == null || "null".equals(cellPN.getRawValue())) ? "" : cellPN.getRawValue();
+		
+//				String policyno = row.getCell(23).getStringCellValue().equals("null") ? ""
+//						: row.getCell(23).getStringCellValue();
+				XSSFCell cellCD = row.getCell(24);
+				String channelDescription = (cellCD == null || "null".equals(cellCD.getRawValue())) ? "" : cellCD.getRawValue();
+//
+//				String channelDescription = row.getCell(24).getStringCellValue().equals("null") ? ""
+//						: row.getCell(24).getStringCellValue();
 
 				finopsMisService.insertassigntome(callid, custtype, recvddate, recvdtime, dateassign, timeassign,
 						assignedby, callcategory, mastercalltype, calltype, subtype, owner, committat, escdate, tracker,

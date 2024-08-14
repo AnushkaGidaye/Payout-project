@@ -17,6 +17,7 @@ public interface FinopsMisRepo {
     
     List<FinopsPayoutMisModel> finopsMis();
     
+    List<FinopsPayoutMisModel> finopsBodMis();
     
     List<FinopsPayoutMisModel> finopsCallClose();
     
@@ -261,6 +262,20 @@ public interface FinopsMisRepo {
 	    List<FinopsPayoutMisModel> holdIcList();
 	    
 	    List<FinopsPayoutMisModel> holdOthList();
+	    
+	    List<FinopsPayoutMisModel> bodMisPdmuCount();
+	    
+	    List<FinopsPayoutMisModel> bodMisPdmuList();
+	    
+	    List<FinopsPayoutMisModel> bodMisPdcCount();
+	    
+	    List<FinopsPayoutMisModel> bodMisPdcList();
+	    
+	 List<FinopsPayoutMisModel> bodMisPdMUSubRem();
+	 
+	 List<FinopsPayoutMisModel> bodMisPdCheSubRem();
+	 
+	 List<FinopsPayoutMisModel> bodMisAllOwnerSubtype();
 
 
 

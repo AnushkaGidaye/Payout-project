@@ -7,13 +7,21 @@ public class FinopsPayoutMisModel {
 			applicationNo, callStatus, expectedCloserDate, todaysDate, ageing, tatStatus, recvdBy, prodCode,
 			pdOwnership, ownership, standardRemark, reason, camsRemark, finalRemark, days, ageing1, hold, holdReason,
 			elcSpool, cpdSpool, eleTotStatus, bankRejection, unauthPrn, unclaimStatus, stopPaymentStatus,
-			channelDescription9,dateAssign,payoutSpoc,ChannelDescription;
+			channelDescription9,dateAssign,payoutSpoc,ChannelDescription,bodAging;
 			
 			int count;
 
 	
 	
 	
+
+	public String getBodAging() {
+				return bodAging;
+			}
+
+			public void setBodAging(String bodAging) {
+				this.bodAging = bodAging;
+			}
 
 	public String getChannelDescription() {
 				return ChannelDescription;
@@ -415,6 +423,7 @@ public class FinopsPayoutMisModel {
 	
 
 	
+	
 	@Override
 	public String toString() {
 		return "FinopsPayoutMisModel [recvdDate=" + recvdDate + ", callType=" + callType + ", subtype=" + subtype
@@ -432,7 +441,7 @@ public class FinopsPayoutMisModel {
 				+ eleTotStatus + ", bankRejection=" + bankRejection + ", unauthPrn=" + unauthPrn + ", unclaimStatus="
 				+ unclaimStatus + ", stopPaymentStatus=" + stopPaymentStatus + ", channelDescription9="
 				+ channelDescription9 + ", dateAssign=" + dateAssign + ", payoutSpoc=" + payoutSpoc
-				+ ", ChannelDescription=" + ChannelDescription + ", count=" + count + "]";
+				+ ", ChannelDescription=" + ChannelDescription + ", bodAging=" + bodAging + ", count=" + count + "]";
 	}
 
 	public FinopsPayoutMisModel(String recvdDate, String callType, String subtype, String owner1,
@@ -729,6 +738,69 @@ public class FinopsPayoutMisModel {
 		this.dateAssign = dateAssign;
 		this.payoutSpoc = payoutSpoc;
 		ChannelDescription = channelDescription;
+		this.count = count;
+	}
+
+	public FinopsPayoutMisModel(String recvdDate, String callType, String subtype, String owner1,
+			String ownerWiseSubtypes, String callCategory, String regulatoryTAT, String field, String callId,
+			String policyNo, String lppsAmt, String prodataMIS, String followUpRemarks, String owner, String callSource,
+			String location1, String state, String callDesc, String custId, String applicationNo, String callStatus,
+			String expectedCloserDate, String todaysDate, String ageing, String tatStatus, String recvdBy,
+			String prodCode, String pdOwnership, String ownership, String standardRemark, String reason,
+			String camsRemark, String finalRemark, String days, String ageing1, String hold, String holdReason,
+			String elcSpool, String cpdSpool, String eleTotStatus, String bankRejection, String unauthPrn,
+			String unclaimStatus, String stopPaymentStatus, String channelDescription9, String dateAssign,
+			String payoutSpoc, String channelDescription, String bodAging, int count) {
+		super();
+		this.recvdDate = recvdDate;
+		this.callType = callType;
+		this.subtype = subtype;
+		this.owner1 = owner1;
+		this.ownerWiseSubtypes = ownerWiseSubtypes;
+		this.callCategory = callCategory;
+		this.regulatoryTAT = regulatoryTAT;
+		this.field = field;
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.lppsAmt = lppsAmt;
+		this.prodataMIS = prodataMIS;
+		this.followUpRemarks = followUpRemarks;
+		this.owner = owner;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.callDesc = callDesc;
+		this.custId = custId;
+		this.applicationNo = applicationNo;
+		this.callStatus = callStatus;
+		this.expectedCloserDate = expectedCloserDate;
+		this.todaysDate = todaysDate;
+		this.ageing = ageing;
+		this.tatStatus = tatStatus;
+		this.recvdBy = recvdBy;
+		this.prodCode = prodCode;
+		this.pdOwnership = pdOwnership;
+		this.ownership = ownership;
+		this.standardRemark = standardRemark;
+		this.reason = reason;
+		this.camsRemark = camsRemark;
+		this.finalRemark = finalRemark;
+		this.days = days;
+		this.ageing1 = ageing1;
+		this.hold = hold;
+		this.holdReason = holdReason;
+		this.elcSpool = elcSpool;
+		this.cpdSpool = cpdSpool;
+		this.eleTotStatus = eleTotStatus;
+		this.bankRejection = bankRejection;
+		this.unauthPrn = unauthPrn;
+		this.unclaimStatus = unclaimStatus;
+		this.stopPaymentStatus = stopPaymentStatus;
+		this.channelDescription9 = channelDescription9;
+		this.dateAssign = dateAssign;
+		this.payoutSpoc = payoutSpoc;
+		ChannelDescription = channelDescription;
+		this.bodAging = bodAging;
 		this.count = count;
 	}
 	

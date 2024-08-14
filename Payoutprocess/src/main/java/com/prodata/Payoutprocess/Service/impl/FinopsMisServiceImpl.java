@@ -259,10 +259,13 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 
 
 	@Override
-	public void insertFinopsAging(String days, String ageing, List<MapSqlParameterSource> paramList) {
+	public void insertFinopsAging(String days, String ageing,String bodAgeing,  List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("days", days);
 		param.addValue("ageing", ageing);
+		param.addValue("bodAgeing", bodAgeing);
+
+		
 		paramList.add(param);
 	}
 
@@ -275,8 +278,8 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsAging]");
-		String sql = "insert into [payout].[dbo].[tbl_FinopsAging] ( [Days],[Ageing],[upl_date],[upl_name]) "
-				+ "values(:days,:ageing, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+		String sql = "insert into [payout].[dbo].[tbl_FinopsAging] ( [Days],[Ageing],[BodAgeing],[upl_date],[upl_name]) "
+				+ "values(:days,:ageing,:bodAgeing, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 

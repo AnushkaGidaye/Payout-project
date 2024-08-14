@@ -956,16 +956,16 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			headerCellpro3.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
 			headerCellpro3.setCellStyle(styleRighAlign);
 
-			headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+			headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 			headerCellpro4.setCellStyle(styleRighAlign);
 
-			headerCellpro5.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
+			headerCellpro5.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD5_6())));
 			headerCellpro5.setCellStyle(styleRighAlign);
 
-			headerCellpro6.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+			headerCellpro6.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 			headerCellpro6.setCellStyle(styleRighAlign);
 
-			headerCellpro7.setCellValue(model.getD0_1().equals("0") ? "": formatter.format(Integer.parseInt(model.getD11_15())));
+			headerCellpro7.setCellValue(model.getD0_1().equals("0") ? "": formatter.format(Integer.parseInt(model.getD0_1())));
 			headerCellpro7.setCellStyle(styleRighAlign);
 
 			headerCellpro8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
@@ -13699,7 +13699,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	XSSFRow rowHeader10 = sheet1.createRow(++prorow);
 	XSSFCell headerCell024 = rowHeader10.createCell(0);
 	XSSFCell headerCell026 = rowHeader10.createCell(1);
-	XSSFCell headerCell027 = rowHeader10.createCell(2);
+	XSSFCell headerCell027 = rowHeader10.createCell(2);				
 	XSSFCell headerCell028 = rowHeader10.createCell(3);
 	XSSFCell headerCell029 = rowHeader10.createCell(4);
 	XSSFCell headerCell030 = rowHeader10.createCell(5);
@@ -14182,6 +14182,48 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		headerCellpro7.setCellStyle(styleRighAlign);
 
 	}
+	
+
+
+	// Grand Total
+    
+	XSSFRow grandTotalNonRegPenRow = sheet1.createRow(++prorow);
+	XSSFCell grandTotalNonRegPenCell1 = grandTotalNonRegPenRow.createCell(0);
+	XSSFCell grandTotalNonRegPenCell2 = grandTotalNonRegPenRow.createCell(1);
+	XSSFCell grandTotalNonRegPenCell3 = grandTotalNonRegPenRow.createCell(2);
+	XSSFCell grandTotalNonRegPenCell4 = grandTotalNonRegPenRow.createCell(3);
+	XSSFCell grandTotalNonRegPenCell5 = grandTotalNonRegPenRow.createCell(4);
+	XSSFCell grandTotalNonRegPenCell6 = grandTotalNonRegPenRow.createCell(5);
+	XSSFCell grandTotalNonRegPenCell7 = grandTotalNonRegPenRow.createCell(6);
+	XSSFCell grandTotalNonRegPenCell8 = grandTotalNonRegPenRow.createCell(7);
+
+	grandTotalNonRegPenCell1.setCellValue("Grand Total");
+	grandTotalNonRegPenCell1.setCellStyle(style30);
+
+	grandTotalNonRegPenCell2.setCellValue(formatter.format(dhic15 + dhoth15));
+	grandTotalNonRegPenCell2.setCellStyle(styleRighAligngt);
+
+	grandTotalNonRegPenCell3.setCellValue(formatter.format(dhic11 + dhoth11));
+	grandTotalNonRegPenCell3.setCellStyle(styleRighAligngt);
+
+	grandTotalNonRegPenCell4.setCellValue(formatter.format(dhicp7 + dhoth7));
+	grandTotalNonRegPenCell4.setCellStyle(styleRighAligngt);
+
+	grandTotalNonRegPenCell5.setCellValue(formatter.format(dhicp5 + dhoth5));
+	grandTotalNonRegPenCell5.setCellStyle(styleRighAligngt);
+
+	grandTotalNonRegPenCell6.setCellValue(formatter.format(dhic2 + dhoth2));
+	grandTotalNonRegPenCell6.setCellStyle(styleRighAligngt);
+
+	grandTotalNonRegPenCell7.setCellValue(formatter.format(dhic + dhoth));
+	grandTotalNonRegPenCell7.setCellStyle(styleRighAligngt);
+
+	grandTotalNonRegPenCell8.setCellValue(formatter.format((dhic15 + dhic11 + dhicp7 + dhicp5 + dhic2 + dhic)
+			+ (dhoth15 + dhoth11 + dhoth7 + dhoth5 + dhoth2 +  dhoth)));
+	grandTotalNonRegPenCell8.setCellStyle(styleRighAligngt);
+
+
+
 
     }
     
