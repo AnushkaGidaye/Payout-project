@@ -51,7 +51,7 @@ public interface FinopsMisService {
 	public String insertcordysData(List<MapSqlParameterSource> paramList, HttpSession s);
 
 //====================================================================================================================================================
-	public void insertFinopsAging(String days, String ageing, List<MapSqlParameterSource> paramList);
+	public void insertFinopsAging(String days, String ageing,String bodAgeing,  List<MapSqlParameterSource> paramList);
 
 	public String insertFinopsAging(List<MapSqlParameterSource> paramList, HttpSession s);
 
