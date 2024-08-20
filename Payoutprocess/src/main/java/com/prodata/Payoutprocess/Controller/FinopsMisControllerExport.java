@@ -284,6 +284,7 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 		headerCell09.setCellValue("ICICI Channel");
 		headerCell09.setCellStyle(style31);
 
+		//droc15 == 0 ? "" :  formatter.format(droc15)
 		headerCellv1.setCellValue(formatter.format(vol1));
 		headerCellv1.setCellStyle(styleRighAlign);
 
@@ -6249,22 +6250,22 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				headerCellRegPenOthda.setCellValue(model.getRegChannelSubType());
 				headerCellRegPenOthda.setCellStyle(style31);
 
-				headerCellRegPenOthda1.setCellValue(dNRegpenICdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+				headerCellRegPenOthda1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 				headerCellRegPenOthda1.setCellStyle(styleRighAlign);
 
-				headerCellRegPenOthda2.setCellValue(dNRegpenICdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+				headerCellRegPenOthda2.setCellValue(model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));	
 				headerCellRegPenOthda2.setCellStyle(styleRighAlign);
 
-				headerCellRegPenOthda3.setCellValue(dNRegpenICdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+				headerCellRegPenOthda3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 				headerCellRegPenOthda3.setCellStyle(styleRighAlign);
 
-				headerCellRegPenOthda4.setCellValue(dNRegpenICdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+				headerCellRegPenOthda4.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
 				headerCellRegPenOthda4.setCellStyle(styleRighAlign);
 
-				headerCellRegPenOthda5.setCellValue(dNRegpenICdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+				headerCellRegPenOthda5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 				headerCellRegPenOthda5.setCellStyle(styleRighAlign);
 
-				headerCellRegPenOthda6.setCellValue(dNRegpenICdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+				headerCellRegPenOthda6.setCellValue(model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
 				headerCellRegPenOthda6.setCellStyle(styleRighAlign);
 
 				headerCellRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
@@ -7593,22 +7594,22 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				headerCellNRegPenOthda.setCellValue(model.getRegChannelSubType());
 				headerCellNRegPenOthda.setCellStyle(style31);
 
-				headerCellNRegPenOthda1.setCellValue(dNRegpenOthdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+				headerCellNRegPenOthda1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 				headerCellNRegPenOthda1.setCellStyle(styleRighAlign);
 
-				headerCellNRegPenOthda2.setCellValue(dNRegpenOthdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+				headerCellNRegPenOthda2.setCellValue(model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));	
 				headerCellNRegPenOthda2.setCellStyle(styleRighAlign);
 
-				headerCellNRegPenOthda3.setCellValue(dNRegpenOthdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+				headerCellNRegPenOthda3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 				headerCellNRegPenOthda3.setCellStyle(styleRighAlign);
 
-				headerCellNRegPenOthda4.setCellValue(dNRegpenOthdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+				headerCellNRegPenOthda4.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
 				headerCellNRegPenOthda4.setCellStyle(styleRighAlign);
 
-				headerCellNRegPenOthda5.setCellValue(dNRegpenOthdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+				headerCellNRegPenOthda5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 				headerCellNRegPenOthda5.setCellStyle(styleRighAlign);
 
-				headerCellNRegPenOthda6.setCellValue(dNRegpenOthdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+				headerCellNRegPenOthda6.setCellValue(model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
 				headerCellNRegPenOthda6.setCellStyle(styleRighAlign);
 
 				headerCellNRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
@@ -7669,17 +7670,17 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
      List<FinopsPayoutMisModel> RegPenRemPDMuCount = finopsMISRepoImpl.MisRegPenRemIcPDMUCount("Regulatory");
 
- 	    List<FinopsPayoutMisModel> RegPenReasPDMuList = finopsMISRepoImpl.MisPivotReasonPenRemIcList("Regulatory");
+ 	 List<FinopsPayoutMisModel> RegPenReasPDMuList = finopsMISRepoImpl.MisPivotReasonPenRemIcList("Regulatory");
 	   
- 	    List<FinopsPayoutMisModel> RegPenRemIcPDCHCount =finopsMISRepoImpl.MisRegPenRemIcPDCHCount("Regulatory");
+ 	 List<FinopsPayoutMisModel> RegPenRemIcPDCHCount =finopsMISRepoImpl.MisRegPenRemIcPDCHCount("Regulatory");
 
-      List<FinopsPayoutMisModel> RegPenReasIcPDChList = finopsMISRepoImpl.MisPivotRegPenReasonIcPDCHList("Regulatory");
+     List<FinopsPayoutMisModel> RegPenReasIcPDChList = finopsMISRepoImpl.MisPivotRegPenReasonIcPDCHList("Regulatory");
      
-      List<FinopsPayoutMisModel> RegPenRemIcCAMUCount = finopsMISRepoImpl.MisRegPenRemIcCAMUCount("Regulatory");
+     List<FinopsPayoutMisModel> RegPenRemIcCAMUCount = finopsMISRepoImpl.MisRegPenRemIcCAMUCount("Regulatory");
 
-		List<FinopsPayoutMisModel> RegPenReasIcCAMUList = finopsMISRepoImpl.MisPivotRegPenReasonIcCAMUList("Regulatory");
+	  List<FinopsPayoutMisModel> RegPenReasIcCAMUList = finopsMISRepoImpl.MisPivotRegPenReasonIcCAMUList("Regulatory");
 		
-		List<FinopsPayoutMisModel> RegPenRemIcCACHCount =finopsMISRepoImpl.MisRegPenRemIcCACHCount("Regulatory");
+	List<FinopsPayoutMisModel> RegPenRemIcCACHCount =finopsMISRepoImpl.MisRegPenRemIcCACHCount("Regulatory");
 
 		List<FinopsPayoutMisModel> RegPenReasIcCAChList = finopsMISRepoImpl.MisPivotRegPenReasonIcCACHList("Regulatory");
 
@@ -9047,25 +9048,25 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						XSSFCell headerCellRegPenOthip6 = rowHeadernros.createCell(6);
  						XSSFCell headerCellRegPenOthip7 = rowHeadernros.createCell(7);
 
- 						headerCellRegPenOthip.setCellValue(remarkRegPenICipSub);
+ 						headerCellRegPenOthip.setCellValue(model.getRegChannelSubType());
  						headerCellRegPenOthip.setCellStyle(style31);
 
- 						headerCellRegPenOthip1.setCellValue(dRegpenResICips15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+ 						headerCellRegPenOthip1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
  						headerCellRegPenOthip1.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthip2.setCellValue(dRegpenResICips11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+ 						headerCellRegPenOthip2.setCellValue(model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));	
  						headerCellRegPenOthip2.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthip3.setCellValue(dRegpenResICips7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+ 						headerCellRegPenOthip3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
  						headerCellRegPenOthip3.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthip4.setCellValue(dRegpenResICips5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+ 						headerCellRegPenOthip4.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
  						headerCellRegPenOthip4.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthip5.setCellValue(dRegpenResICips2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+ 						headerCellRegPenOthip5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
  						headerCellRegPenOthip5.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthip6.setCellValue(dRegpenResICips == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+ 						headerCellRegPenOthip6.setCellValue(model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
  						headerCellRegPenOthip6.setCellStyle(styleRighAlign);
 
  						headerCellRegPenOthip7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
@@ -9235,22 +9236,22 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						headerCellRegPenOthda.setCellValue(model.getRegChannelSubType());
  						headerCellRegPenOthda.setCellStyle(style31);
 
- 						headerCellRegPenOthda1.setCellValue(dRegpenICdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+ 						headerCellRegPenOthda1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
  						headerCellRegPenOthda1.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthda2.setCellValue(dRegpenICdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+ 						headerCellRegPenOthda2.setCellValue(model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));	
  						headerCellRegPenOthda2.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthda3.setCellValue(dRegpenICdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+ 						headerCellRegPenOthda3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
  						headerCellRegPenOthda3.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthda4.setCellValue(dRegpenICdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+ 						headerCellRegPenOthda4.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
  						headerCellRegPenOthda4.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthda5.setCellValue(dRegpenICdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+ 						headerCellRegPenOthda5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
  						headerCellRegPenOthda5.setCellStyle(styleRighAlign);
 
- 						headerCellRegPenOthda6.setCellValue(dRegpenICdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+ 						headerCellRegPenOthda6.setCellValue(model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
  						headerCellRegPenOthda6.setCellStyle(styleRighAlign);
 
  						headerCellRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
@@ -13613,22 +13614,22 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 								headerCellNRegPenOthda.setCellValue(model.getRegChannelSubType());
 								headerCellNRegPenOthda.setCellStyle(style31);
 
-								headerCellNRegPenOthda1.setCellValue(dNRegpenOthdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+								headerCellNRegPenOthda1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 								headerCellNRegPenOthda1.setCellStyle(styleRighAlign);
 
-								headerCellNRegPenOthda2.setCellValue(dNRegpenOthdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+								headerCellNRegPenOthda2.setCellValue(model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));	
 								headerCellNRegPenOthda2.setCellStyle(styleRighAlign);
 
-								headerCellNRegPenOthda3.setCellValue(dNRegpenOthdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+								headerCellNRegPenOthda3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 								headerCellNRegPenOthda3.setCellStyle(styleRighAlign);
 
-								headerCellNRegPenOthda4.setCellValue(dNRegpenOthdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+								headerCellNRegPenOthda4.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
 								headerCellNRegPenOthda4.setCellStyle(styleRighAlign);
 
-								headerCellNRegPenOthda5.setCellValue(dNRegpenOthdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+								headerCellNRegPenOthda5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 								headerCellNRegPenOthda5.setCellStyle(styleRighAlign);
 
-								headerCellNRegPenOthda6.setCellValue(dNRegpenOthdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+								headerCellNRegPenOthda6.setCellValue(model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
 								headerCellNRegPenOthda6.setCellStyle(styleRighAlign);
 
 								headerCellNRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
