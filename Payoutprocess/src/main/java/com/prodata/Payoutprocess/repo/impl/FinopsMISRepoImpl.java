@@ -294,11 +294,16 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Dinesh Rajbhar' ,OWNERSHIP='CAMS - MUMBAI',OwnerWiseSubtypes=CONCAT (OwnerWiseSubtypes,' (GL)')  "
 				+ "where PD_OWNERSHIP='Priya P' and ChannelDescription='ICICI Channel' and OwnerWiseSubtypes in ('New Business Refund','Freelook & Refund of Premium')");
 	
+		
 	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set PayoutSpoc='Dinesh Rajbhar' where  OwnerWiseSubtypes in ('New Business Refund (GL)','Freelook & Refund of Premium (GL)')");
 	    
 		jdbctemplate.update("INSERT INTO tbl_FinopsMISBaseFileCallClose SELECT * FROM [payout].[dbo].[tbl_FinopsMISBaseFile]   where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
 		
+		
 		jdbctemplate.update("delete [payout].[dbo].[tbl_FinopsMISBaseFile] where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
+		
+		jdbctemplate.update("delete [payout].[dbo].[tbl_FinopsMISBaseFile] where Subtype not  in ('Return to Origin','Ibank Partial Withdrawal','Release Non Serviceable Hold','Client Level Payout','Payout Not Received','Claim Intimation')");
+
 		return false;
 	}
 
