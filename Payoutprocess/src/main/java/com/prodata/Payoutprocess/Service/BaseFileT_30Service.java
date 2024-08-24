@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.prodata.Payoutprocess.model.BaseFile;
 import com.prodata.Payoutprocess.model.BaseFileStatus;
+import com.prodata.Payoutprocess.model.BaseFileT30;
 
 public interface BaseFileT_30Service {
 
@@ -15,28 +16,38 @@ public interface BaseFileT_30Service {
 
 	int updateUserPartial(String empId);
 
-	BaseFile getappDetailsDataEntry(String empid);
+	BaseFileT30 getappDetailsDataEntry(String empid);
 
 	int getLatestCountPartial(String userName, String currentdate);
 
-	BaseFile getappDetailsPartial(String empid);
+	BaseFileT30 getappDetailsPartial(String empid);
 
 	int getLatestCountNtbc(String userName, String currentdate);
 
 	int updateUserNtbc(String empId);
 
-	BaseFile getappDetailsNtbc(String empid);
+	BaseFileT30 getappDetailsNtbc(String empid);
 
-	BaseFile searchpolicyPartialOk(String policyData);
+	BaseFileT30 searchpolicyPartialOk(String policyData);
 
-	BaseFile searchpolicyNeedToBeCheck(String policyData);
+	BaseFileT30 searchpolicyNeedToBeCheck(String policyData);
 
-	BaseFile searchpolicyDataEntry(String policyData);
+	BaseFileT30 searchpolicyDataEntry(String policyData);
 
-	BaseFile searchpolicyDiscrepancy(String policyData);
+	BaseFileT30 searchpolicyDiscrepancy(String policyData);
 
-	BaseFile getOneRsDetails(String vaccNo);
+	BaseFileT30 getOneRsDetails(String vaccNo);
 
-	BaseFile gett30Discrepancy(String empid);
+	BaseFileT30 gett30Discrepancy(String empid);
+
+	public BaseFileT30 oneRsNotDone(BaseFileT30 coinitiated, String policyno);
+
+	boolean insertpartialok(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone);
+
+	boolean insertneedtobecheck(BaseFileT30 coinitiated, String policyno);
+
+	boolean insertDataEntry(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone);
+
+	boolean insertdiscrepancy(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone);
 
 }

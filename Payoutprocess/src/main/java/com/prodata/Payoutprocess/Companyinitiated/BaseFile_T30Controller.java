@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -18,8 +19,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.prodata.Payoutprocess.Controller.ValidateSession;
 import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
 import com.prodata.Payoutprocess.Service.BaseFileT_30Service;
-import com.prodata.Payoutprocess.model.BaseFile;
 import com.prodata.Payoutprocess.model.BaseFileStatus;
+import com.prodata.Payoutprocess.model.BaseFileT30;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 
@@ -103,7 +104,7 @@ public class BaseFile_T30Controller {
 	
 	
 	@GetMapping("/DataEntry")
-	public String DataEntry (Model m, HttpSession s, @RequestParam("status") String status) {
+	public String DataEntry(Model m, HttpSession s, @RequestParam("status") String status) {
 
 		try {
 
@@ -116,7 +117,7 @@ public class BaseFile_T30Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT30 getData = null;
 
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
@@ -162,7 +163,7 @@ public class BaseFile_T30Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT30 getData = null;
 
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
@@ -207,7 +208,7 @@ public class BaseFile_T30Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT30 getData = null;
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
@@ -252,7 +253,7 @@ public class BaseFile_T30Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT30 getData = null;
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
@@ -283,9 +284,9 @@ public class BaseFile_T30Controller {
 //	
 	@ResponseBody
 	@GetMapping("/Search")
-	public BaseFile search(@RequestParam("policyNo") String policyData, @RequestParam("status") String status  ,Model m, 
+	public BaseFileT30 search(@RequestParam("policyNo") String policyData, @RequestParam("status") String status  ,Model m, 
 			HttpSession s) {
-		BaseFile getData = null;
+		BaseFileT30 getData = null;
 
 		try {
 			
@@ -357,14 +358,13 @@ public class BaseFile_T30Controller {
 		return getData;
 
 
-	}
-//	
-//	
+	} 
+	
 	@ResponseBody
 	@GetMapping("/getOneRsName")
-	public BaseFile getOneRsName(@RequestParam("vaccNo") String vaccNo, Model m, 
+	public BaseFileT30 getOneRsName(@RequestParam("vaccNo") String vaccNo, Model m, 
 			HttpSession s) {
-		BaseFile getData = null;
+		BaseFileT30 getData = null;
 
 		try {
 
@@ -381,116 +381,75 @@ public class BaseFile_T30Controller {
 
 
 	}
-//
-//	
-//
+	
 	@PostMapping("/Back")
 	public String back() {
 		return "BaseFile";
 	}
-//
-//	@PostMapping("/save")
-//	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,
-//			@ModelAttribute BaseFile coinitiated) {
-//
-//		try {
-//			
-//			BaseFile dbBaseFile = null;
-//
-//			
-//			if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
-//				dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//			}
-//	 
-//			if ("partialOk".equalsIgnoreCase(status)) {
-//				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
-//					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//					return "redirect:/baseFileT_04/partialOk?status=" + status;
-//
-//				}
-//
-//				// if(!coinitiated.getVaccountnumber().equals(db) || coinitiated.
-//
-//			//	BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//
-////				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
-////						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
-//
-//					basefileservices.insertpartialok(coinitiated, policyno, false);
-////				} 
-////				else {
-////					basefileservices.insertpartialok(coinitiated, policyno, false);
-////				}
-//
-//				return "redirect:/baseFileT_04/partialOk?status=" + status;
-//
-//			} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
-//
-//				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
-//					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//					return "redirect:/baseFileT_04/NeedToBeCheck?status=" + status;
-//
-//				}
-//				
-//				basefileservices.insertneedtobecheck(coinitiated, policyno);
-//
-//				return "redirect:/baseFileT_04/NeedToBeCheck?status=" + status;
-//
-//			}
-//			else if ("DataEntry".equalsIgnoreCase(status)) {
-//				
-//				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
-//					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//					return "redirect:/baseFileT_04/DataEntry?status=" + status;
-//				}
-//
-//			//	BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//
-////				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
-////						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
-//
-//
-//				basefileservices.insertDataEntry(coinitiated, policyno,false);
-//// 				}
-////				else {basefileservices.insertDataEntry(coinitiated, policyno, false);
-////
-////	 			}
-//				return "redirect:/baseFileT_04/DataEntry?status=" + status;
-//			}
-//			else if ("Discrepancy".equalsIgnoreCase(status)) {
-//				
-////				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//
-////				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
-////						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
-//
-//				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
-//					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-//					return "redirect:/baseFileT_04/Discrepancy?status=" + status;
-//				}
-//				basefileservices.insertdiscrepancy(coinitiated, policyno,false);
-//				
-////				}
-//				
-////				else {
-////					
-////					basefileservices.insertdiscrepancy(coinitiated, policyno,false);
-////					
-////					
-////				}
-//
-//				return "redirect:/baseFileT_04/Discrepancy?status=" + status;
-//			
-//			}
-//			
-//
-//		} catch (Exception e) {
-//
-//			e.printStackTrace();
-//		}
-//
-//		return "CompanyInitiatedT_04";
-//
-//	}
+
+	
+	@PostMapping("/save")
+	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,
+			@ModelAttribute BaseFileT30 coinitiated) {
+
+		try {
+			
+			BaseFileT30 dbBaseFile = null;
+
+			
+			if (coinitiated.getT30_onersaccno() == null || coinitiated.getT30_onersifsc()== null) {
+				dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			}
+	 
+			if ("partialOk".equalsIgnoreCase(status)) {
+				if (coinitiated.getT30_onersaccno() == null || coinitiated.getT30_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_30/partialOk?status=" + status;
+
+				}
+
+				basefileservices.insertpartialok(coinitiated, policyno, false);
+
+				return "redirect:/baseFileT_30/partialOk?status=" + status;
+
+			} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
+
+				if (coinitiated.getT30_onersaccno() == null || coinitiated.getT30_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_30/NeedToBeCheck?status=" + status;
+
+				}
+				
+				basefileservices.insertneedtobecheck(coinitiated, policyno);
+
+				return "redirect:/baseFileT_30/NeedToBeCheck?status=" + status;
+
+			}
+			else if ("DataEntry".equalsIgnoreCase(status)) {
+				
+				if (coinitiated.getT30_onersaccno() == null || coinitiated.getT30_onersifsc()== null) {
+					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+					return "redirect:/baseFileT_30/DataEntry?status=" + status;
+				}
+ 
+				basefileservices.insertDataEntry(coinitiated, policyno,false);
+ 
+				return "redirect:/baseFileT_30/DataEntry?status=" + status;
+			}
+			else if ("Discrepancy".equalsIgnoreCase(status)) {
+  				basefileservices.insertdiscrepancy(coinitiated, policyno,false);
+ 				return "redirect:/baseFileT_30/Discrepancy?status=" + status;
+			
+			}
+			
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "CompanyInitiatedT_04";
+
+	}
 
 }

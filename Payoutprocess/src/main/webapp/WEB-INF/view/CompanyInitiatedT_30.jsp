@@ -47,13 +47,13 @@
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
 				<button type="submit" class="search searchData" name="search"
-					id="searchT04">Search</button>
+					id="searcht30">Search</button>
 				<button disabled class="User userCount" style="float: right;">${ countOfUser1 }</button>
 			</div>
 
-			<form action="/Payoutprocess/baseFileT_04/save" method="post">
+			<form action="/Payoutprocess/baseFileT_30/save" method="post">
  				<input type="hidden" name="status" id="status" value="${ status }"> 
-<%--				<input type="text" name="t04remarks" id="status" value="${getData.getT04remark()}">--%>
+<%--				<input type="text" name="t30remarks" id="status" value="${getData.getT30remark()}">--%>
 				
 
 				<div class="panel panel-primary">
@@ -203,7 +203,7 @@
 											id="accountnumber" onblur="getmaccountno(this)"
 											class="readonly" readonly
 											onkeypress="return IsAlphaNumeric(event)"
-											value="${getData.getT04_AccNo()}" name="t04_AccNo"
+											value="${getData.getT30_AccNo()}" name="t30_AccNo"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=12><input type="radio"
 											id="yesAcc" name="accNo" value="Yes" style="width: 30px">Yes
@@ -215,7 +215,7 @@
 										<td><b>V Account No </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											id="Vaccountnumber" name="Vaccountnumber" readonly
-											class="readonly" value="${getData.getT04_AccNo()}"
+											class="readonly" value="${getData.getT30_AccNo()}"
 											onkeypress="return IsAlphaNumeric(event)"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=13><input type="radio"
@@ -381,23 +381,23 @@
 									<tr>
 										<td><b>Re1 Account Number </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="onersaccno" readonly value="${getData.getT04_onersaccno() }"
-											name="t04_onersaccno" onDrag="return false" onDrop="return false"
+											id="onersaccno" readonly value="${getData.getT30_onersaccno() }"
+											name="t30_onersaccno" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>Re1 IFSC code </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="t04_onersifsc" id="onersifsc" readonly
-											value="${getData.getT04_onersifsc() }" onDrag="return false"
+											name="t30_onersifsc" id="onersifsc" readonly
+											value="${getData.getT30_onersifsc() }" onDrag="return false"
 											onDrop="return false" autocomplete="off" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>Bank Status </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											id="bankStatus" readonly value="${getData.getT04_bank_status() }"
+											id="bankStatus" readonly value="${getData.getT30_bank_status() }"
 											name="bankStatus" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
@@ -406,7 +406,7 @@
 										<td><b>Bank Remark </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											style="width: 360px" id="bankRemark" readonly
-											value="${getData.getT04_bank_remark() }" name="bankRemarks"
+											value="${getData.getT30_bank_remark() }" name="bankRemarks"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
@@ -419,8 +419,8 @@
 									<tr>
 										<td><b>Re1 Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="t04_sheet_BeneName" id="onersname" readonly tabindex=-1
-											value="${getData.getT04_sheet_BeneName() }" style="width: 360px"
+											name="t30_sheet_BeneName" id="onersname" readonly tabindex=-1
+											value="${getData.getT30_sheet_BeneName() }" style="width: 360px"
 											class="readonly"></td>
 									</tr>
 
