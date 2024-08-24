@@ -125,4 +125,14 @@ public interface BaseFileExportService {
 	List<Export_SamplingFile> DiscrepancyStatusReport(String startdate, String enddate);
 
 	List<Export_SamplingFile> co_InitiatedMISSummary(String startdate, String enddate);
+
+	List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate);
+
+	List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCaseT30(String startdate, String enddate);
+
+	List<ExportPayoutFile> co_initiatedAllDataT30(String startdate, String enddate);
+
+	List<ExportOneRsData> co_initiatedAllOneRsDataT30(String startdate, String enddate);
+
+	List<ExportReferToIpru> refertoIpruT30(String startdate, String enddate);
 }

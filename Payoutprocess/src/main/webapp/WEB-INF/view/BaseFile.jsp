@@ -334,6 +334,7 @@
         										<option>Co-initiated Payoutfile</option>
         										<option>Co-initiated Epm Payoutfile</option>
 												<option>T180 Mis Report</option>
+												<option>130 Conso Report</option>
 												<option value="MandateAttach">Mandate Attach</option>
 <!--         										<option value="MandateAttachT180Cases">Mandate Attach T180 Cases</option> -->
         										<option value="MandateDetach">Mandate Detach</option>

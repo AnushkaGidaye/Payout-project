@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.Service.BaseFileT_30Service;
 import com.prodata.Payoutprocess.model.BaseFile;
 import com.prodata.Payoutprocess.model.BaseFileStatus;
+import com.prodata.Payoutprocess.model.BaseFileT30;
 import com.prodata.Payoutprocess.repo.BaseFileT_30Repo;
 
 @Service
@@ -37,7 +38,7 @@ public class BaseFileT_30ServiceImpl implements BaseFileT_30Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsDataEntry(String empId) {
+	public BaseFileT30 getappDetailsDataEntry(String empId) {
 		return basefilerepo.getappDetailsDataEntry(empId);
 	}
 
@@ -47,7 +48,7 @@ public class BaseFileT_30ServiceImpl implements BaseFileT_30Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsPartial(String empId) {
+	public BaseFileT30 getappDetailsPartial(String empId) {
 		return basefilerepo.getappDetailsPartial(empId);
 	}
 
@@ -62,38 +63,67 @@ public class BaseFileT_30ServiceImpl implements BaseFileT_30Service {
 	}
 
 	@Override
-	public BaseFile getappDetailsNtbc(String empId) {
+	public BaseFileT30 getappDetailsNtbc(String empId) {
 		return basefilerepo.getappDetailsNtbc(empId);
 	}
 
 	@Override
-	public BaseFile gett30Discrepancy(String empId) {
-		return basefilerepo.getappDetailsNtbc(empId);
+	public BaseFileT30 gett30Discrepancy(String empId) {
+		return basefilerepo.gett30Discrepancy(empId);
 	}
 
 	@Override
-	public BaseFile searchpolicyPartialOk(String policyData) {
+	public BaseFileT30 searchpolicyPartialOk(String policyData) {
 		return basefilerepo.searchpolicyPartialOk(policyData);
 	}
 
 	@Override
-	public BaseFile searchpolicyNeedToBeCheck(String policyData) {
+	public BaseFileT30 searchpolicyNeedToBeCheck(String policyData) {
 		return basefilerepo.searchpolicyNeedToBeCheck(policyData);
 	}
 
 	@Override
-	public BaseFile searchpolicyDataEntry(String policyData) {
+	public BaseFileT30 searchpolicyDataEntry(String policyData) {
 		return basefilerepo.searchpolicyDataEntry(policyData);
 	}
 
 	@Override
-	public BaseFile searchpolicyDiscrepancy(String policyData) {
+	public BaseFileT30 searchpolicyDiscrepancy(String policyData) {
 		return basefilerepo.searchpolicyDiscrepancy(policyData);
 	}
 
 	@Override
-	public BaseFile getOneRsDetails(String vaccNo) {
+	public BaseFileT30 getOneRsDetails(String vaccNo) {
 		return basefilerepo.getOneRsDetails(vaccNo);
 	}
+
+	@Override
+	public BaseFileT30 oneRsNotDone(BaseFileT30 coinitiated, String policyno) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean insertpartialok(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertpartialok(coinitiated, policyno, isOneRupeeNotDone);
+	}
+
+
+	@Override
+	public boolean insertneedtobecheck(BaseFileT30 coinitiated, String policyno) {
+		return basefilerepo.insertneedtobecheck(coinitiated, policyno);
+	}
+	
+
+	@Override
+	public boolean insertDataEntry(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertDataEntry(coinitiated, policyno , isOneRupeeNotDone);
+		}
+
+
+	@Override
+	public boolean insertdiscrepancy(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertdiscrepancy(coinitiated, policyno , isOneRupeeNotDone);
+		}
 
 }
