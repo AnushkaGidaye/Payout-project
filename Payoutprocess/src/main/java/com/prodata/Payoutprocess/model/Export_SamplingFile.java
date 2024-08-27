@@ -75,10 +75,10 @@ public class Export_SamplingFile {
       
 	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
-			String clientNumber,  String remarks, String finalRemarks,String discrepancyReason, String processByName,
-			String processByDate, String deuDate,  String type  ) {
-		super();
-		this.contractNo = contractNo;
+			String clientNumber, String finalRemarks, String processByName,String processByDate, String deuDate,
+			String remarks,String discrepancyReason, 
+			String type  ) {
+ 		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
 		this.paymentMode = paymentMode;
 		this.bankAccNo = bankAccNo;
@@ -88,12 +88,12 @@ public class Export_SamplingFile {
 		this.branchName = branchName;
 		this.custFullName = custFullName;
 		this.clientNumber = clientNumber;
-		this.remarks = remarks;
 		this.finalRemarks = finalRemarks;
-		this.discrepancyReason = discrepancyReason;
- 		this.processByName = processByName;
+		this.processByName = processByName;
 		this.processByDate = processByDate;
 		this.deuDate = deuDate;
+		this.remarks = remarks;
+		this.discrepancyReason = discrepancyReason;
 		this.type = type;
 
 	}
