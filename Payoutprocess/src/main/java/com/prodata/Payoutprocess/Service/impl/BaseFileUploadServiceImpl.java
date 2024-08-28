@@ -967,6 +967,114 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		
 	}
 
+	@Override
+	public void insertemp_fileT90(String policyno, String callid, String calltype, String subtype, String calldesc,
+			Date recvdate, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyno", policyno);
+		param.addValue("callid", callid);
+		param.addValue("calltype", calltype);
+		param.addValue("subtype", subtype);
+		param.addValue("calldesc", calldesc);
+		param.addValue("recvdate", recvdate);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertemp_fileT90(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[epmt90]");
+
+		String sql = "insert into [payout].[dbo].[epmt90](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
+		return companyinitiateduplrepo.insertemp_fileT90(sql, paramList);
+	}
+
+	@Override
+	public void insertbasicd_fileT90(String contractno, String customerclientno, String custfullname,
+			String policystatus, String applicationno, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("customerclientno", customerclientno);
+		param.addValue("custfullname", custfullname);
+		param.addValue("policystatus", policystatus);
+		param.addValue("applicationno", applicationno);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertbasicd_fileT90(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[basic_dT90]");
+
+		String sql = "insert into [payout].[dbo].[basic_dT90](contractno,customerclientno,custfullname,policystatus,applicationno) values (:contractno,:customerclientno,:custfullname,:policystatus,:applicationno)";
+		return companyinitiateduplrepo.insertbasicd_fileT90(sql, paramList);
+	}
+
+	@Override
+	public void insertglquery_fileR4T90(String chdrnum, String role, String clntnum,
+			List<MapSqlParameterSource> paramList3) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR4T90(List<MapSqlParameterSource> paramList3, HttpSession s) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR1T90(String contractno, String productcode, String statcode, String custindicato,
+			String deathdate, String srcebus, List<MapSqlParameterSource> paramList) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR1T90(List<MapSqlParameterSource> paramList, HttpSession s) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR2T90(String contractno, String clntnum, String rolediscription,
+			List<MapSqlParameterSource> paramList1) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR2T90(List<MapSqlParameterSource> paramList1, HttpSession s) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR3T90(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList2) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR3T90(List<MapSqlParameterSource> paramList2, HttpSession s) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR5T90(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList4) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void insertglquery_fileR5T90(List<MapSqlParameterSource> paramList4, HttpSession s) {
+		// TODO Auto-generated method stub
+		
+	}
+
 	
 
 

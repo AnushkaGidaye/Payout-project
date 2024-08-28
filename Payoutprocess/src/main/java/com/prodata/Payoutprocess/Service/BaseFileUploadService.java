@@ -205,6 +205,41 @@ public interface BaseFileUploadService {
 			Date recvdate, List<MapSqlParameterSource> paramList);
 
 	public String insertemp_fileT03(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertemp_fileT90(String policyno, String callid, String calltype, String subtype, String calldesc,
+			Date recvdate, List<MapSqlParameterSource> paramList);
+
+	public String insertemp_fileT90(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertbasicd_fileT90(String contractno, String customerclientno, String custfullname,
+			String policystatus, String applicationno, List<MapSqlParameterSource> paramList);
+
+	public String insertbasicd_fileT90(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertglquery_fileR4T90(String chdrnum, String role, String clntnum,
+			List<MapSqlParameterSource> paramList3);
+
+	public void insertglquery_fileR4T90(List<MapSqlParameterSource> paramList3, HttpSession s);
+
+	public void insertglquery_fileR1T90(String contractno, String productcode, String statcode, String custindicato,
+			String deathdate, String srcebus, List<MapSqlParameterSource> paramList);
+
+	public void insertglquery_fileR1T90(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertglquery_fileR2T90(String contractno, String clntnum, String rolediscription,
+			List<MapSqlParameterSource> paramList1);
+
+	public void insertglquery_fileR2T90(List<MapSqlParameterSource> paramList1, HttpSession s);
+
+	public void insertglquery_fileR3T90(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList2);
+
+	public void insertglquery_fileR3T90(List<MapSqlParameterSource> paramList2, HttpSession s);
+
+	public void insertglquery_fileR5T90(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList4);
+
+	public void insertglquery_fileR5T90(List<MapSqlParameterSource> paramList4, HttpSession s);
  
 	 
 }

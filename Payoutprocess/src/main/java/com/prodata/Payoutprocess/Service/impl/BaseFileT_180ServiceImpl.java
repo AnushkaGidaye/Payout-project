@@ -1667,6 +1667,11 @@ jdbctemplate.update(
 		return companyinitiatedrepo.exeQueryEmpT_03();
 		}
 
+	@Override
+	public boolean exeQueryEmpT_90() {
+		return companyinitiatedrepo.exeQueryEmpT_90();
+		}
+
  
  
 	

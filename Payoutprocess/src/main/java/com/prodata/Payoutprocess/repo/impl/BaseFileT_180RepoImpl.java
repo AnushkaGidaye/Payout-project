@@ -923,10 +923,22 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	public boolean exeQueryEmpT_03() {
 
 		jdbctemplate
-				.update("update [payout].[dbo].[emp] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
-		jdbctemplate.update("delete from [payout].[dbo].[emp] where recvdate is NULL");
+				.update("update [payout].[dbo].[EPMT30] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
+		jdbctemplate.update("delete from [payout].[dbo].[EPMT30] where recvdate is NULL");
 		jdbctemplate.update(
-				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+				"with cte as(select * from [payout].[dbo].[EPMT30] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[EPMT30] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+
+		return false;
+	}
+
+	@Override
+	public boolean exeQueryEmpT_90() {
+
+		jdbctemplate
+				.update("update [payout].[dbo].[epmt90] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
+		jdbctemplate.update("delete from [payout].[dbo].[epmt90] where recvdate is NULL");
+		jdbctemplate.update(
+				"with cte as(select * from [payout].[dbo].[epmt90] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[epmt90] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
 
 		return false;
 	}

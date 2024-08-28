@@ -79,10 +79,6 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(PayinPayout_Upload.class);
 
-		} else if ("Payin Payout File T30".equalsIgnoreCase(dropdownfiles)) {
-
-			fileProcessor = context.getBean(PayinPayout_UploadT30.class);
-
 		} else if ("Payout File".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(MainBaseFile_Upload.class);
@@ -119,7 +115,29 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(GlQuery_UploadT30.class);
 
-		} else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Payin Payout File T30".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PayinPayout_UploadT30.class);
+
+		} 
+		else if ("Epm File-90".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(EpmFile_90_Upload.class);
+
+		} else if ("Basic D T90".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(BasicD_UploadT90.class);
+
+		} else if ("Gl Query T90".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(GlQuery_UploadT90.class);
+
+		} else if ("Payin Payout File T90".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PayinPayout_UploadT90.class);
+
+		} 
+		else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
 
