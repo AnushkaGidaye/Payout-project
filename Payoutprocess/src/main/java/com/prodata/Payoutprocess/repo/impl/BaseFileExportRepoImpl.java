@@ -699,11 +699,11 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		
 		jdbcTemplate.update(
 				" UPDATE a SET a.T04_finalRemarks = 'OK TO PROCESS ONE RS', a.T04_Remarks = 'Ok To Process',\r\n"
-				+ "				a.current_Status = 'REONE DONE', a.T04_Flag = 'N', a.assignto = 'System Done' FROM\r\n"
-				+ "				[payout].[dbo].[tbl_payoutfileT04] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b \r\n"
-				+ "				ON a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND \r\n"
-				+ "				a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T04_SheetUplDate  \r\n"
-				+ "				COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T04_Remarks like '%ONE%'");
+				+ "   a.current_Status = 'REONE DONE', a.T04_Flag = 'N', a.assignto = 'System Done' FROM\r\n"
+				+ "  [payout].[dbo].[tbl_payoutfileT04] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b\r\n"
+				+ "  ON a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND \r\n"
+				+ "  a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T04_SheetUplDate\r\n"
+				+ "  COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T04_Remarks like '%ONE%'");
 		 
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check'\r\n"
@@ -714,6 +714,11 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		 
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check' , T04_Flag='N'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T04_sheet_BeneName) and T04_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Remarks = 'Ok To Process',\r\n"
+				+ "  current_Status = 'REONE DONE',  T04_Flag = 'N', T04_assignto = 'System Done' where T04_sheet_BeneName = custfullname and\r\n"
+				+ "  T04_AccNo = T04_onersaccno and T04_Remarks = 'Partial OK'");
 		
 		final String query = "select contractno,appno,reqntype,T04_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T04_discripancyreason,T04_finalRemarks,T04_assignto,T04_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks like'%Discre%' and TRY_CONVERT(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 

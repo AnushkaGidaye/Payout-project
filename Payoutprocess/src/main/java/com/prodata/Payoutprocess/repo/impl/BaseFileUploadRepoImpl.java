@@ -1295,6 +1295,25 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return count;
 	}
 
+	@Override
+	public List<String> fetchFileNameT90() {
+
+		return jdbctemplate.queryForList(" select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Epm File-90','Basic D T90','Gl Query T90','Payin Payout File T90') and flag = 'Y'",
+				String.class);
+	}
+
+	@Override
+	public String insertemp_fileT90(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertbasicd_fileT90(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
 
 	
 

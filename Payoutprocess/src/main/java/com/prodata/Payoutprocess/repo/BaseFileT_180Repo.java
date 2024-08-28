@@ -76,4 +76,6 @@ public interface BaseFileT_180Repo {
  
 	public boolean exeQueryEmpT_03();
 
+	public boolean exeQueryEmpT_90();
+
 }

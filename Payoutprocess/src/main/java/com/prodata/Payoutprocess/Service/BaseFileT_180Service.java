@@ -74,4 +74,6 @@ public interface BaseFileT_180Service {
 	public BaseFile oneRsNotDoneT180(BaseFile coinitiated, String policyno);
 
 	public boolean exeQueryEmpT_3();
+
+	public boolean exeQueryEmpT_90();
  }

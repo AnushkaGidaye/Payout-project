@@ -54,12 +54,12 @@ public class GlQuery_UploadT30  implements UploadProcessor {
 				String deathdate = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 				String srcebus = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 
-				uplfilesservice.insertglquery_fileR1T30(contractno, productcode, statcode, custindicato, deathdate,
+				uplfilesservice.insertglquery_fileR1T90(contractno, productcode, statcode, custindicato, deathdate,
 						srcebus, paramList);
 
 			}
 
-			uplfilesservice.insertglquery_fileR1T30(paramList, s);
+			uplfilesservice.insertglquery_fileR1T90(paramList, s);
 
 			// -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -80,11 +80,11 @@ public class GlQuery_UploadT30  implements UploadProcessor {
 				String clntnum = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 				String rolediscription = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 
-				uplfilesservice.insertglquery_fileR2T30(contractno, clntnum, rolediscription, paramList1);
+				uplfilesservice.insertglquery_fileR2T90(contractno, clntnum, rolediscription, paramList1);
 
 			}
 
-			uplfilesservice.insertglquery_fileR2T30(paramList1, s);
+			uplfilesservice.insertglquery_fileR2T90(paramList1, s);
 
 			// -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -103,11 +103,11 @@ public class GlQuery_UploadT30  implements UploadProcessor {
 				String clientnumber = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 				String custfullname = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 
-				uplfilesservice.insertglquery_fileR3T30(clientnumber, custfullname, paramList2);
+				uplfilesservice.insertglquery_fileR3T90(clientnumber, custfullname, paramList2);
 
 			}
 
-			uplfilesservice.insertglquery_fileR3T30(paramList2, s);
+			uplfilesservice.insertglquery_fileR3T90(paramList2, s);
 
 			// -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -127,11 +127,11 @@ public class GlQuery_UploadT30  implements UploadProcessor {
 				String role = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 				String clntnum = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 
-				uplfilesservice.insertglquery_fileR4T30(chdrnum, role, clntnum, paramList3);
+				uplfilesservice.insertglquery_fileR4T90(chdrnum, role, clntnum, paramList3);
 
 			}
 
-			uplfilesservice.insertglquery_fileR4T30(paramList3, s);
+			uplfilesservice.insertglquery_fileR4T90(paramList3, s);
 
 			// -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -150,12 +150,12 @@ public class GlQuery_UploadT30  implements UploadProcessor {
 				String clientnumber = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 				String custfullname = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 
-				uplfilesservice.insertglquery_fileR5T30(clientnumber, custfullname, paramList4);
+				uplfilesservice.insertglquery_fileR5T90(clientnumber, custfullname, paramList4);
 
 			}
 
-			uplfilesservice.insertglquery_fileR5T30(paramList4, s);
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Gl Query T30'");
+			uplfilesservice.insertglquery_fileR5T90(paramList4, s);
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Gl Query T90'");
 
 			// -------------------------------------------------------------------------------------------------------------------------------------------
 

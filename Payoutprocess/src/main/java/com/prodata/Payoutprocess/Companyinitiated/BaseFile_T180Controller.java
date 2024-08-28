@@ -955,7 +955,7 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File')");
 
@@ -973,6 +973,36 @@ public class BaseFile_T180Controller {
 		return "BaseFile";
 
 	}
+	
+	@GetMapping("/UploadFIleT90")
+	public String basefileUploadFileT90(Model m, HttpSession s) {
+
+		try {
+
+			if (!ValidateSession.validateUser(s)) {
+
+				return "redirect:/user/validateUser";
+			}
+
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Epm File-90','Basic D T90','Gl Query T90','Payin Payout File T90')");
+
+			List<String> uploadList = baseFileUploadRepo.fetchFileNameT90();
+			m.addAttribute("uploadList", uploadList);
+
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
+			m.addAttribute("marqueCount", marqueCount);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "BaseFile";
+
+	}
+	
 
 	@GetMapping("/UploadFIleT30")
 	public String basefileUploadFileT30(Model m, HttpSession s) {
@@ -984,7 +1014,7 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30')");
 
@@ -1013,7 +1043,7 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
 			jdbctemplate.update(
 					"  update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-04')");
 
@@ -1042,7 +1072,7 @@ public class BaseFile_T180Controller {
 				return "redirect:/user/validateUser";
 			}
 
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
 			jdbctemplate.update(
 					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-01') ");
 
