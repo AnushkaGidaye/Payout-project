@@ -71,55 +71,21 @@ public class AssignByFinopsMisUPlController implements UploadProcessor{
 
 //				String committat = row.getCell(16).getStringCellValue().equals("null") ? "" : row.getCell(16).getStringCellValue();
 				Double committat = row.getCell(16).getNumericCellValue();
-				
-				XSSFCell cellED = row.getCell(17);
-				String escdate = (cellED == null || "null".equals(cellED.getRawValue())) ? "" : cellED.getRawValue();
-
-//				String escdate = row.getCell(17).getStringCellValue().equals("null") ? "" : row.getCell(17).getStringCellValue();
-				XSSFCell cell = row.getCell(18);
-				String tracker = (cell == null || "null".equals(cell.getRawValue())) ? "" : cell.getRawValue();
-
-//				String tracker = row.getCell(18).getStringCellValue().equals("null") ? "" : row.getCell(18).getStringCellValue();
+		        String escdate = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
+			    String tracker = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String callsourceref = row.getCell(19).getStringCellValue().equals("null") ? "" : row.getCell(19).getStringCellValue();
-			
-				XSSFCell cellstate = row.getCell(20);
-				String state = (cellstate == null || "null".equals(cellstate.getRawValue())) ? "" : cellstate.getRawValue();
-
-				
-//				String state = row.getCell(20).getStringCellValue().equals("null") ? "" : row.getCell(20).getStringCellValue();
+			    String state = row.getCell(20) == null ?"" : row.getCell(20).getStringCellValue();
 				Double aging = row.getCell(21).getNumericCellValue();
 //				String aging = row.getCell(21).getStringCellValue().equals("null") ? "" : row.getCell(21).getStringCellValue();
-              
-				XSSFCell cellaginghhmm = row.getCell(22);
-				String aginghhmm = (cellaginghhmm == null || cellaginghhmm.getStringCellValue().equals("null")) ? "" : cellaginghhmm.getStringCellValue();
-
-//				String aginghhmm = row.getCell(22).getStringCellValue().equals("null") ? "" : row.getCell(22).getStringCellValue();
-				
-				XSSFCell cellhni = row.getCell(23); // Ensure you are accessing the correct cell index
-				String hni = (cellhni == null || "null".equals(cellhni.getRawValue())) ? "" : cellhni.getRawValue();
-
-//				String hni = row.getCell(23).getStringCellValue().equals("null") ? "" : row.getCell(23).getStringCellValue();
-	
-				XSSFCell cellPC = row.getCell(24); 
-				String prodcode = (cellPC == null || "null".equals(cellPC.getRawValue())) ? "" : cellPC.getRawValue();
-//				String prodcode = row.getCell(24).getStringCellValue().equals("null") ? "" : row.getCell(24).getStringCellValue();
-				String nri = row.getCell(25).getStringCellValue().equals("null") ? "" : row.getCell(25).getStringCellValue();
-				
-				XSSFCell cellAn = row.getCell(26); 
-				String applicationno = (cellAn == null || "null".equals(cellAn.getRawValue())) ? "" : cellAn.getRawValue();
-			
-//				String applicationno = row.getCell(26).getStringCellValue().equals("null") ? "" : row.getCell(26).getStringCellValue();
-		
-				XSSFCell cellPN = row.getCell(27); 
-				String policyno = (cellPN == null || "null".equals(cellPN.getRawValue())) ? "" : cellPN.getRawValue();
-		
-//				String policyno = row.getCell(27).getStringCellValue().equals("null") ? "" : row.getCell(27).getStringCellValue();
-			
-				XSSFCell cellNA = row.getCell(28); 
-				String notesbyassignor = (cellNA == null || "null".equals(cellNA.getRawValue())) ? "" : cellNA.getRawValue();
-		
-				
+                String aginghhmm = row.getCell(22)== null ? "" : row.getCell(22).getStringCellValue();
+				String hni = row.getCell(23)==null ? "" : row.getCell(23).getStringCellValue();
+	            String prodcode = row.getCell(24)==null ? "" : row.getCell(24).getStringCellValue();
+				String nri = row.getCell(25) ==null ?" ": row.getCell(25).getStringCellValue();
+				String applicationno = row.getCell(26) == null ? "" : row.getCell(26).getStringCellValue();
+		        String policyno = row.getCell(27) == null ? "" : row.getCell(27).getStringCellValue();
+						
 //				String notesbyassignor = row.getCell(28).getStringCellValue().equals("null") ? "" : row.getCell(28).getStringCellValue();
+				String notesbyassignor = row.getCell(28) == null ? "" : row.getCell(28).getStringCellValue();
 
 				finopsMisService.insertassigntofinops(callid, custtype, recvddate, recvdtime, recvdby, dateassign,
 						timeassign, groupname, assignee, subgroup, assignedby, callcategory, mastercalltype, calltype,

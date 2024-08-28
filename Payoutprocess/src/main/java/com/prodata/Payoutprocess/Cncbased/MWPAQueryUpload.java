@@ -66,8 +66,7 @@ public class MWPAQueryUpload implements UploadProcessor {
 
 				for (int rowIndex = 4; rowIndex < report2Sheet.getPhysicalNumberOfRows(); rowIndex++) {
 					XSSFRow row = report2Sheet.getRow(rowIndex);
-					String contract = row.getCell(1) == null ? ""
-							: row.getCell(1).getStringCellValue();
+					String contract = row.getCell(1) == null ? "": row.getCell(1).getStringCellValue();
 					if("".equals(contract))
 						break;
 					String productCode = row.getCell(2)==null ? ""

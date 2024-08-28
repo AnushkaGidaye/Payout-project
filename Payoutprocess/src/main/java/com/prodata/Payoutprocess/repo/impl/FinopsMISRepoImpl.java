@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.ListableBeanFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -86,8 +87,16 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[tbl_FinopsMISBaseFile] SET TodaysDate = CONVERT(varchar, GETDATE(), 105) WHERE TodaysDate IS NULL");
+		
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set days=DATEDIFF(day, CONVERT(DATE, RecvdDate, 103), CONVERT(DATE, GETDATE(), 103))");
+		
+		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_FinopsMISBaseFile] SET DaysAssignAgeing = DATEDIFF(day, CAST(DateAssign AS DATE), GETDATE()) WHERE DateAssign IS NOT NULL AND DateAssign != '';");
+
+		jdbctemplate.update(
+				"update a set a.AssignAging=b.Ageing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.DaysAssignAgeing=b.Days");
+		
 		jdbctemplate.update(
 				"update a set a.Ageing=b.Ageing,a.bodAging=b.BodAgeing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.Days=b.Days");
 		
@@ -297,12 +306,12 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set PayoutSpoc='Dinesh Rajbhar' where  OwnerWiseSubtypes in ('New Business Refund (GL)','Freelook & Refund of Premium (GL)')");
 	    
-		jdbctemplate.update("INSERT INTO tbl_FinopsMISBaseFileCallClose SELECT * FROM [payout].[dbo].[tbl_FinopsMISBaseFile]   where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_FinopsMISBaseFileCallClose] SELECT * FROM [payout].[dbo].[tbl_FinopsMISBaseFile]   where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
 		
 		
 		jdbctemplate.update("delete [payout].[dbo].[tbl_FinopsMISBaseFile] where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
 		
-		jdbctemplate.update("delete [payout].[dbo].[tbl_FinopsMISBaseFile] where Subtype not  in ('Return to Origin','Ibank Partial Withdrawal','Release Non Serviceable Hold','Client Level Payout','Payout Not Received','Claim Intimation')");
+		jdbctemplate.update("delete [payout].[dbo].[tbl_FinopsMISBaseFile] where Subtype   in ('Return to Origin','Ibank Partial Withdrawal','Release Non Serviceable Hold','Client Level Payout','Payout Not Received','Claim Intimation')");
 
 		return false;
 	}
@@ -383,6 +392,38 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	}
 
 	
+	@Override
+	public List<FinopsPayoutMisModel> finopsSPCMis() {
+
+	
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
+
+		final String query = "select RecvdDate,DateAssign,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,\r\n"
+				+ "Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,\r\n"
+				+ "OWNERSHIP,STANDARDREMARK,FinalREMARK,Days,Ageing,DaysAssignAgeing,AssignAging,Reason from [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n"
+				+ "where FinalREMARK='Pending with SPC'  and DateAssign is not null ";
+
+	
+		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
+			@Override
+			public List<FinopsPayoutMisModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<FinopsPayoutMisModel> studentList = new ArrayList<FinopsPayoutMisModel>();
+				while (rs.next()) {
+					FinopsPayoutMisModel student = new FinopsPayoutMisModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
+							rs.getString(28), rs.getString(29));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
 
 	@Override
 	public List<FinopsPayoutMisModel> finopsCallClose() {
@@ -415,6 +456,8 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		});
 
 	}
+	
+	
 	
 	
 	
@@ -1665,7 +1708,32 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 		
 	}
+	
+	
 
+	@Override
+	public List<FinopsPayoutMisModel> bodSPCMisSub() {
+		
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select Subtype,AssignAging,COUNT(*) as count from tbl_FinopsMISBaseFile where FinalREMARK='Pending with SPC'  and DateAssign is not null \r\n"
+				+ "group by Subtype ,AssignAging order by Subtype ,AssignAging", new SPCMisRowmapper());
+		return l;
+	}
+
+	
+	private static class SPCMisRowmapper implements RowMapper<FinopsPayoutMisModel>{
+
+		@Override
+		public FinopsPayoutMisModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+		
+		
+		FinopsPayoutMisModel finops=new FinopsPayoutMisModel();
+		finops.setSubtype(rs.getString("Subtype"));
+		finops.setAssignAging(rs.getString("AssignAging"));
+		finops.setCount(rs.getInt("count"));
+			return finops;
+		}
+	
+	}
 
 	
 }

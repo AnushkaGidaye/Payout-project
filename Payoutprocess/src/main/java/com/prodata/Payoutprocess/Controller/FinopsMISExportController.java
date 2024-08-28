@@ -49,6 +49,9 @@ public class FinopsMISExportController {
 			} else if ("FinopsPayoutBODMis".equalsIgnoreCase(finopsdropdown)) {
 				
 				export=context.getBean(FinopsBODMISController.class);
+			}else if("FinopsPayoutSpcMIS".equalsIgnoreCase(finopsdropdown)) {
+				
+				export=context.getBean(FinopsSPCExportController.class);
 			}
 
 			response = export.fileexport(startdate, enddate, s);
