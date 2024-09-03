@@ -402,7 +402,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
 
-		final String query = " select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,sheet_BeneName,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where finalRemark='One Rs Not Found'   and sheet_BeneName is null";
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,sheet_BeneName,clientnumber,remark,assignto,processdate from [payout].[dbo].[payoutfile] where remark='One Rs Not Found' and sheet_BeneName is null";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
