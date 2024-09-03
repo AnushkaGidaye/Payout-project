@@ -23,6 +23,8 @@ public interface FinopsMisRepo {
     
     List<FinopsPayoutMisModel> finopsSPCMis();
     
+    List<FinopsPayoutMisModel> finopsCSUMis();
+    
 //    List<FinopsPayoutMisModel> finopsMis(String startdate, String enddate);
     
     List<FinopsPayoutMisModel> MisPivotIcIp (String regulatoryTAT);
@@ -273,13 +275,15 @@ public interface FinopsMisRepo {
 	    
 	    List<FinopsPayoutMisModel> bodMisPdcList();
 	    
-	 List<FinopsPayoutMisModel> bodMisPdMUSubRem();
+        List<FinopsPayoutMisModel> bodMisPdMUSubRem();
 	 
-	 List<FinopsPayoutMisModel> bodMisPdCheSubRem();
+        List<FinopsPayoutMisModel> bodMisPdCheSubRem();
 	 
-	 List<FinopsPayoutMisModel> bodMisAllOwnerSubtype();
+        List<FinopsPayoutMisModel> bodMisAllOwnerSubtype();
 
-	 List<FinopsPayoutMisModel> bodSPCMisSub();
+	    List<FinopsPayoutMisModel> bodSPCMisSub();
+	 
+	    List<FinopsPayoutMisModel>  csuMisSub();
 
 
 
