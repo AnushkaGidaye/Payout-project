@@ -296,6 +296,20 @@ public interface BaseFileUploadRepo {
 		public String insertemp_fileT90(String sql, List<MapSqlParameterSource> paramList);
 
 		public String insertbasicd_fileT90(String sql, List<MapSqlParameterSource> paramList);
+
+		public String insertglquery_fileR1T90(String sql, List<MapSqlParameterSource> paramList);
+
+		public String insertglquery_fileR5T90(String sql, List<MapSqlParameterSource> paramList4);
+
+		public String insertglquery_fileR4T90(String sql, List<MapSqlParameterSource> paramList3);
+
+		public String insertglquery_fileR3T90(String sql, List<MapSqlParameterSource> paramList2);
+
+		public String insertglquery_fileR2T90(String sql, List<MapSqlParameterSource> paramList1);
+
+		public String insertpayinpayout_fileR1T90(String sql, List<MapSqlParameterSource> paramList);
+
+		public String insertpayinpayout_fileR2T90(String sql, List<MapSqlParameterSource> paramList1);
 	
 	
 

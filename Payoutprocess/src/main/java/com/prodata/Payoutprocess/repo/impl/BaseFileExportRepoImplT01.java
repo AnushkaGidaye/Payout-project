@@ -109,7 +109,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
-		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T30_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_remark,T30_Remarks FROM [payout].[dbo].[tbl_payoutfileT30]  WHERE convert(date,maturitydate,105) BETWEEN '"
+		final String query = " SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,T01_Remarks FROM [payout].[dbo].[tbl_payoutfileT01]  WHERE T01_Flag = 'Y' and  convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query3 " + query);

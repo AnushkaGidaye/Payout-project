@@ -188,6 +188,10 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "Gl Query T30 File Sucessfully Uploaded");
 
+		} else if (response.equals("glquery T90 sucess")) {
+
+			model.addAttribute("validationMessageass", "Gl Query T90 File Sucessfully Uploaded");
+
 		} else if (response.equals("payoutpayin sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");

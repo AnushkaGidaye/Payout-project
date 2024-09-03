@@ -62,12 +62,12 @@ public class PayinPayout_UploadT90   implements UploadProcessor {
 				String bankaccno = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 				String mandatestatus = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 
-				uplfilesservice.insertpayinpayout_fileR1T30(contractno, mandateref, reqntype, effdate, bankacc, bankaccno,
+				uplfilesservice.insertpayinpayout_fileR1T90(contractno, mandateref, reqntype, effdate, bankacc, bankaccno,
 						mandatestatus, paramList);
 
 			}
 
-			uplfilesservice.insertpayinpayout_fileR1T30(paramList, s);
+			uplfilesservice.insertpayinpayout_fileR1T90(paramList, s);
 			companyinitiatedservice.exepayoutfile();
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			
@@ -97,14 +97,14 @@ public class PayinPayout_UploadT90   implements UploadProcessor {
 				String facthous = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 				String ifsc = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
 
-				uplfilesservice.insertpayinpayout_fileR2T30(chdrnum, bankacckey, bankkey, effdate, mandatestatus,
+				uplfilesservice.insertpayinpayout_fileR2T90(chdrnum, bankacckey, bankkey, effdate, mandatestatus,
 						mandateref, facthous, ifsc, paramList1);
 
 			}
 
-			uplfilesservice.insertpayinpayout_fileR2T30(paramList1, s);
+			uplfilesservice.insertpayinpayout_fileR2T90(paramList1, s);
 			companyinitiatedservice.exepayinfile();
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Payin Payout File T30'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Payin Payout File T90'");
 
 		}
 
