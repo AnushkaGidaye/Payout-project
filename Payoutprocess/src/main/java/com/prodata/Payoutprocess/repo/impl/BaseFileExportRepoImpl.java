@@ -693,6 +693,28 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 		jdbcTemplate.update("update [SheetKraft].[dbo].[tbl_SamplingOneRs] set formattedDate = CAST(RIGHT(upldate , 4 ) + SUBSTRING(upldate , 3 , 2 ) + LEFT (upldate , 2 ) as Date ) where formattedDate is null");
   		
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set custfullname= replace(custfullname,' ', '')  where custfullname is NOT NULL and  T04_Remarks like '%ONE%'");
+
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set custfullname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(custfullname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where custfullname is NOT NULL and  T04_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set custfullname = SUBSTRING(custfullname,4,LEN(custfullname)-1) where (custfullname like 'mrs%') and custfullname is NOT NULL and T04_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set custfullname = SUBSTRING(custfullname,4,LEN(custfullname)-1) where (custfullname like 'mrs%') and custfullname is NOT NULL and  T04_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set custfullname = SUBSTRING(custfullname,3,LEN(custfullname)-1) where (custfullname like 'mr%' OR custfullname like 'ms%') and custfullname is NOT NULL and  T04_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set custfullname = SUBSTRING(custfullname,5,LEN(custfullname)-1) where (custfullname like 'miss%') and custfullname is NOT NULL and  T04_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set custfullname = LOWER(custfullname)  where custfullname is NOT NULL and T04_Remarks like '%ONE%'");
+		 
 		jdbcTemplate.update(
 				"UPDATE a SET a.T04_SheetUplDate = (select max(formattedDate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[tbl_payoutfileT04] a where a.T04_Remarks like '%ONE%'");
 
