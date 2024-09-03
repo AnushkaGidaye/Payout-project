@@ -74,9 +74,7 @@ public class FinopsSPCExportController implements ExportProcessor {
 	XSSFCell headerCell05 = rowHeader01.createCell(4);
 	XSSFCell headerCell06 = rowHeader01.createCell(5);
 	XSSFCell headerCell07 = rowHeader01.createCell(6);
-	XSSFCell headerCell08 = rowHeader01.createCell(7);
-	XSSFCell headerCell09 = rowHeader01.createCell(8);
-	XSSFCell headerCell010 = rowHeader01.createCell(9);
+	XSSFCell headerCell010 = rowHeader01.createCell(7);
 	
 	    XSSFFont font30 = workbook.createFont();
 		font30.setFontName("Mulish SemiBold");
@@ -168,29 +166,21 @@ public class FinopsSPCExportController implements ExportProcessor {
 		headerCell02.setCellValue("> 15 Days");
 		headerCell02.setCellStyle(style30);
 
-		headerCell03.setCellValue("15 Days");
+		headerCell03.setCellValue("11-15 Days");
 		headerCell03.setCellStyle(style30);
 
-		headerCell04.setCellValue("14 Days");
+		headerCell04.setCellValue("7-10 Days");
 		headerCell04.setCellStyle(style30);
 
-		headerCell05.setCellValue("11-13 Days");
+		headerCell05.setCellValue("5-6 Days");
 		headerCell05.setCellStyle(style30);
 
-		headerCell06.setCellValue("10 Days");
+		headerCell06.setCellValue("2-4 Days");
 		headerCell06.setCellStyle(style30);
 
-		headerCell07.setCellValue("9 Days");
+		headerCell07.setCellValue("0-1 Days");
 		headerCell07.setCellStyle(style30);
 		
-
-		headerCell08.setCellValue("8 Days");
-		headerCell08.setCellStyle(style30);
-		
-
-		headerCell09.setCellValue("7 Days");
-		headerCell09.setCellStyle(style30);
-
 		headerCell010.setCellValue("Grand Total");
 		headerCell010.setCellStyle(style30);
 		
@@ -348,70 +338,61 @@ public class FinopsSPCExportController implements ExportProcessor {
 
 		}
 
+		int grandTotal15 = 0, grandTotal11 = 0, grandTotal7 = 0, grandTotal5 = 0, grandTotal2 = 0,grandTotal0=0, grandTotal = 0;
+	
+		for (FinOppsModel model : pdOwnLi) {
+			grandTotal15 += Integer.parseInt(model.getD15());
+			grandTotal11 += Integer.parseInt(model.getD11_15());
+			grandTotal7 += Integer.parseInt(model.getD7_10());
+			grandTotal5 += Integer.parseInt(model.getD5_6());
+			grandTotal2 += Integer.parseInt(model.getD2_4());
+			grandTotal0 += Integer.parseInt(model.getD0_1());
+		    grandTotal += Integer.parseInt(model.getgTotal());
+		}
 		
-//		int grandTotal15M = 0, grandTotal15 = 0, grandTotal14 = 0, grandTotal11 = 0, grandTotal10 = 0, grandTotal9 = 0, grandTotal8 = 0, grandTotal7 = 0, grandTotalSum = 0;
-//	
-//		for (FinOppsModel model : pdOwnLi) {
-//		    grandTotal15M += Integer.parseInt(model.getB15M());
-//		    grandTotal15 += Integer.parseInt(model.getB15());
-//		    grandTotal14 += Integer.parseInt(model.getB14());
-//		    grandTotal11 += Integer.parseInt(model.getB11_13());
-//		    grandTotal10 += Integer.parseInt(model.getB10());
-//		    grandTotal9 += Integer.parseInt(model.getB9());
-//		    grandTotal8 += Integer.parseInt(model.getB8());
-//		    grandTotal7 += Integer.parseInt(model.getB7());
-//		    grandTotalSum += Integer.parseInt(model.getgTotal());
-//		}
-//		
-//	
-//
-//		 // Adding the grand total row
-//		    XSSFRow grandTotalRow = sheet.createRow(++prorow);
-//		    XSSFCell grandTotalCell1 = grandTotalRow.createCell(0);
-//            XSSFCell grandTotalCell2 = grandTotalRow.createCell(1);
-//		    XSSFCell grandTotalCell3 = grandTotalRow.createCell(2);
-//		    XSSFCell grandTotalCell4 = grandTotalRow.createCell(3);
-//		    XSSFCell grandTotalCell5 = grandTotalRow.createCell(4);
-//		    XSSFCell grandTotalCell6 = grandTotalRow.createCell(5);
-//		    XSSFCell grandTotalCell7 = grandTotalRow.createCell(6);
-//		    XSSFCell grandTotalCell8 = grandTotalRow.createCell(7);
-//		    XSSFCell grandTotalCell9 = grandTotalRow.createCell(8);
-//		    XSSFCell grandTotalCell10 = grandTotalRow.createCell(9);
-//
-//		    
-//		    grandTotalCell1.setCellValue("Grand Total");
-//		    grandTotalCell1.setCellStyle(style30);
-//
-//		  
-//
-//		    grandTotalCell2.setCellValue(formatter.format(grandTotal15M));
-//		    grandTotalCell2.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell3.setCellValue(formatter.format(grandTotal15));
-//		    grandTotalCell3.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell4.setCellValue(formatter.format(grandTotal14));
-//		    grandTotalCell4.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell5.setCellValue(formatter.format(grandTotal11));
-//		    grandTotalCell5.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell6.setCellValue(formatter.format(grandTotal10));
-//		    grandTotalCell6.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell7.setCellValue(formatter.format(grandTotal9));
-//		    grandTotalCell7.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell8.setCellValue(formatter.format(grandTotal8));
-//		    grandTotalCell8.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell9.setCellValue(formatter.format(grandTotal7));
-//		    grandTotalCell9.setCellStyle(styleRighAligngt);
-//
-//		    grandTotalCell10.setCellValue(formatter.format(grandTotalSum));
-//		    grandTotalCell10.setCellStyle(styleRighAligngt);
-//
-//	
+	
+
+		 // Adding the grand total row
+		    XSSFRow grandTotalRow = sheet.createRow(++prorow);
+		    XSSFCell grandTotalCell1 = grandTotalRow.createCell(0);
+            XSSFCell grandTotalCell2 = grandTotalRow.createCell(1);
+		    XSSFCell grandTotalCell3 = grandTotalRow.createCell(2);
+		    XSSFCell grandTotalCell4 = grandTotalRow.createCell(3);
+		    XSSFCell grandTotalCell5 = grandTotalRow.createCell(4);
+		    XSSFCell grandTotalCell6 = grandTotalRow.createCell(5);
+		    XSSFCell grandTotalCell7 = grandTotalRow.createCell(6);
+		    XSSFCell grandTotalCell8 = grandTotalRow.createCell(7);
+		   
+
+		    
+		    grandTotalCell1.setCellValue("Grand Total");
+		    grandTotalCell1.setCellStyle(style30);
+
+		  
+
+		    grandTotalCell2.setCellValue(formatter.format(grandTotal15));
+		    grandTotalCell2.setCellStyle(styleRighAligngt);
+
+		    grandTotalCell3.setCellValue(formatter.format(grandTotal11));
+		    grandTotalCell3.setCellStyle(styleRighAligngt);
+
+		    grandTotalCell4.setCellValue(formatter.format(grandTotal7));
+		    grandTotalCell4.setCellStyle(styleRighAligngt);
+
+		    grandTotalCell5.setCellValue(formatter.format(grandTotal5));
+		    grandTotalCell5.setCellStyle(styleRighAligngt);
+
+		    grandTotalCell6.setCellValue(formatter.format(grandTotal2));
+		    grandTotalCell6.setCellStyle(styleRighAligngt);
+
+		    grandTotalCell7.setCellValue(formatter.format(grandTotal0));
+		    grandTotalCell7.setCellStyle(styleRighAligngt);
+
+		    grandTotalCell8.setCellValue(formatter.format(grandTotal));
+		    grandTotalCell8.setCellStyle(styleRighAligngt);
+
+		  
+	
 	
 	}
 	

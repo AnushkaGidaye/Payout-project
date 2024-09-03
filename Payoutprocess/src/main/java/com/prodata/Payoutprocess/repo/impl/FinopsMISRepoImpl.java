@@ -424,6 +424,40 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 
 	}
 
+	
+	@Override
+	public List<FinopsPayoutMisModel> finopsCSUMis() {
+
+	
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
+
+		final String query = "select RecvdDate,DateAssign,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,\r\n"
+				+ "Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,\r\n"
+				+ "OWNERSHIP,STANDARDREMARK,FinalREMARK,Days,Ageing,DaysAssignAgeing,AssignAging,Reason from \r\n"
+				+ "[payout].[dbo].[tbl_FinopsMISBaseFile] where FinalREMARK='Pending with CSU Resolution'";
+
+	
+		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
+			@Override
+			public List<FinopsPayoutMisModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<FinopsPayoutMisModel> studentList = new ArrayList<FinopsPayoutMisModel>();
+				while (rs.next()) {
+					FinopsPayoutMisModel student = new FinopsPayoutMisModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
+							rs.getString(28), rs.getString(29));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+	
 
 	@Override
 	public List<FinopsPayoutMisModel> finopsCallClose() {
@@ -1718,6 +1752,18 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				+ "group by Subtype ,AssignAging order by Subtype ,AssignAging", new SPCMisRowmapper());
 		return l;
 	}
+	
+	
+	@Override
+	public List<FinopsPayoutMisModel> csuMisSub() {
+	
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select Subtype,AssignAging,COUNT(*) as count from tbl_FinopsMISBaseFile where FinalREMARK='Pending with CSU Resolution'  and DateAssign is not null \r\n"
+				+ "group by Subtype ,AssignAging order by Subtype ,AssignAging", new SPCMisRowmapper());
+		return l;
+	
+	}
+
+
 
 	
 	private static class SPCMisRowmapper implements RowMapper<FinopsPayoutMisModel>{
