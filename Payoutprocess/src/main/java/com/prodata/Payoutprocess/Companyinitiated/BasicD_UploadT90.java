@@ -62,7 +62,7 @@ public class BasicD_UploadT90  implements UploadProcessor {
 			}
 
 			uplfilesservice.insertbasicd_fileT90(paramList, s);
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Basic D T30'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Basic D T90'");
 
 		} catch (Exception e) {
 			e.printStackTrace();
