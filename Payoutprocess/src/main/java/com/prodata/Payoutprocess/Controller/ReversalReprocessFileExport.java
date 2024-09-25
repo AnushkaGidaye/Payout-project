@@ -75,12 +75,12 @@ public class ReversalReprocessFileExport implements ReversalExport {
 		XSSFCell headerCell22 = rowHeader.createCell(21);
 
 		XSSFFont font = workbook.createFont();
-		font.setFontName("Calibri");
+		font.setFontName("Mulish SemiBold");
 		font.setFontHeightInPoints((short) 11);
 		font.setBold(true);
 
 		XSSFFont font1 = workbook.createFont();
-		font1.setFontName("Calibri");
+		font1.setFontName("Mulish SemiBold");
 		font1.setColor(IndexedColors.WHITE.getIndex());
 		font1.setFontHeightInPoints((short) 11);
 		font1.setBold(true);

@@ -5,6 +5,12 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobParametersInvalidException;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.repository.JobExecutionAlreadyRunningException;
+import org.springframework.batch.core.repository.JobInstanceAlreadyCompleteException;
+import org.springframework.batch.core.repository.JobRestartException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -41,6 +47,12 @@ public class ChequeUploadController {
 
 	@Autowired
 	ApplicationContext context;
+	
+//	@Autowired
+//	private JobLauncher jobLauncher;
+//	
+//	@Autowired
+//	private Job job;
 
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
@@ -80,6 +92,13 @@ public class ChequeUploadController {
 
 
 			fileProcessor = context.getBean(PrnRequireUpload.class);
+//			try {
+//				jobLauncher.run(job, null);
+//			} catch (JobExecutionAlreadyRunningException | JobRestartException | JobInstanceAlreadyCompleteException
+//					| JobParametersInvalidException e) {
+//				// TODO Auto-generated catch block
+//				e.printStackTrace();
+//			}
 
 		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) { 
 
