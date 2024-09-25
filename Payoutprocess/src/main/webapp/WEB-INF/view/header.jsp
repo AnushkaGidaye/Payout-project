@@ -925,6 +925,13 @@
 													data-bs-auto-close="outside">Finops Payout MIS</a>
 
 											</div>
+	                                           <div class="col-sm-6 col-md-6">
+
+												<a class="custom" href="../PolicyBajar/PBPage"
+													data-bs-auto-close="outside">Policy Bajar</a>
+												
+
+											</div>
 
 											<!-- 											<div class="col-sm-6 col-md-6"> -->
 

@@ -757,18 +757,18 @@ public class ReversalReprocessFileConsoExport implements ReversalExport {
 //		XSSFCell headerCell034 = rowHeader019.createCell(1);
 
 		XSSFFont font30 = workbook.createFont();
-		font30.setFontName("Calibri");
+		font30.setFontName("Mulish SemiBold");
 		font30.setFontHeightInPoints((short) 11);
-		font30.setBold(true);
+		font30.setBold(false);
 
 		XSSFFont font31 = workbook.createFont();
-		font31.setFontName("Calibri");
+		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
 		font31.setBold(true);
 		font31.setFontHeightInPoints((short) 11);
 		
 		XSSFFont font32 = workbook.createFont();
-		font32.setFontName("Calibri");
+		font32.setFontName("Mulish SemiBold");
 		font32.setColor(IndexedColors.BLACK.getIndex());
 		font32.setBold(true);
 		font32.setFontHeightInPoints((short) 11);

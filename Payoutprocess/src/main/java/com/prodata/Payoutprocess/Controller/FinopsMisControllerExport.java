@@ -58,7 +58,9 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 	int prorow = 0;
 	
 	DecimalFormat formatter=new DecimalFormat("#,###");
-
+    
+	SimpleDateFormat sdf=new SimpleDateFormat("MMM d,yyyy");
+	String dateStr=sdf.format(new Date());
 	
 	private void firstTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		
@@ -75,10 +77,10 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='11-15 Days'",
 				Integer.class);
 		int vol3 = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days'",
+				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='8-10 Days'",
 				Integer.class);
 		int vol4 = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days'",
+				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-7 Days'",
 				Integer.class);
 		int vol5 = jdbctemplate.queryForObject(
 				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days'",
@@ -101,10 +103,10 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days'",
 				Integer.class);
 		int vol10 = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days'",
+				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='8-10 Days'",
 				Integer.class);
 		int vol11 = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days'",
+				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='5-7 Days'",
 				Integer.class);
 		int vol12 = jdbctemplate.queryForObject(
 				"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='2-4 Days'",
@@ -115,7 +117,7 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 
 		int total2 = jdbctemplate.queryForObject(
 				"SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
-						+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+						+ "    SUM(CASE WHEN Ageing = '8-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-7 Days' THEN 1 ELSE 0 END) +\r\n"
 						+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
 						+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Regulatory'  AND ChannelDescription = 'Other Channel'",
 						Integer.class);
@@ -129,11 +131,11 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 						+ "+ (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days')",
 						Integer.class);
 		int totReg710 = jdbctemplate.queryForObject(
-				"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days')\r\n"
+				"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='8-10 Days')\r\n"
 						+ "+ (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days')",
 						Integer.class);
 		int totReg56 = jdbctemplate.queryForObject(
-				"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days')\r\n"
+				"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-7 Days')\r\n"
 						+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days')",
 						Integer.class);
 		int totReg24 = jdbctemplate.queryForObject(
@@ -147,11 +149,11 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 
 		int totregAll = jdbctemplate.queryForObject(
 				"select (SELECT   SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
-						+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+						+ "    SUM(CASE WHEN Ageing = '8-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-7 Days' THEN 1 ELSE 0 END) +\r\n"
 						+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
 						+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Regulatory' AND ChannelDescription = 'ICICI Channel')\r\n"
 						+ "+(SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
-						+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+						+ "    SUM(CASE WHEN Ageing = '8-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-7 Days' THEN 1 ELSE 0 END) +\r\n"
 						+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
 						+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Regulatory' AND ChannelDescription = 'Other Channel') AS CombinedTotalCount",
 						Integer.class);
@@ -266,10 +268,10 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 		headerCell03.setCellValue("11-15 Days");
 		headerCell03.setCellStyle(style30);
 
-		headerCell04.setCellValue("7-10 Days");
+		headerCell04.setCellValue("8-10 Days");
 		headerCell04.setCellStyle(style30);
 
-		headerCell05.setCellValue("5-6 Days");
+		headerCell05.setCellValue("5-7 Days");
 		headerCell05.setCellStyle(style30);
 
 		headerCell06.setCellValue("2-4 Days");
@@ -375,10 +377,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='11-15 Days'",
 			Integer.class);
 	int vol16 = jdbctemplate.queryForObject(
-			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days'",
+			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='8-10 Days'",
 			Integer.class);
 	int vol17 = jdbctemplate.queryForObject(
-			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days'",
+			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-7 Days'",
 			Integer.class);
 	int vol18 = jdbctemplate.queryForObject(
 			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days'",
@@ -389,7 +391,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 	int total3 = jdbctemplate.queryForObject(
 			"SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
-					+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+					+ "    SUM(CASE WHEN Ageing = '8-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-7 Days' THEN 1 ELSE 0 END) +\r\n"
 					+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) \r\n"
 					+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory'  AND ChannelDescription = 'ICICI Channel'",
 					Integer.class);
@@ -401,10 +403,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days'",
 			Integer.class);
 	int vol22 = jdbctemplate.queryForObject(
-			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days'",
+			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='8-10 Days'",
 			Integer.class);
 	int vol23 = jdbctemplate.queryForObject(
-			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days'",
+			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='5-7 Days'",
 			Integer.class);
 	int vol24 = jdbctemplate.queryForObject(
 			"select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='2-4 Days'",
@@ -415,7 +417,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 	int total4 = jdbctemplate.queryForObject(
 			"SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
-					+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+					+ "    SUM(CASE WHEN Ageing = '8-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-7 Days' THEN 1 ELSE 0 END) +\r\n"
 					+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
 					+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory'  AND ChannelDescription = 'Other Channel'",
 					Integer.class);
@@ -429,11 +431,11 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='11-15 Days')",
 					Integer.class);
 	int totNonReg710 = jdbctemplate.queryForObject(
-			"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='7-10 Days')\r\n"
+			"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='8-10 Days')\r\n"
 					+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days')",
 					Integer.class);
 	int totNonReg56 = jdbctemplate.queryForObject(
-			"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-6 Days')\r\n"
+			"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-7 Days')\r\n"
 					+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days')",
 					Integer.class);
 	int totNonReg24 = jdbctemplate.queryForObject(
@@ -447,11 +449,11 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 	int totNonregAll = jdbctemplate.queryForObject(
 			"select (SELECT   SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
-					+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+					+ "    SUM(CASE WHEN Ageing = '8-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-7 Days' THEN 1 ELSE 0 END) +\r\n"
 					+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
 					+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory' AND ChannelDescription = 'ICICI Channel')\r\n"
 					+ "+(SELECT SUM(CASE WHEN Ageing = '> 15 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '11-15 Days' THEN 1 ELSE 0 END) +\r\n"
-					+ "    SUM(CASE WHEN Ageing = '7-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-6 Days' THEN 1 ELSE 0 END) +\r\n"
+					+ "    SUM(CASE WHEN Ageing = '8-10 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '5-7 Days' THEN 1 ELSE 0 END) +\r\n"
 					+ "    SUM(CASE WHEN Ageing = '2-4 Days' THEN 1 ELSE 0 END) + SUM(CASE WHEN Ageing = '0-1 Days' THEN 1 ELSE 0 END) as TotalCount\r\n"
 					+ "FROM [payout].[dbo].[tbl_FinopsMISBaseFile] WHERE RegulatoryTAT = 'Non Regulatory' AND ChannelDescription = 'Other Channel')",
 					Integer.class);
@@ -564,10 +566,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	headerCell014.setCellValue("11-15 Days");
 	headerCell014.setCellStyle(style30);
 
-	headerCell015.setCellValue("7-10 Days");
+	headerCell015.setCellValue("8-10 Days");
 	headerCell015.setCellStyle(style30);
 
-	headerCell016.setCellValue("5-6 Days");
+	headerCell016.setCellValue("5-7 Days");
 	headerCell016.setCellStyle(style30);
 
 	headerCell017.setCellValue("2-4 Days");
@@ -768,7 +770,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
 
 
-		headerCell023.setCellValue("TAT Wise Sub Types Open Call");
+		headerCell023.setCellValue("TAT Wise Sub Types Open Call as of "+dateStr);
 		headerCell023.setCellStyle(style30);
 
 		headerCell024.setCellValue("Regulatory - SubType's ");
@@ -783,10 +785,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		headerCell027.setCellValue("11-15 Days");
 		headerCell027.setCellStyle(style30);
 
-		headerCell028.setCellValue("7-10 Days");
+		headerCell028.setCellValue("8-10 Days");
 		headerCell028.setCellStyle(style30);
 
-		headerCell029.setCellValue("5-6 Days");
+		headerCell029.setCellValue("5-7 Days");
 		headerCell029.setCellStyle(style30);
 
 		headerCell030.setCellValue("2-4 Days");
@@ -822,9 +824,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				drpic15 += RegIcicount.get(indx).getCount();
 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				drpic11 += RegIcicount.get(indx).getCount();
-			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 				drpicp7 += RegIcicount.get(indx).getCount();
-			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				drpicp5 += RegIcicount.get(indx).getCount();
 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				drpic2 += RegIcicount.get(indx).getCount();
@@ -901,9 +903,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				dri15 += RegIciList.get(indx).getCount();
 			} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				dri11 += RegIciList.get(indx).getCount();
-			} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 				dri7 += RegIciList.get(indx).getCount();
-			} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				dri5 += RegIciList.get(indx).getCount();
 			} else if (RegIciList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				dri2 += RegIciList.get(indx).getCount();
@@ -1008,10 +1010,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				droc11 += RegOthCount.get(indx).getCount();
 
-			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 				droc7 += RegOthCount.get(indx).getCount();
 
-			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				droc5 += RegOthCount.get(indx).getCount();
 
 			} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
@@ -1095,9 +1097,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				dro15 += RegOthList.get(indx).getCount();
 			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				dro11 += RegOthList.get(indx).getCount();
-			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 				dro7 += RegOthList.get(indx).getCount();
-			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				dro5 += RegOthList.get(indx).getCount();
 			} else if (RegOthList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				dro2 += RegOthList.get(indx).getCount();
@@ -1330,7 +1332,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
   		
 
-  		TatCell.setCellValue("'TAT Wise Sub Types Open Call as of ");
+  		TatCell.setCellValue("'TAT Wise Sub Types Open Call as of "+dateStr);
   		TatCell.setCellStyle(style30);
 
   		TatCell1.setCellValue("Non - Regulatory - SubType's");
@@ -1345,10 +1347,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   		TatCell4.setCellValue("11-15 Days");
   		TatCell4.setCellStyle(style30);
 
-  		TatCell5.setCellValue("7-10 Days");
+  		TatCell5.setCellValue("8-10 Days");
   		TatCell5.setCellStyle(style30);
 
-  		TatCell6.setCellValue("5-6 Days");
+  		TatCell6.setCellValue("5-7 Days");
   		TatCell6.setCellStyle(style30);
 
   		TatCell7.setCellValue("2-4 Days");
@@ -1390,10 +1392,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
   				dnri11 += NonRegIciCount.get(indx).getCount();
 
-  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
   				dnri7 += NonRegIciCount.get(indx).getCount(); // count is not print
 
-  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
   				dnri5 += NonRegIciCount.get(indx).getCount();
 
   			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
@@ -1476,9 +1478,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   				dnris15 += NonRegIciList.get(indx).getCount();
   			} else if (NonRegIciList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
   				dnris11 += NonRegIciList.get(indx).getCount();
-  			} else if (NonRegIciList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+  			} else if (NonRegIciList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
   				dnris7 += NonRegIciList.get(indx).getCount();
-  			} else if (NonRegIciList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+  			} else if (NonRegIciList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
   				dnris5 += NonRegIciList.get(indx).getCount();
   			} else if (NonRegIciList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
   				dnris2 += NonRegIciList.get(indx).getCount();
@@ -1575,10 +1577,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
   				dnroc11 += NonRegOthCount.get(indx).getCount();
 
-  			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+  			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
   				dnroc7 += NonRegOthCount.get(indx).getCount();
 
-  			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+  			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
   				dnroc5 += NonRegOthCount.get(indx).getCount();
 
   			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
@@ -1664,9 +1666,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   				dnros15 += NonRegOthList.get(indx).getCount();
   			} else if (NonRegOthList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
   				dnros11 += NonRegOthList.get(indx).getCount();
-  			} else if (NonRegOthList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+  			} else if (NonRegOthList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
   				dnros7 += NonRegOthList.get(indx).getCount();
-  			} else if (NonRegOthList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+  			} else if (NonRegOthList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
   				dnros5 += NonRegOthList.get(indx).getCount();
   			} else if (NonRegOthList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
   				dnros2 += NonRegOthList.get(indx).getCount();
@@ -1943,7 +1945,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFRow TATOpenCallsRow = sheet1.createRow(++prorow);
 		XSSFCell TatOpenCell = TATOpenCallsRow.createCell(0);
 
-		TatOpenCell.setCellValue("'TAT Wise Sub Types Open Call as of ");
+		TatOpenCell.setCellValue("'TAT Wise Sub Types Open Call as of "+dateStr);
 		TatOpenCell.setCellStyle(style30);
 
 		XSSFRow PayoutPendingRow = sheet1.createRow(++prorow); // 85
@@ -1965,10 +1967,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		TatOpenRegCell3.setCellValue("11-15 Days");
 		TatOpenRegCell3.setCellStyle(style30);
 
-		TatOpenRegCell4.setCellValue("7-10 Days");
+		TatOpenRegCell4.setCellValue("8-10 Days");
 		TatOpenRegCell4.setCellStyle(style30);
 
-		TatOpenRegCell5.setCellValue("5-6 Days");
+		TatOpenRegCell5.setCellValue("5-7 Days");
 		TatOpenRegCell5.setCellStyle(style30);
 
 		TatOpenRegCell6.setCellValue("2-4 Days");
@@ -1995,9 +1997,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				drpic15 += RegIcicount.get(indx).getCount();
 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				drpic11 += RegIcicount.get(indx).getCount();
-			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 				drpicp7 += RegIcicount.get(indx).getCount();
-			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				drpicp5 += RegIcicount.get(indx).getCount();
 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				drpic2 += RegIcicount.get(indx).getCount();
@@ -2066,9 +2068,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					drprpm15 += RegPenRemPDMuCount.get(indx).getCount();
 				} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					drprpm11 += RegPenRemPDMuCount.get(indx).getCount();
-				} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					drprpm7 += RegPenRemPDMuCount.get(indx).getCount();
-				} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					drprpm5 += RegPenRemPDMuCount.get(indx).getCount();
 				} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					drprpm2 += RegPenRemPDMuCount.get(indx).getCount();
@@ -2141,9 +2143,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dRegpenics15 += RegPenRemPDMuList.get(indx).getCount();
 				} else if (RegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dRegpenics11 += RegPenRemPDMuList.get(indx).getCount();
-				} else if (RegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (RegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dRegpenics7 += RegPenRemPDMuList.get(indx).getCount();
-				} else if (RegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (RegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dRegpenics5 += RegPenRemPDMuList.get(indx).getCount();
 				} else if (RegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dRegpenics2 += RegPenRemPDMuList.get(indx).getCount();
@@ -2238,10 +2240,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprpc15 += RegPenRemIcPDCHCount.get(indx).getCount();
 					} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprpc11 += RegPenRemIcPDCHCount.get(indx).getCount();
-					} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+					} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 																											
 						drprpc7 += RegPenRemIcPDCHCount.get(indx).getCount();
-					} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprpc5 += RegPenRemIcPDCHCount.get(indx).getCount();
 					} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprpc2 += RegPenRemIcPDCHCount.get(indx).getCount();
@@ -2320,9 +2322,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenIcPDCHs15 += RegPenRemIcPDChList.get(indx).getCount();
 					} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenIcPDCHs11 += RegPenRemIcPDChList.get(indx).getCount();
-					} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenIcPDCHs7 += RegPenRemIcPDChList.get(indx).getCount();
-					} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenIcPDCHs5 += RegPenRemIcPDChList.get(indx).getCount();
 					} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenIcPDCHs2 += RegPenRemIcPDChList.get(indx).getCount();
@@ -2422,10 +2424,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		drprcc15 += RegPenRemIcCACHCount.get(indx).getCount();
 	} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 		drprcc11 += RegPenRemIcCACHCount.get(indx).getCount();
-	} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+	} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 																							
 		drprcc7 += RegPenRemIcCACHCount.get(indx).getCount();
-	} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+	} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 		drprcc5 += RegPenRemIcCACHCount.get(indx).getCount();
 	} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 		drprcc2 += RegPenRemIcCACHCount.get(indx).getCount();
@@ -2507,9 +2509,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenIcCACHs15 += RegPenRemIcCAChList.get(indx).getCount();
 					} else if (RegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenIcCACHs11 += RegPenRemIcCAChList.get(indx).getCount();
-					} else if (RegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenIcCACHs7 += RegPenRemIcCAChList.get(indx).getCount();
-					} else if (RegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenIcCACHs5 += RegPenRemIcCAChList.get(indx).getCount();
 					} else if (RegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenIcCACHs2 += RegPenRemIcCAChList.get(indx).getCount();
@@ -2603,9 +2605,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprIccm15 += RegPenRemIcCAMUCount.get(indx).getCount();
 					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprICcm11 += RegPenRemIcCAMUCount.get(indx).getCount();
-					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						drprICcm7 += RegPenRemIcCAMUCount.get(indx).getCount();
-					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprICcm5 += RegPenRemIcCAMUCount.get(indx).getCount();
 					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprICcm2 += RegPenRemIcCAMUCount.get(indx).getCount();
@@ -2689,9 +2691,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenIcCAMUs15 += RegPenRemIcCAMUList.get(indx).getCount();
 					} else if (RegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenIcCAMUs11 += RegPenRemIcCAMUList.get(indx).getCount();
-					} else if (RegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenIcCAMUs7 += RegPenRemIcCAMUList.get(indx).getCount();
-					} else if (RegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenIcCAMUs5 += RegPenRemIcCAMUList.get(indx).getCount();
 					} else if (RegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenIcCAMUs2 += RegPenRemIcCAMUList.get(indx).getCount();
@@ -2792,9 +2794,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 								drpricdl15 += RegPenRemIcDGCLCount.get(indx).getCount();
 							} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 								drpricdl11 += RegPenRemIcDGCLCount.get(indx).getCount();
-							} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+							} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 								drpricdl7 += RegPenRemIcDGCLCount.get(indx).getCount();
-							} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+							} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 								drpricdl5 += RegPenRemIcDGCLCount.get(indx).getCount();
 							} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 								drpricdl2 += RegPenRemIcDGCLCount.get(indx).getCount();
@@ -2876,9 +2878,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 								dRegpenIcDGCLs15 += RegPenRemIcDGCLList.get(indx).getCount();
 							} else if (RegPenRemIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 								dRegpenIcDGCLs11 += RegPenRemIcDGCLList.get(indx).getCount();
-							} else if (RegPenRemIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+							} else if (RegPenRemIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 								dRegpenIcDGCLs7 += RegPenRemIcDGCLList.get(indx).getCount();
-							} else if (RegPenRemIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+							} else if (RegPenRemIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 								dRegpenIcDGCLs5 += RegPenRemIcDGCLList.get(indx).getCount();
 							} else if (RegPenRemIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 								dRegpenIcDGCLs2 += RegPenRemIcDGCLList.get(indx).getCount();
@@ -2977,10 +2979,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprICip15 += RegPenRemIcIPRUCount.get(indx).getCount();
 					} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprICip11 += RegPenRemIcIPRUCount.get(indx).getCount();
-					} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
 						drprICip7 += RegPenRemIcIPRUCount.get(indx).getCount();
-					} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprICip5 += RegPenRemIcIPRUCount.get(indx).getCount();
 					} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprICip2 += RegPenRemIcIPRUCount.get(indx).getCount();
@@ -3061,9 +3063,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenICips15 += remarkRegRemIcipruList.get(indx).getCount();
 					} else if (remarkRegRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenICips11 += remarkRegRemIcipruList.get(indx).getCount();
-					} else if (remarkRegRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (remarkRegRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenICips7 += remarkRegRemIcipruList.get(indx).getCount();
-					} else if (remarkRegRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (remarkRegRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenICips5 += remarkRegRemIcipruList.get(indx).getCount();
 					} else if (remarkRegRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenICips2 += remarkRegRemIcipruList.get(indx).getCount();
@@ -3159,10 +3161,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprICDa15 += RegPenRemIcDaCount.get(indx).getCount();
 					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprICDa11 += RegPenRemIcDaCount.get(indx).getCount();
-					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
 						drprICDa7 += RegPenRemIcDaCount.get(indx).getCount();
-					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprICDa5 += RegPenRemIcDaCount.get(indx).getCount();
 					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprICDa2 += RegPenRemIcDaCount.get(indx).getCount();
@@ -3243,9 +3245,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenICdas15 += RegRemIcDaList.get(indx).getCount();
 					} else if (RegRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenICdas11 += RegRemIcDaList.get(indx).getCount();
-					} else if (RegRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenICdas7 += RegRemIcDaList.get(indx).getCount();
-					} else if (RegRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenICdas5 += RegRemIcDaList.get(indx).getCount();
 					} else if (RegRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenICdas2 += RegRemIcDaList.get(indx).getCount();
@@ -3330,10 +3332,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					droc11 += RegOthCount.get(indx).getCount();
 
-				} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					droc7 += RegOthCount.get(indx).getCount();
 
-				} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					droc5 += RegOthCount.get(indx).getCount();
 
 				} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
@@ -3407,9 +3409,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				drprothpm15 += RegPenRemOthPDMuCount.get(indx).getCount();
 			} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				drprothpm11 += RegPenRemOthPDMuCount.get(indx).getCount();
-			} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+			} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 				drprothpm7 += RegPenRemOthPDMuCount.get(indx).getCount();
-			} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				drprothpm5 += RegPenRemOthPDMuCount.get(indx).getCount();
 			} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				drprothpm2 += RegPenRemOthPDMuCount.get(indx).getCount();
@@ -3490,9 +3492,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenothPDMUs15 += RegPenRemOthPDMuList.get(indx).getCount();
 					} else if (RegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenothPDMUs11 += RegPenRemOthPDMuList.get(indx).getCount();
-					} else if (RegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenothPDMUs7 += RegPenRemOthPDMuList.get(indx).getCount();
-					} else if (RegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenothPdMUs5 += RegPenRemOthPDMuList.get(indx).getCount();
 					} else if (RegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenothPDMUs2 += RegPenRemOthPDMuList.get(indx).getCount();
@@ -3594,9 +3596,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		drprothpc15 += RegPenRemOthPDCHCount.get(indx).getCount();
 	} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 		drprothpc11 += RegPenRemOthPDCHCount.get(indx).getCount();
-	} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+	} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 		drprothpc7 += RegPenRemOthPDCHCount.get(indx).getCount();
-	} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+	} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 		drprothpc5 += RegPenRemOthPDCHCount.get(indx).getCount();
 	} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 		drprothpc2 += RegPenRemOthPDCHCount.get(indx).getCount();
@@ -3679,9 +3681,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenOthPDCHs15 += RegPenRemOthPDChList.get(indx).getCount();
 					} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenOthPDCHs11 += RegPenRemOthPDChList.get(indx).getCount();
-					} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenOthPDCHs7 += RegPenRemOthPDChList.get(indx).getCount();
-					} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenOthPDCHs5 += RegPenRemOthPDChList.get(indx).getCount();
 					} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenOthPDCHs2 += RegPenRemOthPDChList.get(indx).getCount();
@@ -3778,9 +3780,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			drprOthcc15 += RegPenRemOthCACHCount.get(indx).getCount();
 		} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 			drprOthcc11 += RegPenRemOthCACHCount.get(indx).getCount();
-		} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+		} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 			drprOthcc7 += RegPenRemOthCACHCount.get(indx).getCount();
-		} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 			drprOthcc5 += RegPenRemOthCACHCount.get(indx).getCount();
 		} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 			drprOthcc2 += RegPenRemOthCACHCount.get(indx).getCount();
@@ -3864,9 +3866,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenOthCACHs15 += RegPenRemOthCAChList.get(indx).getCount();
 					} else if (RegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenOthCACHs11 += RegPenRemOthCAChList.get(indx).getCount();
-					} else if (RegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenOthCACHs7 += RegPenRemOthCAChList.get(indx).getCount();
-					} else if (RegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenOthCACHs5 += RegPenRemOthCAChList.get(indx).getCount();
 					} else if (RegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenOthCACHs2 += RegPenRemOthCAChList.get(indx).getCount();
@@ -3962,9 +3964,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprOthcm15 += RegPenRemOthCAMUCount.get(indx).getCount();
 					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprOthcm11 += RegPenRemOthCAMUCount.get(indx).getCount();
-					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						drprOthcm7 += RegPenRemOthCAMUCount.get(indx).getCount();
-					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprOthcm5 += RegPenRemOthCAMUCount.get(indx).getCount();
 					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprOthcm2 += RegPenRemOthCAMUCount.get(indx).getCount();
@@ -4048,9 +4050,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenOthCAMUs15 += RegPenRemOthCAMUList.get(indx).getCount();
 					} else if (RegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenOthCAMUs11 += RegPenRemOthCAMUList.get(indx).getCount();
-					} else if (RegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenOthCAMUs7 += RegPenRemOthCAMUList.get(indx).getCount();
-					} else if (RegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenOthCAMUs5 += RegPenRemOthCAMUList.get(indx).getCount();
 					} else if (RegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenOthCAMUs2 += RegPenRemOthCAMUList.get(indx).getCount();
@@ -4148,9 +4150,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		drprOthdl15 += RegPenRemOthDGCLCount.get(indx).getCount();
 	} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 		drprOthdl11 += RegPenRemOthDGCLCount.get(indx).getCount();
-	} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+	} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 		drprOthdl7 += RegPenRemOthDGCLCount.get(indx).getCount();
-	} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+	} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 		drprOthdl5 += RegPenRemOthDGCLCount.get(indx).getCount();
 	} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 		drprOthdl2 += RegPenRemOthDGCLCount.get(indx).getCount();
@@ -4235,9 +4237,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenOthDGCLs15 += RegPenRemOthDGCLList.get(indx).getCount();
 					} else if (RegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenOthDGCLs11 += RegPenRemOthDGCLList.get(indx).getCount();
-					} else if (RegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenOthDGCLs7 += RegPenRemOthDGCLList.get(indx).getCount();
-					} else if (RegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenOthDGCLs5 += RegPenRemOthDGCLList.get(indx).getCount();
 					} else if (RegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenOthDGCLs2 += RegPenRemOthDGCLList.get(indx).getCount();
@@ -4337,10 +4339,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprOthip15 += RegPenRemOthIPRUCount.get(indx).getCount();
 					} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprOthip11 += RegPenRemOthIPRUCount.get(indx).getCount();
-					} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
 						drprOthip7 += RegPenRemOthIPRUCount.get(indx).getCount();
-					} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprOthip5 += RegPenRemOthIPRUCount.get(indx).getCount();
 					} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprOthip2 += RegPenRemOthIPRUCount.get(indx).getCount();
@@ -4423,9 +4425,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenOthips15 += remarkRegPenOthipruList.get(indx).getCount();
 					} else if (remarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenOthips11 += remarkRegPenOthipruList.get(indx).getCount();
-					} else if (remarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (remarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenOthips7 += remarkRegPenOthipruList.get(indx).getCount();
-					} else if (remarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (remarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenOthips5 += remarkRegPenOthipruList.get(indx).getCount();
 					} else if (remarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenOthips2 += remarkRegPenOthipruList.get(indx).getCount();
@@ -4522,10 +4524,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprOthDa15 += RegPenRemIcDaCount.get(indx).getCount();
 					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprOthDa11 += RegPenRemIcDaCount.get(indx).getCount();
-					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
 						drprOthDa7 += RegPenRemIcDaCount.get(indx).getCount();
-					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprOthDa5 += RegPenRemIcDaCount.get(indx).getCount();
 					} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprOthDa2 += RegPenRemIcDaCount.get(indx).getCount();
@@ -4606,9 +4608,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenOthdas15 += RegPenOthDaList.get(indx).getCount();
 					} else if (RegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenOthdas11 += RegPenOthDaList.get(indx).getCount();
-					} else if (RegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegpenOthdas7 += RegPenOthDaList.get(indx).getCount();
-					} else if (RegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegpenOthdas5 += RegPenOthDaList.get(indx).getCount();
 					} else if (RegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenOthdas2 += RegPenOthDaList.get(indx).getCount();
@@ -4895,7 +4897,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFRow TATOpenCallsRowNR = sheet1.createRow(++prorow);
 		XSSFCell TatOpenCellnonReg = TATOpenCallsRowNR.createCell(0);
 
-		TatOpenCellnonReg.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of ");
+		TatOpenCellnonReg.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of "+dateStr);
 		TatOpenCellnonReg.setCellStyle(style30);
 
 		XSSFRow NonRegPendingRemRow = sheet1.createRow(++prorow);
@@ -4917,10 +4919,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		TatOpenNonRegCell3.setCellValue("11-15 Days");
 		TatOpenNonRegCell3.setCellStyle(style30);
 
-		TatOpenNonRegCell4.setCellValue("7-10 Days");
+		TatOpenNonRegCell4.setCellValue("8-10 Days");
 		TatOpenNonRegCell4.setCellStyle(style30);
 
-		TatOpenNonRegCell5.setCellValue("5-6 Days");
+		TatOpenNonRegCell5.setCellValue("5-7 Days");
 		TatOpenNonRegCell5.setCellStyle(style30);
 
 		TatOpenNonRegCell6.setCellValue("2-4 Days");
@@ -4959,9 +4961,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				dnrpic15 += NonRegIciCount.get(indx).getCount();
 			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				dnrpic11 += NonRegIciCount.get(indx).getCount();
-			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 				dnrpicp7 += NonRegIciCount.get(indx).getCount();
-			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				dnrpicp5 += NonRegIciCount.get(indx).getCount();
 			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				dnrpic2 += NonRegIciCount.get(indx).getCount();
@@ -5026,9 +5028,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				dnrpripm15 += NonRegPenRemPDMuCount.get(indx).getCount();
 			} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				dnrpripm11 += NonRegPenRemPDMuCount.get(indx).getCount();
-			} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+			} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 				dnrpripm7 += NonRegPenRemPDMuCount.get(indx).getCount();
-			} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				dnrpripm5 += NonRegPenRemPDMuCount.get(indx).getCount();
 			} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				dnrpripm2 += NonRegPenRemPDMuCount.get(indx).getCount();
@@ -5104,9 +5106,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 				dRegpenics15 += NonRegPenRemPDMuList.get(indx).getCount();
 			} else if (NonRegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				dRegpenics11 += NonRegPenRemPDMuList.get(indx).getCount();
-			} else if (NonRegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			} else if (NonRegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 				dRegpenics7 += NonRegPenRemPDMuList.get(indx).getCount();
-			} else if (NonRegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (NonRegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				dRegpenics5 += NonRegPenRemPDMuList.get(indx).getCount();
 			} else if (NonRegPenRemPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 				dRegpenics2 += NonRegPenRemPDMuList.get(indx).getCount();
@@ -5203,9 +5205,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
 				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrprpc11 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnrprpc7 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprpc5 += NonRegPenRemIcPDCHCount.get(indx).getCount();
 				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrprpc2 += NonRegPenRemIcPDCHCount.get(indx).getCount();
@@ -5283,9 +5285,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNonRegpenIcPDCHs15 += NonRegPenRemIcPDChList.get(indx).getCount();
 				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNonRegpenIcPDCHs11 += NonRegPenRemIcPDChList.get(indx).getCount();
-				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNonRegpenIcPDCHs7 += NonRegPenRemIcPDChList.get(indx).getCount();
-				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNonRegpenIcPDCHs5 += NonRegPenRemIcPDChList.get(indx).getCount();
 				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNonRegpenIcPDCHs2 += NonRegPenRemIcPDChList.get(indx).getCount();
@@ -5383,9 +5385,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprIccm15 += NonRegPenRemIcCAMuCount.get(indx).getCount();
 				} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrprICcm11 += NonRegPenRemIcCAMuCount.get(indx).getCount();
-				} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnrprICcm7 += NonRegPenRemIcCAMuCount.get(indx).getCount();
-				} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprICcm5 += NonRegPenRemIcCAMuCount.get(indx).getCount();
 				} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrprICcm2 += NonRegPenRemIcCAMuCount.get(indx).getCount();
@@ -5469,9 +5471,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNonRegpenIcCAMUs15 += NonRegPenRemIcCAMUList.get(indx).getCount();
 				} else if (NonRegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNonRegpenIcCAMUs11 += NonRegPenRemIcCAMUList.get(indx).getCount();
-				} else if (NonRegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNonRegpenIcCAMUs7 += NonRegPenRemIcCAMUList.get(indx).getCount();
-				} else if (NonRegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNonRegpenIcCAMUs5 += NonRegPenRemIcCAMUList.get(indx).getCount();
 				} else if (NonRegPenRemIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNonRegpenIcCAMUs2 += NonRegPenRemIcCAMUList.get(indx).getCount();
@@ -5573,9 +5575,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrpricc15 += NonRegPenRemIcCACHCount.get(indx).getCount();
 				} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrpricc11 += NonRegPenRemIcCACHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnrpricc7 += NonRegPenRemIcCACHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrpricc5 += NonRegPenRemIcCACHCount.get(indx).getCount();
 				} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					drpricc2 += NonRegPenRemIcCACHCount.get(indx).getCount();
@@ -5654,9 +5656,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNonRegpenIcCACHs15 += NonRegPenRemIcCAChList.get(indx).getCount();
 				} else if (NonRegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNonRegpenIcCACHs11 += NonRegPenRemIcCAChList.get(indx).getCount();
-				} else if (NonRegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNonRegpenIcCACHs7 += NonRegPenRemIcCAChList.get(indx).getCount();
-				} else if (NonRegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNonRegpenIcCACHs5 += NonRegPenRemIcCAChList.get(indx).getCount();
 				} else if (NonRegPenRemIcCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNonRegpenIcCACHs2 += NonRegPenRemIcCAChList.get(indx).getCount();
@@ -5752,9 +5754,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrpricdl15 += NonRegPenRemIcDGCLCount.get(indx).getCount();
 				} else if (NonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrpricdl11 += NonRegPenRemIcDGCLCount.get(indx).getCount();
-				} else if (NonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnrpricdl7 += NonRegPenRemIcDGCLCount.get(indx).getCount();
-				} else if (NonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrpricdl5 += NonRegPenRemIcDGCLCount.get(indx).getCount();
 				} else if (NonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrpricdl2 += NonRegPenRemIcDGCLCount.get(indx).getCount();
@@ -5836,9 +5838,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNRegpenIcDGCLs15 += NonRegPenRemIcDHCLList.get(indx).getCount();
 				} else if (NonRegPenRemIcDHCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNRegpenIcDGCLs11 += NonRegPenRemIcDHCLList.get(indx).getCount();
-				} else if (NonRegPenRemIcDHCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcDHCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNRegpenIcDGCLs7 += NonRegPenRemIcDHCLList.get(indx).getCount();
-				} else if (NonRegPenRemIcDHCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcDHCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNRegpenIcDGCLs5 += NonRegPenRemIcDHCLList.get(indx).getCount();
 				} else if (NonRegPenRemIcDHCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNRegpenIcDGCLs2 += NonRegPenRemIcDHCLList.get(indx).getCount();
@@ -5941,9 +5943,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrpricip15 += NonRegPenRemIcIPRUCount.get(indx).getCount();
 				} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrpricip11 += NonRegPenRemIcIPRUCount.get(indx).getCount();
-				} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnrpricip7 += NonRegPenRemIcIPRUCount.get(indx).getCount();
-				} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrpricip5 += NonRegPenRemIcIPRUCount.get(indx).getCount();
 				} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrpricip2 += NonRegPenRemIcIPRUCount.get(indx).getCount();
@@ -6022,9 +6024,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnonRegpenicips15 += NonRegPenRemIcipruList.get(indx).getCount();
 				} else if (NonRegPenRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnonRegpenicips11 += NonRegPenRemIcipruList.get(indx).getCount();
-				} else if (NonRegPenRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnonRegpenicips7 += NonRegPenRemIcipruList.get(indx).getCount();
-				} else if (NonRegPenRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnonRegpenicips5 += NonRegPenRemIcipruList.get(indx).getCount();
 				} else if (NonRegPenRemIcipruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnonRegpenicips2 += NonRegPenRemIcipruList.get(indx).getCount();
@@ -6119,10 +6121,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprICDa15 += NonRegPenRemIcDaCount.get(indx).getCount();
 				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrprICDa11 += NonRegPenRemIcDaCount.get(indx).getCount();
-				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
 					dnrprICDa7 += NonRegPenRemIcDaCount.get(indx).getCount();
-				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprICDa5 += NonRegPenRemIcDaCount.get(indx).getCount();
 				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrprICDa2 += NonRegPenRemIcDaCount.get(indx).getCount();
@@ -6203,9 +6205,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNRegpenICdas15 += NonRegPenRemIcDaList.get(indx).getCount();
 				} else if (NonRegPenRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNRegpenICdas11 += NonRegPenRemIcDaList.get(indx).getCount();
-				} else if (NonRegPenRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNRegpenICdas7 += NonRegPenRemIcDaList.get(indx).getCount();
-				} else if (NonRegPenRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNRegpenICdas5 += NonRegPenRemIcDaList.get(indx).getCount();
 				} else if (NonRegPenRemIcDaList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNRegpenICdas2 += NonRegPenRemIcDaList.get(indx).getCount();
@@ -6290,10 +6292,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 				dnrpoc11 += NonRegOthCount.get(indx).getCount();
 
-			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 				dnrpoc7 += NonRegOthCount.get(indx).getCount();
 
-			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 				dnrpoc5 += NonRegOthCount.get(indx).getCount();
 
 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
@@ -6366,9 +6368,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dnrprOthpm15 += NonRegPenRemOthPDMuCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dnrprOthpm11 += NonRegPenRemOthPDMuCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dnrprOthpm7 += NonRegPenRemOthPDMuCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dnrprOthpm5 += NonRegPenRemOthPDMuCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dnrprOthpm2 += NonRegPenRemOthPDMuCount.get(indx).getCount();
@@ -6450,9 +6452,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dNRegpenOthPRMUs15 += NonRegPenRemOthPDMuList.get(indx).getCount();
 						} else if (NonRegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dNRegpenOthPRMUs11 += NonRegPenRemOthPDMuList.get(indx).getCount();
-						} else if (NonRegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (NonRegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dNRegpenOthPRMUs7 += NonRegPenRemOthPDMuList.get(indx).getCount();
-						} else if (NonRegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (NonRegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dNRegpenOthPRMUs5 += NonRegPenRemOthPDMuList.get(indx).getCount();
 						} else if (NonRegPenRemOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dNRegpenOthPRMUs2 += NonRegPenRemOthPDMuList.get(indx).getCount();
@@ -6548,9 +6550,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dnrprothpc15 += NonRegPenRemOthPDCHCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dnrprothpc11 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dnrprothpc7 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dnrprothpc5 += NonRegPenRemOthPDCHCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dnrprothpc2 += NonRegPenRemOthPDCHCount.get(indx).getCount();
@@ -6631,9 +6633,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dNRegpenOthPDCHs15 += NonRegPenRemOthPDChList.get(indx).getCount();
 						} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dNRegpenOthPDCHs11 += NonRegPenRemOthPDChList.get(indx).getCount();
-						} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dNRegpenOthPDCHs7 += NonRegPenRemOthPDChList.get(indx).getCount();
-						} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dNRegpenOthPDCHs5 += NonRegPenRemOthPDChList.get(indx).getCount();
 						} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dNRegpenOthPDCHs2 += NonRegPenRemOthPDChList.get(indx).getCount();
@@ -6729,9 +6731,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprOthcm15 += NonRegPenRemOthCAMUCount.get(indx).getCount();
 				} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrprOthcm11 += NonRegPenRemOthCAMUCount.get(indx).getCount();
-				} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+				} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 					dnrprOthcm7 += NonRegPenRemOthCAMUCount.get(indx).getCount();
-				} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprOthcm5 += NonRegPenRemOthCAMUCount.get(indx).getCount();
 				} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrprOthcm2 += NonRegPenRemOthCAMUCount.get(indx).getCount();
@@ -6812,9 +6814,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNRegpenOthCAMUs15 += NonRegPenRemOthCAMUList.get(indx).getCount();
 				} else if (NonRegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNRegpenOthCAMUs11 += NonRegPenRemOthCAMUList.get(indx).getCount();
-				} else if (NonRegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNRegpenOthCAMUs7 += NonRegPenRemOthCAMUList.get(indx).getCount();
-				} else if (NonRegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNRegpenOthCAMUs5 += NonRegPenRemOthCAMUList.get(indx).getCount();
 				} else if (NonRegPenRemOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNRegpenOthCAMUs2 += NonRegPenRemOthCAMUList.get(indx).getCount();
@@ -6907,9 +6909,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprOthcc15 += NonRegPenRemOthCACHCount.get(indx).getCount();
 				} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrprOthcc11 += NonRegPenRemOthCACHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnrprOthcc7 += NonRegPenRemOthCACHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprOthcc5 += NonRegPenRemOthCACHCount.get(indx).getCount();
 				} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrprOthcc2 += NonRegPenRemOthCACHCount.get(indx).getCount();
@@ -6992,9 +6994,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNRegpenOthCACHs15 += NonRegPenRemOthCAChList.get(indx).getCount();
 				} else if (NonRegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNRegpenOthCACHs11 += NonRegPenRemOthCAChList.get(indx).getCount();
-				} else if (NonRegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNRegpenOthCACHs7 += NonRegPenRemOthCAChList.get(indx).getCount();
-				} else if (NonRegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNRegpenOthCACHs5 += NonRegPenRemOthCAChList.get(indx).getCount();
 				} else if (NonRegPenRemOthCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNRegpenOthCACHs2 += NonRegPenRemOthCAChList.get(indx).getCount();
@@ -7092,9 +7094,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprOthdl15 += NonRegPenRemOthDGCLCount.get(indx).getCount();
 				} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrprOthdl11 += NonRegPenRemOthDGCLCount.get(indx).getCount();
-				} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+				} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 					dnrprOthdl7 += NonRegPenRemOthDGCLCount.get(indx).getCount();
-				} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprOthdl5 += NonRegPenRemOthDGCLCount.get(indx).getCount();
 				} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrprOthdl2 += NonRegPenRemOthDGCLCount.get(indx).getCount();
@@ -7172,9 +7174,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNRegpenOthDGCLs15 += NonRegPenRemOthDGCLList.get(indx).getCount();
 				} else if (NonRegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNRegpenOthDGCLs11 += NonRegPenRemOthDGCLList.get(indx).getCount();
-				} else if (NonRegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNRegpenOthDGCLs7 += NonRegPenRemOthDGCLList.get(indx).getCount();
-				} else if (NonRegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNRegpenOthDGCLs5 += NonRegPenRemOthDGCLList.get(indx).getCount();
 				} else if (NonRegPenRemOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNRegpenOthDGCLs2 += NonRegPenRemOthDGCLList.get(indx).getCount();
@@ -7277,11 +7279,11 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprOthip11 += NonRegPenRemOthIPRUCount.get(indx).getCount();
 				}
 
-				else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprOthip5 += NonRegPenRemOthIPRUCount.get(indx).getCount();
 				}
 
-				else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dnrprOthip7 += NonRegPenRemOthIPRUCount.get(indx).getCount();
 				}
 
@@ -7365,9 +7367,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNRegpenOthips15 += NonremarkRegPenOthipruList.get(indx).getCount();
 				} else if (NonremarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNRegpenOthips11 += NonremarkRegPenOthipruList.get(indx).getCount();
-				} else if (NonremarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonremarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNRegpenOthips7 += NonremarkRegPenOthipruList.get(indx).getCount();
-				} else if (NonremarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonremarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNRegpenOthips5 += NonremarkRegPenOthipruList.get(indx).getCount();
 				} else if (NonremarkRegPenOthipruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNRegpenOthips2 += NonremarkRegPenOthipruList.get(indx).getCount();
@@ -7463,10 +7465,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dnrprOthDa15 += NonRegPenRemOthDaCount.get(indx).getCount();
 				} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dnrprOthDa11 += NonRegPenRemOthDaCount.get(indx).getCount();
-				} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
 					dnrprOthDa7 += NonRegPenRemOthDaCount.get(indx).getCount();
-				} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dnrprOthDa5 += NonRegPenRemOthDaCount.get(indx).getCount();
 				} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dnrprOthDa2 += NonRegPenRemOthDaCount.get(indx).getCount();
@@ -7547,9 +7549,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dNRegpenOthdas15 += NonRegPenOthDaList.get(indx).getCount();
 				} else if (NonRegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dNRegpenOthdas11 += NonRegPenOthDaList.get(indx).getCount();
-				} else if (NonRegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (NonRegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dNRegpenOthdas7 += NonRegPenOthDaList.get(indx).getCount();
-				} else if (NonRegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (NonRegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dNRegpenOthdas5 += NonRegPenOthDaList.get(indx).getCount();
 				} else if (NonRegPenOthDaList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dNRegpenOthdas2 += NonRegPenOthDaList.get(indx).getCount();
@@ -7833,7 +7835,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		XSSFCell TatOpenCellnonReg = TATOpenCallsRowNR.createCell(0);
 
 
- 		TatOpenCellnonReg.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of ");
+ 		TatOpenCellnonReg.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of "+dateStr);
  		TatOpenCellnonReg.setCellStyle(style30);
 
 
@@ -7859,10 +7861,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		TatOpenNonRegCell3.setCellValue("11-15 Days");
  		TatOpenNonRegCell3.setCellStyle(style30);
 
- 		TatOpenNonRegCell4.setCellValue("7-10 Days");
+ 		TatOpenNonRegCell4.setCellValue("8-10 Days");
  		TatOpenNonRegCell4.setCellStyle(style30);
 
- 		TatOpenNonRegCell5.setCellValue("5-6 Days");
+ 		TatOpenNonRegCell5.setCellValue("5-7 Days");
  		TatOpenNonRegCell5.setCellStyle(style30);
 
  		TatOpenNonRegCell6.setCellValue("2-4 Days");
@@ -7891,9 +7893,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  				drpic15 = RegIcicount.get(indx).getCount();
  			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  				drpic11 = RegIcicount.get(indx).getCount();
- 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  				drpicp7 = RegIcicount.get(indx).getCount();
- 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  				drpicp5 = RegIcicount.get(indx).getCount();
  			} else if (RegIcicount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  				drpic2 = RegIcicount.get(indx).getCount();
@@ -7981,9 +7983,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						drprpm15 = RegPenRemPDMuCount.get(indx).getCount();
  					} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						drprpm11 = RegPenRemPDMuCount.get(indx).getCount();
- 					} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 					} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  						drprpm7 = RegPenRemPDMuCount.get(indx).getCount();
- 					} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						drprpm5 = RegPenRemPDMuCount.get(indx).getCount();
  					} else if (RegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						drprpm2 = RegPenRemPDMuCount.get(indx).getCount();
@@ -8060,9 +8062,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						dRegpenResics15 += RegPenReasPDMuList.get(indx).getCount();
  					} else if (RegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						dRegpenResics11 += RegPenReasPDMuList.get(indx).getCount();
- 					} else if (RegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						dRegpenResics7 += RegPenReasPDMuList.get(indx).getCount();
- 					} else if (RegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						dRegpenResics5 += RegPenReasPDMuList.get(indx).getCount();
  					} else if (RegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						dRegpenResics2 += RegPenReasPDMuList.get(indx).getCount();
@@ -8161,9 +8163,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					drprpc15 += RegPenRemIcPDCHCount.get(indx).getCount();
 				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					drprpc11 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 					drprpc7 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					drprpc5 += RegPenRemIcPDCHCount.get(indx).getCount();
 				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					drprpc2 += RegPenRemIcPDCHCount.get(indx).getCount();
@@ -8250,9 +8252,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					dRegpenReasIcPDCHs15 += RegPenReasIcPDChList.get(indx).getCount();
 				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 					dRegpenReasIcPDCHs11 += RegPenReasIcPDChList.get(indx).getCount();
-				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 					dRegReaspenIcPDCHs7 += RegPenReasIcPDChList.get(indx).getCount();
-				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 					dRegpenReasIcPDCHs5 += RegPenReasIcPDChList.get(indx).getCount();
 				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 					dRegpenReasIcPDCHs2 += RegPenReasIcPDChList.get(indx).getCount();
@@ -8352,9 +8354,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						drprIccm15 += RegPenRemIcCAMUCount.get(indx).getCount();
 					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						drprICcm11 += RegPenRemIcCAMUCount.get(indx).getCount();
-					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						drprICcm7 += RegPenRemIcCAMUCount.get(indx).getCount();
-					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						drprICcm5 += RegPenRemIcCAMUCount.get(indx).getCount();
 					} else if (RegPenRemIcCAMUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						drprICcm2 += RegPenRemIcCAMUCount.get(indx).getCount();
@@ -8438,9 +8440,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dRegpenResIcCAMUs15 += RegPenReasIcCAMUList.get(indx).getCount();
 					} else if (RegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dRegpenResIcCAMUs11 += RegPenReasIcCAMUList.get(indx).getCount();
-					} else if (RegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (RegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dRegResIcCAMUs7 += RegPenReasIcCAMUList.get(indx).getCount();
-					} else if (RegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (RegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dRegResIcCAMUs5 += RegPenReasIcCAMUList.get(indx).getCount();
 					} else if (RegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dRegpenResIcCAMUs2 += RegPenReasIcCAMUList.get(indx).getCount();
@@ -8552,9 +8554,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						drprcc15 = RegPenRemIcCACHCount.get(indx).getCount();
  					} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						drprcc11 = RegPenRemIcCACHCount.get(indx).getCount();
- 					} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						drprcc7 = RegPenRemIcCACHCount.get(indx).getCount();
- 					} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						drprcc5 = RegPenRemIcCACHCount.get(indx).getCount();
  					} else if (RegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						drprcc2 = RegPenRemIcCACHCount.get(indx).getCount();
@@ -8644,9 +8646,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						dRegpenResIcCACHs15 += RegPenReasIcCAChList.get(indx).getCount();
  					} else if (RegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						dRegpenResIcCACHs11 += RegPenReasIcCAChList.get(indx).getCount();
- 					} else if (RegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						dRegpenResIcCACHs7 += RegPenReasIcCAChList.get(indx).getCount();
- 					} else if (RegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						dRegpenResIcCACHs5 += RegPenReasIcCAChList.get(indx).getCount();
  					} else if (RegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						dRegpenResIcCACHs2 += RegPenReasIcCAChList.get(indx).getCount();
@@ -8747,9 +8749,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						drpricdl15 += RegPenRemIcDGCLCount.get(indx).getCount();
  					} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						drpricdl11 += RegPenRemIcDGCLCount.get(indx).getCount();
- 					} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 					} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  						drpricdl7 += RegPenRemIcDGCLCount.get(indx).getCount();
- 					} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						drpricdl5 += RegPenRemIcDGCLCount.get(indx).getCount();
  					} else if (RegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						drpricdl2 += RegPenRemIcDGCLCount.get(indx).getCount();
@@ -8837,9 +8839,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						dRegpenReasIcDGCLs15 += RegPenReasoIcDGCLList.get(indx).getCount();
  					} else if (RegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						dRegReasIcDGCLs11 += RegPenReasoIcDGCLList.get(indx).getCount();
- 					} else if (RegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						dRegpenReasIcDGCLs7 += RegPenReasoIcDGCLList.get(indx).getCount();
- 					} else if (RegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						dRegpenReasIcDGCLs5 += RegPenReasoIcDGCLList.get(indx).getCount();
  					} else if (RegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						dRegReasIcDGCLs2 += RegPenReasoIcDGCLList.get(indx).getCount();
@@ -8921,10 +8923,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  							drprICip15 += RegPenRemIcIPRUCount.get(indx).getCount();
  						} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  							drprICip11 += RegPenRemIcIPRUCount.get(indx).getCount();
- 						} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 						} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
  							drprICip7 += RegPenRemIcIPRUCount.get(indx).getCount();
- 						} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 						} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  							drprICip5 += RegPenRemIcIPRUCount.get(indx).getCount();
  						} else if (RegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  							drprICip2 += RegPenRemIcIPRUCount.get(indx).getCount();
@@ -9005,9 +9007,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  							dRegpenResICips15 += RegPenResIcIpruList.get(indx).getCount();
  						} else if (RegPenResIcIpruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  							dRegpenResICips11 += RegPenResIcIpruList.get(indx).getCount();
- 						} else if (RegPenResIcIpruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 						} else if (RegPenResIcIpruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  							dRegpenResICips7 += RegPenResIcIpruList.get(indx).getCount();
- 						} else if (RegPenResIcIpruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 						} else if (RegPenResIcIpruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  							dRegpenResICips5 += RegPenResIcIpruList.get(indx).getCount();
  						} else if (RegPenResIcIpruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  							dRegpenResICips2 += RegPenResIcIpruList.get(indx).getCount();
@@ -9105,10 +9107,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  							drprICDa15 += RegPenRemIcDaCount.get(indx).getCount();
  						} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  							drprICDa11 += RegPenRemIcDaCount.get(indx).getCount();
- 						} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 						} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
  							drprICDa7 += RegPenRemIcDaCount.get(indx).getCount();
- 						} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 						} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  							drprICDa5 += RegPenRemIcDaCount.get(indx).getCount();
  						} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  							drprICDa2 += RegPenRemIcDaCount.get(indx).getCount();
@@ -9190,9 +9192,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  							dRegpenICdas15 += RegPenResDAList.get(indx).getCount();
  						} else if (RegPenResDAList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  							dRegpenICdas11 += RegPenResDAList.get(indx).getCount();
- 						} else if (RegPenResDAList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 						} else if (RegPenResDAList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  							dRegpenICdas7 += RegPenResDAList.get(indx).getCount();
- 						} else if (RegPenResDAList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 						} else if (RegPenResDAList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  							dRegpenICdas5 += RegPenResDAList.get(indx).getCount();
  						} else if (RegPenResDAList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  							dRegpenICdas2 += RegPenResDAList.get(indx).getCount();
@@ -9281,10 +9283,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  					} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						drproc11 = RegOthCount.get(indx).getCount();
 
- 					} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						drproc7 = RegOthCount.get(indx).getCount();
 
- 					} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						drproc5 = RegOthCount.get(indx).getCount();
 
  					} else if (RegOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
@@ -9373,9 +9375,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						drprothpm15 += RegPenRemOthPDMuCount.get(indx).getCount();
  					} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						drprothpm11 += RegPenRemOthPDMuCount.get(indx).getCount();
- 					} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 					} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  						drprothpm7 += RegPenRemOthPDMuCount.get(indx).getCount();
- 					} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						drprothpm5 += RegPenRemOthPDMuCount.get(indx).getCount();
  					} else if (RegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						drprothpm2 += RegPenRemOthPDMuCount.get(indx).getCount();
@@ -9452,9 +9454,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						dRegpenReasothPDMUs15 += RegPenReasOthPDMuList.get(indx).getCount();
  					} else if (RegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						dRegpenReasothPDMUs11 += RegPenReasOthPDMuList.get(indx).getCount();
- 					} else if (RegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						dRegpenReasothPDMUs7 += RegPenReasOthPDMuList.get(indx).getCount();
- 					} else if (RegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						dRegpenReasothPdMUs5 += RegPenReasOthPDMuList.get(indx).getCount();
  					} else if (RegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						dRegpenReasothPDMUs2 += RegPenReasOthPDMuList.get(indx).getCount();
@@ -9552,9 +9554,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						drprothpc15 += RegPenRemOthPDCHCount.get(indx).getCount();
  					} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						drprothpc11 += RegPenRemOthPDCHCount.get(indx).getCount();
- 					} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 					} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  						drprothpc7 += RegPenRemOthPDCHCount.get(indx).getCount();
- 					} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						drprothpc5 += RegPenRemOthPDCHCount.get(indx).getCount();
  					} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						drprothpc2 += RegPenRemOthPDCHCount.get(indx).getCount();
@@ -9635,9 +9637,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						dRegpenResOthPDCHs15 += RegPenReasOthPDChList.get(indx).getCount();
  					} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						dRegpenResOthPDCHs11 += RegPenReasOthPDChList.get(indx).getCount();
- 					} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						dRegpenResOthPDCHs7 += RegPenReasOthPDChList.get(indx).getCount();
- 					} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						dRegpenResOthPDCHs5 += RegPenReasOthPDChList.get(indx).getCount();
  					} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						dRegpenResOthPDCHs2 += RegPenReasOthPDChList.get(indx).getCount();
@@ -9742,9 +9744,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  	   						drprOthcm15 += RegPenRemOthCAMUCount.get(indx).getCount();
  	   					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  	   						drprOthcm11 += RegPenRemOthCAMUCount.get(indx).getCount();
- 	   					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 	   					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  	   						drprOthcm7 += RegPenRemOthCAMUCount.get(indx).getCount();
- 	   					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 	   					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  	   						drprOthcm5 += RegPenRemOthCAMUCount.get(indx).getCount();
  	   					} else if (RegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  	   						drprOthcm2 += RegPenRemOthCAMUCount.get(indx).getCount();
@@ -9826,9 +9828,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  	   						dRegpenReasOthCAMUs15 += RegPenReasOthCAMUList.get(indx).getCount();
  	   					} else if (RegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  	   						dRegpenReasOthCAMUs11 += RegPenReasOthCAMUList.get(indx).getCount();
- 	   					} else if (RegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 	   					} else if (RegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  	   						dRegpenReasOthCAMUs7 += RegPenReasOthCAMUList.get(indx).getCount();
- 	   					} else if (RegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 	   					} else if (RegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  	   						dRegpenReasOthCAMUs5 += RegPenReasOthCAMUList.get(indx).getCount();
  	   					} else if (RegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  	   						dRegpenReasOthCAMUs2 += RegPenReasOthCAMUList.get(indx).getCount();
@@ -9936,9 +9938,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  	    						drprOthcc15 += RegPenRemOthCACHCount.get(indx).getCount();
  	    					} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  	    						drprOthcc11 += RegPenRemOthCACHCount.get(indx).getCount();
- 	    					} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 	    					} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  	    						drprOthcc7 += RegPenRemOthCACHCount.get(indx).getCount();
- 	    					} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 	    					} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  	    						drprOthcc5 += RegPenRemOthCACHCount.get(indx).getCount();
  	    					} else if (RegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  	    						drprOthcc2 += RegPenRemOthCACHCount.get(indx).getCount();
@@ -10016,9 +10018,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  	    						dRegpenReasOthCACHs15 += RegPenReasOthCAChList.get(indx).getCount();
  	    					} else if (RegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  	    						dRegpenReasOthCACHs11 += RegPenReasOthCAChList.get(indx).getCount();
- 	    					} else if (RegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 	    					} else if (RegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  	    						dRegpenReasOthCACHs7 += RegPenReasOthCAChList.get(indx).getCount();
- 	    					} else if (RegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 	    					} else if (RegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  	    						dRegpenReasOthCACHs5 += RegPenReasOthCAChList.get(indx).getCount();
  	    					} else if (RegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  	    						dRegpenReasOthCACHs2 += RegPenReasOthCAChList.get(indx).getCount();
@@ -10121,9 +10123,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						drpeReasOthdl15 += RegPenRemOthDGCLCount.get(indx).getCount();
  					} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						drpReasOthdl11 += RegPenRemOthDGCLCount.get(indx).getCount();
- 					} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 					} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  						drpReasOthdl7 += RegPenRemOthDGCLCount.get(indx).getCount();
- 					} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						drpReasl5 += RegPenRemOthDGCLCount.get(indx).getCount();
  					} else if (RegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						drpReasOthdl2 += RegPenRemOthDGCLCount.get(indx).getCount();
@@ -10205,9 +10207,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  						dRegpenReasOthDGCLs15 += RegPenReasOthDGCLList.get(indx).getCount();
  					} else if (RegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  						dRegpenReasOthDGCLs11 += RegPenReasOthDGCLList.get(indx).getCount();
- 					} else if (RegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 					} else if (RegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  						dRegpenReasOthDGCLs7 += RegPenReasOthDGCLList.get(indx).getCount();
- 					} else if (RegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 					} else if (RegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  						dRegpenReasOthDGCLs5 += RegPenReasOthDGCLList.get(indx).getCount();
  					} else if (RegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  						dRegpenReasOthDGCLs2 += RegPenReasOthDGCLList.get(indx).getCount();
@@ -10309,9 +10311,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  								drprOthip15 += RegPenRemOthIPRUCount.get(indx).getCount();
  							} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  								drprOthip11 += RegPenRemOthIPRUCount.get(indx).getCount();
- 							} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 							} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  								drprOthip7 += RegPenRemOthIPRUCount.get(indx).getCount();
- 							} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 							} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  								drprOthip5 += RegPenRemOthIPRUCount.get(indx).getCount();
  							} else if (RegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  								drprOthip2 += RegPenRemOthIPRUCount.get(indx).getCount();
@@ -10393,9 +10395,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  								dRegpenReasoOthips15 += RegPenReasonOthipruList.get(indx).getCount();
  							} else if (RegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  								dRegpenReasOthips11 += RegPenReasonOthipruList.get(indx).getCount();
- 							} else if (RegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 							} else if (RegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  								dRegpenReasOthips7 += RegPenReasonOthipruList.get(indx).getCount();
- 							} else if (RegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 							} else if (RegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  								dRegpenReasOthips5 += RegPenReasonOthipruList.get(indx).getCount();
  							} else if (RegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  								dRegpenReasOthips2 += RegPenReasonOthipruList.get(indx).getCount();
@@ -10496,10 +10498,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  										drprOthDa15 += RegPenRemIcDaCount.get(indx).getCount();
  									} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  										drprOthDa11 += RegPenRemIcDaCount.get(indx).getCount();
- 									} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 									} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
  										drprOthDa7 += RegPenRemIcDaCount.get(indx).getCount();
- 									} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 									} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  										drprOthDa5 += RegPenRemIcDaCount.get(indx).getCount();
  									} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  										drprOthDa2 += RegPenRemIcDaCount.get(indx).getCount();
@@ -10580,9 +10582,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  										dRegpenOthdas15 += RegPenResOthDaList.get(indx).getCount();
  									} else if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  										dRegpenOthdas11 += RegPenResOthDaList.get(indx).getCount();
- 									} else if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 									} else if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  										dRegpenOthdas7 += RegPenResOthDaList.get(indx).getCount();
- 									} else if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 									} else if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  										dRegpenOthdas5 += RegPenResOthDaList.get(indx).getCount();
  									} else if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  										dRegpenOthdas2 += RegPenResOthDaList.get(indx).getCount();
@@ -10884,7 +10886,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
    		XSSFCell TatOpenCellnonRegRes = TATOpenCallsRowNR.createCell(0);
 
 
-   		TatOpenCellnonRegRes.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of ");
+   		TatOpenCellnonRegRes.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of "+dateStr);
    		TatOpenCellnonRegRes.setCellStyle(style30);
 
 
@@ -10910,10 +10912,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
    		TatOpenNonRegResCell3.setCellValue("11-15 Days");
    		TatOpenNonRegResCell3.setCellStyle(style30);
 
-   		TatOpenNonRegResCell4.setCellValue("7-10 Days");
+   		TatOpenNonRegResCell4.setCellValue("8-10 Days");
    		TatOpenNonRegResCell4.setCellStyle(style30);
 
-   		TatOpenNonRegResCell5.setCellValue("5-6 Days");
+   		TatOpenNonRegResCell5.setCellValue("5-7 Days");
    		TatOpenNonRegResCell5.setCellStyle(style30);
 
    		TatOpenNonRegResCell6.setCellValue("2-4 Days");
@@ -10955,9 +10957,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   				dnrpric15 += NonRegIciCount.get(indx).getCount();
   			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
   				dnrpric11 += NonRegIciCount.get(indx).getCount();
-  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
   				dnrpricp7 += NonRegIciCount.get(indx).getCount();
-  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+  			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
   				dnrpricp5 += NonRegIciCount.get(indx).getCount();
   			} else if (NonRegIciCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
   				dnrpric2 += NonRegIciCount.get(indx).getCount();
@@ -11022,9 +11024,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dnrpripm15 += NonRegPenRemPDMuCount.get(indx).getCount();
 					} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dnrpripm11 += NonRegPenRemPDMuCount.get(indx).getCount();
-					} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+					} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 						dnrpripm7 += NonRegPenRemPDMuCount.get(indx).getCount();
-					} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dnrpripm5 += NonRegPenRemPDMuCount.get(indx).getCount();
 					} else if (NonRegPenRemPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dnrpripm2 += NonRegPenRemPDMuCount.get(indx).getCount();
@@ -11107,9 +11109,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dnRegpenResics15 += nonRegPenReasPDMuList.get(indx).getCount();
 					} else if (nonRegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dnRegpenResics11 += nonRegPenReasPDMuList.get(indx).getCount();
-					} else if (nonRegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (nonRegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dnRegpenResics7 += nonRegPenReasPDMuList.get(indx).getCount();
-					} else if (nonRegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (nonRegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dnRegpenResics5 += nonRegPenReasPDMuList.get(indx).getCount();
 					} else if (nonRegPenReasPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dnRegpenResics2 += nonRegPenReasPDMuList.get(indx).getCount();
@@ -11212,9 +11214,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		   				dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
 		   			} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 		   				dnrprpc11 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-		   			} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+		   			} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 		   				dnrprpc7 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-		   			} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		   			} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 		   				dnrprpc5 += NonRegPenRemIcPDCHCount.get(indx).getCount();
 		   			} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 		   				dnrprpc2 += NonRegPenRemIcPDCHCount.get(indx).getCount();
@@ -11293,9 +11295,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		   				dNonRegpenIcPDCHs15 += nonRegPenReasIcPDChList.get(indx).getCount();
 		   			} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 		   				dNonRegpenIcPDCHs11 += nonRegPenReasIcPDChList.get(indx).getCount();
-		   			} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+		   			} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 		   				dNonRegpenIcPDCHs7 += nonRegPenReasIcPDChList.get(indx).getCount();
-		   			} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		   			} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 		   				dNonRegpenIcPDCHs5 += nonRegPenReasIcPDChList.get(indx).getCount();
 		   			} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 		   				dNonRegpenIcPDCHs2 += nonRegPenReasIcPDChList.get(indx).getCount();
@@ -11394,9 +11396,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dnrprIccm15 += NonRegPenRemIcCAMuCount.get(indx).getCount();
 						} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dnrprICcm11 += NonRegPenRemIcCAMuCount.get(indx).getCount();
-						} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dnrprICcm7 += NonRegPenRemIcCAMuCount.get(indx).getCount();
-						} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dnrprICcm5 += NonRegPenRemIcCAMuCount.get(indx).getCount();
 						} else if (NonRegPenRemIcCAMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dnrprICcm2 += NonRegPenRemIcCAMuCount.get(indx).getCount();
@@ -11481,9 +11483,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 						dNRegpenIcCAMUs15 += nonRegPenReasIcCAMUList.get(indx).getCount();
 					} else if (nonRegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 						dNRegpenIcCAMUs11 += nonRegPenReasIcCAMUList.get(indx).getCount();
-					} else if (nonRegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+					} else if (nonRegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 						dNRegpenIcCAMUs7 += nonRegPenReasIcCAMUList.get(indx).getCount();
-					} else if (nonRegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+					} else if (nonRegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 						dNRegpenIcCAMUs5 += nonRegPenReasIcCAMUList.get(indx).getCount();
 					} else if (nonRegPenReasIcCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 						dNRegpenIcCAMUs2 += nonRegPenReasIcCAMUList.get(indx).getCount();
@@ -11587,9 +11589,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		   				dnrpricc15 += NonRegPenRemIcCACHCount.get(indx).getCount();
 		   			} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 		   				dnrpricc11 += NonRegPenRemIcCACHCount.get(indx).getCount();
-		   			} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+		   			} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 		   				dnrpricc7 += NonRegPenRemIcCACHCount.get(indx).getCount();
-		   			} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		   			} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 		   				dnrpricc5 += NonRegPenRemIcCACHCount.get(indx).getCount();
 		   			} else if (NonRegPenRemIcCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 		   				drpricc2 += NonRegPenRemIcCACHCount.get(indx).getCount();
@@ -11670,9 +11672,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		   				dNonRegpenIcCACHs15 += nonRegPenReasIcCAChList.get(indx).getCount();
 		   			} else if (nonRegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 		   				dNonRegpenIcCACHs11 += nonRegPenReasIcCAChList.get(indx).getCount();
-		   			} else if (nonRegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+		   			} else if (nonRegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 		   				dNonRegpenIcCACHs7 += nonRegPenReasIcCAChList.get(indx).getCount();
-		   			} else if (nonRegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		   			} else if (nonRegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 		   				dNonRegpenIcCACHs5 += nonRegPenReasIcCAChList.get(indx).getCount();
 		   			} else if (nonRegPenReasIcCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 		   				dNonRegpenIcCACHs2 += nonRegPenReasIcCAChList.get(indx).getCount();
@@ -11771,9 +11773,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  							dnrpricdl15 += nonRegPenRemIcDGCLCount.get(indx).getCount();
  						} else if (nonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  							dnrpricdl11 += nonRegPenRemIcDGCLCount.get(indx).getCount();
- 						} else if (nonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+ 						} else if (nonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
  							dnrpricdl7 += nonRegPenRemIcDGCLCount.get(indx).getCount();
- 						} else if (nonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 						} else if (nonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  							dnrpricdl5 += nonRegPenRemIcDGCLCount.get(indx).getCount();
  						} else if (nonRegPenRemIcDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  							dnrpricdl2 += nonRegPenRemIcDGCLCount.get(indx).getCount();
@@ -11857,9 +11859,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  							dNRegpenIcDGCLs15 += nonRegPenReasoIcDGCLList.get(indx).getCount();
  						} else if (nonRegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  							dNRegpenIcDGCLs11 += nonRegPenReasoIcDGCLList.get(indx).getCount();
- 						} else if (nonRegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 						} else if (nonRegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  							dNRegpenIcDGCLs7 += nonRegPenReasoIcDGCLList.get(indx).getCount();
- 						} else if (nonRegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 						} else if (nonRegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  							dNRegpenIcDGCLs5 += nonRegPenReasoIcDGCLList.get(indx).getCount();
  						} else if (nonRegPenReasoIcDGCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  							dNRegpenIcDGCLs2 += nonRegPenReasoIcDGCLList.get(indx).getCount();
@@ -11966,9 +11968,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		    				dnrpricip15 += NonRegPenRemIcIPRUCount.get(indx).getCount();
  		    			} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  		    				dnrpricip11 += NonRegPenRemIcIPRUCount.get(indx).getCount();
- 		    			} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 		    			} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  		    				dnrpricip7 += NonRegPenRemIcIPRUCount.get(indx).getCount();
- 		    			} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 		    			} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  		    				dnrpricip5 += NonRegPenRemIcIPRUCount.get(indx).getCount();
  		    			} else if (NonRegPenRemIcIPRUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  		    				dnrpricip2 += NonRegPenRemIcIPRUCount.get(indx).getCount();
@@ -12048,9 +12050,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		    				dnonRegpenResicips15 += NonRegPenResIcipruList.get(indx).getCount();
  		    			} else if (NonRegPenResIcipruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  		    				dnonRegpenResicips11 += NonRegPenResIcipruList.get(indx).getCount();
- 		    			} else if (NonRegPenResIcipruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 		    			} else if (NonRegPenResIcipruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  		    				dnonRegpenResicips7 += NonRegPenResIcipruList.get(indx).getCount();
- 		    			} else if (NonRegPenResIcipruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 		    			} else if (NonRegPenResIcipruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  		    				dnonRegpenResicips5 += NonRegPenResIcipruList.get(indx).getCount();
  		    			} else if (NonRegPenResIcipruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  		    				dnonRegpenResicips2 += NonRegPenResIcipruList.get(indx).getCount();
@@ -12145,10 +12147,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		   					dnrprICDa15 += NonRegPenRemIcDaCount.get(indx).getCount();
  		   				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  		   					dnrprICDa11 += NonRegPenRemIcDaCount.get(indx).getCount();
- 		   				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 		   				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
  		   					dnrprICDa7 += NonRegPenRemIcDaCount.get(indx).getCount();
- 		   				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 		   				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  		   					dnrprICDa5 += NonRegPenRemIcDaCount.get(indx).getCount();
  		   				} else if (NonRegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  		   					dnrprICDa2 += NonRegPenRemIcDaCount.get(indx).getCount();
@@ -12229,9 +12231,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		   					dNRegpenICdas15 += NonRegPenResIcDaList.get(indx).getCount();
  		   				} else if (NonRegPenResIcDaList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  		   					dNRegpenICdas11 += NonRegPenResIcDaList.get(indx).getCount();
- 		   				} else if (NonRegPenResIcDaList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 		   				} else if (NonRegPenResIcDaList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  		   					dNRegpenICdas7 += NonRegPenResIcDaList.get(indx).getCount();
- 		   				} else if (NonRegPenResIcDaList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 		   				} else if (NonRegPenResIcDaList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  		   					dNRegpenICdas5 += NonRegPenResIcDaList.get(indx).getCount();
  		   				} else if (NonRegPenResIcDaList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
  		   					dNRegpenICdas2 += NonRegPenResIcDaList.get(indx).getCount();
@@ -12314,10 +12316,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
  		 				dnrpoc11 += NonRegOthCount.get(indx).getCount();
 
- 		 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+ 		 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
  		 				dnrpoc7 += NonRegOthCount.get(indx).getCount();
 
- 		 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+ 		 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
  		 				dnrpoc5 += NonRegOthCount.get(indx).getCount();
 
  		 			} else if (NonRegOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
@@ -12390,9 +12392,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dnrprOthpm15 += NonRegPenRemOthPDMuCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dnrprOthpm11 += NonRegPenRemOthPDMuCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dnrprOthpm7 += NonRegPenRemOthPDMuCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dnrprOthpm5 += NonRegPenRemOthPDMuCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDMuCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dnrprOthpm2 += NonRegPenRemOthPDMuCount.get(indx).getCount();
@@ -12474,9 +12476,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dNRegpenOthPRMUs15 += nonRegPenReasOthPDMuList.get(indx).getCount();
 						} else if (nonRegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dNRegpenOthPRMUs11 += nonRegPenReasOthPDMuList.get(indx).getCount();
-						} else if (nonRegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (nonRegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dNRegpenOthPRMUs7 += nonRegPenReasOthPDMuList.get(indx).getCount();
-						} else if (nonRegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (nonRegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dNRegpenOthPRMUs5 += nonRegPenReasOthPDMuList.get(indx).getCount();
 						} else if (nonRegPenReasOthPDMuList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dNRegpenOthPRMUs2 += nonRegPenReasOthPDMuList.get(indx).getCount();
@@ -12571,9 +12573,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dnrprothpc15 += NonRegPenRemOthPDCHCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dnrprothpc11 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dnrprothpc7 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dnrprothpc5 += NonRegPenRemOthPDCHCount.get(indx).getCount();
 						} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dnrprothpc2 += NonRegPenRemOthPDCHCount.get(indx).getCount();
@@ -12654,9 +12656,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 							dNRegpenOthPDCHs15 += nonRegPenReasOthPDChList.get(indx).getCount();
 						} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 							dNRegpenOthPDCHs11 += nonRegPenReasOthPDChList.get(indx).getCount();
-						} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+						} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 							dNRegpenOthPDCHs7 += nonRegPenReasOthPDChList.get(indx).getCount();
-						} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+						} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 							dNRegpenOthPDCHs5 += nonRegPenReasOthPDChList.get(indx).getCount();
 						} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 							dNRegpenOthPDCHs2 += nonRegPenReasOthPDChList.get(indx).getCount();
@@ -12751,9 +12753,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dnrprOthcm15 += NonRegPenRemOthCAMUCount.get(indx).getCount();
 								} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dnrprOthcm11 += NonRegPenRemOthCAMUCount.get(indx).getCount();
-								} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+								} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 									dnrprOthcm7 += NonRegPenRemOthCAMUCount.get(indx).getCount();
-								} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dnrprOthcm5 += NonRegPenRemOthCAMUCount.get(indx).getCount();
 								} else if (NonRegPenRemOthCAMUCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dnrprOthcm2 += NonRegPenRemOthCAMUCount.get(indx).getCount();
@@ -12834,9 +12836,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dNRegpenOthCAMUs15 += nonRegPenReasOthCAMUList.get(indx).getCount();
 								} else if (nonRegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dNRegpenOthCAMUs11 += nonRegPenReasOthCAMUList.get(indx).getCount();
-								} else if (nonRegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								} else if (nonRegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 									dNRegpenOthCAMUs7 += nonRegPenReasOthCAMUList.get(indx).getCount();
-								} else if (nonRegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (nonRegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dNRegpenOthCAMUs5 += nonRegPenReasOthCAMUList.get(indx).getCount();
 								} else if (nonRegPenReasOthCAMUList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dNRegpenOthCAMUs2 += nonRegPenReasOthCAMUList.get(indx).getCount();
@@ -12929,9 +12931,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dnrprOthcc15 += NonRegPenRemOthCACHCount.get(indx).getCount();
 								} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dnrprOthcc11 += NonRegPenRemOthCACHCount.get(indx).getCount();
-								} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 									dnrprOthcc7 += NonRegPenRemOthCACHCount.get(indx).getCount();
-								} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dnrprOthcc5 += NonRegPenRemOthCACHCount.get(indx).getCount();
 								} else if (NonRegPenRemOthCACHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dnrprOthcc2 += NonRegPenRemOthCACHCount.get(indx).getCount();
@@ -13014,9 +13016,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dNRegpenOthCACHs15 += NonRegPenReasOthCAChList.get(indx).getCount();
 								} else if (NonRegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dNRegpenOthCACHs11 += NonRegPenReasOthCAChList.get(indx).getCount();
-								} else if (NonRegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								} else if (NonRegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 									dNRegpenOthCACHs7 += NonRegPenReasOthCAChList.get(indx).getCount();
-								} else if (NonRegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (NonRegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dNRegpenOthCACHs5 += NonRegPenReasOthCAChList.get(indx).getCount();
 								} else if (NonRegPenReasOthCAChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dNRegpenOthCACHs2 += NonRegPenReasOthCAChList.get(indx).getCount();
@@ -13115,9 +13117,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dnrprOthdl15 += NonRegPenRemOthDGCLCount.get(indx).getCount();
 								} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dnrprOthdl11 += NonRegPenRemOthDGCLCount.get(indx).getCount();
-								} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+								} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 									dnrprOthdl7 += NonRegPenRemOthDGCLCount.get(indx).getCount();
-								} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dnrprOthdl5 += NonRegPenRemOthDGCLCount.get(indx).getCount();
 								} else if (NonRegPenRemOthDGCLCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dnrprOthdl2 += NonRegPenRemOthDGCLCount.get(indx).getCount();
@@ -13195,9 +13197,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dNRegpenOthDGCLs15 += nonRegPenReasOthDGCLList.get(indx).getCount();
 								} else if (nonRegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dNRegpenOthDGCLs11 += nonRegPenReasOthDGCLList.get(indx).getCount();
-								} else if (nonRegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								} else if (nonRegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 									dNRegpenOthDGCLs7 += nonRegPenReasOthDGCLList.get(indx).getCount();
-								} else if (nonRegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (nonRegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dNRegpenOthDGCLs5 += nonRegPenReasOthDGCLList.get(indx).getCount();
 								} else if (nonRegPenReasOthDGCLList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dNRegpenOthDGCLs2 += nonRegPenReasOthDGCLList.get(indx).getCount();
@@ -13297,11 +13299,11 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dnrprOthip11 += NonRegPenRemOthIPRUCount.get(indx).getCount();
 								}
 
-								else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dnrprOthip5 += NonRegPenRemOthIPRUCount.get(indx).getCount();
 								}
 
-								else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								else if (NonRegPenRemOthIPRUCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 									dnrprOthip7 += NonRegPenRemOthIPRUCount.get(indx).getCount();
 								}
 
@@ -13385,9 +13387,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dNRegpenOthips15 += nonRegPenReasonOthipruList.get(indx).getCount();
 								} else if (nonRegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dNRegpenOthips11 += nonRegPenReasonOthipruList.get(indx).getCount();
-								} else if (nonRegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								} else if (nonRegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 									dNRegpenOthips7 += nonRegPenReasonOthipruList.get(indx).getCount();
-								} else if (nonRegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (nonRegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dNRegpenOthips5 += nonRegPenReasonOthipruList.get(indx).getCount();
 								} else if (nonRegPenReasonOthipruList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dNRegpenOthips2 += nonRegPenReasonOthipruList.get(indx).getCount();
@@ -13483,10 +13485,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dnrprOthDa15 += NonRegPenRemOthDaCount.get(indx).getCount();
 								} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dnrprOthDa11 += NonRegPenRemOthDaCount.get(indx).getCount();
-								} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 
 									dnrprOthDa7 += NonRegPenRemOthDaCount.get(indx).getCount();
-								} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dnrprOthDa5 += NonRegPenRemOthDaCount.get(indx).getCount();
 								} else if (NonRegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dnrprOthDa2 += NonRegPenRemOthDaCount.get(indx).getCount();
@@ -13567,9 +13569,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 									dNRegpenOthdas15 += NonRegPenResOthDaList.get(indx).getCount();
 								} else if (NonRegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 									dNRegpenOthdas11 += NonRegPenResOthDaList.get(indx).getCount();
-								} else if (NonRegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+								} else if (NonRegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 									dNRegpenOthdas7 += NonRegPenResOthDaList.get(indx).getCount();
-								} else if (NonRegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+								} else if (NonRegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 									dNRegpenOthdas5 += NonRegPenResOthDaList.get(indx).getCount();
 								} else if (NonRegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 									dNRegpenOthdas2 += NonRegPenResOthDaList.get(indx).getCount();
@@ -13790,7 +13792,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	styleRighAligngt.setBorderLeft(BorderStyle.THIN);
 
 
-	headerCell023.setCellValue("TAT Wise Sub Types Open Call");
+	headerCell023.setCellValue("TAT Wise Sub Types Open Call as of "+dateStr);
 	headerCell023.setCellStyle(style30);
 
 	headerCell024.setCellValue("Hold Reason");
@@ -13804,10 +13806,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	headerCell027.setCellValue("11-15 Days");
 	headerCell027.setCellStyle(style30);
 
-	headerCell028.setCellValue("7-10 Days");
+	headerCell028.setCellValue("8-10 Days");
 	headerCell028.setCellStyle(style30);
 
-	headerCell029.setCellValue("5-6 Days");
+	headerCell029.setCellValue("5-7 Days");
 	headerCell029.setCellStyle(style30);
 
 	headerCell030.setCellValue("2-4 Days");
@@ -13845,9 +13847,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			dhic15 += holdIcCount.get(indx).getCount();
 		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 			dhic11 += holdIcCount.get(indx).getCount();
-		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 			dhicp7 += holdIcCount.get(indx).getCount();
-		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 			dhicp5 += holdIcCount.get(indx).getCount();
 		} else if (holdIcCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 			dhic2 += holdIcCount.get(indx).getCount();
@@ -13925,9 +13927,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			dhil15 += holdIcList.get(indx).getCount();
 		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 			dhil11 += holdIcList.get(indx).getCount();
-		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 			dhil7 += holdIcList.get(indx).getCount();
-		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 			dhil5 += holdIcList.get(indx).getCount();
 		} else if (holdIcList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 			dhil2 += holdIcList.get(indx).getCount();
@@ -14025,9 +14027,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			dhoth15 += holdOthCount.get(indx).getCount();
 		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 			dhoth11 += holdOthCount.get(indx).getCount();
-		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) { 
+		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) { 
 			dhoth7 += holdOthCount.get(indx).getCount();
-		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 			dhoth5 += holdOthCount.get(indx).getCount();
 		} else if (holdOthCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 			dhoth2 += holdOthCount.get(indx).getCount();
@@ -14109,9 +14111,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			dhothl15 += holdOthList.get(indx).getCount();
 		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 			dhothl11 += holdOthList.get(indx).getCount();
-		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("7-10 Days")) {
+		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 			dhothl7 += holdOthList.get(indx).getCount();
-		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("5-6 Days")) {
+		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
 			dhothl5 += holdOthList.get(indx).getCount();
 		} else if (holdOthList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
 			dhothl2 += holdOthList.get(indx).getCount();

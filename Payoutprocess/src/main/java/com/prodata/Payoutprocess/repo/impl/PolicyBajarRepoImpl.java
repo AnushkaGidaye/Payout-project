@@ -1,0 +1,127 @@
+package com.prodata.Payoutprocess.repo.impl;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.model.FinopsPayoutMisModel;
+import com.prodata.Payoutprocess.model.PbModel;
+import com.prodata.Payoutprocess.repo.PolicyBajarRepo;
+
+@Service
+public class PolicyBajarRepoImpl implements PolicyBajarRepo {
+
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+
+	@Override
+	public List<String> fetchfileName() {
+
+		return jdbcTemplate.queryForList("select [Filename] from [payout].[dbo].[tbl_PBInputFile] where Flag='Y'",
+				String.class);
+	}
+
+	@Override
+	public List<String> exportFetchFile() {
+		return jdbcTemplate.queryForList("select [Filename] from [payout].[dbo].[tbl_PBExportFile] where Flag='Y'",
+				String.class);
+	}
+
+	@Override
+	public boolean executeQuery() {
+
+		jdbcTemplate.update(
+				"insert into  [payout].[dbo].[tbl_PBBaseFile](call_id,received_date,subtype,call_log_received_time,call_source,call_source_ref,policy_no,application_no,prn,final_remarks,mail_received_date_time)\r\n"
+						+ "select  CallID,RecvdDate,SubType,RecvdDateTime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime  from  [payout].[dbo].[tbl_PBCALLID]");
+
+		jdbcTemplate.update(
+				"update a set a.call_log_date=b.recvddatedateformat,a.subtype=b.subtype,a.policy_no=b.policyno,\r\n"
+						+ "a.call_source=b.callsource,a.application_no=b.applicationno,a.call_source_ref=b.callsourceref,a.call_log_received_time=b.recvdtime from [payout].[dbo].[tbl_PBBaseFile] a , [payout].[dbo].[cncfile] b where a.call_id=b.callid");
+		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = SUBSTRING(call_log_date, 1, 11);");
+		jdbcTemplate
+				.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = FORMAT(CAST(call_log_date AS DATE), 'dd-MM-yyyy')");
+		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBCALLID] SET CurrentDate = SUBSTRING(CurrentDate, 1, 10);");
+		jdbcTemplate.update(
+				"update  a set a.call_log_date=b.CurrentDate from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCALLID] b where a.call_id=b.CallID and a.call_log_date is  null");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile] set till_date=received_date where till_date is null");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set ageing_1=DATEDIFF(day, CONVERT(DATE, call_log_date, 103), CONVERT(DATE, received_date, 103))");
+		jdbcTemplate.update(
+				"update  a set  a.rec_call_log_date_call_log_ageing=b.Tat from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBAgeing] b where a.[ageing_1]=b.Ageing");
+		jdbcTemplate.update(
+				"update a set a.today_hold_status=b.source from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[holdfile] b where a.policy_no=b.[contract no]");
+		jdbcTemplate.update(
+				"update a set a.prn_auth_date=b.postDate,a.disbursal_date=b.refundProcessedDate  from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[tbl_PbWebReversalMaster] b where a.prn=b.prn and a.prn_auth_date is null");
+		jdbcTemplate.update(
+				"UPDATE [payout].[dbo].[tbl_PBBaseFile] SET disbursal_date = FORMAT(CAST(SUBSTRING(disbursal_date, CHARINDEX('on ', disbursal_date) + 3, 9) AS DATE), 'dd-MM-yyyy') WHERE disbursal_date LIKE 'Web Reversal Processed on%'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='EFT Processed' ,disbursal_status='Disbursed' where disbursal_date is not null and  disbursal_date!=''");
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[tbl_PBBaseFile] set hold_reason=today_hold_status,disbursal_status='Policy On Hold',payment_mode='Policy On Hold' where  disbursal_status is null and today_hold_status is not null");
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[tbl_PBBaseFile] set disbursal_status='PRN Reversed', payment_mode='PRN Reversed' where  disbursal_status is null and disbursal_date like '%PRN Rever%'");
+
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[tbl_PBBaseFile] set disbursal_status='Policy On Hold', payment_mode='Policy On Hold',hold_reason='Requirement Pending',hold_status='Policy On Hold' where  disbursal_status is null");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set hold_status='Policy On Hold',payment_mode='Policy On Hold'  where disbursal_status='Policy On Hold'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='PRN Reversed', hold_status='PRN Reversed',hold_reason='PRN Reversed' where disbursal_status='PRN Reversed'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set hold_status='Hold Released & Disbursed',hold_reason='-' where disbursal_status='Disbursed' and hold_status='Policy On Hold'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set hold_status='Disbursed',hold_reason='-' where disbursal_status='Disbursed' and hold_status is null");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set ageing_2=DATEDIFF(day, CONVERT(DATE, call_log_date, 103), CONVERT(DATE, disbursal_date, 103)) where  hold_status='Disbursed'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set ageing_2=DATEDIFF(day, CONVERT(DATE, call_log_date, 103), CONVERT(DATE, till_date, 103)) where hold_status!='Disbursed'");
+		jdbcTemplate.update(
+				"update  a set  a.disbursal_date_ageing_call_log_date=b.Tat from [payout].[dbo].[tbl_PBBaseFile] a, [payout].[dbo].[tbl_PBAgeing] b where a.ageing_2=b.Ageing");
+		jdbcTemplate
+				.update("update [payout].[dbo].[tbl_PBBaseFile] set old_final_remarks=final_remarks where old_final_remarks is null ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set final_remarks='Payment processed' where disbursal_status='Disbursed'");
+		jdbcTemplate.update("");
+		jdbcTemplate.update("");
+		jdbcTemplate.update("");
+		jdbcTemplate.update("");
+		return false;
+	}
+
+	@Override
+	public List<PbModel> pbMis() {
+
+//		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
+
+		final String query = "select  received_date,mail_received_date_time,call_id,call_log_date,call_log_received_time,date_assigned,\r\n"
+				+ "time_assigned,subtype,call_source,call_source_ref,policy_no,application_no,prn,mode,prn_auth_date,disbursal_date,final_remarks,\r\n"
+				+ "payment_mode,disbursal_status,till_date,ageing_1,rec_call_log_date_call_log_ageing,ageing_2,disbursal_date_ageing_call_log_date,\r\n"
+				+ "old_final_remarks,remark,hold_reason,hold_status  from [payout].[dbo].[tbl_PBBaseFile]";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<PbModel>>() {
+			@Override
+			public List<PbModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<PbModel> studentList = new ArrayList<PbModel>();
+				while (rs.next()) {
+					PbModel student = new PbModel(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4),
+							rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9),
+							rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13), rs.getString(14),
+							rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18), rs.getString(19),
+							rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23), rs.getString(24),
+							rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+}
