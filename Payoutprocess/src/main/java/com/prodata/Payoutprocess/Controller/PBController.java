@@ -88,6 +88,12 @@ public class PBController {
 		}else  if ("Web Intelligence".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PBWebIntelligenceController.class);
+		}else  if ("Holiday CALL-LOG".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PBHolidayCollLogController.class);
+		}else  if ("DisbursalSpoolCases".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PBDisbursalSpool.class);
 		}
 
 		else {
@@ -115,6 +121,15 @@ public class PBController {
 		}else if (response.equals("Bosucess")) {
 
 			model.addAttribute("validationMessage", "Web Intelligence  File Sucessfully Uploaded ...!");
+
+		}
+		else if (response.equals("Holidaysucess")) {
+
+			model.addAttribute("validationMessage", "Holiday CALL-LOG  File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("Spoolsucess")) {
+
+			model.addAttribute("validationMessage", "DisbursalSpoolCases File Sucessfully Uploaded ...!");
 
 		}
 		else if (response.equals("column")) {

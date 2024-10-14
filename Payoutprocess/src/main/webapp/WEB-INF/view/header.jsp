@@ -928,7 +928,7 @@
 	                                           <div class="col-sm-6 col-md-6">
 
 												<a class="custom" href="../PolicyBajar/PBPage"
-													data-bs-auto-close="outside">Policy Bajar</a>
+													data-bs-auto-close="outside">Policy Bazar</a>
 												
 
 											</div>

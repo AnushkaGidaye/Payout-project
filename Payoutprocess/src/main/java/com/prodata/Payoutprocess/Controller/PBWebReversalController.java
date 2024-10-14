@@ -109,7 +109,9 @@ public class PBWebReversalController implements UploadProcessor {
 				String refundProcessedDate = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
 				String status = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();
 				String receiptNo = row.getCell(22) == null ? "" : row.getCell(22).getStringCellValue();
-				String chequeType = row.getCell(23) == null ? "" : row.getCell(23).getStringCellValue();
+				String chequeType = row.getCell(23) == null ? "" : row.getCell(23).getRawValue();
+				
+				
 				String receiptPassedOn = row.getCell(24) == null ? "" : row.getCell(24).getStringCellValue();
 				String cancelReceiptNo = row.getCell(25) == null ? "" : row.getCell(25).getStringCellValue();
 				String receiptCancellation = row.getCell(26) == null ? "" : row.getCell(26).getStringCellValue();

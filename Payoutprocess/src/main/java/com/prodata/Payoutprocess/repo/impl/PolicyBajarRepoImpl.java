@@ -3,6 +3,7 @@ package com.prodata.Payoutprocess.repo.impl;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,7 +12,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Service;
 
-import com.prodata.Payoutprocess.model.FinopsPayoutMisModel;
 import com.prodata.Payoutprocess.model.PbModel;
 import com.prodata.Payoutprocess.repo.PolicyBajarRepo;
 
@@ -34,23 +34,36 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 				String.class);
 	}
 
+	Calendar day = Calendar.getInstance();
+
 	@Override
 	public boolean executeQuery() {
 
 		jdbcTemplate.update(
 				"insert into  [payout].[dbo].[tbl_PBBaseFile](call_id,received_date,subtype,call_log_received_time,call_source,call_source_ref,policy_no,application_no,prn,final_remarks,mail_received_date_time)\r\n"
-						+ "select  CallID,RecvdDate,SubType,RecvdDateTime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime  from  [payout].[dbo].[tbl_PBCALLID]");
+						+ "select  CallID,RecvdDate,SubType,RecvdDateTime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime  from  [payout].[dbo].[tbl_PBCALLID] WHERE CallID NOT IN (SELECT call_id FROM tbl_PBBaseFile)");
 
 		jdbcTemplate.update(
 				"update a set a.call_log_date=b.recvddatedateformat,a.subtype=b.subtype,a.policy_no=b.policyno,\r\n"
 						+ "a.call_source=b.callsource,a.application_no=b.applicationno,a.call_source_ref=b.callsourceref,a.call_log_received_time=b.recvdtime from [payout].[dbo].[tbl_PBBaseFile] a , [payout].[dbo].[cncfile] b where a.call_id=b.callid");
-		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = SUBSTRING(call_log_date, 1, 11);");
+
 		jdbcTemplate
-				.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = FORMAT(CAST(call_log_date AS DATE), 'dd-MM-yyyy')");
+				.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = SUBSTRING(call_log_date, 1, 11);");
+
+		jdbcTemplate.update(
+				"UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = FORMAT(CAST(call_log_date AS DATE), 'dd-MM-yyyy') where [upl_date] =(SELECT CAST( GETDATE() AS Date) )");
+
+		jdbcTemplate.update(
+				"update a set a.date_assigned=b.Dateassign,a.time_assigned=b.Timeassign from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_pbBoRun] b where a.call_id=b.Callid");
+
+		jdbcTemplate.update(
+				"update a set a.mode=b.payAmt  from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[PBDisbursalSpool] b where a.prn=b.seqNo");
+
 		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBCALLID] SET CurrentDate = SUBSTRING(CurrentDate, 1, 10);");
 		jdbcTemplate.update(
 				"update  a set a.call_log_date=b.CurrentDate from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCALLID] b where a.call_id=b.CallID and a.call_log_date is  null");
-		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile] set till_date=received_date where till_date is null");
+		jdbcTemplate
+				.update("update [payout].[dbo].[tbl_PBBaseFile] set till_date=received_date where till_date is null");
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_PBBaseFile] set ageing_1=DATEDIFF(day, CONVERT(DATE, call_log_date, 103), CONVERT(DATE, received_date, 103))");
 		jdbcTemplate.update(
@@ -84,10 +97,37 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 				"update [payout].[dbo].[tbl_PBBaseFile] set ageing_2=DATEDIFF(day, CONVERT(DATE, call_log_date, 103), CONVERT(DATE, till_date, 103)) where hold_status!='Disbursed'");
 		jdbcTemplate.update(
 				"update  a set  a.disbursal_date_ageing_call_log_date=b.Tat from [payout].[dbo].[tbl_PBBaseFile] a, [payout].[dbo].[tbl_PBAgeing] b where a.ageing_2=b.Ageing");
-		jdbcTemplate
-				.update("update [payout].[dbo].[tbl_PBBaseFile] set old_final_remarks=final_remarks where old_final_remarks is null ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set old_final_remarks=final_remarks where old_final_remarks is null ");
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_PBBaseFile] set final_remarks='Payment processed' where disbursal_status='Disbursed'");
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[tbl_PBBaseFile] set ageing_1='0',rec_call_log_date_call_log_ageing='T + 0',\r\n"
+						+ "ageing_2='0',disbursal_date_ageing_call_log_date='T + 0', payment_mode='Other than EFT',disbursal_status='Other than EFT', hold_reason='Other than EFT',\r\n"
+						+ "hold_status='Other than EFT' where mode!='A'");
+
+		if (Calendar.getInstance().get(Calendar.DAY_OF_WEEK) == 1) {
+			jdbcTemplate.update(
+					"update [payout].[dbo].[tbl_PBBaseFile]  set ageing_1='0' ,rec_call_log_date_call_log_ageing='T + 0',ageing_2='0',\r\n"
+							+ "disbursal_date_ageing_call_log_date='T + 0' , remark='Call Log received after 6PM'  WHERE hold_status = 'Disbursed'  AND call_log_received_time > '18:00:00'\r\n"
+							+ "  AND CONVERT(datetime, received_date, 103) = (SELECT MAX(CONVERT(datetime, received_date, 103)) FROM tbl_PBBaseFile)\r\n"
+							+ "  AND CONVERT(datetime, call_log_date, 103) = DATEADD(day, -2, (SELECT MAX(CONVERT(datetime, received_date, 103)) FROM tbl_PBBaseFile));");
+		} else {
+			jdbcTemplate.update(
+					"update [payout].[dbo].[tbl_PBBaseFile]  set ageing_1='0' ,rec_call_log_date_call_log_ageing='T + 0',ageing_2='0',\r\n"
+							+ "disbursal_date_ageing_call_log_date='T + 0' , remark='Call Log received after 6PM'  WHERE hold_status = 'Disbursed'  AND call_log_received_time > '18:00:00'\r\n"
+							+ "  AND CONVERT(datetime, received_date, 103) = (SELECT MAX(CONVERT(datetime, received_date, 103)) FROM tbl_PBBaseFile)\r\n"
+							+ "  AND CONVERT(datetime, call_log_date, 103) = DATEADD(day, -1, (SELECT MAX(CONVERT(datetime, received_date, 103)) FROM tbl_PBBaseFile));");
+
+		}
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[tbl_PBBaseFile] set ageing_1='0',ageing_2='0',rec_call_log_date_call_log_ageing='T + 0',\r\n"
+						+ "disbursal_date_ageing_call_log_date='T + 0',remark='Call Log received on Sunday'\r\n"
+						+ "where  hold_status = 'Disbursed' and  datename(dw ,CONVERT(datetime, call_log_date, 103))='Sunday'");
+		jdbcTemplate
+				.update("update a set a.ageing_1='0',a.ageing_2='0',a.rec_call_log_date_call_log_ageing='T + 0',\r\n"
+						+ "a.disbursal_date_ageing_call_log_date='T + 0',a.remark=b.remark from  [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_HolidayCallLog] b where a.call_log_date=b.CalllogDate");
+
 		jdbcTemplate.update("");
 		jdbcTemplate.update("");
 		jdbcTemplate.update("");
