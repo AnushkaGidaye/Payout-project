@@ -47,7 +47,51 @@ public interface PBService {
  
 public String insertPbWebInt(List<MapSqlParameterSource> paramList,HttpSession s);
  
- public void insertPbWebInt(String callid, String dateAssign,String timeAssign ,List<MapSqlParameterSource> paramList);  
+ public void insertPbWebInt(String callid, String dateAssign,String timeAssign ,List<MapSqlParameterSource> paramList);
+	//=======================================================================================================================	
+ public String insertHolidayCallLog(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertHoliday(String calllogDate, String remark, List<MapSqlParameterSource> paramList);
+	// =======================================================================================================================
+
+	public String insertPbDisbursalPool(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertPbDisbursalPool(String seqNo, String payDate, String authDate, String clntNum, String reqnNo,
+			String cheqNo, String payAmt, String reqnType, String chdrNum, String ttmPrcNo, String salutl,
+			String lgivName, String lsurName, String cltAddr01, String cltAddr02, String cltAddr03, String cltAddr04,
+			String cltAddr05, String landmark, String cltPCode, String rmblPhone, String stdHome01, String stdHome02,
+			String homePh01, String homePh02, String description, String cntType, String cTypeDes, String agntNum,
+			String aggivName, String agsUrName, String agntAd01, String agntAd02, String agntAd03, String agntAd04,
+			String agntAd05, String lndMark, String pCode, String grossPrem, String pMiscChg, String sDuty,
+			String asgnInd, String cpDate, String sInstAmt, String ptDate, String splIndic, String mBnkRef,
+			String rstaFlag, String rInternet, String emailOff, String agStdHom01, String agStdHom02, String agHomePh01,
+			String agHomePh02, String agEmailOff, String pymtSurc, String adSc01, String adSc02, String adSc03,
+			String adSc04, String adSc05, String adSc06, String adSc07, String adSc08, String adSc09, String adSc10,
+			String forAttOf, String netAmt, String bankAccKey, String bankDesc, String bankKey, String ifsc,
+			String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode, String collAmt,
+			String fundAmount, String moniesDate, String ptrnEff, String descr, String register, String brhDesc,
+			String bankCode, String areaCdeMv, String statCode, String cOwnNum, String asgnNum, String bnyClt,
+			String prmDetails, String mlResInd, String chdrStcdE, String noteLine01, String noteLine02,
+			String noteLine03, String noteLine04, String noteLine05, String zIsolName, String createdBy,
+			String createdOn, String modifiedBy, String modifiedOn, String autoCheckStatus, String samplingStatus,
+			String errorDetails, String samplingUserRemarks, String finalUserRemarks, String samplingErrorDetails,
+			String flag1, String chequeNo, String tdsTot, String gross, String totalFundValue, String bonusAmount,
+			String surrenderCharge, String serviceTax, String surrenderValue, String taxDeducted,
+			String surrenderValuePaid, String tofFlag, String tofValue, String validFlag, String vip,
+			String custIndicator, String accntBalLnLo, String accntBalLpTr, String mwMwpTagging, String emTagging,
+			String kTagging, String maxRecDate, String payType, String accntBalLpS, String accntBalLcAp,
+			String accntBalLcCw, String accntBalLcOn, String accntBalLeBr, String accntBalLnLa, String accntBalLpEo,
+			String accntBalLpFr, String accntBalLpPs, String sob, String panNumber, String panFlag,
+			String proposerClientType, String proposerClientId, String annualBasePremium, String sumAssured,
+			String topupSumAssured, String rcd, String productCode, String elcBenefit, String elcValidTillDate,
+			String elcNameOfLifeAssured, String totalPaymentReceived, String totalPremium, String lpTrFlag,
+			String accntBalLeRb, String accntBalLcAy, String accntBalLcAz, String accntBalLpPl, String accntBalLeHa,
+			String accntBalLcPc, String accntBalLpHc, String accntBalLpDc, String accntBalLeBd, String accntBalLpMu,
+			String reqNbCde, String dependentNo, String memberNo, String policyAdminSystem,
+			List<MapSqlParameterSource> paramList);
+	// =======================================================================================================================
+
+
 
 
 }
