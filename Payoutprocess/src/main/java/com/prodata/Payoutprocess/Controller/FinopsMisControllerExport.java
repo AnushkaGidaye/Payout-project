@@ -132,11 +132,11 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 						Integer.class);
 		int totReg710 = jdbctemplate.queryForObject(
 				"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='8-10 Days')\r\n"
-						+ "+ (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days')",
+						+ "+ (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='8-10 Days')",
 						Integer.class);
 		int totReg56 = jdbctemplate.queryForObject(
 				"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-7 Days')\r\n"
-						+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days')",
+						+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='Other Channel' and Ageing='5-7 Days')",
 						Integer.class);
 		int totReg24 = jdbctemplate.queryForObject(
 				"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days')\r\n"
@@ -432,11 +432,11 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 					Integer.class);
 	int totNonReg710 = jdbctemplate.queryForObject(
 			"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='8-10 Days')\r\n"
-					+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='7-10 Days')",
+					+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='8-10 Days')",
 					Integer.class);
 	int totNonReg56 = jdbctemplate.queryForObject(
 			"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='5-7 Days')\r\n"
-					+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='5-6 Days')",
+					+ "+(select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='Other Channel' and Ageing='5-7 Days')",
 					Integer.class);
 	int totNonReg24 = jdbctemplate.queryForObject(
 			"select (select COUNT(*) from [payout].[dbo].[tbl_FinopsMISBaseFile] where RegulatoryTAT='Non Regulatory' and ChannelDescription='ICICI Channel' and Ageing='2-4 Days')\r\n"
@@ -4590,7 +4590,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 						}
 							
-						remarkRegPenOthdaSub = remarkRegRemIcipruList.get(indx).getFinalRemark();
+				//		remarkRegPenOthdaSub = remarkRegRemIcipruList.get(indx).getFinalRemark();
+						remarkRegPenOthdaSub = RegPenOthDaList.get(indx).getFinalRemark();
+
 
 						dRegpenOthdas15 = 0;
 						dRegpenOthdas11 = 0;

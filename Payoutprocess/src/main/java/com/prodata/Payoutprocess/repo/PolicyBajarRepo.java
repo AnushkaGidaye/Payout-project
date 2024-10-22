@@ -19,6 +19,9 @@ public interface PolicyBajarRepo {
 	
 	List<PbModel> pbMis();
 	
+	List<PbModel> MisDisStatus();
+	
+	
 	
 	
 	

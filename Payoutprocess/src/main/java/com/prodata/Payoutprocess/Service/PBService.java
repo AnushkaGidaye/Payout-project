@@ -44,6 +44,12 @@ public interface PBService {
  
  public void insertPbAgeing(String ageing, String tat,List<MapSqlParameterSource> paramList); 
 	//=======================================================================================================================	
+ public String insertPbCallLogDate(List<MapSqlParameterSource> paramList,HttpSession s);
+ 
+ public void insertPbCallLogDate (String callLogDate,String remark,List<MapSqlParameterSource> paramList,HttpSession s);
+
+ 
+	//=======================================================================================================================	
  
 public String insertPbWebInt(List<MapSqlParameterSource> paramList,HttpSession s);
  

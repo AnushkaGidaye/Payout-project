@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.PbModel;
@@ -40,28 +41,32 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 	public boolean executeQuery() {
 
 		jdbcTemplate.update(
-				"insert into  [payout].[dbo].[tbl_PBBaseFile](call_id,received_date,subtype,call_log_received_time,call_source,call_source_ref,policy_no,application_no,prn,final_remarks,mail_received_date_time)\r\n"
-						+ "select  CallID,RecvdDate,SubType,RecvdDateTime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime  from  [payout].[dbo].[tbl_PBCALLID] WHERE CallID NOT IN (SELECT call_id FROM tbl_PBBaseFile)");
+				"insert into  [payout].[dbo].[tbl_PBBaseFile](call_id,received_date,subtype,call_log_received_time,call_source,call_source_ref,policy_no,application_no,prn,final_remarks,mail_received_date_time,upl_date)\r\n"
+						+ "select  CallID,RecvdDate,SubType,RecvdDateTime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime,upl_date from  [payout].[dbo].[tbl_PBCALLID] WHERE CallID NOT IN (SELECT call_id FROM tbl_PBBaseFile)");
 
 		jdbcTemplate.update(
-				"update a set a.call_log_date=b.recvddatedateformat,a.subtype=b.subtype,a.policy_no=b.policyno,\r\n"
+				"update a set a.RecvedDateCNC=b.recvddatedateformat,a.subtype=b.subtype,a.policy_no=b.policyno,\r\n"
 						+ "a.call_source=b.callsource,a.application_no=b.applicationno,a.call_source_ref=b.callsourceref,a.call_log_received_time=b.recvdtime from [payout].[dbo].[tbl_PBBaseFile] a , [payout].[dbo].[cncfile] b where a.call_id=b.callid");
 
-		jdbcTemplate
-				.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = SUBSTRING(call_log_date, 1, 11);");
+//		jdbcTemplate
+//				.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = SUBSTRING(call_log_date, 1, 11);");
 
-		jdbcTemplate.update(
-				"UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = FORMAT(CAST(call_log_date AS DATE), 'dd-MM-yyyy') where [upl_date] =(SELECT CAST( GETDATE() AS Date) )");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set call_log_date=FORMAT(CAST(RecvedDateCNC AS DATE), 'dd-MM-yyyy') where call_log_date is  null\r\n"
+				+ "or call_log_date=''");
+
+		//		jdbcTemplate.update(
+//				"UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = FORMAT(CAST(call_log_date AS DATE), 'dd-MM-yyyy') where [upl_date] =(SELECT CAST( GETDATE() AS Date) )");
 
 		jdbcTemplate.update(
 				"update a set a.date_assigned=b.Dateassign,a.time_assigned=b.Timeassign from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_pbBoRun] b where a.call_id=b.Callid");
 
+//		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET date_assigned = FORMAT(CAST(date_assigned AS DATE), 'dd-MM-yyyy') where [upl_date] =(SELECT CAST( GETDATE() AS Date) )");
 		jdbcTemplate.update(
 				"update a set a.mode=b.payAmt  from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[PBDisbursalSpool] b where a.prn=b.seqNo");
 
 		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBCALLID] SET CurrentDate = SUBSTRING(CurrentDate, 1, 10);");
 		jdbcTemplate.update(
-				"update  a set a.call_log_date=b.CurrentDate from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCALLID] b where a.call_id=b.CallID and a.call_log_date is  null");
+				"update  a set a.call_log_date=b.CurrentDate from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCALLID] b where a.call_id=b.CallID and a.call_log_date is  null or a.call_log_date=''");
 		jdbcTemplate
 				.update("update [payout].[dbo].[tbl_PBBaseFile] set till_date=received_date where till_date is null");
 		jdbcTemplate.update(
@@ -128,7 +133,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 				.update("update a set a.ageing_1='0',a.ageing_2='0',a.rec_call_log_date_call_log_ageing='T + 0',\r\n"
 						+ "a.disbursal_date_ageing_call_log_date='T + 0',a.remark=b.remark from  [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_HolidayCallLog] b where a.call_log_date=b.CalllogDate");
 
-		jdbcTemplate.update("");
+		jdbcTemplate.update("update a set a.ageing_1='0',a.ageing_2='0',a.rec_call_log_date_call_log_ageing='T + 0',a.disbursal_date_ageing_call_log_date='T + 0',a.remark=b.Remark  from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCallLogDate] b where a.call_log_date=b.CallLogDate");
 		jdbcTemplate.update("");
 		jdbcTemplate.update("");
 		jdbcTemplate.update("");
@@ -162,6 +167,27 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 			}
 		});
 
+	}
+
+	@Override
+	public List<PbModel> MisDisStatus() {
+		
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Disbursed' \r\n"
+				+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
+		return l;
+	}
+	
+	private static class PBRowMapper implements  RowMapper<PbModel>{
+
+		@Override
+		public PbModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			PbModel pb=new PbModel();
+			pb.setCallSource(rs.getString("call_source"));
+			pb.setDisbursalDateAgeingCallLogDate(rs.getString("disbursal_date_ageing_call_log_date"));
+			pb.setCount(rs.getInt("count"));
+			return pb;
+		}
+		
 	}
 
 }
