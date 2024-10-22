@@ -226,7 +226,12 @@ public class PBServiceImpl implements PBService {
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
+         
+         jdbctemplate.update(
+ 				"UPDATE [payout].[dbo].[tbl_pbBoRun] SET dateAssign = FORMAT(CAST(dateAssign AS DATE), 'dd-MM-yyyy')");
+
          return rowAff.toString();
+
 	}
 
 
@@ -495,6 +500,33 @@ public class PBServiceImpl implements PBService {
 		param.addValue("dependentNo", dependentNo);
 		param.addValue("memberNo", memberNo);
 		param.addValue("policyAdminSystem", policyAdminSystem);
+		paramList.add(param);
+
+	}
+
+//=======================================================================================================================	
+
+	@Override
+	public String insertPbCallLogDate(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_PBCallLogDate]");
+		String sql = "insert into [payout].[dbo].[tbl_PBCallLogDate] ( [CallLogDate],[Remark],[upl_date],[upl_name]) "
+				+ "values(:callLogDate,:remark,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		return rowAff.toString();
+	}
+
+
+	@Override
+	public void insertPbCallLogDate(String callLogDate, String remark, List<MapSqlParameterSource> paramList,
+			HttpSession s) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callLogDate", callLogDate);
+		param.addValue("remark", remark);
 		paramList.add(param);
 
 	}

@@ -50,17 +50,25 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsMISBaseFile]");
 
+//		jdbctemplate.update(
+//				"INSERT INTO [payout].[dbo].[tbl_FinopsMISBaseFile] (Callid, RecvdDate, CallType, Subtype, Callcategory, Policyno, Owner,\r\n"
+//						+ "    Callsource, Location1, State, Calldesc, Custid, Applicationno, Callstatus, ExpectedCloserDate,\r\n"
+//						+ "     Recvdby, Prodcode,upl_name,upl_date)\r\n"
+//						+ "SELECT c.callid, c.recvddatedateformat, c.calltype, c.subtype, c.callcategory,c.policyno, c.owner, c.callsource, c.location1, c.state, c.calldesc, c.custid, c.applicationno,\r\n"
+//						+ "c.callstatus, c.expectedclosuredatetime, c.recvdby, c.prodcode,c.upl_name, c.upl_date\r\n"
+//						+ "FROM [payout].[dbo].[cncfile] c WHERE  \r\n" + "    c.subtype NOT LIKE 'Hold%' And subtype NOT LIKE '%Savings Wallet%' \r\n"
+//								+ "   And  subtype NOT LIKE '%client level payout%'\r\n"
+//						+ "    AND c.owner = 'Finops - Payouts'");
+
 		jdbctemplate.update(
 				"INSERT INTO [payout].[dbo].[tbl_FinopsMISBaseFile] (Callid, RecvdDate, CallType, Subtype, Callcategory, Policyno, Owner,\r\n"
 						+ "    Callsource, Location1, State, Calldesc, Custid, Applicationno, Callstatus, ExpectedCloserDate,\r\n"
 						+ "     Recvdby, Prodcode,upl_name,upl_date)\r\n"
 						+ "SELECT c.callid, c.recvddatedateformat, c.calltype, c.subtype, c.callcategory,c.policyno, c.owner, c.callsource, c.location1, c.state, c.calldesc, c.custid, c.applicationno,\r\n"
 						+ "c.callstatus, c.expectedclosuredatetime, c.recvdby, c.prodcode,c.upl_name, c.upl_date\r\n"
-						+ "FROM [payout].[dbo].[cncfile] c WHERE  \r\n" + "    c.subtype NOT LIKE 'Hold%' And subtype NOT LIKE '%Savings Wallet%' \r\n"
-								+ "   And  subtype NOT LIKE '%client level payout%'\r\n"
+						+ "FROM [payout].[dbo].[cncfile] c WHERE  \r\n" + "    c.subtype NOT LIKE 'Hold%' And c.subtype NOT LIKE '%Savings Wallet%' \r\n"
+								+ "   And  c.subtype NOT LIKE '%client level payout%' and  c.subtype Not like '%Surrender related%'  and c.subtype Not like '%Policy related%' and c.subtype Not like '%Fraud Refund%'\r\n"
 						+ "    AND c.owner = 'Finops - Payouts'");
-
-
 		
 		jdbctemplate.update(
 				"update  a set a.HOLD=b.source ,a.HOLDReason=b.subtype   from  [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[holdfile] b \r\n"

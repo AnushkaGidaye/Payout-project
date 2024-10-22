@@ -531,7 +531,7 @@ public class FinopsBODMISController implements ExportProcessor {
 	       	pdcLi.add(ModelC);
 	       		
 				}
-//				System.out.println(" Hold remark " + holdIcList.get(indx).getHold());
+//				System.out.println("remarkCLi " + pdcList.get(indx).getPdOwnership());
 
 				remarkCLi = pdcList.get(indx).getPdOwnership();
 				PdCLi15M = 0;
@@ -591,7 +591,7 @@ public class FinopsBODMISController implements ExportProcessor {
 		
 		
 		
-		for(FinOppsModel model : pdmuLi) {
+		for(FinOppsModel model : pdcLi) {
 			
 			XSSFRow rowHeaderpv = sheet1.createRow(++prorow);
 			XSSFCell headerCellpro = rowHeaderpv.createCell(0);

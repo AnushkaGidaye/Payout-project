@@ -7,6 +7,21 @@ public class PbModel {
 	callSource, callSourceRef, policyNo, applicationNo, prn, mode, prnAuthDate, disbursalDate, finalRemarks, paymentMode, 
 	disbursalStatus, tillDate, ageing1, recCallLogDateCallLogDateAgeing, ageing2, disbursalDateAgeingCallLogDate,
 	oldFinalRemarks, remark, holdReason, holdStatus, todayHoldStatus;
+	int count;
+
+	
+	
+	
+	
+	
+
+	public int getCount() {
+		return count;
+	}
+
+	public void setCount(int count) {
+		this.count = count;
+	}
 
 	public String getReceivedDate() {
 		return receivedDate;
@@ -240,6 +255,8 @@ public class PbModel {
 		this.todayHoldStatus = todayHoldStatus;
 	}
 
+
+
 	@Override
 	public String toString() {
 		return "PbModel [receivedDate=" + receivedDate + ", mailRecdDateTime=" + mailRecdDateTime + ", callId=" + callId
@@ -252,8 +269,11 @@ public class PbModel {
 				+ ", recCallLogDateCallLogDateAgeing=" + recCallLogDateCallLogDateAgeing + ", ageing2=" + ageing2
 				+ ", disbursalDateAgeingCallLogDate=" + disbursalDateAgeingCallLogDate + ", oldFinalRemarks="
 				+ oldFinalRemarks + ", remark=" + remark + ", holdReason=" + holdReason + ", holdStatus=" + holdStatus
-				+ ", todayHoldStatus=" + todayHoldStatus + "]";
+				+ ", todayHoldStatus=" + todayHoldStatus + ", count=" + count + "]";
 	}
+
+	
+
 
 	public PbModel(String receivedDate, String mailRecdDateTime, String callId, String callLogDate,
 			String callLogRecvtime, String dateAssign, String timeAssign, String subtype, String callSource,
@@ -261,7 +281,7 @@ public class PbModel {
 			String disbursalDate, String finalRemarks, String paymentMode, String disbursalStatus, String tillDate,
 			String ageing1, String recCallLogDateCallLogDateAgeing, String ageing2,
 			String disbursalDateAgeingCallLogDate, String oldFinalRemarks, String remark, String holdReason,
-			String holdStatus, String todayHoldStatus) {
+			String holdStatus, String todayHoldStatus, int count) {
 		super();
 		this.receivedDate = receivedDate;
 		this.mailRecdDateTime = mailRecdDateTime;
@@ -292,6 +312,7 @@ public class PbModel {
 		this.holdReason = holdReason;
 		this.holdStatus = holdStatus;
 		this.todayHoldStatus = todayHoldStatus;
+		this.count = count;
 	}
 
 	public PbModel() {

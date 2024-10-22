@@ -94,7 +94,11 @@ public class PBController {
 		}else  if ("DisbursalSpoolCases".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PBDisbursalSpool.class);
+		}else  if ("PB Call-LOG after 6PM".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PbCallLogDateController.class);
 		}
+
 
 		else {
 
@@ -130,6 +134,10 @@ public class PBController {
 		}else if (response.equals("Spoolsucess")) {
 
 			model.addAttribute("validationMessage", "DisbursalSpoolCases File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("pbCallLogsucess")) {
+
+			model.addAttribute("validationMessage", "PB Call-LOG after 6PM File Sucessfully Uploaded ...!");
 
 		}
 		else if (response.equals("column")) {
