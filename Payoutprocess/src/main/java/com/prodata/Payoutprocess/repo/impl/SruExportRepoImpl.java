@@ -41,8 +41,8 @@ public class SruExportRepoImpl implements SruExportRepo {
 		jdbcTemplate.update(
 				"update sru_masterfile set mailrecdate=upl_date where upl_date is not null and mailrecdate is null");
 
-		final String query = "select mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where convert(date,[upl_date],105) between '"
-				+ startdate + "' and '" + enddate + "' ORDER BY CONVERT(date, [upl_date], 105) ASC";
+		final String query = "select mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where convert(date,[mailrecdate],105) between '"
+				+ startdate + "' and '" + enddate + "' ORDER BY CONVERT(date, mailrecdate, 105) ASC";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
 			@Override
