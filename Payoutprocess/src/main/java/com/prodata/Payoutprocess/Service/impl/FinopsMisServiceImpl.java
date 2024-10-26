@@ -328,6 +328,39 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 	}
 
 
+	//========================================================================================================================
+
+	
+
+	@Override
+	public void insertSubtypeRem(String subtype, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("subtype", subtype);
+		paramList.add(param);
+		
+	}
+
+
+
+
+	@Override
+	public String insertSubtypeRem(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinRemovalSubtype]");
+		String sql = "insert into [payout].[dbo].[tbl_FinRemovalSubtype] ( [Subtype],[upl_date],[upl_name]) "
+				+ "values(:subtype, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+
+
+		return rowAff.toString();
+
+	}
+
+
 //========================================================================================================================
     @Override
 	public void lppsfileuplaodSU(String rldgcoy, String sacscode, String rldgpfx, String rldgacct, String origcurr,
@@ -579,6 +612,9 @@ public class FinopsMisServiceImpl implements FinopsMisService {
         return rowAff.toString();
 
 	}
+
+	//========================================================================================================================
+
 
 
 

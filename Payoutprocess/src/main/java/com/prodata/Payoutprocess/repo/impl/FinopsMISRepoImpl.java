@@ -70,6 +70,8 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 								+ "   And  c.subtype NOT LIKE '%client level payout%' and  c.subtype Not like '%Surrender related%'  and c.subtype Not like '%Policy related%' and c.subtype Not like '%Fraud Refund%'\r\n"
 						+ "    AND c.owner = 'Finops - Payouts'");
 		
+		jdbctemplate.update("DELETE a FROM [payout].[dbo].[tbl_FinopsMISBaseFile] a JOIN [payout].[dbo].[tbl_FinRemovalSubtype] b ON a.Subtype = b.Subtype");
+		
 		jdbctemplate.update(
 				"update  a set a.HOLD=b.source ,a.HOLDReason=b.subtype   from  [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[holdfile] b \r\n"
 						+ "where a.Policyno=b.[contract no] and ( b.calltype!='Transfer of Funds' OR b.calltype is null) ");

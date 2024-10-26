@@ -21,6 +21,10 @@ public interface PolicyBajarRepo {
 	
 	List<PbModel> MisDisStatus();
 	
+	List<PbModel> MisHoldDisbursalStatus();
+	
+	List<PbModel> MisPolicyOnHoldStatus();
+	
 	
 	
 	

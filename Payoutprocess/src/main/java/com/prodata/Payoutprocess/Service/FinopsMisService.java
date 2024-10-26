@@ -62,6 +62,12 @@ public interface FinopsMisService {
 	public String insertOwnership(List<MapSqlParameterSource> paramList, HttpSession s);
 
 //====================================================================================================================================================
+	
+	public void insertSubtypeRem(String subtype,List<MapSqlParameterSource> paramList);
+
+	public String insertSubtypeRem(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	//=======================================================================================
 	public void lppsfileuplaodSU(String rldgcoy, String sacscode, String rldgpfx, String rldgacct, String origcurr,
 			String sacstyp, Double sacscurbal, String userprofile, String jobname, String datime, String statcode,
 			List<MapSqlParameterSource> paramList);

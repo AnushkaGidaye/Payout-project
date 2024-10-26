@@ -19,6 +19,10 @@
                 value: 'PayoutSPOC',
                 text: 'PayoutSPOC'
             }));
+             $('#dropdown2').append($('<option>', {
+                value: 'Subtype Removal',
+                text: 'Subtype Removal'
+            }));
         } else if(selectedValue == 'Regular File') {
                 $('#dropdown2').append($('<option>', {
                 value: 'AssignedByFinops',

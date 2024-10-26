@@ -69,6 +69,11 @@ public class FinopsUploadController {
 			fileProcessor = context.getBean(OwnershipFinopsMisController.class);
 
 
+		}else  if ("Subtype Removal".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(FinopsSubtypeRemovalController.class);
+
+
 		}
 //		else  if ("LPPS File".equalsIgnoreCase(dropdownfiles.trim())) {
 //
@@ -141,6 +146,10 @@ public class FinopsUploadController {
 		} else if (response.equals("SPOC")) {  
 
 			model.addAttribute("validationMessage", "Payout SPOC File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("Removesucess")) {  
+
+			model.addAttribute("validationMessage", "Subtype Removal File Sucessfully Uploaded ...!");
 
 		}
 
