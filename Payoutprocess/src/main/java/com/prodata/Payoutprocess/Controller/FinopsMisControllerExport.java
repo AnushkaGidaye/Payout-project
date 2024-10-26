@@ -206,7 +206,7 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 		XSSFFont font31 = workbook.createFont();
 		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
+		font31.setBold(false);
 		font31.setFontHeightInPoints((short) 11);
 
 		DataFormat fmt6 = workbook.createDataFormat();
@@ -507,7 +507,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	XSSFFont font31 = workbook.createFont();
 	font31.setFontName("Mulish SemiBold");
 	font31.setColor(IndexedColors.WHITE.getIndex());
-	font31.setBold(true);
+	font31.setBold(false);
 	font31.setFontHeightInPoints((short) 11);
 
 	DataFormat fmt6 = workbook.createDataFormat();
@@ -695,13 +695,13 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFFont font31 = workbook.createFont();
 		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
+		font31.setBold(false);
 		font31.setFontHeightInPoints((short) 11);
 
 		XSSFFont font32 = workbook.createFont();
 		font32.setFontName("Mulish SemiBold");
 		font32.setColor(IndexedColors.BLACK.getIndex());
-		font32.setBold(true);
+		font32.setBold(false);
 		font32.setFontHeightInPoints((short) 11);
 
 		DataFormat fmt6 = workbook.createDataFormat();
@@ -1254,14 +1254,14 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
   		XSSFFont font31 = workbook.createFont();
   		font31.setFontName("Mulish SemiBold");
   		font31.setColor(IndexedColors.WHITE.getIndex());
-  		font31.setBold(true);
+  		font31.setBold(false);
   		font31.setFontHeightInPoints((short) 11);
 
 
   		XSSFFont font32 = workbook.createFont();
   		font32.setFontName("Mulish SemiBold");
   		font32.setColor(IndexedColors.BLACK.getIndex());
-  		font32.setBold(true);
+  		font32.setBold(false);
   		font32.setFontHeightInPoints((short) 11);
   		
   		DataFormat fmt6 = workbook.createDataFormat();
@@ -1868,13 +1868,13 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFFont font31 = workbook.createFont();
 		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
+		font31.setBold(false);
 		font31.setFontHeightInPoints((short) 11);
 
 		XSSFFont font32 = workbook.createFont();
 		font32.setFontName("Mulish SemiBold");
 		font32.setColor(IndexedColors.BLACK.getIndex());
-		font32.setBold(true);
+		font32.setBold(false);
 		font32.setFontHeightInPoints((short) 11);
 
 		DataFormat fmt6 = workbook.createDataFormat();
@@ -1945,7 +1945,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFRow TATOpenCallsRow = sheet1.createRow(++prorow);
 		XSSFCell TatOpenCell = TATOpenCallsRow.createCell(0);
 
-		TatOpenCell.setCellValue("'TAT Wise Sub Types Open Call as of "+dateStr);
+		TatOpenCell.setCellValue("'TAT Wise Sub Types Open Call Remark's as of "+dateStr);
 		TatOpenCell.setCellStyle(style30);
 
 		XSSFRow PayoutPendingRow = sheet1.createRow(++prorow); // 85
@@ -3290,27 +3290,51 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 					headerCellRegPenOthda.setCellValue(model.getRegChannelSubType());
 					headerCellRegPenOthda.setCellStyle(style31);
+//
+//					headerCellRegPenOthda1.setCellValue(dRegpenICdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//					headerCellRegPenOthda1.setCellStyle(styleRighAlign);
+//
+//					headerCellRegPenOthda2.setCellValue(dRegpenICdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+//					headerCellRegPenOthda2.setCellStyle(styleRighAlign);
+//
+//					headerCellRegPenOthda3.setCellValue(dRegpenICdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+//					headerCellRegPenOthda3.setCellStyle(styleRighAlign);
+//
+//					headerCellRegPenOthda4.setCellValue(dRegpenICdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//					headerCellRegPenOthda4.setCellStyle(styleRighAlign);
+//
+//					headerCellRegPenOthda5.setCellValue(dRegpenICdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//					headerCellRegPenOthda5.setCellStyle(styleRighAlign);
+//
+//					headerCellRegPenOthda6.setCellValue(dRegpenICdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//					headerCellRegPenOthda6.setCellStyle(styleRighAlign);
+//
+//					headerCellRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//					headerCellRegPenOthda7.setCellStyle(styleRighAlign);
+					
+					
 
-					headerCellRegPenOthda1.setCellValue(dRegpenICdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+					headerCellRegPenOthda1.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 					headerCellRegPenOthda1.setCellStyle(styleRighAlign);
 
-					headerCellRegPenOthda2.setCellValue(dRegpenICdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+					headerCellRegPenOthda2.setCellValue(model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
 					headerCellRegPenOthda2.setCellStyle(styleRighAlign);
 
-					headerCellRegPenOthda3.setCellValue(dRegpenICdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+					headerCellRegPenOthda3.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 					headerCellRegPenOthda3.setCellStyle(styleRighAlign);
 
-					headerCellRegPenOthda4.setCellValue(dRegpenICdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+					headerCellRegPenOthda4.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
 					headerCellRegPenOthda4.setCellStyle(styleRighAlign);
 
-					headerCellRegPenOthda5.setCellValue(dRegpenICdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+					headerCellRegPenOthda5.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 					headerCellRegPenOthda5.setCellStyle(styleRighAlign);
 
-					headerCellRegPenOthda6.setCellValue(dRegpenICdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+					headerCellRegPenOthda6.setCellValue(model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
 					headerCellRegPenOthda6.setCellStyle(styleRighAlign);
 
 					headerCellRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
 					headerCellRegPenOthda7.setCellStyle(styleRighAlign);
+
 
 				}
 			}
@@ -4821,13 +4845,13 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFFont font31 = workbook.createFont();
 		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
+		font31.setBold(false);
 		font31.setFontHeightInPoints((short) 11);
 
 		XSSFFont font32 = workbook.createFont();
 		font32.setFontName("Mulish SemiBold");
 		font32.setColor(IndexedColors.BLACK.getIndex());
-		font32.setBold(true);
+		font32.setBold(false);
 		font32.setFontHeightInPoints((short) 11);
 
 		DataFormat fmt6 = workbook.createDataFormat();
@@ -7757,14 +7781,14 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFFont font31 = workbook.createFont();
 		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
+		font31.setBold(false);
 		font31.setFontHeightInPoints((short) 11);
 
 
 		XSSFFont font32 = workbook.createFont();
 		font32.setFontName("Mulish SemiBold");
 		font32.setColor(IndexedColors.BLACK.getIndex());
-		font32.setBold(true);
+		font32.setBold(false);
 		font32.setFontHeightInPoints((short) 11);
 		
 		DataFormat fmt6 = workbook.createDataFormat();
@@ -7837,7 +7861,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
  		XSSFCell TatOpenCellnonReg = TATOpenCallsRowNR.createCell(0);
 
 
- 		TatOpenCellnonReg.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of "+dateStr);
+ 		TatOpenCellnonReg.setCellValue("'TAT Wise Sub Types Open Call Reason's  as of "+dateStr);
  		TatOpenCellnonReg.setCellStyle(style30);
 
 
@@ -10808,13 +10832,13 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		XSSFFont font31 = workbook.createFont();
 		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
+		font31.setBold(false);
 		font31.setFontHeightInPoints((short) 11);
 
 		XSSFFont font32 = workbook.createFont();
 		font32.setFontName("Mulish SemiBold");
 		font32.setColor(IndexedColors.BLACK.getIndex());
-		font32.setBold(true);
+		font32.setBold(false);
 		font32.setFontHeightInPoints((short) 11);
 
 		DataFormat fmt6 = workbook.createDataFormat();
@@ -10888,7 +10912,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
    		XSSFCell TatOpenCellnonRegRes = TATOpenCallsRowNR.createCell(0);
 
 
-   		TatOpenCellnonRegRes.setCellValue("'TAT Wise Sub Types Open Call Remark's  as of "+dateStr);
+   		TatOpenCellnonRegRes.setCellValue("'TAT Wise Sub Types Open Call Reason's  as of "+dateStr);
    		TatOpenCellnonRegRes.setCellStyle(style30);
 
 
@@ -13719,13 +13743,13 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	XSSFFont font31 = workbook.createFont();
 	font31.setFontName("Mulish SemiBold");
 	font31.setColor(IndexedColors.WHITE.getIndex());
-	font31.setBold(true);
+	font31.setBold(false);
 	font31.setFontHeightInPoints((short) 11);
 
 	XSSFFont font32 = workbook.createFont();
 	font32.setFontName("Mulish SemiBold");
 	font32.setColor(IndexedColors.BLACK.getIndex());
-	font32.setBold(true);
+	font32.setBold(false);
 	font32.setFontHeightInPoints((short) 11);
 
 	DataFormat fmt6 = workbook.createDataFormat();
@@ -13794,7 +13818,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	styleRighAligngt.setBorderLeft(BorderStyle.THIN);
 
 
-	headerCell023.setCellValue("TAT Wise Sub Types Open Call as of "+dateStr);
+	headerCell023.setCellValue("TAT Wise Open Calls Hold Bifurcation as of "+dateStr);
 	headerCell023.setCellStyle(style30);
 
 	headerCell024.setCellValue("Hold Reason");

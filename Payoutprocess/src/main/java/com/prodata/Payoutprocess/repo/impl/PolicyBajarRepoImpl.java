@@ -64,7 +64,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		jdbcTemplate.update(
 				"update a set a.mode=b.payAmt  from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[PBDisbursalSpool] b where a.prn=b.seqNo");
 
-		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBCALLID] SET CurrentDate = SUBSTRING(CurrentDate, 1, 10);");
+		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_PBCALLID] SET CurrentDate = SUBSTRING(CurrentDate, 1, 10)");
 		jdbcTemplate.update(
 				"update  a set a.call_log_date=b.CurrentDate from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCALLID] b where a.call_id=b.CallID and a.call_log_date is  null or a.call_log_date=''");
 		jdbcTemplate
@@ -75,12 +75,31 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 				"update  a set  a.rec_call_log_date_call_log_ageing=b.Tat from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBAgeing] b where a.[ageing_1]=b.Ageing");
 		jdbcTemplate.update(
 				"update a set a.today_hold_status=b.source from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[holdfile] b where a.policy_no=b.[contract no]");
+		
+		
 		jdbcTemplate.update(
-				"update a set a.prn_auth_date=b.postDate,a.disbursal_date=b.refundProcessedDate  from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[tbl_PbWebReversalMaster] b where a.prn=b.prn and a.prn_auth_date is null");
+				"update a set a.disbursal_date=b.refundProcessedDate  from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[tbl_PbWebReversalMaster] b where a.prn=b.prn");
+		
+//		jdbcTemplate.update(
+//				"update a set a.prn_auth_date=b.postDate,a.disbursal_date=b.refundProcessedDate  from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[tbl_PbWebReversalMaster] b where a.prn=b.prn and a.prn_auth_date is null");
+	
+		jdbcTemplate.update(
+				"update a set a.prn_auth_date=b.postDate from [payout].[dbo].[tbl_PBBaseFile] a ,[payout].[dbo].[tbl_PbWebReversalMaster] b where a.prn=b.prn and a.prn_auth_date is null");
+	
 		jdbcTemplate.update(
 				"UPDATE [payout].[dbo].[tbl_PBBaseFile] SET disbursal_date = FORMAT(CAST(SUBSTRING(disbursal_date, CHARINDEX('on ', disbursal_date) + 3, 9) AS DATE), 'dd-MM-yyyy') WHERE disbursal_date LIKE 'Web Reversal Processed on%'");
+		
+	
 		jdbcTemplate.update(
-				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='EFT Processed' ,disbursal_status='Disbursed' where disbursal_date is not null and  disbursal_date!=''");
+				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='EFT Processed' ,disbursal_status='Disbursed' where disbursal_date not in ('','Pending','PRN Reversed')");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='PRN Reversed', hold_status='PRN Reversed',hold_reason='PRN Reversed',disbursal_status='PRN Reversed' where disbursal_date='PRN Reversed'");
+	
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='Policy On Hold', hold_status='Policy On Hold',hold_reason='Requirement Pending',disbursal_status='Policy On Hold' where disbursal_date='Pending'");
+	
+		
 		jdbcTemplate.update(
 				"update  [payout].[dbo].[tbl_PBBaseFile] set hold_reason=today_hold_status,disbursal_status='Policy On Hold',payment_mode='Policy On Hold' where  disbursal_status is null and today_hold_status is not null");
 		jdbcTemplate.update(
@@ -92,6 +111,8 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 				"update [payout].[dbo].[tbl_PBBaseFile] set hold_status='Policy On Hold',payment_mode='Policy On Hold'  where disbursal_status='Policy On Hold'");
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='PRN Reversed', hold_status='PRN Reversed',hold_reason='PRN Reversed' where disbursal_status='PRN Reversed'");
+		
+		
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_PBBaseFile] set hold_status='Hold Released & Disbursed',hold_reason='-' where disbursal_status='Disbursed' and hold_status='Policy On Hold'");
 		jdbcTemplate.update(
@@ -189,5 +210,19 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		}
 		
 	}
+
+	@Override
+	public List<PbModel> MisHoldDisbursalStatus() {
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Hold Released & Disbursed' \r\n"
+			+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
+	return l;
+}
+
+	@Override
+	public List<PbModel> MisPolicyOnHoldStatus() {
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Policy On Hold' \r\n"
+				+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
+		return l;
+}
 
 }
