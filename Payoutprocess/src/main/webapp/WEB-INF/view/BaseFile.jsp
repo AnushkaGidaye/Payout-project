@@ -128,7 +128,7 @@
 			<li>T - 90
 				<ul class="sub-menu">
 
-					<li><a href="../baseFileT_90/dataEntry?status=dataEntry">
+					<li><a href="../baseFileT_90/DataEntry?status=dataEntry">
 							Data Entry </a></li>
 
 					<li><a href="../baseFileT_90/partialOk?status=partialOk">Partial
@@ -354,6 +354,7 @@
         										<option>Co-initiated Epm Payoutfile</option>
 												<option>T180 Mis Report</option>
 												<option>130 Conso Report</option>
+												<option>Co-initiated T90 Payoutfile</option>
 												<option value="MandateAttach">Mandate Attach</option>
 <!--         										<option value="MandateAttachT180Cases">Mandate Attach T180 Cases</option> -->
         										<option value="MandateDetach">Mandate Detach</option>

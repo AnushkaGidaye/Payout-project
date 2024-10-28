@@ -486,7 +486,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile> CheckingDiscrepancyCases() {
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where remark in ('Need To Be Check','Partial OK') and flag='N' and status='Discrepancy' and [accno remark] != 'No Mandate'";
+//		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where remark in ('Need To Be Check','Partial OK') and flag='N' and status='Discrepancy' and [accno remark] != 'No Mandate'";
+		final String query = " select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,clientnumber,discripancyreason,assignto,processdate from [payout].[dbo].[payoutfile] where   finalRemark like 'Dis%' and [accno remark] != 'No Mandate'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -509,6 +510,13 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'No Mandate' ,finalRemark = 'No Mandate'  where remark = 'No Mandate'");
+
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' "); 	
+		
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where remark = 'Need To Be Check' and assignto is null ");
@@ -516,12 +524,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where remark = 'Partial OK' and assignto is null ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  assignto = null, finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where finalRemark ='One Rs Not Found' and remark = 'Partial OK' ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
-
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' "); 	
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'No Action',setdiscrepancy = 'No Action' where remark ='No Action'");
+		 
+		
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'"); 	
 
 		//		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
@@ -548,7 +553,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 //				+ "    OR setdiscrepancy = 'Discrepancy'");
 		
 		
-	final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, nmcode, bankname, branchname, custfullname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"+ startdate +"' and '" + enddate + "' order by maturitydate";
+	final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"+ startdate +"' and '" + enddate + "' order by maturitydate";
 //		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,setdiscrepancy,CASE\r\n"
 //				+ "    WHEN discripancyreason IS not NULL AND assignto IS not NULL THEN 'Discrepancy'  ELSE finalremark\r\n"
 //				+ "  END AS finalremark,discripancyreason, assignto + ' ' + MakerCheckerStatus AS assign,processdate,maturitydate,type FROM payoutfile WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
@@ -563,7 +568,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15),rs.getString(16),rs.getString(17),
-							rs.getString(18),rs.getString(19),rs.getString(20),rs.getString(21),rs.getString(22));
+							rs.getString(18),rs.getString(19),rs.getString(20),rs.getString(21),rs.getString(22),
+							rs.getString(23),rs.getString(24),rs.getString(25),rs.getString(26));
 					studentList.add(student);
 				}
 				return studentList;
@@ -740,11 +746,12 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 				+ "where T04_sheet_BeneName='NA' and T04_Remarks like '%ONE%'");
 		
 		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check' , T04_Flag='N'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T04_sheet_BeneName) and T04_Remarks like '%ONE%'");
+
+		
+		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T04_Flag='N'  WHERE (SUBSTRING(custfullname,LEN(custfullname)-5,LEN(custfullname)) = SUBSTRING(T04_sheet_BeneName,LEN(T04_sheet_BeneName)-5,LEN(T04_sheet_BeneName)) or SUBSTRING(custfullname,0,7) = SUBSTRING(T04_sheet_BeneName,0,7) or SUBSTRING(T04_sheet_BeneName,0,LEN(T04_sheet_BeneName)/2) = SUBSTRING(custfullname,0,LEN(custfullname)/2))  and T04_Remarks like '%ONE%'");
 		 
-		jdbcTemplate.update(
-				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check' , T04_Flag='N'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T04_sheet_BeneName) and T04_Remarks like '%ONE%'");
-		
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Remarks = 'Ok To Process',\r\n"
 				+ "  current_Status = 'REONE DONE',  T04_Flag = 'N', T04_assignto = 'System Done' where T04_sheet_BeneName = custfullname and\r\n"
@@ -1288,7 +1295,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<ExportOneRsData> co_initiatedAllOneRsDataT30(String startdate, String enddate) {
 
-		final String query = "select contractno,custfullname,T04_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks like '%One%'  AND convert(date,maturitydate,105) between '"
+		final String query = "select contractno,custfullname,T30_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks like '%One%'  AND convert(date,maturitydate,105) between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query4 " + query);

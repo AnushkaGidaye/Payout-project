@@ -630,5 +630,5 @@ public class BaseFile {
 				+ ", t01_onersaccno=" + t01_onersaccno + ", t01_bank_status=" + t01_bank_status + ", t01_bank_remark="
 				+ t01_bank_remark + ", t01discripancyreason=" + t01discripancyreason + "]";
 	}
-
+  
 }

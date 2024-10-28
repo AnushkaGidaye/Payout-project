@@ -5,7 +5,7 @@ public class Export_SamplingFile_Second {
 	
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
 	clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
-	setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,makerCheckerStatus,checkername,onersname,bankRemark;
+	setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,makerCheckerStatus,checkername,onersname,bankRemark,tagging,contratstatus,prodcode,statcode;
 
 	public String getContractNo() {
 		return contractNo;
@@ -222,7 +222,38 @@ public class Export_SamplingFile_Second {
 	public void setBankRemark(String bankRemark) {
 		this.bankRemark = bankRemark;
 	}
-  	 
+  	  
+	public String getTagging() {
+		return tagging;
+	}
+
+	public void setTagging(String tagging) {
+		this.tagging = tagging;
+	}
+
+	public String getContratstatus() {
+		return contratstatus;
+	}
+
+	public void setContratstatus(String contratstatus) {
+		this.contratstatus = contratstatus;
+	}
+
+	public String getProdcode() {
+		return prodcode;
+	}
+
+	public void setProdcode(String prodcode) {
+		this.prodcode = prodcode;
+	}
+
+	public String getStatcode() {
+		return statcode;
+	}
+
+	public void setStatcode(String statcode) {
+		this.statcode = statcode;
+	}
 
 	/**
 	 * @param bankStatus
@@ -235,7 +266,7 @@ public class Export_SamplingFile_Second {
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,String onersname,
 			String bankStatus, String bankRemark,String clientNumber, String remarks, String finalRemarks, 
 			String discrepancyReason, String processByName,String makerCheckerStatus,String checkername, 
-			String processByDate, String maturitydate, String type) {
+			String processByDate, String maturitydate, String type ,String tagging, String contratstatus, String prodcode, String statcode) {
  		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
 		this.paymentMode = paymentMode;
@@ -258,9 +289,13 @@ public class Export_SamplingFile_Second {
 		this.processByDate = processByDate;
  		this.maturitydate = maturitydate;
 		this.type = type;
+ 		this.tagging = tagging;
+		this.contratstatus = contratstatus;
+		this.prodcode = prodcode;
+		this.statcode = statcode;
 
 	}
-
+ 
 	@Override
 	public String toString() {
 		return "Export_SamplingFile_Second [contractNo=" + contractNo + ", applicationNo=" + applicationNo
@@ -272,7 +307,8 @@ public class Export_SamplingFile_Second {
 				+ setdiscrepancy + ", bankStatus=" + bankStatus + ", bankremark=" + bankremark + ", re1custName="
 				+ re1custName + ", maturitydate=" + maturitydate + ", type=" + type + ", makerCheckerStatus="
 				+ makerCheckerStatus + ", checkername=" + checkername + ", onersname=" + onersname + ", bankRemark="
-				+ bankRemark + "]";
+				+ bankRemark + ", tagging=" + tagging + ", contratstatus=" + contratstatus + ", prodcode=" + prodcode
+				+ ", statcode=" + statcode + "]";
 	}
 
 	

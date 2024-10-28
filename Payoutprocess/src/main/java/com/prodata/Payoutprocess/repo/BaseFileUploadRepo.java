@@ -310,6 +310,8 @@ public interface BaseFileUploadRepo {
 		public String insertpayinpayout_fileR1T90(String sql, List<MapSqlParameterSource> paramList);
 
 		public String insertpayinpayout_fileR2T90(String sql, List<MapSqlParameterSource> paramList1);
+
+		public List<BaseFileStatus> marqueCount90();
 	
 	
 

@@ -57,5 +57,7 @@ public interface BaseFileT_01Repo {
 
 	boolean insertdiscrepancyT01(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
 
+	BaseFile searchpolicyDiscrepancy(String policyData);
+
 
 }

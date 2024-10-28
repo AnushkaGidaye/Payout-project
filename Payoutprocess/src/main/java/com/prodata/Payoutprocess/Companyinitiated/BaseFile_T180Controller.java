@@ -60,9 +60,9 @@ public class BaseFile_T180Controller {
 			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount();
 			m.addAttribute("marqueCount", marqueCount);
 
-			String MonthName = jdbctemplate.queryForObject("SELECT top(1)\r\n"
-					+ "  CASE WHEN maturitydate like ('%-01%') THEN 'JANUARY' END AS maturitydate \r\n"
-					+ "  from payoutfile where maturitydate like '%-01%'", String.class);
+			String MonthName = jdbctemplate.queryForObject(" SELECT top(1)\r\n"
+					+ " CASE WHEN maturitydate like ('%-11%') THEN 'November' END AS maturitydate \r\n"
+					+ "					from payoutfile where maturitydate like '%-11%'", String.class);
 
 			m.addAttribute("MonthName", MonthName);
 
