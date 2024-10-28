@@ -59,4 +59,6 @@ public interface BaseFileT_01Service {
 	int getLatestCountDiscrepancy();
 
 	boolean insertdiscrepancyT01(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone);
+
+	BaseFile searchpolicyDiscrepancy(String policyData);
 }

@@ -303,6 +303,14 @@ public class BaseFile_T01Controller {
  		//		List<String> displaydata = baseFileServices.discripancytag();
 
 			}
+			else if ("Discrepancy".equalsIgnoreCase(status)) {
+
+				getData = basefileservices.searchpolicyDiscrepancy(policyData);
+				s.setAttribute("status", status);
+				m.addAttribute("status", status);
+ 		//		List<String> displaydata = baseFileServices.discripancytag();
+ 
+			}
 
 				
 			return getData;

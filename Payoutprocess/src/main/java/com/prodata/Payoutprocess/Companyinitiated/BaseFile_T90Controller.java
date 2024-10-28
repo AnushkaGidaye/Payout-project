@@ -17,10 +17,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.prodata.Payoutprocess.Controller.ValidateSession;
-import com.prodata.Payoutprocess.Service.BaseFileT_04Service;
 import com.prodata.Payoutprocess.Service.BaseFileT_180Service;
-import com.prodata.Payoutprocess.model.BaseFile;
+import com.prodata.Payoutprocess.Service.BaseFileT_90Service;
 import com.prodata.Payoutprocess.model.BaseFileStatus;
+import com.prodata.Payoutprocess.model.BaseFileT90;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 
@@ -30,7 +30,7 @@ import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 public class BaseFile_T90Controller {
 
 	@Autowired
-	BaseFileT_04Service basefileservices;
+	BaseFileT_90Service basefileservices;
 
 	@Autowired
 	BaseFileT_180Service baseFileServices;
@@ -54,7 +54,7 @@ public class BaseFile_T90Controller {
 			List<UserModel> empIdList = baseFileUploadRepo.fetchEmpId();
 			m.addAttribute("empIdList", empIdList);
 
-			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount04();
+			List<BaseFileStatus> marqueCount = baseFileUploadRepo.marqueCount90();
 			m.addAttribute("marqueCount", marqueCount);
 
 		} catch (Exception e) {
@@ -76,21 +76,21 @@ public class BaseFile_T90Controller {
 			List<BaseFileStatus> l1 = new ArrayList<BaseFileStatus>();
 			List<BaseFileStatus> l2 = new ArrayList<BaseFileStatus>();
 			List<BaseFileStatus> total_T180 = new ArrayList<BaseFileStatus>();
-			List<BaseFileStatus> total_T04 = new ArrayList<BaseFileStatus>();
+			List<BaseFileStatus> total_T90 = new ArrayList<BaseFileStatus>();
 			List<BaseFileStatus> total_T01 = new ArrayList<BaseFileStatus>();
 
 			l = baseFileServices.baseFileStatus();
-			l1 = basefileservices.baseFileStatusT04();
+			l1 = basefileservices.baseFileStatusT90();
 			// l2 = baseFileServicesT01.baseFileStatusT01();
 			total_T180 = baseFileServices.countOfT180();
-			total_T04 = basefileservices.countOfT04();
+			total_T90 = basefileservices.countOfT90();
 			//total_T01 = baseFileServicesT01.countOfT01();
 
 			m.addAttribute("listOfCount", l);
 			m.addAttribute("listOfCountl1", l1);
 		//	m.addAttribute("listOfCountl2", l2);
 			m.addAttribute("total_T180", total_T180);
-			m.addAttribute("total_T04", total_T04);
+			m.addAttribute("total_T90", total_T90);
 		//	m.addAttribute("total_T01", total_T01);
 
 		} catch (Exception e) {
@@ -98,7 +98,7 @@ public class BaseFile_T90Controller {
 			e.printStackTrace();
 		}
 
-		return "BaseFileStatusT04";
+		return "BaseFileStatusT90";
 
 	}
 	
@@ -117,7 +117,7 @@ public class BaseFile_T90Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT90 getData = null;
 
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
@@ -125,10 +125,10 @@ public class BaseFile_T90Controller {
 			String userName = jdbctemplate.queryForObject(
 					"select username  from [payout].[dbo].[tbl_user] where [emp id]='" + empId + "'", String.class);
 
-			int countOfuser = basefileservices.getLatestCountDataEntry(userName, currentdate);
+			int countOfuser = basefileservices.getLatestCountDataEntryT90(userName, currentdate);
 
 			basefileservices.updateUserPartial(empId);
-			getData = basefileservices.getappDetailsDataEntry(u.getEmpid());
+			getData = basefileservices.getappDetailsDataEntryT90(u.getEmpid());
 
 			List<String> displaydata = baseFileServices.discripancytag();
 
@@ -145,7 +145,7 @@ public class BaseFile_T90Controller {
 			e.printStackTrace();
 		}
 
-		return "CompanyInitiatedT_04DataEntry";
+		return "CompanyInitiatedT_90DataEntry";
 	}
 	
 
@@ -163,7 +163,7 @@ public class BaseFile_T90Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT90 getData = null;
 
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
@@ -191,7 +191,7 @@ public class BaseFile_T90Controller {
 			e.printStackTrace();
 		}
 
-		return "CompanyInitiatedT_04";
+		return "CompanyInitiatedT_90";
 	}
 
 	@GetMapping("/NeedToBeCheck")
@@ -208,7 +208,7 @@ public class BaseFile_T90Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT90 getData = null;
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
@@ -234,7 +234,7 @@ public class BaseFile_T90Controller {
 			e.printStackTrace();
 		}
 
-		return "CompanyInitiatedT_04";
+		return "CompanyInitiatedT_90";
 	}
 
 	@GetMapping("/Discrepancy")
@@ -251,7 +251,7 @@ public class BaseFile_T90Controller {
 					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
 					String.class);
 
-			BaseFile getData = null;
+			BaseFileT90 getData = null;
 			UserModel u = (UserModel) s.getAttribute("user");
 			String empId = u.getEmpid();
 
@@ -261,7 +261,7 @@ public class BaseFile_T90Controller {
 	//		int countOfuser = basefileservices.getLatestCountDiscrepancy();
 
 		//	basefileservices.updateUserNtbc(empId);
-			getData = basefileservices.gett4Discrepancy(u.getEmpid());
+			getData = basefileservices.getT90Discrepancy(u.getEmpid());
 			List<String> displaydata = baseFileServices.discripancytag();
 
 			m.addAttribute("getData", getData);
@@ -277,14 +277,14 @@ public class BaseFile_T90Controller {
 			e.printStackTrace();
 		}
 
-		return "CompanyInitiatedT_04";
+		return "CompanyInitiatedT_90";
 	}
 	
 	@ResponseBody
 	@GetMapping("/Search")
-	public BaseFile search(@RequestParam("policyNo") String policyData, @RequestParam("status") String status  ,Model m, 
+	public BaseFileT90 search(@RequestParam("policyNo") String policyData, @RequestParam("status") String status  ,Model m, 
 			HttpSession s) {
-		BaseFile getData = null;
+		BaseFileT90 getData = null;
 
 		try {
 			
@@ -361,9 +361,9 @@ public class BaseFile_T90Controller {
 	
 	@ResponseBody
 	@GetMapping("/getOneRsName")
-	public BaseFile getOneRsName(@RequestParam("vaccNo") String vaccNo, Model m, 
+	public BaseFileT90 getOneRsName(@RequestParam("vaccNo") String vaccNo, Model m, 
 			HttpSession s) {
-		BaseFile getData = null;
+		BaseFileT90 getData = null;
 
 		try {
 
@@ -384,32 +384,32 @@ public class BaseFile_T90Controller {
 
 	@PostMapping("/Back")
 	public String back() {
-		return "BaseFile";
+		return "BaseFileT90";
 	}
 
 	@PostMapping("/save")
 	public String savedata(@RequestParam("policyno") String policyno, @RequestParam("status") String status,
-			@ModelAttribute BaseFile coinitiated) {
+			@ModelAttribute BaseFileT90 coinitiated) {
 
 		try {
 			
-			BaseFile dbBaseFile = null;
+			BaseFileT90 dbBaseFile = null;
 
 			
-			if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+			if (coinitiated.getT90_onersaccno() == null || coinitiated.getT90_onersifsc()== null) {
 				dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 			}
 	 
 			if ("partialOk".equalsIgnoreCase(status)) {
-				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+				if (coinitiated.getT90_onersaccno() == null || coinitiated.getT90_onersifsc()== null) {
 					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-					return "redirect:/baseFileT_04/partialOk?status=" + status;
+					return "redirect:/baseFileT_90/partialOk?status=" + status;
 
 				}
 
 				// if(!coinitiated.getVaccountnumber().equals(db) || coinitiated.
 
-			//	BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			//	BaseFileT90 dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
 //				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
 //						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
@@ -420,29 +420,29 @@ public class BaseFile_T90Controller {
 //					basefileservices.insertpartialok(coinitiated, policyno, false);
 //				}
 
-				return "redirect:/baseFileT_04/partialOk?status=" + status;
+				return "redirect:/baseFileT_90/partialOk?status=" + status;
 
 			} else if ("NeedToBeCheck".equalsIgnoreCase(status)) {
 
-				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+				if (coinitiated.getT90_onersaccno() == null || coinitiated.getT90_onersifsc()== null) {
 					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-					return "redirect:/baseFileT_04/NeedToBeCheck?status=" + status;
+					return "redirect:/baseFileT_90/NeedToBeCheck?status=" + status;
 
 				}
 				
 				basefileservices.insertneedtobecheck(coinitiated, policyno);
 
-				return "redirect:/baseFileT_04/NeedToBeCheck?status=" + status;
+				return "redirect:/baseFileT_90/NeedToBeCheck?status=" + status;
 
 			}
 			else if ("DataEntry".equalsIgnoreCase(status)) {
 				
-				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+				if (coinitiated.getT90_onersaccno() == null || coinitiated.getT90_onersifsc()== null) {
 					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-					return "redirect:/baseFileT_04/DataEntry?status=" + status;
+					return "redirect:/baseFileT_90/DataEntry?status=" + status;
 				}
 
-			//	BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+			//	BaseFileT90 dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
 //				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
 //						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
@@ -453,18 +453,18 @@ public class BaseFile_T90Controller {
 //				else {basefileservices.insertDataEntry(coinitiated, policyno, false);
 //
 //	 			}
-				return "redirect:/baseFileT_04/DataEntry?status=" + status;
+				return "redirect:/baseFileT_90/DataEntry?status=" + status;
 			}
 			else if ("Discrepancy".equalsIgnoreCase(status)) {
 				
-//				BaseFile dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
+//				BaseFileT90 dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
 
 //				if (!coinitiated.getIfsccode().equals(dbBaseFile.getIfsccode())
 //						|| (!coinitiated.getVaccountnumber().equals(dbBaseFile.getVaccountnumber()))) {
 
-				if (coinitiated.getT04_onersaccno() == null || coinitiated.getT04_onersifsc()== null) {
+				if (coinitiated.getT90_onersaccno() == null || coinitiated.getT90_onersifsc()== null) {
 					dbBaseFile = basefileservices.oneRsNotDone(coinitiated, policyno);
-					return "redirect:/baseFileT_04/Discrepancy?status=" + status;
+					return "redirect:/baseFileT_90/Discrepancy?status=" + status;
 				}
 				basefileservices.insertdiscrepancy(coinitiated, policyno,false);
 				
@@ -477,7 +477,7 @@ public class BaseFile_T90Controller {
 //					
 //				}
 
-				return "redirect:/baseFileT_04/Discrepancy?status=" + status;
+				return "redirect:/baseFileT_90/Discrepancy?status=" + status;
 			
 			}
 			
@@ -487,7 +487,7 @@ public class BaseFile_T90Controller {
 			e.printStackTrace();
 		}
 
-		return "CompanyInitiatedT_04";
+		return "CompanyInitiatedT_90";
 
 	}
 

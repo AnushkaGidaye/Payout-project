@@ -53,4 +53,9 @@ public interface BaseFileT_04Service {
 
 	BaseFile getOneRsDetails(String policyData);
 
+	int getLatestCountDataEntryT90(String userName, String currentdate);
+
+	BaseFile getappDetailsDataEntryT90(String empid);
+
+
 }

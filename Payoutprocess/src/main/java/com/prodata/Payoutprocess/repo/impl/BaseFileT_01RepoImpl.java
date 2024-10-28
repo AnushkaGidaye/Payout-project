@@ -770,6 +770,18 @@ public class BaseFileT_01RepoImpl implements BaseFileT_01Repo {
 				Integer.class);
 	}
 
+	@Override
+	public BaseFile searchpolicyDiscrepancy(String policyData) {
+
+		BaseFile getdata = null;
+
+		getdata = jdbctemplate.queryForObject(
+				"select reqntype,remark,contractno,clientnumber,custfullname,appno,T01_AccNo,ifsccode,T01_onersaccno,T01_sheet_BeneName,T01_onersifsc,T01_bank_status,T01_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T01_Remarks,T01_discripancyreason from [payout].[dbo].[tbl_payoutfileT01] where T01_Remarks like 'Disc%' and [contractno] = ?",
+				new BaseFileRowMapperT1(), policyData);
+
+		return getdata;
+	}
+
 
 
 

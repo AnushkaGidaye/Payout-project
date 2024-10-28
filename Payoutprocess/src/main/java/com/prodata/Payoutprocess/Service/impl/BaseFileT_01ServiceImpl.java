@@ -146,6 +146,11 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 		return basefilerepo.getLatestCountDiscrepancy();
 		}
 
+	@Override
+	public BaseFile searchpolicyDiscrepancy(String policyData) {
+		return basefilerepo.searchpolicyDiscrepancy(policyData);
+			}
+
 
 
 }

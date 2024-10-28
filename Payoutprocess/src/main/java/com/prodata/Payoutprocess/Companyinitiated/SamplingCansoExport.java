@@ -67,6 +67,10 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell20 = rowHeader.createCell(19);
 		XSSFCell headerCell21 = rowHeader.createCell(20);
 		XSSFCell headerCell22 = rowHeader.createCell(21);
+		XSSFCell headerCell23 = rowHeader.createCell(22);
+		XSSFCell headerCell24 = rowHeader.createCell(23);
+		XSSFCell headerCell25 = rowHeader.createCell(24);
+		XSSFCell headerCell26 = rowHeader.createCell(25);
 		
 		
 
@@ -149,8 +153,21 @@ public class SamplingCansoExport implements ExportProcessor {
 		headerCell21.setCellValue("Due Date"); 
 		headerCell21.setCellStyle(style1);
 		
-		headerCell22.setCellValue("Type");
+		headerCell22.setCellValue("Type"); 
 		headerCell22.setCellStyle(style1);
+		
+		headerCell23.setCellValue("Tagging");
+		headerCell23.setCellStyle(style1);
+		
+		headerCell24.setCellValue("Contract_Status");
+		headerCell24.setCellStyle(style1);
+		
+		headerCell25.setCellValue("Product_code");
+		headerCell25.setCellStyle(style1);
+		
+		headerCell26.setCellValue("statcode");
+		headerCell26.setCellStyle(style1);
+		 
 		
 		
 
@@ -181,6 +198,10 @@ public class SamplingCansoExport implements ExportProcessor {
  			XSSFCell processByDate = empDataRow.createCell(19);
 			XSSFCell dueDate = empDataRow.createCell(20);
 			XSSFCell type = empDataRow.createCell(21);
+			XSSFCell tagging = empDataRow.createCell(22);
+			XSSFCell contractStatus = empDataRow.createCell(23);
+			XSSFCell prodcode = empDataRow.createCell(24);
+			XSSFCell statcode = empDataRow.createCell(25);
 			
 			
 
@@ -206,6 +227,10 @@ public class SamplingCansoExport implements ExportProcessor {
 			processByDate.setCellValue(transactionList.get(row - 1).getProcessByDate());
 			dueDate.setCellValue(transactionList.get(row - 1).getMaturitydate());
 			type.setCellValue(transactionList.get(row - 1).getType());
+			tagging.setCellValue(transactionList.get(row - 1).getTagging());
+			contractStatus.setCellValue(transactionList.get(row - 1).getContratstatus());
+			prodcode.setCellValue(transactionList.get(row - 1).getProdcode());
+			statcode.setCellValue(transactionList.get(row - 1).getStatcode());
 
 			
 			
@@ -231,6 +256,10 @@ public class SamplingCansoExport implements ExportProcessor {
 			processByDate.setCellStyle(style1);
 			dueDate.setCellStyle(style1);
 			type.setCellStyle(style1);
+			tagging.setCellStyle(style1);
+			contractStatus.setCellStyle(style1);
+			prodcode.setCellStyle(style1);
+			statcode.setCellStyle(style1);
 			
 
 			

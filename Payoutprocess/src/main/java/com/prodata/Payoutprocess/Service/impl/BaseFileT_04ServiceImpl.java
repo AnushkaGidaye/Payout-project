@@ -135,6 +135,18 @@ public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
 	public BaseFile getOneRsDetails(String vaccNo) {
 		return basefilerepo.getOneRsDetails(vaccNo);
 		}
+
+	@Override
+	public int getLatestCountDataEntryT90(String userName, String currentdate) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public BaseFile getappDetailsDataEntryT90(String empid) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	 
 
 	// ------------------------------------------------------------------------------------------------------------------------
