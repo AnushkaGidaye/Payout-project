@@ -1,17 +1,19 @@
 package com.prodata.Payoutprocess.model;
 
 public class ExportSruMasterfile {
-	
-	String mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,gltype,finalamt,bankaccno,
-	ifsc,nmcode,mode,onersstatus,remarks,assigneeRemark,prn,holdreason,hold_callId,utrn;
 
-	public ExportSruMasterfile(String mailrecdate, String aging, String productcode, String subtype, String callid,
-			String policyno, String clientid, String clientname, String paymentreason, String gltype, String finalamt,
-			String bankaccno, String ifsc, String nmcode, String mode, String onersstatus, String remarks,
-			String assigneeRemark, String prn, String holdreason, String hold_callId, String utrn) {
+	String mailrecdate, aging, productcode, subtype, callid, policyno, clientid, clientname, paymentreason, gltype,
+			finalamt, bankaccno, ifsc, nmcode, mode, onersstatus, remarks, assigneeRemark, prn, holdreason, hold_callId,
+			utrn, lotNumber;
+
+	public ExportSruMasterfile(String mailrecdate, String aging, String lotNumber, String productcode, String subtype,
+			String callid, String policyno, String clientid, String clientname, String paymentreason, String gltype,
+			String finalamt, String bankaccno, String ifsc, String nmcode, String mode, String onersstatus,
+			String remarks, String assigneeRemark, String prn, String holdreason, String hold_callId, String utrn) {
 		super();
 		this.mailrecdate = mailrecdate;
 		this.aging = aging;
+		this.lotNumber = lotNumber;
 		this.productcode = productcode;
 		this.subtype = subtype;
 		this.callid = callid;
@@ -32,6 +34,14 @@ public class ExportSruMasterfile {
 		this.holdreason = holdreason;
 		this.hold_callId = hold_callId;
 		this.utrn = utrn;
+	}
+
+	public String getLotNumber() {
+		return lotNumber;
+	}
+
+	public void setLotNumber(String lotNumber) {
+		this.lotNumber = lotNumber;
 	}
 
 	public String getMailrecdate() {
@@ -218,9 +228,7 @@ public class ExportSruMasterfile {
 				+ ", finalamt=" + finalamt + ", bankaccno=" + bankaccno + ", ifsc=" + ifsc + ", nmcode=" + nmcode
 				+ ", mode=" + mode + ", onersstatus=" + onersstatus + ", remarks=" + remarks + ", assigneeRemark="
 				+ assigneeRemark + ", prn=" + prn + ", holdreason=" + holdreason + ", hold_callId=" + hold_callId
-				+ ", utrn=" + utrn + "]";
+				+ ", utrn=" + utrn + ", lotNumber=" + lotNumber + "]";
 	}
-	
-	
 
 }

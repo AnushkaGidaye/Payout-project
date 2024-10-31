@@ -237,8 +237,41 @@ public class SruUploadServiceImpl implements SruUploadService {
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[sru_masterfile] ([callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,productcode) select [callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,prodcode from [payout].[dbo].[sru_UploadFile] where remarks = 'Fresh Case'");
 
+//		String LotNumber = jdbctemplate.queryForObject("SELECT MAX(lotNumberNumeric) FROM sru_masterfile ",
+//				String.class);
+//		
+//		System.out.println("LOt Number is" + LotNumber);
+//
+//		jdbctemplate.update(
+//				"update a set a.LotNumber='LOT-'+ (LotNumber+1), (LotNumber+1) from sru_masterfile a , sru_UploadFile b \r\n"
+//						+ "where a.callid=b.callid and a.remarks='Fresh Case' and a.CurrentStatus='DE POOL' \r\n"
+//						+ "and a.policyno=b.policyno and  CONVERT(DATE, a.upl_date, 105) = CONVERT(DATE, GETDATE()) and LotNumber is null");
+
+		// Fetch the maximum lot number
+		Integer lotNumber = jdbctemplate.queryForObject(
+				"SELECT MAX(lotNumberNumeric) FROM sru_masterfile  where CONVERT(DATE, upl_date, 105) = CONVERT(DATE, GETDATE())",
+				Integer.class);
+
+		// Increment it for the new lot number
+		int newLotNumber = (lotNumber != null ? lotNumber + 1 : 1); // Start from 1 if lotNumber is null
+
+		System.out.println("Lot Number is: " + newLotNumber);
+
+		jdbctemplate.update(
+				"update sru_masterfile set lotNumberNumeric =  ? where CONVERT(DATE, upl_date, 105) = CONVERT(DATE, GETDATE()) and  lotNumberNumeric is null",
+				newLotNumber);
+
+		jdbctemplate.update(
+				"update sru_masterfile set LotNumber = 'LOT - ' + lotNumberNumeric where LotNumber is null and CurrentStatus='DE POOL' and remarks = 'Fresh Case'");
+
+//		jdbctemplate.update(
+//				"update a set a.LotNumber='LOT-'+ (lotNumberNumeric+1), (lotNumberNumeric+1) from sru_masterfile a , sru_UploadFile b \r\n"
+//						+ "where a.callid=b.callid and a.remarks='Fresh Case' and a.CurrentStatus='DE POOL' \r\n"
+//						+ "and a.policyno=b.policyno and  CONVERT(DATE, a.upl_date, 105) = CONVERT(DATE, GETDATE()) and LotNumber is null");
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[sru_FileName] set freshCase=(select count(*) from sru_masterfile where remarks = 'Fresh Case') where fileName='Assignment Report'");
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[sru_FileName] set total=(select count(*) from sru_masterfile where remarks in ('Fresh Case','Assign to SRU')) where fileName='Assignment Report'");
 		jdbctemplate.update(
