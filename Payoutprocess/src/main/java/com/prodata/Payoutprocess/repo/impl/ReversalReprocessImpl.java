@@ -143,7 +143,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor='CAMS - MUMBAI',OWNERSHIP='Vasant Chavan' where DESCR  like '%GL%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR  like '%CHQ RPS%'");
+				"update [payout].[dbo].ReversalReprocess set Vendor='PRODATA - MUMBAI',OWNERSHIP='Navneet Shinde' where DESCR  like '%CHQ RPS%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].ReversalReprocess set Vendor='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%NBEX%'");
 		jdbctemplate.update(
@@ -169,7 +169,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR  like '%SBMAFC%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR  like '%CHEQUE REPROCESS%' or  DESCR like '%CHEQUE REPROCESSING%' or DESCR like '%cheques reprocessing%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Navneet Shinde' where DESCR  like '%CHEQUE REPROCESS%' or  DESCR like '%CHEQUE REPROCESSING%' or DESCR like '%cheques reprocessing%'");
 //		jdbctemplate.update(
 //				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like '%CHEQUE REPROCESSING%'");
 //		jdbctemplate.update(
@@ -179,7 +179,7 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='CAMS - CHENNAI',OWNERSHIP='CAMS - CHENNAI' where DESCR like 'EX CALL ID%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Nikita Joshi' where DESCR like 'DG%'");
+				"update [payout].[dbo].[ReversalReprocess] set Vendor='PRODATA - MUMBAI',OWNERSHIP='Navneet Shinde' where DESCR like 'DG%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set Vendor='IPRU',OWNERSHIP='IPRU' where DESCR like 'INTERIM BOUNS%'");
 		jdbctemplate.update(

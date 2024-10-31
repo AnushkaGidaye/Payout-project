@@ -4,31 +4,37 @@ public class PbPivotModel {
 	
 	
 	private String callsource;
+	private String holdReason;
 	private String CT_0;
 	private String CT_1;
 	private String CT_2;
 	private String CT2M;
 	private String gTotal;
+	private String abc;
 	
 	
 	
 	
 	
+	public String getAbc() {
+		return abc;
+	}
+	public void setAbc(String abc) {
+		this.abc = abc;
+	}
+	public String getHoldReason() {
+		return holdReason;
+	}
+	public void setHoldReason(String holdReason) {
+		this.holdReason = holdReason;
+	}
 	public String getgTotal() {
 		return gTotal;
 	}
 	public void setgTotal(String gTotal) {
 		this.gTotal = gTotal;
 	}
-	public PbPivotModel(String callsource, String cT_0, String cT_1, String cT_2, String cT2M, String gTotal) {
-		super();
-		this.callsource = callsource;
-		CT_0 = cT_0;
-		CT_1 = cT_1;
-		CT_2 = cT_2;
-		CT2M = cT2M;
-		this.gTotal = gTotal;
-	}
+	
 	public String getCallsource() {
 		return callsource;
 	}
@@ -66,11 +72,16 @@ public class PbPivotModel {
 	
 	
 	
+	
+	
+	
 	@Override
 	public String toString() {
-		return "PbPivotModel [callsource=" + callsource + ", CT_0=" + CT_0 + ", CT_1=" + CT_1 + ", CT_2=" + CT_2
-				+ ", CT2M=" + CT2M + ", gTotal=" + gTotal + "]";
+		return "PbPivotModel [callsource=" + callsource + ", holdReason=" + holdReason + ", CT_0=" + CT_0 + ", CT_1="
+				+ CT_1 + ", CT_2=" + CT_2 + ", CT2M=" + CT2M + ", gTotal=" + gTotal + ", abc=" + abc + "]";
 	}
+	
+	
 	public PbPivotModel(String callsource, String cT_0, String cT_1, String cT_2, String cT2M) {
 		super();
 		this.callsource = callsource;
@@ -92,6 +103,49 @@ public class PbPivotModel {
 		super();
 		// TODO Auto-generated constructor stub
 	}
+	
+	
+	public PbPivotModel(String callsource, String cT_0, String cT_1, String cT_2, String cT2M, String gTotal) {
+		super();
+		this.callsource = callsource;
+		CT_0 = cT_0;
+		CT_1 = cT_1;
+		CT_2 = cT_2;
+		CT2M = cT2M;
+		this.gTotal = gTotal;
+	}
+	
+	
+	public PbPivotModel(String holdReason, String cT_0, String cT_1, String cT_2, String cT2M, String gTotal,
+			String abc) {
+		super();
+		this.holdReason = holdReason;
+		CT_0 = cT_0;
+		CT_1 = cT_1;
+		CT_2 = cT_2;
+		CT2M = cT2M;
+		this.gTotal = gTotal;
+		this.abc = abc;
+	}
+	
+
+	
+
+	
+	
+//public PbPivotModel(String callsource, String holdReason, String cT_0, String cT_1, String cT_2, String cT2M,
+//		String gTotal) {
+//	super();
+//	this.callsource = callsource;
+//	this.holdReason = holdReason;
+//	CT_0 = cT_0;
+//	CT_1 = cT_1;
+//	CT_2 = cT_2;
+//	CT2M = cT2M;
+//	this.gTotal = gTotal;
+//}
+//	
+	
 	
 	
 	
