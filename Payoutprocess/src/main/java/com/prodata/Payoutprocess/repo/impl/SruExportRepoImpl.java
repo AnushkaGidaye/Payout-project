@@ -41,7 +41,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 		jdbcTemplate.update(
 				"update sru_masterfile set mailrecdate=upl_date where upl_date is not null and mailrecdate is null");
 
-		final String query = "select mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where convert(date,[mailrecdate],105) between '"
+		final String query = "select mailrecdate,aging,LotNumber,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where convert(date,[mailrecdate],105) between '"
 				+ startdate + "' and '" + enddate + "' ORDER BY CONVERT(date, mailrecdate, 105) ASC";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
@@ -53,7 +53,8 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
-							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23));
 					studentList.add(student);
 				}
 				return studentList;
@@ -64,7 +65,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 	@Override
 	public List<ExportSruMasterfile> srufileCallClosed(String startdate, String enddate) {
 
-		final String query = "select mailrecdate,aging,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where callclose_flag is not null and convert(date,[upl_date],105) between '"
+		final String query = "select mailrecdate,aging,LotNumber,productcode,subtype,callid,policyno,clientid,clientname,paymentreason,paymentype,finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,utrn,* from sru_masterfile where callclose_flag is not null and convert(date,[upl_date],105) between '"
 				+ startdate + "' and '" + enddate + "' ORDER BY upl_date ASC ";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
@@ -76,7 +77,8 @@ public class SruExportRepoImpl implements SruExportRepo {
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
-							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23));
 					studentList.add(student);
 				}
 				return studentList;
@@ -181,7 +183,6 @@ public class SruExportRepoImpl implements SruExportRepo {
 
 		final String query = "select policyno, clientname, bankaccno, ifsc, clientid, 'SRU' from sru_masterfile where onersstatus='Re1 Pending' and CurrentStatus='ReOne Pending'";
 
-		
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_Re1authentication>>() {
 			@Override
 			public List<Export_Re1authentication> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -195,13 +196,11 @@ public class SruExportRepoImpl implements SruExportRepo {
 						"update sru_masterfile set CurrentStatus='ReOne POOL' where onersstatus='Re1 Pending' and CurrentStatus='ReOne Pending'");
 
 				return studentList;
-				
-				
+
 			}
-			
+
 		});
-		
-		
+
 	}
 
 	@Override
