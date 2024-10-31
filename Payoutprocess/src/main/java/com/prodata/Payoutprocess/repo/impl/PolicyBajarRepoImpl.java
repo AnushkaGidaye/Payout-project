@@ -198,6 +198,22 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		return l;
 	}
 	
+	@Override
+	public List<PbModel> MisHoldDisbursalStatus() {
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Hold Released & Disbursed' \r\n"
+			+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
+	return l;
+    }
+
+	@Override
+	public List<PbModel> MisPolicyOnHoldStatus() {
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Policy On Hold' \r\n"
+				+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
+		return l;
+    }
+
+	
+	
 	private static class PBRowMapper implements  RowMapper<PbModel>{
 
 		@Override
@@ -210,19 +226,26 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		}
 		
 	}
-
+	
 	@Override
-	public List<PbModel> MisHoldDisbursalStatus() {
-		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Hold Released & Disbursed' \r\n"
-			+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
-	return l;
-}
-
-	@Override
-	public List<PbModel> MisPolicyOnHoldStatus() {
-		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Policy On Hold' \r\n"
-				+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
+	public List<PbModel> MisHoldPenResonStatus() {
+		List<PbModel> l=jdbcTemplate.query("select  hold_reason,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Policy On Hold' \r\n"
+				+ "group by hold_reason,disbursal_date_ageing_call_log_date order by hold_reason,disbursal_date_ageing_call_log_date", new PBHoldResRowMapper());
 		return l;
-}
+	    }
 
+	
+	private static class PBHoldResRowMapper implements  RowMapper<PbModel>{
+
+		@Override
+		public PbModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			PbModel pb=new PbModel();
+			pb.setHoldReason(rs.getString("hold_reason"));;
+			pb.setDisbursalDateAgeingCallLogDate(rs.getString("disbursal_date_ageing_call_log_date"));
+			pb.setCount(rs.getInt("count"));
+			return pb;
+		}
+		
+	}
+	
 }
