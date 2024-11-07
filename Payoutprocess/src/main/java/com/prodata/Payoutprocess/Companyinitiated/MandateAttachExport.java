@@ -42,7 +42,7 @@ public class MandateAttachExport implements ExportProcessor  {
 			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
-		XSSFSheet sheet = workbook.createSheet("Conso Report");
+		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
 		XSSFCell headerCell2 = rowHeader.createCell(1);
@@ -203,9 +203,9 @@ public class MandateAttachExport implements ExportProcessor  {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("mandateAttach" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("Pay_Mandate_ATT_Payment_CR_FC24" + today + ".xls")) {
 			workbook.write(outputStream);
-			String fileName = "mandateAttach" + today + ".xlsx";
+			String fileName = "Pay_Mandate_ATT_Payment_CR_FC24" + today + ".xls";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

@@ -460,9 +460,15 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 					"update [payout].[dbo].[payoutfile] set appLockedDate=null,assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate'");
 			if (count > 0) {
  
+//				getData = jdbctemplate.queryForObject(
+//						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason,finalRemark from [payout].[dbo].[payoutfile] where  (assignto is null or assignto = '') and  finalRemark = 'Discrepancy Maker' and discripancyreason not in ('NRE BANK ACCOUNT HOLDER','ACC HOLDER NAME MISMATCH')  and [accno remark] != 'No Mandate' and MakerCheckerStatus!='"+ userName +"' order by convert(date,maturitydate,105)",
+//						new discrepancyRowMapper());
+
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason,finalRemark from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and remark = 'Discrepancy' and discripancyreason not in ('NRE BANK ACCOUNT HOLDER','ACC HOLDER NAME MISMATCH') and  current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate' and MakerCheckerStatus!='"+ userName +"' order by convert(date,maturitydate,105)",
-						new discrepancyRowMapper());
+ 						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason,finalRemark from [payout].[dbo].[payoutfile] where   finalRemark = 'Discrepancy Maker' and discripancyreason not in ('NRE BANK ACCOUNT HOLDER','ACC HOLDER NAME MISMATCH')  and [accno remark] != 'No Mandate' and MakerCheckerStatus!='"+ userName +"' order by convert(date,maturitydate,105)",
+ 						new discrepancyRowMapper());
+
+				
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(select top(1) contractno from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and current_Status = 'DISCREPANCY POOL' and [accno remark] != 'No Mandate' order by convert(date,maturitydate,105))",
 						userName);
@@ -622,7 +628,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? ,"
 						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,  flag = 'Y' , status = ? ,"
 						+ " finalRemark = 'OK TO PROCESS ONE RS',remark = 'Ok To Process', [current_Status] = 'REONE DONE',Bank_Proof = ?, "
-						+ "nmcode = ? ,[assignto] = ? , [processdate] = ? where contractno = ?",
+						+ "nmcode = ? ,[assignto] = ? , [processdate] = ? ,[discripancyreason] = null where contractno = ?",
 						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
 						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),coinitiated.getBankStatus(),
 						coinitiated.getBankproof(),coinitiated.getNmcode(), coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getPolicyno());
@@ -654,7 +660,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 				jdbctemplate.update(
 						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? ,"
 						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,  flag = 'Y' , status = ? , "
-						+ "remark = 'Partial OK', [current_Status] = 'REONE DONE',Bank_Proof = ?,nmcode = ? , [assignto] = ? , [processdate] = ? where contractno = ?",
+						+ "remark = 'Partial OK', [current_Status] = 'REONE DONE',Bank_Proof = ?,nmcode = ? , [assignto] = ? , [processdate] = ?,[discripancyreason] = null where contractno = ?",
 						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
 						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),coinitiated.getBankStatus(),
 						coinitiated.getBankproof(),coinitiated.getNmcode(), coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getPolicyno());
@@ -690,7 +696,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 						"Update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , [nrenro] = ? , [reqntype] = ? , [onersaccno] = ? , [onersifsc] = ? ,"
 						+ "[bank_status] = ? ,[bank_remark] = ? ,[mergeifsc] = ? ,[bankname] = ? ,[micrcode] = ? ,  flag = 'Y' , status = ? , "
 						+ "remark = 'Need To Be Check', [current_Status] = 'REONE PENDING',Bank_Proof = ?,nmcode = ?,[assignto] = ? ,"
-						+ " [processdate] = ? where contractno = ?",
+						+ " [processdate] = ?,[discripancyreason] = null where contractno = ?",
 						coinitiated.getVaccountnumber(), coinitiated.getIfsccode(), coinitiated.getNrenro(),coinitiated.getMainPaymentMode(),coinitiated.getOnersaccno(),coinitiated.getOnersifsc(),
 						coinitiated.getBankStatus(), coinitiated.getBankRemarks(), coinitiated.getMergeifsc(),coinitiated.getBankname(),coinitiated.getMicrcode(),coinitiated.getBankStatus(),
 						coinitiated.getBankproof(), coinitiated.getNmcode(),coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getPolicyno());
@@ -843,26 +849,26 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		if (coinitiated.getDiscripancytag() != "") {
 
 			jdbctemplate.update(
- 					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ?  , [processdate] = ? ,  flag = 'D', status = ? , finalRemark='Discrepancy' ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?, checkername = ? ,  assignto =?  where contractno = ? and [accno remark] != 'No Mandate'",
+ 					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ?  , [processdate] = ? ,  flag = 'D', status = ? , finalRemark='Discrepancy' ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?, checkername = ?  where contractno = ? and [accno remark] != 'No Mandate'",
  
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getDiscripancytag() , coinitiated.getRemarkdate(),
-					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getUsername(),coinitiated.getPolicyno());
+					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getPolicyno());
 
 		} else if (coinitiated.getAdddiscr() != "") {
 
 			jdbctemplate.update(
  
-					"UPDATE [payout].[dbo].[payoutfile] SET [kyc_name] = ?, [bankProof_Name] = ?,[namediscripancy] = ?, [discripancyreason] = ? , [processdate] = ?, flag = 'D', status = ?, finalRemark = 'Discrepancy', [current_Status] = 'DISCREPANCY POOL', Bank_Proof = ?, checkername = ?, assignto =  ?  WHERE  contractno = ?  AND [accno remark] != 'No Mandate'",
+					"UPDATE [payout].[dbo].[payoutfile] SET [kyc_name] = ?, [bankProof_Name] = ?,[namediscripancy] = ?, [discripancyreason] = ? , [processdate] = ?, flag = 'D', status = ?, finalRemark = 'Discrepancy', [current_Status] = 'DISCREPANCY POOL', Bank_Proof = ?, checkername = ? WHERE  contractno = ?  AND [accno remark] != 'No Mandate'",
 
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
 					coinitiated.getAdddiscr() , coinitiated.getRemarkdate(),
-					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getUsername(), coinitiated.getPolicyno());
+					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(), coinitiated.getPolicyno());
 
 		} else {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [assignto] = ? , [processdate] = ? ,  flag = 'N' , status = ? , [finalRemark] = 'OK TO PROCESS' , [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and remark='Discrepancy' and [accno remark] != 'No Mandate'",
+					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [checkername] = ? , [processdate] = ? ,  flag = 'N' , status = ? , [finalRemark] = 'OK TO PROCESS',setdiscrepancy = 'OK TO PROCESS' ,discripancyreason = null, [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and finalRemark='Discrepancy Maker' and [accno remark] != 'No Mandate'",
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
 					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
 					coinitiated.getBankproof(), coinitiated.getPolicyno());
