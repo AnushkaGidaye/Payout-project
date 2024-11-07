@@ -247,5 +247,26 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		}
 		
 	}
+
+	@Override
+	public List<PbModel> MisCsuCorresStatus() {
+		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where call_source='CSU-Corres' \r\n"
+				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
+		return l;
+	    }
+	
+	private static class PBCSURowMapper implements RowMapper<PbModel>{
+
+		@Override
+		public PbModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			PbModel pb=new PbModel();
+			pb.setReceivedDate(rs.getString("received_date"));;
+			pb.setDisbursalDateAgeingCallLogDate(rs.getString("disbursal_date_ageing_call_log_date"));
+			pb.setCount(rs.getInt("count"));
+			return pb;
+			
+		}
+		
+	}
 	
 }

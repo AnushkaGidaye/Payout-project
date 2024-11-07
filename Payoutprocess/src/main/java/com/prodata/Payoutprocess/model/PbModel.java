@@ -6,7 +6,7 @@ public class PbModel {
 	String receivedDate, mailRecdDateTime, callId, callLogDate, callLogRecvtime, dateAssign, timeAssign, subtype, 
 	callSource, callSourceRef, policyNo, applicationNo, prn, mode, prnAuthDate, disbursalDate, finalRemarks, paymentMode, 
 	disbursalStatus, tillDate, ageing1, recCallLogDateCallLogDateAgeing, ageing2, disbursalDateAgeingCallLogDate,
-	oldFinalRemarks, remark, holdReason, holdStatus, todayHoldStatus;
+	oldFinalRemarks, remark, holdReason, holdStatus, todayHoldStatus,recvdDate;
 	int count;
 
 	
@@ -14,6 +14,14 @@ public class PbModel {
 	
 	
 	
+
+	public String getRecvdDate() {
+		return recvdDate;
+	}
+
+	public void setRecvdDate(String recvdDate) {
+		this.recvdDate = recvdDate;
+	}
 
 	public int getCount() {
 		return count;
@@ -257,6 +265,9 @@ public class PbModel {
 
 
 
+	
+
+
 	@Override
 	public String toString() {
 		return "PbModel [receivedDate=" + receivedDate + ", mailRecdDateTime=" + mailRecdDateTime + ", callId=" + callId
@@ -269,11 +280,8 @@ public class PbModel {
 				+ ", recCallLogDateCallLogDateAgeing=" + recCallLogDateCallLogDateAgeing + ", ageing2=" + ageing2
 				+ ", disbursalDateAgeingCallLogDate=" + disbursalDateAgeingCallLogDate + ", oldFinalRemarks="
 				+ oldFinalRemarks + ", remark=" + remark + ", holdReason=" + holdReason + ", holdStatus=" + holdStatus
-				+ ", todayHoldStatus=" + todayHoldStatus + ", count=" + count + "]";
+				+ ", todayHoldStatus=" + todayHoldStatus + ", recvdDate=" + recvdDate + ", count=" + count + "]";
 	}
-
-	
-
 
 	public PbModel(String receivedDate, String mailRecdDateTime, String callId, String callLogDate,
 			String callLogRecvtime, String dateAssign, String timeAssign, String subtype, String callSource,
@@ -358,6 +366,47 @@ public class PbModel {
 		this.holdReason = holdReason;
 		this.holdStatus = holdStatus;
 		
+	}
+
+	public PbModel(String receivedDate, String mailRecdDateTime, String callId, String callLogDate,
+			String callLogRecvtime, String dateAssign, String timeAssign, String subtype, String callSource,
+			String callSourceRef, String policyNo, String applicationNo, String prn, String mode, String prnAuthDate,
+			String disbursalDate, String finalRemarks, String paymentMode, String disbursalStatus, String tillDate,
+			String ageing1, String recCallLogDateCallLogDateAgeing, String ageing2,
+			String disbursalDateAgeingCallLogDate, String oldFinalRemarks, String remark, String holdReason,
+			String holdStatus, String todayHoldStatus, String recvdDate, int count) {
+		super();   //all mis constrctor 
+		this.receivedDate = receivedDate;
+		this.mailRecdDateTime = mailRecdDateTime;
+		this.callId = callId;
+		this.callLogDate = callLogDate;
+		this.callLogRecvtime = callLogRecvtime;
+		this.dateAssign = dateAssign;
+		this.timeAssign = timeAssign;
+		this.subtype = subtype;
+		this.callSource = callSource;
+		this.callSourceRef = callSourceRef;
+		this.policyNo = policyNo;
+		this.applicationNo = applicationNo;
+		this.prn = prn;
+		this.mode = mode;
+		this.prnAuthDate = prnAuthDate;
+		this.disbursalDate = disbursalDate;
+		this.finalRemarks = finalRemarks;
+		this.paymentMode = paymentMode;
+		this.disbursalStatus = disbursalStatus;
+		this.tillDate = tillDate;
+		this.ageing1 = ageing1;
+		this.recCallLogDateCallLogDateAgeing = recCallLogDateCallLogDateAgeing;
+		this.ageing2 = ageing2;
+		this.disbursalDateAgeingCallLogDate = disbursalDateAgeingCallLogDate;
+		this.oldFinalRemarks = oldFinalRemarks;
+		this.remark = remark;
+		this.holdReason = holdReason;
+		this.holdStatus = holdStatus;
+		this.todayHoldStatus = todayHoldStatus;
+		this.recvdDate = recvdDate;
+		this.count = count;
 	}
 	
 	
