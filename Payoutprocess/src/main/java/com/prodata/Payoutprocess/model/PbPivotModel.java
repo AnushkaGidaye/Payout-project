@@ -5,6 +5,7 @@ public class PbPivotModel {
 	
 	private String callsource;
 	private String holdReason;
+	private String recvdDate;
 	private String CT_0;
 	private String CT_1;
 	private String CT_2;
@@ -16,6 +17,12 @@ public class PbPivotModel {
 	
 	
 	
+	public String getRecvdDate() {
+		return recvdDate;
+	}
+	public void setRecvdDate(String recvdDate) {
+		this.recvdDate = recvdDate;
+	}
 	public String getAbc() {
 		return abc;
 	}
@@ -75,13 +82,15 @@ public class PbPivotModel {
 	
 	
 	
+	
+	
+	
 	@Override
 	public String toString() {
-		return "PbPivotModel [callsource=" + callsource + ", holdReason=" + holdReason + ", CT_0=" + CT_0 + ", CT_1="
-				+ CT_1 + ", CT_2=" + CT_2 + ", CT2M=" + CT2M + ", gTotal=" + gTotal + ", abc=" + abc + "]";
+		return "PbPivotModel [callsource=" + callsource + ", holdReason=" + holdReason + ", recvdDate=" + recvdDate
+				+ ", CT_0=" + CT_0 + ", CT_1=" + CT_1 + ", CT_2=" + CT_2 + ", CT2M=" + CT2M + ", gTotal=" + gTotal
+				+ ", abc=" + abc + "]";
 	}
-	
-	
 	public PbPivotModel(String callsource, String cT_0, String cT_1, String cT_2, String cT2M) {
 		super();
 		this.callsource = callsource;
@@ -127,6 +136,21 @@ public class PbPivotModel {
 		this.gTotal = gTotal;
 		this.abc = abc;
 	}
+	
+	
+	public PbPivotModel(String recvdDate, String cT_0, String cT_1, String cT_2, String cT2M, String gTotal,String holdReason,String abc) {
+		super();
+		this.recvdDate = recvdDate;
+		CT_0 = cT_0;
+		CT_1 = cT_1;
+		CT_2 = cT_2;
+		CT2M = cT2M;
+		this.gTotal = gTotal;
+		this.holdReason = holdReason;
+		this.abc = abc;
+
+
+}
 	
 
 	
