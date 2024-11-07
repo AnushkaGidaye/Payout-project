@@ -105,7 +105,7 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(MandateAttachExportT180.class);
 
-			} else if ("Mandate Attach".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("MandateAttach".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateAttachExport.class);
 

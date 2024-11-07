@@ -311,7 +311,10 @@ public interface BaseFileUploadRepo {
 
 		public String insertpayinpayout_fileR2T90(String sql, List<MapSqlParameterSource> paramList1);
 
+		public String insertMandateDetach_file(String sql, List<MapSqlParameterSource> paramList1);
+
 		public List<BaseFileStatus> marqueCount90();
+
 	
 	
 

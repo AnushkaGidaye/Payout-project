@@ -137,6 +137,11 @@ public class BaseFile_UploadController {
 			fileProcessor = context.getBean(PayinPayout_UploadT90.class);
 
 		} 
+		else if ("Mandate Detachment".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(Mandate_Detachment_Upload.class);
+
+		} 
 		else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
@@ -220,7 +225,7 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "Repat Confirmation File Sucessfully Uploaded");
 
-		} else if (response.equals("successDetach")) {
+		} else if (response.equals("Detachment sucess")) {
 
 			model.addAttribute("validationMessageass", "Detachment File Sucessfully Uploaded");
 

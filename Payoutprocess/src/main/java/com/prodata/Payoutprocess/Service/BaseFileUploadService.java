@@ -251,7 +251,15 @@ public interface BaseFileUploadService {
 			List<MapSqlParameterSource> paramList1);
 
 	public String insertpayinpayout_fileR2T90(List<MapSqlParameterSource> paramList1, HttpSession s);
- 
+
+	public void insertMandateDetach_file(String contractno, String mop, String factoryHouse, String bankBranchCode,
+			String ifscCode, String accno, String accType, String name, String amount, String type, String dispatchedBy,
+			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
+			String bankDetailRemark, String pmRemaRK, String mialt, String remark, List<MapSqlParameterSource> paramList);
+
+	public String insertMandateDetach_file(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	 
 	 
 }
 

@@ -516,13 +516,13 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' "); 	
-		
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where remark = 'Need To Be Check' and assignto is null ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  assignto = null, finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where finalRemark ='One Rs Not Found' and remark = 'Need To Be Check' ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where remark = 'Partial OK' and assignto is null ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  assignto = null, finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where finalRemark ='One Rs Not Found' and remark = 'Partial OK' ");
+//		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Discrepancy' where discripancyreason is not null and remark = 'Need To Be Check'   and  checkername is not null"); 	
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'No Action',setdiscrepancy = 'No Action' where remark ='No Action'");
 		 
@@ -650,7 +650,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update payoutfile set finaldisreason = 'Partial OK' where finalRemark = 'Partial OK' and remark = 'Partial OK' and  finaldisreason = 'One Rs Not Found'");
 		jdbcTemplate.update(" update payoutfile set finaldisreason = 'Need To Be Check' where finalRemark = 'Need To Be Check' and remark = 'Need To Be Check' and  finaldisreason = 'One Rs Not Found'");
 
-		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finaldisreason,assignto + ' ' + MakerCheckerStatus as assign,processdate,maturitydate,type from [payout].[dbo].[payoutfile]";
+//		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finaldisreason,assignto + ' ' + MakerCheckerStatus as assign,processdate,maturitydate,type from [payout].[dbo].[payoutfile]";
+
+		final String query = "select contractno,appno,reqntype,bankaccno,ifsccode,micrcode,bankname,branchname,custfullname,bank_status,bank_remark,sheet_BeneName,clientnumber,remark,finaldisreason, assignto as assign,processdate,maturitydate,type from [payout].[dbo].[payoutfile]";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
@@ -1040,9 +1042,9 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<Export_MandateAttachFile> MandateAttached(String startdate, String enddate) {
  
     final String query = "select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
-		 		+ "ELSE nmcode END as nmcode ,'', T04_AccNo,'S', custfullname,'','','','','','','', '',clientnumber,'' \r\n"
-		 		+ "from [payout].[dbo].[tbl_payoutfileT04] \r\n"
-		 		+ "where T04_Remarks !='ONE RS NOT DONE' and mandate_flag = 'Y' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+    		+ "ELSE nmcode END as nmcode ,ifsccode, bankaccno + '...,' AS bankaccno,'S', custfullname,'',type,'','','','','', '',clientnumber,''\r\n"
+    		+ " from [payout].[dbo].[payoutfile]\r\n"
+    		+ " where finalRemark like 'OK TO PROCESS %' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
  
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {
 			@Override
