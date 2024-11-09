@@ -1118,7 +1118,7 @@ items.forEach(function(item) {
 					
 
 					$("#namenotmatch").click(function() {
-						if ($("input[name='checkName']").is(":checked")) {
+						if ($("input[name='checkedName']").is(":checked")) {
 							
 							$("#newadddiscr").show()
 

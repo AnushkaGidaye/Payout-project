@@ -46,14 +46,14 @@
 		style="margin-top: -30px; margin-left: 20px; margin-right: 20px;">
 		<c:if test="${getData != null}">
 
-		<%-- 	<div align="center" style="margin: 12px;">
+		  	<div align="center" style="margin: 12px;">
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
 				<button type="submit" class="search searchData" name="search"
 					id="search">Search</button>
 				<button disabled class="User userCount" style="float: right;">${ countOfuser }</button>
 			</div>
- --%>
+ 
 			<form action="/Payoutprocess/basefileprocess/save" method="post">
 				<input type="hidden" name="status" id="status" value="${ status }">
 				<div class="panel panel-primary">
