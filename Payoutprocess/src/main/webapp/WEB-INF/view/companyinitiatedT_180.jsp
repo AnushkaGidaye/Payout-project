@@ -46,7 +46,8 @@
 		style="margin-top: -30px; margin-left: 20px; margin-right: 20px;">
 		<c:if test="${getData != null}">
 
-		  	<div align="center" style="margin: 12px;">
+ 	  	<div align="center" style="margin: 12px;">
+ 
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
 				<button type="submit" class="search searchData" name="search"

@@ -28,6 +28,9 @@ public interface PolicyBajarRepo {
 	List<PbModel> MisHoldPenResonStatus();
 	
 	
+	List<PbModel> MisCsuCorresStatus();
+	
+	List<PbModel> MisOtherCsuCorresStatus();
 	
 	
 	

@@ -132,6 +132,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 						+ "ageing_2='0',disbursal_date_ageing_call_log_date='T + 0', payment_mode='Other than EFT',disbursal_status='Other than EFT', hold_reason='Other than EFT',\r\n"
 						+ "hold_status='Other than EFT' where mode!='A'");
 
+		
 		if (Calendar.getInstance().get(Calendar.DAY_OF_WEEK) == 1) {
 			jdbcTemplate.update(
 					"update [payout].[dbo].[tbl_PBBaseFile]  set ageing_1='0' ,rec_call_log_date_call_log_ageing='T + 0',ageing_2='0',\r\n"
@@ -146,6 +147,8 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 							+ "  AND CONVERT(datetime, call_log_date, 103) = DATEADD(day, -1, (SELECT MAX(CONVERT(datetime, received_date, 103)) FROM tbl_PBBaseFile));");
 
 		}
+		jdbcTemplate.update("update  [payout].[dbo].[tbl_PBBaseFile] set ageing_1='0',ageing_2='0',rec_call_log_date_call_log_ageing='T + 0',disbursal_date_ageing_call_log_date='T + 0',remark='Already Disbursed' where ageing_2 like '%-%'");
+		
 		jdbcTemplate.update(
 				"update  [payout].[dbo].[tbl_PBBaseFile] set ageing_1='0',ageing_2='0',rec_call_log_date_call_log_ageing='T + 0',\r\n"
 						+ "disbursal_date_ageing_call_log_date='T + 0',remark='Call Log received on Sunday'\r\n"
@@ -247,5 +250,37 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		}
 		
 	}
+
+	@Override
+	public List<PbModel> MisCsuCorresStatus() {
+		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where call_source='CSU-Corres' \r\n"
+				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
+		return l;
+	    }
+	
+
+	@Override
+	public List<PbModel> MisOtherCsuCorresStatus() {
+		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where call_source!='CSU-Corres' \r\n"
+				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
+		return l;
+	    }
+	
+	
+	private static class PBCSURowMapper implements RowMapper<PbModel>{
+
+		@Override
+		public PbModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			PbModel pb=new PbModel();
+			pb.setReceivedDate(rs.getString("received_date"));;
+			pb.setDisbursalDateAgeingCallLogDate(rs.getString("disbursal_date_ageing_call_log_date"));
+			pb.setCount(rs.getInt("count"));
+			return pb;
+			
+		}
+		
+	}
+
+	
 	
 }
