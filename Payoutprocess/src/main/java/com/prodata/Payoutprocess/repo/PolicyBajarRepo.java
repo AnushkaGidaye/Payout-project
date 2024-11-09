@@ -30,6 +30,8 @@ public interface PolicyBajarRepo {
 	
 	List<PbModel> MisCsuCorresStatus();
 	
+	List<PbModel> MisOtherCsuCorresStatus();
+	
 	
 	
 	

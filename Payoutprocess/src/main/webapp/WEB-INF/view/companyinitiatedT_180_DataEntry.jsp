@@ -467,8 +467,8 @@
 
 									<tr>
 										<td><b>Name Mismatch</b>&nbsp;<input type="radio"
-											name="checkName" id="namenotmatch" class="fakeradio"></td>
-										<td style="padding-left: 10px;"><select name="reason"
+											name="checkedName" id="namenotmatch" class="fakeradio"></td>
+										<td style="padding-left: 10px;"><select name="checkName"
 											id="newadddiscr" onchange="reasonName()" style="width: 185px">
 												<option value="select">---- Select ----</option>
 												<option value="Partial Ok" id="partialok">Partial Ok</option>
