@@ -42,12 +42,14 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 
 		jdbcTemplate.update(
 				"insert into  [payout].[dbo].[tbl_PBBaseFile](call_id,received_date,subtype,call_log_received_time,call_source,call_source_ref,policy_no,application_no,prn,final_remarks,mail_received_date_time,upl_date)\r\n"
-						+ "select  CallID,RecvdDate,SubType,RecvdDateTime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime,upl_date from  [payout].[dbo].[tbl_PBCALLID] WHERE CallID NOT IN (SELECT call_id FROM tbl_PBBaseFile)");
+						+ "select  CallID,RecvdDate,SubType,recvdtime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime,upl_date from  [payout].[dbo].[tbl_PBCALLID] WHERE CallID NOT IN (SELECT call_id FROM tbl_PBBaseFile)");
 
 		jdbcTemplate.update(
 				"update a set a.RecvedDateCNC=b.recvddatedateformat,a.subtype=b.subtype,a.policy_no=b.policyno,\r\n"
 						+ "a.call_source=b.callsource,a.application_no=b.applicationno,a.call_source_ref=b.callsourceref,a.call_log_received_time=b.recvdtime from [payout].[dbo].[tbl_PBBaseFile] a , [payout].[dbo].[cncfile] b where a.call_id=b.callid");
 
+		jdbcTemplate.update("update a set  a.call_source=b.Source,a.subtype=b.SubType,a.application_no=b.ApplicationNo,a.policy_no=b.PolicyNo,call_log_received_time=RecvdTime\r\n"
+				+ "from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCALLID]  b where a.call_source is null or call_source=''");
 //		jdbcTemplate
 //				.update("UPDATE [payout].[dbo].[tbl_PBBaseFile] SET call_log_date = SUBSTRING(call_log_date, 1, 11);");
 
@@ -158,8 +160,11 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 						+ "a.disbursal_date_ageing_call_log_date='T + 0',a.remark=b.remark from  [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_HolidayCallLog] b where a.call_log_date=b.CalllogDate");
 
 		jdbcTemplate.update("update a set a.ageing_1='0',a.ageing_2='0',a.rec_call_log_date_call_log_ageing='T + 0',a.disbursal_date_ageing_call_log_date='T + 0',a.remark=b.Remark  from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBCallLogDate] b where a.call_log_date=b.CallLogDate");
+		
+		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile] set  ageing_1='0',ageing_2='0',rec_call_log_date_call_log_ageing='T + 0',disbursal_date_ageing_call_log_date='T + 0'  where remark is not null");
+		
 		jdbcTemplate.update("");
-		jdbcTemplate.update("");
+		
 		jdbcTemplate.update("");
 		return false;
 	}
