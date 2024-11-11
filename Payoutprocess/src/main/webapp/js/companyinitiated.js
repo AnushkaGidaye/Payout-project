@@ -1141,6 +1141,30 @@ items.forEach(function(item) {
 							
 
 						}
+						else if ($("input[name='checkName']").is(":checked")) {
+							
+							$("#newadddiscr").show()
+
+							$('#newadddiscr').change(function(){
+								
+								if($("#newadddiscr").val() == 'Refer To Ipru') {
+									
+									$("#tr_KycName").show()
+									$("#tr_BankProofName").show()
+									
+								}
+								if($("#newadddiscr").val() == 'Discripancy Case') {
+									
+									$("#tr_KycName").hide()
+									$("#tr_BankProofName").hide()
+								}
+								
+								
+							});
+							
+
+						}
+						
 						
 
 					});
