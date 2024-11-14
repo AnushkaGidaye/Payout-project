@@ -60,9 +60,9 @@ public class FinopsMisControllerExport  implements ExportProcessor{
 	DecimalFormat formatter=new DecimalFormat("#,###");
     
 	SimpleDateFormat sdf=new SimpleDateFormat("MMM d,yyyy");
-	String dateStr=sdf.format(new Date());
 	
 	private void firstTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
+//		String dateStr=sdf.format(new Date());
 		
 
 
@@ -661,6 +661,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 	private void thirdRegSubyTypeTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		
+		String dateStr=sdf.format(new Date());
+
+		
 
 
 
@@ -1219,6 +1222,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	}
 
       private void fourthRegSubyTypeTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
+    	  
+  		String dateStr=sdf.format(new Date());
+
     	  
 
 
@@ -1784,6 +1790,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
       
 
   	private void fifthhRegPenRemSubyTypeTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
+  		
+  		String dateStr=sdf.format(new Date());
+
   		
 
 
@@ -4751,6 +4760,7 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 	private void sixthNonRegPenRemTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 		
+		String dateStr=sdf.format(new Date());
 
 
 		++prorow;
@@ -7691,6 +7701,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 	
 
     private void sevRegPenReasonSubTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
+    	
+		String dateStr=sdf.format(new Date());
+
  	   
   	++prorow;
   	
@@ -10724,6 +10737,10 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
     
     private void eigNonRegPenReasonSubTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
+    	
+    	
+		String dateStr=sdf.format(new Date());
+
   	  
   	  
   	  
@@ -13710,6 +13727,9 @@ private void secondNonRegTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
     
     private void nineHoldTable(XSSFWorkbook  workbook,XSSFSheet sheet1){
+    	
+		String dateStr=sdf.format(new Date());
+
 		 
 	 
 	 List<FinopsPayoutMisModel> holdIcCount=finopsMISRepoImpl.holdIcCount();
