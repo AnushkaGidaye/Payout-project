@@ -5,7 +5,7 @@ public class Export_SamplingFile_Second {
 	
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
 	clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
-	setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,makerCheckerStatus,checkername,onersname,bankRemark,tagging,contratstatus,prodcode,statcode;
+	setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,makerCheckerStatus,checkername,onersname,bankRemark,tagging,contratstatus,prodcode,statcode,detachmentstatus,bankdetailsremarkMandate,jobDate,attachDetachStatus;
 
 	public String getContractNo() {
 		return contractNo;
@@ -254,6 +254,39 @@ public class Export_SamplingFile_Second {
 	public void setStatcode(String statcode) {
 		this.statcode = statcode;
 	}
+	
+
+	public String getDetachmentstatus() {
+		return detachmentstatus;
+	}
+
+	public void setDetachmentstatus(String detachmentstatus) {
+		this.detachmentstatus = detachmentstatus;
+	}
+
+	public String getBankdetailsremarkMandate() {
+		return bankdetailsremarkMandate;
+	}
+
+	public void setBankdetailsremarkMandate(String bankdetailsremarkMandate) {
+		this.bankdetailsremarkMandate = bankdetailsremarkMandate;
+	}
+
+	public String getJobDate() {
+		return jobDate;
+	}
+
+	public void setJobDate(String jobDate) {
+		this.jobDate = jobDate;
+	}
+
+	public String getAttachDetachStatus() {
+		return attachDetachStatus;
+	}
+
+	public void setAttachDetachStatus(String attachDetachStatus) {
+		this.attachDetachStatus = attachDetachStatus;
+	}
 
 	/**
 	 * @param bankStatus
@@ -266,7 +299,8 @@ public class Export_SamplingFile_Second {
 			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,String onersname,
 			String bankStatus, String bankRemark,String clientNumber, String remarks, String finalRemarks, 
 			String discrepancyReason, String processByName,String makerCheckerStatus,String checkername, 
-			String processByDate, String maturitydate, String type ,String tagging, String contratstatus, String prodcode, String statcode) {
+			String processByDate, String maturitydate, String type ,String tagging, String contratstatus, String prodcode,
+			String statcode,String detachmentstatus, String bankdetailsremarkMandate, String jobDate,String attachDetachStatus) {
  		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
 		this.paymentMode = paymentMode;
@@ -293,9 +327,15 @@ public class Export_SamplingFile_Second {
 		this.contratstatus = contratstatus;
 		this.prodcode = prodcode;
 		this.statcode = statcode;
-
+		this.detachmentstatus = detachmentstatus;
+		this.bankdetailsremarkMandate = bankdetailsremarkMandate;
+		this.jobDate = jobDate;
+		this.attachDetachStatus = attachDetachStatus;
 	}
- 
+
+ 	
+	 
+
 	@Override
 	public String toString() {
 		return "Export_SamplingFile_Second [contractNo=" + contractNo + ", applicationNo=" + applicationNo

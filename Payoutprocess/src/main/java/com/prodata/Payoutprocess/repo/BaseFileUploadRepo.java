@@ -315,6 +315,8 @@ public interface BaseFileUploadRepo {
 
 		public List<BaseFileStatus> marqueCount90();
 
+		public String insertMandateDetachExtra_file(String sql, List<MapSqlParameterSource> paramList);
+
 	
 	
 

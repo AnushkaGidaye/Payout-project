@@ -137,11 +137,17 @@ public class BaseFile_UploadController {
 			fileProcessor = context.getBean(PayinPayout_UploadT90.class);
 
 		} 
-		else if ("Mandate Detachment".equalsIgnoreCase(dropdownfiles)) {
+		else if ("Mandate Attach".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Mandate_Detachment_Upload.class);
 
 		} 
+		else if ("Mandate Attach BKP Remark".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(Mandate_DetachmentBKPRemark_Upload.class);
+
+		} 
+		
 		else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
