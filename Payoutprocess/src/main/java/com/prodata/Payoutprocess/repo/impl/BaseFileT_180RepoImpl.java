@@ -601,7 +601,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 						coinitiated.getPolicyno());
 
 			} 
-			else if (coinitiated.getCheckName().equals("Name matched")) {
+			else if (coinitiated.getCheckName().equals("Name matched,")) {
 				
 				String updateQuery = "UPDATE [payout].[dbo].[payoutfile]\r\n"
 						+ "SET mandate_flag = \r\n"

@@ -1369,6 +1369,12 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return null;
 	}
 
+	@Override
+	public String insertMandateDetachExtra_file(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
 
 
 	

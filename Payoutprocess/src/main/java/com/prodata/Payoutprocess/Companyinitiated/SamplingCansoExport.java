@@ -29,7 +29,6 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
-import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile_Second;
 
 @Service
@@ -71,6 +70,10 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell24 = rowHeader.createCell(23);
 		XSSFCell headerCell25 = rowHeader.createCell(24);
 		XSSFCell headerCell26 = rowHeader.createCell(25);
+		XSSFCell headerCell27 = rowHeader.createCell(26);
+		XSSFCell headerCell28 = rowHeader.createCell(27);
+		XSSFCell headerCell29 = rowHeader.createCell(28);
+		XSSFCell headerCell30 = rowHeader.createCell(29);
 		
 		
 
@@ -167,6 +170,18 @@ public class SamplingCansoExport implements ExportProcessor {
 		
 		headerCell26.setCellValue("statcode");
 		headerCell26.setCellStyle(style1);
+
+		headerCell27.setCellValue("Mandate Attach Detach Status");
+		headerCell27.setCellStyle(style1);
+
+		headerCell28.setCellValue("Mandate Remark");
+		headerCell28.setCellStyle(style1);
+
+		headerCell29.setCellValue("Job Date");
+		headerCell29.setCellStyle(style1);
+
+		headerCell30.setCellValue("Status");
+		headerCell30.setCellStyle(style1);
 		 
 		
 		
@@ -202,6 +217,10 @@ public class SamplingCansoExport implements ExportProcessor {
 			XSSFCell contractStatus = empDataRow.createCell(23);
 			XSSFCell prodcode = empDataRow.createCell(24);
 			XSSFCell statcode = empDataRow.createCell(25);
+			XSSFCell adStatus = empDataRow.createCell(26);
+			XSSFCell bdr = empDataRow.createCell(27);
+			XSSFCell jDate = empDataRow.createCell(28);
+			XSSFCell MandateStatus = empDataRow.createCell(29);
 			
 			
 
@@ -231,6 +250,10 @@ public class SamplingCansoExport implements ExportProcessor {
 			contractStatus.setCellValue(transactionList.get(row - 1).getContratstatus());
 			prodcode.setCellValue(transactionList.get(row - 1).getProdcode());
 			statcode.setCellValue(transactionList.get(row - 1).getStatcode());
+			adStatus.setCellValue(transactionList.get(row - 1).getDetachmentstatus());
+			bdr.setCellValue(transactionList.get(row - 1).getBankdetailsremarkMandate());
+			jDate.setCellValue(transactionList.get(row - 1).getJobDate());
+			MandateStatus.setCellValue(transactionList.get(row - 1).getAttachDetachStatus());
 
 			
 			
@@ -260,6 +283,10 @@ public class SamplingCansoExport implements ExportProcessor {
 			contractStatus.setCellStyle(style1);
 			prodcode.setCellStyle(style1);
 			statcode.setCellStyle(style1);
+			adStatus.setCellStyle(style1);
+			bdr.setCellStyle(style1);
+			jDate.setCellStyle(style1);
+			MandateStatus.setCellStyle(style1);
 			
 
 			

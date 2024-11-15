@@ -48,7 +48,7 @@ public class Mandate_Detachment_Upload implements UploadProcessor {
 //			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
-			for (int rowIndx = 0; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
+			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
 
@@ -81,7 +81,7 @@ public class Mandate_Detachment_Upload implements UploadProcessor {
 			}
 
 			uplfilesservice.insertMandateDetach_file(paramList, s);
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Detachment Done'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Mandate Detachment'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

@@ -553,7 +553,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 //				+ "    OR setdiscrepancy = 'Discrepancy'");
 		
 		
-	final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"+ startdate +"' and '" + enddate + "' order by maturitydate";
+	final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"+ startdate +"' and '" + enddate + "' order by maturitydate";
 //		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,setdiscrepancy,CASE\r\n"
 //				+ "    WHEN discripancyreason IS not NULL AND assignto IS not NULL THEN 'Discrepancy'  ELSE finalremark\r\n"
 //				+ "  END AS finalremark,discripancyreason, assignto + ' ' + MakerCheckerStatus AS assign,processdate,maturitydate,type FROM payoutfile WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
@@ -569,7 +569,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
 							rs.getString(13), rs.getString(14), rs.getString(15),rs.getString(16),rs.getString(17),
 							rs.getString(18),rs.getString(19),rs.getString(20),rs.getString(21),rs.getString(22),
-							rs.getString(23),rs.getString(24),rs.getString(25),rs.getString(26));
+							rs.getString(23),rs.getString(24),rs.getString(25),rs.getString(26),rs.getString(27)
+							,rs.getString(28),rs.getString(29),rs.getString(30));
 					studentList.add(student);
 				}
 				return studentList;
@@ -1044,7 +1045,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
     final String query = "select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
     		+ "ELSE nmcode END as nmcode ,ifsccode, bankaccno + '...,' AS bankaccno,'S', custfullname,'',type,'','','','','', '',clientnumber,''\r\n"
     		+ " from [payout].[dbo].[payoutfile]\r\n"
-    		+ " where finalRemark like 'OK TO PROCESS %' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+    		+ " where finalRemark like 'OK TO PROCESS%' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
  
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {
 			@Override

@@ -259,6 +259,16 @@ public interface BaseFileUploadService {
 
 	public String insertMandateDetach_file(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertMandateDetachExtra_file(String rowid, String contractno, String mop, String factoryHouse,
+			String bankBranchCode, String ifscCode, String accno, String accType, String name, String amount,
+			String type, String dispatchedBy, String branchName, String instruction, String gmid, String sasCode,
+			String sasType, String jobType, String lotNo, String clientId, String processStep, String bankDetailRemark,
+			String pmRemaRK, String mialt, String remark, String mndt, String status, String uid, String fileName,
+			String ownerId, String cg20, String payoutrowId, String oldprn, String bankCode, String bankCode2,
+			String clientrole, String bankName, String micr, String appNo, List<MapSqlParameterSource> paramList);
+
+	public String insertMandateDetachExtra_file(List<MapSqlParameterSource> paramList, HttpSession s);
+
 	 
 	 
 }

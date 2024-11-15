@@ -483,7 +483,7 @@
 											name="checkedName" id="namenotmatch" class="fakeradio"></td>
 										<td style="padding-left: 10px;"><select name="checkName"
 											id="newadddiscr" onchange="reasonName()" style="width: 185px">
-												<option value="select">---- Select ----</option>
+												<option value="">---- Select ----</option>
 												<option value="Partial Ok" id="partialok">Partial Ok</option>
 												<option value="Need To Check" id="needtocheck">Need To Be Check</option>
 												<option value="Discripancy Case" id="discripancyCase">Discripancy
