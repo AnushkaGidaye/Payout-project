@@ -12,7 +12,9 @@ public class PbPivotModel {
 	private String CT2M;
 	private String gTotal;
 	private String abc;
-	
+	private String disAging;
+	private String paymentMode;
+	private String cout;
 	
 	
 	
@@ -151,6 +153,24 @@ public class PbPivotModel {
 
 
 }
+	public String getDisAging() {
+		return disAging;
+	}
+	public void setDisAging(String disAging) {
+		this.disAging = disAging;
+	}
+	public String getPaymentMode() {
+		return paymentMode;
+	}
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
+	}
+	public String getCout() {
+		return cout;
+	}
+	public void setCout(String cout) {
+		this.cout = cout;
+	}
 	
 
 	

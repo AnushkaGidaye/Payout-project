@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 import com.prodata.Payoutprocess.model.PbModel;
+import com.prodata.Payoutprocess.model.PbPivotModel;
 
 @Component
 public interface PolicyBajarRepo {
@@ -17,7 +18,7 @@ public interface PolicyBajarRepo {
 	boolean executeQuery();
 	
 	
-	List<PbModel> pbMis();
+	List<PbModel> pbMis(String startdate, String enddate);
 	
 	List<PbModel> MisDisStatus();
 	
@@ -31,6 +32,8 @@ public interface PolicyBajarRepo {
 	List<PbModel> MisCsuCorresStatus();
 	
 	List<PbModel> MisOtherCsuCorresStatus();
+	
+	List<PbPivotModel> MisDisbursalStatus();
 	
 	
 	

@@ -14,6 +14,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.PbModel;
+import com.prodata.Payoutprocess.model.PbPivotModel;
 import com.prodata.Payoutprocess.repo.PolicyBajarRepo;
 
 @Service
@@ -170,14 +171,14 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 	}
 
 	@Override
-	public List<PbModel> pbMis() {
+	public List<PbModel> pbMis(String startdate,String enddate){
 
 //		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set RecvdDate = FORMAT(cast(RecvdDate as date),'dd-MMM-yyyy')");
 
 		final String query = "select  received_date,mail_received_date_time,call_id,call_log_date,call_log_received_time,date_assigned,\r\n"
 				+ "time_assigned,subtype,call_source,call_source_ref,policy_no,application_no,prn,mode,prn_auth_date,disbursal_date,final_remarks,\r\n"
 				+ "payment_mode,disbursal_status,till_date,ageing_1,rec_call_log_date_call_log_ageing,ageing_2,disbursal_date_ageing_call_log_date,\r\n"
-				+ "old_final_remarks,remark,hold_reason,hold_status  from [payout].[dbo].[tbl_PBBaseFile]";
+				+ "old_final_remarks,remark,hold_reason,hold_status  from [payout].[dbo].[tbl_PBBaseFile] WHERE convert(date,received_date,105)  between '"+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<PbModel>>() {
 			@Override
@@ -286,6 +287,29 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		
 	}
 
+	@Override
+	public List<PbPivotModel> MisDisbursalStatus() {
+		List<PbPivotModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,payment_mode,COUNT(*)  as count  from tbl_PBBaseFile \r\n"
+				+ "group by disbursal_date_ageing_call_log_date,payment_mode,received_date order by disbursal_date_ageing_call_log_date ,payment_mode", new PBDisRowMapper());
+		return l;
+	    }
+
+	private static class PBDisRowMapper implements RowMapper<PbPivotModel>{
+
+		@Override
+		public PbPivotModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			
+			PbPivotModel pbModel = new PbPivotModel();
+//			PbModel pb=new PbModel();
+			pbModel.setRecvdDate(rs.getString("received_date"));;
+			pbModel.setDisAging(rs.getString("disbursal_date_ageing_call_log_date"));
+			pbModel.setPaymentMode(rs.getString("payment_mode"));
+			pbModel.setCout(rs.getString("count"));
+			return pbModel;
+			
+		}
+		
+	}
 	
 	
 }
