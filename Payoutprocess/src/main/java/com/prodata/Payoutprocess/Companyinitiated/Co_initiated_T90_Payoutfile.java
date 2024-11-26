@@ -739,9 +739,9 @@ public class Co_initiated_T90_Payoutfile implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Co-initiated Epm Payoutfile_" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("Co-initiated T90 Payoutfile_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Co-initiated Epm Payoutfile_" + today + ".xlsx";
+			String fileName = "Co-initiated T90 Payoutfile_" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
