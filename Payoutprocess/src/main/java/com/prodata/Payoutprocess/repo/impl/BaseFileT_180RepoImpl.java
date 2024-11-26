@@ -550,8 +550,8 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		BaseFile getdata = null;
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , finalRemark = 'One Rs Not Found' , remark='One Rs Not Found' , current_Status = 'One Rs Not Found' , assignto = ? WHERE contractno=? ",
-				coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),coinitiated.getUsername(),coinitiated.getPolicyno());
+				"update [payout].[dbo].[payoutfile] set [bankaccno] = ? , [ifsccode] = ? , finalRemark = 'One Rs Not Found' , remark='One Rs Not Found' , current_Status = 'One Rs Not Found'  WHERE contractno=? ",
+				coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),coinitiated.getPolicyno());
 
 //		getdata = jdbctemplate.queryForObject(
 //				"select ifsccode,T04_AccNo from tbl_payoutfileT04 where contractno=?",
@@ -849,28 +849,27 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		if (coinitiated.getDiscripancytag() != "") {
 
 			jdbctemplate.update(
- 					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ?  , [processdate] = ? ,  flag = 'D', status = ? , finalRemark='Discrepancy' ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?, checkername = ?  where contractno = ? and [accno remark] != 'No Mandate'",
+ 					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [discripancyreason] = ?  ,   flag = 'D', status = ? , finalRemark='Discrepancy' ,[current_Status] = 'DISCREPANCY POOL',Bank_Proof = ?, checkername = ?  where contractno = ? and [accno remark] != 'No Mandate'",
  
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-					coinitiated.getDiscripancytag() , coinitiated.getRemarkdate(),
-					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getPolicyno());
+					coinitiated.getDiscripancytag() , coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(),coinitiated.getPolicyno());
 
 		} else if (coinitiated.getAdddiscr() != "") {
 
 			jdbctemplate.update(
  
-					"UPDATE [payout].[dbo].[payoutfile] SET [kyc_name] = ?, [bankProof_Name] = ?,[namediscripancy] = ?, [discripancyreason] = ? , [processdate] = ?, flag = 'D', status = ?, finalRemark = 'Discrepancy', [current_Status] = 'DISCREPANCY POOL', Bank_Proof = ?, checkername = ? WHERE  contractno = ?  AND [accno remark] != 'No Mandate'",
+					"UPDATE [payout].[dbo].[payoutfile] SET [kyc_name] = ?, [bankProof_Name] = ?,[namediscripancy] = ?, [discripancyreason] = ? , flag = 'D', status = ?, finalRemark = 'Discrepancy', [current_Status] = 'DISCREPANCY POOL', Bank_Proof = ?, checkername = ? WHERE  contractno = ?  AND [accno remark] != 'No Mandate'",
 
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
-					coinitiated.getAdddiscr() , coinitiated.getRemarkdate(),
+					coinitiated.getAdddiscr() , 
 					coinitiated.getRemarks(), coinitiated.getBankproof(), coinitiated.getUsername(), coinitiated.getPolicyno());
 
 		} else {
 
 			jdbctemplate.update(
-					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [checkername] = ? , [processdate] = ? ,  flag = 'N' , status = ? , [finalRemark] = 'OK TO PROCESS',setdiscrepancy = 'OK TO PROCESS' ,discripancyreason = null, [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and finalRemark='Discrepancy Maker' and [accno remark] != 'No Mandate'",
+					"Update [payout].[dbo].[payoutfile] set [kyc_name] = ? , [bankProof_Name] = ? , [namediscripancy] = ? , [checkername] = ? ,  flag = 'N' , status = ? , [finalRemark] = 'OK TO PROCESS',setdiscrepancy = 'OK TO PROCESS' ,discripancyreason = null, [current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and finalRemark='Discrepancy Maker' and [accno remark] != 'No Mandate'",
 					coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
-					coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
+					coinitiated.getUsername(), coinitiated.getRemarks(),
 					coinitiated.getBankproof(), coinitiated.getPolicyno());
 
 		}

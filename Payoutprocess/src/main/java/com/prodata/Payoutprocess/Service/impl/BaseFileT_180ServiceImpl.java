@@ -70,6 +70,18 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.mandaterefno = b.mandateref from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.mandaterefno is null");
 			jdbctemplate.update(
 					"update a set a.effectivedate = b.effdate from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.effectivedate is null");
+
+//			jdbctemplate.update("UPDATE a\r\n"
+//					+ "SET a.effectivedate = b.max_effdate\r\n"
+//					+ "FROM [payout].[dbo].[payoutfile] a\r\n"
+//					+ "JOIN (\r\n"
+//					+ "    SELECT \r\n"
+//					+ "        chdrnum, \r\n"
+//					+ "        MAX(CONVERT(DATE, effdate, 112)) AS max_effdate\r\n"
+//					+ "    FROM [payout].[dbo].[payinpayoutdetailsR2]\r\n"
+//					+ "    GROUP BY chdrnum\r\n"
+//					+ ") b ON a.contractno = b.chdrnum\r\n"
+//					+ "WHERE a.effectivedate IS NULL");
 			jdbctemplate.update(
 					"update a set a.bankacc = b.bankkey from [payout].[dbo].[payoutfile] a,[payout].[dbo].[payinpayoutdetailsR2] b where a.contractno=b.chdrnum and a.bankacc is null");
 			jdbctemplate.update(
@@ -735,7 +747,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	
 	jdbctemplate.update(
 			"update a set a.effectivedate = b.effdate from [payout].[dbo].[tbl_payoutfileT90] a,[payout].[dbo].[payinpayoutdetailsR2T90] b where a.contractno=b.chdrnum and a.effectivedate is null");
-	
+ 
+			
 	jdbctemplate.update(
 			"update a set a.bankacc = b.bankkey from [payout].[dbo].[tbl_payoutfileT90] a,[payout].[dbo].[payinpayoutdetailsR2T90] b where a.contractno=b.chdrnum and a.bankacc is null");
 	
