@@ -165,9 +165,7 @@ public interface SurrenderUploadService {
 
 	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void lppsfileuplaodSU(String rldgcoy, String sacscode, String rldgpfx, String rldgacct, String origcurr,
-			String sacstyp, Double sacscurbal, String userprofile, String jobname, String datime, String statcode,
-			List<MapSqlParameterSource> paramList);
+	
 
 	public String lppsfileuplaodSU(List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -225,5 +223,10 @@ public interface SurrenderUploadService {
 	public void insertFollowup(String policyno, String callid, String remark, List<MapSqlParameterSource> paramList);
 
 	public String insertFollowup(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void lppsfileuplaodSU(String contractnumber, String clientnumber, String sacscode, String sacstyp,
+			Double sacscurbal, Double trandate, String productcode, String productname, String jobname,
+			String userprofile, String currentdata, Double day, String channeldescription,
+			List<MapSqlParameterSource> paramList);
 
 }
