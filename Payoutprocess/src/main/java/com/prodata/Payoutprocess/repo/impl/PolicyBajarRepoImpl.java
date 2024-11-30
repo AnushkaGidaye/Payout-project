@@ -260,7 +260,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 	@Override
 	public List<PbModel> MisCsuCorresStatus() {
 		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where call_source='CSU-Corres' \r\n"
-				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
+				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date ASC,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
 		return l;
 	    }
 	
@@ -268,7 +268,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 	@Override
 	public List<PbModel> MisOtherCsuCorresStatus() {
 		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where call_source!='CSU-Corres' \r\n"
-				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
+				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date ASC,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
 		return l;
 	    }
 	
@@ -287,10 +287,17 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		
 	}
 
+//	@Override
+//	public List<PbPivotModel> MisDisbursalStatus() {
+//		List<PbPivotModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,payment_mode,COUNT(*)  as count  from tbl_PBBaseFile \r\n"
+//				+ "group by disbursal_date_ageing_call_log_date,payment_mode,received_date order by disbursal_date_ageing_call_log_date ,payment_mode", new PBDisRowMapper());
+//		return l;
+//	    }
+	
 	@Override
 	public List<PbPivotModel> MisDisbursalStatus() {
 		List<PbPivotModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,payment_mode,COUNT(*)  as count  from tbl_PBBaseFile \r\n"
-				+ "group by disbursal_date_ageing_call_log_date,payment_mode,received_date order by disbursal_date_ageing_call_log_date ,payment_mode", new PBDisRowMapper());
+				+ "group by received_date,disbursal_date_ageing_call_log_date,payment_mode order by received_date ASC, disbursal_date_ageing_call_log_date ,payment_mode", new PBDisRowMapper());
 		return l;
 	    }
 
