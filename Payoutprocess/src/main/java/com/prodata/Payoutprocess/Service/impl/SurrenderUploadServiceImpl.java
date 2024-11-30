@@ -742,7 +742,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		//System.out.println("Call closed" + username);
+		// System.out.println("Call closed" + username);
 
 		jdbctemplate.update("Truncate table [assignment_CallClosed_Surrender]");
 
@@ -1073,7 +1073,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplclientfile(String string) {
 
 		try {
-			//System.out.println(string + "input of sp");
+			// System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[ClientLevelChangesFile](?) }");
 			cs.setString(1, string);
@@ -1093,7 +1093,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplDisbusalSP(String string) {
 
 		try {
-			//System.out.println(string + "input of sp");
+			// System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[SP_SurrenderDisbursaSpool](?) }");
 			cs.setString(1, string);
@@ -1113,7 +1113,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplholdSU(String string) {
 
 		try {
-			//System.out.println(string + "input of sp");
+			// System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplHoldFileSurrender](?) }");
 			cs.setString(1, string);
@@ -1133,7 +1133,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	public boolean uplIBankSU(String string) {
 
 		try {
-			//System.out.println(string + "input of sp");
+			// System.out.println(string + "input of sp");
 			Connection con = datasource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplIBankCNCFileSurrender](?) }");
 			cs.setString(1, string);
@@ -1293,26 +1293,25 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	}
 
 	@Override
-	public void lppsfileuplaodSU(String rldgcoy, String sacscode, String rldgpfx, String rldgacct, String origcurr,
-			String sacstyp, Double sacscurbal, String userprofile, String jobname, String datime, String statcode,
+	public void lppsfileuplaodSU(String contractnumber, String clientnumber, String sacscode, String sacstyp,
+			Double sacscurbal, Double trandate, String productcode, String productname, String jobname,
+			String userprofile, String currentdata, Double day, String channeldescription,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-		param.addValue("rldgcoy", rldgcoy);
+		param.addValue("contractnumber", contractnumber);
+		param.addValue("clientnumber", clientnumber);
 		param.addValue("sacscode", sacscode);
-		param.addValue("rldgpfx", rldgpfx);
-		param.addValue("rldgacct", rldgacct);
-		param.addValue("origcurr", origcurr);
 		param.addValue("sacstyp", sacstyp);
-		param.addValue("sacscurbal", sacscurbal);
-		param.addValue("userprofile", userprofile);
+		param.addValue("sacscurbal", String.valueOf(sacscurbal).replace("-", ""));
+		param.addValue("trandate", trandate);
+		param.addValue("productcode", productcode);
+		param.addValue("productname", productname);
 		param.addValue("jobname", jobname);
-		param.addValue("datime", datime);
-//		param.addValue("tat", tat);
-		param.addValue("statcode", statcode);
-//		param.addValue("productcode", productcode);
-//		param.addValue("spaarccallid", spaarccallid);
-//		param.addValue("spaarccallstatus", spaarccallstatus);
-//		param.addValue("standardremark", standardremark);
+		param.addValue("userprofile", userprofile);
+		param.addValue("currentdata", currentdata);
+		param.addValue("day", day);
+		param.addValue("channeldescription", channeldescription);
+
 		paramList.add(param);
 	}
 
@@ -1322,16 +1321,24 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		jdbctemplate.update("truncate table [payout].[dbo].[lpps_queryfile_SU]");
+		jdbctemplate.update("truncate table [payout].[dbo].[lpps_queryfile_SU_New]");
 
-		String sql = "insert into [payout].[dbo].[lpps_queryfile_SU] ([rldgcoy],[sacscode],[rldgpfx],[rldgacct],[origcurr],[sacstyp],[sacscurbal],[user_profile],[job_name],[datime],[statcode],[upl_date],[upl_name]) values(:rldgcoy,:sacscode,:rldgpfx,:rldgacct,:origcurr,:sacstyp,:sacscurbal,:userprofile,:jobname,:datime,:statcode,(SELECT CAST( GETDATE() AS Date )),('"
+//		String sql = "insert into [payout].[dbo].[lpps_queryfile_SU] ([rldgcoy],[sacscode],[rldgpfx],[rldgacct],[origcurr],[sacstyp],[sacscurbal],[user_profile],[job_name],[datime],[statcode],[upl_date],[upl_name]) "
+//				+ "values(:rldgcoy,:sacscode,:rldgpfx,:rldgacct,:origcurr,:sacstyp,:sacscurbal,:userprofile,:jobname,:datime,:statcode,(SELECT CAST( GETDATE() AS Date )),('"
+//				+ username + "'))";
+
+		String sql = "INSERT INTO [payout].[dbo].[lpps_queryfile_SU_New] (ContractNumber,  ClientNumber,  Sacscode,  Sacstyp,  Sacscurbal,  TranDate,  ProductCode,   ProductName,  "
+				+ " JobName,   UserProfile,   [CurrentData],   Day,   ChannelDescription,[upl_date],[upl_name])"
+				+ "values(:contractnumber,:clientnumber,:sacscode,:sacstyp,:sacscurbal,:trandate,:productcode,:productname,"
+				+ ":jobname,:userprofile,:currentdata,:day,:channeldescription,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
 		jdbctemplate.update("update tbl_surrender set lpps_amount =null");
 
 		jdbctemplate.update(
-				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU b where a.policyno = b.rldgacct");
+				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU_New b where a.policyno = b.ContractNumber");
 
 		jdbctemplate.update(
 				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
