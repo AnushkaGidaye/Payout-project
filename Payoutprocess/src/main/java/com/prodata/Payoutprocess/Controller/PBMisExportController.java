@@ -14,10 +14,12 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpSession;
 
@@ -1093,25 +1095,25 @@ public class PBMisExportController implements ExportProcessor{
 		XSSFCell totalBCell6 = TotalBRow.createCell(6);
 
 		totalBCell.setCellValue("Grand Total");
-		totalBCell.setCellStyle(style33);
+		totalBCell.setCellStyle(style30);
 
 		totalBCell1.setCellValue("");
-		totalBCell1.setCellStyle(style33);
+		totalBCell1.setCellStyle(style30);
 
 		totalBCell2.setCellValue(formatter.format(TB0));
-		totalBCell2.setCellStyle(style32);
+		totalBCell2.setCellStyle(styleRighAligngt);
 
 		totalBCell3.setCellValue(formatter.format(TB1));
-		totalBCell3.setCellStyle(style32);
+		totalBCell3.setCellStyle(styleRighAligngt);
 
 		totalBCell4.setCellValue(formatter.format(TB2));
-		totalBCell4.setCellStyle(style32);
+		totalBCell4.setCellStyle(styleRighAligngt);
 
 		totalBCell5.setCellValue(formatter.format(TB2M));
-		totalBCell5.setCellStyle(style32);
+		totalBCell5.setCellStyle(styleRighAligngt);
 
 		totalBCell6.setCellValue(formatter.format(GTB));
-		totalBCell6.setCellStyle(style32);
+		totalBCell6.setCellStyle(styleRighAligngt);
 
 
 		
@@ -1124,6 +1126,8 @@ public class PBMisExportController implements ExportProcessor{
 		++prorow;
 		
 		List<PbModel> CSUStatus=policyBajarRepoImpl.MisCsuCorresStatus();
+		
+		
 		
 		
 
@@ -1249,10 +1253,15 @@ public class PBMisExportController implements ExportProcessor{
 		headerCell08.setCellValue("Grand Total");
 		headerCell08.setCellStyle(style30);
 		
+	
+		
 		
 		int disPolSta0=0,disPolSta1=0,disPolSta2=0,disPolSta2M=0,disPol=0;
 		String disStatus="";
 //		String DisPolHoldStatus="Policy On Hold";
+	
+		
+
 	
 		
 		List<PbPivotModel> cusCorresStatusList=new ArrayList<>();
@@ -1303,15 +1312,15 @@ public class PBMisExportController implements ExportProcessor{
 		       String.valueOf(disPol));
 		cusCorresStatusList.add(pbModelph);
 		
-		
-		Collections.sort(cusCorresStatusList,new Comparator<PbPivotModel>() {
-
-			@Override
-			public int compare(PbPivotModel a1, PbPivotModel a2) {
-				return Integer.parseInt(a2.getgTotal())-Integer.parseInt(a1.getgTotal());
-			}
-		
-		});
+//		
+//		Collections.sort(cusCorresStatusList,new Comparator<PbPivotModel>() {
+//
+//			@Override
+//			public int compare(PbPivotModel a1, PbPivotModel a2) {
+//				return Integer.parseInt(a2.getgTotal())-Integer.parseInt(a1.getgTotal());
+//			}
+//		
+//		});
 		
 		for(PbPivotModel model: cusCorresStatusList) {
 
@@ -1367,24 +1376,24 @@ public class PBMisExportController implements ExportProcessor{
 		XSSFCell totalBCell6 = TotalBRow.createCell(5);
 
 		totalBCell.setCellValue("Grand Total");
-		totalBCell.setCellStyle(style33);
+		totalBCell.setCellStyle(style30);
 
 	
 
 		totalBCell2.setCellValue(formatter.format(TB0));
-		totalBCell2.setCellStyle(style32);
+		totalBCell2.setCellStyle(styleRighAligngt);
 
 		totalBCell3.setCellValue(formatter.format(TB1));
-		totalBCell3.setCellStyle(style32);
+		totalBCell3.setCellStyle(styleRighAligngt);
 
 		totalBCell4.setCellValue(formatter.format(TB2));
-		totalBCell4.setCellStyle(style32);
+		totalBCell4.setCellStyle(styleRighAligngt);
 
 		totalBCell5.setCellValue(formatter.format(TB2M));
-		totalBCell5.setCellStyle(style32);
+		totalBCell5.setCellStyle(styleRighAligngt);
 
 		totalBCell6.setCellValue(formatter.format(GTB));
-		totalBCell6.setCellStyle(style32);
+		totalBCell6.setCellStyle(styleRighAligngt);
 
 		
 	
@@ -1583,15 +1592,15 @@ public class PBMisExportController implements ExportProcessor{
 		cusCorresStatusList.add(pbModelph);
 		
 		
-		Collections.sort(cusCorresStatusList,new Comparator<PbPivotModel>() {
-
-			@Override
-			public int compare(PbPivotModel a1, PbPivotModel a2) {
-				return Integer.parseInt(a2.getgTotal())-Integer.parseInt(a1.getgTotal());
-			}
-		
-		});
-		
+//		Collections.sort(cusCorresStatusList,new Comparator<PbPivotModel>() {
+//
+//			@Override
+//			public int compare(PbPivotModel a1, PbPivotModel a2) {
+//				return Integer.parseInt(a2.getgTotal())-Integer.parseInt(a1.getgTotal());
+//			}
+//		
+//		});
+//		
 		for(PbPivotModel model: cusCorresStatusList) {
 
   			XSSFRow rowHeadernri = sheet1.createRow(++prorow);
@@ -1646,24 +1655,24 @@ public class PBMisExportController implements ExportProcessor{
 		XSSFCell totalBCell6 = TotalBRow.createCell(5);
 
 		totalBCell.setCellValue("Grand Total");
-		totalBCell.setCellStyle(style33);
+		totalBCell.setCellStyle(style30);
 
 	
 
 		totalBCell2.setCellValue(formatter.format(TB0));
-		totalBCell2.setCellStyle(style32);
+		totalBCell2.setCellStyle(styleRighAligngt);
 
 		totalBCell3.setCellValue(formatter.format(TB1));
-		totalBCell3.setCellStyle(style32);
+		totalBCell3.setCellStyle(styleRighAligngt);
 
 		totalBCell4.setCellValue(formatter.format(TB2));
-		totalBCell4.setCellStyle(style32);
+		totalBCell4.setCellStyle(styleRighAligngt);
 
 		totalBCell5.setCellValue(formatter.format(TB2M));
-		totalBCell5.setCellStyle(style32);
+		totalBCell5.setCellStyle(styleRighAligngt);
 
 		totalBCell6.setCellValue(formatter.format(GTB));
-		totalBCell6.setCellStyle(style32);
+		totalBCell6.setCellStyle(styleRighAligngt);
 
 		
 	
@@ -1690,7 +1699,7 @@ public class PBMisExportController implements ExportProcessor{
 		Map<String, Map<String, String>> pbMISMap = new HashMap();
 		
 		for(PbPivotModel pbModel : pbDisStatus) {
-			 System.out.println("Before "+pbModel.getRecvdDate());
+//			 System.out.println("Before "+pbModel.getRecvdDate());
 			
 			Map<String, String> payModeMap =  pbMISMap.get(pbModel.getRecvdDate());
 			if(payModeMap == null) {
@@ -1716,26 +1725,36 @@ public class PBMisExportController implements ExportProcessor{
 		
 		XSSFRow rowHeader02 = sheet1.createRow(++prorow);
 		XSSFCell headerCell02 = rowHeader02.createCell(0);
-		XSSFCell headerCell04 = rowHeader02.createCell(1);
-		XSSFCell headerCell05 = rowHeader02.createCell(4);
-		XSSFCell headerCell06 = rowHeader02.createCell(7);
-		XSSFCell headerCell07 = rowHeader02.createCell(10);
-		XSSFCell headerCell08 = rowHeader02.createCell(13);
+		XSSFCell headerCell03 = rowHeader02.createCell(1);
+		XSSFCell headerCell04 = rowHeader02.createCell(2);
+		XSSFCell headerCell05 = rowHeader02.createCell(3);
+		XSSFCell headerCell06 = rowHeader02.createCell(4);
+		XSSFCell headerCell07 = rowHeader02.createCell(5);
+		XSSFCell headerCell08 = rowHeader02.createCell(6);
+		XSSFCell headerCell09 = rowHeader02.createCell(7);
+		XSSFCell headerCell10 = rowHeader02.createCell(8);
+		XSSFCell headerCell11 = rowHeader02.createCell(9);
+		XSSFCell headerCell12 = rowHeader02.createCell(10);
+		XSSFCell headerCell13 = rowHeader02.createCell(11);
+		XSSFCell headerCell14 = rowHeader02.createCell(12);
+		XSSFCell headerCell15 = rowHeader02.createCell(13);
 		
 		
 		XSSFRow rowHeader03 = sheet1.createRow(++prorow);
-		XSSFCell headerCell10 = rowHeader03.createCell(1);
-		XSSFCell headerCell11 = rowHeader03.createCell(2);
-		XSSFCell headerCell12 = rowHeader03.createCell(3);
-		XSSFCell headerCell13 = rowHeader03.createCell(4);
-		XSSFCell headerCell14 = rowHeader03.createCell(5);
-		XSSFCell headerCell15 = rowHeader03.createCell(6);
-		XSSFCell headerCell16 = rowHeader03.createCell(7);
-		XSSFCell headerCell17 = rowHeader03.createCell(8);
-		XSSFCell headerCell18 = rowHeader03.createCell(9);
-		XSSFCell headerCell19 = rowHeader03.createCell(10);
-		XSSFCell headerCell20 = rowHeader03.createCell(11);
-		XSSFCell headerCell21 = rowHeader03.createCell(12);
+        XSSFCell headerCell16 = rowHeader03.createCell(0);
+		XSSFCell headerCell17 = rowHeader03.createCell(1);
+		XSSFCell headerCell18 = rowHeader03.createCell(2);
+		XSSFCell headerCell19 = rowHeader03.createCell(3);
+		XSSFCell headerCell20 = rowHeader03.createCell(4);
+		XSSFCell headerCell21 = rowHeader03.createCell(5);
+		XSSFCell headerCell22 = rowHeader03.createCell(6);
+		XSSFCell headerCell23 = rowHeader03.createCell(7);
+		XSSFCell headerCell24 = rowHeader03.createCell(8);
+		XSSFCell headerCell25 = rowHeader03.createCell(9);
+		XSSFCell headerCell26 = rowHeader03.createCell(10);
+		XSSFCell headerCell27 = rowHeader03.createCell(11);
+		XSSFCell headerCell28 = rowHeader03.createCell(12);
+		XSSFCell headerCell29 = rowHeader03.createCell(13);
 
 	
 		
@@ -1840,59 +1859,89 @@ public class PBMisExportController implements ExportProcessor{
 		headerCell02.setCellStyle(style30);
 
 
-		headerCell04.setCellValue("T + 0");
+		headerCell03.setCellValue("T + 0");
+		headerCell03.setCellStyle(style30);
+
+		headerCell04.setCellValue(" ");
 		headerCell04.setCellStyle(style30);
-
-		headerCell05.setCellValue("T + 1");
-		headerCell05.setCellStyle(style30);
-
-		headerCell06.setCellValue("T + 2");
-		headerCell06.setCellStyle(style30);
-
-		headerCell07.setCellValue("> 2 days");
-		headerCell07.setCellStyle(style30);
-
-		headerCell08.setCellValue("Grand Total");
-		headerCell08.setCellStyle(style30);
 		
-		headerCell10.setCellValue("EFT Processed");
-		headerCell10.setCellStyle(style30);
+		headerCell05.setCellValue(" ");
+		headerCell05.setCellStyle(style30);
+		
+		headerCell06.setCellValue("T + 1");
+		headerCell06.setCellStyle(style30);
+		
+		headerCell07.setCellValue(" ");
+		headerCell07.setCellStyle(style30);
+		
+		headerCell08.setCellValue(" ");
+		headerCell08.setCellStyle(style30);
 
-		headerCell11.setCellValue("Other than EFT");
+		headerCell09.setCellValue("T + 2");
+		headerCell09.setCellStyle(style30);
+		
+		headerCell10.setCellValue(" ");
+		headerCell10.setCellStyle(style30);
+		
+		headerCell11.setCellValue(" ");
 		headerCell11.setCellStyle(style30);
 
-
-		headerCell12.setCellValue("Policy On Hold");
+		headerCell12.setCellValue("> 2 days");
 		headerCell12.setCellStyle(style30);
-
-		headerCell13.setCellValue("EFT Processed");
+		
+		headerCell13.setCellValue(" ");
 		headerCell13.setCellStyle(style30);
-
-		headerCell14.setCellValue("Other than EFT");
+		
+		headerCell14.setCellValue(" ");
 		headerCell14.setCellStyle(style30);
 
-		headerCell15.setCellValue("Policy On Hold");
+		headerCell15.setCellValue("Grand Total");
 		headerCell15.setCellStyle(style30);
-
-		headerCell16.setCellValue("EFT Processed");
+		
+		headerCell16.setCellValue(" ");
 		headerCell16.setCellStyle(style30);
 		
-		headerCell17.setCellValue("Other than EFT");
+		headerCell17.setCellValue("EFT Processed");
 		headerCell17.setCellStyle(style30);
 
-		headerCell18.setCellValue("Policy On Hold");
+		headerCell18.setCellValue("Other than EFT");
 		headerCell18.setCellStyle(style30);
-		
-		headerCell19.setCellValue("EFT Processed");
+
+
+		headerCell19.setCellValue("Policy On Hold");
 		headerCell19.setCellStyle(style30);
-		
-		headerCell20.setCellValue("Other than EFT");
+
+		headerCell20.setCellValue("EFT Processed");
 		headerCell20.setCellStyle(style30);
 
-		headerCell21.setCellValue("Policy On Hold");
+		headerCell21.setCellValue("Other than EFT");
 		headerCell21.setCellStyle(style30);
+
+		headerCell22.setCellValue("Policy On Hold");
+		headerCell22.setCellStyle(style30);
+
+		headerCell23.setCellValue("EFT Processed");
+		headerCell23.setCellStyle(style30);
+		
+		headerCell24.setCellValue("Other than EFT");
+		headerCell24.setCellStyle(style30);
+
+		headerCell25.setCellValue("Policy On Hold");
+		headerCell25.setCellStyle(style30);
+		
+		headerCell26.setCellValue("EFT Processed");
+		headerCell26.setCellStyle(style30);
+		
+		headerCell27.setCellValue("Other than EFT");
+		headerCell27.setCellStyle(style30);
+
+		headerCell28.setCellValue("Policy On Hold");
+		headerCell28.setCellStyle(style30);
 		
 		
+		
+		headerCell29.setCellValue(" ");
+		headerCell29.setCellStyle(style30);
 		
 		int disPolSta0=0,disPolSta1=0,disPolSta2=0,disPolSta2M=0,disPol=0;
 		String disStatus="";
@@ -1903,49 +1952,56 @@ public class PBMisExportController implements ExportProcessor{
 //		    System.out.println(" "+model.getRecvdDate());
 //		}
 		
-	      Collections.sort(pbDisStatus,new Comparator<PbPivotModel>() {
-
-			@Override
-			public int compare(PbPivotModel a1, PbPivotModel a2) {
-				SimpleDateFormat dateFormat=new SimpleDateFormat("dd-MM-yyyy");
-				try {
-					Date date1=dateFormat.parse(a1.getRecvdDate());
-					Date date2=dateFormat.parse(a2.getRecvdDate());
-					 System.out.println("Comparing: " + date1 + " and " + date2);
-					return date1.compareTo(date2);
-					
-					
-				}catch(ParseException e){
-					
-					throw new IllegalArgumentException("Invalid date format",e);
-				}
-//				return Integer.parseInt(a2.getRecvdDate())-Integer.parseInt(a1.getRecvdDate());
-			}
+//	      Collections.sort(pbDisStatus,new Comparator<PbPivotModel>() {
+//
+//			@Override
+//			public int compare(PbPivotModel a1, PbPivotModel a2) {
+//				SimpleDateFormat dateFormat=new SimpleDateFormat("dd-MM-yyyy");
+//				try {
+//					Date date1=dateFormat.parse(a1.getRecvdDate());
+//					Date date2=dateFormat.parse(a2.getRecvdDate());
+//					 System.out.println("Comparing: " + date1 + " and " + date2);
+//					return date1.compareTo(date2);
+//					
+//					
+//				}catch(ParseException e){
+//					
+//					throw new IllegalArgumentException("Invalid date format",e);
+//				}
+////				return Integer.parseInt(a2.getRecvdDate())-Integer.parseInt(a1.getRecvdDate());
+//			}
+//		
+//		});
 		
-		});
 		
 		
+//		LinkedHashMap sortedMap = pbMISMap.entrySet().stream().sorted((i1, i2) -> i2.getKey().compareTo(i2.getKey()))
+//				.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e2, LinkedHashMap::new));
+		
+		List<String> sortedKeys = new ArrayList<>(pbMISMap.keySet());
+		
+		Collections.sort(sortedKeys);
 		
 		Set<Entry<String, Map<String, String>>> entrySet = pbMISMap.entrySet();
 		
 		
-		for(Map.Entry entry : entrySet) {
+		for(String key: sortedKeys) {
 			
-			String date = entry.getKey().toString();
+			//String date = pbMISMap.getKey().toString();
 			
-			Map<String, String> valueMap = (Map<String, String>) entry.getValue();
+			Map<String, String> valueMap = (Map<String, String>) pbMISMap.get(key);
             String t0Val = valueMap.get("T + 0#EFT Processed") == null ? "" : valueMap.get("T + 0#EFT Processed");
-			String t0PolHoldVal = valueMap.get("T + 0#Policy On Hold") == null ? "" : valueMap.get("T + 0#Policy On Hold");
 			String t0OtherEFTVal = valueMap.get("T + 0#Other than EFT") == null ? "" : valueMap.get("T + 0#Other than EFT");
+            String t0PolHoldVal = valueMap.get("T + 0#Policy On Hold") == null ? "" : valueMap.get("T + 0#Policy On Hold");
 			String t1Val = valueMap.get("T + 1#EFT Processed") == null ? "" : valueMap.get("T + 1#EFT Processed");
-			String t1PolHoldVal = valueMap.get("T + 1#Policy On Hold") == null ? "" : valueMap.get("T + 1#Policy On Hold");
 			String t1OtherEFTVal = valueMap.get("T + 1#Other than EFT") == null ? "" : valueMap.get("T + 1#Other than EFT");
-			String t2Val = valueMap.get("T + 2#EFT Processed") == null ? "" : valueMap.get("T + 2#EFT Processed");
-			String t2PolHoldVal = valueMap.get("T + 2#Policy On Hold") == null ? "" : valueMap.get("T + 2#Policy On Hold");
+			String t1PolHoldVal = valueMap.get("T + 1#Policy On Hold") == null ? "" : valueMap.get("T + 1#Policy On Hold");
+            String t2Val = valueMap.get("T + 2#EFT Processed") == null ? "" : valueMap.get("T + 2#EFT Processed");
 			String t2OtherEFTVal = valueMap.get("T + 2#Other than EFT") == null ? "" : valueMap.get("T + 2#Other than EFT");
-			String t3Val = valueMap.get("T + 0#EFT Processed") == null ? "" : valueMap.get("T + 0#EFT Processed");
-			String t3PolHoldVal = valueMap.get("T + 0#Policy On Hold") == null ? "" : valueMap.get("T + 0#Policy On Hold");
-			String t3OtherEFTVal = valueMap.get("T + 0#Other than EFT") == null ? "" : valueMap.get("T + 0#Other than EFT");
+            String t2PolHoldVal = valueMap.get("T + 2#Policy On Hold") == null ? "" : valueMap.get("T + 2#Policy On Hold");
+			String t3Val = valueMap.get("> 2 days#EFT Processed") == null ? "" : valueMap.get("> 2 days#EFT Processed");
+			String t3OtherEFTVal = valueMap.get("> 2 days#Other than EFT") == null ? "" : valueMap.get("> 2 days#Other than EFT");
+            String t3PolHoldVal = valueMap.get("> 2 days#Policy On Hold") == null ? "" : valueMap.get("> 2 days#Policy On Hold");
 		
 			int t0Total = (t0Val.isEmpty() ? 0 : Integer.parseInt(t0Val)) +
 			              (t0PolHoldVal.isEmpty() ? 0 : Integer.parseInt(t0PolHoldVal)) +
@@ -1981,17 +2037,17 @@ public class PBMisExportController implements ExportProcessor{
 
 
 			
-			headerCellnris.setCellValue(date);
+			headerCellnris.setCellValue(key);
 			headerCellnris.setCellStyle(style31);
 			
 			headerCellnris0.setCellValue(t0Val);
 			headerCellnris0.setCellStyle(styleRighAlign);
 
 
-		    headerCellnris1.setCellValue(t0PolHoldVal);
+		    headerCellnris1.setCellValue(t0OtherEFTVal);
 			headerCellnris1.setCellStyle(styleRighAlign);
 
-			headerCellnris2.setCellValue(t0OtherEFTVal);
+			headerCellnris2.setCellValue(t0PolHoldVal);
 			headerCellnris2.setCellStyle(styleRighAlign);
 			
 
@@ -1999,39 +2055,39 @@ public class PBMisExportController implements ExportProcessor{
 			headerCellnris3.setCellStyle(styleRighAlign);
 
 
-			headerCellnris3.setCellValue(t1Val);
-			headerCellnris3.setCellStyle(styleRighAlign);
-			
-
-			headerCellnris4.setCellValue(t1PolHoldVal);
+			headerCellnris4.setCellValue(t1OtherEFTVal);
 			headerCellnris4.setCellStyle(styleRighAlign);
+			
 
-
-			headerCellnris5.setCellValue(t1OtherEFTVal);
+			headerCellnris5.setCellValue(t1PolHoldVal);
 			headerCellnris5.setCellStyle(styleRighAlign);
-			
-			
+
+
 			headerCellnris6.setCellValue(t2Val);
-			headerCellnris6.setCellStyle(style31);
+			headerCellnris6.setCellStyle(styleRighAlign);
+			
+			
+			headerCellnris7.setCellValue(t2OtherEFTVal);
+			headerCellnris7.setCellStyle(style31);
 
-		    headerCellnris7.setCellValue(t2PolHoldVal);
-			headerCellnris7.setCellStyle(styleRighAlign);
-
-			headerCellnris8.setCellValue(t2OtherEFTVal);
+		    headerCellnris8.setCellValue(t2PolHoldVal);
 			headerCellnris8.setCellStyle(styleRighAlign);
 
 			headerCellnris9.setCellValue(t3Val);
 			headerCellnris9.setCellStyle(styleRighAlign);
 
-			headerCellnris10.setCellValue(t3PolHoldVal);
+			headerCellnris10.setCellValue(t3OtherEFTVal);
 			headerCellnris10.setCellStyle(styleRighAlign);
 
-
-			headerCellnris11.setCellValue(t3OtherEFTVal);
+			headerCellnris11.setCellValue(t3PolHoldVal);
 			headerCellnris11.setCellStyle(styleRighAlign);
-			
+
+
 			headerCellnris12.setCellValue(grandTotal);
 			headerCellnris12.setCellStyle(styleRighAlign);
+			
+//			headerCellnris13.setCellValue(grandTotal);
+//			headerCellnris13.setCellStyle(styleRighAlign);
 
 				
   }
@@ -2050,12 +2106,12 @@ public class PBMisExportController implements ExportProcessor{
 		int T1Poli=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='Policy On Hold'  and disbursal_date_ageing_call_log_date='T + 1'", Integer.class);
         
 		int T2EFT=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='EFT Processed'  and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
-        int T2Oth=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='EFT Processed'  and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
-		int T2Poli=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='EFT Processed'  and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
+        int T2Oth=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='Other than EFT'  and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
+		int T2Poli=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='Policy On Hold'  and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
 
 		int T2MEFT=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='EFT Processed'  and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
-        int T2Moth=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='EFT Processed'  and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
-		int T2MPoli=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='EFT Processed'  and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
+        int T2Moth=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='Other than EFT'  and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
+		int T2MPoli=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where payment_mode='Policy On Hold'  and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
 
 		XSSFRow TotalBRow = sheet1.createRow(prorow);
 		XSSFCell totalBCell = TotalBRow.createCell(0);
@@ -2075,46 +2131,46 @@ public class PBMisExportController implements ExportProcessor{
 
  
 		totalBCell.setCellValue("Grand Total");
-		totalBCell.setCellStyle(style33);
+		totalBCell.setCellStyle(style30);
 
 	    totalBCell2.setCellValue(formatter.format(T0EFT));
-		totalBCell2.setCellStyle(style32);
+		totalBCell2.setCellStyle(styleRighAligngt);
 
 		totalBCell3.setCellValue(formatter.format(T0Oth));
-		totalBCell3.setCellStyle(style32);
+		totalBCell3.setCellStyle(styleRighAligngt);
 
 		totalBCell4.setCellValue(formatter.format(T0Poli));
-		totalBCell4.setCellStyle(style32);
+		totalBCell4.setCellStyle(styleRighAligngt);
 
 		totalBCell5.setCellValue(formatter.format(T1EFT));
-		totalBCell5.setCellStyle(style32);
+		totalBCell5.setCellStyle(styleRighAligngt);
 
 		totalBCell6.setCellValue(formatter.format(T1Oth));
-		totalBCell6.setCellStyle(style32);
+		totalBCell6.setCellStyle(styleRighAligngt);
 
 		totalBCell7.setCellValue(formatter.format(T1Poli));
-		totalBCell7.setCellStyle(style32);
+		totalBCell7.setCellStyle(styleRighAligngt);
 
 		totalBCell8.setCellValue(formatter.format(T2EFT));
-		totalBCell8.setCellStyle(style32);
+		totalBCell8.setCellStyle(styleRighAligngt);
 
 		totalBCell9.setCellValue(formatter.format(T2Oth));
-		totalBCell9.setCellStyle(style32);
+		totalBCell9.setCellStyle(styleRighAligngt);
 
 		totalBCell10.setCellValue(formatter.format(T2Poli));
-		totalBCell10.setCellStyle(style32);
+		totalBCell10.setCellStyle(styleRighAligngt);
 
 		totalBCell11.setCellValue(formatter.format(T2MEFT));
-		totalBCell11.setCellStyle(style32);
+		totalBCell11.setCellStyle(styleRighAligngt);
 
 		totalBCell12.setCellValue(formatter.format(T2Moth));
-		totalBCell12.setCellStyle(style32);
+		totalBCell12.setCellStyle(styleRighAligngt);
 
         totalBCell13.setCellValue(formatter.format(T2MPoli));
-		totalBCell13.setCellStyle(style32);
+		totalBCell13.setCellStyle(styleRighAligngt);
 
 	    totalBCell14.setCellValue(formatter.format(T0EFT+T0Oth+T0Poli+T1EFT+T1Oth+T1Poli+T2EFT+T2Oth+T2Poli+T2MEFT+T2Moth+T2MPoli));
-		totalBCell14.setCellStyle(style32);
+		totalBCell14.setCellStyle(styleRighAligngt);
 
       
 		
