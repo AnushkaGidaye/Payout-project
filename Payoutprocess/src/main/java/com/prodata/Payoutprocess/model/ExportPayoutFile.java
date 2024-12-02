@@ -5,19 +5,21 @@ public class ExportPayoutFile {
 	String contractnumber, maturitydate, type, appno, calldesc, recvd, epmac, truefasle, mandaterefno, reqntype,
 			effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1, mode, nmcode, deathdate,
 			srcebus, trusteeclientid, trusteename, assigneeid, assigneename, clientnumber, custfullname, rs1name,
-			rs1status, remark;
+			rs1status, remark,t180finalremark, t180disreason, t180sampler, t180maker, t180checker, t180samplingDate,
+			t190finalRemark, t190DisReason, t190SamplingName, t190SamplingDate;
 
 	public ExportPayoutFile() {
 
 	}
-
+ 
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
 			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
 			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
 			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
-			String rs1status, String remark) {
-		super();
+			String rs1status, String t180finalremark, String t180disreason, String t180sampler,
+			String t180maker, String t180checker, String t180samplingDate, String remark, String t190DisReason,
+			String t190SamplingName, String t190SamplingDate) {
 		this.contractnumber = contractnumber;
 		this.maturitydate = maturitydate;
 		this.type = type;
@@ -47,8 +49,59 @@ public class ExportPayoutFile {
 		this.custfullname = custfullname;
 		this.rs1name = rs1name;
 		this.rs1status = rs1status;
+		this.t180finalremark = t180finalremark;
+		this.t180disreason = t180disreason;
+		this.t180sampler = t180sampler;
+		this.t180maker = t180maker;
+		this.t180checker = t180checker;
+		this.t180samplingDate = t180samplingDate;
 		this.remark = remark;
+ 		this.t190DisReason = t190DisReason;
+		this.t190SamplingName = t190SamplingName;
+		this.t190SamplingDate = t190SamplingDate;
 	}
+
+	
+	
+	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
+			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
+			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
+			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
+			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
+			String rs1status,String remark) {
+		this.contractnumber = contractnumber;
+		this.maturitydate = maturitydate;
+		this.type = type;
+		this.appno = appno;
+		this.calldesc = calldesc;
+		this.recvd = recvd;
+		this.epmac = epmac;
+		this.truefasle = truefasle;
+		this.mandaterefno = mandaterefno;
+		this.reqntype = reqntype;
+		this.effectivedate = effectivedate;
+		this.bankacc = bankacc;
+		this.bankaccno = bankaccno;
+		this.mandatestatus = mandatestatus;
+		this.ifsccode = ifsccode;
+		this.newifsc = newifsc;
+		this.type1 = type1;
+		this.mode = mode;
+		this.nmcode = nmcode;
+		this.deathdate = deathdate;
+		this.srcebus = srcebus;
+		this.trusteeclientid = trusteeclientid;
+		this.trusteename = trusteename;
+		this.assigneeid = assigneeid;
+		this.assigneename = assigneename;
+		this.clientnumber = clientnumber;
+		this.custfullname = custfullname;
+		this.rs1name = rs1name;
+		this.rs1status = rs1status;
+		this.remark = remark; 
+	}
+
+
 
 	public String getContractnumber() {
 		return contractnumber;
@@ -290,17 +343,102 @@ public class ExportPayoutFile {
 		this.remark = remark;
 	}
 
+	
+	public String getT180finalremark() {
+		return t180finalremark;
+	}
+
+	public void setT180finalremark(String t180finalremark) {
+		this.t180finalremark = t180finalremark;
+	}
+
+	public String getT180disreason() {
+		return t180disreason;
+	}
+
+	public void setT180disreason(String t180disreason) {
+		this.t180disreason = t180disreason;
+	}
+
+	public String getT180sampler() {
+		return t180sampler;
+	}
+
+	public void setT180sampler(String t180sampler) {
+		this.t180sampler = t180sampler;
+	}
+
+	public String getT180maker() {
+		return t180maker;
+	}
+
+	public void setT180maker(String t180maker) {
+		this.t180maker = t180maker;
+	}
+
+	public String getT180checker() {
+		return t180checker;
+	}
+
+	public void setT180checker(String t180checker) {
+		this.t180checker = t180checker;
+	}
+
+	public String getT180samplingDate() {
+		return t180samplingDate;
+	}
+
+	public void setT180samplingDate(String t180samplingDate) {
+		this.t180samplingDate = t180samplingDate;
+	}
+
+	public String getT190finalRemark() {
+		return t190finalRemark;
+	}
+
+	public void setT190finalRemark(String t190finalRemark) {
+		this.t190finalRemark = t190finalRemark;
+	}
+
+	public String getT190DisReason() {
+		return t190DisReason;
+	}
+
+	public void setT190DisReason(String t190DisReason) {
+		this.t190DisReason = t190DisReason;
+	}
+
+	public String getT190SamplingName() {
+		return t190SamplingName;
+	}
+
+	public void setT190SamplingName(String t190SamplingName) {
+		this.t190SamplingName = t190SamplingName;
+	}
+
+	public String getT190SamplingDate() {
+		return t190SamplingDate;
+	}
+
+	public void setT190SamplingDate(String t190SamplingDate) {
+		this.t190SamplingDate = t190SamplingDate;
+	}
+
 	@Override
 	public String toString() {
-		return "Payoutfilemodel [contractnumber=" + contractnumber + ", maturitydate=" + maturitydate + ", type=" + type
-				+ ", appno=" + appno + ", calldesc=" + calldesc + ", recvd=" + recvd + ", epmac=" + epmac
+		return "ExportPayoutFile [contractnumber=" + contractnumber + ", maturitydate=" + maturitydate + ", type="
+				+ type + ", appno=" + appno + ", calldesc=" + calldesc + ", recvd=" + recvd + ", epmac=" + epmac
 				+ ", truefasle=" + truefasle + ", mandaterefno=" + mandaterefno + ", reqntype=" + reqntype
 				+ ", effectivedate=" + effectivedate + ", bankacc=" + bankacc + ", bankaccno=" + bankaccno
 				+ ", mandatestatus=" + mandatestatus + ", ifsccode=" + ifsccode + ", newifsc=" + newifsc + ", type1="
 				+ type1 + ", mode=" + mode + ", nmcode=" + nmcode + ", deathdate=" + deathdate + ", srcebus=" + srcebus
 				+ ", trusteeclientid=" + trusteeclientid + ", trusteename=" + trusteename + ", assigneeid=" + assigneeid
 				+ ", assigneename=" + assigneename + ", clientnumber=" + clientnumber + ", custfullname=" + custfullname
-				+ ", rs1name=" + rs1name + ", rs1status=" + rs1status + ", remark=" + remark + "]";
+				+ ", rs1name=" + rs1name + ", rs1status=" + rs1status + ", remark=" + remark + ", t180finalremark="
+				+ t180finalremark + ", t180disreason=" + t180disreason + ", t180sampler=" + t180sampler + ", t180maker="
+				+ t180maker + ", t180checker=" + t180checker + ", t180samplingDate=" + t180samplingDate
+				+ ", t190finalRemark=" + t190finalRemark + ", t190DisReason=" + t190DisReason + ", t190SamplingName="
+				+ t190SamplingName + ", t190SamplingDate=" + t190SamplingDate + "]";
 	}
 
 }

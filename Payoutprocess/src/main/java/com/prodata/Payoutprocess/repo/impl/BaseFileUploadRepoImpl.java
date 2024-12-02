@@ -227,19 +227,19 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	public List<BaseFileStatus> getReport(String startDate, String endDate, String empList) {
 
 		double countpartialok = jdbctemplate.queryForObject(
-				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark = 'Partial OK'",
+				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag in ('N','D') and remark = 'Partial OK'",
 				Integer.class, startDate, endDate, empList);
 		double i = 4;
 		double newcount = countpartialok / i;
 
 		double countneedtobecheck = jdbctemplate.queryForObject(
-				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark='Need To Be Check'",
+				"select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag in ('N','D') and remark='Need To Be Check'",
 				Integer.class, startDate, endDate, empList);
 
 		double addtotalcount = countneedtobecheck + newcount;
 
 		return jdbctemplate.query(
-				"select distinct (select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark='Partial OK') as partialDone,(select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag='N' and remark='Need To Be Check') as needToBeCheckDone,(select distinct assignto from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=?) as username,"
+				"select distinct (select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag in ('N','D') and remark='Partial OK') as partialDone,(select count(*) as count from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=? and flag in ('N','D') and remark='Need To Be Check') as needToBeCheckDone,(select distinct assignto from [payout].[dbo].[payoutfile] where convert(date,[processdate],105) between ? AND ? and assignto=?) as username,"
 						+ addtotalcount + " from [payout].[dbo].[payoutfile]",
 				new reportRowMapper(), startDate, endDate, empList, startDate, endDate, empList, startDate, endDate,
 				empList);

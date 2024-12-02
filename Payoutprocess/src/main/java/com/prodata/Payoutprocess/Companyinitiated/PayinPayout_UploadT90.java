@@ -112,7 +112,7 @@ public class PayinPayout_UploadT90   implements UploadProcessor {
 			e.printStackTrace();
 			return "column";
 		}
-		return "payoutpayin T30 sucess";
+		return "payoutpayin T90 sucess";
 	}
 
 	public boolean validateHeader(List<String> allHeader) {

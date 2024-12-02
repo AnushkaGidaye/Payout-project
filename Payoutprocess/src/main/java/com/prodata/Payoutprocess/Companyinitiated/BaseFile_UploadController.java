@@ -207,11 +207,21 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");
 
-		} else if (response.equals("payoutpayin T30 sucess")) {
+		}
+		
+		
+		else if (response.equals("payoutpayin T30 sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin T30 File Sucessfully Uploaded");
 
-		} else if (response.equals("payout sucess")) {
+		} 
+		
+		else if (response.equals("payoutpayin T90 sucess")) {
+
+			model.addAttribute("validationMessageass", "Payout_Payin T90 File Sucessfully Uploaded");
+
+		} 
+		else if (response.equals("payout sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout File Sucessfully Uploaded");
 
