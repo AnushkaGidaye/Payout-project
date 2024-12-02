@@ -237,7 +237,7 @@ public class BaseFile_T90Controller {
 		return "CompanyInitiatedT_90";
 	}
 
-	@GetMapping("/Discrepancy")
+	@GetMapping("/discrepancyCase")
 	public String Discrepancy(Model m, HttpSession s, @RequestParam("status") String status) {
 
 		try {

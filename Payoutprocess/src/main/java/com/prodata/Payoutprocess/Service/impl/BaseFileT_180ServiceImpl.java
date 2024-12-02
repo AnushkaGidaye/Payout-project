@@ -1007,6 +1007,9 @@ jdbctemplate.update(
 	jdbctemplate.update(
 			"update [payout].[dbo].[tbl_payoutfileT90] set T90_Remarks = 'One Rs Not Found' where T90_sheet_BeneName is NULL and T90_AccNo is not null and reqntype not in ('A','9','1') and convert(date,maturitydate,105) = '"
 					+ DateT01 + "'");
+	
+	jdbctemplate.update(
+			"update [payout].[dbo].[tbl_payoutfileT90] set T90_discripancyreason = discripancyreason where T90_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '"+ DateT01 + "'");
  	 
 	}
  //==========================================================================================================================		

@@ -50,7 +50,7 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 
 	@Override
 	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
-	 
+	  	
 		final String query = "select contractno,appno,reqntype,T90_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T90_discripancyreason,T90_finalRemarks,T90_assignto,T90_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT90] where T90_Remarks like'%Discre%' and TRY_CONVERT(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query2 " + query);
@@ -76,7 +76,7 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
-		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T90_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T90_sheet_BeneName,T90_bank_remark,T90_Remarks FROM [payout].[dbo].[tbl_payoutfileT90] WHERE convert(date,maturitydate,105) BETWEEN '"
+		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T90_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T90_sheet_BeneName,T90_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T90_Remarks,T90_discripancyreason,T90_assignto,T90_ProcessDate  FROM [payout].[dbo].[tbl_payoutfileT90] WHERE convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query3 " + query);
@@ -92,7 +92,8 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
 							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
-							rs.getString(29), rs.getString(30));
+							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33)
+							, rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38), rs.getString(39));
 					studentList.add(student);
 				}
 				return studentList;

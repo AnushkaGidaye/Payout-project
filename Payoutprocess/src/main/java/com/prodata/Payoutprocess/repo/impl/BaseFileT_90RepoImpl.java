@@ -9,6 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.BaseFile;
 import com.prodata.Payoutprocess.model.BaseFileStatus;
 import com.prodata.Payoutprocess.model.BaseFileT90;
 import com.prodata.Payoutprocess.repo.BaseFileT_90Repo; 
@@ -173,11 +174,11 @@ public class BaseFileT_90RepoImpl implements BaseFileT_90Repo  {
 
 		try {
 			int count = jdbctemplate.queryForObject(
-					"select count(*) from [payout].[dbo].[tbl_payoutfileT90]  where T90_Remarks =  'Discrepancy'",
+					"select count(*) from [payout].[dbo].[tbl_payoutfileT90]  where T90_Remarks like 'Disc%'  ",
 					Integer.class);
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
-						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T90_AccNo,ifsccode,T90_onersaccno,T90_sheet_BeneName,T90_onersifsc,T90_bank_status,T90_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T90_Remarks,T90_discripancyreason from [payout].[dbo].[tbl_payoutfileT90] where T90_Remarks='Discrepancy' order by maturitydate Asc",
+						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T90_AccNo,ifsccode,T90_onersaccno,T90_sheet_BeneName,T90_onersifsc,T90_bank_status,T90_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T90_Remarks,T90_discripancyreason from [payout].[dbo].[tbl_payoutfileT90] where T90_Remarks like 'Disc%' order by maturitydate Asc",
 						new BaseFileRowMapper());
 			}
 		} catch (Exception e) {
@@ -605,6 +606,19 @@ public class BaseFileT_90RepoImpl implements BaseFileT_90Repo  {
 
 			return baseFileModel;
 		}
+	}
+
+	@Override
+	public BaseFileT90 oneRsNotDone(BaseFileT90 coinitiated, String policyno) {
+
+		BaseFileT90 getData = null; 
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT90] set [T90_AccNo] = ? , [ifsccode] = ? , T90_finalRemarks = 'One Rs Not Found' , T90_Remarks='One Rs Not Found'  WHERE contractno=?",
+				coinitiated.getVaccountnumber(), coinitiated.getIfsccode(),coinitiated.getPolicyno());
+ 
+		return getData;
+
 	}
 
 

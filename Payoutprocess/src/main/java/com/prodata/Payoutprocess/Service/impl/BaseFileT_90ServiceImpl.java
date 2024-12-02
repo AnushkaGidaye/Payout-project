@@ -101,9 +101,8 @@ public class BaseFileT_90ServiceImpl implements BaseFileT_90Service {
 
 	@Override
 	public BaseFileT90 oneRsNotDone(BaseFileT90 coinitiated, String policyno) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		return basefilerepo.oneRsNotDone(coinitiated, policyno);
+		}
 
 	@Override
 	public boolean insertpartialok(BaseFileT90 coinitiated, String policyno, boolean isOneRupeeNotDone) {
