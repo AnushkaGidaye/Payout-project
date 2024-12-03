@@ -232,7 +232,7 @@ public class BaseFileT_90RepoImpl implements BaseFileT_90Repo  {
 		BaseFileT90 getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T90_AccNo,ifsccode,T90_onersaccno,T90_sheet_BeneName,T90_onersifsc,T90_bank_status,T90_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T90_Remarks,T90_discripancyreason from [payout].[dbo].[tbl_payoutfileT90] where T90_Remarks like '%Dis%' and [contractno] =  ?",
+				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T90_AccNo,ifsccode,T90_onersaccno,T90_sheet_BeneName,T90_onersifsc,T90_bank_status,T90_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T90_Remarks,T90_discripancyreason from [payout].[dbo].[tbl_payoutfileT90] where T90_Remarks like 'Dis%' and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
