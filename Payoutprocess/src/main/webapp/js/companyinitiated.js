@@ -905,6 +905,60 @@ items.forEach(function(item) {
 
 					});
 
+						
+							$("#searchT90").click(function() {
+						
+								var policyData = {};
+								policyData["policyNo"] = $("#searchpolicyNo").val();
+								policyData["status"] = $("#status").val();
+						
+								$.ajax({
+									type: "GET",
+									url: "/Payoutprocess/baseFileT_90/Search",
+									cache: false,
+									data: policyData,
+									success: function(data) {
+						
+										$("#policyno").val(data.policyno);
+										$("#clientId").val(data.clientid);
+										$("#dueDate").val(data.deuDate);
+										$("#mainPaymentMode").val(data.mainPaymentMode);
+										$("#applicationno").val(data.applicationno);
+										$("#name").val(data.customername);
+										$("#deathDate").val(data.deathDate);
+										$("#type").val(data.type);
+										$("#epmRecevDate").val(data.epmRecevDate);
+										$("#epmCallDesc").val(data.epmCallDesc);
+										$("#epmAccNumber").val(data.epmAccNumber);
+										$("#accountnumber").val(data.t90_AccNo);
+										$("#Vaccountnumber").val(data.accountnumber);
+										$("#ifscCode").val(data.ifsccode);
+										$("#nmcode").val(data.bankacc);
+										//	$("#nmcode").val(data.nmcode);
+										$("#assigneeId").val(data.assignedid);
+										$("#assignname").val(data.assignedname);
+										$("#mmicrCode").val(data.micrcode);
+										$("#mergeifsc").val(data.mergeifsc);
+										$("#bankname").val(data.bankname);
+										$("#branchname").val(data.branchname);
+										$("#onersname").val(data.t90_sheet_BeneName);
+										$("#onersaccno").val(data.t90_onersaccno);
+										$("#onersifsc").val(data.t90_onersifsc);
+										$("#bankStatus").val(data.t90_bank_status);
+										$("#bankRemark").val(data.t90_bank_remark);
+										$("#customername").val(data.customername);
+										$("#srcebus").val(data.srcebus);
+										$("#trusteeID").val(data.trusteeclientid);
+										$("#trusteeName").val(data.trusteename);
+										$("#Vaccountnumber").val(data.t90_AccNo);
+										$("#disreasont1").val(data.t90discripancyreason);
+						
+						
+									}
+						
+								});
+						
+							});
 
 
 	$("#searchT04").click(function() {

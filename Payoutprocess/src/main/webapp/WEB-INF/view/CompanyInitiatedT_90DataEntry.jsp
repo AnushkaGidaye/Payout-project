@@ -51,7 +51,7 @@
 				<button disabled class="User userCount" style="float: right;">${ countOfUser1 }</button>
 			</div>
 
-			<form action="/Payoutprocess/baseFileT_30s/save" method="post">
+			<form action="/Payoutprocess/baseFileT_90/save" method="post">
 				<input type="hidden" name="status" id="status" value="${ status }">
 
 				<div class="panel panel-primary">

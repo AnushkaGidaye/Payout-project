@@ -51,7 +51,7 @@
 				<button disabled class="User userCount" style="float: right;">${ countOfUser1 }</button>
 			</div>
 
-			<form action="/Payoutprocess/baseFileT_30/save" method="post">
+			<form action="/Payoutprocess/baseFileT_90/save" method="post">
  				<input type="hidden" name="status" id="status" value="${ status }"> 
 <%--				<input type="text" name="t90remarks" id="status" value="${getData.getT90remark()}">--%>
 				
