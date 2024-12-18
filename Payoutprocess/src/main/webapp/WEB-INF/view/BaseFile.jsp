@@ -347,17 +347,19 @@
 <!--        											<option value="BulkCallCreationFile">Bulk Call Creation File</option> -->
 <!--         										<option value="BaseFileReport">Base File Report</option> -->
 <!--         										<option value="DiscrepancyCheckingStatus">Discrepancy Checking Status</option> -->
-        										<option >180 Summary File</option>
-        										<option >180 Daily Status</option>
+        									<!-- 	<option >180 Summary File</option>
+        										<option >180 Daily Status</option> -->
         										<option>180 Conso Report</option>
         										<option>Co-initiated Payoutfile</option>
         										<option>Co-initiated Epm Payoutfile</option>
-												<option>T180 Mis Report</option>
-												<option>130 Conso Report</option>
+												<!-- <option>T180 Mis Report</option> -->
+												<option>Co-initiated T30 Payoutfile</option>
 												<option>Co-initiated T90 Payoutfile</option>
 												<option value="MandateAttach">Mandate Attach</option>
 <!--         										<option value="MandateAttachT180Cases">Mandate Attach T180 Cases</option> -->
         										<option value="MandateDetach">Mandate Detach</option>
+        										<option value="Mandate Detach T90">Mandate Detach T90</option>
+												<option>Mandate Attach T90 Cases</option>
 <!--         										<option value="BulkCallCreationFormat">Bulk Call Creation Format</option> -->
 <!--         										<option value="CoinitiatedMisSummery">Coinitiated Mis Summery</option> -->
     </select>

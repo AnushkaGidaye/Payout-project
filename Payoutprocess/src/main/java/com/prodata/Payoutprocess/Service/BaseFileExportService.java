@@ -135,4 +135,8 @@ public interface BaseFileExportService {
 	List<ExportOneRsData> co_initiatedAllOneRsDataT30(String startdate, String enddate);
 
 	List<ExportReferToIpru> refertoIpruT30(String startdate, String enddate);
+
+	List<Export_MandateAttachFile> MandateAttachedT190(String startdate, String enddate);
+
+	List<Export_SamplingFile> MandateDetachedReportT90(String startdate, String enddate);
 }

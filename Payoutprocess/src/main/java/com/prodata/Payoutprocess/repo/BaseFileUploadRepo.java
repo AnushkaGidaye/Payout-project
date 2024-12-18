@@ -317,6 +317,10 @@ public interface BaseFileUploadRepo {
 
 		public String insertMandateDetachExtra_file(String sql, List<MapSqlParameterSource> paramList);
 
+		public String insertMandateDetachExtra_fileT90(String sql, List<MapSqlParameterSource> paramList);
+
+		public String insertNmCodeListT90(String sql, List<MapSqlParameterSource> paramList);
+
 	
 	
 

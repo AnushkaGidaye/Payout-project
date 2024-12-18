@@ -46,9 +46,13 @@ public class BaseFileExportServiceImplT01 implements BaseFileExportServiceT01 {
 
 	@Override
 	public List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		return companyinitiatedexportrepo.co_InitiatedExportOKCaseT30(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportPayoutFile> co_initiatedAllDataT30(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllDataT30(startdate, enddate);
+		}
 
 
   

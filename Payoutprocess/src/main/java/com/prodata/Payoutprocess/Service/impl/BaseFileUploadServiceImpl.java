@@ -138,9 +138,9 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	@Override
 	public String insertemp_fileT03(List<MapSqlParameterSource> paramList, HttpSession s) {
 
-		jdbctemplate.update("truncate table [payout].[dbo].[emp]");
+		jdbctemplate.update("truncate table [payout].[dbo].[EPMT30]");
 
-		String sql = "insert into [payout].[dbo].[emp](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
+		String sql = "insert into [payout].[dbo].[EPMT30](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
 		return companyinitiateduplrepo.insertemp_fileT3(sql, paramList);
 	}
 
@@ -1288,7 +1288,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 				+ " :mialt, :remark, :mndt, :status, :uid, :fileName, :ownerId, :cg20, :payoutrowId, :oldprn, \r\n"
 				+ " :bankCode, :bankCode2, :clientrole, :bankName, :micr, :appNo)";
 	
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
    		
 		jdbctemplate.update("update [payout].[dbo].[MandateDetachExtra_file] set accno = replace(replace(accno, '.', ''),',','')");
 
@@ -1296,6 +1296,182 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		
    		
 		return companyinitiateduplrepo.insertMandateDetachExtra_file(sql, paramList);
+	}
+
+	@Override
+	public void insertMandateAttach_fileT90(String contractno, String mop, String factoryHouse, String bankBranchCode,
+			String ifscCode, String accno, String accType, String name, String amount, String type, String dispatchedBy,
+			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
+			String bankDetailRemark, String pmRemaRK, String mialt, String remark,
+			List<MapSqlParameterSource> paramList1) {	
+		
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		
+			param.addValue("contractno", contractno);
+			param.addValue("mop", mop);
+			param.addValue("factoryHouse", factoryHouse);
+			param.addValue("bankBranchCode", bankBranchCode);
+			param.addValue("ifscCode", ifscCode);
+			param.addValue("accno", accno);
+			param.addValue("accType", accType);
+			param.addValue("name", name);
+			param.addValue("amount", amount);
+			param.addValue("type", type);
+			param.addValue("dispatchedBy", dispatchedBy);
+			param.addValue("branchName", branchName);
+			param.addValue("instruction", instruction);
+			param.addValue("gmid", gmid);
+			param.addValue("sasCode", sasCode);
+			param.addValue("sasType", sasType);
+			param.addValue("clientId", clientId);
+			param.addValue("bankDetailRemark", bankDetailRemark);
+			param.addValue("pmRemaRK", pmRemaRK);
+			param.addValue("mialt", mialt);
+			param.addValue("remark", remark);
+			
+			
+			paramList1.add(param);
+
+	}
+
+	@Override
+	public String insertMandateAttach_fileT90(List<MapSqlParameterSource> paramList1, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[MandateAttachT90]");
+
+		String sql = "insert into [payout].[dbo].[MandateAttachT90](ContractNo, Mode_Of_Payment, FactoryHouse,BankBranchCode,IFSCCode,AcountNo,AccountType,Name,Amount,Type,DispatchBy,BranchName,Instructions,"
+				+ " GMID, SAScode, SAStype, ClientId, Bank_details_remark, PMMM_remark,Minor_Altr_remark,Remark4)"
+				+ " values(:contractno,:mop,:factoryHouse,:bankBranchCode,:ifscCode,:accno,:accType,:name,:amount,:type,:dispatchedBy"
+				+ ",:branchName,:instruction,:gmid,:sasCode,:sasType,:clientId,:bankDetailRemark,:pmRemaRK,:mialt,:remark)";
+	
+		// int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList1.toArray(new
+		// SqlParameterSource[paramList1.size()]));
+
+		// jdbctemplate.update("update [payout].[dbo].[MandateAttachT90] set AcountNo =
+		// replace(replace(AcountNo, '.', ''),',','')");
+
+//		jdbctemplate.update(" update a set a.detachment_status = 'Mandate Attach Done' from [payout].[dbo].[tbl_payoutfileT90] a inner join [payout].[dbo].[MandateAttachT90] b on a.contractno = b.ContractNo and a.bankaccno = b.AcountNo");		
+
+		return companyinitiateduplrepo.insertMandateDetach_file(sql, paramList1);
+	}
+
+	@Override
+	public void insertMandateDetachExtra_fileT90(String rowid, String contractno, String mop, String factoryHouse,
+			String bankBranchCode, String ifscCode, String accno, String accType, String name, String amount,
+			String type, String dispatchedBy, String branchName, String instruction, String gmid, String sasCode,
+			String sasType, String jobType, String lotNo, String clientId, String processStep, String bankDetailRemark,
+			String pmRemaRK, String mialt, String remark, String mndt, String status, String uid, String fileName,
+			String ownerId, String cg20, String payoutrowId, String oldprn, String bankCode, String bankCode2,
+			String clientrole, String bankName, String micr, String appNo, List<MapSqlParameterSource> paramList) {
+		
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		param.addValue("rowid", rowid);
+		param.addValue("contractno", contractno);
+		param.addValue("mop", mop);
+		param.addValue("factoryHouse", factoryHouse);
+		param.addValue("bankBranchCode", bankBranchCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("accno", accno);
+		param.addValue("accType", accType);
+		param.addValue("name", name);
+		param.addValue("amount", amount);
+		param.addValue("type", type);
+		param.addValue("dispatchedBy", dispatchedBy);
+		param.addValue("branchName", branchName);
+		param.addValue("instruction", instruction);
+		param.addValue("gmid", gmid);
+		param.addValue("sasCode", sasCode);
+		param.addValue("sasType", sasType);
+		param.addValue("jobType", jobType);
+		param.addValue("lotNo", lotNo);
+		param.addValue("clientId", clientId);
+		param.addValue("processStep", processStep);
+		param.addValue("bankDetailRemark", bankDetailRemark);
+		param.addValue("pmRemaRK", pmRemaRK);
+		param.addValue("mialt", mialt);
+		param.addValue("remark", remark);
+		param.addValue("mndt", mndt);
+		param.addValue("status", status);
+		param.addValue("uid", uid);
+		param.addValue("fileName", fileName);
+		param.addValue("ownerId", ownerId);
+		param.addValue("cg20", cg20);
+		param.addValue("payoutrowId", payoutrowId);
+		param.addValue("oldprn", oldprn);
+		param.addValue("bankCode", bankCode);
+		param.addValue("bankCode2", bankCode2);
+		param.addValue("clientrole", clientrole);
+		param.addValue("bankName", bankName);
+		param.addValue("micr", micr);
+		param.addValue("appNo", appNo);
+
+		paramList.add(param);
+ 	}
+
+	@Override
+	public String insertMandateDetachExtra_fileT90(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[MandateDetachExtra_fileT90]");
+
+		String sql = "INSERT INTO [payout].[dbo].[MandateDetachExtra_fileT90] \r\n"
+				+ "(rowid, contractno, mop, factoryHouse, bankBranchCode, ifscCode, accno, accType, \r\n"
+				+ " name, amount, type, dispatchedBy, branchName, instruction, gmid, sasCode, \r\n"
+				+ " sasType, jobType, lotNo, clientId, processStep, bankDetailRemark, pmRemaRK, \r\n"
+				+ " mialt, remark, mndt, status, uid, fileName, ownerId, cg20, payoutrowId, oldprn, \r\n"
+				+ " bankCode, bankCode2, clientrole, bankName, micr, appNo)\r\n"
+				+ "VALUES \r\n"
+				+ "(:rowid, :contractno, :mop, :factoryHouse, :bankBranchCode, :ifscCode, :accno, :accType, \r\n"
+				+ " :name, :amount, :type, :dispatchedBy, :branchName, :instruction, :gmid, :sasCode, \r\n"
+				+ " :sasType, :jobType, :lotNo, :clientId, :processStep, :bankDetailRemark, :pmRemaRK, \r\n"
+				+ " :mialt, :remark, :mndt, :status, :uid, :fileName, :ownerId, :cg20, :payoutrowId, :oldprn, \r\n"
+				+ " :bankCode, :bankCode2, :clientrole, :bankName, :micr, :appNo)";
+	
+//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+   		
+			
+   		
+		return companyinitiateduplrepo.insertMandateDetachExtra_fileT90(sql, paramList);
+	}
+
+	@Override
+	public void insertDeatchmentT90(String policy, String type, String payoutDate, String callid,
+			List<MapSqlParameterSource> paramList) {
+
+	
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policy", policy);
+		param.addValue("type", type);
+		param.addValue("payoutDate", payoutDate);
+		param.addValue("callid", callid);
+		paramList.add(param);
+		}
+
+	@Override
+	public String insertDeatchmentT90(List<MapSqlParameterSource> paramList, HttpSession s) {
+	
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+	
+		
+		
+		
+		
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_DetachmentDoneT90]");
+
+		String sql = "insert into [payout].[dbo].[tbl_DetachmentDoneT90](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"+ today + "',('" + username + "'))";
+		
+		
+		
+		
+		
+		return companyinitiateduplrepo.insertNmCodeListT90(sql, paramList);
+	
 	}
  
  

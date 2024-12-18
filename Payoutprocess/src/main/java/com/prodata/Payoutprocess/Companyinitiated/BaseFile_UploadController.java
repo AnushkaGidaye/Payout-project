@@ -142,6 +142,12 @@ public class BaseFile_UploadController {
 			fileProcessor = context.getBean(Mandate_Detachment_Upload.class);
 
 		} 
+		else if ("T90 Mandate Attachment BKP Remark".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(Mandate_Attach_UploadT90.class);
+
+		} 
+		
 		else if ("Mandate Attach BKP Remark".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Mandate_DetachmentBKPRemark_Upload.class);
@@ -156,7 +162,14 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(DetachmentDoneUploadCon.class);
 
-		} else if ("Repat Confirmation".equalsIgnoreCase(dropdownfiles)) {
+		} 
+		 else if ("T90 Detachment Done".equalsIgnoreCase(dropdownfiles)) {
+
+				fileProcessor = context.getBean(DetachmentDoneUploadConT90.class);
+
+			} 
+		
+		else if ("Repat Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
 		}
@@ -245,7 +258,23 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "Detachment File Sucessfully Uploaded");
 
-		} else if (response.equals("column")) {
+		}
+		
+		else if (response.equals("successDetachT90")) {
+
+			model.addAttribute("validationMessageass", "T90 Detachment File Sucessfully Uploaded");
+
+		}
+		
+		
+		else if (response.equals("Attachment sucess")) {
+
+			model.addAttribute("validationMessageass", "Attachment T90 File Sucessfully Uploaded");
+
+		}
+		
+		
+		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 

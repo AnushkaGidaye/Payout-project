@@ -3,15 +3,82 @@ package com.prodata.Payoutprocess.model;
 public class ExportPayoutFile {
 
 	String contractnumber, maturitydate, type, appno, calldesc, recvd, epmac, truefasle, mandaterefno, reqntype,
-			effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1, mode, nmcode, deathdate,
-			srcebus, trusteeclientid, trusteename, assigneeid, assigneename, clientnumber, custfullname, rs1name,
-			rs1status, remark,t180finalremark, t180disreason, t180sampler, t180maker, t180checker, t180samplingDate,
-			t190finalRemark, t190DisReason, t190SamplingName, t190SamplingDate;
+    effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1, mode, nmcode, deathdate,
+    srcebus, trusteeclientid, trusteename, assigneeid, assigneename, clientnumber, custfullname, rs1name,
+    rs1status, remark, t180finalremark, t180disreason, t180sampler, t180maker, t180checker, t180samplingDate,
+    t190finalRemark, t190DisReason, t190SamplingName, t190SamplingDate,
+    sheetBeneName, t90SheetBeneName, t90BankRemark, finalRemark, discrepancyReason, assignTo, makerCheckerStatus,
+    checkerName, processDate, t90Remarks, t90DiscrepancyReason, t90AssignTo, t90ProcessDate, 
+    t30SheetBeneName, t30BankRemark, t30DiscrepancyReason, t30FinalRemarks,t30accNo;
+
+	
+	
 
 	public ExportPayoutFile() {
 
 	}
- 
+	 
+	  
+	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
+			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
+			String bankacc,
+			String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1, String mode,
+			String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
+			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
+			String t90SheetBeneName, String t90BankRemark, String finalRemark, String discrepancyReason,
+			String assignTo, String makerCheckerStatus, String checkerName, String processDate, String t90Remarks,
+			String t90DiscrepancyReason, String t90AssignTo, String t90ProcessDate, String t30SheetBeneName,
+			String t30BankRemark, String t30Remarks,String t30DiscrepancyReason, String t30FinalRemarks) {
+		super();
+		this.contractnumber = contractnumber;
+		this.maturitydate = maturitydate;
+		this.type = type;
+		this.appno = appno;
+		this.calldesc = calldesc;
+		this.recvd = recvd;
+		this.epmac = epmac;
+		this.truefasle = truefasle;
+		this.mandaterefno = mandaterefno;
+		this.reqntype = reqntype;
+		this.effectivedate = effectivedate;
+		this.bankacc = bankacc;
+		this.bankaccno = bankaccno;
+		this.mandatestatus = mandatestatus;
+		this.ifsccode = ifsccode;
+		this.newifsc = newifsc;
+		this.type1 = type1;
+		this.mode = mode;
+		this.nmcode = nmcode;
+		this.deathdate = deathdate;
+		this.srcebus = srcebus;
+		this.trusteeclientid = trusteeclientid;
+		this.trusteename = trusteename;
+		this.assigneeid = assigneeid;
+		this.assigneename = assigneename;
+		this.clientnumber = clientnumber;
+		this.custfullname = custfullname;
+		this.rs1name = rs1name;
+		this.t90SheetBeneName = t90SheetBeneName;
+		this.t90BankRemark = t90BankRemark;
+		this.finalRemark = finalRemark;
+		this.discrepancyReason = discrepancyReason;
+		this.assignTo = assignTo;
+		this.makerCheckerStatus = makerCheckerStatus;
+		this.checkerName = checkerName;
+		this.processDate = processDate;
+		this.t90Remarks = t90Remarks;
+		this.t90DiscrepancyReason = t90DiscrepancyReason;
+		this.t90AssignTo = t90AssignTo;
+		this.t90ProcessDate = t90ProcessDate;
+		this.t30SheetBeneName = t30SheetBeneName;
+		this.t30BankRemark = t30BankRemark;
+		this.t30DiscrepancyReason= t30DiscrepancyReason;
+		this.t30FinalRemarks = t30FinalRemarks;
+	 
+	}
+
+
+
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
 			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
@@ -101,8 +168,7 @@ public class ExportPayoutFile {
 		this.remark = remark; 
 	}
 
-
-
+ 
 	public String getContractnumber() {
 		return contractnumber;
 	}
@@ -343,7 +409,6 @@ public class ExportPayoutFile {
 		this.remark = remark;
 	}
 
-	
 	public String getT180finalremark() {
 		return t180finalremark;
 	}
@@ -424,6 +489,155 @@ public class ExportPayoutFile {
 		this.t190SamplingDate = t190SamplingDate;
 	}
 
+	public String getSheetBeneName() {
+		return sheetBeneName;
+	}
+
+	public void setSheetBeneName(String sheetBeneName) {
+		this.sheetBeneName = sheetBeneName;
+	}
+
+	public String getT90SheetBeneName() {
+		return t90SheetBeneName;
+	}
+
+	public void setT90SheetBeneName(String t90SheetBeneName) {
+		this.t90SheetBeneName = t90SheetBeneName;
+	}
+
+	public String getT90BankRemark() {
+		return t90BankRemark;
+	}
+
+	public void setT90BankRemark(String t90BankRemark) {
+		this.t90BankRemark = t90BankRemark;
+	}
+
+	public String getFinalRemark() {
+		return finalRemark;
+	}
+
+	public void setFinalRemark(String finalRemark) {
+		this.finalRemark = finalRemark;
+	}
+
+	public String getDiscrepancyReason() {
+		return discrepancyReason;
+	}
+
+	public void setDiscrepancyReason(String discrepancyReason) {
+		this.discrepancyReason = discrepancyReason;
+	}
+
+	public String getAssignTo() {
+		return assignTo;
+	}
+
+	public void setAssignTo(String assignTo) {
+		this.assignTo = assignTo;
+	}
+
+	public String getMakerCheckerStatus() {
+		return makerCheckerStatus;
+	}
+
+	public void setMakerCheckerStatus(String makerCheckerStatus) {
+		this.makerCheckerStatus = makerCheckerStatus;
+	}
+
+	public String getCheckerName() {
+		return checkerName;
+	}
+
+	public void setCheckerName(String checkerName) {
+		this.checkerName = checkerName;
+	}
+
+	public String getProcessDate() {
+		return processDate;
+	}
+
+	public void setProcessDate(String processDate) {
+		this.processDate = processDate;
+	}
+
+	public String getT90Remarks() {
+		return t90Remarks;
+	}
+
+	public void setT90Remarks(String t90Remarks) {
+		this.t90Remarks = t90Remarks;
+	}
+
+	public String getT90DiscrepancyReason() {
+		return t90DiscrepancyReason;
+	}
+
+	public void setT90DiscrepancyReason(String t90DiscrepancyReason) {
+		this.t90DiscrepancyReason = t90DiscrepancyReason;
+	}
+
+	public String getT90AssignTo() {
+		return t90AssignTo;
+	}
+
+	public void setT90AssignTo(String t90AssignTo) {
+		this.t90AssignTo = t90AssignTo;
+	}
+
+	public String getT90ProcessDate() {
+		return t90ProcessDate;
+	}
+
+	public void setT90ProcessDate(String t90ProcessDate) {
+		this.t90ProcessDate = t90ProcessDate;
+	}
+
+	public String getT30SheetBeneName() {
+		return t30SheetBeneName;
+	}
+
+	public void setT30SheetBeneName(String t30SheetBeneName) {
+		this.t30SheetBeneName = t30SheetBeneName;
+	}
+
+	public String getT30BankRemark() {
+		return t30BankRemark;
+	}
+
+	public void setT30BankRemark(String t30BankRemark) {
+		this.t30BankRemark = t30BankRemark;
+	}
+
+ 
+	public String getT30FinalRemarks() {
+		return t30FinalRemarks;
+	}
+
+	public void setT30FinalRemarks(String t30FinalRemarks) {
+		this.t30FinalRemarks = t30FinalRemarks;
+	}
+
+	public String getT30accNo() {
+		return t30accNo;
+	}
+ 
+	public void setT30accNo(String t30accNo) {
+		this.t30accNo = t30accNo;
+	}
+
+
+
+	public String getT30DiscrepancyReason() {
+		return t30DiscrepancyReason;
+	}
+
+
+	public void setT30DiscrepancyReason(String t30DiscrepancyReason) {
+		this.t30DiscrepancyReason = t30DiscrepancyReason;
+	}
+
+
 	@Override
 	public String toString() {
 		return "ExportPayoutFile [contractnumber=" + contractnumber + ", maturitydate=" + maturitydate + ", type="
@@ -438,7 +652,13 @@ public class ExportPayoutFile {
 				+ t180finalremark + ", t180disreason=" + t180disreason + ", t180sampler=" + t180sampler + ", t180maker="
 				+ t180maker + ", t180checker=" + t180checker + ", t180samplingDate=" + t180samplingDate
 				+ ", t190finalRemark=" + t190finalRemark + ", t190DisReason=" + t190DisReason + ", t190SamplingName="
-				+ t190SamplingName + ", t190SamplingDate=" + t190SamplingDate + "]";
+				+ t190SamplingName + ", t190SamplingDate=" + t190SamplingDate + ", sheetBeneName=" + sheetBeneName
+				+ ", t90SheetBeneName=" + t90SheetBeneName + ", t90BankRemark=" + t90BankRemark + ", finalRemark="
+				+ finalRemark + ", discrepancyReason=" + discrepancyReason + ", assignTo=" + assignTo
+				+ ", makerCheckerStatus=" + makerCheckerStatus + ", checkerName=" + checkerName + ", processDate="
+				+ processDate + ", t90Remarks=" + t90Remarks + ", t90DiscrepancyReason=" + t90DiscrepancyReason
+				+ ", t90AssignTo=" + t90AssignTo + ", t90ProcessDate=" + t90ProcessDate + ", t30SheetBeneName="
+				+ t30SheetBeneName + ", t30BankRemark=" + t30BankRemark + ", t30FinalRemarks=" + t30FinalRemarks + ", t30accNo=" + t30accNo + "]";
 	}
 
 }

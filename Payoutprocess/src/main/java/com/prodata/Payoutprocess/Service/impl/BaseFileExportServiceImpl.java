@@ -712,6 +712,16 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.refertoIpruT30(startdate, enddate);
 		}
 
+	@Override
+	public List<Export_MandateAttachFile> MandateAttachedT190(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateAttachedT190(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> MandateDetachedReportT90(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateDetachedReportT90(startdate, enddate);
+		}
+
 	
 
 

@@ -959,8 +959,58 @@ items.forEach(function(item) {
 								});
 						
 							});
-
-
+							
+							
+							$("#searchT30").click(function() {
+						
+								var policyData = {};
+								policyData["policyNo"] = $("#searchpolicyNo").val();
+								policyData["status"] = $("#status").val();
+						
+								$.ajax({
+									type: "GET",
+									url: "/Payoutprocess/baseFileT_30/Search",
+									cache: false,
+									data: policyData,
+									success: function(data) {
+						
+										$("#policyno").val(data.policyno);
+										$("#clientId").val(data.clientid);
+										$("#dueDate").val(data.deuDate);
+										$("#mainPaymentMode").val(data.mainPaymentMode);
+										$("#applicationno").val(data.applicationno);
+										$("#name").val(data.customername);
+										$("#deathDate").val(data.deathDate);
+										$("#type").val(data.type);
+										$("#epmRecevDate").val(data.epmRecevDate);
+										$("#epmCallDesc").val(data.epmCallDesc);
+										$("#epmAccNumber").val(data.epmAccNumber);
+										$("#accountnumber").val(data.t30_AccNo);
+										$("#Vaccountnumber").val(data.accountnumber);
+										$("#ifscCode").val(data.ifsccode);
+										$("#nmcode").val(data.bankacc);
+										//	$("#nmcode").val(data.nmcode);
+										$("#assigneeId").val(data.assignedid);
+										$("#assignname").val(data.assignedname);
+										$("#mmicrCode").val(data.micrcode);
+										$("#mergeifsc").val(data.mergeifsc);
+										$("#bankname").val(data.bankname);
+										$("#branchname").val(data.branchname);
+										$("#onersname").val(data.t30_sheet_BeneName);
+										$("#onersaccno").val(data.t30_onersaccno);
+										$("#onersifsc").val(data.t30_onersifsc);
+										$("#bankStatus").val(data.t30_bank_status);
+										$("#bankRemark").val(data.t30_bank_remark);
+										$("#customername").val(data.customername);
+										$("#srcebus").val(data.srcebus);
+										$("#trusteeID").val(data.trusteeclientid);
+										$("#trusteeName").val(data.trusteename);
+										$("#Vaccountnumber").val(data.t30_AccNo);
+										$("#disreasont1").val(data.t30discripancyreason);
+ 									}
+ 								});
+ 							});
+ 
 	$("#searchT04").click(function() {
 
 	 	var mainpaymentmode = $("#mainPaymentMode").val();
