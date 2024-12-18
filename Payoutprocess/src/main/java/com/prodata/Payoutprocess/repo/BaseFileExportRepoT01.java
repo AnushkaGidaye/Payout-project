@@ -20,6 +20,10 @@ public interface BaseFileExportRepoT01 {
 
 	List<ExportReferToIpru> refertoIpru(String startdate, String enddate);
 
+	List<ExportPayoutFile> co_initiatedAllDataT30(String startdate, String enddate);
+
+	List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate);
+
  
 
 }

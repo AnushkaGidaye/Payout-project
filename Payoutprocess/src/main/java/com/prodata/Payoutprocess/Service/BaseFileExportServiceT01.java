@@ -22,5 +22,7 @@ public interface BaseFileExportServiceT01 {
 
 	List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate);
 
+	List<ExportPayoutFile> co_initiatedAllDataT30(String startdate, String enddate);
+
  
 }

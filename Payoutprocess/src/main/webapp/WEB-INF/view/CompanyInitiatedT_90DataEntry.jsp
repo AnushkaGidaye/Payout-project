@@ -403,7 +403,7 @@
 										<td><b>Re1 Account Number </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											id="onersaccno" readonly value="${getData.getT90_onersaccno() }"
-											name="onersaccno" onDrag="return false" onDrop="return false"
+											name="t90_onersaccno" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
 

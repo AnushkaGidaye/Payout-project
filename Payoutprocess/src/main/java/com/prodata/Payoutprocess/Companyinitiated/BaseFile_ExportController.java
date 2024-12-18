@@ -74,13 +74,11 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(SamplingCansoExport.class);
 
-			}
-			else if ("130 Conso Report".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("130 Conso Report".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(T30CansoExport.class);
 
-			} 
-			 else if ("Discrepancy Checking Status".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Discrepancy Checking Status".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(DiscrepancyCheckingExport.class);
 
@@ -92,18 +90,21 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(Co_initiated_Epm_Payoutfile.class);
 
-			}else if ("Co-initiated T90 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Co-initiated T90 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(Co_initiated_T90_Payoutfile.class);
 
-			} 
-			 else if ("Co-initiated T30 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Co-initiated T30 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(Co_initiated_T30_Payoutfile.class);
 
 			} else if ("Mandate Attach T180 Cases".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateAttachExportT180.class);
+
+			} else if ("Mandate Attach T90 Cases".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(MandateAttachExportT90.class);
 
 			} else if ("MandateAttach".equalsIgnoreCase(coinitiateddropdown)) {
 
@@ -112,7 +113,14 @@ public class BaseFile_ExportController {
 			} else if ("Mandate Detach".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateDetachedExport.class);
-			} else if ("Bulk Call Creation Format".equalsIgnoreCase(coinitiateddropdown)) {
+			}
+
+			else if ("Mandate Detach T90".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(MandateDetachedT90Export.class);
+			}
+
+			else if ("Bulk Call Creation Format".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(BulkCallCreationExport.class);
 

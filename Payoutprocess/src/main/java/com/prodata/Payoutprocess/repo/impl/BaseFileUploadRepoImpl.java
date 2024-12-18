@@ -1375,6 +1375,35 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return rowAff.toString();
 	}
 
+	@Override
+	public String insertMandateDetachExtra_fileT90(String sql, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
+		
+		jdbctemplate.update("update [payout].[dbo].[MandateDetachExtra_fileT90] set accno = replace(replace(accno, '.', ''),',','')");
+
+		jdbctemplate.update("update a set  a.bank_details_remark_Mandate = b.bankDetailRemark,a.jobDate = b.jobType,a.attachDetachStatus=b.status, a.detachment_status = 'Mandate Attach Done' from [payout].[dbo].[tbl_payoutfileT90] a inner join [payout].[dbo].[MandateDetachExtra_fileT90] b on a.contractno = b.ContractNo and a.bankaccno = b.accno");
+
+		
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertNmCodeListT90(String sql, List<MapSqlParameterSource> params) {
+		// TODO Auto-generated method stub
+		
+
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
+	
+	 	 
+		jdbctemplate.update("update tbl_payoutfileT90 set detachment_status='Discrepancy-Detachment' where T90_finalRemarks like 'Dis%'");
+		
+		jdbctemplate.update("update a set a.detachment_status='Discrepancy-Detachment Pending', a.callid = b.CALLID from  [payout].[dbo].[tbl_payoutfileT90] a , [payout].[dbo].[tbl_DetachmentDoneT90] b  where a.contractno = b.Policy  and a.maturitydate = b.PAYOUT_DATE");
+	 
+		return rowAff.toString();
+		
+		
+	}
+
 
 
 	

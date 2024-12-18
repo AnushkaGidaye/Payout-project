@@ -1347,6 +1347,53 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 	}
 
+	@Override
+	public List<Export_MandateAttachFile> MandateAttachedT190(String startdate, String enddate) {
+		 
+	    final String query = " select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
+	    		+ " ELSE nmcode END as nmcode ,ifsccode, bankaccno + '...,' AS bankaccno,'S', custfullname,'',type,'','','','','', '',clientnumber,''\r\n"
+	    		+ "from [payout].[dbo].[tbl_payoutfileT90] where T90_finalRemarks like 'OK TO PROCESS%' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+	 
+			return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {
+				@Override
+				public List<Export_MandateAttachFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+					List<Export_MandateAttachFile> studentList = new ArrayList<Export_MandateAttachFile>();
+					while (rs.next()) {
+						Export_MandateAttachFile student = new Export_MandateAttachFile(rs.getString(1), rs.getString(2),
+								rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+								rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+								rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),rs.getString(17),rs.getString(18));
+						studentList.add(student);
+					}
+					return studentList;
+				}
+			});
+		}
+
+	@Override
+	public List<Export_SamplingFile> MandateDetachedReportT90(String startdate, String enddate) {
+
+		final String query = "SELECT  CONCAT( CONCAT('xxxx', RIGHT(contractno, 4)), ' ', \r\n"
+				+ "CASE  WHEN T90_discripancyreason LIKE 'Name Mismatch%'\r\n"
+				+ "THEN ' Life Asia Name & Penny Drop Name Mismatch, so please detach the mandate.' WHEN T90_discripancyreason\r\n"
+				+ "LIKE '%BANK PROOF NOT LEGIBLE%' THEN 'Bank Details Not Legible In File Net, so please detach the mandate' \r\n"
+				+ "WHEN T90_discripancyreason LIKE '%IFSC CODE NOT FOUND%' THEN 'IFSC CODE NOT FOUND, so please detach the mandate' ELSE NULL END )\r\n"
+				+ "AS masked_contact_with_remark FROM  [payout].[dbo].[tbl_payoutfileT90]\r\n"
+				+ "WHERE T90_Remarks like '%Dis%' and contractno is not null and  convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
+			@Override
+			public List<Export_SamplingFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_SamplingFile> studentList = new ArrayList<Export_SamplingFile>();
+				while (rs.next()) {
+					Export_SamplingFile student = new Export_SamplingFile(rs.getString(1));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
 	
 
 

@@ -50,6 +50,37 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 
 	@Override
 	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+		
+		jdbcTemplate.update("update [SheetKraft].[dbo].[tbl_SamplingOneRs] set formattedDate = CAST(RIGHT(upldate , 4 ) + SUBSTRING(upldate , 3 , 2 ) + LEFT (upldate , 2 ) as Date ) where formattedDate is null");
+	 	
+		jdbcTemplate.update(
+				"UPDATE a SET a.T90_SheetUplDate = (select max(formattedDate) from [SheetKraft].[dbo].[tbl_SamplingOneRs] b where a.T90_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO) FROM [payout].[dbo].[tbl_payoutfileT90] a where a.T90_Remarks like '%ONE%'");
+
+		jdbcTemplate.update(
+				"UPDATE a SET a.T90_sheet_BeneName = b.Bene_Name, a.T90_onersaccno=b.CREDIT_ACCOUNT_NO,a.T90_onersifsc=b.IFSC_CODE,a.T90_bank_status=b.CURRENT_STATUS,a.T90_bank_remark=b.Remarks FROM [payout].[dbo].[tbl_payoutfileT90] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.T90_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and a.T90_SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate and  a.T90_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT90] set custfullname = LOWER(custfullname) , T90_sheet_BeneName = LOWER(T90_sheet_BeneName) where custfullname is NOT NULL and T90_sheet_BeneName is NOT NULL and  T90_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				  "UPDATE a SET a.T90_finalRemarks = 'OK TO PROCESS ONE RS', a.T90_Remarks = 'Ok To Process', \r\n"
+				  + "a.current_Status = 'REONE DONE', a.T90_Flag = 'Y', a.assignto = 'System Done' FROM \r\n"
+				  + " [payout].[dbo].[tbl_payoutfileT90] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b\r\n"
+				  + " ON a.T90_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND\r\n"
+				  + " a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T90_SheetUplDate\r\n"
+				  + " COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T90_Remarks like '%ONE%'");
+		 
+		jdbcTemplate.update(
+				" update [payout].[dbo].[tbl_payoutfileT90] set T90_Remarks = 'Need To Be Check'\r\n"
+				+ " where T90_sheet_BeneName='NA' and T90_Remarks like '%ONE%'");
+		
+		jdbcTemplate.update(
+				" update [payout].[dbo].[tbl_payoutfileT90] set T90_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T90_Flag='Y'  WHERE (SUBSTRING(custfullname,LEN(custfullname)-5,LEN(custfullname)) = SUBSTRING(T90_sheet_BeneName,LEN(T90_sheet_BeneName)-5,LEN(T90_sheet_BeneName)) or SUBSTRING(custfullname,0,7) = SUBSTRING(T90_sheet_BeneName,0,7) or SUBSTRING(T90_sheet_BeneName,0,LEN(T90_sheet_BeneName)/2) = SUBSTRING(custfullname,0,LEN(custfullname)/2))  and T90_Remarks like '%ONE%'");
+		 
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks = 'Need To Be Check' , T01_Flag='Y'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T01_sheet_BeneName) and T01_Remarks like '%ONE%'");
+		
+	
 	  	
 		final String query = "select contractno,appno,reqntype,T90_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T90_discripancyreason,T90_finalRemarks,T90_assignto,T90_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT90] where T90_Remarks like'%Discre%' and TRY_CONVERT(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
@@ -76,7 +107,7 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
-		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T90_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T90_sheet_BeneName,T90_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T90_Remarks,T90_discripancyreason,T90_assignto,T90_ProcessDate  FROM [payout].[dbo].[tbl_payoutfileT90] WHERE convert(date,maturitydate,105) BETWEEN '"
+		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T90_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T90_sheet_BeneName,T90_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T90_Remarks,T90_discripancyreason,T90_assignto,T90_ProcessDate,detachment_status  FROM [payout].[dbo].[tbl_payoutfileT90] WHERE convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query3 " + query);
