@@ -68,7 +68,25 @@ public interface GroupAsiaService {
 			String surrender,String nocGivenByMasterForSurrenderAndFreelookOnly,String accountAuthenticationStatus,String accountAuthenticationDate,String nameAsPerBank,
 			 String  nameMatch,List<MapSqlParameterSource> list);
 	
+	
+	
+	public String insertIcicilist (List<MapSqlParameterSource> paramList2, HttpSession s);
+
+	public void insertIcicilist(String lanCode, String collectionAccountno,String product,List<MapSqlParameterSource> list);
+	
+	
 	//=============================================================================================================================================================================
+
+	public String insertMasterChecklistClaims (List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertMasterChecklistClaims(String masterCode, String productCode,String applicationNo,
+			String masterPolicyNo,String sourceCode,String assigneeCode,String masterName,
+			String bankAccountNo,String bankName,String nmCode,String ifscCode,
+			String remarks,String accountAuthenticationstatus,String accountAuthenticationdate,
+			String nameAsperBank,String nameMatch,String sPOC,List<MapSqlParameterSource> list);
+	
+//=============================================================================================================================================================================
+
 
 	public String insertMasterCheckCode (List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -80,11 +98,10 @@ public interface GroupAsiaService {
 	public String insertReOneRepoMis (List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertReOneRepoMis(String policyNo, String 	lifeAsiaCompleteName,String accountNo,
-			String ifscCode,String paymentReason,String uploadedBy,String uploadedOn,String ibankUploadTime,
-			String bankBenName,String bankStatus,String bankRefNo,String bankRemark, String nameMatchStatus,
-			String finalStatus,String statusRemark,String finalStatusBy,String finalStatusTime,String ctrlMFlag,
-			String utrNo,List<MapSqlParameterSource> list);		
-	//=============================================================================================================================================================================
+			String ifscCode,String paymentReason,String uploadedBy,String uploadedOn,String bankBenName,
+			String bankStatus,String bankRefNo,String statusRemark, String status,
+			String bankrrn,String nameMatchPercentage,String nameMatched,List<MapSqlParameterSource> list);		
+//=============================================================================================================================================================================
 
 	public String insertIplReport (List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -96,6 +113,27 @@ public interface GroupAsiaService {
             String creditAccount, String date1, String ifscCode, String utrNo, String modeOfPay,
             String status, String batchNo, String paymentRefNo, String custRemarks,
             String userCreditReference, String creditNarration, List<MapSqlParameterSource> list);
+	
+//=============================================================================================================================================================================
 
+	public String insertPrn(List<MapSqlParameterSource> paramList,HttpSession s);
+	
+	public void insertPrn(String prn,String status,List<MapSqlParameterSource> list);
+
+//=============================================================================================================================================================================
+
+
+	public String insertTds(List<MapSqlParameterSource> paramList,HttpSession s);
+	
+	public void insertTds(String prn,String status,List<MapSqlParameterSource> list);
+	
+	//=============================================================================================================================================================================
+
+	public String insertMasterRequiredFile (List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertMasterRequiredFile(String prn, String chdrnum,String dependentNo,
+			String memberNo,String policyNumber,String masterCode,String subsnum,List<MapSqlParameterSource> list);
+	
+	//=============================================================================================================================================================================
 
 }

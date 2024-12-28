@@ -394,7 +394,96 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("nameMatch", nameMatch);
         paramList.add(param);
 	}
+	
+	
+	
+
+	@Override
+	public String insertIcicilist(List<MapSqlParameterSource> paramList2, HttpSession s) {
+
+		
+		
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
+		String sql = "insert into [payout].[dbo].[Tbl_GroupMasterChecklistICICI]([LANCode],[CollectionDisbursementAccountNo],[Product],[upl_date],[upl_name]) values "
+				+ "(:lanCode,:collectionAccountno,:product,'" + today + "',('" + username + "'))";
+		return groupAsiaRepo.insertMasterChecklistICICI(sql, paramList2);
+		
+		
+		
+	
+	}
+
+	@Override
+	public void insertIcicilist(String lanCode, String collectionAccountno, String product,
+			List<MapSqlParameterSource> paramList2) {	
+		MapSqlParameterSource param = new MapSqlParameterSource();
+	param.addValue("lanCode", lanCode);
+	param.addValue("collectionAccountno", collectionAccountno);
+	param.addValue("product", product);
+	paramList2.add(param);
+	
+}
+
 	//===================================================================================================================================================================
+
+	
+	@Override
+	public String insertMasterChecklistClaims(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_GroupMasterChecklist]");
+		String sql = "insert into [payout].[dbo].[tbl_GAMasterClaims]([Master_Code],[Product_Code],[Application_No],[Master_Policy],"
+				+ "[Source_Code_Agent_Code],[Assignee_Code],[Master_NAME],[Bank_Account_No],[Bank_Name],[NM_Code],[IFSC_Code],"
+				+ "[Remarks],[Account_Authentication_Status],[Account_Authentication_Date],[Name_As_per_Bank],[Name_Match],"
+				+ "[SPOC],[upl_date],[upl_name]) values (:masterCode,:productCode,:applicationNo,:masterPolicyNo,:sourceCode,"
+				+ ":assigneeCode,:masterName,:bankAccountNo,:bankName,:nmCode,:ifscCode,:remarks,"
+				+ ":accountAuthenticationstatus,:accountAuthenticationdate,:nameAsperBank,:nameMatch,:sPOC,'" + today + "',('" + username + "'))";
+		return groupAsiaRepo.insertMasterChecklistCliams(sql, paramList);
+	}
+
+	@Override
+	public void insertMasterChecklistClaims(String masterCode, String productCode, String applicationNo,
+			String masterPolicyNo, String sourceCode, String assigneeCode, String masterName, String bankAccountNo,
+			String bankName, String nmCode, String ifscCode, String remarks, String accountAuthenticationstatus,
+			String accountAuthenticationdate, String nameAsperBank, String nameMatch, String sPOC,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("masterCode", masterCode);
+		param.addValue("productCode", productCode);
+		param.addValue("applicationNo", applicationNo);
+		param.addValue("masterPolicyNo", masterPolicyNo);
+		param.addValue("sourceCode", sourceCode);
+		param.addValue("assigneeCode", assigneeCode);
+		param.addValue("masterName", masterName);
+		param.addValue("bankAccountNo", bankAccountNo);
+		param.addValue("bankName", bankName);
+		param.addValue("nmCode", nmCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("remarks", remarks);
+		param.addValue("accountAuthenticationstatus", accountAuthenticationstatus);
+		param.addValue("accountAuthenticationdate", accountAuthenticationdate);
+		param.addValue("nameAsperBank", nameAsperBank);
+		param.addValue("nameMatch", nameMatch);
+		param.addValue("sPOC", sPOC);
+        paramList.add(param);
+	}
+	
+	//===================================================================================================================================================================
+
 
 	@Override
 	public String insertMasterCheckCode(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -437,22 +526,18 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		String today = Formatter.format(date);
 
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaReOneRepoMis]");
-		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaReOneRepoMis]([POLICY_NO],[LIFE_ASIA_COMPLETE_NAME],"
-				+ "[ACCOUNT_NO],[IFSC_CODE],[PAYMENT_REASON],[UPLOADED_BY],[UPLOADED_ON],[IBANK_UPLOAD_TIME],"
-				+ "[BANK_BEN_NAME],[BANK_STATUS],[BANK_REF_NO],[BANK_REMARK],[NAME_MATCH_STATUS],[FINAL_STATUS],"
-				+ "[STATUS_REMARK],[FINAL_STATUS_BY],[FINAL_STATUS_TIME],[CTRL_M_FLAG],[UTR_NO],[upl_date],[upl_name]) values "
-				+ "(:policyNo,:lifeAsiaCompleteName,:accountNo,:ifscCode,:paymentReason,:uploadedBy,:uploadedOn,:ibankUploadTime"
-				+ ",:bankBenName,:bankStatus,:bankRefNo,:bankRemark,:nameMatchStatus,:finalStatus,:statusRemark,:finalStatusBy,"
-				+ ":finalStatusTime,:ctrlMFlag,:utrNo,'" + today + "',('" + username + "'))";
-		return groupAsiaRepo.insertDiscrpancy(sql, paramList);
+		String sql = "insert into [payout].[dbo].[tbl_GAReOneRepoMis]([MasterCode],[ProductCode],[ApplicationNo],[MasterPolicy],[SourceCode_AgentCode],[AssigneeCode],"
+				+ "[MasterName],[BankAccountNo],[BankName],[NMCode],[IFSCCode],[Remarks],[AccountAuthenticationStatus],[AccountAuthenticationDate],"
+				+ "[NameAsPerBank],[NameMatch],[SPOC],[upl_date],[upl_name]) values "
+				+ "(:policyNo,:lifeAsiaCompleteName,:accountNo,:ifscCode,:paymentReason,:uploadedBy,:uploadedOn,:bankBenName,"
+				+ ":bankStatus,:bankRefNo,:statusRemark,:status,:bankrrn,:nameMatchPercentage,:nameMatched,'" + today + "',('" + username + "'))";
+		return groupAsiaRepo.insertReOne(sql, paramList);
 	}
 
 	@Override
 	public void insertReOneRepoMis(String policyNo, String lifeAsiaCompleteName, String accountNo, String ifscCode,
-			String paymentReason, String uploadedBy, String uploadedOn, String ibankUploadTime, String bankBenName,
-			String bankStatus, String bankRefNo, String bankRemark, String nameMatchStatus, String finalStatus,
-			String statusRemark, String finalStatusBy, String finalStatusTime, String ctrlMFlag, String utrNo,
-			List<MapSqlParameterSource> paramList) {
+			String paymentReason, String uploadedBy, String uploadedOn,String bankBenName,
+			String bankStatus, String bankRefNo, String statusRemark, String status, String bankrrn,String nameMatchPercentage,String nameMatched ,List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("policyNo", policyNo);
 		param.addValue("lifeAsiaCompleteName", lifeAsiaCompleteName);
@@ -461,19 +546,15 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("paymentReason", paymentReason);
 		param.addValue("uploadedBy", uploadedBy);
 		param.addValue("uploadedOn", uploadedOn);
-		param.addValue("ibankUploadTime", ibankUploadTime);
 		param.addValue("bankBenName", bankBenName);
 		param.addValue("bankStatus", bankStatus);
 		param.addValue("bankRefNo", bankRefNo);
-		param.addValue("bankRemark", bankRemark);
-		param.addValue("nameMatchStatus", nameMatchStatus);
-		param.addValue("finalStatus", finalStatus);
 		param.addValue("statusRemark", statusRemark);
-		param.addValue("finalStatusBy", finalStatusBy);
-		param.addValue("finalStatusTime", finalStatusTime);
-		param.addValue("ctrlMFlag", ctrlMFlag);
-		param.addValue("utrNo", utrNo);
-	    paramList.add(param);
+		param.addValue("status", status);
+		param.addValue("bankrrn", bankrrn);
+		param.addValue("nameMatchPercentage", nameMatchPercentage);
+		param.addValue("nameMatched", nameMatched);
+        paramList.add(param);
 	}
 
 //===================================================================================================================================================================
@@ -544,11 +625,98 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 	    paramList.add(param);
 		
 	}
+
+//===================================================================================================================================================================
+
+	@Override
+	public String insertPrn(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
+		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaFinalRemark]([Prn],[Status],[upl_date],[upl_name]) values "
+				+ "(:prn,:status,'" + today + "',('" + username + "'))";
+		return groupAsiaRepo.insertFinalRem(sql, paramList);
+	}
+
+	@Override
+	public void insertPrn(String prn, String status, List<MapSqlParameterSource> paramList) {	
+		MapSqlParameterSource param = new MapSqlParameterSource();
+	param.addValue("prn", prn);
+	param.addValue("status", status);
+	paramList.add(param);
 	
-
-
-
+}
 
 	//===================================================================================================================================================================
+
+	@Override
+	public String insertTds(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
+		String sql = "insert into [payout].[dbo].[tbl_TDS]([Prn],[Status],[upl_date],[upl_name]) values "
+				+ "(:prn,:status,'" + today + "',('" + username + "'))";
+		return groupAsiaRepo.insertFinalRem(sql, paramList);
+	}
+
+	@Override
+	public void insertTds(String prn, String status, List<MapSqlParameterSource> paramList) {	
+		MapSqlParameterSource param = new MapSqlParameterSource();
+	param.addValue("prn", prn);
+	param.addValue("status", status);
+	paramList.add(param);
+	
+}
+//===================================================================================================================================================================
+
+	@Override
+	public String insertMasterRequiredFile(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GAMasterRequiredFile]");
+		String sql = "insert into [payout].[dbo].[tbl_GAMasterRequiredFile]([PRN],[CHDRNUM],[DEPENDENT_NO],[MEMBER_NO],[Policy_number],[Master_code],[SUBSNUM],[upl_date],[upl_name]) values "
+				+ "(:prn,:chdrnum,:dependentNo,:memberNo,:policyNumber,:masterCode,:subsnum,'" + today + "',('" + username + "'))";
+		return groupAsiaRepo.insertMasterRequiredFile(sql, paramList);
+	}
+
+	@Override
+	public void insertMasterRequiredFile(String prn, String chdrnum, String dependentNo, String memberNo,
+			String policyNumber, String masterCode, String subsnum, List<MapSqlParameterSource> paramList) {	
+		MapSqlParameterSource param = new MapSqlParameterSource();
+	param.addValue("prn", prn);
+	param.addValue("chdrnum", chdrnum);
+	param.addValue("dependentNo", dependentNo);
+	param.addValue("memberNo", memberNo);
+	param.addValue("policyNumber", policyNumber);
+	param.addValue("masterCode", masterCode);
+	param.addValue("subsnum", subsnum);
+	paramList.add(param);
+	
+}
+
+	
+//===================================================================================================================================================================
+
+
+
+
 
 }

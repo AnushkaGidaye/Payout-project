@@ -53,10 +53,15 @@ public class GroupAsiaExportController {
 
 				export = context.getBean(GroupAsiaTotExport.class);
 
-			} else if ("Group Asia Master file Conso".equalsIgnoreCase(groupAsiadropdown)) { // done (Check Query Condition)
+			} else if ("GroupAsiaMasterfileConso".equalsIgnoreCase(groupAsiadropdown)) { // done (Check Query Condition)
 
 
 				export = context.getBean(GroupAsiaMasterFileExportCont.class);
+
+			}else if ("Master required".equalsIgnoreCase(groupAsiadropdown)) { 
+
+
+				export = context.getBean(MasterRequiredExportController.class);
 
 			}
 					

@@ -52,24 +52,23 @@ public class ReOneRepoMisGroupAsiaCont implements UploadProcessor {
 				String paymentReason = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
 				String uploadedBy = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
 				String uploadedOn = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String ibankUploadTime = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-				String bankBenName = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
-				String bankStatus = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
-				String bankRefNo = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
-				String bankRemark = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
-				String nameMatchStatus = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
-				String finalStatus = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
-				String statusRemark = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
-				String finalStatusBy = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
-				String finalStatusTime = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
-				String ctrlMFlag = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
-				String utrNo = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
+//				String ibankUploadTime = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+				String bankBenName = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+				String bankStatus = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
+				String bankRefNo = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+				String statusRemark = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
+				String status = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
+				String bankrrn = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
+				String nameMatchPercentage = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
+				String nameMatched = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
+//				String finalStatusTime = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
+//				String ctrlMFlag = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
+//				String utrNo = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 
 				
-				groupAsiaService.insertReOneRepoMis(policyno, lifeAsiaCompleteName, accountNo, ifscCode, paymentReason, 
-						uploadedBy, uploadedOn, ibankUploadTime, bankBenName, bankStatus, bankRefNo, bankRemark,
-						nameMatchStatus, finalStatus, statusRemark, finalStatusBy, finalStatusTime, ctrlMFlag, utrNo, 
-						paramList);
+				groupAsiaService.insertReOneRepoMis(policyno, lifeAsiaCompleteName, accountNo, ifscCode, paymentReason, uploadedBy, uploadedOn, bankBenName, bankStatus, bankRefNo, statusRemark, status, bankrrn, nameMatchPercentage, nameMatched, paramList);
+				
+				
 				
 				
 
