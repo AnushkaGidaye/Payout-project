@@ -124,7 +124,8 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33)
-							, rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38), rs.getString(39));
+							, rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
+							rs.getString(39),rs.getString(40));
 					studentList.add(student);
 				}
 				return studentList;

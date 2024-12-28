@@ -24,5 +24,7 @@ public interface BaseFileExportServiceT01 {
 
 	List<ExportPayoutFile> co_initiatedAllDataT30(String startdate, String enddate);
 
+	List<Export_DiscrepancyFile> co_InitiatedExportT90DiscrepancyCase(String startdate, String enddate);
+
  
 }

@@ -86,6 +86,13 @@ public class FreelookReUploadController {
 			fileProcessor = context.getBean(RENameCheckingFreelook.class);
 		}
 		
+		else if ("Hold Release".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(REHoldReleaseFreelookUpload.class);
+
+		 } 
+		
+		
 
 		else {
 
@@ -162,6 +169,13 @@ public class FreelookReUploadController {
 			model.addAttribute("validationMessage", "PRN File Sucessfully Uploaded ...!");
 
 		}
+
+		else if (response.equals("HoldReleasesucess")) {
+
+			model.addAttribute("validationMessage", "Hold Release File Sucessfully Uploaded ...!");
+
+		}
+		
 
 		else if (response.equals("Sparrcsucess")) {
 

@@ -1350,8 +1350,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_MandateAttachFile> MandateAttachedT190(String startdate, String enddate) {
 		 
-	    final String query = " select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
-	    		+ " ELSE nmcode END as nmcode ,ifsccode, bankaccno + '...,' AS bankaccno,'S', custfullname,'',type,'','','','','', '',clientnumber,''\r\n"
+	    final String query = "select contractno,reqntype,'01',CASE   WHEN ifsccode LIKE '%icic%' THEN '000229000'\r\n"
+	    		+ "ELSE nmcode END as nmcode,ifsccode, T90_AccNo + '...,' AS bankaccno,'S', custfullname,'',type,'','','','','', '',clientnumber,''\r\n"
 	    		+ "from [payout].[dbo].[tbl_payoutfileT90] where T90_finalRemarks like 'OK TO PROCESS%' and convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
 	 
 			return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_MandateAttachFile>>() {

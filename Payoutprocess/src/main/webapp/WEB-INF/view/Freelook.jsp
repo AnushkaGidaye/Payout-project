@@ -276,7 +276,7 @@
 
 								<div class="card-body p-4 p-lg-5 text-black">
 
-										<form action="../UploadfreelookFile/uploadFile" name="excel"
+										<form action="../ReUploadFreelookFile/uploadFile" name="excel"
 										enctype="multipart/form-data" method="get">
 										
 										<div class="align-items-center mb-3 pb-1" style="text-align:center;">

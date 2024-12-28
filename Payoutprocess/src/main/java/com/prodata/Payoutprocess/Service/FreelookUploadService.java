@@ -183,6 +183,10 @@ public interface FreelookUploadService {
 			List<MapSqlParameterSource> paramList);
 
 	public String insertsparrcassignmentRE(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertHoldRelease(String policyno, String callid, List<MapSqlParameterSource> paramList);
+
+	public String insertHoldRelease(List<MapSqlParameterSource> paramList, HttpSession s);
  
 	
 }

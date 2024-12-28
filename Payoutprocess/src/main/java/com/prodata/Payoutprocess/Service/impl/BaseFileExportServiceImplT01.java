@@ -54,6 +54,11 @@ public class BaseFileExportServiceImplT01 implements BaseFileExportServiceT01 {
 		return companyinitiatedexportrepo.co_initiatedAllDataT30(startdate, enddate);
 		}
 
+	@Override
+	public List<Export_DiscrepancyFile> co_InitiatedExportT90DiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportT90DiscrepancyCase(startdate, enddate);
+		}
+
 
   
 

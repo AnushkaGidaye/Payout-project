@@ -321,6 +321,10 @@ public interface BaseFileUploadRepo {
 
 		public String insertNmCodeListT90(String sql, List<MapSqlParameterSource> paramList);
 
+		public String insertMandateAttachT90_file(String sql, List<MapSqlParameterSource> paramList1);
+
+		String insertDeatchmentT90(String sql, List<MapSqlParameterSource> params);
+
 	
 	
 

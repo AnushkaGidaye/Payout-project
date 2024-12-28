@@ -292,6 +292,14 @@ public interface BaseFileUploadService {
 
 	public String insertDeatchmentT90(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertMandateAttachT90_file(String contractno, String mop, String factoryHouse, String bankBranchCode,
+			String ifscCode, String accno, String accType, String name, String amount, String type, String dispatchedBy,
+			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
+			String bankDetailRemark, String pmRemaRK, String mialt, String remark,
+			List<MapSqlParameterSource> paramList);
+
+	public String insertMandateAttachT90_file(List<MapSqlParameterSource> paramList, HttpSession s);
+
 	 
 	 
 }

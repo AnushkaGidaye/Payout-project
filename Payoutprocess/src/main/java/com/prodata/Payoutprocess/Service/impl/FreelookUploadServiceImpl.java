@@ -437,12 +437,17 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
+//		jdbctemplate.update(
+//				" update a set a.subtype=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved' \r\n"
+//				+ " from  [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] b\r\n"
+//				+ " where a.policyno = b.policyno and a.callid=b.callid and Current_Status in\r\n"
+//				+ " ('DISCREPANCY POOL', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC')");
+
 		jdbctemplate.update(
-				" update a set a.subtype=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved' \r\n"
+				" update a set a.subtype=b.subtype, Mapp_Flag='Assignment_Resolve', Current_Status='Assignement Resolved' \r\n"
 				+ " from  [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] b\r\n"
 				+ " where a.policyno = b.policyno and a.callid=b.callid and Current_Status in\r\n"
 				+ " ('DISCREPANCY POOL', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC')");
-
 		
 		return freelookUploadRepo.insertsparrcAssignment(sql, paramList);
 	}
@@ -1137,6 +1142,52 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		param.addValue("nocGivenByMaster", nocGivenByMaster);
 		paramList.add(param);
 
+	}
+
+	@Override
+	public void insertHoldRelease(String policyno, String callid, List<MapSqlParameterSource> paramList) {
+
+		 
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyno", policyno);
+ 		param.addValue("callid", callid);
+		paramList.add(param);
+
+		
+}
+
+	@Override
+	public String insertHoldRelease(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		
+		jdbctemplate.update("insert into  [payout].[dbo].[HoldReleaseBKP] Select * from [payout].[dbo].[HoldRelease]");
+
+		jdbctemplate.update("truncate table [payout].[dbo].[HoldRelease]");
+		String sql = "insert into [payout].[dbo].[HoldRelease] ( [policyno],[callid],[upl_date],[upl_name]) values "
+				+ "(:policyno,:callid,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+	
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[HoldRelease] set [upl_date] = CONVERT(nvarchar(10),GETDATE(),120) where [upl_date] is null");
+
+		jdbctemplate.update(" update  [payout].[dbo].[HoldRelease] set [upl_name] = ? where [upl_name] is null", username);
+
+		jdbctemplate.update(
+				"update a set a.Remark = 'WIP', a.holdcallid = null,a.holdDate = null,a.holdflag = null,a.holdowner = null,a.holdReason = null,a.holdsubtype = null from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[HoldRelease] b\r\n"
+				+ "where a.policyno != b.policyno and a.Remark='Policy on Hold'");
+
+		
+		return freelookUploadRepo.insertHoldRelease(sql, paramList);
+		
 	}
 
 	 
