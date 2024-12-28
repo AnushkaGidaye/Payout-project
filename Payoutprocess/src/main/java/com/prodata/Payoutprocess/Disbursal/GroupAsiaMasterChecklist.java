@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Disbursal;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,12 +79,45 @@ public class GroupAsiaMasterChecklist implements UploadProcessor{
 
 			groupAsiaService.insertMasterChecklist(paramList, s);
 			
+	
 			
-		} catch (Exception e) {
+		XSSFSheet report2Sheet = workbook.getSheet("ICICI Bank Account Nos."); 
+			
+//			XSSFSheet report2Sheet = workbook.getSheetAt(1);
+
+
+		if (report2Sheet != null) {
+			List<String> excelColumns2 = new ArrayList<String>();
+			XSSFRow headerRow2 = report2Sheet.getRow(2);
+
+			for (int colIndex = 0; colIndex < headerRow2.getPhysicalNumberOfCells(); colIndex++) {
+				excelColumns2.add(headerRow2.getCell(colIndex).getStringCellValue());
+			}
+
+			List<MapSqlParameterSource> paramList2 = new ArrayList<MapSqlParameterSource>();
+
+			for (int rowIndex = 2; rowIndex < report2Sheet.getPhysicalNumberOfRows(); rowIndex++) {
+				XSSFRow row = report2Sheet.getRow(rowIndex);
+				String lanCode = row.getCell(0) == null ? "": row.getCell(0).getStringCellValue();
+//				if("".equals(contract))
+//					break;
+				String collectionAccountno = row.getCell(1)==null ? "": row.getCell(1).getStringCellValue();
+				String product = row.getCell(2)==null ? "": row.getCell(2).getStringCellValue();
+
+				groupAsiaService.insertIcicilist(lanCode, collectionAccountno, product, paramList2);
+			}
+
+			groupAsiaService.insertIcicilist(paramList2, s);
+		}
+		}
+		catch (Exception e) {
 			e.printStackTrace();
 			return "column";
 		}
+		
 		return "SucessMaster";
+		
 	}
-
 }
+	
+

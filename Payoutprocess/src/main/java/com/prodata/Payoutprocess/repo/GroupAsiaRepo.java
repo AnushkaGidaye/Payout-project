@@ -29,13 +29,22 @@ public interface GroupAsiaRepo {
 	
 	public String insertMasterChecklist(String query, List<MapSqlParameterSource> params);
 
+	public String insertMasterChecklistCliams(String query, List<MapSqlParameterSource> params);
+
+	public String insertMasterChecklistICICI(String query, List<MapSqlParameterSource> params);
+
 	
 	public String insertIpl(String query, List<MapSqlParameterSource> params);
+	
+	public String insertFinalRem(String query, List<MapSqlParameterSource> params);
+	
+	public String insertMasterRequiredFile(String query, List<MapSqlParameterSource> params);
+
 //======================================================================================================================
   
 	boolean executequery();
 	
-	//======================================================================================================================
+//======================================================================================================================
 	
 	List<GroupAsiaModel> needToCheckmasterCodefile(String startdate, String enddate);
 
@@ -43,5 +52,8 @@ public interface GroupAsiaRepo {
 
 	List<GroupAsiaModel> groupAsiaMasterfileConso(String startdate, String enddate);
 
+    List<GroupAsiaModel> groupAsiaMasterRequiredFile(String startdate,String enddate);
+
+ //======================================================================================================================
 
 }
