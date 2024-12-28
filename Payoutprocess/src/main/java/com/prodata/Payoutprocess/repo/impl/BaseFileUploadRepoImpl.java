@@ -1388,20 +1388,40 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 
 	@Override
-	public String insertNmCodeListT90(String sql, List<MapSqlParameterSource> params) {
+	public String insertDeatchmentT90 (String sql, List<MapSqlParameterSource> params) {
 		// TODO Auto-generated method stub
 		
 
 		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
 	
 	 	 
-		jdbctemplate.update("update tbl_payoutfileT90 set detachment_status='Discrepancy-Detachment' where T90_finalRemarks like 'Dis%'");
+		jdbctemplate.update("update tbl_payoutfileT90 set detachment_status='Discrepancy-Detachment Pending' where T90_finalRemarks like 'Dis%'");
 		
-		jdbctemplate.update("update a set a.detachment_status='Discrepancy-Detachment Pending', a.callid = b.CALLID from  [payout].[dbo].[tbl_payoutfileT90] a , [payout].[dbo].[tbl_DetachmentDoneT90] b  where a.contractno = b.Policy  and a.maturitydate = b.PAYOUT_DATE");
+		jdbctemplate.update("update a set a.detachment_status='Discrepancy-Detachment Done', a.callid = b.CALLID from  [payout].[dbo].[tbl_payoutfileT90] a , [payout].[dbo].[tbl_DetachmentDoneT90] b  where a.contractno = b.Policy  and a.maturitydate = b.PAYOUT_DATE");
 	 
 		return rowAff.toString();
 		
 		
+	}
+
+	@Override
+	public String insertMandateAttachT90_file(String sql, List<MapSqlParameterSource> paramList1) {
+
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList1.toArray(new SqlParameterSource[paramList1.size()]));
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[MandateAttachT90] set AcountNo = replace(replace(AcountNo, '.', ''),',','')");
+
+		jdbctemplate.update(
+				" update a set a.detachment_status = 'Mandate Attach Done' from [payout].[dbo].[tbl_payoutfileT90] a inner join [payout].[dbo].[MandateAttachT90] b on a.contractno = b.ContractNo and a.T90_AccNo = b.AcountNo");
+
+ 		return null;
+	}
+
+	@Override
+	public String insertNmCodeListT90(String sql, List<MapSqlParameterSource> paramList) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 

@@ -42,5 +42,7 @@ public interface FreelookUploadRepo {
 
 	public String insertFreelookOneRs(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insertHoldRelease(String sql, List<MapSqlParameterSource> paramList);
+
 
 }

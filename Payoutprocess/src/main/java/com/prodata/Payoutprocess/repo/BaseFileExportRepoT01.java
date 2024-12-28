@@ -24,6 +24,8 @@ public interface BaseFileExportRepoT01 {
 
 	List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate);
 
+	List<Export_DiscrepancyFile> co_InitiatedExportT90DiscrepancyCase(String startdate, String enddate);
+
  
 
 }

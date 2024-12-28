@@ -47,7 +47,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<String> fetchReuploadName() { // upload file
 		return jdbctemplate.queryForList(
-				"select [FileName] from [payout].[dbo].[freelook_FileName] where FileName in ('Cordys Case Status Report PRN','Cordys Case Status Report','Spaarc Assignment Report-Daily','PRN Upload','Name Checking Sampling Status') and flag = 'Y'",
+				"select [FileName] from [payout].[dbo].[freelook_FileName] where FileName in ('Cordys Case Status Report PRN','Cordys Case Status Report','Spaarc Assignment Report-Daily','PRN Upload','Name Checking Sampling Status','Hold Release') and flag = 'Y'",
 				String.class);
 	}
 
@@ -704,8 +704,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 				+ " WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee,\r\n"
 				+ " Discrepancy_Remark,   \r\n"
 				+ " CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision, \r\n"
-				+ "policyno FROM [payout].[dbo].[tbl_freelook] \r\n"
-				+ " WHERE Mapp_Flag='DiscrepancyY'  and Discrepancy_Remark='Policy cancellation not done' and  upl_date between '" + startdate + "' and ' "
+				+ " policyno FROM [payout].[dbo].[tbl_freelook] \r\n"
+				+ " WHERE Mapp_Flag='DiscrepancyY'  and Discrepancy_Remark='Policy cancellation not done' and  upl_date between '" + startdate + "' and '"
 				+ enddate + "'";
 
 		
@@ -735,7 +735,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				"update [payout].[dbo].[tbl_freelook] set SPAARCREMARKS = Discrepancy_Remark  where Discrepancy_Remark is not null and Discrepancy_Remark !=''");
 
 		final String query = " select callid,'COPS','Finops-Payouts','Finops-Payouts', Discrepancy_Remark,'PDR'from [payout].[dbo].[tbl_freelook] where  \r\n"
-				+ "	Mapp_Flag = 'DiscrepancyY' AND  Current_Status = 'DISCREPANCY POOL' and  upl_date between '"
+				+ "Mapp_Flag = 'DiscrepancyY'  and  upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println(" " + query);
@@ -849,16 +849,23 @@ public class FreelookRepoImpl implements FreelookRepo {
 		 * + "ELSE 'J2' END AS Decision, \r\n" + "policyno \r\n" +
 		 * "FROM tbl_freelook \r\n" + "WHERE Mapp_Flag = 'DiscrepancyY'";
 		 */
-		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService' \r\n"
-				+ " WHEN callsource IN ('CSU-Corres', 'IT','Branch') THEN 'CustomerService'   \r\n"
-				+ " WHEN callsource = 'SRU' THEN 'CustomerService'   \r\n"
-				+ " WHEN callsource = 'CLAIMS' THEN 'Claims'   \r\n"
-				+ " WHEN callsource = 'Central Misselling' THEN 'CustomerService' END AS AssigneeGroup,   \r\n"
-				+ " CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' ELSE callsource END AS SubGroup, \r\n"
-				+ " CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email' ELSE callsource END AS Assignee,  \r\n"
-				+ " SPAARCREMARKS, CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision,  \r\n"
-				+ " policyno FROM tbl_freelook WHERE Mapp_Flag='DiscrepancyY'  \r\n"
-				+ " and callsource in ('SPC', 'SRU','IGMS','IT','Branch','CSU-Corres','Central Misselling')";
+		final String query = "SELECT callid, CASE WHEN callsource = 'SPC' THEN 'CustomerService'\r\n"
+				+ "WHEN callsource IN ('CSU-Corres', 'IT','Branch') THEN 'CustomerService'\r\n"
+				+ " WHEN callsource = 'SRU' THEN 'CustomerService'\r\n"
+				+ " WHEN callsource = 'CLAIMS' THEN 'Claims'\r\n"
+				+ " WHEN callsource = 'Central Misselling' THEN 'CustomerService' \r\n"
+				+ " WHEN Discrepancy_Remark = 'Policy cancellation not done' THEN 'CustomerService' END AS AssigneeGroup,\r\n"
+				+ " CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'CSU-Corres' \r\n"
+				+ "  WHEN Discrepancy_Remark = 'Policy cancellation not done' THEN 'SPC' \r\n"
+				+ " ELSE callsource END AS SubGroup,\r\n"
+				+ " CASE WHEN callsource IN ('CSU-Corres', 'IT') THEN 'Team Email'\r\n"
+				+ "   WHEN Discrepancy_Remark = 'Policy cancellation not done' THEN 'SPC'\r\n"
+				+ "   ELSE callsource END AS Assignee,\r\n"
+				+ "   case when Discrepancy_Remark = 'Policy cancellation not done' THEN 'Policy cancellation not done' else SPAARCREMARKS\r\n"
+				+ "END AS SPAARCREMARKS,\r\n"
+				+ " CASE WHEN callsource IN ('SPC', 'CSU-Corres', 'IT', 'SRU', 'CLAIMS', 'Central Misselling') THEN 'J2' ELSE 'J2' END AS Decision,\r\n"
+				+ " policyno FROM tbl_freelook WHERE Mapp_Flag='DiscrepancyY'\r\n"
+				+ " and callsource in ('SPC', 'SRU','IGMS','IT','Branch','CSU-Corres','Central Misselling')  and  upl_date between '"+ startdate +"' and '"+ enddate +"'";
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_freelook] set Remark='Assigned to Branch' , Current_Status='Assigned to Branch' where Mapp_Flag='DiscrepancyY' and callsource='Branch'");
@@ -867,7 +874,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 				"update [payout].[dbo].[tbl_freelook] set Remark='Assigned to CSU' , Current_Status='Assigned to CSU' where Mapp_Flag='DiscrepancyY' and callsource in ('IT', 'CSU-Corres','CSU')");
 
 		jdbctemplate.update(
-				" update [payout].[dbo].[tbl_freelook] set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where Mapp_Flag='DiscrepancyY' and callsource in ('SPC')");
+				" update [payout].[dbo].[tbl_freelook] set Remark='Assigned to SPC' , Current_Status='Assigned to SPC' where Mapp_Flag='DiscrepancyY' and Discrepancy_Remark = 'Policy cancellation not done'");
 
 		jdbctemplate.update(
 				" update [payout].[dbo].[tbl_freelook] set Remark='Assigned to Central Misselling' , Current_Status='Assigned to Central Misselling' where Mapp_Flag='DiscrepancyY' and callsource in ('Central Misselling')");
@@ -1546,7 +1553,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 	@Override
 	public List<FreelookModel> OtherVendorExport(String startdate, String enddate) {
-		final String query = "select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' from tbl_freelook where Mapp_Flag = 'IBankCases'";
+		final String query = " select recvddatedateformat,CONVERT(varchar, GETDATE(),23) as calllogdate,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime,days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname],CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty,MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate,tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date',holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel','' from tbl_freelook where Mapp_Flag = 'IBankCases'";
 
 		//System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {

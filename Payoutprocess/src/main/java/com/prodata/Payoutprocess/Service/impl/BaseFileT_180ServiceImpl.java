@@ -731,28 +731,43 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 		
 		
-		jdbctemplate.update(" insert into [payout].[dbo].[tbl_payoutfileT90]([contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
-				+ " [recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
-				+ " [ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
-				+ " [assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
-				+ " [bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
-				+ " [subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
-				+ " [Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status],\r\n"
-				+ " [RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],\r\n"
-				+ " [assignto],[flag],[processdate],[upl_date],[upl_name], [len_IfscCode],[Bank_Proof],\r\n"
-				+ " [count], [dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy],\r\n"
-				+ " [nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark])\r\n"
-				+ " SELECT [contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
-				+ " [recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
-				+ " [ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
-				+ " [assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
-				+ " [bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
-				+ " [subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
-				+ " [Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status], \r\n"
-				+ " [RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],[assignto],\r\n"
-				+ " [flag],[processdate],[upl_date],[upl_name],[len_IfscCode],[Bank_Proof], [count],[dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy], \r\n"
-				+ " [nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark] FROM [payout].[dbo].[payoutfileDuplicate] c where  not exists (select 1 from [payout].[dbo].[tbl_payoutfileT90] s where s.contractno=c.contractno) and TRY_CONVERT(date,maturitydate,105)='"+ DateT01 + "'");
+//		jdbctemplate.update(" insert into [payout].[dbo].[tbl_payoutfileT90]([contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
+//				+ " [recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
+//				+ " [ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
+//				+ " [assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
+//				+ " [bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
+//				+ " [subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
+//				+ " [Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status],\r\n"
+//				+ " [RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],\r\n"
+//				+ " [assignto],[flag],[processdate],[upl_date],[upl_name], [len_IfscCode],[Bank_Proof],\r\n"
+//				+ " [count], [dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy],\r\n"
+//				+ " [nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark])\r\n"
+//				+ " SELECT [contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
+//				+ " [recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
+//				+ " [ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
+//				+ " [assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
+//				+ " [bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
+//				+ " [subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
+//				+ " [Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status], \r\n"
+//				+ " [RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],[assignto],\r\n"
+//				+ " [flag],[processdate],[upl_date],[upl_name],[len_IfscCode],[Bank_Proof], [count],[dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy], \r\n"
+//				+ " [nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark] FROM [payout].[dbo].[payoutfileDuplicate] c where  not exists (select 1 from [payout].[dbo].[tbl_payoutfileT90] s where s.contractno=c.contractno) and TRY_CONVERT(date,maturitydate,105)='"+ DateT01 + "'");
  
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_payoutfileT90] \r\n"
+				+ "([contractno], [maturitydate], [type], [appno], [calldesc], [recvd], [epmac], [truefasle], [mandaterefno], [reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], [newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], [trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], [rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], [mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], [source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], [recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], [bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag], [accno_remark], [remark], [namediscripancy], [discripancyreason], [status], [finalRemark], [assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], [Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], [sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], [finaldisreason], [updateflag], [PayinPayoutRemark])\r\n"
+				+ "SELECT \r\n"
+				+ "    [contractno], [maturitydate], [type], [appno], [calldesc], [recvd], [epmac], [truefasle], [mandaterefno], [reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], [newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], [trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], [rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], [mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], [source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], [recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], [bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag],  [remark], [namediscripancy], [discripancyreason], [status], [finalRemark], [assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], [Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], [sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], [finaldisreason], [updateflag], [PayinPayoutRemark] \r\n"
+				+ "FROM \r\n"
+				+ "    [payout].[dbo].[payoutfileDuplicate] c \r\n"
+				+ "WHERE \r\n"
+				+ "    NOT EXISTS (\r\n"
+				+ "        SELECT 1 \r\n"
+				+ "        FROM [payout].[dbo].[tbl_payoutfileT90] s \r\n"
+				+ "        WHERE s.contractno = c.contractno \r\n"
+				+ "        AND TRY_CONVERT(date,maturitydate,105) != '"+ DateT01 + "'\r\n"
+				+ "    ) \r\n"
+				+ "AND \r\n"
+				+ "    TRY_CONVERT(date,maturitydate,105) ='"+ DateT01 + "'");
 		
 		
 		jdbctemplate.update(
@@ -1223,7 +1238,7 @@ jdbctemplate.update(
 	jdbctemplate.update(
 			"update [payout].[dbo].[tbl_payoutfileT30] SET custfullname = custname  where custfullname is NULL  and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 + "'");
 	
-jdbctemplate.update(
+	jdbctemplate.update(
 			"update [payout].[dbo].[tbl_payoutfileT30] set custfullname = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(custfullname, '!', ''), '@', ''), '#', ''), '$', ''), '%', ''), '^', '') , '&', ''),'*', ''), '(', ''), ')', ''), '.', ''), ',', ''), '/', ''), '?', ''), ':', ''), ';', ''), ':', '') , '-', ''), '+', ''),'=', ''), '{', ''), '}', ''), '.....', ''), '..', ''), '...', ''), '....', ''), '&amp', '') where custfullname is NOT NULL and  TRY_CONVERT(date,maturitydate,105) = '" + DateT01 + "'");
 	
 	jdbctemplate.update(

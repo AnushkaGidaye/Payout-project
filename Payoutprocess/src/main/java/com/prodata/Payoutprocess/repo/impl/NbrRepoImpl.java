@@ -447,9 +447,12 @@ public class NbrRepoImpl implements NbrRepo {
 
 	@Override
 	public boolean exeQuery() {
+
+
 		Date date = Calendar.getInstance().getTime();
-		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
 		String today = Formatter.format(date);
+		
 
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[tbl_Nbr] ([callid],[recvddatedateformat],[calltype],[subtype],[callcategory],[policyno] \r\n"
@@ -512,14 +515,14 @@ public class NbrRepoImpl implements NbrRepo {
 		jdbctemplate.update(
 				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type \r\n"
 						+ " , a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,  \r\n"
-						+ " a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],  \r\n"
+						+ " a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept,  \r\n"
 						+ " a.Mapp_Flag='Web-Eft', a.current_status='WEB EFT POOL' from [payout].[dbo].[tbl_nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b where a.policyno=b.Contract_Number"
 						+ " and b.Pay_Type in ('3','7','6','B','C') and Receipt_Date >= FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and Receipt_Date <  GETDATE() and b.Cheque_Type not in ('ICICI-HF','MRTL-NL', 'MRTL-DC', 'MRTL-CL') and b.Cheque_Type not like '%NPS%'");
 
 		jdbctemplate.update(
 				"update a set a.CollectionReceipt_Date=b.Receipt_Date, a.CollectionReceipt_Number=b. Receipt_Number, a.[customer fullname]=b.Cust_Full_Name, a.PAY_TYPE=b.Pay_Type\r\n"
 				+ ", a.CollectionOrig_Amount=b.Orig_Amount, a.collection_cheque_number=b.Cheque_Number, a.collection_cheque_date=b.Cheque_Date, a.CollectionCheque_Type=b.Cheque_Type,\r\n"
-				+ "a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept, a.[upl_date]=b.[upl_date], a.[upl_name]=b.[upl_name],\r\n"
+				+ "a.CollectionBank_Code=b.Bank_Code, a.CollectionMoney_Realization_Date=b.Money_Realization_Date, a.collection_Reverse_Rept=b.Reverse_Rept,\r\n"
 				+ "a.Remark='Omni Check / Proof' from [payout].[dbo].[tbl_Nbr] a,[payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b where a.policyno=b.Contract_Number and \r\n"
 				+ "b.Pay_Type in ('3','7','6','B','C') and Receipt_Date < FORMAT(DATEADD(DAY,-150,GETDATE()),'yyyyMMdd') and b.Cheque_Type not in ('ICICI-HF','MRTL-NL', 'MRTL-DC', 'MRTL-CL') and b.Cheque_Type not like '%NPS%' ");
 
@@ -538,6 +541,9 @@ public class NbrRepoImpl implements NbrRepo {
 
 		jdbctemplate.update("update tbl_Nbr set Remark = 'Amount Zero' where ContractSuspence_amount = '0'");
 
+		
+		jdbctemplate.update(
+				"UPDATE [payout].[dbo].[tbl_Nbr] SET recvddatedateformat = convert(nvarchar, getdate(), 105) where upl_date =convert(nvarchar, getdate(), 23)");
 		
 		//System.out.println("Executed");
 		
@@ -558,10 +564,9 @@ public class NbrRepoImpl implements NbrRepo {
 				+ " CollectionCheque_Type,ContractPolicy_status,holdReason,holdDate, PRN_NUMBER,tot_Ele_PayDate,authDate, \r\n"
 				+ " tot_Ele_DisbursalDate,'reprocessPRN','reprocess creation date',authDate, \r\n"
 				+ " tot_Ele_DisbursalDate,'AssignmentRemark',Remark,'Call close date','Cordys Hold case','Assignment date', \r\n"
-				+ " holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' , current_status from [payout].[dbo].[tbl_Nbr]\r\n"
-				+ "";
+				+ " holdcallid,holdowner,tot_Ele_DisbursalStatus,'Channel' , current_status from [payout].[dbo].[tbl_Nbr] where upl_date between '"+ startdate +"'and '"+ enddate +"'";
 
-		//System.out.println(" " + query);
+ 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NbrModel>>() {
 			@Override
 			public List<NbrModel> extractData(ResultSet rs) throws SQLException, DataAccessException {

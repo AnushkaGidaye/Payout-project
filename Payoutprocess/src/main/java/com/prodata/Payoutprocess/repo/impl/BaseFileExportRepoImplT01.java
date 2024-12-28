@@ -107,6 +107,34 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	}
 
 	@Override
+	public List<Export_DiscrepancyFile> co_InitiatedExportT90DiscrepancyCase(String startdate, String enddate) {
+
+		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_discripancyreason=T30_discripancyreason where T30_Remarks like'%Disc%' and T30_Flag = 'Y' and T30_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
+  	 
+		
+		final String query = "select contractno,appno,reqntype,T30_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T30_discripancyreason,T30_finalRemarks,T30_assignto,T30_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks like '%dis%'  and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
+
+		//System.out.println("query2 " + query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_DiscrepancyFile>>() {
+			@Override
+			public List<Export_DiscrepancyFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_DiscrepancyFile> studentList = new ArrayList<Export_DiscrepancyFile>();
+				while (rs.next()) {
+					Export_DiscrepancyFile student = new Export_DiscrepancyFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15),  "","");
+					
+					//System.out.println("Name="+rs.getString(12));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
 		final String query = " SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,T01_Remarks FROM [payout].[dbo].[tbl_payoutfileT01]  WHERE T01_Flag = 'Y' and  convert(date,maturitydate,105) BETWEEN '"
@@ -187,18 +215,12 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllDataT30(String startdate, String enddate) {
 
-		final String query = "SELECT [contractno], [maturitydate], [type], [appno], [calldesc], [recvd], \r\n"
-				+ " [epmac], [truefasle], [mandaterefno], [reqntype], [effectivedate], \r\n"
-				+ " [bankacc], [T30_AccNo], [mandatestatus], [ifsccode], [newifsc], \r\n"
-				+ " [type1], [mode], [nmcode], [deathdate], [srcebus], \r\n"
-				+ " [trusteeclientid], [trusteename], [assigneeid], [assigneename], \r\n"
-				+ " [clientnumber], [custfullname], [sheet_BeneName], \r\n"
-				+ " [T90_sheet_BeneName], [T90_bank_remark], [finalRemark], \r\n"
-				+ " [discripancyreason], [assignto], [MakerCheckerStatus], \r\n"
-				+ " [checkername], [processdate], [T90_Remarks], \r\n"
-				+ " [T90_discripancyreason], [T90_assignto], [T90_ProcessDate], \r\n"
-				+ " [T30_sheet_BeneName], [T30_bank_remark], [T30_discripancyreason], \r\n"
-				+ " [T30_finalRemarks] FROM [payout].[dbo].[tbl_payoutfileT30] where  convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],\r\n"
+				+ "[bankacc],[T30_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
+				+ "[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_status,finalRemark,discripancyreason,assignto,\r\n"
+				+ "MakerCheckerStatus,checkername,processdate,T90_Remarks,T90_discripancyreason,T90_assignto,T90_ProcessDate,\r\n"
+				+ "[T30_finalRemarks],[T30_discripancyreason],T30_assignto,T30_ProcessDate\r\n"
+				+ "FROM [payout].[dbo].[tbl_payoutfileT30] WHERE convert(date,maturitydate,105) BETWEEN '" + startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query3 " + query);
 
@@ -213,10 +235,9 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
 							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
-							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(32)
-							, rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37)
-							, rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42)
-							, rs.getString(43), rs.getString(44));
+							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
+							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43));
 					studentList.add(student);
 				}
 				return studentList;
@@ -246,5 +267,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 			}
 		});
 	}
+
+
 
 }

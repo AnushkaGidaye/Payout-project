@@ -142,6 +142,11 @@ public class BaseFile_UploadController {
 			fileProcessor = context.getBean(Mandate_Detachment_Upload.class);
 
 		} 
+		else if ("Mandate Attachment T90".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(Mandate_AttachmentT90_Upload.class);
+
+		} 
 		else if ("T90 Mandate Attachment BKP Remark".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Mandate_Attach_UploadT90.class);
@@ -268,6 +273,11 @@ public class BaseFile_UploadController {
 		
 		
 		else if (response.equals("Attachment sucess")) {
+
+			model.addAttribute("validationMessageass", "Attachment T90 File Sucessfully Uploaded");
+
+		}
+		else if (response.equals("Attach T90 success")) {
 
 			model.addAttribute("validationMessageass", "Attachment T90 File Sucessfully Uploaded");
 

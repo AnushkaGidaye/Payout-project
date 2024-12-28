@@ -1470,8 +1470,59 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		
 		
 		
-		return companyinitiateduplrepo.insertNmCodeListT90(sql, paramList);
+		return companyinitiateduplrepo.insertDeatchmentT90(sql, paramList);
 	
+	}
+
+	@Override
+	public void insertMandateAttachT90_file(String contractno, String mop, String factoryHouse, String bankBranchCode,
+			String ifscCode, String accno, String accType, String name, String amount, String type, String dispatchedBy,
+			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
+			String bankDetailRemark, String pmRemaRK, String mialt, String remark,
+			List<MapSqlParameterSource> paramList1) {	
+		
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		
+			param.addValue("contractno", contractno);
+			param.addValue("mop", mop);
+			param.addValue("factoryHouse", factoryHouse);
+			param.addValue("bankBranchCode", bankBranchCode);
+			param.addValue("ifscCode", ifscCode);
+			param.addValue("accno", accno);
+			param.addValue("accType", accType);
+			param.addValue("name", name);
+			param.addValue("amount", amount);
+			param.addValue("type", type);
+			param.addValue("dispatchedBy", dispatchedBy);
+			param.addValue("branchName", branchName);
+			param.addValue("instruction", instruction);
+			param.addValue("gmid", gmid);
+			param.addValue("sasCode", sasCode);
+			param.addValue("sasType", sasType);
+			param.addValue("clientId", clientId);
+			param.addValue("bankDetailRemark", bankDetailRemark);
+			param.addValue("pmRemaRK", pmRemaRK);
+			param.addValue("mialt", mialt);
+			param.addValue("remark", remark);
+			
+			
+			paramList1.add(param);
+
+	}
+
+	@Override
+	public String insertMandateAttachT90_file(List<MapSqlParameterSource> paramList1, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[MandateAttachT90]");
+
+		String sql = "insert into [payout].[dbo].[MandateAttachT90](ContractNo, Mode_Of_Payment, FactoryHouse,BankBranchCode,IFSCCode,AcountNo,AccountType,Name,Amount,Type,DispatchBy,BranchName,Instructions,"
+				+ " GMID, SAScode, SAStype, ClientId, Bank_details_remark, PMMM_remark,Minor_Altr_remark,Remark4)"
+				+ " values(:contractno,:mop,:factoryHouse,:bankBranchCode,:ifscCode,:accno,:accType,:name,:amount,:type,:dispatchedBy"
+				+ ",:branchName,:instruction,:gmid,:sasCode,:sasType,:clientId,:bankDetailRemark,:pmRemaRK,:mialt,:remark)";
+	
+		
+		return companyinitiateduplrepo.insertMandateAttachT90_file(sql, paramList1);
 	}
  
  

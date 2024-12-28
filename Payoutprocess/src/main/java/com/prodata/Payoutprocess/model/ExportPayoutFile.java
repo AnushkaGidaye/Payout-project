@@ -3,33 +3,28 @@ package com.prodata.Payoutprocess.model;
 public class ExportPayoutFile {
 
 	String contractnumber, maturitydate, type, appno, calldesc, recvd, epmac, truefasle, mandaterefno, reqntype,
-    effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1, mode, nmcode, deathdate,
-    srcebus, trusteeclientid, trusteename, assigneeid, assigneename, clientnumber, custfullname, rs1name,
-    rs1status, remark, t180finalremark, t180disreason, t180sampler, t180maker, t180checker, t180samplingDate,
-    t190finalRemark, t190DisReason, t190SamplingName, t190SamplingDate,
-    sheetBeneName, t90SheetBeneName, t90BankRemark, finalRemark, discrepancyReason, assignTo, makerCheckerStatus,
-    checkerName, processDate, t90Remarks, t90DiscrepancyReason, t90AssignTo, t90ProcessDate, 
-    t30SheetBeneName, t30BankRemark, t30DiscrepancyReason, t30FinalRemarks,t30accNo;
-
-	
-	
+			effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1, mode, nmcode, deathdate,
+			srcebus, trusteeclientid, trusteename, assigneeid, assigneename, clientnumber, custfullname, rs1name,
+			rs1status, remark, t180finalremark, t180disreason, t180sampler, t180maker, t180checker, t180samplingDate,
+			t190finalRemark, t190DisReason, t190SamplingName, t190SamplingDate, sheetBeneName, t90SheetBeneName,
+			t90BankRemark, finalRemark, discrepancyReason, assignTo, makerCheckerStatus, checkerName, processDate,
+			t90Remarks, t90DiscrepancyReason, t90AssignTo, t90ProcessDate, t30SheetBeneName, t30BankRemark,
+			t30DiscrepancyReason, t30FinalRemarks, t30accNo, detachmentstatus, t30assignto, t30processdate;
 
 	public ExportPayoutFile() {
 
 	}
-	 
-	  
+
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
-			String bankacc,
-			String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1, String mode,
-			String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
-			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
-			String t90SheetBeneName, String t90BankRemark, String finalRemark, String discrepancyReason,
-			String assignTo, String makerCheckerStatus, String checkerName, String processDate, String t90Remarks,
-			String t90DiscrepancyReason, String t90AssignTo, String t90ProcessDate, String t30SheetBeneName,
-			String t30BankRemark, String t30Remarks,String t30DiscrepancyReason, String t30FinalRemarks) {
-		super();
+			String bankacc, String t30accNo, String mandatestatus, String ifsccode, String newifsc, String type1,
+			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
+			String assigneeid, String assigneename, String clientnumber, String custfullname, String t30SheetBeneName,
+			String t30BankRemark, String finalRemark, String discrepancyReason, String assignTo,
+			String makerCheckerStatus, String checkerName, String processDate, String t90Remarks,
+			String t90DiscrepancyReason, String t90AssignTo, String t90ProcessDate, String t30FinalRemarks,
+			String t30DiscrepancyReason, String t30assignto, String t30processdate) {
+
 		this.contractnumber = contractnumber;
 		this.maturitydate = maturitydate;
 		this.type = type;
@@ -42,7 +37,7 @@ public class ExportPayoutFile {
 		this.reqntype = reqntype;
 		this.effectivedate = effectivedate;
 		this.bankacc = bankacc;
-		this.bankaccno = bankaccno;
+		this.t30accNo = t30accNo;
 		this.mandatestatus = mandatestatus;
 		this.ifsccode = ifsccode;
 		this.newifsc = newifsc;
@@ -57,9 +52,8 @@ public class ExportPayoutFile {
 		this.assigneename = assigneename;
 		this.clientnumber = clientnumber;
 		this.custfullname = custfullname;
-		this.rs1name = rs1name;
-		this.t90SheetBeneName = t90SheetBeneName;
-		this.t90BankRemark = t90BankRemark;
+		this.t30SheetBeneName = t30SheetBeneName;
+		this.t30BankRemark = t30BankRemark;
 		this.finalRemark = finalRemark;
 		this.discrepancyReason = discrepancyReason;
 		this.assignTo = assignTo;
@@ -70,23 +64,20 @@ public class ExportPayoutFile {
 		this.t90DiscrepancyReason = t90DiscrepancyReason;
 		this.t90AssignTo = t90AssignTo;
 		this.t90ProcessDate = t90ProcessDate;
-		this.t30SheetBeneName = t30SheetBeneName;
-		this.t30BankRemark = t30BankRemark;
-		this.t30DiscrepancyReason= t30DiscrepancyReason;
 		this.t30FinalRemarks = t30FinalRemarks;
-	 
+		this.t30DiscrepancyReason = t30DiscrepancyReason;
+		this.t30assignto = t30assignto;
+		this.t30processdate = t30processdate;
 	}
-
-
 
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
 			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
 			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
 			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
-			String rs1status, String t180finalremark, String t180disreason, String t180sampler,
-			String t180maker, String t180checker, String t180samplingDate, String remark, String t190DisReason,
-			String t190SamplingName, String t190SamplingDate) {
+			String rs1status, String t180finalremark, String t180disreason, String t180sampler, String t180maker,
+			String t180checker, String t180samplingDate, String remark, String t190DisReason, String t190SamplingName,
+			String t190SamplingDate, String detachmentstatus) {
 		this.contractnumber = contractnumber;
 		this.maturitydate = maturitydate;
 		this.type = type;
@@ -123,19 +114,19 @@ public class ExportPayoutFile {
 		this.t180checker = t180checker;
 		this.t180samplingDate = t180samplingDate;
 		this.remark = remark;
- 		this.t190DisReason = t190DisReason;
+		this.t190DisReason = t190DisReason;
 		this.t190SamplingName = t190SamplingName;
 		this.t190SamplingDate = t190SamplingDate;
+		this.detachmentstatus = detachmentstatus;
+
 	}
 
-	
-	
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
 			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
 			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
 			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
-			String rs1status,String remark) {
+			String rs1status, String remark) {
 		this.contractnumber = contractnumber;
 		this.maturitydate = maturitydate;
 		this.type = type;
@@ -165,10 +156,9 @@ public class ExportPayoutFile {
 		this.custfullname = custfullname;
 		this.rs1name = rs1name;
 		this.rs1status = rs1status;
-		this.remark = remark; 
+		this.remark = remark;
 	}
 
- 
 	public String getContractnumber() {
 		return contractnumber;
 	}
@@ -609,7 +599,6 @@ public class ExportPayoutFile {
 		this.t30BankRemark = t30BankRemark;
 	}
 
- 
 	public String getT30FinalRemarks() {
 		return t30FinalRemarks;
 	}
@@ -621,22 +610,42 @@ public class ExportPayoutFile {
 	public String getT30accNo() {
 		return t30accNo;
 	}
- 
+
 	public void setT30accNo(String t30accNo) {
 		this.t30accNo = t30accNo;
 	}
-
-
 
 	public String getT30DiscrepancyReason() {
 		return t30DiscrepancyReason;
 	}
 
-
 	public void setT30DiscrepancyReason(String t30DiscrepancyReason) {
 		this.t30DiscrepancyReason = t30DiscrepancyReason;
 	}
 
+	public String getDetachmentstatus() {
+		return detachmentstatus;
+	}
+
+	public void setDetachmentstatus(String detachmentstatus) {
+		this.detachmentstatus = detachmentstatus;
+	}
+
+	public String getT30assignto() {
+		return t30assignto;
+	}
+
+	public void setT30assignto(String t30assignto) {
+		this.t30assignto = t30assignto;
+	}
+
+	public String getT30processdate() {
+		return t30processdate;
+	}
+
+	public void setT30processdate(String t30processdate) {
+		this.t30processdate = t30processdate;
+	}
 
 	@Override
 	public String toString() {
@@ -658,7 +667,10 @@ public class ExportPayoutFile {
 				+ ", makerCheckerStatus=" + makerCheckerStatus + ", checkerName=" + checkerName + ", processDate="
 				+ processDate + ", t90Remarks=" + t90Remarks + ", t90DiscrepancyReason=" + t90DiscrepancyReason
 				+ ", t90AssignTo=" + t90AssignTo + ", t90ProcessDate=" + t90ProcessDate + ", t30SheetBeneName="
-				+ t30SheetBeneName + ", t30BankRemark=" + t30BankRemark + ", t30FinalRemarks=" + t30FinalRemarks + ", t30accNo=" + t30accNo + "]";
+				+ t30SheetBeneName + ", t30BankRemark=" + t30BankRemark + ", t30DiscrepancyReason="
+				+ t30DiscrepancyReason + ", t30FinalRemarks=" + t30FinalRemarks + ", t30accNo=" + t30accNo
+				+ ", detachmentstatus=" + detachmentstatus + ", t30assignto=" + t30assignto + ", t30processdate="
+				+ t30processdate + "]";
 	}
 
 }
