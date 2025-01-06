@@ -293,8 +293,32 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Account Number Mismatch' ,FinalStatus='Discrpancy' where (IFSC like '%icic%' or IFSC like '%000229000%') and REQNTYPE in ('4','F') and len(BANKACCKEY)!=12");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Wrong Mode' ,FinalStatus='Discrpancy' where  (IFSC like '%icic%' or IFSC like '%000229000%') and REQNTYPE not in ('4','F')");
 		
-		jdbcTemplate.update("");
-		jdbcTemplate.update("");
+		
+		
+		jdbcTemplate.update("update a set a.CordysDisbursaldate_20=DISBURSAL_DATE ,a.CordysReversal_26=b.REVERSAL_STATUS,a.CordysStatus_31=b.DISBURSAL_FINAL_STATUS,a.REJECTIONREASON_33=b.REJECTION_REASON ,a.SamplingStatus=b.SAMPLING_STATUS,a.SamplingRremark=b.SAMPLING_REMARK ,a.ExceptionStatus=b.EXCEPTION_STATUS\r\n"
+				+ ",a.ExceptionRemark=b.EXCEPTION_REMARKS from tbl_GrpAsiaMasterFile a , tbl_DisbursalTOTFile b where a.REQNNO=b.REQNNO");
+		
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set FormatCordysDisbursaldate_20=SUBSTRING(CordysDisbursaldate_20, 1, 10) where FormatCordysDisbursaldate_20 is null");
+
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate=FormatCordysDisbursaldate_20 ,StatusDecision='NEFT Cordy Process' , remarks='NEFT Process On '+FormatCordysDisbursaldate_20,DisStatus='Sucess',FinalRemark='Processed' where FormatCordysDisbursaldate_20 is not null and CordysStatus_31='DISBURSED' and REQNTYPE  in ('B','G')");
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate=FormatCordysDisbursaldate_20 ,StatusDecision='DC Cordy Process' , remarks='DC Process On '+FormatCordysDisbursaldate_20,DisStatus='Sucess' ,\r\n"
+				+ "FinalRemark='Proceassed' where FormatCordysDisbursaldate_20 is not null and CordysStatus_31='DISBURSED' and REQNTYPE  in ('4','F')");
+
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set StatusDecision='Cordys Reversal' , remarks='PRN Reversed',DisStatus='Failure' , FinalRemark='Cordys REVERSAL',DisbursalDate='PRN Reversed' where  CordysReversal_26 like '%REVERS%' and CordysStatus_31!='DISBURSED'");
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Pending',StatusDecision='DISBURSAL_ELIGIBLE',Remarks='DISBURSAL_ELIGIBLE',DisStatus='Pending', FinalRemark='DISBURSAL_ELIGIBLE' where CordysStatus_31='DISBURSAL_ELIGIBLE' ");
+
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Hold',StatusDecision='Hold For Sampling',Remarks='Hold For Sampling',DisStatus='Hold',FinalRemark='Hold For Sampling' where CordysStatus_31='AUTO_SAMPLING_FAILED' and FormatCordysDisbursaldate_20 is null ");
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Hold',StatusDecision='Hold For Exception',Remarks='Hold For Exception',DisStatus='Hold',FinalRemark='Hold For Exception' where CordysStatus_31='CONFIRMATION' and FormatCordysDisbursaldate_20 is null ");
+
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Hold',StatusDecision='Hold For Cordys',Remarks='Hold For Cordys',DisStatus='Hold',FinalRemark='Hold For Cordys' where CordysStatus_31='Hold' and FormatCordysDisbursaldate_20 is null");
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set StatusDecision=SamplingRremark where SamplingStatus like '%REVERS%'");
+
+		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set StatusDecision=ExceptionRemark where ExceptionStatus like '%REVERS%' ");
+		
+//		jdbcTemplate.update("");
+		
+		
+		
 
 		return false;
 	}
@@ -365,7 +389,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 				+ " DEPENDENT_NO,MEMBER_NO,POLICY_ADMIN_SYSTEM,PolicyNumber,MasterCode,SUBSNUM,spool from [payout].[dbo].[tbl_GrpAsiaMasterFile] WHERE  convert(date,Spooldate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		System.out.println(" " + query);
+//		System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<GroupAsiaModel>>() {
 			@Override

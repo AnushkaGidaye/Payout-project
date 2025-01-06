@@ -346,7 +346,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_GroupMasterChecklist]");
+		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_GroupMasterChecklist]");
 		String sql = "insert into [payout].[dbo].[Tbl_GroupMasterChecklist]([MasterCode],[ProductCode],[ApplicationNo],[MasterPolicyNo],"
 				+ "[SourceCode],[AssigneeCode],[MasterNAME],[BankAccountNo],[BankName],[NMCode],[IFSCcode],[PolicystatusFreelook],"
 				+ "[CallLogUnderRefundPremiums],[CallLogNewBusinessRefund],[LoanCancellation],[NewBusinessRefund],[ExcessRefund],"
@@ -411,7 +411,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
+		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_GroupMasterChecklistICICI]");
 		String sql = "insert into [payout].[dbo].[Tbl_GroupMasterChecklistICICI]([LANCode],[CollectionDisbursementAccountNo],[Product],[upl_date],[upl_name]) values "
 				+ "(:lanCode,:collectionAccountno,:product,'" + today + "',('" + username + "'))";
 		return groupAsiaRepo.insertMasterChecklistICICI(sql, paramList2);
@@ -445,7 +445,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_GroupMasterChecklist]");
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GAMasterClaims]");
 		String sql = "insert into [payout].[dbo].[tbl_GAMasterClaims]([Master_Code],[Product_Code],[Application_No],[Master_Policy],"
 				+ "[Source_Code_Agent_Code],[Assignee_Code],[Master_NAME],[Bank_Account_No],[Bank_Name],[NM_Code],[IFSC_Code],"
 				+ "[Remarks],[Account_Authentication_Status],[Account_Authentication_Date],[Name_As_per_Bank],[Name_Match],"
@@ -526,7 +526,9 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		String today = Formatter.format(date);
 
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaReOneRepoMis]");
-		String sql = "insert into [payout].[dbo].[tbl_GAReOneRepoMis]([MasterCode],[ProductCode],[ApplicationNo],[MasterPolicy],[SourceCode_AgentCode],[AssigneeCode],"
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GAMisOneRs]");
+
+		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaReOneRepoMis]([MasterCode],[ProductCode],[ApplicationNo],[MasterPolicy],[SourceCode_AgentCode],[AssigneeCode],"
 				+ "[MasterName],[BankAccountNo],[BankName],[NMCode],[IFSCCode],[Remarks],[AccountAuthenticationStatus],[AccountAuthenticationDate],"
 				+ "[NameAsPerBank],[NameMatch],[SPOC],[upl_date],[upl_name]) values "
 				+ "(:policyNo,:lifeAsiaCompleteName,:accountNo,:ifscCode,:paymentReason,:uploadedBy,:uploadedOn,:bankBenName,"
