@@ -137,7 +137,7 @@
 						href="../baseFileT_90/NeedToBeCheck?status=NeedToBeCheck">Need
 							To Be Check</a></li>
 					<li><a
-						href="../baseFileT_90/discrepancyCase?status=Discrepancy">Discrepancy
+						href="../baseFileT_90/Discrepancy?status=Discrepancy">Discrepancy
 							Pool</a></li>
 					<li><a href="../basefileprocess/UploadFIleT90">Upload FIle</a></li>
 
