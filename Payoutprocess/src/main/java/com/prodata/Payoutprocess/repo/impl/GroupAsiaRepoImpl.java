@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
@@ -296,24 +297,24 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		
 		
 		jdbcTemplate.update("update a set a.CordysDisbursaldate_20=DISBURSAL_DATE ,a.CordysReversal_26=b.REVERSAL_STATUS,a.CordysStatus_31=b.DISBURSAL_FINAL_STATUS,a.REJECTIONREASON_33=b.REJECTION_REASON ,a.SamplingStatus=b.SAMPLING_STATUS,a.SamplingRremark=b.SAMPLING_REMARK ,a.ExceptionStatus=b.EXCEPTION_STATUS\r\n"
-				+ ",a.ExceptionRemark=b.EXCEPTION_REMARKS from tbl_GrpAsiaMasterFile a , tbl_DisbursalTOTFile b where a.REQNNO=b.REQNNO");
+				+ ",a.ExceptionRemark=b.EXCEPTION_REMARKS from [payout].[dbo].[tbl_GrpAsiaMasterFile] a ,[payout].[dbo].[tbl_DisbursalTOTFile] b where a.REQNNO=b.REQNNO");
 		
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set FormatCordysDisbursaldate_20=SUBSTRING(CordysDisbursaldate_20, 1, 10) where FormatCordysDisbursaldate_20 is null");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set FormatCordysDisbursaldate_20=SUBSTRING(CordysDisbursaldate_20, 1, 10) where FormatCordysDisbursaldate_20 is null");
 
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate=FormatCordysDisbursaldate_20 ,StatusDecision='NEFT Cordy Process' , remarks='NEFT Process On '+FormatCordysDisbursaldate_20,DisStatus='Sucess',FinalRemark='Processed' where FormatCordysDisbursaldate_20 is not null and CordysStatus_31='DISBURSED' and REQNTYPE  in ('B','G')");
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate=FormatCordysDisbursaldate_20 ,StatusDecision='DC Cordy Process' , remarks='DC Process On '+FormatCordysDisbursaldate_20,DisStatus='Sucess' ,\r\n"
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set DisbursalDate=FormatCordysDisbursaldate_20 ,StatusDecision='NEFT Cordy Process' , remarks='NEFT Process On '+FormatCordysDisbursaldate_20,DisStatus='Sucess',FinalRemark='Processed' where FormatCordysDisbursaldate_20 is not null and CordysStatus_31='DISBURSED' and REQNTYPE  in ('B','G')");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set DisbursalDate=FormatCordysDisbursaldate_20 ,StatusDecision='DC Cordy Process' , remarks='DC Process On '+FormatCordysDisbursaldate_20,DisStatus='Sucess' ,\r\n"
 				+ "FinalRemark='Proceassed' where FormatCordysDisbursaldate_20 is not null and CordysStatus_31='DISBURSED' and REQNTYPE  in ('4','F')");
 
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set StatusDecision='Cordys Reversal' , remarks='PRN Reversed',DisStatus='Failure' , FinalRemark='Cordys REVERSAL',DisbursalDate='PRN Reversed' where  CordysReversal_26 like '%REVERS%' and CordysStatus_31!='DISBURSED'");
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Pending',StatusDecision='DISBURSAL_ELIGIBLE',Remarks='DISBURSAL_ELIGIBLE',DisStatus='Pending', FinalRemark='DISBURSAL_ELIGIBLE' where CordysStatus_31='DISBURSAL_ELIGIBLE' ");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set StatusDecision='Cordys Reversal' , remarks='PRN Reversed',DisStatus='Failure' , FinalRemark='Cordys REVERSAL',DisbursalDate='PRN Reversed' where  CordysReversal_26 like '%REVERS%' and CordysStatus_31!='DISBURSED'");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set DisbursalDate='Pending',StatusDecision='DISBURSAL_ELIGIBLE',Remarks='DISBURSAL_ELIGIBLE',DisStatus='Pending', FinalRemark='DISBURSAL_ELIGIBLE' where CordysStatus_31='DISBURSAL_ELIGIBLE' ");
 
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Hold',StatusDecision='Hold For Sampling',Remarks='Hold For Sampling',DisStatus='Hold',FinalRemark='Hold For Sampling' where CordysStatus_31='AUTO_SAMPLING_FAILED' and FormatCordysDisbursaldate_20 is null ");
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Hold',StatusDecision='Hold For Exception',Remarks='Hold For Exception',DisStatus='Hold',FinalRemark='Hold For Exception' where CordysStatus_31='CONFIRMATION' and FormatCordysDisbursaldate_20 is null ");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set DisbursalDate='Hold',StatusDecision='Hold For Sampling',Remarks='Hold For Sampling',DisStatus='Hold',FinalRemark='Hold For Sampling' where CordysStatus_31='AUTO_SAMPLING_FAILED' and FormatCordysDisbursaldate_20 is null ");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set DisbursalDate='Hold',StatusDecision='Hold For Exception',Remarks='Hold For Exception',DisStatus='Hold',FinalRemark='Hold For Exception' where CordysStatus_31='CONFIRMATION' and FormatCordysDisbursaldate_20 is null ");
 
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set DisbursalDate='Hold',StatusDecision='Hold For Cordys',Remarks='Hold For Cordys',DisStatus='Hold',FinalRemark='Hold For Cordys' where CordysStatus_31='Hold' and FormatCordysDisbursaldate_20 is null");
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set StatusDecision=SamplingRremark where SamplingStatus like '%REVERS%'");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set DisbursalDate='Hold',StatusDecision='Hold For Cordys',Remarks='Hold For Cordys',DisStatus='Hold',FinalRemark='Hold For Cordys' where CordysStatus_31='Hold' and FormatCordysDisbursaldate_20 is null");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set StatusDecision=SamplingRremark where SamplingStatus like '%REVERS%'");
 
-		jdbcTemplate.update("update tbl_GrpAsiaMasterFile set StatusDecision=ExceptionRemark where ExceptionStatus like '%REVERS%' ");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set StatusDecision=ExceptionRemark where ExceptionStatus like '%REVERS%' ");
 		
 //		jdbcTemplate.update("");
 		
@@ -354,19 +355,26 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 	public List<GroupAsiaModel> tOTGroupAsiaMonthFile(String startdate, String enddate) {
 
 
-		final String query = "select  from [payout].[dbo].[cheque_reprocessing_revalidation] WHERE and convert(date,currentdate,105)  between '"
+		final String query = "select FORMAT(cast(Spooldate as date),'dd-MMM-yyyy'),Customer_Name,REQNNO,CHDRNUM,GROSS, '',TDSTOT,CLNTNUM,REQNTYPE,'',REQNBCDE,FORMAT(cast(PAYDATE as date),'dd-MMM-yyyy'),FORMAT(cast(AUTHDATE as date),'dd-MMM-yyyy'),DisbursalDate,\r\n"
+				+ "STATUS,Remarks,'','','','',DESCR,'','','',LANNO,MEMBER_NO,'',PolicyNumber,FinalRemark,spool from [payout].[dbo].[tbl_GrpAsiaMasterFile] WHERE  convert(date,Spooldate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
-		//System.out.println(" " + query);
+//		System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<GroupAsiaModel>>() {
 			@Override
 			public List<GroupAsiaModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<GroupAsiaModel> studentList = new ArrayList<GroupAsiaModel>();
 				while (rs.next()) {
-//					GroupAsiaModel student = new GroupAsiaModel(rs.getString(1), rs.getString(2),
-//							rs.getString(3), rs.getString(4));
-//					studentList.add(student);
+					GroupAsiaModel student = new GroupAsiaModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4),rs.getString(5), rs.getString(6),
+							rs.getString(7), rs.getString(8),rs.getString(9), rs.getString(10),
+							rs.getString(11), rs.getString(12),rs.getString(13), rs.getString(14),
+							rs.getString(15), rs.getString(16),rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20),rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24),rs.getString(25), rs.getString(26)
+							,rs.getString(27), rs.getString(28),rs.getString(29), rs.getString(30));
+					studentList.add(student);
 				}
 				return studentList;
 			}
@@ -448,6 +456,31 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 
 }
 
+	//================================================================================================================================
+
+	@Override
+	public List<GroupAsiaModel> PivotStatus() {
+		
+		List<GroupAsiaModel> l=jdbcTemplate.query("SELECT FinalRemark, DisbursalDate, COUNT(*) AS count, SUM(CAST(GROSS AS FLOAT)) AS total_gross FROM [payout].[dbo].[tbl_GrpAsiaMasterFile] GROUP BY FinalRemark, DisbursalDate ORDER BY FinalRemark, DisbursalDate;", new GARowMapper());
+		return l;
+	
+	}
+
+	private static class GARowMapper implements RowMapper<GroupAsiaModel>{
+
+		@Override
+		public GroupAsiaModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+			GroupAsiaModel asiaModel=new GroupAsiaModel();
+			asiaModel.setFinalRemark(rs.getString("FinalRemark"));
+			asiaModel.setDisbursalDate(rs.getString("DisbursalDate"));
+			asiaModel.setCount(rs.getInt("count"));
+			asiaModel.setGrossAmountSummary(rs.getDouble("total_gross"));
+			
+			return asiaModel;
+		}
+		
+	}
 
 
 

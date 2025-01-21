@@ -71,10 +71,10 @@ public class GropAsiaController {
 			fileProcessor = context.getBean(BoMasterCodeGroupAsiaCont.class);
 
 		} 
-//		else if ("GPAYPF Spool".equalsIgnoreCase(dropdownfiles)) {   //not done
-//			fileProcessor = context.getBean(GroupAsiaGPAYPFSpoolController.class);
-//
-//		}
+		else if ("GPAYPF Spool".equalsIgnoreCase(dropdownfiles)) {   
+			fileProcessor = context.getBean(GroupAsiaGPAYPFSpoolController.class);
+
+		}
 		else if ("Group Asia discrepancy".equalsIgnoreCase(dropdownfiles)) { 
 			fileProcessor = context.getBean(GroupAsiaDiscrpancyController.class);
 

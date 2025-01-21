@@ -6,7 +6,7 @@ public class PbModel {
 	String receivedDate, mailRecdDateTime, callId, callLogDate, callLogRecvtime, dateAssign, timeAssign, subtype, 
 	callSource, callSourceRef, policyNo, applicationNo, prn, mode, prnAuthDate, disbursalDate, finalRemarks, paymentMode, 
 	disbursalStatus, tillDate, ageing1, recCallLogDateCallLogDateAgeing, ageing2, disbursalDateAgeingCallLogDate,
-	oldFinalRemarks, remark, holdReason, holdStatus, todayHoldStatus,recvdDate;
+	oldFinalRemarks, remark, holdReason, holdStatus, todayHoldStatus,recvdDate,productCode,ulipNonUlipStatus;
 	int count;
 
 	
@@ -14,6 +14,22 @@ public class PbModel {
 	
 	
 	
+
+	public String getProductCode() {
+		return productCode;
+	}
+
+	public void setProductCode(String productCode) {
+		this.productCode = productCode;
+	}
+
+	public String getUlipNonUlipStatus() {
+		return ulipNonUlipStatus;
+	}
+
+	public void setUlipNonUlipStatus(String ulipNonUlipStatus) {
+		this.ulipNonUlipStatus = ulipNonUlipStatus;
+	}
 
 	public String getRecvdDate() {
 		return recvdDate;
@@ -268,6 +284,7 @@ public class PbModel {
 	
 
 
+
 	@Override
 	public String toString() {
 		return "PbModel [receivedDate=" + receivedDate + ", mailRecdDateTime=" + mailRecdDateTime + ", callId=" + callId
@@ -280,7 +297,8 @@ public class PbModel {
 				+ ", recCallLogDateCallLogDateAgeing=" + recCallLogDateCallLogDateAgeing + ", ageing2=" + ageing2
 				+ ", disbursalDateAgeingCallLogDate=" + disbursalDateAgeingCallLogDate + ", oldFinalRemarks="
 				+ oldFinalRemarks + ", remark=" + remark + ", holdReason=" + holdReason + ", holdStatus=" + holdStatus
-				+ ", todayHoldStatus=" + todayHoldStatus + ", recvdDate=" + recvdDate + ", count=" + count + "]";
+				+ ", todayHoldStatus=" + todayHoldStatus + ", recvdDate=" + recvdDate + ", productCode=" + productCode
+				+ ", ulipNonUlipStatus=" + ulipNonUlipStatus + ", count=" + count + "]";
 	}
 
 	public PbModel(String receivedDate, String mailRecdDateTime, String callId, String callLogDate,
@@ -334,7 +352,7 @@ public class PbModel {
 			String disbursalDate, String finalRemarks, String paymentMode, String disbursalStatus, String tillDate,
 			String ageing1, String recCallLogDateCallLogDateAgeing, String ageing2,
 			String disbursalDateAgeingCallLogDate, String oldFinalRemarks, String remark, String holdReason,
-			String holdStatus ) { 
+			String holdStatus,String productCode, String ulipNonUlipStatus) { 
 		//PB MIS COnstructor
 		super();
 		this.receivedDate = receivedDate;
@@ -365,8 +383,12 @@ public class PbModel {
 		this.remark = remark;
 		this.holdReason = holdReason;
 		this.holdStatus = holdStatus;
+		this.productCode = productCode;
+		this.ulipNonUlipStatus = ulipNonUlipStatus;
 		
 	}
+
+
 
 	public PbModel(String receivedDate, String mailRecdDateTime, String callId, String callLogDate,
 			String callLogRecvtime, String dateAssign, String timeAssign, String subtype, String callSource,
@@ -374,8 +396,9 @@ public class PbModel {
 			String disbursalDate, String finalRemarks, String paymentMode, String disbursalStatus, String tillDate,
 			String ageing1, String recCallLogDateCallLogDateAgeing, String ageing2,
 			String disbursalDateAgeingCallLogDate, String oldFinalRemarks, String remark, String holdReason,
-			String holdStatus, String todayHoldStatus, String recvdDate, int count) {
-		super();   //all mis constrctor 
+			String holdStatus, String todayHoldStatus, String recvdDate, String productCode, String ulipNonUlipStatus,
+			int count) {  //all mis constrctor 
+		super(); 
 		this.receivedDate = receivedDate;
 		this.mailRecdDateTime = mailRecdDateTime;
 		this.callId = callId;
@@ -406,6 +429,8 @@ public class PbModel {
 		this.holdStatus = holdStatus;
 		this.todayHoldStatus = todayHoldStatus;
 		this.recvdDate = recvdDate;
+		this.productCode = productCode;
+		this.ulipNonUlipStatus = ulipNonUlipStatus;
 		this.count = count;
 	}
 	

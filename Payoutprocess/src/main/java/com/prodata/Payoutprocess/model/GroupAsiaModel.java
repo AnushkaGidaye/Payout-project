@@ -26,10 +26,36 @@ public class GroupAsiaModel {
 			statusRemark, status, nameMatchPercentage, nameMatched, reason, finalStatus, cnfirmationReceived,
 			cordysDisbursaldate20, cordysReversal26, cordysStatus31, rejectionReason33, disbursalDate, statusDecision,
 			remarks, disStatus, createdon, policyAdminSystem;
+	
+	int count;
+	double grossAmountSummary;
 
 
 
 	
+	
+
+
+	public double getGrossAmountSummary() {
+		return grossAmountSummary;
+	}
+
+
+	public void setGrossAmountSummary(double grossAmountSummary) {
+		this.grossAmountSummary = grossAmountSummary;
+	}
+
+
+	public int getCount() {
+		return count;
+	}
+
+
+	public void setCount(int count) {
+		this.count = count;
+	}
+
+
 	public String getPolicyNoMbrno() {
 		return policyNoMbrno;
 	}
@@ -2470,6 +2496,51 @@ public class GroupAsiaModel {
 		this.finalRemark = finalRemark;
 		this.spoolName = spoolName;
 	}
+
+
+
+
+
+	public GroupAsiaModel(String date, String customerName, String prn, String contractNo, String grossAmount,
+			String netAmt, String tdsAmt, String clientId, String reqnType, String paymentReason, String reqnbcde,
+			String payDate, String authDate,  String disbursalDate, String statusDecision,
+			String remarks,String bankRejection, String productCode, String productName,
+			String utrnNumber,String descr,String aplnno, String agntnum, String statcode, String lanno, String mbrno,
+			String dpntno, String policyNumber, String finalRemark, String spoolName) {
+		super();
+		this.date = date;
+		this.customerName = customerName;
+		this.prn = prn;
+		this.contractNo = contractNo;
+		this.grossAmount = grossAmount;
+		this.netAmt = netAmt;
+		this.tdsAmt = tdsAmt;
+		this.clientId = clientId;
+		this.reqnType = reqnType;
+		this.paymentReason = paymentReason;
+		this.reqnbcde = reqnbcde;
+		this.payDate = payDate;
+		this.authDate = authDate;
+		this.disbursalDate = disbursalDate;
+		this.statusDecision = statusDecision;
+		this.remarks = remarks;
+		this.bankRejection = bankRejection;
+		this.productCode = productCode;
+		this.productName = productName;
+		this.utrnNumber = utrnNumber;
+		this.descr = descr;
+        this.aplnno = aplnno;
+		this.agntnum = agntnum;
+		this.statcode = statcode;
+		this.lanno = lanno;
+		this.mbrno = mbrno;
+		this.dpntno = dpntno;
+		this.policyNumber=policyNumber;
+        this.finalRemark = finalRemark;
+		this.spoolName = spoolName;
+	
+	}
+
 
 	public GroupAsiaModel() {
 		super();

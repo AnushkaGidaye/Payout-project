@@ -33,7 +33,17 @@ public interface PolicyBajarRepo {
 	
 	List<PbModel> MisOtherCsuCorresStatus();
 	
+	List<PbModel> UlipStatus();
+	
+	
+	List<PbModel> NonUlipStatus();
+
+	
+
+	
 	List<PbPivotModel> MisDisbursalStatus();
+	
+	
 	
 	
 	

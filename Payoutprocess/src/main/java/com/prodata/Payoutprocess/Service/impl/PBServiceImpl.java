@@ -18,15 +18,12 @@ import com.prodata.Payoutprocess.model.UserModel;
 
 @Service
 public class PBServiceImpl implements PBService {
-	
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
-	
 
 	@Autowired
 	NamedParameterJdbcTemplate namedJdbcTemplate;
-	
 
 	@Override
 	public String insertPbcallId(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -50,14 +47,13 @@ public class PBServiceImpl implements PBService {
 		return rowAff.toString();
 	}
 
-	
 	@Override
 	public void insertPbcallId(String callid, String recvdDateTime, String currentDate, String days, String callType,
 			String contactedBy, String subType, String callCategory, String policyNo, String owner, String source,
 			String callDesc, String custID, String applicationNo, String callStatus, String tat,
 			String expectedClosureDateTime, String recvdBy, String recvdTime, String reference, String prodCode,
 			String nri, String agentID, String advisorName, String policyStatus, String prn, String remarks,
-			String mailRecdDateTime,String recvdate, List<MapSqlParameterSource> paramList) {
+			String mailRecdDateTime, String recvdate, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("callid", callid);
 		param.addValue("recvdDateTime", recvdDateTime);
@@ -88,12 +84,9 @@ public class PBServiceImpl implements PBService {
 		param.addValue("remarks", remarks);
 		param.addValue("mailRecdDateTime", mailRecdDateTime);
 		param.addValue("recvdate", recvdate);
-        paramList.add(param);
+		paramList.add(param);
 
-
-		
 	}
-	
 
 //=======================================================================================================================	
 
@@ -104,8 +97,7 @@ public class PBServiceImpl implements PBService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_PbWebReversalMaster]");
 		String sql = "insert into [payout].[dbo].[tbl_PbWebReversalMaster] ([date],[month],[benfcName],[prn],[countIf],[policyNo],[countIf2],[amount],[netAmt],[tdsAmt],[clientNo],[paymentType],[postDate],[reqnType],[ddPayLoc],[micr],[bankAccKey],[countIf3],[gateway],[decisionReason],[refundProcessedDate],[status],[receiptNo],[chequeType],[receiptPassedOn],[cancelReceiptNo],[receiptCancellation],[ibkUploadFile],[debitDate],[arn],[remark],[applicationNo],[finalRemark],[reversalStatus],[authCode],[modeOfRefund],[refundMessage],[epgTxnId],[merchantId],[txnUuid],[refundReversalDate],[epgTxnId2],[reconStatus],[knockoffDate],[arnReceivedDate],[arnUpdateOutputName],[arnFinalRemark],[upl_date],[upl_name]\r\n"
-				+ ") "
-				+ "values(:date,:month,:benfcName,:prn,:countIf,:policyNo,:countIf2,:amount,:netAmt,:tdsAmt,"
+				+ ") " + "values(:date,:month,:benfcName,:prn,:countIf,:policyNo,:countIf2,:amount,:netAmt,:tdsAmt,"
 				+ ":clientNo,:paymentType,:postDate,:reqnType,:ddPayLoc,:micr,:bankAccKey,"
 				+ ":countIf3,:gateway,:decisionReason,:refundProcessedDate,:status,:receiptNo,:chequeType,:receiptPassedOn,:cancelReceiptNo,"
 				+ ":receiptCancellation,:ibkUploadFile,:debitDate,:arn,:remark,:applicationNo,:finalRemark,:reversalStatus,:authCode,:modeOfRefund,"
@@ -116,7 +108,6 @@ public class PBServiceImpl implements PBService {
 
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[tbl_PbWebReversalMaster] SET postDate = FORMAT(CAST(postDate AS DATE), 'dd-MM-yyyy');");
-
 
 		return rowAff.toString();
 	}
@@ -133,7 +124,7 @@ public class PBServiceImpl implements PBService {
 			String epgTxnId2, String reconStatus, String knockoffDate, BigInteger arnReceivedDate,
 			String arnUpdateOutputName, String arnFinalRemark, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-	    param.addValue("date", date);
+		param.addValue("date", date);
 		param.addValue("month", month);
 		param.addValue("benfcName", benfcName);
 		param.addValue("prn", prn);
@@ -181,8 +172,7 @@ public class PBServiceImpl implements PBService {
 		param.addValue("arnUpdateOutputName", arnUpdateOutputName);
 		param.addValue("arnFinalRemark", arnFinalRemark);
 		paramList.add(param);
-		
-		
+
 	}
 
 //=======================================================================================================================	
@@ -194,26 +184,22 @@ public class PBServiceImpl implements PBService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_PBAgeing]");
 		String sql = "insert into [payout].[dbo].[tbl_PBAgeing] ([Ageing],[Tat],[upl_date],[upl_name]) "
-				+ "values(:ageing,:tat,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+				+ "values(:ageing,:tat,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-         return rowAff.toString();
+		return rowAff.toString();
 	}
-
 
 	@Override
 	public void insertPbAgeing(String ageing, String tat, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-	    param.addValue("ageing", ageing);
+		param.addValue("ageing", ageing);
 		param.addValue("tat", tat);
 		paramList.add(param);
-		
-	
-		
-	}
-	//=======================================================================================================================	
 
+	}
+	// =======================================================================================================================
 
 	@Override
 	public String insertPbWebInt(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -222,35 +208,28 @@ public class PBServiceImpl implements PBService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_pbBoRun]");
 		String sql = "insert into [payout].[dbo].[tbl_pbBoRun] ([Callid],[Dateassign],[Timeassign],[upl_date],[upl_name]) "
-				+ "values(:callid,:dateAssign,:timeAssign,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+				+ "values(:callid,:dateAssign,:timeAssign,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
-         
-         jdbctemplate.update(
- 				"UPDATE [payout].[dbo].[tbl_pbBoRun] SET dateAssign = FORMAT(CAST(dateAssign AS DATE), 'dd-MM-yyyy')");
+		jdbctemplate.update(
+				"UPDATE [payout].[dbo].[tbl_pbBoRun] SET dateAssign = FORMAT(CAST(dateAssign AS DATE), 'dd-MM-yyyy')");
 
-         return rowAff.toString();
+		return rowAff.toString();
 
 	}
-
 
 	@Override
 	public void insertPbWebInt(String callid, String dateAssign, String timeAssign,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-	    param.addValue("callid", callid);
+		param.addValue("callid", callid);
 		param.addValue("dateAssign", dateAssign);
 		param.addValue("timeAssign", timeAssign);
 		paramList.add(param);
-		
-		
+
 	}
 
-
-
-	
-	
 //=======================================================================================================================	
 	@Override
 	public String insertHolidayCallLog(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -287,7 +266,8 @@ public class PBServiceImpl implements PBService {
 				+ "values(:seqNo, :payDate, :authDate, :clntNum, :reqnNo, :cheqNo, :payAmt, :reqnType, :chdrNum, :ttmPrcNo, "
 				+ ":salutl, :lgivName, :lsurName, :cltAddr01, :cltAddr02, :cltAddr03, :cltAddr04, :cltAddr05, :landmark,"
 				+ " :cltPCode, :rmblPhone, :stdHome01, :stdHome02, :homePh01, :homePh02, :description, :cntType, :cTypeDes, :agntNum, :aggivName, :agsUrName, :agntAd01, :agntAd02, :agntAd03, :agntAd04, :agntAd05, :lndMark, :pCode, :grossPrem, :pMiscChg, :sDuty, :asgnInd, :cpDate, :sInstAmt, :ptDate, :splIndic, :mBnkRef, :rstaFlag, :rInternet, :emailOff, :agStdHom01, :agStdHom02, :agHomePh01, :agHomePh02, :agEmailOff, :pymtSurc, :adSc01, :adSc02, :adSc03, :adSc04, :adSc05, :adSc06, :adSc07, :adSc08, :adSc09, :adSc10, :forAttOf, :netAmt, :bankAccKey, :bankDesc, :bankKey, :ifsc, :branchDesc, :bankAccDsc, :remitType, :recDate, :authCode, :collAmt, :fundAmount, :moniesDate, :ptrnEff, :descr, :register, :brhDesc, :bankCode, :areaCdeMv, :statCode, :cOwnNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, :chdrStcdE, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zIsolName, :createdBy, :createdOn, :modifiedBy, :modifiedOn, :autoCheckStatus, :samplingStatus, :errorDetails, :samplingUserRemarks, :finalUserRemarks, :samplingErrorDetails, :flag1, :chequeNo, :tdsTot, :gross, :totalFundValue, :bonusAmount, :surrenderCharge, :serviceTax, :surrenderValue, :taxDeducted, :surrenderValuePaid, :tofFlag, :tofValue, :validFlag, :vip, :custIndicator, :accntBalLnLo, :accntBalLpTr, :mwMwpTagging, :emTagging, :kTagging, :maxRecDate, :payType, :accntBalLpS, :accntBalLcAp, :accntBalLcCw, :accntBalLcOn, :accntBalLeBr, :accntBalLnLa, :accntBalLpEo, :accntBalLpFr, :accntBalLpPs, :sob, :panNumber, :panFlag, :proposerClientType, :proposerClientId, :annualBasePremium, :sumAssured, :topupSumAssured, :rcd, :productCode, :elcBenefit, :elcValidTillDate, :elcNameOfLifeAssured, :totalPaymentReceived, :totalPremium, :lpTrFlag, :accntBalLeRb, :accntBalLcAy, :accntBalLcAz, :accntBalLpPl, :accntBalLeHa, :accntBalLcPc, :accntBalLpHc, :accntBalLpDc, :accntBalLeBd,"
-				+ " :accntBalLpMu, :reqNbCde, :dependentNo, :memberNo, :policyAdminSystem,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+				+ " :accntBalLpMu, :reqNbCde, :dependentNo, :memberNo, :policyAdminSystem,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 
@@ -520,7 +500,6 @@ public class PBServiceImpl implements PBService {
 		return rowAff.toString();
 	}
 
-
 	@Override
 	public void insertPbCallLogDate(String callLogDate, String remark, List<MapSqlParameterSource> paramList,
 			HttpSession s) {
@@ -533,7 +512,59 @@ public class PBServiceImpl implements PBService {
 
 //=======================================================================================================================	
 
+	@Override
+	public String insertLiveCncRepor(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_PbLiveCnc]");
+		String sql = "insert into [payout].[dbo].[tbl_PbLiveCnc] ([CallID],[RecvdDateTime],[CurrentDate],[Days],[CallType],[ContactedBy],[SubType],[CallCategory],[PolicyNo],[Owner],[Source],[callDesc],[CustID],[ApplicationNo],[CallStatus],[TAT],[ExpectedClosureDateTime],[RecvdBy],[RecvdTime],[Reference],[ProdCode],[NRI],[AgentID],[AdvisorName],[PolicyStatus],[upl_date],[upl_name]) "
+				+ "values(:callid,:recvdDateTime,:currentDate,:days,:callType,:contactedBy,:subType,:callCategory,:policyNo,:owner,:source,"
+				+ ":callDesc,:custID,:applicationNo,:callStatus,:tat,:expectedClosureDateTime,:recvdBy,:recvdTime,:reference,:prodCode,:nri,"
+				+ ":agentID,:advisorName,:policyStatus,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		return rowAff.toString();
+	}
+
+	@Override
+	public void insertLiveCncRepor(String callid, String recvdDateTime, String currentDate, String days,
+			String callType, String contactedBy, String subType, String callCategory, String policyNo, String owner,
+			String source, String callDesc, String custID, String applicationNo, String callStatus, String tat,
+			String expectedClosureDateTime, String recvdBy, String recvdTime, String reference, String prodCode,
+			String nri, String agentID, String advisorName, String policyStatus,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callid", callid);
+		param.addValue("recvdDateTime", recvdDateTime);
+		param.addValue("currentDate", currentDate);
+		param.addValue("days", days);
+		param.addValue("callType", callType);
+		param.addValue("contactedBy", contactedBy);
+		param.addValue("subType", subType);
+		param.addValue("callCategory", callCategory);
+		param.addValue("policyNo", policyNo);
+		param.addValue("owner", owner);
+		param.addValue("source", source);
+		param.addValue("callDesc", callDesc);
+		param.addValue("custID", custID);
+		param.addValue("applicationNo", applicationNo);
+		param.addValue("callStatus", callStatus);
+		param.addValue("tat", tat);
+		param.addValue("expectedClosureDateTime", expectedClosureDateTime);
+		param.addValue("recvdBy", recvdBy);
+		param.addValue("recvdTime", recvdTime);
+		param.addValue("reference", reference);
+        param.addValue("prodCode", prodCode);
+		param.addValue("nri", nri);
+		param.addValue("agentID", agentID);
+		param.addValue("advisorName", advisorName);
+		param.addValue("policyStatus", policyStatus);
+	    paramList.add(param);
+
+	}
+
+//=======================================================================================================================	
 
 }

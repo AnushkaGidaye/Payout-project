@@ -97,6 +97,9 @@ public class PBController {
 		}else  if ("PB Call-LOG after 6PM".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(PbCallLogDateController.class);
+		}else  if ("Same_Day_CNC_Report".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(PBSameDayCNCReportContro.class);
 		}
 
 
@@ -138,6 +141,10 @@ public class PBController {
 		}else if (response.equals("pbCallLogsucess")) {
 
 			model.addAttribute("validationMessage", "PB Call-LOG after 6PM File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("LiveCncsucess")) {
+
+			model.addAttribute("validationMessage", "Same_Day_CNC_Report File Sucessfully Uploaded ...!");
 
 		}
 		else if (response.equals("column")) {

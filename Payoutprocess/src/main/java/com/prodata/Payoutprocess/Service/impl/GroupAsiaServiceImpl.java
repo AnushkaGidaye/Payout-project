@@ -64,6 +64,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
+//		[Policy_no],
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GrpAsiaSpoolGPAYPF]");
 		String sql = "INSERT INTO [payout].[dbo].[tbl_GrpAsiaSpoolGPAYPF] (\r\n"
 				+ "    [PAYDATE], [AUTHDATE], [CLNTNUM], [REQNNO], [CHEQNO], [PAYAMT], [REQNTYPE], [CHDRNUM], [TTMPRCNO], [SALUTL],\r\n"
@@ -81,7 +82,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 				+ "    [RTAXIDNUM], [GRUPNUM], [CLTTYPE], [ANNAMNT], [SUMINS], [ZRTOPUSUM], [OCCDATE], [BNFAMT], [RISK_CESS_DATE], [LINSNAME], [PYMT],\r\n"
 				+ "    [INSTPREM], [FLAGA], [ZSUBAMT01], [ZSUBAMT02], [ZSUBAMT03], [ZSUBAMT04], [ZSUBAMT05], [ZSUBAMT06], [ZSUBAMT07], [ZSUBAMT08], [ZSUBAMT09],\r\n"
 				+ "    [ZSUBAMT10], [REQNBCDE], [DISHNRCHG], [DISHRSUSP], [TRANDESC], [RDOCNUM], [ZUPIID], [CHQTYPE], [MBRNO], [DPNTNO], [JOBNO], [USER_PROFILE],\r\n"
-				+ "    [JOB_NAME], [DATIME], [Policy_no], [upl_date], [upl_name]\r\n"
+				+ "    [JOB_NAME], [DATIME],  [upl_date], [upl_name]\r\n"
 				+ ") VALUES (\r\n"
 				+ "    :paydate, :authdate, :clntnum, :reqnno, :cheqno, :payamt, :reqntype, :chdrnum, :ttmprcno, :salutl,\r\n"
 				+ "    :lgivname, :lsurname, :cltaddr01, :cltaddr02, :cltaddr03, :cltaddr04, :cltaddr05, :landmark, :cltpcode, :rmblphone,\r\n"
@@ -98,7 +99,9 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 				+ "    :rtaxidnum, :grupnum, :clnttype, :annamnt, :sumins, :zrtopusum, :occdate, :bnfamt, :riskCessDate, :linsname, :pymt,\r\n"
 				+ "    :instprem, :flaga, :zsubamt01, :zsubamt02, :zsubamt03, :zsubamt04, :zsubamt05, :zsubamt06, :zsubamt07, :zsubamt08, :zsubamt09,\r\n"
 				+ "    :zsubamt10, :reqnbcde, :dishnrchg, :dishrsusp, :trandesc, :rdocnum, :zupiid, :chqtype, :mbrno, :dpntno, :jobno, :userprofile, :jobname,\r\n"
-				+ "    :datime, :policyNo, " + today +" ," + username + " )";
+				+ "    :datime,  " + today +" ," + username + " )";
+		
+//		[Policy_no],
 		return groupAsiaRepo.insertSpoolG(sql, paramList);
 	}
 
@@ -131,7 +134,8 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 			Double zsubamt05, Double zsubamt06, Double zsubamt07, Double zsubamt08, Double zsubamt09, Double zsubamt10,
 			String reqnbcde, Double dishnrchg, Double dishrsusp, String trandesc, String rdocnum, String zupiid,
 			String chqtype, String mbrno, String dpntno, Double jobno, String userprofile, String jobname,
-			String datime, String policyNo, List<MapSqlParameterSource> paramList) {
+			String datime,  List<MapSqlParameterSource> paramList) {
+//		String policyNo,
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("paydate", paydate);
 		param.addValue("authdate", authdate);
@@ -301,7 +305,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("userprofile", userprofile);
 		param.addValue("jobname", jobname);
 		param.addValue("datime", datime);
-		param.addValue("policyNo", policyNo);
+//		param.addValue("policyNo", policyNo);
 		paramList.add(param);
 
 	}

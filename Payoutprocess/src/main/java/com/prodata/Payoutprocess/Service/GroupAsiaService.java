@@ -47,7 +47,9 @@ public interface GroupAsiaService {
 			Double zsubamt05, Double zsubamt06, Double zsubamt07, Double zsubamt08, Double zsubamt09, Double zsubamt10,
 			String reqnbcde, Double dishnrchg, Double dishrsusp, String trandesc, String rdocnum, String zupiid,
 			String chqtype, String mbrno, String dpntno, Double jobno, String userprofile, String jobname,
-			String datime, String policyNo ,List<MapSqlParameterSource> list);
+			String datime,List<MapSqlParameterSource> list);
+	
+//	 String policyNo ,
 
 //=============================================================================================================================================================================
 

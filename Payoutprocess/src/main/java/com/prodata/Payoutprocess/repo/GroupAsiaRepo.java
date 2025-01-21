@@ -44,6 +44,9 @@ public interface GroupAsiaRepo {
   
 	boolean executequery();
 	
+	
+	List<GroupAsiaModel> PivotStatus();
+	
 //======================================================================================================================
 	
 	List<GroupAsiaModel> needToCheckmasterCodefile(String startdate, String enddate);
