@@ -49,11 +49,11 @@ public class GroupAsiaExportController {
 
 				export = context.getBean(GANeedToCheckMasterCodeExport.class);
 
-			} else if ("TOT Group Asia Month".equalsIgnoreCase(groupAsiadropdown)) { // done (Check Query Condition)
+			} else if ("TOT Group Asia Month".equalsIgnoreCase(groupAsiadropdown)) { 
 
 				export = context.getBean(GroupAsiaTotExport.class);
 
-			} else if ("GroupAsiaMasterfileConso".equalsIgnoreCase(groupAsiadropdown)) { // done (Check Query Condition)
+			} else if ("GroupAsiaMasterfileConso".equalsIgnoreCase(groupAsiadropdown)) { 
 
 
 				export = context.getBean(GroupAsiaMasterFileExportCont.class);

@@ -14,11 +14,29 @@ public class PbPivotModel {
 	private String abc;
 	private String disAging;
 	private String paymentMode;
+	private String disbursalStatus;
 	private String cout;
+	private String callSourceRef;
 	
 	
 	
 	
+	
+	
+	
+	
+	public String getCallSourceRef() {
+		return callSourceRef;
+	}
+	public void setCallSourceRef(String callSourceRef) {
+		this.callSourceRef = callSourceRef;
+	}
+	public String getDisbursalStatus() {
+		return disbursalStatus;
+	}
+	public void setDisbursalStatus(String disbursalStatus) {
+		this.disbursalStatus = disbursalStatus;
+	}
 	public String getRecvdDate() {
 		return recvdDate;
 	}
@@ -75,8 +93,29 @@ public class PbPivotModel {
 		CT2M = cT2M;
 	}
 	
+	public String getDisAging() {
+		return disAging;
+	}
+	public void setDisAging(String disAging) {
+		this.disAging = disAging;
+	}
+	public String getPaymentMode() {
+		return paymentMode;
+	}
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
+	}
+	public String getCout() {
+		return cout;
+	}
+	public void setCout(String cout) {
+		this.cout = cout;
+	}
 	
 
+
+	
+	
 	
 	
 	
@@ -91,8 +130,31 @@ public class PbPivotModel {
 	public String toString() {
 		return "PbPivotModel [callsource=" + callsource + ", holdReason=" + holdReason + ", recvdDate=" + recvdDate
 				+ ", CT_0=" + CT_0 + ", CT_1=" + CT_1 + ", CT_2=" + CT_2 + ", CT2M=" + CT2M + ", gTotal=" + gTotal
-				+ ", abc=" + abc + "]";
+				+ ", abc=" + abc + ", disAging=" + disAging + ", paymentMode=" + paymentMode + ", disbursalStatus="
+				+ disbursalStatus + ", cout=" + cout + "]";
 	}
+	
+	
+	public PbPivotModel(String callsource, String holdReason, String recvdDate, String cT_0, String cT_1, String cT_2,
+			String cT2M, String gTotal, String abc, String disAging, String paymentMode, String disbursalStatus,
+			String cout) {
+		super();
+		this.callsource = callsource;
+		this.holdReason = holdReason;
+		this.recvdDate = recvdDate;
+		CT_0 = cT_0;
+		CT_1 = cT_1;
+		CT_2 = cT_2;
+		CT2M = cT2M;
+		this.gTotal = gTotal;
+		this.abc = abc;
+		this.disAging = disAging;
+		this.paymentMode = paymentMode;
+		this.disbursalStatus = disbursalStatus;
+		this.cout = cout;
+	}
+	
+	
 	public PbPivotModel(String callsource, String cT_0, String cT_1, String cT_2, String cT2M) {
 		super();
 		this.callsource = callsource;
@@ -116,6 +178,24 @@ public class PbPivotModel {
 	}
 	
 	
+	public PbPivotModel( String disbursalStatus,String callsource, String cT_0, String cT_1, String cT_2, String cT2M, String gTotal,
+			String holdReason,String abc) {
+		super();
+		this.disbursalStatus = disbursalStatus;
+        this.callsource = callsource;
+		CT_0 = cT_0;
+		CT_1 = cT_1;
+		CT_2 = cT_2;
+		CT2M = cT2M;
+		this.gTotal = gTotal;
+		this.holdReason = holdReason;
+		this.abc = abc;
+
+
+	}
+	
+	
+
 	public PbPivotModel(String callsource, String cT_0, String cT_1, String cT_2, String cT2M, String gTotal) {
 		super();
 		this.callsource = callsource;
@@ -125,6 +205,7 @@ public class PbPivotModel {
 		CT2M = cT2M;
 		this.gTotal = gTotal;
 	}
+	
 	
 	
 	public PbPivotModel(String holdReason, String cT_0, String cT_1, String cT_2, String cT2M, String gTotal,
@@ -153,25 +234,6 @@ public class PbPivotModel {
 
 
 }
-	public String getDisAging() {
-		return disAging;
-	}
-	public void setDisAging(String disAging) {
-		this.disAging = disAging;
-	}
-	public String getPaymentMode() {
-		return paymentMode;
-	}
-	public void setPaymentMode(String paymentMode) {
-		this.paymentMode = paymentMode;
-	}
-	public String getCout() {
-		return cout;
-	}
-	public void setCout(String cout) {
-		this.cout = cout;
-	}
-	
 
 	
 

@@ -228,7 +228,7 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String userprofile = row.getCell(165) != null ? row.getCell(165).getStringCellValue() : "";
 					String jobname = row.getCell(166) != null ? row.getCell(166).getStringCellValue() : "";
 					String datime = row.getCell(167) != null ? row.getCell(167).getStringCellValue() : "";
-					String policyNo = row.getCell(168) != null ? row.getCell(168).getStringCellValue() : "";
+//					String policyNo = row.getCell(168) != null ? row.getCell(168).getStringCellValue() : "";
 					
 					groupAsiaService.insertspool(paydate, authdate, clntnum, reqnno, cheqno, payamt, reqntype, chdrnum,
 							ttmprcno, salutl, lgivname, lsurname, cltaddr01, cltaddr02, cltaddr03, cltaddr04, cltaddr05,
@@ -249,7 +249,8 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 							linsname, pymt, instprem, flaga, zsubamt01, zsubamt02, zsubamt03, zsubamt04, zsubamt05,
 							zsubamt06, zsubamt07, zsubamt08, zsubamt09, zsubamt10, reqnbcde, dishnrchg, dishrsusp,
 							trandesc, rdocnum, zupiid, chqtype, mbrno, dpntno, jobno, userprofile, jobname, datime,
-							policyNo, paramList);
+//							policyNo,
+							paramList);
 
 
 				}

@@ -164,9 +164,13 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		
 		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile] set  ageing_1='0',ageing_2='0',rec_call_log_date_call_log_ageing='T + 0',disbursal_date_ageing_call_log_date='T + 0'  where remark is not null");
 		
-		jdbcTemplate.update("");
-		
-		jdbcTemplate.update("");
+		// new query 
+//		jdbcTemplate.update("update a set a.ProductCode=b.ProdCode  from [payout].[dbo].[tbl_PBBaseFile] a, [payout].[dbo].[tbl_PbLiveCnc] b where a.call_id=b.CallID ");
+//		
+//		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='UlipStatus'  where ProductCode like  '%U%'");
+//		
+//		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='NonUlipStatus'  where ProductCode not  like  '%U%'");
+
 		return false;
 	}
 
@@ -178,7 +182,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		final String query = "select  received_date,mail_received_date_time,call_id,call_log_date,call_log_received_time,date_assigned,\r\n"
 				+ "time_assigned,subtype,call_source,call_source_ref,policy_no,application_no,prn,mode,prn_auth_date,disbursal_date,final_remarks,\r\n"
 				+ "payment_mode,disbursal_status,till_date,ageing_1,rec_call_log_date_call_log_ageing,ageing_2,disbursal_date_ageing_call_log_date,\r\n"
-				+ "old_final_remarks,remark,hold_reason,hold_status  from [payout].[dbo].[tbl_PBBaseFile] WHERE convert(date,received_date,105)  between '"+ startdate + "' and '" + enddate + "'";
+				+ "old_final_remarks,remark,hold_reason,hold_status,ProductCode,UlipNonUlipStatus  from [payout].[dbo].[tbl_PBBaseFile] WHERE convert(date,received_date,105)  between '"+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<PbModel>>() {
 			@Override
@@ -190,7 +194,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 							rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13), rs.getString(14),
 							rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18), rs.getString(19),
 							rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23), rs.getString(24),
-							rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28));
+							rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),rs.getString(29), rs.getString(30));
 					studentList.add(student);
 				}
 				return studentList;
@@ -202,21 +206,21 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 	@Override
 	public List<PbModel> MisDisStatus() {
 		
-		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Disbursed' \r\n"
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where hold_status='Disbursed' \r\n"
 				+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
 		return l;
 	}
 	
 	@Override
 	public List<PbModel> MisHoldDisbursalStatus() {
-		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Hold Released & Disbursed' \r\n"
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where hold_status='Hold Released & Disbursed' \r\n"
 			+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
 	return l;
     }
 
 	@Override
 	public List<PbModel> MisPolicyOnHoldStatus() {
-		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Policy On Hold' \r\n"
+		List<PbModel> l=jdbcTemplate.query("select  call_source,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where hold_status='Policy On Hold' \r\n"
 				+ "group by call_source,disbursal_date_ageing_call_log_date order by call_source,disbursal_date_ageing_call_log_date", new PBRowMapper());
 		return l;
     }
@@ -238,7 +242,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 	
 	@Override
 	public List<PbModel> MisHoldPenResonStatus() {
-		List<PbModel> l=jdbcTemplate.query("select  hold_reason,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where hold_status='Policy On Hold' \r\n"
+		List<PbModel> l=jdbcTemplate.query("select  hold_reason,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where hold_status='Policy On Hold' \r\n"
 				+ "group by hold_reason,disbursal_date_ageing_call_log_date order by hold_reason,disbursal_date_ageing_call_log_date", new PBHoldResRowMapper());
 		return l;
 	    }
@@ -259,7 +263,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 
 	@Override
 	public List<PbModel> MisCsuCorresStatus() {
-		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where call_source='CSU-Corres' \r\n"
+		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where call_source='CSU-Corres' \r\n"
 				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date ASC,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
 		return l;
 	    }
@@ -267,7 +271,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 
 	@Override
 	public List<PbModel> MisOtherCsuCorresStatus() {
-		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from tbl_PBBaseFile where call_source!='CSU-Corres' \r\n"
+		List<PbModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where call_source!='CSU-Corres' \r\n"
 				+ "group by received_date,disbursal_date_ageing_call_log_date order by received_date ASC,disbursal_date_ageing_call_log_date", new PBCSURowMapper());
 		return l;
 	    }
@@ -287,16 +291,52 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		
 	}
 
-//	@Override
-//	public List<PbPivotModel> MisDisbursalStatus() {
-//		List<PbPivotModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,payment_mode,COUNT(*)  as count  from tbl_PBBaseFile \r\n"
-//				+ "group by disbursal_date_ageing_call_log_date,payment_mode,received_date order by disbursal_date_ageing_call_log_date ,payment_mode", new PBDisRowMapper());
-//		return l;
-//	    }
+	@Override
+	public List<PbModel> UlipStatus() {
+		List<PbModel> l=jdbcTemplate.query("select call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='UlipStatus'\r\n"
+				+ "group by call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date order by call_source_ref,disbursal_date_ageing_call_log_date", new PBUlipRowMapper());
+		return l;
+
+}
+	
+	@Override
+	public List<PbModel> NonUlipStatus() {
+		List<PbModel> l=jdbcTemplate.query("select call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlipStatus'\r\n"
+				+ "group by call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date order by call_source_ref,disbursal_date_ageing_call_log_date", new PBUlipRowMapper());
+		return l;
+
+}
+
+	
+	
+
+
+	
+	private static class PBUlipRowMapper implements RowMapper<PbModel>{
+
+		@Override
+		public PbModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			
+//			PbPivotModel pbModel = new PbPivotModel();
+			PbModel pbModel=new PbModel();
+			pbModel.setCallSourceRef(rs.getString("call_source_ref"));
+			pbModel.setDisbursalStatus(rs.getString("disbursal_status"));
+            pbModel.setDisbursalDateAgeingCallLogDate(rs.getString("disbursal_date_ageing_call_log_date"));
+			pbModel.setCount(rs.getInt("count"));
+			return pbModel;
+		}
+		
+		
+	}
+	
+	
+	
+
+
 	
 	@Override
 	public List<PbPivotModel> MisDisbursalStatus() {
-		List<PbPivotModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,payment_mode,COUNT(*)  as count  from tbl_PBBaseFile \r\n"
+		List<PbPivotModel> l=jdbcTemplate.query("select received_date,disbursal_date_ageing_call_log_date,payment_mode,COUNT(*)  as count  from [payout].[dbo].[tbl_PBBaseFile]  \r\n"
 				+ "group by received_date,disbursal_date_ageing_call_log_date,payment_mode order by received_date ASC, disbursal_date_ageing_call_log_date ,payment_mode", new PBDisRowMapper());
 		return l;
 	    }
@@ -317,6 +357,8 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		}
 		
 	}
+
 	
+
 	
 }

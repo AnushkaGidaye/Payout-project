@@ -596,9 +596,9 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/GROUP ASIA Disbursal automation/TOT Group Asia Month" + today + ".xlsx")) {
+				"//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File Conso" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/GROUP ASIA Disbursal automation/TOT Group Asia Month" + today
+			String fileName = "//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File Conso" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
