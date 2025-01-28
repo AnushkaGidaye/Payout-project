@@ -76,6 +76,11 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 				"update [payout].[dbo].[tbl_PBBaseFile] set ageing_1=DATEDIFF(day, CONVERT(DATE, call_log_date, 103), CONVERT(DATE, received_date, 103))");
 		jdbcTemplate.update(
 				"update  a set  a.rec_call_log_date_call_log_ageing=b.Tat from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[tbl_PBAgeing] b where a.[ageing_1]=b.Ageing");
+		
+		//new query 
+		jdbcTemplate.update(
+				"update [tbl_PBBaseFile]  set hold_reason=null ,today_hold_status=null");
+		
 		jdbcTemplate.update(
 				"update a set a.today_hold_status=b.source from [payout].[dbo].[tbl_PBBaseFile] a,[payout].[dbo].[holdfile] b where a.policy_no=b.[contract no]");
 		
@@ -102,14 +107,20 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_PBBaseFile] set payment_mode='Policy On Hold', hold_status='Policy On Hold',hold_reason='Requirement Pending',disbursal_status='Policy On Hold' where disbursal_date='Pending'");
 	
-		
+		//  disbursal_status in ('Policy On Hold','') add this condition
 		jdbcTemplate.update(
-				"update  [payout].[dbo].[tbl_PBBaseFile] set hold_reason=today_hold_status,disbursal_status='Policy On Hold',payment_mode='Policy On Hold' where  disbursal_status is null and today_hold_status is not null");
+				"update  [payout].[dbo].[tbl_PBBaseFile] set hold_reason=today_hold_status,disbursal_status='Policy On Hold',payment_mode='Policy On Hold' where  (disbursal_status is null or disbursal_status in ('Policy On Hold','') ) and today_hold_status is not null");
+		
 		jdbcTemplate.update(
 				"update  [payout].[dbo].[tbl_PBBaseFile] set disbursal_status='PRN Reversed', payment_mode='PRN Reversed' where  disbursal_status is null and disbursal_date like '%PRN Rever%'");
 
+//		jdbcTemplate.update(
+//				"update  [payout].[dbo].[tbl_PBBaseFile] set disbursal_status='Policy On Hold', payment_mode='Policy On Hold',hold_reason='Requirement Pending',hold_status='Policy On Hold' where  disbursal_status is null");
+		
+		
 		jdbcTemplate.update(
-				"update  [payout].[dbo].[tbl_PBBaseFile] set disbursal_status='Policy On Hold', payment_mode='Policy On Hold',hold_reason='Requirement Pending',hold_status='Policy On Hold' where  disbursal_status is null");
+				"update  [payout].[dbo].[tbl_PBBaseFile] set disbursal_status='Policy On Hold', payment_mode='Policy On Hold',hold_reason='Requirement Pending',hold_status='Policy On Hold' where ( disbursal_status is null or disbursal_status in ('Policy On Hold','') ) and hold_reason is null");
+		
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_PBBaseFile] set hold_status='Policy On Hold',payment_mode='Policy On Hold'  where disbursal_status='Policy On Hold'");
 		jdbcTemplate.update(
@@ -165,11 +176,11 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile] set  ageing_1='0',ageing_2='0',rec_call_log_date_call_log_ageing='T + 0',disbursal_date_ageing_call_log_date='T + 0'  where remark is not null");
 		
 		// new query 
-//		jdbcTemplate.update("update a set a.ProductCode=b.ProdCode  from [payout].[dbo].[tbl_PBBaseFile] a, [payout].[dbo].[tbl_PbLiveCnc] b where a.call_id=b.CallID ");
-//		
-//		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='UlipStatus'  where ProductCode like  '%U%'");
-//		
-//		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='NonUlipStatus'  where ProductCode not  like  '%U%'");
+		jdbcTemplate.update("update a set a.ProductCode=b.ProdCode  from [payout].[dbo].[tbl_PBBaseFile] a, [payout].[dbo].[tbl_PbLiveCnc] b where a.call_id=b.CallID ");
+		
+		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='Ulip'  where ProductCode like  '%U%'");
+		
+		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='NonUlip'  where ProductCode not  like  '%U%'");
 
 		return false;
 	}
@@ -293,16 +304,16 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 
 	@Override
 	public List<PbModel> UlipStatus() {
-		List<PbModel> l=jdbcTemplate.query("select call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='UlipStatus'\r\n"
-				+ "group by call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date order by call_source_ref,disbursal_date_ageing_call_log_date", new PBUlipRowMapper());
+		List<PbModel> l=jdbcTemplate.query("select disbursal_status,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='Ulip'\r\n"
+				+ "group by disbursal_status,disbursal_date_ageing_call_log_date order by disbursal_status,disbursal_date_ageing_call_log_date", new PBUlipRowMapper());
 		return l;
 
 }
 	
 	@Override
 	public List<PbModel> NonUlipStatus() {
-		List<PbModel> l=jdbcTemplate.query("select call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlipStatus'\r\n"
-				+ "group by call_source_ref,disbursal_status,disbursal_date_ageing_call_log_date order by call_source_ref,disbursal_date_ageing_call_log_date", new PBUlipRowMapper());
+		List<PbModel> l=jdbcTemplate.query("select disbursal_status,disbursal_date_ageing_call_log_date,COUNT(*)  as count from [payout].[dbo].[tbl_PBBaseFile]  where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlip'\r\n"
+				+ "group by disbursal_status,disbursal_date_ageing_call_log_date order by disbursal_status,disbursal_date_ageing_call_log_date", new PBUlipRowMapper());
 		return l;
 
 }
@@ -317,9 +328,7 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		@Override
 		public PbModel mapRow(ResultSet rs, int rowNum) throws SQLException {
 			
-//			PbPivotModel pbModel = new PbPivotModel();
 			PbModel pbModel=new PbModel();
-			pbModel.setCallSourceRef(rs.getString("call_source_ref"));
 			pbModel.setDisbursalStatus(rs.getString("disbursal_status"));
             pbModel.setDisbursalDateAgeingCallLogDate(rs.getString("disbursal_date_ageing_call_log_date"));
 			pbModel.setCount(rs.getInt("count"));
