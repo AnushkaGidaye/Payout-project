@@ -69,7 +69,7 @@ public class PBMisExportController implements ExportProcessor{
 		
          prorow=0;
 		
-//		 ++prorow;
+
 		
 		List<PbModel> DisCallSorceList=policyBajarRepoImpl.MisDisStatus();
 		
@@ -172,9 +172,7 @@ public class PBMisExportController implements ExportProcessor{
 
 		headerCell08.setCellValue("Grand Total");
 		headerCell08.setCellStyle(style30);
-		
-//		headerCell09.setCellValue("Disbursed");
-//		headerCell09.setCellStyle(style31);
+
 
 	
 		
@@ -2235,7 +2233,7 @@ public class PBMisExportController implements ExportProcessor{
 		
 		List<PbModel> UPLIPStatus=policyBajarRepoImpl.UlipStatus();
 		
-		List<PbModel> NonUPLIPStatus=policyBajarRepoImpl.NonUlipStatus();
+		List<PbModel> NonUPLIPStatusList=policyBajarRepoImpl.NonUlipStatus();
 
 		
 		
@@ -2245,13 +2243,13 @@ public class PBMisExportController implements ExportProcessor{
 		
 		XSSFRow rowHeader02 = sheet1.createRow(++prorow);
 		XSSFCell headerCell02 = rowHeader02.createCell(0);
-		XSSFCell headerCell04 = rowHeader02.createCell(1);
-		XSSFCell headerCell05 = rowHeader02.createCell(2);
-		XSSFCell headerCell06 = rowHeader02.createCell(3);
-		XSSFCell headerCell07 = rowHeader02.createCell(4);
-		XSSFCell headerCell08 = rowHeader02.createCell(5);
-		XSSFCell headerCell09 = rowHeader02.createCell(6);
-		XSSFCell headerCell10 = rowHeader02.createCell(7);
+		XSSFCell headerCell03 = rowHeader02.createCell(1);
+		XSSFCell headerCell04 = rowHeader02.createCell(2);
+		XSSFCell headerCell05 = rowHeader02.createCell(3);
+		XSSFCell headerCell06 = rowHeader02.createCell(4);
+		XSSFCell headerCell07 = rowHeader02.createCell(5);
+		XSSFCell headerCell08 = rowHeader02.createCell(6);
+		XSSFCell headerCell09 = rowHeader02.createCell(7);
 		
 		
 		
@@ -2349,33 +2347,35 @@ public class PBMisExportController implements ExportProcessor{
 		headerCell02.setCellStyle(style30);
 
 
-		headerCell04.setCellValue("Callsourceref");
+		headerCell03.setCellValue("Callsourceref");
+		headerCell03.setCellStyle(style30);
+
+		headerCell04.setCellValue("Disbursal status");
 		headerCell04.setCellStyle(style30);
 
-		headerCell05.setCellValue("Disbursal status");
+		headerCell05.setCellValue("T + 0");
 		headerCell05.setCellStyle(style30);
 
-		headerCell06.setCellValue("T + 0");
+		headerCell06.setCellValue("T + 1");
 		headerCell06.setCellStyle(style30);
 
-		headerCell07.setCellValue("T + 1");
+		headerCell07.setCellValue("T + 2");
 		headerCell07.setCellStyle(style30);
-
-		headerCell08.setCellValue("T + 2");
+		
+		
+		
+		headerCell08.setCellValue("> 2 days");
 		headerCell08.setCellStyle(style30);
-		
-		
-		
-		headerCell09.setCellValue("> 2 days");
-		headerCell09.setCellStyle(style30);
 
-		headerCell10.setCellValue("Grand Total");
-		headerCell10.setCellStyle(style30);
+		headerCell09.setCellValue("Grand Total");
+		headerCell09.setCellStyle(style30);
 		
 		
 		int disUpliSta0=0,disUpliSta1=0,disUpliSta2=0,disUpliSta2M=0;
+		int TU0=0,TU1=0,TU2=0,TU2M=0,UGT=0,TNU0=0,TNU1=0,TNU2=0,TNU2M=0,NUGT=0;
 		String Status="";
-		String DisPolHoldStatus="Policy On Hold";
+		String UlipStatus="Ulip";
+		String callsourceUlip="Partner Servicing";
 	
  		if(UPLIPStatus.size() > 0) {
 		List<PbPivotModel> disUplipStatusList=new ArrayList<>();
@@ -2395,7 +2395,6 @@ public class PBMisExportController implements ExportProcessor{
 					disUplipStatusList.add(pbModelph);
 			}
 			
-				  System.out.println(" "+UPLIPStatus.get(index).getDisbursalStatus());
 	
 				Status=UPLIPStatus.get(index).getDisbursalStatus();
 				disUpliSta0 = 0;
@@ -2425,15 +2424,15 @@ public class PBMisExportController implements ExportProcessor{
 		disUplipStatusList.add(pbModelph);
 		
 		
-//		Collections.sort(cusCorresStatusList,new Comparator<PbPivotModel>() {
-//
-//			@Override
-//			public int compare(PbPivotModel a1, PbPivotModel a2) {
-//				return Integer.parseInt(a2.getgTotal())-Integer.parseInt(a1.getgTotal());
-//			}
-//		
-//		});
-//		
+		Collections.sort(disUplipStatusList,new Comparator<PbPivotModel>() {
+
+			@Override
+			public int compare(PbPivotModel a1, PbPivotModel a2) {
+				return Integer.parseInt(a2.getgTotal())-Integer.parseInt(a1.getgTotal());
+			}
+		
+		});
+		
 		for(PbPivotModel model: disUplipStatusList) {
 
  			XSSFRow rowHeadernri = sheet1.createRow(++prorow);
@@ -2447,10 +2446,10 @@ public class PBMisExportController implements ExportProcessor{
 			XSSFCell headerCellnris5 = rowHeadernri.createCell(7);
 
 			
-			headerCell.setCellValue("Ulip");
+			headerCell.setCellValue(UlipStatus);
 			headerCell.setCellStyle(style31);
  			
-			headerCellnri.setCellValue("Partner Servicing");
+			headerCellnri.setCellValue(callsourceUlip);
 			headerCellnri.setCellStyle(style31);
 			
 			
@@ -2458,7 +2457,6 @@ public class PBMisExportController implements ExportProcessor{
  			headerCellnris0.setCellValue(model.getDisbursalStatus());
  			headerCellnris0.setCellStyle(style31);
  			
- 			System.out.println(" "+model.getDisbursalStatus());
 
 
  		    headerCellnris1.setCellValue(model.getCT_0().equals("0") ? "" : formatter.format(Integer.parseInt(model.getCT_0())));
@@ -2479,55 +2477,105 @@ public class PBMisExportController implements ExportProcessor{
 
 		}
 		
+		
+ 		
+++prorow;
+		
+		 TU0=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='Ulip' and disbursal_date_ageing_call_log_date='T + 0'", Integer.class);
+
+		 TU1=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='Ulip' and disbursal_date_ageing_call_log_date='T + 1'", Integer.class);
+
+		 TU2=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='Ulip' and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
+
+		 TU2M=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='Ulip' and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
+
+		 UGT=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='Ulip'", Integer.class);
+
+		XSSFRow grandTotalRow = sheet1.createRow(prorow);
+		XSSFCell grandTotalCell = grandTotalRow.createCell(0);
+		XSSFCell grandTotalCell1 = grandTotalRow.createCell(1);
+		XSSFCell grandTotalCell2 = grandTotalRow.createCell(2);
+		XSSFCell grandTotalCell3 = grandTotalRow.createCell(3);
+		XSSFCell grandTotalCell4 = grandTotalRow.createCell(4);
+		XSSFCell grandTotalCell5 = grandTotalRow.createCell(5);
+		XSSFCell grandTotalCell6 = grandTotalRow.createCell(6);
+		XSSFCell grandTotalCell7 = grandTotalRow.createCell(7);
+
+
+		grandTotalCell.setCellValue("Ulip Total");
+		grandTotalCell.setCellStyle(style33);
+
+		grandTotalCell1.setCellValue("");
+		grandTotalCell1.setCellStyle(style33);
+		
+		grandTotalCell2.setCellValue("");
+		grandTotalCell2.setCellStyle(style33);
+
+		grandTotalCell3.setCellValue(formatter.format(TU0));
+		grandTotalCell3.setCellStyle(style32);
+
+		grandTotalCell4.setCellValue(formatter.format(TU1));
+		grandTotalCell4.setCellStyle(style32);
+
+		grandTotalCell5.setCellValue(formatter.format(TU2));
+		grandTotalCell5.setCellStyle(style32);
+
+		grandTotalCell6.setCellValue(formatter.format(TU2M));
+		grandTotalCell6.setCellStyle(style32);
+
+		grandTotalCell7.setCellValue(formatter.format(UGT));
+		grandTotalCell7.setCellStyle(style32);
+ 		
  		}
+ 		
  		
  		//============================================================================================================================
 
  		
 		int disNonUpliSta0=0,disNonUpliSta1=0,disNonUpliSta2=0,disNonUpliSta2M=0;
-		String NonStatus="";
+		String disStatus="";
+		String nonUlipStatus="Non Ulip";
+		String callsource="Partner Servicing";
 	
- 		if(NonUPLIPStatus.size() > 0) {
+ 		if(NonUPLIPStatusList.size() > 0) {
  			
 		List<PbPivotModel> disNonUplipStatusList=new ArrayList<>();
 		
 		
-		for(int index=0;index < NonUPLIPStatus.size();index++) {
+		for(int index=0;index < NonUPLIPStatusList.size();index++) {
 			
-			if(!NonStatus.equalsIgnoreCase(NonUPLIPStatus.get(index).getDisbursalStatus())){
-				if((NonStatus!=null) || (!NonStatus.equals(""))){
+			if(!disStatus.equalsIgnoreCase(NonUPLIPStatusList.get(index).getDisbursalStatus())){
+				if((disStatus==null) || (!disStatus.equals(""))) {
 			
-					PbPivotModel pbModelph=new PbPivotModel(NonStatus,
-					          String.valueOf(disNonUpliSta0), 
-		        			String.valueOf(disNonUpliSta1), 
-		        			String.valueOf(disNonUpliSta2), 
-		        			String.valueOf(disNonUpliSta2M), 
-		        			String.valueOf(disNonUpliSta0+disNonUpliSta1+disNonUpliSta2+disNonUpliSta2M));
-					disNonUplipStatusList.add(pbModelph);
-			}
-			
-				  System.out.println("NonUPLIPStatus "+NonUPLIPStatus.get(index).getDisbursalStatus());
+               PbPivotModel pbModelph=new PbPivotModel(disStatus,
+				          String.valueOf(disNonUpliSta0), 
+	        			String.valueOf(disNonUpliSta1), 
+	        			String.valueOf(disNonUpliSta2), 
+	        			String.valueOf(disNonUpliSta2M), 
+	        			String.valueOf(disNonUpliSta0+disNonUpliSta1+disNonUpliSta2+disNonUpliSta2M));
+				disNonUplipStatusList.add(pbModelph);
+				}
+				  System.out.println("NonUPLIPStatus "+NonUPLIPStatusList.get(index).getDisbursalStatus());
 	
-				NonStatus=NonUPLIPStatus.get(index).getDisbursalStatus();
+				  disStatus=NonUPLIPStatusList.get(index).getDisbursalStatus();
 				disNonUpliSta0 = 0;
 				disNonUpliSta1 = 0;
 				disNonUpliSta2 = 0;
 				disNonUpliSta2M = 0;
 		}
 		
-		if(NonUPLIPStatus.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("T + 0")) {
-			disNonUpliSta0 += NonUPLIPStatus.get(index).getCount();
-		}else if(NonUPLIPStatus.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("T + 1")) {
-			disNonUpliSta1 += NonUPLIPStatus.get(index).getCount();
-		}else if(NonUPLIPStatus.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("T + 2")) {
-			disNonUpliSta2 +=NonUPLIPStatus.get(index).getCount();
-		}else if(NonUPLIPStatus.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("> 2 days")) {
-			disNonUpliSta2M +=NonUPLIPStatus.get(index).getCount();
+			if(NonUPLIPStatusList.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("T + 0")) {
+				disNonUpliSta0 += NonUPLIPStatusList.get(index).getCount();
+			}else if(NonUPLIPStatusList.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("T + 1")) {
+				disNonUpliSta1 += NonUPLIPStatusList.get(index).getCount();
+			}else if(NonUPLIPStatusList.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("T + 2")) {
+				disNonUpliSta2 +=NonUPLIPStatusList.get(index).getCount();
+			}else if(NonUPLIPStatusList.get(index).getDisbursalDateAgeingCallLogDate().equalsIgnoreCase("> 2 days")) {
+				disNonUpliSta2M +=NonUPLIPStatusList.get(index).getCount();
+			}
 		}
 		
-		}
-		
-		PbPivotModel pbModelph=new PbPivotModel(Status,
+		PbPivotModel pbModelph=new PbPivotModel(disStatus,
 		          String.valueOf(disNonUpliSta0), 
   			String.valueOf(disNonUpliSta1), 
   			String.valueOf(disNonUpliSta2), 
@@ -2536,6 +2584,14 @@ public class PBMisExportController implements ExportProcessor{
 		disNonUplipStatusList.add(pbModelph);
 		
 
+		Collections.sort(disNonUplipStatusList,new Comparator<PbPivotModel>() {
+
+			@Override
+			public int compare(PbPivotModel a1, PbPivotModel a2) {
+				return Integer.parseInt(a2.getgTotal())-Integer.parseInt(a1.getgTotal());
+			}
+		
+		});
 
 	
 		for(PbPivotModel model: disNonUplipStatusList) {
@@ -2551,19 +2607,19 @@ public class PBMisExportController implements ExportProcessor{
 			XSSFCell headerCellnris5 = rowHeadernri.createCell(7);
 
 			
-			headerCell.setCellValue("Non Ulip");
+			headerCell.setCellValue(nonUlipStatus);
 			headerCell.setCellStyle(style31);
  			
-			headerCellnri.setCellValue("Partner Servicing");
+			headerCellnri.setCellValue(callsource);
 			headerCellnri.setCellStyle(style31);
 			
 			
 			
- 			headerCellnris0.setCellValue(model.getDisbursalStatus());
+ 			headerCellnris0.setCellValue(model.getCallsource());
  			headerCellnris0.setCellStyle(style31);
 
  			
- 			System.out.println("model "+model.getDisbursalStatus());
+ 			System.out.println("model "+model.getCallsource());
 
  		    headerCellnris1.setCellValue(model.getCT_0().equals("0") ? "" : formatter.format(Integer.parseInt(model.getCT_0())));
  			headerCellnris1.setCellStyle(styleRighAlign);
@@ -2583,39 +2639,59 @@ public class PBMisExportController implements ExportProcessor{
 
 		}
 		
+	++prorow;
+		
+		 TNU0=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlip' and disbursal_date_ageing_call_log_date='T + 0'", Integer.class);
+
+		 TNU1=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlip' and disbursal_date_ageing_call_log_date='T + 1'", Integer.class);
+
+		 TNU2=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlip' and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
+
+		 TNU2M=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlip' and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
+
+		 NUGT=jdbcTemplate.queryForObject("select COUNT(*) from tbl_PBBaseFile where  subtype like '%Freelook%' and call_source_ref='Partner Servicing' and UlipNonUlipStatus='NonUlip'", Integer.class);
+
+		XSSFRow grandTotalRow = sheet1.createRow(prorow);
+		XSSFCell grandTotalCell = grandTotalRow.createCell(0);
+		XSSFCell grandTotalCell1 = grandTotalRow.createCell(1);
+		XSSFCell grandTotalCell2 = grandTotalRow.createCell(2);
+		XSSFCell grandTotalCell3 = grandTotalRow.createCell(3);
+		XSSFCell grandTotalCell4 = grandTotalRow.createCell(4);
+		XSSFCell grandTotalCell5 = grandTotalRow.createCell(5);
+		XSSFCell grandTotalCell6 = grandTotalRow.createCell(6);
+		XSSFCell grandTotalCell7 = grandTotalRow.createCell(7);
+
+
+		grandTotalCell.setCellValue("Non Ulip Total");
+		grandTotalCell.setCellStyle(style33);
+
+		grandTotalCell1.setCellValue("");
+		grandTotalCell1.setCellStyle(style33);
+		
+		grandTotalCell2.setCellValue("");
+		grandTotalCell2.setCellStyle(style33);
+
+		grandTotalCell3.setCellValue(formatter.format(TNU0));
+		grandTotalCell3.setCellStyle(style32);
+
+		grandTotalCell4.setCellValue(formatter.format(TNU1));
+		grandTotalCell4.setCellStyle(style32);
+
+		grandTotalCell5.setCellValue(formatter.format(TNU2));
+		grandTotalCell5.setCellStyle(style32);
+
+		grandTotalCell6.setCellValue(formatter.format(TNU2M));
+		grandTotalCell6.setCellStyle(style32);
+
+		grandTotalCell7.setCellValue(formatter.format(NUGT));
+		grandTotalCell7.setCellStyle(style32);
+
+		
  		}
 		
  		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
- 		
-		++prorow;
-//		
-//		int TB0=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_PBBaseFile]  where  call_source!='CSU-Corres' and disbursal_date_ageing_call_log_date='T + 0'", Integer.class);
-//
-//		int TB1=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_PBBaseFile]  where  call_source!='CSU-Corres' and disbursal_date_ageing_call_log_date='T + 1'", Integer.class);
-//
-//		int TB2=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_PBBaseFile]  where  call_source!='CSU-Corres' and disbursal_date_ageing_call_log_date='T + 2'", Integer.class);
-//
-//		int TB2M=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_PBBaseFile]  where  call_source!='CSU-Corres' and disbursal_date_ageing_call_log_date='> 2 days'", Integer.class);
-//
-//
-//		int GTB=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_PBBaseFile]  where  call_source!='CSU-Corres'", Integer.class);
-//
+ ++prorow;
+ 
 		XSSFRow TotalBRow = sheet1.createRow(prorow);
 		XSSFCell totalBCell = TotalBRow.createCell(0);
 		XSSFCell totalBCell0 = TotalBRow.createCell(1);
@@ -2638,19 +2714,19 @@ public class PBMisExportController implements ExportProcessor{
 
 
 
-		totalBCell2.setCellValue(formatter.format(disNonUpliSta0+disUpliSta0));
+		totalBCell2.setCellValue(formatter.format(TU0+TNU0));
 		totalBCell2.setCellStyle(styleRighAligngt);
 
-		totalBCell3.setCellValue(formatter.format(disNonUpliSta1+disUpliSta1));
+		totalBCell3.setCellValue(formatter.format(TU1+TNU1));
 		totalBCell3.setCellStyle(styleRighAligngt);
 
-		totalBCell4.setCellValue(formatter.format(disNonUpliSta2+disUpliSta2));
+		totalBCell4.setCellValue(formatter.format(TU2+TNU2));
 		totalBCell4.setCellStyle(styleRighAligngt);
 
-		totalBCell5.setCellValue(formatter.format(disNonUpliSta2M+disUpliSta2M));
+		totalBCell5.setCellValue(formatter.format(TU2M+TNU2M));
 		totalBCell5.setCellStyle(styleRighAligngt);
 
-		totalBCell6.setCellValue(formatter.format(disNonUpliSta0+disUpliSta0+disNonUpliSta1+disUpliSta1+disNonUpliSta2+disUpliSta2+disNonUpliSta2M+disUpliSta2M));
+		totalBCell6.setCellValue(formatter.format(UGT+NUGT));
 		totalBCell6.setCellStyle(styleRighAligngt);
 
       

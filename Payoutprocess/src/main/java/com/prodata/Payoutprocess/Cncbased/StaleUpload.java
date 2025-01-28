@@ -61,10 +61,13 @@ public class StaleUpload implements UploadProcessor {
 				
 				String trn2 = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue().trim();
 				String trnNum2 = null, trnAmt2 = null;
+				
 				if(trn2 != "" && trn2!=null) {
+					System.out.println("#### "+trn2);
 					String[] trnArr2 = trn2.split(" ");
 					trnNum2 = trnArr2[0];
 					trnAmt2= trnArr2[trnArr2.length -5];
+					
 				}
 				String trn3 = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue().trim();
 				String trnNum3= null, trnAmt3= null;
