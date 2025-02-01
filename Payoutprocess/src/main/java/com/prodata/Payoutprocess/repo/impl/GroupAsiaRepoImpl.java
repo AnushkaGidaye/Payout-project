@@ -1,9 +1,13 @@
 package com.prodata.Payoutprocess.repo.impl;
 
+import java.sql.CallableStatement;
+import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -25,6 +29,9 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 
 	@Autowired
 	NamedParameterJdbcTemplate jdbctemplate;
+	
+	@Autowired
+	private DataSource datasource;
 
 	@Override
 	public List<String> fetchFileName() {
@@ -480,6 +487,28 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 			return asiaModel;
 		}
 		
+	}
+
+	
+//================================================================================================================================
+
+	@Override
+	public boolean uplMasterFile(String string) {
+
+		try(Connection con = datasource.getConnection()) {
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplGAMasterCodeFile](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+
+			con.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+
 	}
 
 

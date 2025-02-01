@@ -41,9 +41,18 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 	@Override
 	public boolean executeQuery() {
 
+//		jdbcTemplate.update(
+//				"insert into  [payout].[dbo].[tbl_PBBaseFile](call_id,received_date,subtype,call_log_received_time,call_source,call_source_ref,policy_no,application_no,prn,final_remarks,mail_received_date_time,upl_date)\r\n"
+//						+ "select  CallID,RecvdDate,SubType,recvdtime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime,upl_date from  [payout].[dbo].[tbl_PBCALLID] WHERE CallID NOT IN (SELECT call_id FROM tbl_PBBaseFile)");
+
 		jdbcTemplate.update(
-				"insert into  [payout].[dbo].[tbl_PBBaseFile](call_id,received_date,subtype,call_log_received_time,call_source,call_source_ref,policy_no,application_no,prn,final_remarks,mail_received_date_time,upl_date)\r\n"
-						+ "select  CallID,RecvdDate,SubType,recvdtime,Source,Reference,PolicyNo,ApplicationNo,PRN,REMARKS,MailRecdDateTime,upl_date from  [payout].[dbo].[tbl_PBCALLID] WHERE CallID NOT IN (SELECT call_id FROM tbl_PBBaseFile)");
+				"INSERT INTO [payout].[dbo].[tbl_PBBaseFile] \r\n"
+				+ "    (call_id, received_date, subtype, call_log_received_time, call_source, call_source_ref, \r\n"
+				+ "     policy_no, application_no, prn, final_remarks, mail_received_date_time, upl_date)\r\n"
+				+ "SELECT CallID, RecvdDate, SubType, recvdtime, Source, Reference, \r\n"
+				+ "       PolicyNo, ApplicationNo, PRN, REMARKS, MailRecdDateTime, upl_date \r\n"
+				+ "FROM [payout].[dbo].[tbl_PBCALLID] PB\r\n"
+				+ "WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_PBBaseFile] BF WHERE BF.call_id = PB.CallID)");
 
 		jdbcTemplate.update(
 				"update a set a.RecvedDateCNC=b.recvddatedateformat,a.subtype=b.subtype,a.policy_no=b.policyno,\r\n"
