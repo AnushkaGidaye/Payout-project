@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -17,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.impl.GroupAsiaServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.GroupAsiaRepo;
 
 @Controller
@@ -28,7 +31,13 @@ public class GropAsiaController {
 
 	@Autowired
 	ApplicationContext context;
+	
+	@Autowired
+	GroupAsiaServiceImpl asiaServiceImpl;
 
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+	
 	@GetMapping("/groupAsiaPage")
 	public String gropAsia(Model m) {
 
@@ -182,6 +191,35 @@ public class GropAsiaController {
 	
 		}
 		return "GroupAsia";
+	}
+	
+	
+	@PostMapping("/uplMaster")
+	public String uplMasterCode(Model m,@RequestParam("btnVal") String btnVal, HttpSession s) {
+
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (btnVal.contains("btnVal")) {
+
+			int i;
+			i = asiaServiceImpl.uplMasterCode();
+
+//			jdbcTemplate.update(
+//					"update [payout].[dbo].[holdfile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+//			jdbcTemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "HOld File not uploaded sucessfully");
+			}
+
+		}
+
+		return "header";
+	
 	}
 
 }

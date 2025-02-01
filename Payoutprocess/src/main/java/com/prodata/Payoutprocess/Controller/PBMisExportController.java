@@ -65,13 +65,11 @@ public class PBMisExportController implements ExportProcessor{
 	
 	int prorow=0;
 	
-		private void disbursalStatus(XSSFWorkbook workbook, XSSFSheet sheet1) {
+  private void disbursalStatus(XSSFWorkbook workbook, XSSFSheet sheet1) {
 			
 	         prorow=0;
 			
-	
-			
-			List<PbModel> DisCallSorceList=policyBajarRepoImpl.MisDisStatus();
+	List<PbModel> DisCallSorceList=policyBajarRepoImpl.MisDisStatus();
 			
 			
 		
@@ -113,7 +111,6 @@ public class PBMisExportController implements ExportProcessor{
 			style30.setBorderBottom(BorderStyle.THIN);
 			style30.setBorderRight(BorderStyle.THIN);
 			style30.setBorderLeft(BorderStyle.THIN);
-	//		sheet1.addMergedRegion(CellRangeAddress.valueOf("A2:G2"));
 	
 			XSSFCellStyle style31 = workbook.createCellStyle();
 			style31.setFont(font30);
@@ -122,7 +119,6 @@ public class PBMisExportController implements ExportProcessor{
 			style31.setBorderBottom(BorderStyle.THIN);
 			style31.setBorderRight(BorderStyle.THIN);
 			style31.setBorderLeft(BorderStyle.THIN);
-	//		sheet1.addMergedRegion(CellRangeAddress.valueOf("A4:A6"));
 			
 			
 			
@@ -937,14 +933,14 @@ public class PBMisExportController implements ExportProcessor{
 			if(!disStatus.equalsIgnoreCase(holdPenStatus.get(index).getHoldReason())){
 				if((disStatus==null) || (!disStatus.equals(""))) {
 			
-					PbPivotModel pbModelph=new PbPivotModel(disStatus,
+               PbPivotModel pbModelph=new PbPivotModel(disStatus,
 					          String.valueOf(disPolSta0), 
 		        			String.valueOf(disPolSta1), 
 		        			String.valueOf(disPolSta2), 
 		        			String.valueOf(disPolSta2M), 
-		        			String.valueOf(disPolSta0+disPolSta1+disPolSta2+disPolSta2M),
-					       String.valueOf(disPol));
-					disHoldResStatusList.add(pbModelph);
+		        			String.valueOf(disPolSta0+disPolSta1+disPolSta2+disPolSta2M));
+				            disHoldResStatusList.add(pbModelph);
+
 			}
 			
 				
@@ -970,17 +966,14 @@ public class PBMisExportController implements ExportProcessor{
 		}
 		
 		
-
-
 		PbPivotModel pbModelph=new PbPivotModel(disStatus,
 		          String.valueOf(disPolSta0), 
     			String.valueOf(disPolSta1), 
     			String.valueOf(disPolSta2), 
     			String.valueOf(disPolSta2M), 
-    			String.valueOf(disPol), 
     			String.valueOf(disPolSta0+disPolSta1+disPolSta2+disPolSta2M));
-		disHoldResStatusList.add(pbModelph);
-		
+	            disHoldResStatusList.add(pbModelph);
+	            
 		
 		Collections.sort(disHoldResStatusList,new Comparator<PbPivotModel>() {
 
@@ -1008,7 +1001,7 @@ public class PBMisExportController implements ExportProcessor{
   			headerCellnris.setCellStyle(style31);
   			
 
-//  			System.out.println(" "+model.getHoldReason());
+//  		System.out.println(" "+model.getHoldReason());
   			
   			headerCellnris0.setCellValue(model.getHoldReason());
   			headerCellnris0.setCellStyle(style31);
@@ -2618,7 +2611,7 @@ public class PBMisExportController implements ExportProcessor{
  			headerCellnris0.setCellStyle(style31);
 
  			
- 			System.out.println("model "+model.getCallsource());
+// 			System.out.println("model "+model.getCallsource());
 
  		    headerCellnris1.setCellValue(model.getCT_0().equals("0") ? "" : formatter.format(Integer.parseInt(model.getCT_0())));
  			headerCellnris1.setCellStyle(styleRighAlign);
@@ -2751,11 +2744,13 @@ public class PBMisExportController implements ExportProcessor{
 		  
 		  holdPendingReasonStatus(workbook,sheet1);
 		  
+		  ulipNonUlipStatus(workbook,sheet1);
+
+		  
 		  csuCorresStatus(workbook,sheet1);
 		  
 		  otherCsuCorresStatus(workbook,sheet1);
 		  
-		  ulipNonUlipStatus(workbook,sheet1);
 		  
 		  
         
