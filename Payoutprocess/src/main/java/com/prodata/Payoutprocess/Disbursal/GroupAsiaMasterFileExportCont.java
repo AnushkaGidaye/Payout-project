@@ -116,6 +116,8 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 		XSSFCell headerCell69 = rowHeader.createCell(68);
 		XSSFCell headerCell70 = rowHeader.createCell(69);
 		XSSFCell headerCell71 = rowHeader.createCell(70);
+		XSSFCell headerCell72 = rowHeader.createCell(71);
+
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -363,6 +365,9 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 
 		headerCell71.setCellValue("spool");
 		headerCell71.setCellStyle(style);
+		
+		headerCell72.setCellValue("UTR No");
+		headerCell72.setCellStyle(style);
 
 
 		List<GroupAsiaModel> transactionList = groupAsiaRepo.groupAsiaMasterfileConso(startdate, enddate);
@@ -440,6 +445,8 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 			XSSFCell masterCode = empDataRow.createCell(68);
 			XSSFCell subsNum = empDataRow.createCell(69);
 			XSSFCell spool = empDataRow.createCell(70);
+			XSSFCell utrNo = empDataRow.createCell(71);
+
 
 
 			spoolDate.setCellValue(transactionList.get(row - 1).getSpoolDate());
@@ -513,6 +520,8 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 			masterCode.setCellValue(transactionList.get(row - 1).getMasterCode());
 			subsNum.setCellValue(transactionList.get(row - 1).getSubsnum());
 			spool.setCellValue(transactionList.get(row - 1).getSpoolName());
+			utrNo.setCellValue(transactionList.get(row - 1).getUtrNo());
+
 			
 			
 			spoolDate.setCellStyle(style1);
@@ -586,6 +595,7 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 			masterCode.setCellStyle(style1);
 			subsNum.setCellStyle(style1);
 			spool.setCellStyle(style1);
+			utrNo.setCellStyle(style1);
 
 			
 		}

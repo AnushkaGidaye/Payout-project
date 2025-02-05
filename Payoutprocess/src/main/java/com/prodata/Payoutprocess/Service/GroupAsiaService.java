@@ -114,7 +114,7 @@ public interface GroupAsiaService {
             String tds, String serviceTax, String netAmount, String debitAccountNo,
             String creditAccount, String date1, String ifscCode, String utrNo, String modeOfPay,
             String status, String batchNo, String paymentRefNo, String custRemarks,
-            String userCreditReference, String creditNarration, List<MapSqlParameterSource> list);
+            String userCreditReference, String creditNarration,String utrNoAj, List<MapSqlParameterSource> list);
 	
 //=============================================================================================================================================================================
 

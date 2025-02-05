@@ -577,11 +577,11 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		String today = Formatter.format(date);
 
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
-		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaIPLReport]([SerialNo],[Date],[ChequeNo],[ClientNo],[AdvisorNo],[BeneficiaryName],[Amount],[AreaCode],[Branch],[OldChequeNo],[Address1],[Address2],[Address3],[City],[State],[Pincode],[Address4],[Category],[Cycle],[Gross],[TDS],[ServiceTax],[NetAmount],[DebitAccountNo],[CreditAccount],[Date1],[IFSCCode],[UTRNo],[ModeOfPay],[Status],[BatchNo],[PaymentRefNo],[CustRemarks],[UserCreditReference],[CreditNarration],[upl_date],[upl_name]) values "
+		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaIPLReport]([SerialNo],[Date],[ChequeNo],[ClientNo],[AdvisorNo],[BeneficiaryName],[Amount],[AreaCode],[Branch],[OldChequeNo],[Address1],[Address2],[Address3],[City],[State],[Pincode],[Address4],[Category],[Cycle],[Gross],[TDS],[ServiceTax],[NetAmount],[DebitAccountNo],[CreditAccount],[Date1],[IFSCCode],[UTRNo],[ModeOfPay],[Status],[BatchNo],[PaymentRefNo],[CustRemarks],[UserCreditReference],[CreditNarration],[UTRNoAJ],[upl_date],[upl_name]) values "
 				+ "(:serialNo,:date,:chequeNo,:clientNo,:advisorNo,:beneficiaryName,:amount,:areaCode,:branch,:oldChequeNo,"
 				+ ":address1,:address2,:address3,:city,:state,:pincode,:address4,:category,:cycle,:gross,:tds,"
 				+ ":serviceTax,:netAmount,:debitAccountNo,:creditAccount,:date1,:ifscCode,:utrNo,:modeOfPay,"
-				+ ":status,:batchNo,:paymentRefNo,:custRemarks,:userCreditReference,:creditNarration,'" + today + "',('" + username + "'))";
+				+ ":status,:batchNo,:paymentRefNo,:custRemarks,:userCreditReference,:creditNarration,:utrNoAj,'" + today + "',('" + username + "'))";
 		return groupAsiaRepo.insertMasterCode(sql, paramList);
 	}
 
@@ -592,7 +592,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 			String category, String cycle, String gross, String tds, String serviceTax, String netAmount,
 			String debitAccountNo, String creditAccount, String date1, String ifscCode, String utrNo, String modeOfPay,
 			String status, String batchNo, String paymentRefNo, String custRemarks, String userCreditReference,
-			String creditNarration, List<MapSqlParameterSource> paramList) {
+			String creditNarration,String utrNoAj , List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("serialNo", serialNo);
 		param.addValue("date", date);
@@ -629,7 +629,8 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("custRemarks", custRemarks);
 		param.addValue("userCreditReference", userCreditReference);
 		param.addValue("creditNarration", creditNarration);
-	    paramList.add(param);
+		param.addValue("utrNoAj", utrNoAj);
+        paramList.add(param);
 		
 	}
 
@@ -728,12 +729,12 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 
 		int flag = 0;
 //		File directory = new File("C:\\ChequeAutomation\\");
-		File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		File directory = new File("//192.168.6.211/upload/GROUP ASIA Disbursal automation/Input");
 		String[] n = directory.list();
 
 		File file = null;
 		for (String string : n) {
-			if (string.contains("Hold File")) {
+			if (string.contains("Master Code")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {

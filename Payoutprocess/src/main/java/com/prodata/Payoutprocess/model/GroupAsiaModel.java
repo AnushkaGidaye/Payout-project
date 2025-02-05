@@ -25,7 +25,7 @@ public class GroupAsiaModel {
 			master1rsifsc, master1rsName, nameTf, dependentNo, memberNo, spoolDate, userFileName, uploadedOn,
 			statusRemark, status, nameMatchPercentage, nameMatched, reason, finalStatus, cnfirmationReceived,
 			cordysDisbursaldate20, cordysReversal26, cordysStatus31, rejectionReason33, disbursalDate, statusDecision,
-			remarks, disStatus, createdon, policyAdminSystem;
+			remarks, disStatus, createdon, policyAdminSystem,UtrNo;
 	
 	int count;
 	double grossAmountSummary;
@@ -34,6 +34,18 @@ public class GroupAsiaModel {
 
 	
 	
+
+
+
+
+	public String getUtrNo() {
+		return UtrNo;
+	}
+
+
+	public void setUtrNo(String utrNo) {
+		UtrNo = utrNo;
+	}
 
 
 	public double getGrossAmountSummary() {
@@ -2355,7 +2367,9 @@ public class GroupAsiaModel {
 		this.policyAdminSystem = policyAdminSystem;
 	}
 
-
+///group asia conso 
+	
+	
 	public GroupAsiaModel(String spoolDate, String master1rsAc, String aCTf, String master1rsifsc, String ifscTf,
 			String master1rsName, String oneRsNametf, String userFileName, String uploadedOn, String bankStatus,
 			String statusRemark, String status, String nameMatchPercentage, String nameMatched, String reason,
@@ -2369,7 +2383,7 @@ public class GroupAsiaModel {
 			String ifsc, String branchdesc, String bankaccdsc, String remittype, String descr, String areacdemv,
 			String statcode, String createdon, String tdstot, String gross, String reqnbcde, String dependentNo,
 			String memberNo, String policyAdminSystem, String policyNumber, String masterCode, String subsnum,
-			String spoolName) {
+			String spoolName,String utrNo) {
 		super();
 		this.spoolDate = spoolDate;
 		this.master1rsAc = master1rsAc;
@@ -2441,7 +2455,7 @@ public class GroupAsiaModel {
 		this.masterCode=masterCode;
 		this.subsnum=subsnum;
 		this.spoolName=spoolName;
-
+		this.UtrNo = utrNo;
 }
 
 
