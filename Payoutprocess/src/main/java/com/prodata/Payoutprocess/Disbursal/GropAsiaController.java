@@ -77,10 +77,12 @@ public class GropAsiaController {
 		UploadProcessor fileProcessor = null;
 
 		if ("Bo_Master code".equalsIgnoreCase(dropdownfiles)) { 
+			
 			fileProcessor = context.getBean(BoMasterCodeGroupAsiaCont.class);
 
 		} 
-		else if ("GPAYPF Spool".equalsIgnoreCase(dropdownfiles)) {   
+		else if ("GPAYPF Spool".equalsIgnoreCase(dropdownfiles)) { 
+			
 			fileProcessor = context.getBean(GroupAsiaGPAYPFSpoolController.class);
 
 		}
@@ -88,10 +90,10 @@ public class GropAsiaController {
 			fileProcessor = context.getBean(GroupAsiaDiscrpancyController.class);
 
 		} 
-//		else if ("IPL Report".equalsIgnoreCase(dropdownfiles.trim())) { 
-//			fileProcessor = context.getBean(GroupAsiaIPLController.class);
-//
-//		} 
+		else if ("IPL Report".equalsIgnoreCase(dropdownfiles.trim())) { 
+			fileProcessor = context.getBean(GroupAsiaIPLController.class);
+
+		} 
 		else if ("Master Checklist".equalsIgnoreCase(dropdownfiles.trim())) { 
 
 			fileProcessor = context.getBean(GroupAsiaMasterChecklist.class);
@@ -211,14 +213,14 @@ public class GropAsiaController {
 //			jdbcTemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
 
 			if (i == 1) {
-				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
+				m.addAttribute("validationMessage", "Master Code uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "HOld File not uploaded sucessfully");
+				m.addAttribute("validationMessage", "Master Code not uploaded sucessfully");
 			}
 
 		}
 
-		return "header";
+		return "GroupAsia";
 	
 	}
 

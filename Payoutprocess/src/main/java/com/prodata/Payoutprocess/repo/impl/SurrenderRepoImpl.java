@@ -771,8 +771,17 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update a set a.Mapp_Flag='PaymentDone', a.Current_Status='Payment Process done-Disbursal Pending', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from  tbl_surrender a, tbl_TotElectronic b where  a.Disbursal_date in ('PENDING') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
+//		jdbctemplate.update(
+//				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold', a.Payment_done='Y'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+
 		jdbctemplate.update(
-				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold', a.Payment_done='Y'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y' and a.PRN_NUMBER = b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+				"update a set a.Mapp_Flag='Hold_Y', a.Current_Status='Payment Process Done - Policy on Hold', a.Remark='Payment Process Done - Policy on Hold', "
+						+ "a.Payment_done='Y'  from tbl_surrender a , tbl_TotElectronic b where a.Disbursal_date in ('Hold') "
+						+ "and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag='Y'"
+						+ " and a.PRN_NUMBER = b.PRN "
+						+ "    AND ISDATE(REPLACE(a.recvddatedateformat, '-', '')) = 1 \r\n"
+						+ "    AND ISDATE(REPLACE(b.PayDate, '-', '')) = 1  \r\n"
+						+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
 		jdbctemplate.update(
 				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");

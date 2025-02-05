@@ -323,7 +323,13 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 
 		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set StatusDecision=ExceptionRemark where ExceptionStatus like '%REVERS%' ");
 		
-//		jdbcTemplate.update("");
+		jdbcTemplate.update("update a set a.UTRNo=b.UTRNo   from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GroupAsiaIPLReport] b where a.REQNNO=b.UserCreditReference  and UTRNo like '%ICIC%'");
+		
+		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] SET UTRNo = LEFT(UTRNo, CHARINDEX('-', UTRNo) - 1) WHERE CHARINDEX('-', UTRNo) > 0;");
+
+		jdbcTemplate.update("update a set a.UTRNo=b.PaymentRefNo   from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GroupAsiaIPLReport] b where a.REQNNO=b.UserCreditReference and UTRNo not  like '%ICIC%'");
+		
+		
 		
 		
 		
@@ -401,7 +407,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 				+ " REJECTIONREASON_33,DisbursalDate,StatusDecision,Remarks,DisStatus,PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,\r\n"
 				+ " SALUTL,LGIVNAME,LSURNAME,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,LANNO,\r\n"
 				+ " PYMTSURC,BANKACCKEY,BANKDESC,BANKKEY,IFSC,BRANCHDESC,BANKACCDSC,REMITTYPE,DESCR,AREACDEMV,STATCODE,CREATED_ON,TDSTOT,GROSS,REQNBCDE,\r\n"
-				+ " DEPENDENT_NO,MEMBER_NO,POLICY_ADMIN_SYSTEM,PolicyNumber,MasterCode,SUBSNUM,spool from [payout].[dbo].[tbl_GrpAsiaMasterFile] WHERE  convert(date,Spooldate,105)  between '"
+				+ " DEPENDENT_NO,MEMBER_NO,POLICY_ADMIN_SYSTEM,PolicyNumber,MasterCode,SUBSNUM,spool,UTRNo from [payout].[dbo].[tbl_GrpAsiaMasterFile] WHERE  convert(date,Spooldate,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
 //		System.out.println(" " + query);
@@ -429,7 +435,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 							rs.getString(59), rs.getString(60),rs.getString(61), rs.getString(62),
 							rs.getString(63), rs.getString(64),rs.getString(65), rs.getString(66),
 							rs.getString(67), rs.getString(68),rs.getString(69), rs.getString(70),
-							rs.getString(71));
+							rs.getString(71),rs.getString(72));
 					studentList.add(student);
 				}
 				return studentList;

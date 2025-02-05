@@ -32,6 +32,9 @@
 <spring:url value="../js/companyinitiated.js" var="companyinitiatedjs" />
 <script src="${ companyinitiatedjs }"></script>
 
+<spring:url value="../js/GroupAsia.js" var="GroupAsia" />
+<script src="${ GroupAsia }"></script>
+
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <!-- <link href="../css/style.css" rel='stylesheet' type='text/css' /> -->
 
@@ -83,13 +86,14 @@
 													<option value="${uploadList}">${uploadList}</option>
 												</c:forEach>
 											</select> <input type="submit" id="reUpload" class="upload"
-												formaction="../GroupAsia/groupAsiaPage" formmethod="get" value="Get Files" style="">
+												formaction="../GroupAsia/groupAsiaPage" formmethod="get"
+												value="Get Files" style="">
 
 										</div>
 
-										<div class="form-outline ">
+										<div class="form-outline " id="choose">
 
-											<input type="file" name="file"
+											<input type="file" name="file" 
 												class="file form-control form-control-md " /> <input
 												type="submit" class="mybutton2"
 												style="margin-left: 100px; margin-top: 45px;"
@@ -103,6 +107,12 @@
 
 
 									</form>
+
+									<form action="../GroupAsia/uplMaster" method="post">
+										<button id="MasterCodename" name="btnVal" class="upload"
+											value="btnVal">Upload File</button>
+									</form>
+
 
 								</div>
 
@@ -135,7 +145,8 @@
 													<option value="${downloadfile}">${downloadfile}</option>
 												</c:forEach>
 											</select> <input type="submit" id="reUpload" class="upload"
-												formaction="../GroupAsia/exportfile" value="Get Files" style="">
+												formaction="../GroupAsia/exportfile" value="Get Files"
+												style="">
 
 										</div>
 
