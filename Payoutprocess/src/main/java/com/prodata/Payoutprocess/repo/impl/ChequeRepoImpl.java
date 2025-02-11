@@ -467,7 +467,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		}
 	}
 	
-	// ==========================Search autofetch listcheq
+	// ==========================Search autofetch listcheq====================================================
 
 	@Override
 	public List<ChequeDataEntryModel> fetchSearchDEPoliy(String policyNo, HttpSession s, String callId) {
@@ -1081,46 +1081,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "    WHEN paymentreason LIKE '%ISFC' THEN 'RP_ISFC'\r\n"
 				+ "    WHEN paymentreason LIKE '%GCB' THEN 'RP_GCB'\r\n"
 				+ "    WHEN paymentreason LIKE '%POSTPN' THEN 'RP_POSTPN'\r\n" + "    ELSE paymentreason END");
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_CL' where paymentreason like '%CL'");
-
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_MU' where paymentreason like '%MU'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_EX' where paymentreason like '%EX'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_SB' where paymentreason like '%SB'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_FLCFI' where paymentreason like '%FLCFI'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_PR' where paymentreason like '%PR'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_PL' where paymentreason like '%PL'");
-//
-//	   jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_FRU' where paymentreason like '%FRU'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_CN' where paymentreason like '%CN'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_AN' where paymentreason like '%AN'");
-//
-//	
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_IA' where paymentreason like '%IA'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_DECLNE' where paymentreason like '%DECLNE'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_SU' where paymentreason like '%SU'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_EO' where paymentreason like '%EO'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_ISFC' where paymentreason like '%ISFC'");
-//
-//	
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_GCB' where paymentreason like '%GCB'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_POSTPN' where paymentreason like '%POSTPN'");
-//
-//		jdbctemplate.update("update [payout].[dbo].[cheque_reprocessing_revalidation] set paymentreason='RP_FRU' where paymentreason like in ('%FRU','%FRULIP')");
-//
-		
-		
+	
    jdbctemplate.update("UPDATE [payout].[dbo].[cheque_reprocessing_revalidation]\r\n"
 		+ "SET\r\n"
 		+ "    SAScode = \r\n"

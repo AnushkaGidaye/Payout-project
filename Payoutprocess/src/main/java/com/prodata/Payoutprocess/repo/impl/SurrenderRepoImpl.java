@@ -783,8 +783,15 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 						+ "    AND ISDATE(REPLACE(b.PayDate, '-', '')) = 1  \r\n"
 						+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
+//		jdbctemplate.update(
+//				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+
 		jdbctemplate.update(
-				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+				"update a set a.Current_Status='Payment Process done-Disbursal Pending' , a.Mapp_Flag='PaymentDone', a.Remark='Payment Process done-Disbursal Pending', a.Payment_done='Y' from tbl_surrender a, tbl_TotElectronic b where a.Disbursal_date in ('Hold') and a.Current_Status not in ('Belong to DATAMATICS' ,'Belong to CAMS','Transaction not triggered', 'Allocation Pending', 'Call Closed') and a.holdflag is null and a.PRN_NUMBER=b.PRN"
+						+ "    AND ISDATE(REPLACE(a.recvddatedateformat, '-', '')) = 1 \r\n"
+						+ "    AND ISDATE(REPLACE(b.PayDate, '-', '')) = 1  \r\n"
+						+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
+
 
 		jdbctemplate.update("UPDATE a\r\n" + "SET \r\n"
 				+ "    a.Current_Status = 'Reversed',  a.Mapp_Flag = 'Reverse_Y',   a.Remark = 'Reversed',  a.reversal_flag = 'Y' FROM \r\n"

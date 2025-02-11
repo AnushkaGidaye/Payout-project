@@ -46,11 +46,11 @@ public class GATdsUploadCon implements UploadProcessor {
 				String prn = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String status = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
 				
-				groupAsiaService.insertPrn(prn, status, paramList);
+				groupAsiaService.insertTds(prn, status, paramList);
 
 			}
 
-			groupAsiaService.insertPrn(paramList, s);
+			groupAsiaService.insertTds(paramList, s);
 
 		} catch (Exception e) {
 			e.printStackTrace();

@@ -86,7 +86,8 @@ public class GropAsiaController {
 			fileProcessor = context.getBean(GroupAsiaGPAYPFSpoolController.class);
 
 		}
-		else if ("Group Asia discrepancy".equalsIgnoreCase(dropdownfiles)) { 
+		else if ("Group Asia discrepancy".equalsIgnoreCase(dropdownfiles)) {
+			
 			fileProcessor = context.getBean(GroupAsiaDiscrpancyController.class);
 
 		} 
@@ -123,6 +124,8 @@ public class GropAsiaController {
 //			fileProcessor = context.getBean(GATdsUploadCon.class);
 //
 //		}
+		
+		// not need to upload beacuse master code already uploaded so 
 		else if ("Master required file".equalsIgnoreCase(dropdownfiles.trim())) {  
 
 			fileProcessor = context.getBean(MasterFileRequiredCont.class);

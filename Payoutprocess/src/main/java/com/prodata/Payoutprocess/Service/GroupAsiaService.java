@@ -1,6 +1,6 @@
 package com.prodata.Payoutprocess.Service;
 
-import java.math.BigDecimal;
+
 import java.math.BigInteger;
 import java.util.List;
 
@@ -30,20 +30,20 @@ public interface GroupAsiaService {
 			String rstaflag, String rinternet, String emailoff, String agstdhom01, String agstdhom02, BigInteger aghomeph01,
 			String aghomeph02, String agemailoff, String pymtsurc, String adsc01, String adsc02, String adsc03,
 			String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
-			String forAttOf, BigDecimal netamt, String bankacckey, String ifsc, String bankkey, String bankdesc,
+			String forAttOf, BigInteger netamt, String bankacckey, String ifsc, String bankkey, String bankdesc,
 			Double fundAmount, String branchdesc, String bankaccdsc, String remittype, Double recdate, String authcode,
 			Double collamt, BigInteger moniesDate, BigInteger ptrneff, String descr, String register, String brhdesc,
 			String bankcode, String statcode, String areacdemv, String cownnum, String asgnnum, String bnyclt,
 			String prmdetails, String mlresind, String chdrstcdE, String noteline01, String noteline02,
-			String noteline03, String noteline04, String noteline05, String zisolname, Double tdstot, BigDecimal gross,
+			String noteline03, String noteline04, String noteline05, String zisolname, Double tdstot, BigInteger gross,
 			String agclntnum, BigInteger zmastrcd, String lanno, Double fndamt,  Double bonusAmt,  Double surrval,
-			 Double staxamt, BigDecimal gsvalue,  Double taxamt, BigDecimal hsurval, String chgflag, Double ztranval,
+			 Double staxamt, BigInteger gsvalue,  Double taxamt, BigInteger hsurval, String chgflag, Double ztranval,
 			String validflag, String vip, BigInteger loanvalue, Double tdtot, String zflag, String flag, String pflag,
 			BigInteger recptdt, String paytype, Double zorgamt01, Double zorgamt02, Double zorgamt03, Double zorgamt04,
 			Double zorgamt05, Double zorgamt06, Double zorgamt07, Double zorgamt08, Double zorgamt09, 
-			String srcebus, String rtaxidnum, String grupnum, String clnttype, BigDecimal annamnt, BigInteger sumins,
-			Double zrtopusum, BigInteger occdate, Double bnfamt, BigInteger riskCessDate, BigDecimal linsname, Double pymt,
-			BigDecimal instprem, BigInteger flaga, Double zsubamt01, Double zsubamt02, Double zsubamt03, Double zsubamt04,
+			String srcebus, String rtaxidnum, String grupnum, String clnttype, BigInteger annamnt, BigInteger sumins,
+			Double zrtopusum, BigInteger occdate, Double bnfamt, BigInteger riskCessDate, BigInteger linsname, Double pymt,
+			BigInteger instprem, BigInteger flaga, Double zsubamt01, Double zsubamt02, Double zsubamt03, Double zsubamt04,
 			Double zsubamt05, Double zsubamt06, Double zsubamt07, Double zsubamt08, Double zsubamt09, Double zsubamt10,
 			String reqnbcde, Double dishnrchg, Double dishrsusp, String trandesc, String rdocnum, String zupiid,
 			String chqtype, String mbrno, String dpntno, Double jobno, String userprofile, String jobname,
@@ -114,16 +114,17 @@ public interface GroupAsiaService {
             String tds, String serviceTax, String netAmount, String debitAccountNo,
             String creditAccount, String date1, String ifscCode, String utrNo, String modeOfPay,
             String status, String batchNo, String paymentRefNo, String custRemarks,
-            String userCreditReference, String creditNarration,String utrNoAj, List<MapSqlParameterSource> list);
+            String userCreditReference, String creditNarration, List<MapSqlParameterSource> list);
 	
 //=============================================================================================================================================================================
 
 	public String insertPrn(List<MapSqlParameterSource> paramList,HttpSession s);
 	
-	public void insertPrn(String prn,String status,List<MapSqlParameterSource> list);
+	public void insertPrn(String prn,String status,String reason,String confirmationReceived ,List<MapSqlParameterSource> list);
 
 //=============================================================================================================================================================================
 
+	
 
 	public String insertTds(List<MapSqlParameterSource> paramList,HttpSession s);
 	

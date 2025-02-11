@@ -217,10 +217,12 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 				+ "a.NAME_MATCHED=b.NAME_MATCHED from  [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GAMisOneRs] \r\n"
 				+ "b where  a.BANKACCKEY = b.ACCOUNT_NO and a.IFSC=b.IFSC_CODE and a.SALUTL  in ('MR','MRS') and a.REQNTYPE in ('B','G') and b.STATUS not in ('FILE_GENERATED','DATA_UPLOADED')");
 		
-		jdbcTemplate.update("update a set a.MasterCode=b.Master_code,a.SUBSNUM=b.SUBSNUM   from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GAMasterRequiredFile] b where a.REQNNO=b.PRN");
+		//query band
+//		jdbcTemplate.update("update a set a.MasterCode=b.Master_code,a.SUBSNUM=b.SUBSNUM   from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GAMasterRequiredFile] b where a.REQNNO=b.PRN");
 		
 		jdbcTemplate.update("update a set a.OneRsAccountNo=b.Bank_Account_No,a.OneRsMasterIFSCNo=b.IFSC_CODE,a.OneRsMasterName=b.Master_NAME,a.UserFileName='As Per Master Checklist Claims',a.MasterClientId=b.Assignee_Code\r\n"
 				+ "from  [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GAMasterClaims]  b where  a.MasterCode = b.Master_Code and a.SALUTL is null and a.PYMTSURC like '%CL%'");
+		
 		jdbcTemplate.update("update a set a.OneRsAccountNo=b.BankAccountNo,a.OneRsMasterIFSCNo=b.IFSCcode,a.OneRsMasterName=b.MasterNAME,a.UserFileName='As Per Master Checklist',a.MasterClientId=b.AssigneeCode\r\n"
 				+ "from  [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[Tbl_GroupMasterChecklist]  b where  a.MasterCode = b.MasterCode and a.SALUTL is null and a.PYMTSURC not  like '%CL%'");
 		
@@ -254,8 +256,10 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 				+ "             REPLACE(REPLACE(REPLACE(REPLACE(OneRsMasterName, ' ', ''), '-', ''), '/', ''), ',', '') THEN 'True'\r\n"
 				+ "        ELSE 'False'\r\n"
 				+ "END");
-		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where TFMastName='True' and TFIFSC='True' and TFAcNo='True' and TFAssignee='True'  and UserFileName in ('As Per Master Checklist Claims','As Per Master Checklist')");
+//		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where TFMastName='True' and TFIFSC='True' and TFAcNo='True' and TFAssignee='True'  and UserFileName in ('As Per Master Checklist Claims','As Per Master Checklist')");
 		
+		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where  TFIFSC='True' and TFAcNo='True'   and UserFileName in ('As Per Master Checklist Claims','As Per Master Checklist')");
+
 		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where UserFileName like '%Master Checklist%' and TFAcNo='True' and TFIFSC='True' and FinalStatus is null");
 		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where UserFileName like '%Master Checklist%' and TFAcNo='True' and REQNTYPE in ('4','F')  and FinalStatus is null");
 		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Name Mismatch',FinalStatus='Need To Check' where UserFileName='As Per One Ruppes' and TFAcNo='True' and TFIFSC='True' and TFMastName='False' and FinalStatus is null");
@@ -323,13 +327,17 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 
 		jdbcTemplate.update("update [payout].[dbo].[tbl_GrpAsiaMasterFile] set StatusDecision=ExceptionRemark where ExceptionStatus like '%REVERS%' ");
 		
-		jdbcTemplate.update("update a set a.UTRNo=b.UTRNo   from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GroupAsiaIPLReport] b where a.REQNNO=b.UserCreditReference  and UTRNo like '%ICIC%'");
+		jdbcTemplate.update("update a set a.LANNO=b.LANNO from [payout].[dbo].[tbl_GrpAsiaMasterFile] a, [payout].[dbo].[tbl_GrpAsiaSpoolGPAYPF] b where a.REQNNO=b.REQNNO");
+	
+		//new query 
+		jdbcTemplate.update("update  a set a.SUBSNUM=b.SUBSNUM,a.MasterCode=b.ZSBSNUM  from [payout].[dbo].[tbl_GrpAsiaMasterFile] a ,[payout].[dbo].[tbl_GAMasterCode] b where a.PolicyNumber=b.ChdMbDpMaster");
 		
 		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] SET UTRNo = LEFT(UTRNo, CHARINDEX('-', UTRNo) - 1) WHERE CHARINDEX('-', UTRNo) > 0;");
 
-		jdbcTemplate.update("update a set a.UTRNo=b.PaymentRefNo   from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GroupAsiaIPLReport] b where a.REQNNO=b.UserCreditReference and UTRNo not  like '%ICIC%'");
+		jdbcTemplate.update("update a set a.UTRNo=b.PaymentRefNo from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GroupAsiaIPLReport] b where a.REQNNO=b.UserCreditReference and b.UTRNo not  like '%ICIC%'");
 		
-		
+		jdbcTemplate.update("update a set a.UTRNo=b.UTRNo from [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GroupAsiaIPLReport] b where a.REQNNO=b.UserCreditReference  and b.UTRNo like '%ICIC%'");
+	
 		
 		
 		
