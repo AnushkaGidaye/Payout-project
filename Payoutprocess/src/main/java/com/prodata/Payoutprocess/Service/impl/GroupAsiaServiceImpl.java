@@ -1,7 +1,7 @@
 package com.prodata.Payoutprocess.Service.impl;
 
 import java.io.File;
-import java.math.BigDecimal;
+
 import java.math.BigInteger;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -118,20 +118,20 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 			String rstaflag, String rinternet, String emailoff, String agstdhom01, String agstdhom02, BigInteger aghomeph01,
 			String aghomeph02, String agemailoff, String pymtsurc, String adsc01, String adsc02, String adsc03,
 			String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
-			String forAttOf, BigDecimal netamt, String bankacckey, String ifsc, String bankkey, String bankdesc,
+			String forAttOf, BigInteger netamt, String bankacckey, String ifsc, String bankkey, String bankdesc,
 			Double fundAmount, String branchdesc, String bankaccdsc, String remittype, Double recdate, String authcode,
 			Double collamt, BigInteger moniesDate, BigInteger ptrneff, String descr, String register, String brhdesc,
 			String bankcode, String statcode, String areacdemv, String cownnum, String asgnnum, String bnyclt,
 			String prmdetails, String mlresind, String chdrstcdE, String noteline01, String noteline02,
-			String noteline03, String noteline04, String noteline05, String zisolname, Double tdstot, BigDecimal gross,
+			String noteline03, String noteline04, String noteline05, String zisolname, Double tdstot, BigInteger gross,
 			String agclntnum, BigInteger zmastrcd, String lanno, Double fndamt, Double bonusAmt, Double surrval,
-			Double staxamt, BigDecimal gsvalue, Double taxamt, BigDecimal hsurval, String chgflag, Double ztranval,
+			Double staxamt, BigInteger gsvalue, Double taxamt, BigInteger hsurval, String chgflag, Double ztranval,
 			String validflag, String vip, BigInteger loanvalue, Double tdtot, String zflag, String flag, String pflag,
 			BigInteger recptdt, String paytype, Double zorgamt01, Double zorgamt02, Double zorgamt03, Double zorgamt04,
 			Double zorgamt05, Double zorgamt06, Double zorgamt07, Double zorgamt08, Double zorgamt09,
-			String srcebus, String rtaxidnum, String grupnum, String clnttype, BigDecimal annamnt, BigInteger sumins,
-			Double zrtopusum, BigInteger occdate, Double bnfamt, BigInteger riskCessDate, BigDecimal linsname, Double pymt,
-			BigDecimal instprem, BigInteger flaga, Double zsubamt01, Double zsubamt02, Double zsubamt03, Double zsubamt04,
+			String srcebus, String rtaxidnum, String grupnum, String clnttype, BigInteger annamnt, BigInteger sumins,
+			Double zrtopusum, BigInteger occdate, Double bnfamt, BigInteger riskCessDate, BigInteger linsname, Double pymt,
+			BigInteger instprem, BigInteger flaga, Double zsubamt01, Double zsubamt02, Double zsubamt03, Double zsubamt04,
 			Double zsubamt05, Double zsubamt06, Double zsubamt07, Double zsubamt08, Double zsubamt09, Double zsubamt10,
 			String reqnbcde, Double dishnrchg, Double dishrsusp, String trandesc, String rdocnum, String zupiid,
 			String chqtype, String mbrno, String dpntno, Double jobno, String userprofile, String jobname,
@@ -577,11 +577,11 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		String today = Formatter.format(date);
 
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
-		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaIPLReport]([SerialNo],[Date],[ChequeNo],[ClientNo],[AdvisorNo],[BeneficiaryName],[Amount],[AreaCode],[Branch],[OldChequeNo],[Address1],[Address2],[Address3],[City],[State],[Pincode],[Address4],[Category],[Cycle],[Gross],[TDS],[ServiceTax],[NetAmount],[DebitAccountNo],[CreditAccount],[Date1],[IFSCCode],[UTRNo],[ModeOfPay],[Status],[BatchNo],[PaymentRefNo],[CustRemarks],[UserCreditReference],[CreditNarration],[UTRNoAJ],[upl_date],[upl_name]) values "
+		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaIPLReport]([SerialNo],[Date],[ChequeNo],[ClientNo],[AdvisorNo],[BeneficiaryName],[Amount],[AreaCode],[Branch],[OldChequeNo],[Address1],[Address2],[Address3],[City],[State],[Pincode],[Address4],[Category],[Cycle],[Gross],[TDS],[ServiceTax],[NetAmount],[DebitAccountNo],[CreditAccount],[Date1],[IFSCCode],[UTRNo],[ModeOfPay],[Status],[BatchNo],[PaymentRefNo],[CustRemarks],[UserCreditReference],[CreditNarration],[upl_date],[upl_name]) values "
 				+ "(:serialNo,:date,:chequeNo,:clientNo,:advisorNo,:beneficiaryName,:amount,:areaCode,:branch,:oldChequeNo,"
 				+ ":address1,:address2,:address3,:city,:state,:pincode,:address4,:category,:cycle,:gross,:tds,"
 				+ ":serviceTax,:netAmount,:debitAccountNo,:creditAccount,:date1,:ifscCode,:utrNo,:modeOfPay,"
-				+ ":status,:batchNo,:paymentRefNo,:custRemarks,:userCreditReference,:creditNarration,:utrNoAj,'" + today + "',('" + username + "'))";
+				+ ":status,:batchNo,:paymentRefNo,:custRemarks,:userCreditReference,:creditNarration,'" + today + "',('" + username + "'))";
 		return groupAsiaRepo.insertMasterCode(sql, paramList);
 	}
 
@@ -592,7 +592,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 			String category, String cycle, String gross, String tds, String serviceTax, String netAmount,
 			String debitAccountNo, String creditAccount, String date1, String ifscCode, String utrNo, String modeOfPay,
 			String status, String batchNo, String paymentRefNo, String custRemarks, String userCreditReference,
-			String creditNarration,String utrNoAj , List<MapSqlParameterSource> paramList) {
+			String creditNarration, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("serialNo", serialNo);
 		param.addValue("date", date);
@@ -629,8 +629,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		param.addValue("custRemarks", custRemarks);
 		param.addValue("userCreditReference", userCreditReference);
 		param.addValue("creditNarration", creditNarration);
-		param.addValue("utrNoAj", utrNoAj);
-        paramList.add(param);
+	    paramList.add(param);
 		
 	}
 
@@ -646,17 +645,19 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaIPLReport]");
-		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaFinalRemark]([Prn],[Status],[upl_date],[upl_name]) values "
-				+ "(:prn,:status,'" + today + "',('" + username + "'))";
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaFinalRemark]");
+		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaFinalRemark]([Prn],[Status],[Reason],[confirmationReceived],[upl_date],[upl_name]) values "
+				+ "(:prn,:status,:reason,:confirmationReceived,'" + today + "',('" + username + "'))";
 		return groupAsiaRepo.insertFinalRem(sql, paramList);
 	}
 
 	@Override
-	public void insertPrn(String prn, String status, List<MapSqlParameterSource> paramList) {	
+	public void insertPrn(String prn, String status,String reason,String confirmationReceived ,List<MapSqlParameterSource> paramList) {	
 		MapSqlParameterSource param = new MapSqlParameterSource();
 	param.addValue("prn", prn);
 	param.addValue("status", status);
+	param.addValue("reason", reason);
+	param.addValue("confirmationReceived", confirmationReceived);
 	paramList.add(param);
 	
 }

@@ -1,6 +1,5 @@
 package com.prodata.Payoutprocess.Disbursal;
 
-import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
@@ -112,7 +111,7 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String adsc10 = row.getCell(65) != null ? row.getCell(65).getStringCellValue() : "";
 					String forAttOf = row.getCell(66) != null ? row.getCell(66).getStringCellValue() : "";
 		            String na = row.getCell(67).getRawValue();
-		            BigDecimal netamt = "".equals(na) ||na==null? null : new BigDecimal(na);	
+		            BigInteger netamt = "".equals(na) ||na==null? null : new BigInteger(na);	
 					String bankacckey = row.getCell(68) != null ? row.getCell(68).getStringCellValue() : "";
 					String ifsc = row.getCell(69) != null ? row.getCell(69).getStringCellValue() : "";
 					String bankkey = row.getCell(70) != null ? row.getCell(70).getStringCellValue() : "";
@@ -148,7 +147,7 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String zisolname = row.getCell(98) != null ? row.getCell(98).getStringCellValue() : "";
 			        Double tdstot = row.getCell(99).getNumericCellValue();
 					String gs= row.getCell(100).getRawValue();
-					BigDecimal gross = "".equals(gs) ||gs==null? null : new BigDecimal(gs);
+					BigInteger gross = "".equals(gs) ||gs==null? null : new BigInteger(gs);
 					String agclntnum = row.getCell(101) != null ? row.getCell(101).getStringCellValue() : "";
 					String zd= row.getCell(102).getRawValue();
 					BigInteger zmastrcd = "".equals(zd) ||zd==null? null : new BigInteger(zd);
@@ -158,10 +157,10 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					Double surrval = row.getCell(106).getNumericCellValue();
 					Double staxamt = row.getCell(107).getNumericCellValue();
 					String gv= row.getCell(108).getRawValue();
-					BigDecimal gsvalue = "".equals(gv) ||gv==null? null : new BigDecimal(gv);
+					BigInteger gsvalue = "".equals(gv) ||gv==null? null : new BigInteger(gv);
 					Double taxamt = row.getCell(109).getNumericCellValue();
 					String hv= row.getCell(110).getRawValue();
-					BigDecimal hsurval = "".equals(hv) ||hv==null? null : new BigDecimal(hv);
+					BigInteger hsurval = "".equals(hv) ||hv==null? null : new BigInteger(hv);
 					String chgflag = row.getCell(111) != null ? row.getCell(111).getStringCellValue() : "";
 					Double ztranval = row.getCell(112).getNumericCellValue();
 					String validflag = row.getCell(113) != null ? row.getCell(113).getStringCellValue() : "";
@@ -184,12 +183,12 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					Double zorgamt07 = row.getCell(128).getNumericCellValue();
 					Double zorgamt08 = row.getCell(129).getNumericCellValue();
 					Double zorgamt09 = row.getCell(130).getNumericCellValue();
-                   String srcebus = row.getCell(131) != null ? row.getCell(131).getStringCellValue() : "";
+                    String srcebus = row.getCell(131) != null ? row.getCell(131).getStringCellValue() : "";
 					String rtaxidnum = row.getCell(132) != null ? row.getCell(132).getStringCellValue() : "";
 					String grupnum = row.getCell(133) != null ? row.getCell(133).getStringCellValue() : "";
 					String clnttype = row.getCell(134) != null ? row.getCell(134).getStringCellValue() : "";
 				    String at= row.getCell(135).getRawValue();
-					BigDecimal annamnt = "".equals(at) ||at==null? null : new BigDecimal(at);
+					BigInteger annamnt = "".equals(at) ||at==null? null : new BigInteger(at);
                     String sum= row.getCell(136).getRawValue();
 					BigInteger sumins = "".equals(sum) ||at==null? null : new BigInteger(sum);
                     Double zrtopusum = row.getCell(137).getNumericCellValue();
@@ -199,10 +198,10 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 			        String rcd= row.getCell(140).getRawValue();
 					BigInteger riskCessDate = "".equals(rcd) ||rcd==null? null : new BigInteger(rcd);
 					String ln= row.getCell(141).getRawValue();
-					BigDecimal linsname = "".equals(ln) ||ln==null? null : new BigDecimal(ln);
+					BigInteger linsname = "".equals(ln) ||ln==null? null : new BigInteger(ln);
 					Double pymt = row.getCell(142).getNumericCellValue();
 					String ip= row.getCell(143).getRawValue();
-					BigDecimal instprem = "".equals(ip) ||ip==null? null : new BigDecimal(ip);
+					BigInteger instprem = "".equals(ip) ||ip==null? null : new BigInteger(ip);
 			        String fla= row.getCell(144).getRawValue();
 					BigInteger flaga = "".equals(fla) ||fla==null? null : new BigInteger(fla);
 			        Double zsubamt01 = row.getCell(145).getNumericCellValue();

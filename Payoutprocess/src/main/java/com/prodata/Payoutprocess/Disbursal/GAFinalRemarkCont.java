@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -18,6 +19,9 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
 public class GAFinalRemarkCont implements UploadProcessor {
+	
+	@Autowired
+	JdbcTemplate jdbcTemplate;
 
 	
 	@Autowired
@@ -46,12 +50,17 @@ public class GAFinalRemarkCont implements UploadProcessor {
 
 				String prn = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String status = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+				String reason = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+                String confirmationReceived = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
+
 				
-				groupAsiaService.insertPrn(prn, status, paramList);
+				groupAsiaService.insertPrn(prn, status,reason,confirmationReceived, paramList);
 
 			}
 
 			groupAsiaService.insertPrn(paramList, s);
+			
+			jdbcTemplate.update("update a set a.FinalStatus=b.Status, a.ConfirmationReceived=b.confirmationReceived,a.Reason=b.Reason from tbl_GrpAsiaMasterFile a,tbl_GroupAsiaFinalRemark b  where a.REQNNO=b.Prn");
 
 		} catch (Exception e) {
 			e.printStackTrace();

@@ -54,6 +54,8 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 				+ "FROM [payout].[dbo].[tbl_PBCALLID] PB\r\n"
 				+ "WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_PBBaseFile] BF WHERE BF.call_id = PB.CallID)");
 
+		
+		
 		jdbcTemplate.update(
 				"update a set a.RecvedDateCNC=b.recvddatedateformat,a.subtype=b.subtype,a.policy_no=b.policyno,\r\n"
 						+ "a.call_source=b.callsource,a.application_no=b.applicationno,a.call_source_ref=b.callsourceref,a.call_log_received_time=b.recvdtime from [payout].[dbo].[tbl_PBBaseFile] a , [payout].[dbo].[cncfile] b where a.call_id=b.callid");
@@ -185,13 +187,24 @@ public class PolicyBajarRepoImpl implements PolicyBajarRepo {
 		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile] set  ageing_1='0',ageing_2='0',rec_call_log_date_call_log_ageing='T + 0',disbursal_date_ageing_call_log_date='T + 0'  where remark is not null");
 		
 		// new query 
-		jdbcTemplate.update("update a set a.ProductCode=b.ProdCode  from [payout].[dbo].[tbl_PBBaseFile] a, [payout].[dbo].[tbl_PbLiveCnc] b where a.call_id=b.CallID ");
+		jdbcTemplate.update("update a set a.ProductCode=b.ProdCode  from [payout].[dbo].[tbl_PBBaseFile] a, [payout].[dbo].[tbl_PbLiveCnc] b where a.call_id=b.CallID");
 		
 		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='Ulip'  where ProductCode like  '%U%'");
 		
 		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile]  set  UlipNonUlipStatus='NonUlip'  where ProductCode not  like  '%U%'");
 
+		
+		jdbcTemplate.update("WITH p AS (SELECT ROW_NUMBER() OVER (PARTITION BY call_id ORDER BY call_id)\r\n"
+				+ "AS seq,callidCount FROM [payout].[dbo].[tbl_PBBaseFile]) UPDATE p SET callidCount = seq");
+		
+		jdbcTemplate.update("delete from [payout].[dbo].[tbl_PBBaseFile] where callidCount='2'");
+		
+		jdbcTemplate.update("update [payout].[dbo].[tbl_PBBaseFile] set callidCount=null");
+		
+//		jdbcTemplate.update("");
+		
 		return false;
+		
 	}
 
 	@Override

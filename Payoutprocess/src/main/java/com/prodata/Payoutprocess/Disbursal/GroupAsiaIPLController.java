@@ -77,13 +77,13 @@ public class GroupAsiaIPLController implements UploadProcessor {
 				String custRemarks = row.getCell(32) == null ? "" : row.getCell(32).getRawValue();
 				String userCreditReference = row.getCell(33) == null ? "" : row.getCell(33).getStringCellValue();
 				String creditNarration = row.getCell(34) == null ? "" : row.getCell(34).getStringCellValue();
-				String utrNoAj = row.getCell(35) == null ? "" : row.getCell(35).getStringCellValue();
+//				String utrNoAj = row.getCell(35) == null ? "" : row.getCell(35).getStringCellValue();
 
 				groupAsiaService.insertIplReport(serialNo, date, chequeNo, clientNo, advisorNo, beneficiaryName, amount,
 						areaCode, branch, oldChequeNo, address1, address2, address3, city, state, pincode, address4,
 						category, cycle, gross, tds, serviceTax, netAmount, debitAccountNo, creditAccount, date1,
 						ifscCode, utrNo, modeOfPay, status, batchNo, paymentRefNo, custRemarks, userCreditReference,
-						creditNarration, utrNoAj, paramList);
+						creditNarration, paramList);
 		
 			}
 
