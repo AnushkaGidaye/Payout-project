@@ -1190,6 +1190,89 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		
 	}
 
+	@Override
+	public void insertPBCases(String policyno, String callid, String recvddatetime, String currentdate, String days,
+			String calltype, String contactedby, String subtype, String callcategory, String owner, String source,
+			String calldesc, String custid, String applicationno, String callstatus, String tat,
+			String expectedclosuredate, String recvdby, String recvdtime, String reference, String prodcode, String nri,
+			String agentid, String advisorname, String policystatus, List<MapSqlParameterSource> paramList) {
+
+		 
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callid", callid);
+		param.addValue("recvddatetime", recvddatetime);
+		param.addValue("currentdate", currentdate);
+		param.addValue("days", days);
+		param.addValue("calltype", calltype);
+		param.addValue("contactedby", contactedby);
+		param.addValue("subtype", subtype);
+		param.addValue("callcategory", callcategory);
+		param.addValue("policyno", policyno);
+		param.addValue("owner", owner);
+		param.addValue("source", source);
+		param.addValue("calldesc", calldesc);
+		param.addValue("custid", custid);
+		param.addValue("applicationno", applicationno);
+		param.addValue("callstatus", callstatus);
+		param.addValue("tat", tat);
+		param.addValue("expectedclosuredate", expectedclosuredate);
+		param.addValue("recvdby", recvdby);
+		param.addValue("recvdtime", recvdtime);
+		param.addValue("reference", reference);
+		param.addValue("prodcode", prodcode);
+		param.addValue("nri", nri);
+		param.addValue("agentid", agentid);
+		param.addValue("advisorname", advisorname);
+		param.addValue("policystatus", policystatus);
+
+		paramList.add(param);
+
+		
+}
+
+	@Override
+	public String insertPBCases(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		
+		jdbctemplate.update("insert into  [payout].[dbo].[tbl_PB_CasesBKP] Select * from [payout].[dbo].[tbl_PB_CasesBKP]");
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_PB_Cases]");
+		
+		String sql = "INSERT INTO [payout].[dbo].[tbl_PB_Cases] ("
+		        + "[callid], [recvddatetime], [currentdate], [days], [calltype], [contactedby], "
+		        + "[subtype], [callcategory], [policyno], [owner], [source], [calldesc], [custid], "
+		        + "[applicationno], [callstatus], [tat], [expectedclosuredate], [recvdby], [recvdtime], "
+		        + "[reference], [prodcode], [nri], [agentid], [advisorname], [policystatus], [upl_date], [upl_name]) "
+		        + "VALUES (:callid, :recvddatetime, :currentdate, :days, :calltype, :contactedby, "
+		        + ":subtype, :callcategory, :policyno, :owner, :source, :calldesc, :custid, "
+		        + ":applicationno, :callstatus, :tat, :expectedclosuredate, :recvdby, :recvdtime, "
+		        + ":reference, :prodcode, :nri, :agentid, :advisorname, :policystatus, "
+		        + "(SELECT CAST(GETDATE() AS Date)), ('" + username + "'))";
+	
+		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[HoldRelease] set [upl_date] = CONVERT(nvarchar(10),GETDATE(),120) where [upl_date] is null");
+//
+//		jdbctemplate.update(" update  [payout].[dbo].[HoldRelease] set [upl_name] = ? where [upl_name] is null", username);
+//
+//		jdbctemplate.update(
+//				"update a set a.Remark = 'WIP', a.holdcallid = null,a.holdDate = null,a.holdflag = null,a.holdowner = null,a.holdReason = null,a.holdsubtype = null from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[HoldRelease] b\r\n"
+//				+ "where a.policyno != b.policyno and a.Remark='Policy on Hold'");
+//
+//		
+		return freelookUploadRepo.insertPBCases(sql, paramList);
+		
+	}
+
 	 
 	 
 

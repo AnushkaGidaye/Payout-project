@@ -48,4 +48,6 @@ public interface BaseFileT_30Repo {
 
 	boolean insertdiscrepancy(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone);
 
+	BaseFileT30 insertOneRsNotDone(BaseFileT30 coinitiated, String policyno);
+
 }

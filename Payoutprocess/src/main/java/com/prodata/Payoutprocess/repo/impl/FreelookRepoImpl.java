@@ -47,7 +47,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<String> fetchReuploadName() { // upload file
 		return jdbctemplate.queryForList(
-				"select [FileName] from [payout].[dbo].[freelook_FileName] where FileName in ('Cordys Case Status Report PRN','Cordys Case Status Report','Spaarc Assignment Report-Daily','PRN Upload','Name Checking Sampling Status','Hold Release') and flag = 'Y'",
+				" select [FileName] from [payout].[dbo].[freelook_FileName] where FileName in ('Cordys Case Status Report PRN','Cordys Case Status Report','Spaarc Assignment Report-Daily','PRN Upload','Name Checking Sampling Status','Hold Release','PB Cases') and flag = 'Y'",
 				String.class);
 	}
 

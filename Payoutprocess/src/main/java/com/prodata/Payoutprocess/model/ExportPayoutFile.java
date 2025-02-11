@@ -9,7 +9,7 @@ public class ExportPayoutFile {
 			t190finalRemark, t190DisReason, t190SamplingName, t190SamplingDate, sheetBeneName, t90SheetBeneName,
 			t90BankRemark, finalRemark, discrepancyReason, assignTo, makerCheckerStatus, checkerName, processDate,
 			t90Remarks, t90DiscrepancyReason, t90AssignTo, t90ProcessDate, t30SheetBeneName, t30BankRemark,
-			t30DiscrepancyReason, t30FinalRemarks, t30accNo, detachmentstatus, t30assignto, t30processdate;
+			t30DiscrepancyReason, t30FinalRemarks, t30accNo, detachmentstatus, t30assignto, t30processdate,bankName,branchName;
 
 	public ExportPayoutFile() {
 
@@ -120,6 +120,31 @@ public class ExportPayoutFile {
 		this.detachmentstatus = detachmentstatus;
 
 	}
+	
+	 
+	 
+ 
+	public ExportPayoutFile(String contractnumber,String appno,String reqntype,String t30accNo,String ifsccode,
+			String nmcode, String bankName, String branchName, String custfullname, String clientnumber,
+			String t30DiscrepancyReason, String t30FinalRemarks,String t30assignto, String t30processdate,
+			String maturitydate) {
+ 		this.contractnumber = contractnumber;
+		this.appno = appno;
+		this.reqntype = reqntype;
+		this.t30accNo = t30accNo;
+		this.ifsccode = ifsccode;
+		this.nmcode = nmcode;
+		this.bankName = bankName;
+		this.branchName = branchName;
+		this.custfullname = custfullname;
+		this.clientnumber = clientnumber;
+		this.t30DiscrepancyReason = t30DiscrepancyReason;
+		this.t30FinalRemarks = t30FinalRemarks;
+		this.t30assignto = t30assignto;
+		this.t30processdate = t30processdate;
+		this.maturitydate = maturitydate;
+
+	}
 
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
@@ -157,6 +182,33 @@ public class ExportPayoutFile {
 		this.rs1name = rs1name;
 		this.rs1status = rs1status;
 		this.remark = remark;
+	}
+
+	public ExportPayoutFile(String contractnumber, String custfullname, String t30accNo, String ifsccode, String clientnumber,
+			String remark) {
+		this.contractnumber = contractnumber;
+		this.custfullname = custfullname;
+		this.t30accNo = t30accNo;
+		this.ifsccode = ifsccode;
+		this.clientnumber = clientnumber;
+		this.remark = remark;
+		
+	}
+
+	public String getBranchName() {
+		return branchName;
+	}
+
+	public void setBranchName(String branchName) {
+		this.branchName = branchName;
+	}
+
+	public String getBankName() {
+		return bankName;
+	}
+
+	public void setBankName(String bankName) {
+		this.bankName = bankName;
 	}
 
 	public String getContractnumber() {
@@ -670,7 +722,7 @@ public class ExportPayoutFile {
 				+ t30SheetBeneName + ", t30BankRemark=" + t30BankRemark + ", t30DiscrepancyReason="
 				+ t30DiscrepancyReason + ", t30FinalRemarks=" + t30FinalRemarks + ", t30accNo=" + t30accNo
 				+ ", detachmentstatus=" + detachmentstatus + ", t30assignto=" + t30assignto + ", t30processdate="
-				+ t30processdate + "]";
+				+ t30processdate + ", bankName=" + bankName + ", branchName=" + branchName + "]";
 	}
 
 }

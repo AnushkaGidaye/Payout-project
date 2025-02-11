@@ -9,6 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.BaseFile;
 import com.prodata.Payoutprocess.model.BaseFileStatus;
 import com.prodata.Payoutprocess.model.BaseFileT30;
 import com.prodata.Payoutprocess.repo.BaseFileT_30Repo;
@@ -616,6 +617,19 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 		}
 
 		return false;
+	}
+
+	@Override
+	public BaseFileT30 insertOneRsNotDone(BaseFileT30 coinitiated, String policyno) {
+
+		BaseFileT30 getdata = null;
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[tbl_payoutfileT30] set T30_AccNo = ? , ifsccode = ? , T30_Remarks='ONE RS NOT DONE' WHERE contractno=? ",
+				 coinitiated.getT30_AccNo(),coinitiated.getIfsccode(),coinitiated.getPolicyno());
+
+		return getdata;
+
 	}
 
 

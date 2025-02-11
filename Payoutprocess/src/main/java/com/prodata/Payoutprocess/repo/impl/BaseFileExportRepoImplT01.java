@@ -217,7 +217,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 
 		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],\r\n"
 				+ "[bankacc],[T30_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
-				+ "[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_status,finalRemark,discripancyreason,assignto,\r\n"
+				+ "[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_remark,finalRemark,discripancyreason,assignto,\r\n"
 				+ "MakerCheckerStatus,checkername,processdate,T90_Remarks,T90_discripancyreason,T90_assignto,T90_ProcessDate,\r\n"
 				+ "[T30_finalRemarks],[T30_discripancyreason],T30_assignto,T30_ProcessDate\r\n"
 				+ "FROM [payout].[dbo].[tbl_payoutfileT30] WHERE convert(date,maturitydate,105) BETWEEN '" + startdate + "' and '" + enddate + "'";
@@ -266,6 +266,86 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 				return studentList;
 			}
 		});
+	}
+
+	@Override
+	public List<ExportReferToIpru> T30refertoIpru(String startdate, String enddate) {
+
+		final String query = "select  FORMAT (getdate(), 'dd-MM-yy'),contractno,appno,'','','',custfullname,T30_bankProof_Name,T30_sheet_BeneName,T30_KYCName,'Name Mis Matched' from [payout].[dbo].[tbl_payoutfileT30] where T30_finalRemarks='REFER TO IPRU' AND convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportReferToIpru>>() {
+
+			@Override
+			public List<ExportReferToIpru> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExportReferToIpru> onersdataList = new ArrayList<ExportReferToIpru>();
+				while (rs.next()) {
+					ExportReferToIpru oners = new ExportReferToIpru(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11));
+					onersdataList.add(oners);
+					
+				}
+				return onersdataList;
+				
+			}
+
+		});
+
+	}
+
+	@Override
+	public List<ExportPayoutFile> co_InitiatedExportT30DiscrepancyCase(String startdate, String enddate) {
+
+		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_discripancyreason = T90_discripancyreason	where T30_Remarks like'%Disc%'  and T30_discripancyreason is null and convert(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
+  	 
+		
+		final String query = "select contractno,appno,reqntype,T30_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T30_discripancyreason,T30_finalRemarks,T30_assignto,T30_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks like '%dis%'  and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
+
+		//System.out.println("query2 " + query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportPayoutFile>>() {
+			@Override
+			public List<ExportPayoutFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExportPayoutFile> studentList = new ArrayList<ExportPayoutFile>();
+				while (rs.next()) {
+					ExportPayoutFile student = new ExportPayoutFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15));
+					
+					//System.out.println("Name="+rs.getString(12));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+	@Override
+	public List<ExportPayoutFile> co_initiatedAllOneRsDataT90(String startdate, String enddate) {
+
+		final String query = "select contractno,custfullname,T30_AccNo,ifsccode,clientnumber,'COI' from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks like '%One%' and convert(date,maturitydate,105) BETWEEN '"
+				+ startdate + "' and '" + enddate + "'";
+
+		//System.out.println("query4 " + query);
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportPayoutFile>>() {
+
+			@Override
+			public List<ExportPayoutFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExportPayoutFile> onersdataList = new ArrayList<ExportPayoutFile>();
+				while (rs.next()) {
+					ExportPayoutFile oners = new ExportPayoutFile(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6));
+					onersdataList.add(oners);
+					
+				}
+				return onersdataList;
+				
+			}
+
+		});
+
 	}
 
 

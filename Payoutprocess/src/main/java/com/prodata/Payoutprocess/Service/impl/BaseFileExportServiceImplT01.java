@@ -59,6 +59,21 @@ public class BaseFileExportServiceImplT01 implements BaseFileExportServiceT01 {
 		return companyinitiatedexportrepo.co_InitiatedExportT90DiscrepancyCase(startdate, enddate);
 		}
 
+	@Override
+	public List<ExportReferToIpru> T30refertoIpru(String startdate, String enddate) {
+		return companyinitiatedexportrepo.T30refertoIpru(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportPayoutFile> co_InitiatedExportT30DiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportT30DiscrepancyCase(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportPayoutFile> co_initiatedAllOneRsDataT90(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllOneRsDataT90(startdate, enddate);
+		}
+
 
   
 

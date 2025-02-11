@@ -26,6 +26,12 @@ public interface BaseFileExportRepoT01 {
 
 	List<Export_DiscrepancyFile> co_InitiatedExportT90DiscrepancyCase(String startdate, String enddate);
 
+	List<ExportReferToIpru> T30refertoIpru(String startdate, String enddate);
+
+	List<ExportPayoutFile> co_InitiatedExportT30DiscrepancyCase(String startdate, String enddate);
+
+	List<ExportPayoutFile> co_initiatedAllOneRsDataT90(String startdate, String enddate);
+
  
 
 }

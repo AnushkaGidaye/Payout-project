@@ -44,5 +44,7 @@ public interface FreelookUploadRepo {
 
 	public String insertHoldRelease(String sql, List<MapSqlParameterSource> paramList);
 
+	public String insertPBCases(String sql, List<MapSqlParameterSource> paramList);
+
 
 }

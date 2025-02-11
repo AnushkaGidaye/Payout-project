@@ -91,6 +91,11 @@ public class FreelookReUploadController {
 			fileProcessor = context.getBean(REHoldReleaseFreelookUpload.class);
 
 		 } 
+		else if ("PB CASES".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(REPBcaseSFreelookUpload.class);
+
+		 } 
 		
 		
 
@@ -156,8 +161,7 @@ public class FreelookReUploadController {
 			model.addAttribute("validationMessage", "Cordys Case Status Report PRN File Sucessfully Uploaded ...!");
 
 		}
-		
-		
+
 		else if (response.equals("NamecheckFreelook")) {
 
 			model.addAttribute("validationMessage", "Name Checking File Sucessfully Uploaded ...!");
@@ -175,7 +179,6 @@ public class FreelookReUploadController {
 			model.addAttribute("validationMessage", "Hold Release File Sucessfully Uploaded ...!");
 
 		}
-		
 
 		else if (response.equals("Sparrcsucess")) {
 
@@ -185,7 +188,13 @@ public class FreelookReUploadController {
 
 			model.addAttribute("validationMessage", "Assignment Master chaecklist  File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("column")) {
+		} else if (response.equals("PBcaseSucess")) {
+
+			model.addAttribute("validationMessage", "PB Case File Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
