@@ -121,4 +121,9 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 		
 	}
 
+	@Override
+	public String insertPBCases(String sql, List<MapSqlParameterSource> paramList) {	
+		 return "";
+	}
+
 }

@@ -251,7 +251,7 @@ public class Co_initiated_T30_Payoutfile implements ExportProcessor {
 		headerCell41.setCellValue("Due Date");
 		headerCell41.setCellStyle(style11);
 
-		List<Export_DiscrepancyFile> transactionList1 = companyinitiateexportservice.co_InitiatedExportT90DiscrepancyCase(startdate, enddate);
+		List<ExportPayoutFile> transactionList1 = companyinitiateexportservice.co_InitiatedExportT30DiscrepancyCase(startdate, enddate);
 		for (int row = 1; row <= transactionList1.size(); row++) {
 			XSSFRow empDataRow = sheet1.createRow(row);
 
@@ -272,21 +272,21 @@ public class Co_initiated_T30_Payoutfile implements ExportProcessor {
 			XSSFCell deuDate = empDataRow.createCell(14);
 
 			
-			contractNo.setCellValue(transactionList1.get(row - 1).getContractNo());
-			applicationNo.setCellValue(transactionList1.get(row - 1).getApplicationNo());
-			paymentMode.setCellValue(transactionList1.get(row - 1).getPaymentMode());
-			bankAccNo.setCellValue(transactionList1.get(row - 1).getBankAccNo());
-			ifscCode.setCellValue(transactionList1.get(row - 1).getIfscCode());
-			micrCode.setCellValue(transactionList1.get(row - 1).getNmCode());
+			contractNo.setCellValue(transactionList1.get(row - 1).getContractnumber());
+			applicationNo.setCellValue(transactionList1.get(row - 1).getAppno());
+			paymentMode.setCellValue(transactionList1.get(row - 1).getReqntype());
+			bankAccNo.setCellValue(transactionList1.get(row - 1).getT30accNo());
+			ifscCode.setCellValue(transactionList1.get(row - 1).getIfsccode());
+			micrCode.setCellValue(transactionList1.get(row - 1).getNmcode());
 			bankName.setCellValue(transactionList1.get(row - 1).getBankName());
 			branchName.setCellValue(transactionList1.get(row - 1).getBranchName());
-			custFullName.setCellValue(transactionList1.get(row - 1).getCustFullName());
-			clientNumber.setCellValue(transactionList1.get(row - 1).getClientNumber());
-			discrepancyReason.setCellValue(transactionList1.get(row - 1).getDiscrepancyReason());
-			finalRemarks.setCellValue(transactionList1.get(row - 1).getFinalRemarks());
-		 	processByName.setCellValue(transactionList1.get(row - 1).getProcessByName());
-			processByDate.setCellValue(transactionList1.get(row - 1).getProcessByDate());
-			deuDate.setCellValue(transactionList1.get(row - 1).getDeuDate());
+			custFullName.setCellValue(transactionList1.get(row - 1).getCustfullname());
+			clientNumber.setCellValue(transactionList1.get(row - 1).getClientnumber());
+			discrepancyReason.setCellValue(transactionList1.get(row - 1).getT30DiscrepancyReason());
+			finalRemarks.setCellValue(transactionList1.get(row - 1).getT30FinalRemarks());
+		 	processByName.setCellValue(transactionList1.get(row - 1).getT30assignto());
+			processByDate.setCellValue(transactionList1.get(row - 1).getT30processdate());
+			deuDate.setCellValue(transactionList1.get(row - 1).getMaturitydate());
 
 			contractNo.setCellStyle(style11);
 			applicationNo.setCellStyle(style11);
@@ -560,7 +560,7 @@ public class Co_initiated_T30_Payoutfile implements ExportProcessor {
 			reqntype.setCellValue(transactionList2.get(row - 1).getReqntype());
 			effectivedate.setCellValue(transactionList2.get(row - 1).getEffectivedate());
 			bankacc.setCellValue(transactionList2.get(row - 1).getBankacc());
-			bankaccno.setCellValue(transactionList2.get(row - 1).getBankaccno());
+			bankaccno.setCellValue(transactionList2.get(row - 1).getT30accNo());
 			mandatestatus.setCellValue(transactionList2.get(row - 1).getMandatestatus());
 			ifsccode.setCellValue(transactionList2.get(row - 1).getIfsccode());
 			newifsc.setCellValue(transactionList2.get(row - 1).getNewifsc());
@@ -683,7 +683,7 @@ public class Co_initiated_T30_Payoutfile implements ExportProcessor {
 		headerCell78.setCellValue("PAYMENT_REASON");
 		headerCell78.setCellStyle(style3);
 
-		List<ExportOneRsData> transactionList4 = companyinitiateexportservice.co_initiatedAllOneRsData(startdate,enddate);
+		List<ExportPayoutFile> transactionList4 = companyinitiateexportservice.co_initiatedAllOneRsDataT90(startdate,enddate);
 		//policyNo, beneficiaryName, beneAccountNo, ifscCode, additionalRefNo, paymentReason
 		for (int row = 1; row <= transactionList4.size(); row++) {
 			XSSFRow empDataRow = sheet12.createRow(row);
@@ -695,12 +695,12 @@ public class Co_initiated_T30_Payoutfile implements ExportProcessor {
 			XSSFCell additionalRefNo = empDataRow.createCell(4);
 			XSSFCell paymentReason = empDataRow.createCell(5);
 
-			policyNo.setCellValue(transactionList4.get(row - 1).getPolicyNo());
-			beneficiaryName.setCellValue(transactionList4.get(row - 1).getBeneficiaryName());
-			beneAccountNo.setCellValue(transactionList4.get(row - 1).getBeneAccountNo());
-			ifscCode.setCellValue(transactionList4.get(row - 1).getIfscCode());
-			additionalRefNo.setCellValue(transactionList4.get(row - 1).getAdditionalRefNo());
-			paymentReason.setCellValue(transactionList4.get(row - 1).getPaymentReason());
+			policyNo.setCellValue(transactionList4.get(row - 1).getContractnumber());
+			beneficiaryName.setCellValue(transactionList4.get(row - 1).getCustfullname());
+			beneAccountNo.setCellValue(transactionList4.get(row - 1).getT30accNo());
+			ifscCode.setCellValue(transactionList4.get(row - 1).getIfsccode());
+			additionalRefNo.setCellValue(transactionList4.get(row - 1).getClientnumber());
+			paymentReason.setCellValue(transactionList4.get(row - 1).getRemark());
 			
 			policyNo.setCellStyle(style2);
 			beneficiaryName.setCellStyle(style2);
@@ -781,7 +781,7 @@ public class Co_initiated_T30_Payoutfile implements ExportProcessor {
 				headerCell89.setCellValue("REASON");
 				headerCell89.setCellStyle(style3);
  
-				List<ExportReferToIpru> transactionList5 = companyinitiateexportservice.refertoIpru(startdate,enddate);
+				List<ExportReferToIpru> transactionList5 = companyinitiateexportservice.T30refertoIpru(startdate,enddate);
 				//policyNo, beneficiaryName, beneAccountNo, ifscCode, additionalRefNo, paymentReason
 				for (int row = 1; row <= transactionList5.size(); row++) {
 					XSSFRow empDataRow = sheet13.createRow(row);
@@ -834,9 +834,9 @@ public class Co_initiated_T30_Payoutfile implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Co-initiated T90 Payoutfile_" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("Co-initiated T30 Payoutfile_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Co-initiated T90 Payoutfile_" + today + ".xlsx";
+			String fileName = "Co-initiated T30 Payoutfile_" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

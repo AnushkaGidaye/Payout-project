@@ -51,7 +51,7 @@
 				<button disabled class="User userCount" style="float: right;">${ countOfUser1 }</button>
 			</div>
 
-			<form action="/Payoutprocess/baseFileT_30s/save" method="post">
+			<form action="/Payoutprocess/baseFileT_30/save" method="post">
 				<input type="hidden" name="status" id="status" value="${ status }">
 
 				<div class="panel panel-primary">
@@ -225,7 +225,7 @@
 											id="accountnumber" onblur="getmaccountno(this)"
 											class="readonly" readonly
 											onkeypress="return IsAlphaNumeric(event)"
-											value="${getData.getT30_AccNo() }" name="t04_AccNo"
+											value="${getData.getT30_AccNo() }" name="t30_AccNo"
 											onDrag="return false" onDrop="return false"
 											autocomplete="off" tabindex=12><input type="radio"
 											id="yesAcc" name="accNo" value="Yes" style="width: 30px">Yes
@@ -403,14 +403,14 @@
 										<td><b>Re1 Account Number </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											id="onersaccno" readonly value="${getData.getT30_onersaccno() }"
-											name="onersaccno" onDrag="return false" onDrop="return false"
+											name="t30_onersaccno" onDrag="return false" onDrop="return false"
 											autocomplete="off" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>Re1 IFSC code </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="t04_onersifsc" id="onersifsc" readonly
+											name="t30_onersifsc" id="onersifsc" readonly
 											value="${getData.getT30_onersifsc() }" onDrag="return false"
 											onDrop="return false" autocomplete="off" class="readonly"></td>
 									</tr>
@@ -440,7 +440,7 @@
 									<tr>
 										<td><b>Re1 Customer Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="t04_sheet_BeneName" id="onersname" readonly tabindex=-1
+											name="t30_sheet_BeneName" id="onersname" readonly tabindex=-1
 											value="${getData.getT30_sheet_BeneName() }" style="width: 360px"
 											class="readonly"></td>
 									</tr>

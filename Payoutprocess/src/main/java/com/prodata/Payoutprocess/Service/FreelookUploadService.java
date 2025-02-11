@@ -187,6 +187,14 @@ public interface FreelookUploadService {
 	public void insertHoldRelease(String policyno, String callid, List<MapSqlParameterSource> paramList);
 
 	public String insertHoldRelease(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertPBCases(String policyno, String callid, String recvddatetime, String currentdate, String days,
+			String calltype, String contactedby, String subtype, String callcategory, String owner, String source,
+			String calldesc, String custid, String applicationno, String callstatus, String tat,
+			String expectedclosuredate, String recvdby, String recvdtime, String reference, String prodcode, String nri,
+			String agentid, String advisorname, String policystatus, List<MapSqlParameterSource> paramList);
+
+	public String insertPBCases(List<MapSqlParameterSource> paramList, HttpSession s);
  
 	
 }

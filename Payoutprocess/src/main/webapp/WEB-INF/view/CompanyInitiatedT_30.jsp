@@ -47,7 +47,7 @@
 				<b>Policy No : </b><input type="text" name="searchpolicyNo"
 					id="searchpolicyNo">
 				<button type="submit" class="search searchData" name="search"
-					id="searcht30">Search</button>
+					id="searchT30">Search</button>
 				<button disabled class="User userCount" style="float: right;">${ countOfUser1 }</button>
 			</div>
 

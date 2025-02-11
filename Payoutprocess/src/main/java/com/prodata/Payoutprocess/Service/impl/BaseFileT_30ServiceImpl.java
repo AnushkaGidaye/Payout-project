@@ -99,9 +99,8 @@ public class BaseFileT_30ServiceImpl implements BaseFileT_30Service {
 
 	@Override
 	public BaseFileT30 oneRsNotDone(BaseFileT30 coinitiated, String policyno) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		return basefilerepo.insertOneRsNotDone(coinitiated, policyno);
+		}
 
 	@Override
 	public boolean insertpartialok(BaseFileT30 coinitiated, String policyno, boolean isOneRupeeNotDone) {
