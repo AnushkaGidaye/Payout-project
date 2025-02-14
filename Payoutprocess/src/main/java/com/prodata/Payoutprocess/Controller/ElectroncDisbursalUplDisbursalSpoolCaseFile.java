@@ -234,11 +234,11 @@ public class ElectroncDisbursalUplDisbursalSpoolCaseFile implements CollectionFi
 					String accntballebd = row.getCell(165) != null ? row.getCell(165).getStringCellValue() : "";
 					String accntballpmu = row.getCell(166) != null ? row.getCell(166).getStringCellValue() : "";
 					String reqnbcde = row.getCell(167) != null ? row.getCell(167).getStringCellValue() : "";
-//					String flag = row.getCell(168) != null ? row.getCell(168).getStringCellValue() : "";
-//					String count = row.getCell(169) != null ? row.getCell(169).getStringCellValue() : "";
-//					String benename = row.getCell(170) != null ? row.getCell(170).getStringCellValue() : "";
-					String spool = row.getCell(168) != null ? row.getCell(168).getStringCellValue() : "";
-					String date = row.getCell(169) != null ? row.getCell(169).getStringCellValue() : "";
+					String dependentNo = row.getCell(168) != null ? row.getCell(168).getStringCellValue() : "";
+					String memberNo = row.getCell(169) != null ? row.getCell(169).getStringCellValue() : "";
+					String policyAdminSystem = row.getCell(170) != null ? row.getCell(170).getStringCellValue() : "";
+					String spool = row.getCell(171) != null ? row.getCell(171).getStringCellValue() : "";
+					String date = row.getCell(172) != null ? row.getCell(172).getStringCellValue() : "";
 
 			
 
@@ -265,7 +265,7 @@ public class ElectroncDisbursalUplDisbursalSpoolCaseFile implements CollectionFi
 							topupsumassured, rcd, productcode, elcbenefit, elcvalidtilldate, elcnameoflifeassured,
 							totalpaymentreceived, totalpremium, lptrflag, accntballerb, accntballcay, accntballcaz,
 							accntballppl, accntballeha, accntballcpc, accntballphc, accntballpdc, accntballebd,
-							accntballpmu, reqnbcde, spool, date, paramList);
+							accntballpmu, reqnbcde, dependentNo, memberNo, policyAdminSystem, spool, date, paramList);
 //					count, benename,
 
 				}

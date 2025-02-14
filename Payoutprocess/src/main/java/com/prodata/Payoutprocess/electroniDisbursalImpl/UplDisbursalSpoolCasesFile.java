@@ -43,7 +43,7 @@ public class UplDisbursalSpoolCasesFile implements ElectronicDisbursalFileUpload
 			String elcnameoflifeassured, String totalpaymentreceived, String totalpremium, String lptrflag,
 			String accntballerb, String accntballcay, String accntballcaz, String accntballppl, String accntballeha,
 			String accntballcpc, String accntballphc, String accntballpdc, String accntballebd, String accntballpmu,
-			String reqnbcde,  String spool,  String date,
+			String reqnbcde,  String dependentNo,String memberNo,String policyAdminSystem,String spool,  String date,
 			List<MapSqlParameterSource> list) {
 //		 String benename, String count,
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -216,9 +216,9 @@ public class UplDisbursalSpoolCasesFile implements ElectronicDisbursalFileUpload
 		param.addValue("accntballebd", accntballebd);
 		param.addValue("accntballpmu", accntballpmu);
 		param.addValue("reqnbcde", reqnbcde);
-//		param.addValue("flag", flag);
-//		param.addValue("count", count);
-//		param.addValue("benename", benename);
+		param.addValue("dependentNo", dependentNo);
+		param.addValue("memberNo", memberNo);
+		param.addValue("policyAdminSystem", policyAdminSystem);
 		param.addValue("spool", spool);
 		param.addValue("date", date);
 		list.add(param);

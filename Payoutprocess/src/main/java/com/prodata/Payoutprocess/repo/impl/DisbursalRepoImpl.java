@@ -56,7 +56,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[working_Base_file] WHERE REQNTYPE= '1'");
 		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
 		// Date=(SELECT CAST( GETDATE() AS Date) )");
-	//	 jdbctemplate.update(
+	    //	 jdbctemplate.update(
 		// "update [Disbursal].[dbo].[working_Base_file] set Date = FORMAT(cast(Date as date),'dd-MM-yyyy')");
 		
 		//jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set Date = FORMAT(cast(Date as date),'dd-MM-yyyy')");  
@@ -69,12 +69,13 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				"update [payout].[dbo].[working_Base_file] set mode='N' where (PAYAMT) < 200000 and REQNTYPE='B' ");
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set mode='R' where (PAYAMT) >= 200000 and REQNTYPE='B'");
-		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode='I' where REQNTYPE='5' ");
+
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode='I' where REQNTYPE in ('5','4')");
 		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode='F' where REQNTYPE='F'");
 		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode='T' where REQNTYPE='G' "); // change
 		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode='ECS' where REQNTYPE='9' ");
 		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode='A' where REQNTYPE='A' ");
-		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode=REQNTYPE where REQNTYPE not in ('B','5','F','G','9','A') ");
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set mode=REQNTYPE where REQNTYPE not in ('B','5','F','G','9','A','4') ");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Customer_Name=CONCAT(SALUTL,' ', LGIVNAME,' ',LSURNAME)");

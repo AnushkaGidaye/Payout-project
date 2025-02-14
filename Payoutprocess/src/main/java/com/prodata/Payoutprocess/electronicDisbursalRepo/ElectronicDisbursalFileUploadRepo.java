@@ -39,7 +39,7 @@ public interface ElectronicDisbursalFileUploadRepo {
 			String elcnameoflifeassured, String totalpaymentreceived, String totalpremium, String lptrflag,
 			String accntballerb, String accntballcay, String accntballcaz, String accntballppl, String accntballeha,
 			String accntballcpc, String accntballphc, String accntballpdc, String accntballebd, String accntballpmu,
-			String reqnbcde,String spool, String date,
+			String reqnbcde,String dependentNo,String memberNo,String policyAdminSystem,String spool, String date,
 			List<MapSqlParameterSource> list);
 	
 //	String count, String benename,

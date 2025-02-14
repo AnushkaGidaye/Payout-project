@@ -29,15 +29,14 @@ public class ExceptionServiceImpl {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
-		File directory = new File("//192.168.6.211/Upload/Exception automation file/input"); // path thevycha
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/input"); 
 
 		String[] n = directory.list();
 		File file = null;
 
 		String str = "";
 		for (String string : n) {
-			if (string.contains("DisbursalSpoolCases") && string.contains(today)) { // file name thevycha jo file
-																					// manager
+			if (string.contains("DisbursalSpoolCases") && string.contains(today)) { 
 
 				jdbcTemplate.update("truncate table [payout].[dbo].[disbursalspoolcases]");
 				file = new File(directory, string);
@@ -45,7 +44,7 @@ public class ExceptionServiceImpl {
 					try {
 
 						exceptionRepo.uploadDisbursalSpool(string);
-						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
+						int count = jdbcTemplate.queryForObject( 
 								"select count(*) from [payout].[dbo].[disbursalspoolcases]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
@@ -592,16 +591,14 @@ public class ExceptionServiceImpl {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
-		File directory = new File("//192.168.6.211/Upload/Exception automation file/Discrepancy"); // path thevycha
+		File directory = new File("//192.168.6.211/Upload/Exception automation file/Discrepancy"); 
 
 		String[] n = directory.list();
 		File file = null;
 
 		String str = "";
 		for (String string : n) {
-			if (string.contains("Mail Request Reversal PRN File") && string.contains(today)) { // file name thevycha jo file
-																					// manager
-
+			if (string.contains("Mail Request Reversal PRN File") && string.contains(today)) { 
 		//		jdbcTemplate.update("truncate table [payout].[dbo].[Mail_Request_Reversal_PRN]");
 				file = new File(directory, string);
 				if (file.exists()) {
@@ -624,7 +621,6 @@ public class ExceptionServiceImpl {
 				}
 
 			} else if (string.contains("Mail Request Reversal PRN File") && string.contains("Uploaded")) {
-				//System.out.println("Inside else if");
 				str = "wrong";
 			}
 		}
@@ -652,7 +648,7 @@ public class ExceptionServiceImpl {
 					try {
 
 						exceptionRepo.uploadTOTElectronicFile(string);
-						int count = jdbcTemplate.queryForObject( // query object khutli pn query lihnyasth
+						int count = jdbcTemplate.queryForObject( 
 								"select count(*) from [payout].[dbo].[tbl_TotElectronic]", Integer.class);
 						if (count > 0) {
 							File fileRename = new File(directory, string.replace(today, "_Uploaded"));
