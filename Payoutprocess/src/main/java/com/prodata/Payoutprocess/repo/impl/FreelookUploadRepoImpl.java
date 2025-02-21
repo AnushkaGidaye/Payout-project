@@ -126,4 +126,9 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 		 return "";
 	}
 
+	@Override
+	public String insertElePaymentData(String query, List<MapSqlParameterSource> params) {
+   		return "";
+	}
+
 }

@@ -22,6 +22,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
+import com.prodata.Payoutprocess.model.ElectronicModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
@@ -1683,6 +1684,34 @@ public class FreelookRepoImpl implements FreelookRepo {
 			return false;
 		}
 		return true;
+	}
+
+	@Override
+	public List<ElectronicModel> ElectronicPaymentDatafile(String startdate, String enddate) {
+		final String query = "SELECT  paydatenew,authdatenew,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,Mode,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,[Customer Name],CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04 ,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS from tbl_ConsoSpoolMaster";
+
+		//System.out.println(" " + query);
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ElectronicModel>>() {
+			@Override
+			public List<ElectronicModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ElectronicModel> studentList = new ArrayList<ElectronicModel>();
+				while (rs.next()) {
+					ElectronicModel student = new ElectronicModel( rs.getString(1), rs.getString(2), rs.getString(3),
+						    rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+						    rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+						    rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+						    rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
+						    rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
+						    rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
+						    rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
+						    rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43), 
+						    rs.getString(44), rs.getString(45));
+
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
 	}
  
 

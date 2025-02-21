@@ -6,6 +6,8 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
@@ -23,6 +25,8 @@ import com.prodata.Payoutprocess.repo.UserRepo;
 @Controller
 @RequestMapping("/user")
 public class UserController {
+	
+	final static Logger LOGGER = LoggerFactory.getLogger(UserController.class);
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
@@ -44,9 +48,11 @@ public class UserController {
 	@GetMapping("validateUser")
 	public String validateUser(@ModelAttribute("user") UserModel user, HttpSession s) {
 
+		System.out.println("Test Msg");
 	 	String userid = user.getEmpid();
+	 	LOGGER.info("Validating user: " + user.getUsername());
 		jdbctemplate.update("update [UserManagement].[dbo].[ManageUser] set status='lock' where employeeId = ?",
-				userid);
+				userid);	
 		 return "login";
 
 	}
@@ -102,6 +108,9 @@ public class UserController {
 					user.getEmpid());
 				return "header";
 		}
+		System.out.println("log Msg");
+	 	LOGGER.info("login user: " + user.getUsername());
+		
 		 
 		String passDate = userrepo.passdate(empid);
 		 
@@ -149,6 +158,10 @@ public class UserController {
 		}
 
 		 if ("Unblock".equalsIgnoreCase(result)) {
+			 
+				System.out.println("already Msg");
+			 	LOGGER.info("already user: " + user.getUsername());
+
 
 			m.addAttribute("error", "Already Login");
 			return "login";

@@ -10,4 +10,5 @@ import org.springframework.web.multipart.MultipartFile;
 public interface UploadProcessor {
 	public String processFile(MultipartFile file, HttpSession s);
 
+ 
 }

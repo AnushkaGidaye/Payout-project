@@ -9,20 +9,28 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.prodata.Payoutprocess.Cncbased.ElectronicPaymentDataExport;
+import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.Service.impl.DisbursalServicesImpl;
 import com.prodata.Payoutprocess.collectionDetailsRepo.CollectionFileUpload;
 import com.prodata.Payoutprocess.model.BaseFileModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.DisbursalRepo;
+import com.prodata.Payoutprocess.repo.FreelookRepo;
 
 @Controller
 @RequestMapping("/disFileUpload")
@@ -30,17 +38,19 @@ public class DisbursalController {
 
 	@Autowired
 	JdbcTemplate Jdbctemplate;
-	
-	
+
 	@Autowired
 	ApplicationContext context;
 
+	@Autowired
+	DisbursalServicesImpl disbursalService;
+
 
 	@Autowired
-	DisbursalServicesImpl disbursalService; 
-
+	FreelookRepo freelookRepo;
+	 
 	@Autowired
-	DisbursalRepo disbursalrepo; 
+	DisbursalRepo disbursalrepo;
 
 	@GetMapping("/Notepad")
 	public String Notepad() {
@@ -66,7 +76,7 @@ public class DisbursalController {
 	public String upldisbursalfile(Model m) {
 
 		List<String> listFileName = disbursalrepo.disbursalFileName();
-		//System.out.println("listFileName " + listFileName);
+		// System.out.println("listFileName " + listFileName);
 		m.addAttribute("listFileName", listFileName);
 
 		return "DisbursalUPL";
@@ -75,6 +85,11 @@ public class DisbursalController {
 	@GetMapping("/seachData")
 	public String seachData() {
 		return "PRN_LifeCycle";
+	}
+
+	@GetMapping("/disbursalsk")
+	public String disbursalSK() {
+		return "DisbursalSK";
 	}
 
 	@PostMapping("/searchData")
@@ -93,7 +108,7 @@ public class DisbursalController {
 			HttpSession s) throws IOException, SQLException {
 
 		if (upload.equalsIgnoreCase("upload")) {
-			//System.out.println("CCcontroller");
+			// System.out.println("CCcontroller");
 			Jdbctemplate.update("truncate table  [payout].[dbo]..[NOTEPAD]");
 			Jdbctemplate.update(
 					"BULK INSERT [payout].[dbo].[NOTEPAD] FROM '//192.168.6.211/Upload/Notepad-conversion/notpad1.txt' WITH (FIELDTERMINATOR = '\t',  ROWTERMINATOR = '0x0a')");
@@ -104,25 +119,80 @@ public class DisbursalController {
 
 	}
 
-	@GetMapping("/DisUpload")
-	public String DisUpload(@RequestParam("dropdownvalue") String dropdownvalue, Model m, HttpSession s) { 
+	@GetMapping("/reUpload")
+	public String reUpload(Model m) {
 
-		List<String> listFileName = disbursalrepo.disbursalFileName(); 
-		//System.out.println("listFileName " + listFileName);
+		String uploadList = "Electronic Payment Data";
+		m.addAttribute("uploadList", uploadList);
+
+		return "DisbursalSK";
+
+	}
+	
+	@GetMapping("/getFile")
+	public String  getFile(Model m) {
+		
+		
+		String downloadlist = "Electronic Payment Data Export";
+		m.addAttribute("downloadlist", downloadlist);
+		return "DisbursalSK";
+	}
+	
+
+	@PostMapping("/uploadFile")
+	public String uploadDisbursalSk(@RequestParam("file") MultipartFile file,
+			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
+			throws IOException, IndexOutOfBoundsException {
+
+		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
+			model.addAttribute("notvalidationMessage", "Please Select File...!");
+			return "column";
+		}
+
+		UploadProcessor fileProcessor = null;
+		if ("Electronic Payment Data".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(ElePaymentDataFileUpload.class);
+
+		}
+
+		else {
+
+			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
+
+			return "DisbursalSK";
+
+		}
+
+		String response = fileProcessor.processFile(file, s);
+
+		if (response.equals("Elesucess")) {
+
+			model.addAttribute("validationMessage", "Electronic Payment Data File Sucessfully Uploaded ...!");
+
+		}
+		return "DisbursalSK";
+	}
+
+	@GetMapping("/DisUpload")
+	public String DisUpload(@RequestParam("dropdownvalue") String dropdownvalue, Model m, HttpSession s) {
+
+		List<String> listFileName = disbursalrepo.disbursalFileName();
+		// System.out.println("listFileName " + listFileName);
 		m.addAttribute("listFileName", listFileName);
 
 		String filePath = "//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Input/";
-		
-		//String filePath = "C://ElectronicDisbursal/";
-	
+
+		// String filePath = "C://ElectronicDisbursal/";
+
 		CollectionFileUpload fileupload = null;
 
 		// String i = "";
 
 //		//System.out.println("ddd " + dropdownvalue);
 
-		if ("Disbursal Spool Cases".equalsIgnoreCase(dropdownvalue)) { 
-																		
+		if ("Disbursal Spool Cases".equalsIgnoreCase(dropdownvalue)) {
+
 //			String i = ""; 
 //
 //			i = disbursalService.UploadDisbursalSpool();
@@ -134,10 +204,8 @@ public class DisbursalController {
 //				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
 //		}
 //                   java through code 		 	
-			
-			
-			String i = "";
 
+			String i = "";
 
 			filePath = filePath + "DisbursalSpoolCases.xlsx";
 			fileupload = context.getBean(ElectroncDisbursalUplDisbursalSpoolCaseFile.class);
@@ -148,14 +216,13 @@ public class DisbursalController {
 			} else if (i == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
 			}
-			
 
 		} else if ("Disbursal Cordys Tot".equalsIgnoreCase(dropdownvalue)) {
 			String j = "";
 
 			UserModel user = (UserModel) s.getAttribute("user");
 			String userName = user.getEmpid();
-			//System.out.println("userName" + userName);
+			// System.out.println("userName" + userName);
 
 			j = disbursalService.uploaddisbursaltotfile(userName);
 			Jdbctemplate.update("delete from [payout].[dbo].[tbl_Disbursal_TOTFile] where REQNTYPE='1'");
@@ -195,7 +262,7 @@ public class DisbursalController {
 			} else if (k == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
 			}
-			
+
 		} else if ("Cancellation Download".equals(dropdownvalue)) {
 // store procedure		
 //			String l = "";
@@ -213,22 +280,20 @@ public class DisbursalController {
 			fileupload = context.getBean(ElectroniDisbursalCancellationFile.class);
 			String response = fileupload.fileUpload(new File(filePath), s);
 
-
 			if (response.equals("sucessCancellationFile")) {
 				m.addAttribute("validationMessageass", "Cancellation Download File Uploaded Sucessfully ...");
 			} else if (l == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
 			}
 
-
 		} else if ("Instrument Issued Report".equals(dropdownvalue)) {
-			//System.out.println("Instru");
+			// System.out.println("Instru");
 			String p = "";
 			p = disbursalService.uploadinstrumentalissuedreportfile();
-			//System.out.println("in instru");
+			// System.out.println("in instru");
 
 			if (p == "sucessInstrumentalIssuedReportFile") {
-				//System.out.println("instru success");
+				// System.out.println("instru success");
 				m.addAttribute("validationMessageass", "Instrumental Issued Report File Uploaded Sucessfully ...");
 			} else if (p == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
@@ -236,7 +301,7 @@ public class DisbursalController {
 
 		}
 
-	else if ("Excel Notepad".equals(dropdownvalue)) {
+		else if ("Excel Notepad".equals(dropdownvalue)) {
 // Store procedure 		
 //			String q = "";
 //			q = disbursalService.uploadExcelNotepadfile();
@@ -248,22 +313,22 @@ public class DisbursalController {
 //			}
 //------------------------------------------------------------------------------------------------------------------------
 
-		String q = "";
+			String q = "";
 
-		filePath = filePath + "Excel Notepad.xlsx";
-		fileupload = context.getBean(ElectronicDisbursalNotepadFileUpl.class);
-		String response = fileupload.fileUpload(new File(filePath), s);
+			filePath = filePath + "Excel Notepad.xlsx";
+			fileupload = context.getBean(ElectronicDisbursalNotepadFileUpl.class);
+			String response = fileupload.fileUpload(new File(filePath), s);
 
-		// q = disbursalService.uploadExcelNotepadfile();
+			// q = disbursalService.uploadExcelNotepadfile();
 
-		if (response.equals("sucessExcelNotepad")) {
-			m.addAttribute("validationMessageass", "Excel Notepad File Uploaded Sucessfully ...");
-		} else if (q == "wrong") {
-			m.addAttribute("notvalidationMessageass", "Plase Check File and Column");
-		}
+			if (response.equals("sucessExcelNotepad")) {
+				m.addAttribute("validationMessageass", "Excel Notepad File Uploaded Sucessfully ...");
+			} else if (q == "wrong") {
+				m.addAttribute("notvalidationMessageass", "Plase Check File and Column");
+			}
 
-     } else if ("Web Reversal Master".equals(dropdownvalue)) {
- // Store procedure   	 
+		} else if ("Web Reversal Master".equals(dropdownvalue)) {
+			// Store procedure
 //			String r = "";
 //			r = disbursalService.uploadWebReversalMasterFile();
 //
@@ -280,17 +345,12 @@ public class DisbursalController {
 			fileupload = context.getBean(ElectronicDisbursalWebReversalFileUpl.class);
 			String response = fileupload.fileUpload(new File(filePath), s);
 
-			if (response.equals("sucessWebReversal")) { 
+			if (response.equals("sucessWebReversal")) {
 				m.addAttribute("validationMessageass", "Web Reversal Master File Uploaded Sucessfully ...");
 			} else if (r == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Plase Check File and Column");
 			}
 
-		
-    	 
-    	 
-    	 
-    	 
 		} else if ("Nature of Refund".equals(dropdownvalue)) {
 // Store procedure 			
 //			String p = "";
@@ -302,7 +362,6 @@ public class DisbursalController {
 //				m.addAttribute("notvalidationMessageass", "Plase Check File and Column");
 //			}
 //---------------------------------------------------------------------------------------------------------------------
-			
 
 			String p = "";
 
@@ -316,10 +375,37 @@ public class DisbursalController {
 				m.addAttribute("notvalidationMessageass", "Plase Check File and Column");
 			}
 
-		
-	}
+		}
 
 		return "DisbursalUPL";
 
+	}
+	
+	
+	
+	
+	@PostMapping("/exportfile")
+	public ResponseEntity<InputStreamResource>Exportfile(
+		@RequestParam("freelookdropdown")String freelookdropdown, Model model,
+		@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate,
+		HttpSession s) throws IOException,IndexOutOfBoundsException	{
+		
+		
+		ResponseEntity<InputStreamResource> response=null;
+		
+		try {
+			ExportProcessor export=null;
+			
+			if ("Electronic Payment Data".equalsIgnoreCase(freelookdropdown)) {
+				
+			
+				export=context.getBean(ElectronicPaymentDataExport.class);
+			}  
+			response = export.fileexport(startdate, enddate, s);
+		}
+		catch (Exception e) {
+			e.printStackTrace();
+		}
+		return response;
 	}
 }

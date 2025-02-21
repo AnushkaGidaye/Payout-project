@@ -1273,6 +1273,204 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		
 	}
 
+	@Override
+	public void insertElePaymentData(String payDate, String authDate, String clntNum, String reqnNo, String cheqNo,
+			String payAmt, String reqnType, String chdrNum, String ttmprcNo, String salutl, String lGivName,
+			String lSurName, String cltAddr01, String cltAddr02, String cltAddr03, String cltAddr04, String cltAddr05,
+			String landmark, String cltPCode, String rmblPhone, String stdHome01, String stdHome02, String homePh01,
+			String homePh02, String description, String cntType, String cTypeDes, String agntNum, String agGivName,
+			String agSurName, String agntAd01, String agntAd02, String agntAd03, String agntAd04, String agntAd05,
+			String lndMark, String pCode, String grossPrem, String pMiscChg, String sDuty, String asgnInd,
+			String cpDate, String sInstAmt, String ptDate, String splIndic, String mBnkRef, String rStaFlag,
+			String rInternet, String emailOff, String agStdHom01, String agStdHom02, String agHomePh01,
+			String agHomePh02, String agEmailOff, String pymtSurc, String adsc01, String adsc02, String adsc03,
+			String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
+			String forAttOf, String netAmt, String bankAccKey, String ifsc, String bankKey, String bankDesc,
+			String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode, String collAmt,
+			String statCode, String cOwnNum, String asgnNum, String bnyClt, String prmDetails, String mlResInd,
+			String chdrStcdE, String noteLine01, String noteLine02, String noteLine03, String noteLine04,
+			String noteLine05, String zIsolName, String descr, String tdsTot, String gross, String agClntNum,
+			String zMastrCd, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("payDate", payDate);
+		param.addValue("authDate", authDate);
+		param.addValue("clntNum", clntNum);
+		param.addValue("reqnNo", reqnNo);
+		param.addValue("cheqNo", cheqNo);
+		param.addValue("payAmt", payAmt);
+		param.addValue("reqnType", reqnType);
+		param.addValue("chdrNum", chdrNum);
+		param.addValue("ttmprcNo", ttmprcNo);
+		param.addValue("salutl", salutl);
+		param.addValue("lGivName", lGivName);
+		param.addValue("lSurName", lSurName);
+		param.addValue("cltAddr01", cltAddr01);
+		param.addValue("cltAddr02", cltAddr02);
+		param.addValue("cltAddr03", cltAddr03);
+		param.addValue("cltAddr04", cltAddr04);
+		param.addValue("cltAddr05", cltAddr05);
+		param.addValue("landmark", landmark);
+		param.addValue("cltPCode", cltPCode);
+		param.addValue("rmblPhone", rmblPhone);
+		param.addValue("stdHome01", stdHome01);
+		param.addValue("stdHome02", stdHome02);
+		param.addValue("homePh01", homePh01);
+		param.addValue("homePh02", homePh02);
+		param.addValue("description", description);
+		param.addValue("cntType", cntType);
+		param.addValue("cTypeDes", cTypeDes);
+		param.addValue("agntNum", agntNum);
+		param.addValue("agGivName", agGivName);
+		param.addValue("agSurName", agSurName);
+		param.addValue("agntAd01", agntAd01);
+		param.addValue("agntAd02", agntAd02);
+		param.addValue("agntAd03", agntAd03);
+		param.addValue("agntAd04", agntAd04);
+		param.addValue("agntAd05", agntAd05);
+		param.addValue("lndMark", lndMark);
+		param.addValue("pCode", pCode);
+		param.addValue("grossPrem", grossPrem);
+		param.addValue("pMiscChg", pMiscChg);
+		param.addValue("sDuty", sDuty);
+		param.addValue("asgnInd", asgnInd);
+		param.addValue("cpDate", cpDate);
+		param.addValue("sInstAmt", sInstAmt);
+		param.addValue("ptDate", ptDate);
+		param.addValue("splIndic", splIndic);
+		param.addValue("mBnkRef", mBnkRef);
+		param.addValue("rStaFlag", rStaFlag);
+		param.addValue("rInternet", rInternet);
+		param.addValue("emailOff", emailOff);
+		param.addValue("agStdHom01", agStdHom01);
+		param.addValue("agStdHom02", agStdHom02);
+		param.addValue("agHomePh01", agHomePh01);
+		param.addValue("agHomePh02", agHomePh02);
+		param.addValue("agEmailOff", agEmailOff);
+		param.addValue("pymtSurc", pymtSurc);
+		param.addValue("adsc01", adsc01);
+		param.addValue("adsc02", adsc02);
+		param.addValue("adsc03", adsc03);
+		param.addValue("adsc04", adsc04);
+		param.addValue("adsc05", adsc05);
+		param.addValue("adsc06", adsc06);
+		param.addValue("adsc07", adsc07);
+		param.addValue("adsc08", adsc08);
+		param.addValue("adsc09", adsc09);
+		param.addValue("adsc10", adsc10);
+		param.addValue("forAttOf", forAttOf);
+		param.addValue("netAmt", netAmt);
+		param.addValue("bankAccKey", bankAccKey);
+		param.addValue("ifsc", ifsc);
+		param.addValue("bankKey", bankKey);
+		param.addValue("bankDesc", bankDesc);
+		param.addValue("branchDesc", branchDesc);
+		param.addValue("bankAccDsc", bankAccDsc);
+		param.addValue("remitType", remitType);
+		param.addValue("recDate", recDate);
+		param.addValue("authCode", authCode);
+		param.addValue("collAmt", collAmt);
+		param.addValue("statCode", statCode);
+		param.addValue("cOwnNum", cOwnNum);
+		param.addValue("asgnNum", asgnNum);
+		param.addValue("bnyClt", bnyClt);
+		param.addValue("prmDetails", prmDetails);
+		param.addValue("mlResInd", mlResInd);
+		param.addValue("chdrStcdE", chdrStcdE);
+		param.addValue("noteLine01", noteLine01);
+		param.addValue("noteLine02", noteLine02);
+		param.addValue("noteLine03", noteLine03);
+		param.addValue("noteLine04", noteLine04);
+		param.addValue("noteLine05", noteLine05);
+		param.addValue("zIsolName", zIsolName);
+		param.addValue("descr", descr);
+		param.addValue("tdsTot", tdsTot);
+		param.addValue("gross", gross);
+		param.addValue("agClntNum", agClntNum);
+		param.addValue("zMastrCd", zMastrCd);
+
+
+		paramList.add(param);
+		  
+		
+	}
+
+	@Override
+	public String insertElePaymentData(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		SimpleDateFormat format1 = new SimpleDateFormat("yyyyMMdd");
+		SimpleDateFormat format2 = new SimpleDateFormat("dd-MMM-yy");
+		
+
+		jdbctemplate.update("truncate table [SheetKraft].[dbo].[tbl_ConsoSpoolMaster]");
+
+		String sql = "INSERT INTO [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] (\r\n"
+				+ "    [PAYDATE], [AUTHDATE], [CLNTNUM], [REQNNO], [CHEQNO], [PAYAMT], [REQNTYPE], [CHDRNUM], [TTMPRCNO], [SALUTL],\r\n"
+				+ "    [LGIVNAME], [LSURNAME], [CLTADDR01], [CLTADDR02], [CLTADDR03], [CLTADDR04], [CLTADDR05], [LANDMARK], [CLTPCODE], \r\n"
+				+ "    [RMBLPHONE], [STDHOME01], [STDHOME02], [HOMEPH01], [HOMEPH02], [DESCRIPTION], [CNTTYPE], [CTYPEDES], [AGNTNUM], \r\n"
+				+ "    [AGGIVNAME], [AGSURNAME], [AGNTAD01], [AGNTAD02], [AGNTAD03], [AGNTAD04], [AGNTAD05], [LNDMARK], [PCODE], \r\n"
+				+ "    [GROSSPREM], [PMISCCHG], [SDUTY], [ASGNIND], [CPDATE], [SINSTAMT], [PTDATE], [SPLINDIC], [MBNKREF], [RSTAFLAG], \r\n"
+				+ "    [RINTERNET], [EMAILOFF], [AGSTDHOM01], [AGSTDHOM02], [AGHOMEPH01], [AGHOMEPH02], [AGEMAILOFF], [PYMTSURC], \r\n"
+				+ "    [ADSC01], [ADSC02], [ADSC03], [ADSC04], [ADSC05], [ADSC06], [ADSC07], [ADSC08], [ADSC09], [ADSC10], \r\n"
+				+ "    [FOR_ATT_OF], [NETAMT], [BANKACCKEY], [IFSC], [BANKKEY], [BANKDESC], [BRANCHDESC], [BANKACCDSC], [REMITTYPE], \r\n"
+				+ "    [RECDATE], [AUTHCODE], [COLLAMT], [STATCODE], [COWNNUM], [ASGNNUM], [BNYCLT], [PRMDETAILS], [MLRESIND], \r\n"
+				+ "    [CHDRSTCD_E], [NOTELINE01], [NOTELINE02], [NOTELINE03], [NOTELINE04], [NOTELINE05], [ZISOLNAME], [DESCR], \r\n"
+				+ "    [TDSTOT], [GROSS], [AGCLNTNUM], [ZMASTRCD]\r\n"
+				+ ") VALUES (\r\n"
+				+ "    :payDate, :authDate, :clntNum, :reqnNo, :cheqNo, :payAmt, :reqnType, :chdrNum, :ttmprcNo, :salutl,\r\n"
+				+ "    :lGivName, :lSurName, :cltAddr01, :cltAddr02, :cltAddr03, :cltAddr04, :cltAddr05, :landmark, :cltPCode, \r\n"
+				+ "    :rmblPhone, :stdHome01, :stdHome02, :homePh01, :homePh02, :description, :cntType, :cTypeDes, :agntNum, \r\n"
+				+ "    :agGivName, :agSurName, :agntAd01, :agntAd02, :agntAd03, :agntAd04, :agntAd05, :lndMark, :pCode, \r\n"
+				+ "    :grossPrem, :pMiscChg, :sDuty, :asgnInd, :cpDate, :sInstAmt, :ptDate, :splIndic, :mBnkRef, :rStaFlag, \r\n"
+				+ "    :rInternet, :emailOff, :agStdHom01, :agStdHom02, :agHomePh01, :agHomePh02, :agEmailOff, :pymtSurc, \r\n"
+				+ "    :adsc01, :adsc02, :adsc03, :adsc04, :adsc05, :adsc06, :adsc07, :adsc08, :adsc09, :adsc10, \r\n"
+				+ "    :forAttOf, :netAmt, :bankAccKey, :ifsc, :bankKey, :bankDesc, :branchDesc, :bankAccDsc, :remitType, \r\n"
+				+ "    :recDate, :authCode, :collAmt, :statCode, :cOwnNum, :asgnNum, :bnyClt, :prmDetails, :mlResInd, \r\n"
+				+ "    :chdrStcdE, :noteLine01, :noteLine02, :noteLine03, :noteLine04, :noteLine05, :zIsolName, :descr, \r\n"
+				+ "    :tdsTot, :gross, :agClntNum, :zMastrCd\r\n"
+				+ ");\r\n"
+				+ "";
+		
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='I' where REQNTYPE='5'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='ECS' where REQNTYPE='9'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='T' where REQNTYPE='G'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='F' where REQNTYPE='F'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='A' where REQNTYPE='A'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='Credit Card' where REQNTYPE='8'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='Aadhar' where REQNTYPE='E'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='N' where REQNTYPE='B' and [PAYAMT] < '200000'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='R' where REQNTYPE='B' and [PAYAMT] >= '200000'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET Mode='M' where DESCR like '%IMPS%' and DESCR IS NOT NULL");
+ 		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET PYMTSURC='SB' where PYMTSURC='EO'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET PYMTSURC='IN_SB' where PYMTSURC='IN_EO'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET PYMTSURC='AM' where PYMTSURC='MU'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET PYMTSURC='RP_SB' where PYMTSURC='RP_EO'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET PYMTSURC='IN_AM' where PYMTSURC='IN_MU'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET PYMTSURC='RP_AM' where PYMTSURC='RP_MU'");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),LGIVNAME)+ ' ' + CONVERT(VARCHAR(255),LSURNAME) where SALUTL IS NULL");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),SALUTL)+ ' ' + CONVERT(VARCHAR(255),LSURNAME) where LGIVNAME IS NULL");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),SALUTL)+ ' ' + CONVERT(VARCHAR(255),LGIVNAME) where LSURNAME IS NULL");
+ 		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = LSURNAME where SALUTL IS NULL and LGIVNAME IS NULL");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = LGIVNAME where SALUTL IS NULL and LSURNAME IS NULL");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = SALUTL where LGIVNAME IS NULL and LSURNAME IS NULL");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),SALUTL)+ ' ' + CONVERT(VARCHAR(255),LGIVNAME)+ ' ' + CONVERT(VARCHAR(255),LSURNAME) where SALUTL IS NOT NULL and LGIVNAME IS NOT NULL and LSURNAME IS NOT NULL");
+ 		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),LGIVNAME)+ ' ' + CONVERT(VARCHAR(255),LSURNAME) where SALUTL = ''");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),SALUTL)+ ' ' + CONVERT(VARCHAR(255),LSURNAME) where LGIVNAME = ''");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),SALUTL)+ ' ' + CONVERT(VARCHAR(255),LGIVNAME) where LSURNAME = ''");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET [Customer Name] = CONVERT(VARCHAR(255),SALUTL)+ ' ' + CONVERT(VARCHAR(255),LGIVNAME) where LSURNAME = ''");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET paydatenew = FORMAT(CONVERT(DATE, CAST(PAYDATE AS CHAR(8)), 112), 'dd-MMM-yy') WHERE ISDATE(PAYDATE) = 1");
+		jdbctemplate.update("UPDATE [SheetKraft].[dbo].[tbl_ConsoSpoolMaster] SET authdatenew = FORMAT(CONVERT(DATE, CAST(AUTHDATE AS CHAR(8)), 112), 'dd-MMM-yy') WHERE ISDATE(AUTHDATE) = 1 ");
+		
+		
+		
+		 
+		
+		return freelookUploadRepo.insertElePaymentData(sql, paramList);
+	}
+
 	 
 	 
 

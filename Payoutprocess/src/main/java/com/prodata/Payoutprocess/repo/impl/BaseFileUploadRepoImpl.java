@@ -1424,6 +1424,16 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return null;
 	}
 
+	@Override
+	public String insertElePaymentData(String sql, List<MapSqlParameterSource> params) {
+		
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
+	  
+		return rowAff.toString();
+		
+		
+	}
+
 
 
 	
