@@ -2,14 +2,26 @@ package com.prodata.Payoutprocess.electroniDisbursalImpl;
 
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.electronicDisbursalRepo.ElectronicDisbursalFileUploadRepo;
+import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 
 
 @Service
 public class UplDisbursalSpoolCasesFile implements ElectronicDisbursalFileUploadRepo {
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
+	
+	@Autowired	
+	BaseFileUploadRepo electronicDisbursalFileUploadRepo;
+
 
 	@Override
 	public void uplElectornicDisbursalSpoolCases(String seqno, String paydate, String authdate, String clntnum,
@@ -511,5 +523,13 @@ public class UplDisbursalSpoolCasesFile implements ElectronicDisbursalFileUpload
        list.add(param);
 
 	}
+
+ 
+	 
+	
+	
+	
+	
+	
 
 }

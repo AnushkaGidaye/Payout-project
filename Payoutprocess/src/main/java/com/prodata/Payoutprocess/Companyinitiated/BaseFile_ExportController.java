@@ -90,15 +90,17 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(Co_initiated_Epm_Payoutfile.class);
 
-			} else if ("Co-initiated T90 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("Co-initiated T30 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(Co_initiated_T90_Payoutfile.class);
 
-			} else if ("Co-initiated T30 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
-
-				export = context.getBean(Co_initiated_T30_Payoutfile.class);
-
-			} else if ("Mandate Attach T180 Cases".equalsIgnoreCase(coinitiateddropdown)) {
+			} 
+//			else if ("Co-initiated T30 Payoutfile".equalsIgnoreCase(coinitiateddropdown)) {
+//
+//				export = context.getBean(Co_initiated_T30_Payoutfile.class);
+//
+//			}
+			else if ("Mandate Attach T180 Cases".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(MandateAttachExportT180.class);
 

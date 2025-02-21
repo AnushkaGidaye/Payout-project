@@ -471,19 +471,19 @@ public class Co_initiated_T90_Payoutfile implements ExportProcessor {
 		headerCell64.setCellValue("T180 Sampling Date");
 		headerCell64.setCellStyle(style2);
 
-		headerCell65.setCellValue("T90 Final Remark");
+		headerCell65.setCellValue("T30 Final Remark");
 		headerCell65.setCellStyle(style2);
 	 
-		headerCell66.setCellValue("T90 Discrepancy Reason");
+		headerCell66.setCellValue("T30 Discrepancy Reason");
 		headerCell66.setCellStyle(style2);
 
-		headerCell67.setCellValue("T90 Sampler Name");
+		headerCell67.setCellValue("T30 Sampler Name");
 		headerCell67.setCellStyle(style2);
   
-		headerCell68.setCellValue("T90 Sampling Date");
+		headerCell68.setCellValue("T30 Sampling Date");
 		headerCell68.setCellStyle(style2);
 
-		headerCell69.setCellValue("T90 Detachment Status");
+		headerCell69.setCellValue("T30 Detachment Status");
 		headerCell69.setCellStyle(style2);
 
 		
@@ -813,9 +813,9 @@ public class Co_initiated_T90_Payoutfile implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Co-initiated T90 Payoutfile_" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("Co-initiated T30 Payoutfile_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Co-initiated T90 Payoutfile_" + today + ".xlsx";
+			String fileName = "Co-initiated T30 Payoutfile_" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

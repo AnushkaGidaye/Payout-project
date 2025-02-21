@@ -6,7 +6,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Page</title>
 <!-- Bootstrap 5 CDN Links -->
 <link rel="stylesheet" href="../css/bootstrap.min.css">
@@ -112,32 +112,17 @@
 								<b>Co Initiated</b>
 						</a>
 							<div class="dropdown-menu shadow">
-								<div class="mega-content px-md-4">
+								<div class="mega-content px-md-3">
 									<div class="border container-fluid" style="margin-left: 486px;">
 										<div class="row">
 
-											<div class="col-sm-4 col-md-4">
-
-												<a class="custom" href="../basefileprocess/basefile"
-													data-bs-auto-close="outside">SB-AM-FR</a>
-
-											</div>
-
-
-											<div class="col-sm-4 col-md-4">
-
-												<a class="custom" href="../Comapny/coIniPage"
-													data-bs-auto-close="outside">Co Initiated MIS</a>
-
-											</div>
-
-											<div class="col-sm-4 col-md-4">
-
-												<a class="custom" href="../annuity/annuityPage"
-													data-bs-auto-close="outside">Annuity</a>
-
-											</div>
-
+											<ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../basefileprocess/basefile">SB-AM-FR</a></li>
+												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../Comapny/coIniPage">Co Initiated MIS</a></li>
+												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../annuity/annuityPage">Annuity</a></li>
+												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../register/registerPage">Register</a></li>
+											</ul>
+											 
 
 										</div>
 									</div>
@@ -833,6 +818,9 @@
 																						Disbursal </b></a> <a class="list-group-item"
 																					href="../disFileUpload/seachData"><b>PRN
 																						Life Cycle</b></a>
+																						<a class="list-group-item"
+																					href="../disFileUpload/disbursalsk"><b>DisbursalSK</b></a>
+																						
 																			</div>
 
 																		</div>

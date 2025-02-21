@@ -325,6 +325,8 @@ public interface BaseFileUploadRepo {
 
 		String insertDeatchmentT90(String sql, List<MapSqlParameterSource> params);
 
+		public String insertElePaymentData(String sql, List<MapSqlParameterSource> paramList);
+
 	
 	
 

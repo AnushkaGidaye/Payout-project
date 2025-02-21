@@ -18,6 +18,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.BankRejectionCasesConsoModel;
@@ -878,5 +879,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 			return reOneCase;
 		}
 	}
+
+	 
 
 }

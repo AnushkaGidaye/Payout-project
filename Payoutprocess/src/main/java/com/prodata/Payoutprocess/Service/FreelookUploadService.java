@@ -195,6 +195,26 @@ public interface FreelookUploadService {
 			String agentid, String advisorname, String policystatus, List<MapSqlParameterSource> paramList);
 
 	public String insertPBCases(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertElePaymentData(String payDate, String authDate, String clntNum, String reqnNo, String cheqNo,
+			String payAmt, String reqnType, String chdrNum, String ttmprcNo, String salutl, String lGivName,
+			String lSurName, String cltAddr01, String cltAddr02, String cltAddr03, String cltAddr04, String cltAddr05,
+			String landmark, String cltPCode, String rmblPhone, String stdHome01, String stdHome02, String homePh01,
+			String homePh02, String description, String cntType, String cTypeDes, String agntNum, String agGivName,
+			String agSurName, String agntAd01, String agntAd02, String agntAd03, String agntAd04, String agntAd05,
+			String lndMark, String pCode, String grossPrem, String pMiscChg, String sDuty, String asgnInd,
+			String cpDate, String sInstAmt, String ptDate, String splIndic, String mBnkRef, String rStaFlag,
+			String rInternet, String emailOff, String agStdHom01, String agStdHom02, String agHomePh01,
+			String agHomePh02, String agEmailOff, String pymtSurc, String adsc01, String adsc02, String adsc03,
+			String adsc04, String adsc05, String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
+			String forAttOf, String netAmt, String bankAccKey, String ifsc, String bankKey, String bankDesc,
+			String branchDesc, String bankAccDsc, String remitType, String recDate, String authCode, String collAmt,
+			String statCode, String cOwnNum, String asgnNum, String bnyClt, String prmDetails, String mlResInd,
+			String chdrStcdE, String noteLine01, String noteLine02, String noteLine03, String noteLine04,
+			String noteLine05, String zIsolName, String descr, String tdsTot, String gross, String agClntNum,
+			String zMastrCd, List<MapSqlParameterSource> paramList);
+
+	public String insertElePaymentData(List<MapSqlParameterSource> paramList, HttpSession s);
  
 	
 }

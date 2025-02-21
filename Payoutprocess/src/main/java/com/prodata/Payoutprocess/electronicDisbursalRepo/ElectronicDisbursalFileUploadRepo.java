@@ -95,4 +95,5 @@ public interface ElectronicDisbursalFileUploadRepo {
 	public void uplElectronicDisbursalNatureOfRefund(String type, String paytype, String natureofrefund, String vendor,String ownership,
 			List<MapSqlParameterSource> list);
 
+ 
 }

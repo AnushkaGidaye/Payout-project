@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Component;
 
 import com.prodata.Payoutprocess.model.DiscrepancyModel;
+import com.prodata.Payoutprocess.model.ElectronicModel;
 import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.TppCaseModel;
 import com.prodata.Payoutprocess.model.UserModel;
@@ -164,6 +165,8 @@ public interface FreelookRepo {
 	List<FreelookModel> freelookReversalReprocessCaseList(HttpSession s);
 
 	List<FreelookModel> fetchReversalCases(String policyNo, HttpSession s, String callID);
+
+	List<ElectronicModel> ElectronicPaymentDatafile(String startdate, String enddate);
 
  
 
