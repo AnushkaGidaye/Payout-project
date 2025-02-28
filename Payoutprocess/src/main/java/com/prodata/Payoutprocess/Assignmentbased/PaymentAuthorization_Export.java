@@ -112,7 +112,7 @@ public class PaymentAuthorization_Export implements ExportProcessor {
 		}
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[sru_masterfile] set CurrentStatus='PAYMENT AUTHORIZATION POOL' , remarks='Payment Authrization Pending' where CurrentStatus='PAYMENT CREATION DONE' and Hold_flag is NULL");
+				"update [payout].[dbo].[sru_masterfile] set CurrentStatus='PAYMENT CREATION DONE' , remarks='Assigned to SRU' where CurrentStatus='PAYMENT CREATION DONE' and Hold_flag is NULL");
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -125,9 +125,9 @@ public class PaymentAuthorization_Export implements ExportProcessor {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Payment_Authorization_SE06 "
 					+ today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

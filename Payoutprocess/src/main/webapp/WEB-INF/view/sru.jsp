@@ -25,11 +25,17 @@
 <spring:url value="../css/jquery-confirm.min.css" var="jqueryconfirmcss" />
 <link rel="stylesheet" href="${ jqueryconfirmcss }">
 
+<spring:url value="../css/jquery-ui.min.css" var="jqueryuimincss" />
+<link rel="stylesheet" href="${ jqueryuimincss }">
+
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
 <link rel="stylesheet" href="${ fontawesome }">
 
 <spring:url value="../js/sru.js" var="srujs" />
 <script src="${ srujs }"></script>
+
+<spring:url value="../js/datePicker.js" var="datepickerjs" />
+<script src="${ datepickerjs }"></script>
 
 <link rel="stylesheet" href="../css/dataentry.css">
 <link rel="stylesheet" href="../css/Element.css">
@@ -58,6 +64,13 @@
 											value="${policylist.getPolicyno() }"></td>
 									</tr>
 
+
+									<input type="hidden" name="id" id="id" class="readonly"
+										readonly value="${policylist.getId() }">
+
+
+
+
 									<tr>
 										<td><b>Call Id </b></td>
 										<td style="padding-left: 10px;"><input type="text"
@@ -84,15 +97,14 @@
 										<td><b>Client Id </b></td>
 										<td style="padding-left: 10px; margin-top: 5px;"><input
 											type="text" value="${policylist.getClientid() }"
-											name="clientid" id="clientid" class="readonly" readonly></td>
+											name="clientid" id="clientid"></td>
 									</tr>
 
 									<tr>
 										<td><b>Customer Name </b></td>
 										<td style="padding-left: 10px; margin-top: 5px;"><input
 											type="text" value="${policylist.getCustname() }"
-											name="custname" id="custname" style="width: 308px"
-											class="readonly" readonly></td>
+											name="custname" id="custname" style="width: 308px"></td>
 									</tr>
 
 
@@ -102,7 +114,7 @@
 								<table class="">
 
 									<tr>
-										<td><b>Note By Assigner </b></td>
+										<td><b>Note By Assignor </b></td>
 										<td style="padding-left: 10px;"><textarea
 												id="notesbyassignor" name="notesbyassignor" rows="2"
 												class="readonly" readonly cols="50">${policylist.getNotesbyassignor() }</textarea>
@@ -128,8 +140,7 @@
 										<td><b>Policy Status </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="policystatus" id="policystatus"
-											value="${policylist.getPolicystatus() }" class="readonly"
-											readonly></td>
+											value="${policylist.getPolicystatus() }"></td>
 									</tr>
 
 									<tr>
@@ -150,7 +161,7 @@
 				</div>
 
 
-				<div class="panel panel-primary">
+				<div class="panel panel-primary" id="divHold">
 					<div class="panel-body" id="border">
 						<div class="panel-heading" align="center">
 							<b>Hold Data</b>
@@ -233,7 +244,7 @@
 										<td><b>Remarks </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											style="margin-left: 50px" name="remark" id="remark"
-											class="readonly" readonly value="${policylist.getRemark() }"></td>
+											value="${policylist.getRemark() }"></td>
 									</tr>
 
 								</table>
@@ -300,10 +311,11 @@
 											onkeypress="return IsAlphaNumeric(event)"
 											name="Accountnumber"
 											value="${policylist.getAccountnumber() }" autocomplete="off"
-											tabindex=3><label id="radiobtnacc"><input
+											tabindex=3 /> <label id="radiobtnacc"> <input
 												type="radio" id="yesAcc" name="accNo" value="Yes"
 												style="width: 30px">Yes <input style="width: 30px"
-												type="radio" id="noAcc" name="accNo" value="No" checked>No</label></td>
+												type="radio" id="noAcc" name="accNo" value="No" checked />No
+										</label></td>
 									</tr>
 
 									<tr>
@@ -324,12 +336,24 @@
 										<td style="padding-left: 10px;"><input type="text"
 											class="readonly" readonly name="ifsccode" id="ifscCode"
 											onblur="getIfscDetails(this)"
+											oninput="this.value=this.value.toUpperCase()"
 											onkeypress="getIfscDetails(this)"
 											value="${policylist.getIfsccode() }" autocomplete="off"
 											tabindex=5><label id="radiobtnifsc"><input
 												type="radio" id="yesifsc" name="ifsc" value="Yes"
 												style="width: 30px">Yes <input style="width: 30px"
 												type="radio" id="noifsc" name="ifsc" value="No" checked>No</label></td>
+									</tr>
+
+									<tr>
+
+
+										<td>Cheque Type :<span class="starmark"></span></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="chequetype" value="" id="chequeType"
+											onblur="getchequeDetails(this)"
+											onkeypress="getchequeDetails(this)" onDrag="return false"
+											onDrop="return false" autocomplete="off"></td>
 									</tr>
 
 									<tr>
@@ -390,10 +414,11 @@
 											type="radio" id="nocno" name="noc" value="nonoc">&nbsp;No
 										</td>
 									</tr>
+
 									<tr id="trloandate">
-										<td><b>NOC Date </b></td>
-										<td style="padding-left: 10px;"><input type="date"
-											name="landate" autocomplete="off"></td>
+										<td><b>NOC Date : </b></td>
+										<td style="padding-left: 10px;"><input type="text"
+											name="landate" class="datepicker1" autocomplete="off"></td>
 									</tr>
 									<tr id="trlanno">
 										<td><b>LAN No </b></td>
@@ -425,60 +450,122 @@
 										<td style="padding-left: 10px;"><input type="text"
 											name="productcode" id="productcode" tabindex=7
 											class="readonly" readonly
-											value="${policylist.getProductcode() }" autocomplete="off"><label
-											id="radiobtncode"><input type="radio"
-												id="yesproductCode" name="radioProductCode" value="Yes"
-												style="width: 30px">Yes <input style="width: 30px"
-												type="radio" id="noproductCode" name="radioProductCode"
-												value="No" checked>No</label></td>
+											value="${policylist.getProductcode() }" autocomplete="off">
+											<!-- 											<label --> <!-- 											id="radiobtncode"><input type="radio" -->
+											<!-- 												id="yesproductCode" name="radioProductCode" value="Yes" -->
+											<!-- 												style="width: 30px">Yes <input style="width: 30px" -->
+											<!-- 												type="radio" id="noproductCode" name="radioProductCode" -->
+											<!-- 												value="No" checked>No</label> --></td>
 									</tr>
 
 									<tr>
 										<td><b>Payment Reason </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											value="${policylist.getPaymentreason() }" class="readonly"
-											readonly name="paymentreason" id="paymentreason" tabindex=8
-											autocomplete="off"><label id="radiobtnreason"><input
-												type="radio" id="yesPaymentReason" name="radioPaymentReason"
-												value="Yes" style="width: 30px">Yes <input
-												style="width: 30px" type="radio" id="noPaymentReason"
-												name="radioPaymentReason" value="No" checked>No</label></td>
+										<td style="padding-left: 10px;">
+											<!-- 										<input type="text" --> <%-- 											value="${policylist.getPaymentreason() }" class="readonly" --%>
+											<!-- 											readonly name="paymentreason" id="paymentreason" tabindex=8 -->
+											<!-- 											autocomplete="off"><label id="radiobtnreason"><input -->
+											<!-- 												type="radio" id="yesPaymentReason" name="radioPaymentReason" -->
+											<!-- 												value="Yes" style="width: 30px">Yes <input -->
+											<!-- 												style="width: 30px" type="radio" id="noPaymentReason" -->
+											<!-- 												name="radioPaymentReason" value="No" checked>No</label> -->
+
+											<select name="paymentreason" id="paymentreason"
+											style="width: 185px">
+												<option value="${policylist.getPaymentreason() }">----
+													Select ----</option>
+												<option value="CFI" id="cfi">CFI</option>
+												<option value="DeclinedS" id="declined">Declined</option>
+												<option value="FL" id="fl">FL</option>
+												<option value="ForeClosed" id="foreClosed">ForeClosed</option>
+												<option value="In force" id="inforce">In force</option>
+												<option value="Lapsed" id="lapsed">Lapsed</option>
+												<option value="Matured" id="matured">Matured</option>
+												<option value="NA" id="na">NA</option>
+												<option value="Paid up" id="paidup">Paid up</option>
+												<option value="Pol. Disc" id="poldisc">Pol. Disc</option>
+												<option value="postpone" id="postpone">postpone</option>
+												<option value="Proposal" id="proposal">Proposal</option>
+												<option value="SU" id="su">SU</option>
+												<option value="Vested" id="vested">Vested</option>
+												<option value="Withdrawn" id="withdrawn">Withdrawn</option>
+
+										</select>
+
+										</td>
 									</tr>
 
 									<tr>
 										<td><b>Payment Type </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											value="${policylist.getPaymenttype() }" tabindex=9
-											class="readonly" readonly name="paymenttype" id="paymenttype"
-											autocomplete="off"><label id="radiobtntype"><input
-												type="radio" id="yesPaymentType" name="radioPaymentType"
-												value="Yes" style="width: 30px">Yes <input
-												style="width: 30px" type="radio" id="noPaymentType"
-												name="radioPaymentType" value="No" checked>No</label></td>
+										<td style="padding-left: 10px;">
+											<!-- 										<input type="text" --> <%-- 											value="${policylist.getPaymenttype() }" tabindex=9 --%>
+											<!-- 											class="readonly" readonly name="paymenttype" id="paymenttype" -->
+											<!-- 											autocomplete="off"> --> <!-- 											 <label id="radiobtntype"> <input -->
+											<!-- 												type="radio" id="yesPaymentType" name="radioPaymentType" -->
+											<!-- 												value="Yes" style="width: 30px">Yes <input -->
+											<!-- 												style="width: 30px" type="radio" id="noPaymentType" -->
+											<!-- 												name="radioPaymentType" value="No" checked>No -->
+											<!-- 										</label> --> <select name="paymenttype"
+											id="paymenttype" style="width: 185px">
+												<option value="select">---- Select ----</option>
+												<option value="LP S" id="lps">LP S</option>
+												<option value="LP PS" id="lpps">LP PS</option>
+												<option value="LP FR" id="lpfr">LP FR</option>
+												<option value="LP MU" id="lpmu">LP MU</option>
+												<option value="LC CW" id="lccw">LC CW</option>
+												<option value="LP FR" id="lpfr">LP FR</option>
+												<option value="LP PL" id="lppl">LP PL</option>
+
+										</select>
+
+
+										</td>
 									</tr>
 									<tr>
 										<td><b>Remark </b></td>
 										<td style="padding-left: 10px;"><select tabindex=9
 											style="width: 185px" name="remarks" id="remarks"
-											onchange="onChangeDisc()"><option value="ReOne Pool">----
-													Select ----</option>
-												<c:if
-													test="${ currentStatus != 'STOP PAYMENT POOL' && currentStatus != 'UNCLAIM PAYMENT POOL'}">
-													<option value="Stop Payment pool" id="stopPayment">Stop
+											onchange="onChangeDisc()">
+
+												<c:if test="${ currentStatus != 'OTHERS POOL'}">
+													<option value="Assigne To SRU">---- Select ----</option>
+													<option value="Assigned to SRU for requirement"
+														id="assignedToSruForRequirement">Assigned to SRU
+														for requirement</option>
+													<option value="Sent for Re.1 authentication"
+														id="sentForRe1Authentication">Sent for Re.1
+														authentication</option>
+													<option value="Stop Payment" id="stopPayment">Stop
 														Payment</option>
-													<option value="Unclaim Pool" id="unclaim">Unclaim
-														Payment</option>
+													<option value="Unclaim" id="unclaim">Unclaim
+														reversal</option>
+													<option value="Stale Reversal" id="staleReversal">Stale
+														Reversal</option>
+													<option value="Assigned to SRU for closure"
+														id="assignedToSruForClosure">Assigned to SRU for
+														closure</option>
+
+													<option value="sent to stop payment" id="sentToStopPayment">Sent
+														to stop payment</option>
+													<option value="sent to unclaimed reinstatement"
+														id="sentToUnclaimedReinstatement">Sent to
+														unclaimed reinstatement</option>
+													<option value="Follow up with IPRU" id="followUpWithIpru">Follow
+														up with IPRU</option>
+
+													<option value="eft" id="eft">EFT</option>
+													<option value="wip" id="wip">WIP</option>
+													<option value="sendtorepat" id="sendtorepat">Send
+														to repat</option>
+
+													<option value="otherRemarks" id="otherRemarks">Others</option>
+
 												</c:if>
-												<c:if test="${ currentStatus == 'STOP PAYMENT POOL' }">
-													<option value="ReOne POOL" id="process">Process</option>
-													<option value="DISCREPANCY POOL" id="notProcess">Not
-														Process</option>
+
+												<c:if test="${ currentStatus == 'OTHERS POOL' }">
+													<option value="Assigne To SRU">---- Select ----</option>
+													<option value="Assigne To SRU" id="process">Process</option>
 												</c:if>
-												<c:if test="${ currentStatus == 'UNCLAIM PAYMENT POOL' }">
-													<option value="ReOne POOL" id="process">Process</option>
-													<option value="DISCREPANCY POOL" id="notProcess">Not
-														Process</option>
-												</c:if>
+
 										</select></td>
 									</tr>
 
@@ -492,8 +579,21 @@
 												<option value="Passbook" id="passbook">Passbook</option>
 												<option value="Bank Statement" id="bankstatement">Bank
 													Statement</option>
+												<option value="Pay in Account" id="bankstatement">Pay
+													in Account</option>
+												<option value="Pay out Account" id="bankstatement">Pay
+													out Account</option>
 										</select></td>
 									</tr>
+
+									<!-- 										<tr> -->
+									<!-- 										<td><b>Notes by Assignee </b></td> -->
+									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
+									<!-- 											name="notesbyAssignee" id="notesbyAssignee" readonly -->
+									<%-- 											value="${policylist.getNotesbyAssignee() }" autocomplete="off" --%>
+									<!-- 											class="readonly"></td> -->
+									<!-- 									</tr> -->
+
 
 								</table>
 							</div>
@@ -561,7 +661,7 @@
 					</div>
 				</div>
 
-				<div class="panel panel-primary">
+				<div class="panel panel-primary" id="divOtherRemarks">
 					<div class="panel-body" id="border">
 						<div class="panel-heading" align="center">
 							<b>Other Remarks</b>
@@ -600,6 +700,12 @@
 											type="text" name="reference" autocomplete="off"></td>
 									</tr>
 
+									<tr id="trId">
+										<td style="padding-left: 10px; margin-top: 5px;"><input
+											type="hidden" value="${policylist.getId() }" name="trid"
+											id="id" class="readonly" readonly></td>
+									</tr>
+
 								</table>
 
 							</div>
@@ -624,13 +730,24 @@
 
 				</div>
 
+				<div id="show3">
+					<dialog id="myFirstDialog3"> <img id="close"
+						src="../image/3.png" onclick="dialogbox3_hide()"> <label><b>Other
+							Remarks :</b></label> <input type="text" id="otherRemarks"
+						name="otherRemarks" autocomplete="off"> </dialog>
+
+				</div>
+
 
 				<div align="center">
-					<button type="submit" class="save" id="save" name="submit"
+					<button type="submit" class="save savedata" id="save" name="submit"
 						value="Save and Next">Save and Next</button>
 
 					<button type="submit" class="back backdata" id="back" name="back"
 						formmethod="post" formaction="../SruProcess/backSru">Back</button>
+
+					<button type="submit" class="back backdata" id="back" name="backh"
+						formmethod="post" formaction="../SruProcess/backSruhome">Home</button>
 
 				</div>
 			</c:forEach>
@@ -640,202 +757,346 @@
 
 		<div id="xyz">
 			<div id="popupContact1">
-				<form id="cvform" name="form">
+				<!-- 				<form id="cvform" name="form"> -->
+				<form action="../SruProcess/savesplitpooja" id="cvform"
+					method="post" name="form">
+					<input type="hidden" name="status" id="status" value="${ status }">
+
 					<img id="close1" src="../image/3.png" onclick="div_hide()">
 					<c:forEach var="policylist" items="${ policylist }">
 						<h2>Split Payment</h2>
 						<hr>
-						<div class="row scriteria" id="content">
-							<div class="col-sm-6 col-md-6">
-								<table>
+						<div class="panel panel-primary">
 
-									<tr>
-										<td><b>Policy no </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="policyno" id="policyno" class="readonly"
-											value="${policylist.getPolicyno() }" readonly></td>
-									</tr>
+							<input type="hidden" name="id" id="id" class="readonly"
+								value="${policylist.getId() }">
 
 
-									<tr>
-										<td><b>NRE/NRO <span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><select
-											name="splitNreNro" id="splitNreNro" onchange="nrenroind()"
-											style="width: 200px; height: 35px">
-												<option value="select">---- Select ----</option>
-												<option value="NRE" id="nre">NRE</option>
-												<option value="NRO" id="nro">NRO</option>
-												<option value="webReversal" id="webReversal">Web
-													Reversal</option>
-										</select></td>
-									</tr>
+							<div class="panel-body" id="border">
+								<div class="panel-heading" align="center">
+									<b>Data Entry</b>
+								</div>
+								<div class="row scriteria" id="content">
+									<div class="col-sm-6 col-md-6">
+										<table>
 
-									<tr>
-										<td><b>Payment Mode <span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><select
-											name="splitPaymentMode" id="splitPaymentMode"
-											style="width: 200px; height: 35px" tabindex=10>
-												<option value="select">---- Select ----</option>
-										</select></td>
-									</tr>
-
-									<tr>
-										<td><b>Account No<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											id="splitAccNo" name="splitAccNo" onDrag="return false"
-											onDrop="return false" autocomplete="off" tabindex=3></td>
-									</tr>
-
-									<tr>
-										<td><b>V Account No<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											id="splitVAccNo" name="splitVAccNo"
-											onkeypress="return IsAlphaNumeric(event)"
-											onDrag="return false" onDrop="return false"
-											autocomplete="off" tabindex=4></td>
-									</tr>
-
-									<tr>
-										<td><b>IFSC code<span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitIfscCode" id="splitIfscCode"
-											onblur="getsplitIfscCode(this)"
-											onkeypress="getIfscDetails(this)" onDrag="return false"
-											onDrop="return false" autocomplete="off" tabindex=5></td>
-									</tr>
-
-									<tr>
-										<td><b>Final Amount<span class="starmark">*</span>
-										</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitFinalAmt" id="splitFinalAmt" tabindex=6
-											onDrag="return false" onDrop="return false"
-											autocomplete="off"></td>
-									</tr>
+											<tr>
+												<td><b>Policy no </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="policyno" id="policyno" class="readonly"
+													value="${policylist.getPolicyno() }" readonly></td>
+											</tr>
 
 
+											<tr>
+												<td><b>NRE/NRO <span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><select
+													name="splitNreNro" id="splitNreNro" onchange="nrenroind()"
+													style="width: 200px; height: 35px">
+														<option value="select">---- Select ----</option>
+														<option value="NRE" id="nre">NRE</option>
+														<option value="NRO" id="nro">NRO</option>
+														<option value="webReversal" id="webReversal">Web
+															Reversal</option>
+												</select></td>
+											</tr>
+
+											<tr>
+												<td><b>Payment Mode <span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><select
+													name="splitPaymentMode" id="splitPaymentMode"
+													style="width: 200px; height: 35px" tabindex=10>
+														<option value="select">---- Select ----</option>
+												</select></td>
+											</tr>
+
+											<tr>
+												<td><b>Account No<span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													id="splitAccNo" name="accountnumber" onDrag="return false"
+													onDrop="return false" autocomplete="off" tabindex=3>
+													<label id="radiobtnacc"> <input type="radio"
+														id="yesAccSplit" name="accNo" value="Yes"
+														style="width: 30px">Yes <input style="width: 30px"
+														type="radio" id="noAccSplit" name="accNo" value="No"
+														checked />No
+												</label></td>
+											</tr>
+
+											<tr>
+												<td><b>V Account No<span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													id="splitVAccNo" name="splitVAccNo"
+													onkeypress="return IsAlphaNumeric(event)"
+													onDrag="return false" onDrop="return false"
+													autocomplete="off" tabindex=4></td>
+											</tr>
+
+											<tr>
+												<td><b>IFSC code<span class="starmark">*</span></b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitIfscCode" id="splitIfscCode"
+													onblur="getsplitIfscCode(this)"
+													onkeypress="getIfscDetails(this)" onDrag="return false"
+													onDrop="return false" autocomplete="off" tabindex=5></td>
+											</tr>
+
+											<tr>
 
 
-								</table>
-							</div>
-							<div class="col-sm-6 col-md-6">
-								<table>
-
-									<tr>
-										<td><b>Call Id </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="callid" id="callid" value="${policylist.getCallid() }"
-											class="readonly" readonly></td>
-									</tr>
-
-									<tr>
-										<td><b>MICR Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitMicrCode" id="splitMicrCode"
-											onblur="getMicrDetails(this)"
-											onkeypress="getMicrDetails(this)" readonly
-											onDrag="return false" autocomplete="off"
-											onDrop="return false" class="readonly"></td>
-									</tr>
-
-									<tr>
-										<td><b>Merge IFSC code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitMergeIfsc" id="splitMergeIfsc"
-											onDrag="return false" onDrop="return false" readonly
-											autocomplete="off" class="readonly"></td>
-									</tr>
-
-									<tr>
-										<td><b>Bank Name </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitBankName" id="splitBankName" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"></td>
-									</tr>
-
-									<tr>
-										<td><b>NM Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitNmCode" id="splitNmCode" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"></td>
-									</tr>
-
-									<tr>
-										<td><b>Branch Name </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="splitBranchName" style="width: 308px"
-											id="splitBranchName" readonly tabindex=-1
-											onDrag="return false" onDrop="return false" class="readonly"></td>
-									</tr>
-
-
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Product Code<span class="starmark">*</span> -->
-									<!-- 										</b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-									<!-- 											name="splitProductCode" id="splitProductCode" tabindex=6 -->
-									<!-- 											onDrag="return false" onDrop="return false" -->
-									<!-- 											autocomplete="off"></td> -->
-									<!-- 									</tr> -->
-
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Payment Reason<span class="starmark">*</span> -->
-									<!-- 										</b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-									<!-- 											name="splitPaymentReason" id="splitPaymentReason" tabindex=6 -->
-									<!-- 											onDrag="return false" onDrop="return false" -->
-									<!-- 											autocomplete="off"></td> -->
-									<!-- 									</tr> -->
-
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Payment Type<span class="starmark">*</span> -->
-									<!-- 										</b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><input type="text" -->
-									<!-- 											name="splitPaymentType" id="splitPaymentType" tabindex=6 -->
-									<!-- 											onDrag="return false" onDrop="return false" -->
-									<!-- 											autocomplete="off"></td> -->
-									<!-- 									</tr> -->
-
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Remark </b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><select tabindex=9 -->
-									<!-- 											style="width: 200px; height: 35px" name="splitRemarks" -->
-									<!-- 											id="splitRemarks" onchange="onChangeDisc()"><option -->
-									<!-- 													value="ReOne Pool">---- Select ----</option> -->
-
-									<!-- 												<option value="Stop Payment pool" id="stopPayment">Stop -->
-									<!-- 													Payment</option> -->
-									<!-- 												<option value="Unclaim Pool" id="unclaim">Unclaim -->
-									<!-- 													Payment</option> -->
-
-									<!-- 										</select></td> -->
-									<!-- 									</tr> -->
-
-									<!-- 									<tr> -->
-									<!-- 										<td><b>Bank Proof </b></td> -->
-									<!-- 										<td style="padding-left: 10px;"><select -->
-									<!-- 											name="splitBankProof" id="splitBankProof" -->
-									<!-- 											style="width: 200px; height: 35px" tabindex=1> -->
-									<!-- 												<option value="select">---- Select ----</option> -->
-									<!-- 												<option value="Cheque Copy" id="cheqcopy">Cheque -->
-									<!-- 													Copy</option> -->
-									<!-- 												<option value="Passbook" id="passbook">Passbook</option> -->
-									<!-- 												<option value="Bank Statement" id="bankstatement">Bank -->
-									<!-- 													Statement</option> -->
-									<!-- 										</select></td> -->
-									<!-- 									</tr> -->
+												<td>Cheque Type :<span class="starmark"></span></td>
+												<td><input type="text" name="chequetype" value=""
+													id="chequeType" onblur="getchequeDetails(this)"
+													onkeypress="getchequeDetails(this)" onDrag="return false"
+													onDrop="return false" autocomplete="off"></td>
+											</tr>
 
 
 
-								</table>
+											<tr>
+												<td><b>Merge IFSC code </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitMergeIfsc" id="splitMergeIfsc"
+													onDrag="return false" onDrop="return false" readonly
+													autocomplete="off" class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>NM Code </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitNmCode" id="splitNmCode" readonly tabindex=-1
+													onDrag="return false" onDrop="return false"
+													class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>MICR Code </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitMicrCode" id="splitMicrCode"
+													onblur="getMicrDetails(this)"
+													onkeypress="getMicrDetails(this)" readonly
+													onDrag="return false" autocomplete="off"
+													onDrop="return false" class="readonly"></td>
+											</tr>
+
+										</table>
+									</div>
+									<div class="col-sm-6 col-md-6">
+										<table>
+
+											<tr>
+												<td><b>Call Id </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="callid" id="callid"
+													value="${policylist.getCallid() }" class="readonly"
+													readonly></td>
+											</tr>
+
+
+											<tr>
+												<td><b>Bank Name </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitBankName" id="splitBankName" readonly
+													tabindex=-1 onDrag="return false" onDrop="return false"
+													class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>Branch Name </b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitBranchName" style="width: 308px"
+													id="splitBranchName" readonly tabindex=-1
+													onDrag="return false" onDrop="return false"
+													class="readonly"></td>
+											</tr>
+
+											<tr>
+												<td><b>Final Amount<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitFinalAmt" id="splitFinalAmt" tabindex=6
+													onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
+
+											<tr>
+												<td><b>Product Code<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													value="${policylist.getProductcode() }"
+													name="splitProductCode" id="splitProductCode" tabindex=6
+													onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
+
+											<tr>
+												<td><b>Payment Reason<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitPaymentReason" id="splitPaymentReason"
+													tabindex=6 onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
+
+											<tr>
+												<td><b>Payment Type<span class="starmark">*</span>
+												</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitPaymentType" id="splitPaymentType" tabindex=6
+													onDrag="return false" onDrop="return false"
+													autocomplete="off"></td>
+											</tr>
+
+											<tr>
+												<td><b>Remark </b></td>
+												<td style="padding-left: 10px;"><select tabindex=9
+													style="width: 200px; height: 35px" name="splitRemarks"
+													id="splitRemarks" onchange="onChangeSplitDisc()">
+														<option value="Assigne To SRU">---- Select ----</option>
+
+														<option value="Assigned to SRU for requirement"
+															id="assignedToSruForRequirement">Assigned to SRU
+															for requirement</option>
+
+														<option value="Sent for Re.1 authentication"
+															id="sentForRe1Authentication">Sent for Re.1
+															authentication</option>
+														<option value="Stop Payment" id="stopPayment">Stop
+															Payment</option>
+														<option value="Unclaim" id="unclaim">Unclaim
+															reversal</option>
+														<option value="Stale Reversal" id="staleReversal">Stale
+															Reversal</option>
+														<option value="Assigned to SRU for closure"
+															id="assignedToSruForClosure">Assigned to SRU for
+															closure</option>
+
+														<option value="sent to stop payment"
+															id="sentToStopPayment">Sent to stop payment</option>
+														<option value="sent to unclaimed reinstatement"
+															id="sentToUnclaimedReinstatement">Sent to
+															unclaimed reinstatement</option>
+														<option value="Follow up with IPRU" id="followUpWithIpru">Follow
+															up with IPRU</option>
+
+														<option value="eft" id="eft">EFT</option>
+														<option value="wip" id="wip">WIP</option>
+														<option value="sendtorepat" id="sendtorepat">Send
+															to repat</option>
+
+														<option value="splitotherRemarks" id="splitotherRemarks">Others</option>
+
+
+												</select></td>
+											</tr>
+
+											<tr>
+												<td><b>Bank Proof </b></td>
+												<td style="padding-left: 10px;"><select
+													name="splitBankProof" id="splitBankProof"
+													style="width: 200px; height: 35px" tabindex=1>
+														<option value="select">---- Select ----</option>
+														<option value="Cheque Copy" id="cheqcopy">Cheque
+															Copy</option>
+														<option value="Passbook" id="passbook">Passbook</option>
+														<option value="Bank Statement" id="bankstatement">Bank
+															Statement</option>
+												</select></td>
+											</tr>
+										</table>
+									</div>
+								</div>
 							</div>
 						</div>
+						<div class="panel panel-primary" id="box">
+							<div class="panel-body" id="border">
+								<div class="panel-heading" align="center">
+									<b>Discrepancy Details</b>
+								</div>
+								<div class="row scriteria" id="content">
+									<div class="col-sm-8 col-md-8">
+										<br> <label id="discrepancyraised"><b>Discrepancy
+												Raised</b></label> <select id="splitSelectChoice">
+											<option value="yes">Yes</option>
+											<option value="no" selected>No</option>
+										</select> <br> <br> <label id="splitlablediscripancy"><b>Discrepancy
+												Reason</b></label> <select name="splitdiscripancytag"
+											id="splitdiscripancytag" style="width: 250px; height: 25px">
+											<option value="">----select Discrepancy----</option>
+											<c:forEach var="displaydata" items="${displaydata }">
+												<option value="${displaydata}">${displaydata}</option>
+											</c:forEach>
+										</select> <br> <br>
 
+										<lable id="splitothersreason"> <b>Other Reason</b></lable>
+										&nbsp;&nbsp;<input type="checkbox" id="splitothers"
+											name="splitothers" class="largerCheckbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+										<input type="text" name="splitadddiscr" id="splitadddiscr"
+											autocomplete="off" style="width: 650px;"> <br> <br>
+
+
+									</div>
+									<div class="col-sm-4 col-md-4">
+										<table class="fdetails">
+											<tr id="splitTrlocation">
+												<td><b>Location</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitlocation" style="width: 308px"
+													id="splitlocation" tabindex=-1 onblur="fetchlocation1()"
+													autocomplete="off"></td>
+											</tr>
+											<tr id="splitTrgrpname">
+												<td><b>Assignee Group</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitgroupname" style="width: 308px"
+													id="splitgroupname" readonly tabindex=-1 class="readonly"></td>
+											</tr>
+											<tr id="splitTrassignee">
+												<td><b>Assignee</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitassignee" style="width: 308px"
+													id="splitassignee" readonly tabindex=-1 class="readonly"></td>
+											</tr>
+											<tr id="splitTrsubgrp">
+												<td><b>Sub Group</b></td>
+												<td style="padding-left: 10px;"><input type="text"
+													name="splitsubgroup" style="width: 308px"
+													id="splitsubgroup" readonly tabindex=-1 class="readonly"></td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id="show4">
+							<dialog id="myFirstDialog4"> <img id="close"
+								src="../image/3.png" onclick="dialogbox4_hide()"> <label><b>Transaction
+									No.</b></label> <input type="text" id="splitTransactionNo"
+								name="splitTransactionNo" autocomplete="off"> </dialog>
+
+						</div>
+
+
+						<div id="show5">
+							<dialog id="myFirstDialog5"> <img id="close"
+								src="../image/3.png" onclick="dialogbox5_hide()"> <label><b>PRN
+									No.</b></label> <input type="text" id="splitPrnNO" name="splitPrnNO"
+								autocomplete="off"> </dialog>
+
+						</div>
+
+						<div id="show6">
+							<dialog id="myFirstDialog6"> <img id="close"
+								src="../image/3.png" onclick="dialogbox6_hide()"> <label><b>Other
+									Remarks :</b></label> <input type="text" id="SplitotherRemarks"
+								name="SplitotherRemarks" autocomplete="off"> </dialog>
+
+						</div>
 						<hr>
 
 
 						<center>
-							<button class="buttonclass" id="vsavebtn" name="submitt"
+							<button class="buttonclass" id="vsavebtn" name="submit"
 								value="Save">Save</button>
 						</center>
 					</c:forEach>

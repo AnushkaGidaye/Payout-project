@@ -120,6 +120,13 @@
 											id="customername" class="readonly" style="width: 380px"></td>
 									</tr>
 
+									<tr id="namePageremarks">
+										<td><b>Remarks </b></td>
+										<td style="padding-left: 10px;"><input type="hidden"
+											value="${policylist.getRemarks() }" name="remarks"
+											id="remarks" class="readonly" style="width: 380px"></td>
+									</tr>
+
 									<tr>
 										<td><b>Bank Proof </b></td>
 										<td style="padding-left: 10px;"><select name="bankproof"
@@ -149,6 +156,8 @@
 											name="reason" id="newadddiscr" autocomplete="off"
 											style="width: 360px"></td>
 									</tr>
+
+
 
 								</table>
 							</div>
@@ -184,6 +193,12 @@
 											type="text" readonly name="remarkdate" id="remarkDate"
 											onDrag="return false" onDrop="return false" class="readonly"
 											value="${currentdate}"></td>
+									</tr>
+									
+									<tr id="trId">
+										<td style="padding-left: 10px; margin-top: 5px;"><input
+											type="text" value="${policylist.getId() }" name="id" id="id"
+											class="readonly" readonly></td>
 									</tr>
 
 								</table>

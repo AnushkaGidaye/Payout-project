@@ -230,7 +230,7 @@ public class SRUStatus_Files_Export {
 			File file = new File(fileName);
 
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 
 			outputStream.flush();
 			outputStream.close();
@@ -432,9 +432,9 @@ public class SRUStatus_Files_Export {
 			workbook.write(outputStream);
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/ReOne_File " + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -635,9 +635,9 @@ public class SRUStatus_Files_Export {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Discrepancy_File " + today
 					+ ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -838,9 +838,9 @@ public class SRUStatus_Files_Export {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/OkToProcess_File " + today
 					+ ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1041,9 +1041,9 @@ public class SRUStatus_Files_Export {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/PartiakOk_File " + today
 					+ ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1244,9 +1244,9 @@ public class SRUStatus_Files_Export {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/NeedToBeCheck_File " + today
 					+ ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1447,9 +1447,9 @@ public class SRUStatus_Files_Export {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/StopPayment_File " + today
 					+ ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1650,9 +1650,9 @@ public class SRUStatus_Files_Export {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/StopPayment_File " + today
 					+ ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));
@@ -1853,9 +1853,9 @@ public class SRUStatus_Files_Export {
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/NeedToBeCheck_File " + today
 					+ ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

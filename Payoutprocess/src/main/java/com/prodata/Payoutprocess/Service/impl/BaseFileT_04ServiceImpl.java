@@ -24,13 +24,18 @@ public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
 	// ------------------------------------------------------------------------------------------------------------------------
 
 	@Override
-	public boolean insertpartialok(BaseFile coinitiated, String policyno) {
-		return basefilerepo.insertpartialok(coinitiated, policyno);
+	public boolean insertpartialok(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertpartialok(coinitiated, policyno, isOneRupeeNotDone);
 	}
 
 	@Override
 	public boolean insertneedtobecheck(BaseFile coinitiated, String policyno) {
 		return basefilerepo.insertneedtobecheck(coinitiated, policyno);
+	}
+	
+	@Override
+	public BaseFile oneRsNotDone(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertOneRsNotDone(coinitiated, policyno);
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------------
@@ -84,6 +89,65 @@ public class BaseFileT_04ServiceImpl implements BaseFileT_04Service {
 	public List<BaseFileStatus> countOfT04() {
 		return basefilerepo.countOfT04();
 	}
+
+	 
+	@Override
+	public BaseFile gett4Discrepancy(String empId) {
+		return basefilerepo.gett4Discrepancy(empId);
+	}
+
+	@Override
+	public int getLatestCountDiscrepancy() {
+		return basefilerepo.getLatestCountDiscrepancy();
+	}
+
+	@Override
+	public int getLatestCountDataEntry(String empId, String currentdate) {
+		return basefilerepo.getLatestCountDataEntry(empId, currentdate);
+		}
+
+	@Override
+	public BaseFile getappDetailsDataEntry(String empId) {
+		return basefilerepo.getappDetailsDataEntry(empId);
+	}
+
+	@Override
+	public BaseFile searchpolicyDiscrepancy(String policyData) {
+		return basefilerepo.searchpolicyDiscrepancy(policyData);
+	}
+
+	@Override
+	public BaseFile searchpolicyDataEntry(String policyData) {
+		return basefilerepo.searchpolicyDataEntry(policyData);
+		}
+
+	@Override
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertDataEntry(coinitiated, policyno , isOneRupeeNotDone);
+		}
+
+	@Override
+	public boolean insertdiscrepancy(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertdiscrepancy(coinitiated, policyno , isOneRupeeNotDone);
+		}
+
+	@Override
+	public BaseFile getOneRsDetails(String vaccNo) {
+		return basefilerepo.getOneRsDetails(vaccNo);
+		}
+
+	@Override
+	public int getLatestCountDataEntryT90(String userName, String currentdate) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public BaseFile getappDetailsDataEntryT90(String empid) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	 
 
 	// ------------------------------------------------------------------------------------------------------------------------
 

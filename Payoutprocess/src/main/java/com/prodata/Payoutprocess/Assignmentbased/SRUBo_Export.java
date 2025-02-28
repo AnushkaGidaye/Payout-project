@@ -29,7 +29,7 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruExportService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
-import com.prodata.Payoutprocess.model.ExportBoSru;
+import com.prodata.Payoutprocess.model.Export_BoSru;
 
 @Service
 public class SRUBo_Export implements ExportProcessor {
@@ -70,7 +70,7 @@ public class SRUBo_Export implements ExportProcessor {
 		headerCell2.setCellValue("Policy No");
 		headerCell2.setCellStyle(style);
 
-		List<ExportBoSru> transactionList = assignmentbasedservice.boformatexport();
+		List<Export_BoSru> transactionList = assignmentbasedservice.boformatexport();
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 
@@ -94,9 +94,9 @@ public class SRUBo_Export implements ExportProcessor {
 			workbook.write(outputStream);
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Boformat " + today + ".xlsx";
 			File file = new File(fileName);
-			System.out.println("file name is............. " + file);
+//			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
-			System.out.println("filename is............. " + filename);
+//			//System.out.println("filename is............. " + filename);
 			outputStream.flush();
 			outputStream.close();
 			InputStreamResource resource = new InputStreamResource(new FileInputStream(file));

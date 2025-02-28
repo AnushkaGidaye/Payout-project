@@ -31,6 +31,10 @@
 
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
+
+<spring:url value="../js/Annuity.js" var="Annuity" />
+<script src="${ Annuity }"></script>
+
 <style>
 .exebtn {
 	text-decoration: none;
@@ -50,27 +54,231 @@
 	transform: scale(0.98);
 	box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
 }
+.navigation {
+        position: relative;
+          z-index: 1;  
+    }
 </style>
 </head>
 <body>
-	<div class="container border">
-
+	<div class="container border" style="margin-top: -30px;">
+		<marquee width="100%" direction="left" height="40px" scrollamount="16">
+			<%-- 			<c:forEach var="marqueCount" items="${ marqueCount }"> --%>
+			<b> T-180 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }"
+				PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
+				"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
+			</b>
+			<!-- 				<br> -->
+			<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+			<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+			<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+			<!-- 				</b> -->
+			<!-- 				<br> -->
+			<%-- 				<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
+			<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
+			<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
+			<!-- 				</b> -->
+			<%-- 			</c:forEach> --%>
+		</marquee>
 		<nav class="navigation">
 			<ul class="menu">
-
-
-				<li>Annuity Case
+				<li>Annuity DE
 					<ul class="sub-menu">
-						<li><a href="#">Partial Ok</a></li>
-						<li><a href="#">Need To Be Check</a></li>
+						<li><a href="../annuity/partialOk?status=partialOk">Partial
+								Ok</a></li>
+						<li><a href="../annuity/needToBeCheck?status=NeedToBeCheck">Need
+								To Be Check</a></li>
+						<li><a
+							href="../basefileprocess/discrepancyCase?status=discrepancyCase">Discrepancy
+								Pool</a></li>
 					</ul>
-				</li>
+				</li> 
 				<li><a href="#">Status</a></li>
 			</ul>
 		</nav>
-		<br> <br> <br> <br> <br>
+	 		<section style="margin-top: 30px;">
+			<div class="container h-80">
+				<div
+					class="row d-flex justify-content-center align-items-center h-80">
+					<div class="col col-xl-10">
+						<div class="card" style="border-radius: 1rem;">
+							<div class="row g-0">
+								<div class="col-md-6 col-lg-6 d-flex align-items-center">
 
-		<div class="row ">
+
+									<div class="card-body p-4 p-lg-5 text-black">
+
+										<form action="../anuuityupload/uploadAnnutyFile" name="excel"
+											enctype="multipart/form-data">
+
+											<div class="d-flex align-items-center mb-3 pb-1">
+												<i class="fas fa-upload fa-2x me-3" style="color: #ff6219;"></i>
+												<span class="h1 fw-bold mb-0">Upload</span>
+											</div>
+
+											<h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Upload
+												Your Excel Files</h5>
+
+
+											<div class="row">
+												<div class="col-md-6 mb-4">
+													<div class="form-outline">
+														<select name="dropdownfiles" id="dropdownfiles"
+															class="selectpicker show-menu-arrow form-control form-control-md ">
+
+															<option>--------select--------</option>
+															<c:forEach var="uploadList" items="${uploadList}">
+																<option value="${uploadList}">${uploadList}</option>
+															</c:forEach>
+														</select>
+													</div>
+												</div>
+												<div class="col-md-6 mb-4">
+													<div class="form-outline">
+														<input type="submit" id="reUpload" class="mybutton2"
+															formaction="../anuuityupload/reUpload" value="Re Upload">
+
+													</div>
+												</div>
+											</div>
+
+											<div class="form-outline ">
+
+												<input type="file" name="file" id="choose"
+													class="file form-control form-control-md " />
+												<div class="row">
+													<div class="col-md-6 mb-4">
+														<input type="submit" class="mybutton2"  id="upload"
+															style="margin-top: 45px;" formmethod="post"
+															formmethod="post" value="Upload Report">
+													</div>
+													<div class="col-md-6 mb-4">
+														<button class="mybutton2"
+															style="background-color: dodgerblue;margin-top: 45px;"
+															formaction="../annuity/exeQuery" formmethod="post">Execute
+															Files</button>
+													</div>
+
+<!-- 													<div class="form-outline "> -->
+
+<!-- 														<input type="file" name="file" id="choose" -->
+<!-- 															class="file form-control form-control-md " /> <input -->
+<!-- 															type="submit" class="mybutton2" -->
+<!-- 															style="margin-left: 100px; margin-top: 45px;" -->
+<!-- 															formmethod="post" id="upload" formmethod="post" -->
+<!-- 															value="Upload Report"> -->
+<!-- 													</div> -->
+													<!-- <div class="col-md-6 mb-4">
+
+														<div class="form-outline" style="margin-top: 18px;">
+															<input type="date" name="dateT01" id="dateT01"
+																class="form-control" />
+
+															<button class="mybutton2"
+																style="background-color: dodgerblue; margin-left: 5px; margin-top: 5px;"
+																formaction="../annuity/exeQuery" formmethod="post">Execute
+																Files</button>
+														</div>
+
+													</div> -->
+
+												</div>
+
+											</div>
+
+											<h2 class="successmsg">${validationMessageass }</h2>
+											<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
+
+
+
+										</form>
+										
+										    	<form action="../anuuityupload/uplSamplingConso" method="post">
+															<button id="cheqdisbtn" name="cheqdis" class="mybutton2"
+																value="cheqdis">Upload File</button>
+														</form>
+										
+
+									</div>
+
+								</div>
+								<div class="col-md-6 col-lg-6 d-flex align-items-center"
+									style="height: fit-content;">
+
+									<div class="card-body p-4 p-lg-5 text-black">
+
+										<form action="../annuityExport/exportFileAnnuity"
+											method="post">
+
+											<div class="d-flex align-items-center mb-3 pb-1">
+												<i class="fas fa-download fa-2x me-3"
+													style="color: #ff6219;"></i> <span class="h1 fw-bold mb-0">Download</span>
+											</div>
+
+											<h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Download
+												Your Excel</h5>
+
+											<div class="form-outline" style="margin-bottom: 20px;">
+
+												<select name="annuityDropDown" id="dropdownfiles"
+													class="selectpicker show-menu-arrow form-control form-control-md ">
+
+													<option>FC24 File</option>
+													<option>Annuity File</option>
+
+												</select>
+											</div>
+
+
+											<div class="row">
+												<div class="col-md-6 mb-4">
+													<div class="form-outline">
+														<input type="date" name="startdate" id="form3Example1"
+															class="form-control" /> <label class="form-label"
+															for="form3Example1">Start Date</label>
+													</div>
+												</div>
+												<div class="col-md-6 mb-4">
+													<div class="form-outline">
+														<input type="date" name="enddate" class="form-control" />
+														<label class="form-label" for="form3Example2">End
+															Date </label>
+													</div>
+												</div>
+											</div>
+
+
+
+											<div class="row">
+
+												<div class="col-md-6 mb-4">
+													<div class="form-outline">
+														<input type="submit" class="mybutton2" style=""
+															formmethod="post" value="Download Report">
+													</div>
+												</div>
+
+											</div>
+
+										</form>
+										
+
+									</div>
+
+
+								</div>
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+		</section>
+
+		<%-- 		<div class="row ">
 			<div class="col-md-6 col-sm-6">
 				<h2 class="successmsg">${validationMessageass }</h2>
 				<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
@@ -114,7 +322,7 @@
 						value="Download Report">
 				</form>
 			</div>
-		</div>
+		</div> --%>
 	</div>
 </body>
 </html>

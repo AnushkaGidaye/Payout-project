@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Name Checking Case</title>
+<title>Policy List DE</title>
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 
@@ -42,76 +42,33 @@
 				style="margin-top: -2rem !important;">
 				<b>:: Reassign Task ::</b>
 			</div>
-			<br> <input type="hidden" name="status" id="status"
-				value="${ status }">
-			<form action="/Payoutprocess/SruProcess/allocation" method="post">
-				<div class="row task">
-					<div class="col-sm-4 col-md-4">
-						<div align="center">
-							<label style="margin-left: 100px"><b>Employee:</b></label> <select
-								name="dropdownuser" id="dropdownuser">
-								<option>--select--</option>
-								<c:forEach var="loginuser" items="${loginuser }">
-									<option value="${loginuser.getEmpid() }">${loginuser.getEmpid() }</option>
-								</c:forEach>
-							</select> <br> <br> <label style="margin-left: 100px"></label> <input
-								type="text" name="noofcases"
-								placeholder="Enter Number to allocate">
-						</div>
-					</div>
-					<div class="col-sm-4 col-md-4">
-						<div align="center">
-							<label><b>New Assignee:</b></label> <select name="newuser"
-								id="newuser">
-								<option>--select--</option>
-								<c:forEach var="userlist" items="${userlist }">
-									<option value="${userlist.getEmpid() }">${userlist.getEmpid() }</option>
-								</c:forEach>
-							</select> <br> <br>
-							<button type="submit" class="btn btn-outline-success"
-								id="allocate" name="allocate">Allocate</button>
-						</div>
-					</div>
-					<div class="col-sm-4 col-md-4">
+			<input type="hidden" name="status" id="status" value="${ status }">
+			<form action="#" method="post">
+				<div align="center">
+					<label><b>Policy No :</b></label> <input type="text"
+						name="policyno" id="policyno">
 
-						<label><b>Policy No :</b></label> <input type="text"
-							name="policyno" id="policyno">
+					<c:if test="${ status == 'dePool'}">
+						<button type="submit" formaction="../SruProcess/searchSru"
+							name="search" id="search" class="search searchData">Search</button>
+					</c:if>
+					<c:if test="${ status == 'discrepancyPool'}">
+						<button type="submit" formaction="../SruProcess/searchDiscrepancy"
+							name="search" id="search" class="search searchData">Search</button>
+					</c:if>
+					<c:if test="${ status == 'others'}">
+						<button type="submit" formaction="../SruProcess/searchOthers"
+							name="search" id="search" class="search searchData">Search</button>
+					</c:if>
 
+					<button type="submit" formaction="../SruProcess/toDoListSru"
+						name="reset" style="margin-right: 20px;" formmethod="get"
+						class="reset resetData">Reset</button>
 
-						<c:if test="${ status == 'dePool'}">
-							<button type="submit" formaction="../SruProcess/searchSru"
-								name="search">Search</button>
-						</c:if>
-						<c:if test="${ status == 'discrepancyPool'}">
-							<button type="submit"
-								formaction="../SruProcess/searchDiscrepancy" name="search">Search</button>
-						</c:if>
-						<c:if test="${ status == 'stopPaymentPool'}">
-							<button type="submit"
-								formaction="../SruProcess/searchStopPayemnt" name="search">Search</button>
-						</c:if>
-						<c:if test="${ status == 'unclaimPool'}">
-							<button type="submit" formaction="../SruProcess/searchUnclaim"
-								name="search">Search</button>
-						</c:if>
-
-
-						<br> <br>
-						<div align="center">
-							<button type="submit" formaction="../SruProcess/SruPage"
-								name="back" style="margin-right: 45px;" formmethod="get">Back</button>
-
-							<button type="submit" formaction="../SruProcess/toDoListSru"
-								name="reset" style="margin-right: 20px;" formmethod="get">Reset</button>
-
-						</div>
-					</div>
 				</div>
 			</form>
+
 		</div>
-
-		<br>
-
 		<div class="nidiv1">
 			<div class="panel-group">
 				<div class="panel panel-primary">
@@ -123,19 +80,21 @@
 							<table class="table niya">
 								<thead>
 									<tr class="clr" align="center">
-										<th><b>Serial No.</b></th>
-										<th><b>Policy no</b></th>
+										<th><b>Serial Number</b></th>
+										<th><b>Policy Number</b></th>
 										<th><b>Call id</b></th>
+										<th><b>Remarks</b></th>
 									</tr>
 								</thead>
 								<tbody id="print">
 									<c:forEach var="list" items="${ list }">
-										<tr align="center" id="myUL">
+										<tr align="left" id="myUL">
 											<td>${list.getSrno() }</td>
-											<td><b>Policy No :</b> <a
-												href="/Payoutprocess/SruProcess/policyDetailsSru?policyNo=${list.getPolicyno()}&Callid=${list.getCallid()}&Id=${list.getId()}">${list.getPolicyno() }</a>
+											<td><a
+												href="/Payoutprocess/SruProcess/policyDetailsSru?policyno=${list.getPolicyno()}&callid=${list.getCallid()}&Id=${list.getId()}&split=${list.getSplitPayment()}">${list.getPolicyno() }</a>
 											</td>
 											<td>${list.getCallid() }</td>
+											<td>${list.getRemarks() }</td>
 										</tr>
 									</c:forEach>
 								</tbody>
@@ -146,6 +105,5 @@
 			</div>
 		</div>
 	</div>
-
 </body>
 </html>

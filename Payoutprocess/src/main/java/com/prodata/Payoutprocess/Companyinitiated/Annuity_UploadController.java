@@ -18,12 +18,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.impl.AnnuityServicesImpl;
+import com.prodata.Payoutprocess.Service.impl.Annuity_GlQuery_Upload;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.AnnuityRepo;
 
 @Controller
 @RequestMapping("/anuuityupload")
 public class Annuity_UploadController {
 
+	@Autowired
+	AnnuityServicesImpl annuityServicesImpl;
+	
 	@Autowired
 	ApplicationContext context;
 
@@ -36,7 +42,7 @@ public class Annuity_UploadController {
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
 
-		jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='Y'");
+		jdbctemplate.update("update [payout].[dbo].[AnnuityFileName] set flag='Y'");
 		List<String> uploadList = annuityRepo.fetchFileName();
 		m.addAttribute("uploadList", uploadList);
 		return "Annuity";
@@ -56,26 +62,29 @@ public class Annuity_UploadController {
 		UploadProcessor fileProcessor = null;
 
 		if ("Basic D".equalsIgnoreCase(dropdownfiles)) {
+ 			fileProcessor = context.getBean(Annuity_BasicD_Upload.class);
+ 		} 
 
-			fileProcessor = context.getBean(BasicD_Upload.class);
+		else if ("EPM Annuity File".equalsIgnoreCase(dropdownfiles)) {
+ 			fileProcessor = context.getBean(Annuity_EPM_Upload.class);
+ 		}
 
-		} else if ("Epm File".equalsIgnoreCase(dropdownfiles)) {
-
-			fileProcessor = context.getBean(EpmFile_180_Upload.class);
-
-		} else if ("Gl Query".equalsIgnoreCase(dropdownfiles)) {
-
-			fileProcessor = context.getBean(GlQuery_Upload.class);
-
-		} else if ("Payin Payout File".equalsIgnoreCase(dropdownfiles)) {
-
-			fileProcessor = context.getBean(PayinPayout_Upload.class);
-
-		} else if ("Annuity File".equalsIgnoreCase(dropdownfiles)) {
-
-			fileProcessor = context.getBean(MainBaseFile_Upload.class);
-
-		} else {
+		else if ("Gl Query".equalsIgnoreCase(dropdownfiles)) {
+ 			fileProcessor = context.getBean(Annuity_GlQuery_Upload.class);
+ 		}
+		
+		else if ("Annuity Base file".equalsIgnoreCase(dropdownfiles)) {
+ 			fileProcessor = context.getBean(Annuity_Base_file_Upload.class);
+ 		}
+		else if ("IA Payout Quary".equalsIgnoreCase(dropdownfiles)) {
+ 			fileProcessor = context.getBean(Annuity_IA_Payout_Upload.class);
+ 		}
+//		else if ("EPM Annuity File".equalsIgnoreCase(dropdownfiles)) {
+//
+//			fileProcessor = context.getBean(Annuity_FileUpload.class);
+//
+//		}
+		else {
 
 			model.addAttribute("notvalidationMessageass", "Plase Select Dropdown");
 
@@ -103,17 +112,60 @@ public class Annuity_UploadController {
 
 			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");
 
-		} else if (response.equals("payout sucess")) {
+		} else if (response.equals("annuity sucess")) {
 
 			model.addAttribute("validationMessageass", "Annuity File Sucessfully Uploaded");
 
-		} else if (response.equals("column")) {
+		} 
+		else if (response.equals("IA sucess")) {
+
+			model.addAttribute("validationMessageass", "IA File Sucessfully Uploaded");
+
+		}
+		else if (response.equals("Annuity Base File sucess")) {
+
+			model.addAttribute("validationMessageass", "Annuity Base File Sucessfully Uploaded");
+
+		}
+		
+		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 
 		}
 		List<String> uploadList = annuityRepo.fetchFileName();
 		model.addAttribute("uploadList", uploadList);
-		return "BaseFile";
+		return "Annuity";
+	}
+	
+	
+	@PostMapping("/uplSamplingConso")
+	public String uplChequeDisbursal(Model m,@RequestParam("cheqdis") String cheqdis,HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+		
+		if(cheqdis.contains("cheqdis")) {
+			
+			int i;
+			i= annuityServicesImpl.upldischeq();
+			
+			jdbctemplate.update(
+					"update [payout].[dbo].[AnnuitySamplingConso] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbctemplate.update("update [payout].[dbo].[AnnuitySamplingConso] set upl_name = '" + userName + "'");
+			
+			jdbctemplate.update("update [payout].[dbo].[AnnuityFileName] set flag = 'N' where fileName = 'CHQ NAME CHKEICNG Status'");
+			
+			
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Annuity Sampling Conso File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Annuity Sampling Conso File uploaded Unsucessfully");
+			}
+			
+		}
+			return "Annuity";
+		
+			
 	}
 }

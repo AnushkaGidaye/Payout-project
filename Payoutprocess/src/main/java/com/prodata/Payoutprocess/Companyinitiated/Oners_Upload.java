@@ -76,6 +76,7 @@ public class Oners_Upload implements UploadProcessor {
 
 			uplfilesservice.insertonersdata(paramList, s);
 			companyinitiatedservice.onerscanso();
+			companyinitiatedservice.exeOneRsUploadQuery();
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='OneRs Cordys File'");
 
 		} catch (Exception e) {

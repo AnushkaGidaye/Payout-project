@@ -37,6 +37,8 @@ public class EmailCase_Upload implements UploadProcessor {
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
+				if (row.getCell(1) == null)
+					break;
 				String callid = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
 				String policyno = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 

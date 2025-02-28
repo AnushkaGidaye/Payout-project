@@ -13,8 +13,9 @@ public class SruModel {
 			splitIfscCode, splitFinalAmt, splitMicrCode, splitMergeIfsc, splitBankName, splitNmCode, splitBranchName,
 			splitPolicyNO, splitCallId, splitPayment, dePool, reOnePool, discrepancyPool, okToProcess, partialOK,
 			needToBeCheck, stopPayment, unclaim, paymentCreationPool, splitProductCode, splitPaymentReason,
-			splitPaymentType, splitRemarks, splitBankProof;
-
+			splitPaymentType, splitRemarks, splitBankProof, splitdiscripancytag, splitadddiscr, splitlocation,
+			splitgroupname, splitassignee, splitsubgroup, otherRemarks, splitTransactionNo, splitPrnNO,
+			splitotherRemarks,chqueType, notesbyAssignee ;
 	public SruModel() {
 
 	}
@@ -37,7 +38,7 @@ public class SruModel {
 			String splitBranchName, String splitPolicyNO, String splitCallId, String splitPayment, String dePool,
 			String reOnePool, String discrepancyPool, String okToProcess, String partialOK, String needToBeCheck,
 			String stopPayment, String unclaim, String paymentCreationPool, String splitProductCode,
-			String splitPaymentReason, String splitPaymentType, String splitRemarks, String splitBankProof) {
+			String splitPaymentReason, String splitPaymentType, String splitRemarks, String splitBankProof,String chqueType) {
 		super();
 		this.policyno = policyno;
 		this.callid = callid;
@@ -136,46 +137,7 @@ public class SruModel {
 		this.splitPaymentType = splitPaymentType;
 		this.splitRemarks = splitRemarks;
 		this.splitBankProof = splitBankProof;
-	}
-
-	public String getSplitProductCode() {
-		return splitProductCode;
-	}
-
-	public void setSplitProductCode(String splitProductCode) {
-		this.splitProductCode = splitProductCode;
-	}
-
-	public String getSplitPaymentReason() {
-		return splitPaymentReason;
-	}
-
-	public void setSplitPaymentReason(String splitPaymentReason) {
-		this.splitPaymentReason = splitPaymentReason;
-	}
-
-	public String getSplitPaymentType() {
-		return splitPaymentType;
-	}
-
-	public void setSplitPaymentType(String splitPaymentType) {
-		this.splitPaymentType = splitPaymentType;
-	}
-
-	public String getSplitRemarks() {
-		return splitRemarks;
-	}
-
-	public void setSplitRemarks(String splitRemarks) {
-		this.splitRemarks = splitRemarks;
-	}
-
-	public String getSplitBankProof() {
-		return splitBankProof;
-	}
-
-	public void setSplitBankProof(String splitBankProof) {
-		this.splitBankProof = splitBankProof;
+		this.chqueType = chqueType;
 	}
 
 	public String getPolicyno() {
@@ -914,6 +876,142 @@ public class SruModel {
 		this.paymentCreationPool = paymentCreationPool;
 	}
 
+	public String getSplitProductCode() {
+		return splitProductCode;
+	}
+
+	public void setSplitProductCode(String splitProductCode) {
+		this.splitProductCode = splitProductCode;
+	}
+
+	public String getSplitPaymentReason() {
+		return splitPaymentReason;
+	}
+
+	public void setSplitPaymentReason(String splitPaymentReason) {
+		this.splitPaymentReason = splitPaymentReason;
+	}
+
+	public String getSplitPaymentType() {
+		return splitPaymentType;
+	}
+
+	public void setSplitPaymentType(String splitPaymentType) {
+		this.splitPaymentType = splitPaymentType;
+	}
+
+	public String getSplitRemarks() {
+		return splitRemarks;
+	}
+
+	public void setSplitRemarks(String splitRemarks) {
+		this.splitRemarks = splitRemarks;
+	}
+
+	public String getSplitBankProof() {
+		return splitBankProof;
+	}
+
+	public void setSplitBankProof(String splitBankProof) {
+		this.splitBankProof = splitBankProof;
+	}
+
+	public String getSplitdiscripancytag() {
+		return splitdiscripancytag;
+	}
+
+	public void setSplitdiscripancytag(String splitdiscripancytag) {
+		this.splitdiscripancytag = splitdiscripancytag;
+	}
+
+	public String getSplitadddiscr() {
+		return splitadddiscr;
+	}
+
+	public void setSplitadddiscr(String splitadddiscr) {
+		this.splitadddiscr = splitadddiscr;
+	}
+
+	public String getSplitlocation() {
+		return splitlocation;
+	}
+
+	public void setSplitlocation(String splitlocation) {
+		this.splitlocation = splitlocation;
+	}
+
+	public String getSplitgroupname() {
+		return splitgroupname;
+	}
+
+	public void setSplitgroupname(String splitgroupname) {
+		this.splitgroupname = splitgroupname;
+	}
+
+	public String getSplitassignee() {
+		return splitassignee;
+	}
+
+	public void setSplitassignee(String splitassignee) {
+		this.splitassignee = splitassignee;
+	}
+
+	public String getSplitsubgroup() {
+		return splitsubgroup;
+	}
+
+	public void setSplitsubgroup(String splitsubgroup) {
+		this.splitsubgroup = splitsubgroup;
+	}
+
+	public String getOtherRemarks() {
+		return otherRemarks;
+	}
+
+	public void setOtherRemarks(String otherRemarks) {
+		this.otherRemarks = otherRemarks;
+	}
+
+	public String getSplitTransactionNo() {
+		return splitTransactionNo;
+	}
+
+	public void setSplitTransactionNo(String splitTransactionNo) {
+		this.splitTransactionNo = splitTransactionNo;
+	}
+
+	public String getSplitPrnNO() {
+		return splitPrnNO;
+	}
+
+	public void setSplitPrnNO(String splitPrnNO) {
+		this.splitPrnNO = splitPrnNO;
+	}
+
+	public String getSplitotherRemarks() {
+		return splitotherRemarks;
+	}
+
+	public void setSplitotherRemarks(String splitotherRemarks) {
+		this.splitotherRemarks = splitotherRemarks;
+	}
+
+	public String getChqueType() {
+		return chqueType;
+	}
+
+	public void setChqueType(String chqueType) {
+		this.chqueType = chqueType;
+	}
+
+	public String getNotesbyAssignee() {
+		return notesbyAssignee;
+	}
+
+	public void setNotesbyAssignee(String notesbyAssignee) {
+		this.notesbyAssignee = notesbyAssignee;
+	}
+
 	@Override
 	public String toString() {
 		return "SruModel [policyno=" + policyno + ", callid=" + callid + ", mailredate=" + mailredate + ", assignby="
@@ -947,7 +1045,16 @@ public class SruModel {
 				+ ", stopPayment=" + stopPayment + ", unclaim=" + unclaim + ", paymentCreationPool="
 				+ paymentCreationPool + ", splitProductCode=" + splitProductCode + ", splitPaymentReason="
 				+ splitPaymentReason + ", splitPaymentType=" + splitPaymentType + ", splitRemarks=" + splitRemarks
-				+ ", splitBankProof=" + splitBankProof + "]";
+				+ ", splitBankProof=" + splitBankProof + ", splitdiscripancytag=" + splitdiscripancytag
+				+ ", splitadddiscr=" + splitadddiscr + ", splitlocation=" + splitlocation + ", splitgroupname="
+				+ splitgroupname + ", splitassignee=" + splitassignee + ", splitsubgroup=" + splitsubgroup
+				+ ", otherRemarks=" + otherRemarks + ", splitTransactionNo=" + splitTransactionNo + ", splitPrnNO="
+				+ splitPrnNO + ", splitotherRemarks=" + splitotherRemarks + ", chqueType=" + chqueType
+				+ ", notesbyAssignee=" + notesbyAssignee + "]";
 	}
+
+
+
+
 
 }

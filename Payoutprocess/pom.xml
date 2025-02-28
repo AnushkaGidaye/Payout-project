@@ -20,10 +20,21 @@
 	</properties>
 	<dependencies>
 		<dependency>
+			<groupId>org.springframework.boot</groupId>
+      		<artifactId>spring-boot-starter-batch</artifactId>
+    	</dependency>
+		<dependency>
+			<groupId>org.springframework.batch.extensions</groupId>
+      		<artifactId>spring-batch-excel</artifactId>
+      		<version>0.1.1</version>
+    	</dependency>
+
+		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi-ooxml</artifactId>
 			<version>3.9</version>
 		</dependency>
+		 
 		<dependency>
 			<groupId>commons-dbcp</groupId>
 			<artifactId>commons-dbcp</artifactId>

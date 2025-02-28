@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.math.BigInteger;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -45,7 +46,7 @@ public class ChequeUploadServiceImpl implements ChequeUploadService {
 
 	@Override
 	public void insert_payoutContractLevel(String contractno, String assigneId, String assigneName, String clientNumber,
-			String policyStatus, Double suspensAmt, String custFullName, String custIndicator, String dateOfDeath,
+			String policyStatus, Double suspensAmt, String custFullName, String custIndicator, BigInteger dateOfDeath,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractno", contractno);

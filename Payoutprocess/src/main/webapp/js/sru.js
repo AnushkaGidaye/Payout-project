@@ -3,37 +3,83 @@ function getmaccountno(x) {
 }
 
 function onChangeDisc() {
-	
-	var remarks =$("#remarks").val();
-	
-	if(remarks == "Stop Payment pool" ){
-		
+
+	var remarks = $("#remarks").val();
+
+	if (remarks == "Stop Payment") {
+
 		document.getElementById('myFirstDialog2').style.display = "block";
-	
-	}
-	
-	
-	else if(remarks == "Unclaim Pool" ){
-		
+
+	} else if (remarks == "Unclaim") {
+
 		document.getElementById('myFirstDialog1').style.display = "block";
-	
+
+	} else if (remarks == "otherRemarks") {
+
+		document.getElementById('myFirstDialog3').style.display = "block";
+
 	}
 
-	
 }
 
 function dialogbox1_hide() {
-	
+
 	document.getElementById('show1').style.display = "none";
 
 }
 
 function dialogbox2_hide() {
-	
+
 	document.getElementById('show2').style.display = "none";
 
 }
-//-------------------------------------------------------------- Account Number Validation -------------------------------------------------------------
+
+function dialogbox3_hide() {
+
+	document.getElementById('show3').style.display = "none";
+
+}
+
+function onChangeDisc() {
+
+	var remarks = $("#splitRemarks").val();
+
+	if (remarks == "Stop Payment") {
+
+		document.getElementById('myFirstDialog5').style.display = "block";
+
+	} else if (remarks == "Unclaim") {
+
+		document.getElementById('myFirstDialog4').style.display = "block";
+
+	} else if (remarks == "splitotherRemarks") {
+
+		document.getElementById('myFirstDialog6').style.display = "block";
+
+	}
+
+}
+
+function dialogbox4_hide() {
+
+	document.getElementById('show4').style.display = "none";
+
+}
+
+function dialogbox5_hide() {
+
+	document.getElementById('show5').style.display = "none";
+
+}
+
+function dialogbox6_hide() {
+
+	document.getElementById('show6').style.display = "none";
+
+}
+
+// -------------------------------------------------------------- Account Number
+// Validation -------------------------------------------------------------
 
 var specialKeys = new Array();
 specialKeys.push(8); // Backspace
@@ -55,7 +101,7 @@ function IsAlphaNumeric(e) {
 			title : 'Error !',
 			content : 'Special Characters Not Allowed',
 			buttons : {
-				OK : function() {					
+				OK : function() {
 					return true;
 				}
 			}
@@ -64,235 +110,683 @@ function IsAlphaNumeric(e) {
 	}
 }
 
-//-------------------------------------------------------------- Account Number Validation -------------------------------------------------------------
+// -------------------------------------------------------------- Account Number
+// Validation -------------------------------------------------------------
 
-$(document).ready(function(){
-	
-	$("#vsavebtn").click(function() {
+$(document)
+		.ready(
+				function() {
 
-		var splitPolicyNO = $("#policyno").val();
-		var splitNreNro = $("#splitNreNro").val();
-		var splitPaymentMode = $("#splitPaymentMode").val();
-		var splitAccNo = $("#splitAccNo").val();
-		var splitIfscCode = $("#splitIfscCode").val();
-		var splitFinalAmt = $("#splitFinalAmt").val();
-		var splitCallId = $("#callid").val();
-		var splitMicrCode = $("#splitMicrCode").val();
-		var splitMergeIfsc = $("#splitMergeIfsc").val();
-		var splitBankName = $("#splitBankName").val();
-		var splitNmCode = $("#splitNmCode").val();
-		var splitBranchName = $("#splitBranchName").val();
-		
+					$("#namePageremarks").hide();
+					$("#trId").hide();
+					$("#divOtherRemarks").hide();
 
-		
-			$.ajax({
-				type: "GET",
-				url: "/Payoutprocess/SruProcess/insertSplitPayment",
-				data: {
-					
-						"splitPolicyNO" : splitPolicyNO,
-						"splitNreNro" : splitNreNro,
-						"splitPaymentMode" : splitPaymentMode,
-						"splitAccNo" : splitAccNo,
-						"splitIfscCode" : splitIfscCode,
-						"splitFinalAmt" : splitFinalAmt,
-						"splitCallId" : splitCallId,
-						"splitMicrCode" : splitMicrCode,
-						"splitMergeIfsc" : splitMergeIfsc,
-						"splitBankName" : splitBankName,
-						"splitNmCode" : splitNmCode,
-						"splitBranchName" : splitBranchName   
-				},
+					if ($("#holdCallId").val() == '') {
 
-				success: function(data) {
-	
-					$.confirm({
-						title: 'Success',
-						content: data,
-						buttons: {
-							OK: function() {
+						$("#divHold").hide();
 
-								document.getElementById('xyz').style.display = "none";
+					} else {
 
-								return true;
-							}
+						$("#divHold").show();
+					}
+
+					$("#search").click(function() {
+
+						if ($("#policyno").val() == '') {
+							$.confirm({
+								title : 'Error !',
+								content : 'Enter Policy Number',
+								buttons : {
+									OK : function() {
+										return true;
+									}
+								}
+							});
+							return false;
 						}
+
 					});
-					return false;
-				}
 
-			});
-		
-		return false;
+					$("#vsavebtn")
+							.click(
+									function() {
 
-	});
-	
-	
-	
-	
-	$('#nrenroind').change(function(){	
-		
-		if($("#nrenroind").val() == 'select') {
-			
-			$("#paymentmode option[value='select']").remove();
-			$("#paymentmode option[value='1']").remove();
-			$("#paymentmode option[value='B']").remove();
-			$("#paymentmode option[value='5']").remove();
-			$("#paymentmode option[value='E']").remove();
-			$("#paymentmode option[value='9']").remove();
-			$("#paymentmode option[value='F']").remove();
-			$("#paymentmode option[value='G']").remove();
-			$('#paymentmode').append('<option value="select">---- Select ----</option>');
-		}
-		
-		if($("#nrenroind").val() == 'NRE') {
-	
-			$("#paymentmode option[value='1']").remove();
-			$("#paymentmode option[value='B']").remove();
-			$("#paymentmode option[value='5']").remove();
-			$("#paymentmode option[value='E']").remove();
-			$("#paymentmode option[value='9']").remove();
-			$("#paymentmode option[value='F']").remove();
-			$("#paymentmode option[value='G']").remove();
-			$("#paymentmode option[value='select']").remove();
-			$('#paymentmode').append('<option value="select">---- Select ----</option>');
-			$('#paymentmode').append('<option value="F">DC-NRE</option>');
-			$('#paymentmode').append('<option value="G">NEFT-NRE</option>');
-		}
-		
-		if($("#nrenroind").val() == 'NRO') {
-			
-			$("#paymentmode option[value='F']").remove();
-			$("#paymentmode option[value='G']").remove();
-			$("#paymentmode option[value='1']").remove();
-			$("#paymentmode option[value='B']").remove();
-			$("#paymentmode option[value='5']").remove();
-			$("#paymentmode option[value='E']").remove();
-			$("#paymentmode option[value='9']").remove();
-			$("#paymentmode option[value='select']").remove();
-			$('#paymentmode').append('<option value="select">---- Select ----</option>');
-			$('#paymentmode').append('<option value="1">CHEQUE</option>');
-			$('#paymentmode').append('<option value="B">NEFT</option>');
-			$('#paymentmode').append('<option value="5">Direct Credit</option>');
-			$('#paymentmode').append('<option value="9">ECS</option>');
-			$('#paymentmode').append('<option value="E">AADHAR</option>');
-		}
-          if($("#nrenroind").val() == 'webReversal') {
-			
-			$("#paymentmode option[value='F']").remove();
-			$("#paymentmode option[value='G']").remove();
-			$("#paymentmode option[value='1']").remove();
-			$("#paymentmode option[value='B']").remove();
-			$("#paymentmode option[value='5']").remove();
-			$("#paymentmode option[value='E']").remove();
-			$("#paymentmode option[value='9']").remove();
-			$("#paymentmode option[value='select']").remove();
-			$('#paymentmode').append('<option value="select">---- Select ----</option>');
-			$('#paymentmode').append('<option value="A">EFT</option>');
-			
-		}
-		
-		});
-	
-$('#splitNreNro').change(function(){	
-		
-		if($("#splitNreNro").val() == 'select') {
-			
-			$("#splitPaymentMode option[value='select']").remove();
-			$("#splitPaymentMode option[value='1']").remove();
-			$("#splitPaymentMode option[value='B']").remove();
-			$("#splitPaymentMode option[value='5']").remove();
-			$("#splitPaymentMode option[value='E']").remove();
-			$("#splitPaymentMode option[value='9']").remove();
-			$("#splitPaymentMode option[value='F']").remove();
-			$("#splitPaymentMode option[value='G']").remove();
-			$('#splitPaymentMode').append('<option value="select">---- Select ----</option>');
-		}
-		
-		if($("#splitNreNro").val() == 'NRE') {
-	
-			$("#splitPaymentMode option[value='1']").remove();
-			$("#splitPaymentMode option[value='B']").remove();
-			$("#splitPaymentMode option[value='5']").remove();
-			$("#splitPaymentMode option[value='E']").remove();
-			$("#splitPaymentMode option[value='9']").remove();
-			$("#splitPaymentMode option[value='F']").remove();
-			$("#splitPaymentMode option[value='G']").remove();
-			$("#splitPaymentMode option[value='select']").remove();
-			$('#splitPaymentMode').append('<option value="select">---- Select ----</option>');
-			$('#splitPaymentMode').append('<option value="F">DC-NRE</option>');
-			$('#splitPaymentMode').append('<option value="G">NEFT-NRE</option>');
-		}
-		
-		if($("#splitNreNro").val() == 'NRO') {
-			
-			$("#splitPaymentMode option[value='F']").remove();
-			$("#splitPaymentMode option[value='G']").remove();
-			$("#splitPaymentMode option[value='1']").remove();
-			$("#splitPaymentMode option[value='B']").remove();
-			$("#splitPaymentMode option[value='5']").remove();
-			$("#splitPaymentMode option[value='E']").remove();
-			$("#splitPaymentMode option[value='9']").remove();
-			$("#splitPaymentMode option[value='select']").remove();
-			$('#splitPaymentMode').append('<option value="select">---- Select ----</option>');
-			$('#splitPaymentMode').append('<option value="1">CHEQUE</option>');
-			$('#splitPaymentMode').append('<option value="B">NEFT</option>');
-			$('#splitPaymentMode').append('<option value="5">Direct Credit</option>');
-			$('#splitPaymentMode').append('<option value="9">ECS</option>');
-			$('#splitPaymentMode').append('<option value="E">AADHAR</option>');
-		}
-          if($("#splitNreNro").val() == 'webReversal') {
-			
-			$("#splitPaymentMode option[value='F']").remove();
-			$("#splitPaymentMode option[value='G']").remove();
-			$("#splitPaymentMode option[value='1']").remove();
-			$("#splitPaymentMode option[value='B']").remove();
-			$("#splitPaymentMode option[value='5']").remove();
-			$("#splitPaymentMode option[value='E']").remove();
-			$("#splitPaymentMode option[value='9']").remove();
-			$("#splitPaymentMode option[value='select']").remove();
-			$('#splitPaymentMode').append('<option value="select">---- Select ----</option>');
-			$('#splitPaymentMode').append('<option value="A">EFT</option>');
-			
-		}
-		
-		});
-//-------------------------------------------------------------- Name match and Name not match -------------------------------------------------------------
-	
-	$("#newadddiscr").hide();
+										if ($("#yesAccSplit").is(":checked")) {
 
-	var onersName = $("#onersname").val();
-	var clientName = $("#customername").val();
+											if ($("#splitSelectChoice").val() == 'no'
+													&& $('#splitNreNro').val() == 'select') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Please Select NRE/NRO Indication',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
 
+											else if ($('#splitNreNro').val() != 'select') {
+												if ($("#splitPaymentMode")
+														.val() == 'select'
+														&& $(
+																"#splitSelectChoice")
+																.val() == 'no') {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'Please Select Payment Mode',
+																buttons : {
+																	OK : function() {
+																		return true;
+																	}
+																}
+															});
+													return false;
+												}
+											}
 
-	$("input[name=checkName]").click(function() {
-		if ($(this).val() == "Name Mismatch") {
-			$("#newadddiscr").show();
-			$("#newadddiscr").val("As per client Name " + clientName + " and as per oners Name " + onersName + " Name Mismatch.");
-		} else {
-			$("#newadddiscr").hide();
-		}
-	});
-	
-	
-//------------------------------------------------Split Payment----------------------------------------------------------------------------------------------------
-	
-	
-	$("#xyz").hide();
-	
-	$("#splitPyament").click(function() {
-		$("#xyz").show();
-	});
-	$("#close1").click(function() {
-		$("#xyz").hide();
-	});
-	
-//------------------------------------------------Radio Yes No Validation----------------------------------------------------------------------------------------------------
-	
-	var accountnumber = document.getElementById("accountnumber");
-	accountnumber.type = "password";
-	
-						$("input[name='accNo']").click(function() {
+											var splitaccno = $("#splitAccNo")
+													.val();
+											var splitvaccno = $("#splitVAccNo")
+													.val();
+											if (splitaccno != splitvaccno) {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Account Number Not Matched',
+															buttons : {
+																OK : function() {
+																	$(
+																			'#splitAccNo')
+																			.val(
+																					'')
+																	$(
+																			'#splitVAccNo')
+																			.val(
+																					'')
+																}
+															}
+														});
+												return false;
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($("#splitSelectChoice").val() == 'no'
+													&& $('#splitAccNo').val() == '') {
+
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Account Number Should Not Be Empty',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($('#splitPaymentMode').val() == '5'
+													|| $('#splitPaymentMode')
+															.val() == 'F') {
+												if ($("#splitAccNo").val().length != 12
+														&& $(
+																"#splitSelectChoice")
+																.val() == 'no') {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'Account Number must be 12 Digit',
+																buttons : {
+																	OK : function() {
+																		$(
+																				"#splitAccNo")
+																				.val(
+																						'');
+																		$(
+																				"#splitVAccNo")
+																				.val(
+																						'');
+																	}
+																}
+															});
+													return false;
+												}
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+											if ($("#splitSelectChoice").val() == 'no'
+													&& $("#splitIfscCode")
+															.val() == '') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'IFSC Code Should Not Be Empty',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											if ($('#splitPaymentMode').val() == 'B'
+													|| $('#splitPaymentMode')
+															.val() == 'G') {
+												if ($("#splitIfscCode").val().length != 11) {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'IFSC Code must be 11 Digit.',
+																buttons : {
+																	OK : function() {
+																		return true;
+																	}
+																}
+															});
+													return false;
+												}
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($("#splitSelectChoice").val() == 'no'
+													&& $("#splitFinalAmt")
+															.val() == '') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Please Enter Final Amount',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											if ($("#splitSelectChoice").val() == 'no'
+													&& $("#splitPaymentReason")
+															.val() == '') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Please Enter Payment Reason',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											if ($("#splitBankProof").val() == 'select'
+													&& $("#splitSelectChoice")
+															.val() == 'no') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Plese Select Bank Proof',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											var splitPolicyNO = $("#policyno")
+													.val();
+											var splitNreNro = $("#splitNreNro")
+													.val();
+											var splitPaymentMode = $(
+													"#splitPaymentMode").val();
+											var splitAccNo = $("#splitAccNo")
+													.val();
+											var splitIfscCode = $(
+													"#splitIfscCode").val();
+											var splitFinalAmt = $(
+													"#splitFinalAmt").val();
+											var splitCallId = $("#callid")
+													.val();
+											var splitMicrCode = $(
+													"#splitMicrCode").val();
+											var splitMergeIfsc = $(
+													"#splitMergeIfsc").val();
+											var splitBankName = $(
+													"#splitBankName").val();
+											var splitNmCode = $("#splitNmCode")
+													.val();
+											var splitBranchName = $(
+													"#splitBranchName").val();
+											var splitProductCode = $(
+													"#splitProductCode").val();
+											var splitPaymentReason = $(
+													"#splitPaymentReason")
+													.val();
+											var splitPaymentType = $(
+													"#splitPaymentType").val();
+											var splitRemarks = $(
+													"#splitRemarks").val();
+											var splitBankProof = $(
+													"#splitBankProof").val();
+											var Splitdiscripancytag = $(
+													"#splitdiscripancytag")
+													.val();
+											var splitadddiscr = $(
+													"#splitadddiscr").val();
+											var splitlocation = $(
+													"#splitlocation").val();
+											var splitgroupname = $(
+													"#splitgroupname").val();
+											var splitassignee = $(
+													"#splitassignee").val();
+											var splitsubgroup = $(
+													"#splitsubgroup").val();
+											var splitTransactionNo = $(
+													"#splitTransactionNo")
+													.val();
+											var splitPrnNO = $("#splitPrnNO")
+													.val();
+											var splitotherRemarks = $(
+													"#splitotherRemarks").val();
+
+											$
+													.ajax({
+														type : "GET",
+														url : "/Payoutprocess/SruProcess/insertSplitPayment",
+														data : {
+
+															"splitPolicyNO" : splitPolicyNO,
+															"splitNreNro" : splitNreNro,
+															"splitPaymentMode" : splitPaymentMode,
+															"splitAccNo" : splitAccNo,
+															"splitIfscCode" : splitIfscCode,
+															"splitFinalAmt" : splitFinalAmt,
+															"splitCallId" : splitCallId,
+															"splitMicrCode" : splitMicrCode,
+															"splitMergeIfsc" : splitMergeIfsc,
+															"splitBankName" : splitBankName,
+															"splitNmCode" : splitNmCode,
+															"splitBranchName" : splitBranchName,
+															"splitProductCode" : splitProductCode,
+															"splitPaymentReason" : splitPaymentReason,
+															"splitPaymentType" : splitPaymentType,
+															"splitRemarks" : splitRemarks,
+															"splitBankProof" : splitBankProof,
+															"splitdiscripancytag" : splitdiscripancytag,
+															"splitadddiscr" : splitadddiscr,
+															"splitlocation" : splitlocation,
+															"splitgroupname" : splitgroupname,
+															"splitassignee" : splitassignee,
+															"splitsubgroup" : splitsubgroup,
+															"splitTransactionNo" : splitTransactionNo,
+															"splitPrnNO" : splitPrnNO,
+															"splitotherRemarks" : splitotherRemarks
+
+														},
+
+														success : function(data) {
+
+															$
+																	.confirm({
+																		title : 'Success',
+																		content : data,
+																		buttons : {
+																			OK : function() {
+
+																				document
+																						.getElementById('xyz').style.display = "none";
+
+																				return true;
+																			}
+																		}
+																	});
+															return false;
+														}
+
+													});
+
+											return false;
+										}
+
+									});
+
+					$('#nrenroind')
+							.change(
+									function() {
+
+										if ($("#nrenroind").val() == 'select') {
+
+											$(
+													"#paymentmode option[value='select']")
+													.remove();
+											$("#paymentmode option[value='1']")
+													.remove();
+											$("#paymentmode option[value='B']")
+													.remove();
+											$("#paymentmode option[value='5']")
+													.remove();
+											$("#paymentmode option[value='E']")
+													.remove();
+											$("#paymentmode option[value='9']")
+													.remove();
+											$("#paymentmode option[value='F']")
+													.remove();
+											$("#paymentmode option[value='G']")
+													.remove();
+											$('#paymentmode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+										}
+
+										if ($("#nrenroind").val() == 'NRE') {
+
+											$("#paymentmode option[value='1']")
+													.remove();
+											$("#paymentmode option[value='B']")
+													.remove();
+											$("#paymentmode option[value='5']")
+													.remove();
+											$("#paymentmode option[value='E']")
+													.remove();
+											$("#paymentmode option[value='9']")
+													.remove();
+											$("#paymentmode option[value='F']")
+													.remove();
+											$("#paymentmode option[value='G']")
+													.remove();
+											$(
+													"#paymentmode option[value='select']")
+													.remove();
+											$('#paymentmode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="F">DC-NRE</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="G">NEFT-NRE</option>');
+										}
+
+										if ($("#nrenroind").val() == 'NRO') {
+
+											$("#paymentmode option[value='F']")
+													.remove();
+											$("#paymentmode option[value='G']")
+													.remove();
+											$("#paymentmode option[value='1']")
+													.remove();
+											$("#paymentmode option[value='B']")
+													.remove();
+											$("#paymentmode option[value='5']")
+													.remove();
+											$("#paymentmode option[value='E']")
+													.remove();
+											$("#paymentmode option[value='9']")
+													.remove();
+											$(
+													"#paymentmode option[value='select']")
+													.remove();
+											$('#paymentmode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="1">CHEQUE</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="B">NEFT</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="5">Direct Credit</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="9">ECS</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="E">AADHAR</option>');
+										}
+										if ($("#nrenroind").val() == 'webReversal') {
+
+											$("#paymentmode option[value='F']")
+													.remove();
+											$("#paymentmode option[value='G']")
+													.remove();
+											$("#paymentmode option[value='1']")
+													.remove();
+											$("#paymentmode option[value='B']")
+													.remove();
+											$("#paymentmode option[value='5']")
+													.remove();
+											$("#paymentmode option[value='E']")
+													.remove();
+											$("#paymentmode option[value='9']")
+													.remove();
+											$(
+													"#paymentmode option[value='select']")
+													.remove();
+											$('#paymentmode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+											$('#paymentmode')
+													.append(
+															'<option value="A">EFT</option>');
+
+										}
+
+									});
+
+					$('#splitNreNro')
+							.change(
+									function() {
+
+										if ($("#splitNreNro").val() == 'select') {
+
+											$(
+													"#splitPaymentMode option[value='select']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='1']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='B']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='5']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='E']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='9']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='F']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='G']")
+													.remove();
+											$('#splitPaymentMode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+										}
+
+										if ($("#splitNreNro").val() == 'NRE') {
+
+											$(
+													"#splitPaymentMode option[value='1']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='B']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='5']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='E']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='9']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='F']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='G']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='select']")
+													.remove();
+											$('#splitPaymentMode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="F">DC-NRE</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="G">NEFT-NRE</option>');
+										}
+
+										if ($("#splitNreNro").val() == 'NRO') {
+
+											$(
+													"#splitPaymentMode option[value='F']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='G']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='1']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='B']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='5']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='E']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='9']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='select']")
+													.remove();
+											$('#splitPaymentMode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="1">CHEQUE</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="B">NEFT</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="5">Direct Credit</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="9">ECS</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="E">AADHAR</option>');
+										}
+										if ($("#splitNreNro").val() == 'webReversal') {
+
+											$(
+													"#splitPaymentMode option[value='F']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='G']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='1']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='B']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='5']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='E']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='9']")
+													.remove();
+											$(
+													"#splitPaymentMode option[value='select']")
+													.remove();
+											$('#splitPaymentMode')
+													.append(
+															'<option value="select">---- Select ----</option>');
+											$('#splitPaymentMode')
+													.append(
+															'<option value="A">EFT</option>');
+
+										}
+
+									});
+					// --------------------------------------------------------------
+					// Name match and Name not match
+					// -------------------------------------------------------------
+
+					$("#newadddiscr").hide();
+
+					var onersName = $("#onersname").val();
+					var clientName = $("#customername").val();
+
+					$("input[name=checkName]").click(
+							function() {
+								if ($(this).val() == "Name Mismatch") {
+									$("#newadddiscr").show();
+									$("#newadddiscr").val(
+											"As per client Name " + clientName
+													+ " and as per oners Name "
+													+ onersName
+													+ " Name Mismatch.");
+								} else {
+									$("#newadddiscr").hide();
+								}
+							});
+
+					// ------------------------------------------------Split
+					// Payment----------------------------------------------------------------------------------------------------
+
+					$("#xyz").hide();
+
+					$("#splitPyament").click(function() {
+						$("#xyz").show();
+					});
+					$("#close1").click(function() {
+						$("#xyz").hide();
+					});
+
+					// ------------------------------------------------Radio Yes
+					// No
+					// Validation----------------------------------------------------------------------------------------------------
+
+					var accountnumber = document
+							.getElementById("accountnumber");
+					accountnumber.type = "password";
+
+					$("input[name='accNo']").click(function() {
 						if ($("#yesAcc").is(":checked")) {
 							$("#accountnumber").prop("readonly", false);
 							$("#accountnumber").css("background", "#ffffff");
@@ -301,7 +795,7 @@ $('#splitNreNro').change(function(){
 							$("#accountnumber").css("background", "#d9f6f6");
 						}
 					});
-							$("input[name='accVNo']").click(function() {
+					$("input[name='accVNo']").click(function() {
 						if ($("#yesVAcc").is(":checked")) {
 							$("#Vaccountnumber").prop("readonly", false);
 							$("#Vaccountnumber").css("background", "#ffffff");
@@ -364,7 +858,7 @@ $('#splitNreNro').change(function(){
 							$("#paymenttype").css("background", "#d9f6f6");
 						}
 					});
-		
+
 					$("input[name='nmCode']").click(function() {
 						if ($("#yesNm").is(":checked")) {
 							$("#nmcode").prop("readonly", false);
@@ -374,10 +868,12 @@ $('#splitNreNro').change(function(){
 							$("#nmcode").css("background", "#d9f6f6");
 						}
 					});
-//------------------------------------------------Acc no is null the all field data entry----------------------------------------------------------------------------------------------------
+					// ------------------------------------------------Acc no is
+					// null the all field data
+					// entry----------------------------------------------------------------------------------------------------
 
-                   if ($("#accountnumber").val() == '') {
-                	   
+					if ($("#accountnumber").val() == '') {
+
 						$("#accountnumber").prop("readonly", false);
 						$("#accountnumber").css("background", "#ffffff");
 						$("#Vaccountnumber").prop("readonly", false);
@@ -393,7 +889,7 @@ $('#splitNreNro').change(function(){
 						$("#paymenttype").prop("readonly", false);
 						$("#paymenttype").css("background", "#ffffff");
 						$("#radiobtn").hide();
-						$("#radiobtnacc").hide();
+						// $("#radiobtnacc").hide();
 						$("#radiobtnVacc").hide();
 						$("#radiobtnifsc").hide();
 						$("#radiobtnamt").hide();
@@ -402,479 +898,748 @@ $('#splitNreNro').change(function(){
 						$("#radiobtntype").hide();
 						$("#suspenseamt").prop("readonly", false);
 						$("#suspenseamt").css("background", "#ffffff");
-						
+
 					}
-	
-//-------------------------------------------------------------- Discrepancy hide and show -------------------------------------------------------------
 
-	$("#lablediscripancy").hide();
-	$("#discripancytag").hide();
-	$("#othersreason").hide();
-	$("#others").hide();
-	$("#adddiscr").hide();	
-	$("#trlocation").hide();
-	$("#trgrpname").hide();
-	$("#trsubgrp").hide();
-	$("#trassignee").hide();
-	$("#onersstatus").hide();
-	
-	$("#selectchoice").change(function() {
-		if ($("#selectchoice").val()=='yes') {
-			$("#lablediscripancy").show();
-			$("#discripancytag").show();
-			$("#othersreason").show();
-			$("#others").show();
-			$("#trlocation").show();
-			$("#trgrpname").show();
-			$("#trsubgrp").show();
-			$("#trassignee").show();
-			document.getElementById("statusCase").value = "Discrepancy";
-		
-		} 
-		else if ($('#selectchoice').val() == 'no') {
-			
-			$("#lablediscripancy").hide();
-			$("#discripancytag").hide();
-			$("#othersreason").hide();
-			$("#others").hide();
-			$("#trlocation").hide();
-			$("#trgrpname").hide();
-			$("#trsubgrp").hide();
-			$("#trassignee").hide();
-			document.getElementById("statusCase").value = "Process";
-			
-		}
+					// --------------------------------------------------------------
+					// Discrepancy hide and show
+					// -------------------------------------------------------------
 
-	});
-	
-	$("#others").click(function() {
-		if ($("input[name='others']").is(":checked")) {
-			$("#adddiscr").show();
-		} else {
-			$("#adddiscr").hide();
-		}
+					$("#lablediscripancy").hide();
+					$("#discripancytag").hide();
+					$("#othersreason").hide();
+					$("#others").hide();
+					$("#adddiscr").hide();
+					$("#trlocation").hide();
+					$("#trgrpname").hide();
+					$("#trsubgrp").hide();
+					$("#trassignee").hide();
+					$("#onersstatus").hide();
 
-	});
-	
-	//-------------------------------------------------------------- Assigned Id and Assigned name Validation -------------------------------------------------------------
-	
-	$("#trlanno").hide();
-	$("#tdnoc").hide();
-	$("#trloandate").hide();
-	
-	$("#assigneeId").blur(function(){
-		if ($('#assigneeId').val() != '') {
-			$("#tdnoc").show();
-		} else {
-			$("#tdnoc").hide();	
-		}
-	});
-	
-	$("input[name='noc']").click(function() {
-	if ($("#nocyes").is(":checked")) {
-		
-		$("#trlanno").show();
-		$("#trloandate").show();
-		
-		$("#accountnumber").val('');																																																																
-		$("#Vaccountnumber").val('');
-	    $("#ifscCode").val('');													
-		$("#mmicrCode").val('');
-		$("#bankname").val('');	
-		$("#mergeifsc").val('');	
-		$("#nmcode").val('');
-		$("#branchname").val('');
-		$("#nrenroind").val('select');
-		$("#paymentmode").val('select');
-		
-		$("#accountnumber").prop("readonly", false);
-		$("#accountnumber").css("background", "#ffffff");
-		$("#Vaccountnumber").prop("readonly", false);
-		$("#Vaccountnumber").css("background", "#ffffff");
-		$("#ifscCode").prop("readonly", false);
-		$("#ifscCode").css("background", "#ffffff");
-		
-	} else if ($("#nocno").is(":checked")) {
-		
-		$("#accountnumber").prop("readonly", true);
-		$("#accountnumber").css("background", "#d9f6f6");
-		$("#Vaccountnumber").prop("readonly", true);
-		$("#Vaccountnumber").css("background", "#d9f6f6");
-		$("#ifscCode").prop("readonly", true);
-		$("#ifscCode").css("background", "#d9f6f6");
-		$("#nrenroind").val("NRO");	
-			
-		var Str = {};
-		Str["assigneeId"] = $("#assigneeId").val();
-		$.ajax({				
-			type : "GET",
-			dataType : 'json',
-			url : "/Payoutprocess/validation/fetchnonocdata",
-			data : Str,
-			catche : false,
-			success : function(data) {													
-				for (var i = 0; i < data.length; i++) {
-						
-				$("#accountnumber").val(data[i].accountno),	
-				$("#Vaccountnumber").val(data[i].accountno),
-				$("#ifscCode").val(data[i].ifsccode)													
-				$("#mmicrCode").val(data[i].micrcode)
-				$("#bankname").val(data[i].bankname)
-				$("#nmcode").val(data[i].nmcode)
-				$("#branchname").val(data[i].branchname)
-				$("#mergeifsc").val(data[i].mergeifsc)		
-				
-				let text = data[i].ifsccode;
-				let ifsc = text.substring(0,4);					
-			    alert(ifsc)
-				if (ifsc != "ICICI") {
-					$("#paymentmode").val("NEFT");
-				} else {
-					$("#paymentmode").val("Direct Credit");
-				}
-				
-				}																										
-			}																						
-		});																																																																							
-		$("#trlanno").hide();
-		$("#trloandate").hide();								
-	}
-});
+					$("#selectchoice")
+							.change(
+									function() {
+										if ($("#selectchoice").val() == 'yes') {
+											$("#lablediscripancy").show();
+											$("#discripancytag").show();
+											$("#othersreason").show();
+											$("#others").show();
+											$("#trlocation").show();
+											$("#trgrpname").show();
+											$("#trsubgrp").show();
+											$("#trassignee").show();
+											document
+													.getElementById("statusCase").value = "Discrepancy";
 
-	
-	
-		
-//================================================ Save button validation ================================================================================================================================================	
-	
-         $("#save").click(function() {
-		 
+										} else if ($('#selectchoice').val() == 'no') {
 
-		 if ($("#remarkstatus").val() == 'Process' && $('#nrenroind').val() == 'select') {
-				$.confirm({
-					   title : 'Error !',
-						   content : 'Please Select NRE/NRO Indication',
-						   buttons : { 
-							   OK : function() {
-									return true;
-									            }
-								      }
-		                   });
-			      return false;
-		    }
+											$("#lablediscripancy").hide();
+											$("#discripancytag").hide();
+											$("#othersreason").hide();
+											$("#others").hide();
+											$("#trlocation").hide();
+											$("#trgrpname").hide();
+											$("#trsubgrp").hide();
+											$("#trassignee").hide();
+											document
+													.getElementById("statusCase").value = "Process";
 
-//------------------------------------------------------------------------------------------------------------------------------------------------------	
-		 
-		 if ($('#nrenroind').val() != 'select') {		
-				if ($("#paymentmode").val() == 'select') {
-					$.confirm({
-						   title : 'Error !',
-							   content : 'Please Select Payment Mode',
-							   buttons : { 
-								   OK : function() {
-										return true;
-										            }
-									      }
-			                      });
-					return false;
-				}
-			}
-			
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-		 
-		    if ($("#remarkstatus").val() == 'Process') {
-				if ($("#paymentmode").val() == 'select') {
-					$.confirm({
-						title : 'Error !',
-						content : 'Payment Mode Should not be Empty',
-						buttons : {
-							OK : function() {
-								return true;
-							}
+										}
+
+									});
+
+					$("#others").click(function() {
+						if ($("input[name='others']").is(":checked")) {
+							$("#adddiscr").show();
+						} else {
+							$("#adddiscr").hide();
+						}
+
+					});
+
+					// --------------------------------------------------------------
+					// Split Discrepancy hide and show
+					// -------------------------------------------------------------
+
+					$("#splitlablediscripancy").hide();
+					$("#splitdiscripancytag").hide();
+					$("#splitothersreason").hide();
+					$("#splitothers").hide();
+					$("#splitadddiscr").hide();
+					$("#splitTrlocation").hide();
+					$("#splitTrgrpname").hide();
+					$("#splitTrsubgrp").hide();
+					$("#splitTrassignee").hide();
+					// $("#onersstatus").hide();
+
+					$("#splitSelectChoice").change(function() {
+						if ($("#splitSelectChoice").val() == 'yes') {
+							$("#splitlablediscripancy").show();
+							$("#splitdiscripancytag").show();
+							$("#splitothersreason").show();
+							$("#splitothers").show();
+							$("#splitTrlocation").show();
+							$("#splitTrgrpname").show();
+							$("#splitTrsubgrp").show();
+							$("#splitTrassignee").show();
+							// document.getElementById("statusCase").value =
+							// "Discrepancy";
+
+						} else if ($('#splitSelectChoice').val() == 'no') {
+
+							$("#splitlablediscripancy").hide();
+							$("#splitdiscripancytag").hide();
+							$("#splitothersreason").hide();
+							$("#splitothers").hide();
+							$("#splitTrlocation").hide();
+							$("#splitTrgrpname").hide();
+							$("#splitTrsubgrp").hide();
+							$("#splitTrassignee").hide();
+							// document.getElementById("statusCase").value =
+							// "Process";
+
+						}
+
+					});
+
+					$("#splitothers").click(function() {
+						if ($("input[name='splitothers']").is(":checked")) {
+							$("#splitadddiscr").show();
+						} else {
+							$("#splitadddiscr").hide();
+						}
+
+					});
+
+					// --------------------------------------------------------------
+					// Assigned Id and Assigned name Validation
+					// -------------------------------------------------------------
+
+					$("#trlanno").hide();
+					$("#tdnoc").hide();
+					$("#trloandate").hide();
+
+					$("#assigneeId").blur(function() {
+						if ($('#assigneeId').val() != '') {
+							$("#tdnoc").show();
+						} else {
+							$("#tdnoc").hide();
 						}
 					});
-					return false;
-				}
-				
-			}
-		   	
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-			
-			var accno = $("#accountnumber").val();
-			var vaccno = $("#Vaccountnumber").val();
-			if (accno != vaccno) {
-				$.confirm({
-							title : 'Error !',
-							content : 'Please Enter Correct Account Number',
-							buttons : {
-								OK : function() {
-									$('#accountnumber').val('')
-									$('#Vaccountnumber').val('')
-								}
-							}
-						});
-				return false;
-			}
-		   
-//------------------------------------------------------------------------------------------------------------------------------------------------------    
-		    
-		 
-		    if ($("#remarkstatus").val() == 'Process' && $('#paymentmode').val() != '1') {
-			if ($("#Accountnumber").val() == '') {
-				$.confirm({
-					title : 'Error !',
-					content : 'Account Number Should not be Empty',
-					buttons : {
-						OK : function() {
-							return true;
-						}
-					}
+
+					$("input[name='noc']")
+							.click(
+									function() {
+										if ($("#nocyes").is(":checked")) {
+
+											$("#trlanno").show();
+											$("#trloandate").show();
+
+											$("#accountnumber").val('');
+											$("#Vaccountnumber").val('');
+											$("#ifscCode").val('');
+											$("#mmicrCode").val('');
+											$("#bankname").val('');
+											$("#mergeifsc").val('');
+											$("#nmcode").val('');
+											$("#branchname").val('');
+											$("#nrenroind").val('select');
+											$("#paymentmode").val('select');
+
+											$("#accountnumber").prop(
+													"readonly", false);
+											$("#accountnumber").css(
+													"background", "#ffffff");
+											$("#Vaccountnumber").prop(
+													"readonly", false);
+											$("#Vaccountnumber").css(
+													"background", "#ffffff");
+											$("#ifscCode").prop("readonly",
+													false);
+											$("#ifscCode").css("background",
+													"#ffffff");
+
+										} else if ($("#nocno").is(":checked")) {
+
+											$("#accountnumber").prop(
+													"readonly", true);
+											$("#accountnumber").css(
+													"background", "#d9f6f6");
+											$("#Vaccountnumber").prop(
+													"readonly", true);
+											$("#Vaccountnumber").css(
+													"background", "#d9f6f6");
+											$("#ifscCode").prop("readonly",
+													true);
+											$("#ifscCode").css("background",
+													"#d9f6f6");
+											$("#nrenroind").val("NRO");
+
+											var Str = {};
+											Str["assigneeId"] = $("#assigneeId")
+													.val();
+											$
+													.ajax({
+														type : "GET",
+														dataType : 'json',
+														url : "/Payoutprocess/validation/fetchnonocdata",
+														data : Str,
+														catche : false,
+														success : function(data) {
+															for (var i = 0; i < data.length; i++) {
+
+																		$(
+																				"#accountnumber")
+																				.val(
+																						data[i].accountno),
+																		$(
+																				"#Vaccountnumber")
+																				.val(
+																						data[i].accountno),
+																		$(
+																				"#ifscCode")
+																				.val(
+																						data[i].ifsccode)
+																$("#mmicrCode")
+																		.val(
+																				data[i].micrcode)
+																$("#bankname")
+																		.val(
+																				data[i].bankname)
+																$("#nmcode")
+																		.val(
+																				data[i].nmcode)
+																$("#branchname")
+																		.val(
+																				data[i].branchname)
+																$("#mergeifsc")
+																		.val(
+																				data[i].mergeifsc)
+
+																let text = data[i].ifsccode;
+																let ifsc = text
+																		.substring(
+																				0,
+																				4);
+
+																if (ifsc != "ICICI") {
+																	$(
+																			"#paymentmode")
+																			.val(
+																					"NEFT");
+																} else {
+																	$(
+																			"#paymentmode")
+																			.val(
+																					"Direct Credit");
+																}
+
+															}
+														}
+													});
+											$("#trlanno").hide();
+											$("#trloandate").hide();
+										}
+									});
+
+					// ================================================ Save
+					// button validation
+					// ================================================================================================================================================
+
+					$("#save")
+							.click(
+									function() {
+										if ($("#yesAcc").is(":checked")) {
+
+											if ($("#statusCase").val() == 'Process'
+													&& $('#nrenroind').val() == 'select') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Please Select NRE/NRO Indication',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($('#nrenroind').val() != 'select') {
+												if ($("#paymentmode").val() == 'select') {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'Please Select Payment Mode',
+																buttons : {
+																	OK : function() {
+																		return true;
+																	}
+																}
+															});
+													return false;
+												}
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											var accno = $("#accountnumber")
+													.val();
+											var vaccno = $("#Vaccountnumber")
+													.val();
+											if (accno != vaccno) {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Account Number Not Matched',
+															buttons : {
+																OK : function() {
+																	$(
+																			'#accountnumber')
+																			.val(
+																					'')
+																	$(
+																			'#Vaccountnumber')
+																			.val(
+																					'')
+																}
+															}
+														});
+												return false;
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($("#statusCase").val() == 'Process'
+													&& $('#accountnumber')
+															.val() == '') {
+
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Account Number Should Not Be Empty',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($('#paymentmode').val() == '5'
+													|| $('#paymentmode').val() == 'F') {
+												if ($("#Accountnumber").val().length != 12
+														&& $("#statusCase")
+																.val() == 'Process') {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'Account Number must be 12 Digit',
+																buttons : {
+																	OK : function() {
+																		$(
+																				"#Accountnumber")
+																				.val(
+																						'');
+																		$(
+																				"#Vaccountnumber")
+																				.val(
+																						'');
+																	}
+																}
+															});
+													return false;
+												}
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($('#paymentmode').val() == 'B'
+													|| $('#paymentmode').val() == 'G') {
+												if ($("#ifscCode").val().length != 11) {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'IFSC Code must be 11 Digit.',
+																buttons : {
+																	OK : function() {
+																		return true;
+																	}
+																}
+															});
+													return false;
+												}
+											}
+
+											var ifscCode = $("#mifscCode")
+													.val();
+
+											// Check if the fifth character is
+											// not
+											// '0'
+											if (ifscCode.charAt(4) !== '0'
+													&& $("#selectchoice").val() == "no") {
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'IFSC Fifth letter should be ZERO !!',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+
+												return false;
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($("#statusCase").val() == 'Process'
+													&& $("#ifscCode").val() == '') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'IFSC Code Should Not Be Empty',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											if ($("#statusCase").val() == 'Process'
+													&& $("#finalamt").val() == '') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Please Enter Final Amount',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											if ($("#statusCase").val() == 'Process'
+													&& $("#paymentreason")
+															.val() == '') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Please Enter Payment Reason',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+											if ($('#paymentmode').val() == '9') {
+												if ($("#mmicrCode").val() == '') {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'MICR Code Should Not Be Empty.',
+																buttons : {
+																	OK : function() {
+																		return true;
+																	}
+																}
+															});
+													return false;
+												}
+												if ($("#mmicrCode").val().length != 9) {
+													$
+															.confirm({
+																title : 'Error !',
+																content : 'MICR Code Should be 9 Digit.',
+																buttons : {
+																	OK : function() {
+																		$(
+																				"#ifscCode")
+																				.val(
+																						'');
+																		$(
+																				"#mmicrCode")
+																				.val(
+																						'');
+																		$(
+																				"#bankname")
+																				.val(
+																						'');
+																		$(
+																				"#nmcode")
+																				.val(
+																						'');
+																	}
+																}
+															});
+													return false;
+												} else if ($("#mmicrCode")
+														.val().length == 11
+														&& $("#bankname").val() == '') {
+													$("#mmicrCode").next()
+															.focus();
+													return false;
+												}
+												return true;
+											}
+
+											else if (!$("#mifscCode").val()
+													&& $("#mifscCode").val() != '00000000000'
+													&& $("#selectchoice").val() == "no") {
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'Invalid IFSC Code!',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+
+												return false;
+											}
+
+											else if ($("#mifscCode").val().length != 11
+													&& $("#selectchoice").val() == "no") {
+
+												$
+														.confirm({
+															title : 'Error!',
+															content : 'Please enter valid IFSC code it should be 11 digit!!!',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+
+												return false;
+											}
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+
+										}
+									});
+
+					$("#chequeType")
+							.blur(
+									function() {
+										var chequetype = $("#chequeType").val();
+										var Str = {
+											"chequetype" : chequetype
+										}; // name madhli value
+										$
+												.ajax({
+													type : "GET",
+													dataType : 'json',
+													url : "/Payoutprocess/freelook/getchequeDetails",
+													data : Str,
+													cache : false,
+													success : function(data) {
+																$("#gateway")
+																		.val(
+																				data.gateway),
+																$("#nmcode")
+																		.val(
+																				data.nmcode)
+													},
+													error : function(e) {
+																$("#gateway")
+																		.val(''),
+																$("#nmcode")
+																		.val('')
+
+														e
+													}
+
+												});
+									});
+
+					$("#clientid").attr('maxlength', '8');
+					$("#assigneeId").attr('maxlength', '8');
+					$("#ifscCode").attr('maxlength', '11');
+
 				});
-				return false;
-			}
-		}
-		    
-//------------------------------------------------------------------------------------------------------------------------------------------------------    
-		    
-		    if ($('#paymentmode').val() == '5' || $('#paymentmode').val() == 'F') {
-			if ($("#Accountnumber").val().length != 12 && $("#remarkstatus").val() == 'Process') {
-				$.confirm({
-					title : 'Error !',
-					content : 'Account Number must be 12 Digit',
-					buttons : {
-						OK : function() {
-							$("#Accountnumber").val('');
-							$("#Vaccountnumber").val('');
-						}
-					}
-				});
-				return false;
-			}
-		}
 
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-		    
-			if ($('#paymentmode').val() == 'B' || $('#paymentmode').val() == 'G') {
-				if ($("#ifscCode").val().length != 11) {
-					$.confirm({
-						   title : 'Error !',
-							   content : 'IFSC Code must be 11 Digit.',
-							   buttons : { 
-								   OK : function() {
-										return true;
-										            }
-									      }
-			                   });
-					   return false;
-				    }
-			     }
-				
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-			
-		    if ($('#paymentmode').val() == 'B' || $('#paymentmode').val() == 'G') {
-		    	if ($("#ifscCode").val() == '' && $("#remarkstatus").val() == 'Process') {		
-		    		$.confirm({
-		    			title : 'Error !',
-		    			content : 'IFSC Code Should Not Be Empty.',
-		    			buttons : {
-		    				OK : function() {
-		    					return true;
-		    				}
-		    			}
-		    		});
-		    		return false;
-		    	}
-		    	
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-		    	
-		    	
-		    	if ($("#ifscCode").val().length != 11) {		
-		    		$.confirm({
-		    			title : 'Error !',
-		    			content : 'IFSC Code Should be 11 digit.',
-		    			buttons : {
-		    				OK : function() {
-		    					$("#ifscCode").val('');
-		    					$("#mmicrCode").val('');
-		    					$("#bankname").val('');
-		    					$("#nmcode").val('');
-		    					$("#mergeifsc").val('');
-		    					$("#branchname").val('');
-		    				}
-		    			}
-		    		});		
-		    		return false;
-		    	}
-
-		    	else if ($("#ifscCode").val().length == 11 && $("#bankname").val() == '') {
-		    		$("#ifscCode").next().focus();
-		    		return false;
-		    	}
-
-		    	return true;
-		    }	
-    
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-                   
-    if ($('#paymentmode').val() == '9') {
-		if ($("#mmicrCode").val() == '') {
-			$.confirm({
-				title : 'Error !',
-				content : 'MICR Code Should Not Be Empty.',
-				buttons : {
-					OK : function() {
-						return true;
-					}
-				}
-			});
-			return false;
-		}
-		if ($("#mmicrCode").val().length != 9) {			
-			$.confirm({
-				title : 'Error !',
-				content : 'MICR Code Should be 9 Digit.',
-				buttons : {
-					OK : function() {
-						$("#ifscCode").val('');
-						$("#mmicrCode").val('');
-						$("#bankname").val('');
-						$("#nmcode").val('');
-					}
-				}
-			});			
-			return false;
-		}
-		else if ($("#mmicrCode").val().length == 11 && $("#bankname").val() == '') {
-			$("#mmicrCode").next().focus();
-			return false;
-		}
-		return true;
-	}
-    
-//------------------------------------------------------------------------------------------------------------------------------------------------------
-	
-    $('#paymentmode').click(function(){
-    	if($("#nrenroind").val() == 'select') {
-    		$.confirm({
-    			title : 'Error !',
-    			content : 'Please Select NRE/NRO Indication',
-    			buttons : {
-    				OK : function() {
-    					return true;
-    				}
-    			}
-    		});		
-    		return false;
-    	}
-    }); 
-  });    
-  });
-
-function fetchlocation(){
+function fetchlocation() {
 	var Str = {};
 	Str["location"] = $("#location").val();
-	$.ajax({				
+	$.ajax({
 		type : "GET",
 		dataType : 'json',
 		url : "/Payoutprocess/validation/fetchlocation",
 		data : Str,
 		catche : false,
-		success : function(data) {													
+		success : function(data) {
 			for (var i = 0; i < data.length; i++) {
-					
-			$("#groupname").val(data[i].groupname),	
-			$("#assigne").val(data[i].assignee),
-			$("#subgroup").val(data[i].subgroup)													
-			
-			
-			}																										
-		}																						
-	});					
-	
+
+				$("#groupname").val(data[i].groupname), $("#assigne").val(
+						data[i].assignee), $("#subgroup").val(data[i].subgroup)
+
+			}
+		}
+	});
+
+}
+
+function fetchlocation1() {
+	var Str = {};
+	Str["Splitlocation"] = $("#splitlocation").val();
+	$.ajax({
+		type : "GET",
+		dataType : 'json',
+		url : "/Payoutprocess/SruProcess/fetchlocation",
+		data : Str,
+		catche : false,
+		success : function(data) {
+			for (var i = 0; i < data.length; i++) {
+
+				$("#splitgroupname").val(data[i].splitgroupname), $(
+						"#splitassignee").val(data[i].splitassignee), $(
+						"#splitsubgroup").val(data[i].splitsubgroup)
+
+			}
+		}
+	});
+
 }
 
 function getIfscDetails(x) {
 	var ifsc = x.value;
-	
+
 	if (ifsc.length == 11) {
-		
-			$.get("/Payoutprocess/validation/getIfscDetails",
-							{
-								"ifsc" : ifsc
-							},   
-							function(data) {
-								if (!data) {
-									$.confirm({
-										title : 'Error !',
-										content : 'Invalid Dc Mode',
-										buttons : {
-											OK : function() {
-												$("#ifscCode").val('');
-												$("#mmicrCode").val('');
-												$("#bankname").val('');
-												$("#nmcode").val('');
-												$("#mergeifsc").val('');
-												$("#branchname").val('');
-												
-								
-											}
-										}
-									});
-									return false;
-								} else {
-									
-									document.getElementById("mmicrCode").value = data.micrcode;
-									document.getElementById("bankname").value = data.bankname;
-									document.getElementById("nmcode").value = data.nmcode;
-									document.getElementById("mergeifsc").value = data.mergeifsc;
-									document.getElementById("branchname").value = data.branchname;
-									
-									
-								}
-							});
-	      
+
+		$.get("/Payoutprocess/validation/getIfscDetails", {
+			"ifsc" : ifsc
+		}, function(data) {
+			if (!data) {
+				$.confirm({
+					title : 'Error !',
+					content : 'Invalid Dc Mode',
+					buttons : {
+						OK : function() {
+							$("#ifscCode").val('');
+							$("#mmicrCode").val('');
+							$("#bankname").val('');
+							$("#nmcode").val('');
+							$("#mergeifsc").val('');
+							$("#branchname").val('');
+
+						}
+					}
+				});
+				return false;
+			} else {
+
+				document.getElementById("mmicrCode").value = data.micrcode;
+				document.getElementById("bankname").value = data.bankname;
+				document.getElementById("nmcode").value = data.nmcode;
+				document.getElementById("mergeifsc").value = data.mergeifsc;
+				document.getElementById("branchname").value = data.branchname;
+
+			}
+		});
+
 	}
 }
+
+// function getIfscDetails(x) {
+// var ifsc = x.value;
+//
+// // Check if IFSC code starts with "ICIC"
+// if (ifsc.startsWith("ICIC")) {
+// $("#mmicrCode").val('');
+// $("#bankname").val('ICICI BANK');
+// $("#nmcode").val('000229000');
+// $("#mergeifsc").val('');
+// $("#branchname").val('');
+// } else if (ifsc.length == 11) {
+// $.get("/Payoutprocess/validation/getIfscDetails", {
+// "ifsc" : ifsc
+// }, function(data) {
+// if (!data) {
+// $.confirm({
+// title : 'Error !',
+// content : 'Invalid Dc Mode',
+// buttons : {
+// OK : function() {
+// $("#ifscCode").val('');
+// $("#mmicrCode").val('');
+// $("#bankname").val('');
+// $("#nmcode").val('');
+// $("#mergeifsc").val('');
+// $("#branchname").val('');
+// }
+// }
+// });
+// return false;
+// } else {
+// $("#mmicrCode").val(data.micrcode);
+// $("#bankname").val(data.bankname);
+// $("#nmcode").val(data.nmcode);
+// $("#mergeifsc").val(data.mergeifsc);
+// $("#branchname").val(data.branchname);
+// }
+// });
+// }
+// }
 
 function getsplitIfscCode(x) {
 	var splitIfsc = x.value;
-	alert(splitIfsc)
-	
+
 	if (splitIfsc.length == 11) {
-		
-			$.get("/Payoutprocess/SruProcess/getIfscDetails",
-							{
-								"splitIfsc" : splitIfsc
-							},   
-							function(data) {
-								if (!data) {
-									$.confirm({
-										title : 'Error !',
-										content : 'Invalid Dc Mode',
-										buttons : {
-											OK : function() {
-											
-												
-												$("#splitIfscCode").val('');
-												$("#splitMicrCode").val('');
-												$("#splitBankName").val('');
-												$("#splitNmCode").val('');
-												$("#splitMergeIfsc").val('');
-												$("#splitBranchName").val('');
-											}
+
+		$
+				.get(
+						"/Payoutprocess/SruProcess/getIfscDetails",
+						{
+							"splitIfsc" : splitIfsc
+						},
+						function(data) {
+							if (!data) {
+								$.confirm({
+									title : 'Error !',
+									content : 'Invalid Dc Mode',
+									buttons : {
+										OK : function() {
+
+											$("#splitIfscCode").val('');
+											$("#splitMicrCode").val('');
+											$("#splitBankName").val('');
+											$("#splitNmCode").val('');
+											$("#splitMergeIfsc").val('');
+											$("#splitBranchName").val('');
 										}
-									});
-									return false;
-								} else {
-									
-									
-									document.getElementById("splitMicrCode").value = data.micrcode;
-									document.getElementById("splitBankName").value = data.bankname;
-									document.getElementById("splitNmCode").value = data.nmcode;
-									document.getElementById("splitMergeIfsc").value = data.mergeifsc;
-									document.getElementById("splitBranchName").value = data.branchname;
-								}
-							});
-	      
+									}
+								});
+								return false;
+							} else {
+
+								document.getElementById("splitMicrCode").value = data.micrcode;
+								document.getElementById("splitBankName").value = data.bankname;
+								document.getElementById("splitNmCode").value = data.nmcode;
+								document.getElementById("splitMergeIfsc").value = data.mergeifsc;
+								document.getElementById("splitBranchName").value = data.branchname;
+							}
+						});
+
 	}
 }
-

@@ -7,74 +7,7 @@ public class Cheque {
 			ageing, escage, tatstatus, recvdby, callsourceref, prodcode, nri, recvdtime, callalerts, modeofdispatch,
 			expresspayout, agentid, advisorname, affinitynonaffinity, processname, srno, uplstatus, customername,
 			assignedid, assignedname, ifsccode, micrcode, nmcode, mergeifsc, branchname, bankname, accountno,
-			modeofpayment, groupname, subgroup, assignee;
-
-	public Cheque() {
-
-	}
-
-	public Cheque(String callid, String recvddatedateformat, String calltype, String subtype, String callcategory,
-			String policyno, String owner, String callsource, String location1, String state, String calldesc,
-			String custid, String applicationno, String callstatus, String tatdate, String expectedclosuredatetime,
-			String todaydate, String committat, String days, String ageing, String escage, String tatstatus,
-			String recvdby, String callsourceref, String prodcode, String nri, String recvdtime, String callalerts,
-			String modeofdispatch, String expresspayout, String agentid, String advisorname, String affinitynonaffinity,
-			String processname, String srno, String uplstatus, String customername, String assignedid,
-			String assignedname, String ifsccode, String micrcode, String nmcode, String mergeifsc, String branchname,
-			String bankname, String accountno, String modeofpayment, String groupname, String sungroup,
-			String assignee) {
-		super();
-		this.callid = callid;
-		this.recvddatedateformat = recvddatedateformat;
-		this.calltype = calltype;
-		this.subtype = subtype;
-		this.callcategory = callcategory;
-		this.policyno = policyno;
-		this.owner = owner;
-		this.callsource = callsource;
-		this.location1 = location1;
-		this.state = state;
-		this.calldesc = calldesc;
-		this.custid = custid;
-		this.applicationno = applicationno;
-		this.callstatus = callstatus;
-		this.tatdate = tatdate;
-		this.expectedclosuredatetime = expectedclosuredatetime;
-		this.todaydate = todaydate;
-		this.committat = committat;
-		this.days = days;
-		this.ageing = ageing;
-		this.escage = escage;
-		this.tatstatus = tatstatus;
-		this.recvdby = recvdby;
-		this.callsourceref = callsourceref;
-		this.prodcode = prodcode;
-		this.nri = nri;
-		this.recvdtime = recvdtime;
-		this.callalerts = callalerts;
-		this.modeofdispatch = modeofdispatch;
-		this.expresspayout = expresspayout;
-		this.agentid = agentid;
-		this.advisorname = advisorname;
-		this.affinitynonaffinity = affinitynonaffinity;
-		this.processname = processname;
-		this.srno = srno;
-		this.uplstatus = uplstatus;
-		this.customername = customername;
-		this.assignedid = assignedid;
-		this.assignedname = assignedname;
-		this.ifsccode = ifsccode;
-		this.micrcode = micrcode;
-		this.nmcode = nmcode;
-		this.mergeifsc = mergeifsc;
-		this.branchname = branchname;
-		this.bankname = bankname;
-		this.accountno = accountno;
-		this.modeofpayment = modeofpayment;
-		this.groupname = groupname;
-		this.subgroup = sungroup;
-		this.assignee = assignee;
-	}
+			modeofpayment, groupname, subgroup, assignee, oldPrnRecon, reconStatus;
 
 	public String getCallid() {
 		return callid;
@@ -476,9 +409,158 @@ public class Cheque {
 		this.assignee = assignee;
 	}
 
+	public String getOldPrnRecon() {
+		return oldPrnRecon;
+	}
+
+	public void setOldPrnRecon(String oldPrnRecon) {
+		this.oldPrnRecon = oldPrnRecon;
+	}
+
+	public String getReconStatus() {
+		return reconStatus;
+	}
+
+	public void setReconStatus(String reconStatus) {
+		this.reconStatus = reconStatus;
+	}
+	
+	
+	
+	
+
+	
+	public Cheque(String callid, String recvddatedateformat, String calltype, String subtype, String callcategory,
+			String policyno, String owner, String callsource, String location1, String state, String calldesc,
+			String custid, String applicationno, String callstatus, String tatdate, String expectedclosuredatetime,
+			String todaydate, String committat, String days, String ageing, String escage, String tatstatus,
+			String recvdby, String callsourceref, String prodcode, String nri, String recvdtime, String callalerts,
+			String modeofdispatch, String expresspayout, String agentid, String advisorname, String affinitynonaffinity,
+			String processname, String srno, String uplstatus, String customername, String assignedid,
+			String assignedname, String ifsccode, String micrcode, String nmcode, String mergeifsc, String branchname,
+			String bankname, String accountno, String modeofpayment, String groupname, String subgroup, String assignee,
+			String oldPrnRecon, String reconStatus) {
+		super();
+		this.callid = callid;
+		this.recvddatedateformat = recvddatedateformat;
+		this.calltype = calltype;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.policyno = policyno;
+		this.owner = owner;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.state = state;
+		this.calldesc = calldesc;
+		this.custid = custid;
+		this.applicationno = applicationno;
+		this.callstatus = callstatus;
+		this.tatdate = tatdate;
+		this.expectedclosuredatetime = expectedclosuredatetime;
+		this.todaydate = todaydate;
+		this.committat = committat;
+		this.days = days;
+		this.ageing = ageing;
+		this.escage = escage;
+		this.tatstatus = tatstatus;
+		this.recvdby = recvdby;
+		this.callsourceref = callsourceref;
+		this.prodcode = prodcode;
+		this.nri = nri;
+		this.recvdtime = recvdtime;
+		this.callalerts = callalerts;
+		this.modeofdispatch = modeofdispatch;
+		this.expresspayout = expresspayout;
+		this.agentid = agentid;
+		this.advisorname = advisorname;
+		this.affinitynonaffinity = affinitynonaffinity;
+		this.processname = processname;
+		this.srno = srno;
+		this.uplstatus = uplstatus;
+		this.customername = customername;
+		this.assignedid = assignedid;
+		this.assignedname = assignedname;
+		this.ifsccode = ifsccode;
+		this.micrcode = micrcode;
+		this.nmcode = nmcode;
+		this.mergeifsc = mergeifsc;
+		this.branchname = branchname;
+		this.bankname = bankname;
+		this.accountno = accountno;
+		this.modeofpayment = modeofpayment;
+		this.groupname = groupname;
+		this.subgroup = subgroup;
+		this.assignee = assignee;
+		this.oldPrnRecon = oldPrnRecon;
+		this.reconStatus = reconStatus;
+	}
+
+	public Cheque(String callid, String recvddatedateformat, String calltype, String subtype, String callcategory,
+			String policyno, String owner, String callsource, String location1, String state, String calldesc,
+			String custid, String applicationno, String callstatus, String tatdate, String expectedclosuredatetime,
+			String todaydate, String committat, String days, String ageing, String escage, String tatstatus,
+			String recvdby, String callsourceref, String prodcode, String nri, String recvdtime, String callalerts,
+			String modeofdispatch, String expresspayout, String agentid, String advisorname, String affinitynonaffinity,
+			String processname, String srno, String uplstatus, String customername, String assignedid,
+			String assignedname, String ifsccode, String micrcode, String nmcode, String mergeifsc, String branchname,
+			String bankname, String accountno, String modeofpayment, String groupname, String sungroup,
+			String assignee) {
+		super();
+		this.callid = callid;
+		this.recvddatedateformat = recvddatedateformat;
+		this.calltype = calltype;
+		this.subtype = subtype;
+		this.callcategory = callcategory;
+		this.policyno = policyno;
+		this.owner = owner;
+		this.callsource = callsource;
+		this.location1 = location1;
+		this.state = state;
+		this.calldesc = calldesc;
+		this.custid = custid;
+		this.applicationno = applicationno;
+		this.callstatus = callstatus;
+		this.tatdate = tatdate;
+		this.expectedclosuredatetime = expectedclosuredatetime;
+		this.todaydate = todaydate;
+		this.committat = committat;
+		this.days = days;
+		this.ageing = ageing;
+		this.escage = escage;
+		this.tatstatus = tatstatus;
+		this.recvdby = recvdby;
+		this.callsourceref = callsourceref;
+		this.prodcode = prodcode;
+		this.nri = nri;
+		this.recvdtime = recvdtime;
+		this.callalerts = callalerts;
+		this.modeofdispatch = modeofdispatch;
+		this.expresspayout = expresspayout;
+		this.agentid = agentid;
+		this.advisorname = advisorname;
+		this.affinitynonaffinity = affinitynonaffinity;
+		this.processname = processname;
+		this.srno = srno;
+		this.uplstatus = uplstatus;
+		this.customername = customername;
+		this.assignedid = assignedid;
+		this.assignedname = assignedname;
+		this.ifsccode = ifsccode;
+		this.micrcode = micrcode;
+		this.nmcode = nmcode;
+		this.mergeifsc = mergeifsc;
+		this.branchname = branchname;
+		this.bankname = bankname;
+		this.accountno = accountno;
+		this.modeofpayment = modeofpayment;
+		this.groupname = groupname;
+		this.subgroup = sungroup;
+		this.assignee = assignee;
+	}
+
 	@Override
 	public String toString() {
-		return "cnc [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype=" + calltype
+		return "Cheque [callid=" + callid + ", recvddatedateformat=" + recvddatedateformat + ", calltype=" + calltype
 				+ ", subtype=" + subtype + ", callcategory=" + callcategory + ", policyno=" + policyno + ", owner="
 				+ owner + ", callsource=" + callsource + ", location1=" + location1 + ", state=" + state + ", calldesc="
 				+ calldesc + ", custid=" + custid + ", applicationno=" + applicationno + ", callstatus=" + callstatus
@@ -493,7 +575,11 @@ public class Cheque {
 				+ ", micrcode=" + micrcode + ", nmcode=" + nmcode + ", mergeifsc=" + mergeifsc + ", branchname="
 				+ branchname + ", bankname=" + bankname + ", accountno=" + accountno + ", modeofpayment="
 				+ modeofpayment + ", groupname=" + groupname + ", subgroup=" + subgroup + ", assignee=" + assignee
-				+ "]";
+				+ ", oldPrnRecon=" + oldPrnRecon + ", reconStatus=" + reconStatus + "]";
+	}
+
+	public Cheque() {
+
 	}
 
 }

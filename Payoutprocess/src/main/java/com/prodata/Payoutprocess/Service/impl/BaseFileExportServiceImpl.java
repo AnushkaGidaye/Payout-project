@@ -22,15 +22,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.BaseFileExportService;
-import com.prodata.Payoutprocess.model.ExportBulkCallCreation;
 import com.prodata.Payoutprocess.model.ExportFC24;
 import com.prodata.Payoutprocess.model.ExportHoldBifurcation;
 import com.prodata.Payoutprocess.model.ExportIBankManual;
 import com.prodata.Payoutprocess.model.ExportMandateVerification;
+import com.prodata.Payoutprocess.model.ExportOneRsData;
 import com.prodata.Payoutprocess.model.ExportPayoutFile;
+import com.prodata.Payoutprocess.model.ExportReferToIpru;
 import com.prodata.Payoutprocess.model.ExportSummaryBaseFile;
+import com.prodata.Payoutprocess.model.Export_BulkCallCreation;
+import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
+import com.prodata.Payoutprocess.model.Export_MandateAttachFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile;
+import com.prodata.Payoutprocess.model.Export_SamplingFile_Second;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
+import com.prodata.Payoutprocess.model.ExportcallClosure;
 import com.prodata.Payoutprocess.repo.BaseFileExportRepo;
 
 @Service
@@ -220,7 +226,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/Payout/Coinitiated Export/PayMandateATTPayment/Pay_Mandate_ATT_Payment_CR_FC24_"
+				"//192.168.6.211//upload/Payout/Coinitiated Export/Payment Creation/Pay_Mandate_ATT_Payment_CR_FC24_"
 						+ today + ".xlsx")) {
 
 			workbook.write(outputStream);
@@ -247,7 +253,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 			int offset = index * 1000;
 			rownum = rownum + 1000;
 
-			List<ExportBulkCallCreation> payoutlist = companyinitiatedexportrepo.exportbulkcall(startdate, enddate,
+			List<Export_BulkCallCreation> payoutlist = companyinitiatedexportrepo.exportbulkcall(startdate, enddate,
 					offset, rownum);
 
 			createbulkcall(payoutlist, startdate, enddate, index);
@@ -256,7 +262,7 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 
 	}
 
-	public void createbulkcall(List<ExportBulkCallCreation> transactionList, String startdate, String enddate,
+	public void createbulkcall(List<Export_BulkCallCreation> transactionList, String startdate, String enddate,
 			int index) {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
@@ -464,8 +470,260 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 	}
 
 	@Override
-	public List<Export_SamplingFile> productivity(String startdate, String enddate) {
-		return companyinitiatedexportrepo.productivity(startdate, enddate);
+	public List<Export_SamplingFile> productivityOkCases(String startdate, String enddate) {
+		return companyinitiatedexportrepo.productivityOkCases(startdate, enddate);
 	}
 
+	@Override
+	public List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate) {
+		return companyinitiatedexportrepo.productivityDiscrepancyCases(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> okToProcessStatusFile() {
+		return companyinitiatedexportrepo.okToProcessStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkStatusFile() {
+		return companyinitiatedexportrepo.partialOkStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckStatusFile() {
+		return companyinitiatedexportrepo.needToBeCheckStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> oneRsNotDoneStatusFile() {
+		return companyinitiatedexportrepo.oneRsNotDoneStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> discrepancyCaseStatusFile() {
+		return companyinitiatedexportrepo.discrepancyCaseStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> noMandate() {
+		return companyinitiatedexportrepo.noMandate();
+	}
+
+	@Override
+	public List<Export_SamplingFile> CheckingOkCases() {
+		return companyinitiatedexportrepo.CheckingOkCases();
+	}
+
+	@Override
+	public List<Export_SamplingFile> CheckingDiscrepancyCases() {
+		return companyinitiatedexportrepo.CheckingDiscrepancyCases();
+	}
+
+	@Override
+	public List<Export_SamplingFile_Second> samplingConsoReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.samplingConsoReport(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkPendingStatusFile() {
+		return companyinitiatedexportrepo.partialOkPendingStatusFile();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckPendingStatusFile() {
+		return companyinitiatedexportrepo.needToBeCheckPendingStatusFile();
+	}
+	@Override
+	public List<Export_SamplingFile> dataEntryStatusFile() {
+		return companyinitiatedexportrepo.dataEntryStatusFile();
+		}
+
+
+	@Override
+	public List<Export_SamplingFile> dataEntryPendingStatusFile() {
+		return companyinitiatedexportrepo.dataEntryPendingStatusFile();
+		}
+
+
+	@Override
+	public List<Export_SamplingFile> SamplingConsoReport() {
+		return companyinitiatedexportrepo.SamplingConsoReport();
+	}
+	
+	@Override
+	public List<Export_SamplingFile> okToProcessStatusFileT04() {
+		return companyinitiatedexportrepo.okToProcessStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> CheckingOkCasesT04() {
+		return companyinitiatedexportrepo.CheckingOkCasesT04();
+
+	}
+
+	@Override
+	public List<Export_SamplingFile> CheckingDiscrepancyCasesT04() {
+		return companyinitiatedexportrepo.CheckingDiscrepancyCasesT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkStatusFileT04() {
+		return companyinitiatedexportrepo.partialOkStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> partialOkPendingStatusFileT04() {
+		return companyinitiatedexportrepo.partialOkPendingStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckStatusFileT04() {
+		return companyinitiatedexportrepo.needToBeCheckStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> needToBeCheckPendingStatusFileT04() {
+		return companyinitiatedexportrepo.needToBeCheckPendingStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> oneRsNotDoneStatusFileT04() {
+		return companyinitiatedexportrepo.oneRsNotDoneStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> discrepancyCaseStatusFileT04() {
+		return companyinitiatedexportrepo.discrepancyCaseStatusFileT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> noMandateT04() {
+		return companyinitiatedexportrepo.noMandateT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> SamplingConsoReportT04() {
+		return companyinitiatedexportrepo.SamplingConsoReportT04();
+	}
+
+	@Override
+	public List<Export_SamplingFile> referToIpruT04() {
+		return companyinitiatedexportrepo.referToIpruT04();
+		}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportOKCase(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportDiscrepancyCase(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportOkCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportOkCase(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_SamplingFile> co_Initiated_EpmExportDiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportDiscrepancyCase(startdate, enddate);
+	}
+
+	@Override
+	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllData(startdate, enddate);
+	}
+
+	@Override
+	public List<ExportOneRsData> co_initiatedAllOneRsData(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedOneRsData(startdate, enddate);
+	}
+
+	@Override
+	public List<ExportPayoutFile> co_Initiated_EpmExportConsoT01(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_Initiated_EpmExportConsoT01(startdate, enddate);
+
+	}
+
+	@Override
+	public List<ExportOneRsData> co_initiatedAllOneRsDataT01(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedOneRsDataT01(startdate, enddate);
+	}
+
+	@Override
+	public List<Export_MandateAttachFile> MandateAttached(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateAttached(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> MandateDetachedReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateDetachedReport(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportReferToIpru> refertoIpru(String startdate, String enddate) {
+		return companyinitiatedexportrepo.refertoIpru(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportcallClosure> BulkCallCreationReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.BulkCallCreationReport(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_MandateAttachFile> MandateAttachedT180(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateAttachedT180(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> DiscrepancyStatusReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.DiscrepancyStatusReport(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedMISSummary(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedMISSummary(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportOKCaseT30(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCaseT30(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportDiscrepancyCaseT30(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportPayoutFile> co_initiatedAllDataT30(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllDataT30(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportOneRsData> co_initiatedAllOneRsDataT30(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllOneRsDataT30(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportReferToIpru> refertoIpruT30(String startdate, String enddate) {
+		return companyinitiatedexportrepo.refertoIpruT30(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_MandateAttachFile> MandateAttachedT190(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateAttachedT190(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> MandateDetachedReportT90(String startdate, String enddate) {
+		return companyinitiatedexportrepo.MandateDetachedReportT90(startdate, enddate);
+		}
+
+	
+
+
+	
 }

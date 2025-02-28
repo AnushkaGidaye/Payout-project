@@ -2,23 +2,88 @@ package com.prodata.Payoutprocess.model;
 
 public class Export_SamplingFile {
 
-	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, micrCode, bankName, branchName, custFullName,
-			clientNumber, finalRemarks, processByName, processByDate;
+	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
+			clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
+			setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,MakerCheckerStatus,checkername,t04assignto,t04_accno,t04_oners;
 
 	public Export_SamplingFile() {
 
 	}
+	
 
-	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
-			String ifscCode, String micrCode, String bankName, String branchName, String custFullName,
-			String clientNumber, String finalRemarks, String processByName, String processByDate) {
+
+	// ---------------Sampling Conso report without Date--------------------------
+	public Export_SamplingFile(String contractNo, String maturitydate,String applicationNo, String paymentMode, String bankAccNo,
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName, String bankStatus,
+			String bankremark, String re1custName, String clientNumber, String remarks, String finalRemarks,
+			String processByName, String processByDate, String discrepancyReason) {
 		super();
 		this.contractNo = contractNo;
+		this.maturitydate = maturitydate;
 		this.applicationNo = applicationNo;
 		this.paymentMode = paymentMode;
 		this.bankAccNo = bankAccNo;
 		this.ifscCode = ifscCode;
-		this.micrCode = micrCode;
+		this.nmCode = nmCode;
+		this.bankName = bankName;
+		this.branchName = branchName;
+		this.custFullName = custFullName;
+		this.bankStatus = bankStatus;
+		this.bankremark = bankremark;
+		this.re1custName = re1custName;
+		this.clientNumber = clientNumber;
+		this.remarks = remarks;
+		this.finalRemarks = finalRemarks;
+		this.processByName = processByName;
+		this.processByDate = processByDate;
+
+	}
+	
+ 
+
+	// ---------------Sampling Conso report without Date--------------------------
+		public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
+				String ifscCode, String nmCode, String bankName, String branchName, String custFullName, String bankStatus,
+				String bankremark, String re1custName, String clientNumber, String remarks, String finalRemarks,
+				String processByName, String processByDate,String maturitydate,String type,String bankremark1) {
+			super();
+			this.contractNo = contractNo;
+ 			this.applicationNo = applicationNo;
+			this.paymentMode = paymentMode;
+			this.bankAccNo = bankAccNo;
+			this.ifscCode = ifscCode;
+			this.nmCode = nmCode;
+			this.bankName = bankName;
+			this.branchName = branchName;
+			this.custFullName = custFullName;
+			this.bankStatus = bankStatus;
+			this.bankremark = bankremark1;
+			this.re1custName = re1custName;
+			this.clientNumber = clientNumber;
+			this.remarks = remarks;
+			this.finalRemarks = finalRemarks;
+			this.processByName = processByName;
+			this.processByDate = processByDate;
+			this.maturitydate = maturitydate;
+			this.type = type;
+			this.bankremark = bankremark1;
+			
+		}
+		
+	// -------------------------------End------------------------------------------
+
+      
+	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
+			String clientNumber, String finalRemarks, String processByName,String processByDate, String deuDate,
+			String remarks,String discrepancyReason, 
+			String type  ) {
+ 		this.contractNo = contractNo;
+		this.applicationNo = applicationNo;
+		this.paymentMode = paymentMode;
+		this.bankAccNo = bankAccNo;
+		this.ifscCode = ifscCode;
+		this.nmCode = nmCode;
 		this.bankName = bankName;
 		this.branchName = branchName;
 		this.custFullName = custFullName;
@@ -26,6 +91,78 @@ public class Export_SamplingFile {
 		this.finalRemarks = finalRemarks;
 		this.processByName = processByName;
 		this.processByDate = processByDate;
+		this.deuDate = deuDate;
+		this.remarks = remarks;
+		this.discrepancyReason = discrepancyReason;
+		this.type = type;
+
+	}
+
+	/**
+	 * @param makerCheckerStatus
+	 * @param checkername
+	 */
+	public Export_SamplingFile(String makerCheckerStatus, String checkername) {
+		super();
+		MakerCheckerStatus = makerCheckerStatus;
+		this.checkername = checkername;
+	}
+
+
+
+	public Export_SamplingFile(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,
+			String clientNumber, String remarks, String discrepancyReason, String setdiscrepancy, String processByName,
+			String processByDate) {
+		super();
+		this.contractNo = contractNo;
+		this.applicationNo = applicationNo;
+		this.paymentMode = paymentMode;
+		this.bankAccNo = bankAccNo;
+		this.ifscCode = ifscCode;
+		this.nmCode = nmCode;
+		this.bankName = bankName;
+		this.branchName = branchName;
+		this.custFullName = custFullName;
+		this.clientNumber = clientNumber;
+		this.remarks = remarks;
+		this.discrepancyReason = discrepancyReason;
+		this.setdiscrepancy = setdiscrepancy;
+		this.processByName = processByName;
+		this.processByDate = processByDate;
+
+	}
+
+	public String getRe1custName() {
+		return re1custName;
+	}
+
+	public void setRe1custName(String re1custName) {
+		this.re1custName = re1custName;
+	}
+
+	public String getBankremark() {
+		return bankremark;
+	}
+
+	public void setBankremark(String bankremark) {
+		this.bankremark = bankremark;
+	}
+
+	public String getBankStatus() {
+		return bankStatus;
+	}
+
+	public void setBankStatus(String bankStatus) {
+		this.bankStatus = bankStatus;
+	}
+
+	public String getSetdiscrepancy() {
+		return setdiscrepancy;
+	}
+
+	public void setSetdiscrepancy(String setdiscrepancy) {
+		this.setdiscrepancy = setdiscrepancy;
 	}
 
 	public String getContractNo() {
@@ -68,12 +205,12 @@ public class Export_SamplingFile {
 		this.ifscCode = ifscCode;
 	}
 
-	public String getMicrCode() {
-		return micrCode;
+	public String getNmCode() {
+		return nmCode;
 	}
 
-	public void setMicrCode(String micrCode) {
-		this.micrCode = micrCode;
+	public void setNmCode(String nmCode) {
+		this.nmCode = nmCode;
 	}
 
 	public String getBankName() {
@@ -108,6 +245,14 @@ public class Export_SamplingFile {
 		this.clientNumber = clientNumber;
 	}
 
+	public String getRemarks() {
+		return remarks;
+	}
+
+	public void setRemarks(String remarks) {
+		this.remarks = remarks;
+	}
+
 	public String getFinalRemarks() {
 		return finalRemarks;
 	}
@@ -132,13 +277,114 @@ public class Export_SamplingFile {
 		this.processByDate = processByDate;
 	}
 
+	public String getDeuDate() {
+		return deuDate;
+	}
+
+	public void setDeuDate(String deuDate) {
+		this.deuDate = deuDate;
+	}
+
+	public String getBankproof() {
+		return bankproof;
+	}
+
+	public void setBankproof(String bankproof) {
+		this.bankproof = bankproof;
+	}
+
+	public String getDiscrepancyReason() {
+		return discrepancyReason;
+	}
+
+	public void setDiscrepancyReason(String discrepancyReason) {
+		this.discrepancyReason = discrepancyReason;
+	}
+	
+
+	public String getMaturitydate() {
+		return maturitydate;
+	}
+
+	public void setMaturitydate(String maturitydate) {
+		this.maturitydate = maturitydate;
+	}
+ 	public String getType() {
+		return type;
+	}
+ 	public void setType(String type) {
+		this.type = type;
+	}
+
+	public String getMakerCheckerStatus() {
+		return MakerCheckerStatus;
+	}
+
+	public void setMakerCheckerStatus(String makerCheckerStatus) {
+		MakerCheckerStatus = makerCheckerStatus;
+	}
+
+	public String getCheckername() {
+		return checkername;
+	}
+
+	public void setCheckername(String checkername) {
+		this.checkername = checkername;
+	}
+
+	public String getT04assignto() {
+		return t04assignto;
+	}
+
+	public void setT04assignto(String t04assignto) {
+		this.t04assignto = t04assignto;
+	}
+
+	public String getT04_accno() {
+		return t04_accno;
+	}
+
+
+
+	public void setT04_accno(String t04_accno) {
+		this.t04_accno = t04_accno;
+	}
+
+
+
+	public String getT04_oners() {
+		return t04_oners;
+	}
+
+
+
+	public void setT04_oners(String t04_oners) {
+		this.t04_oners = t04_oners;
+	}
+
+
+
 	@Override
 	public String toString() {
 		return "Export_SamplingFile [contractNo=" + contractNo + ", applicationNo=" + applicationNo + ", paymentMode="
-				+ paymentMode + ", bankAccNo=" + bankAccNo + ", ifscCode=" + ifscCode + ", micrCode=" + micrCode
+				+ paymentMode + ", bankAccNo=" + bankAccNo + ", ifscCode=" + ifscCode + ", nmCode=" + nmCode
 				+ ", bankName=" + bankName + ", branchName=" + branchName + ", custFullName=" + custFullName
-				+ ", clientNumber=" + clientNumber + ", finalRemarks=" + finalRemarks + ", processByName="
-				+ processByName + ", processByDate=" + processByDate + "]";
+				+ ", clientNumber=" + clientNumber + ", remarks=" + remarks + ", finalRemarks=" + finalRemarks
+				+ ", discrepancyReason=" + discrepancyReason + ", processByName=" + processByName + ", processByDate="
+				+ processByDate + ", deuDate=" + deuDate + ", bankproof=" + bankproof + ", setdiscrepancy="
+				+ setdiscrepancy + ", bankStatus=" + bankStatus + ", bankremark=" + bankremark + ", re1custName="
+				+ re1custName + ", maturitydate=" + maturitydate + ", type=" + type + ", MakerCheckerStatus="
+				+ MakerCheckerStatus + ", checkername=" + checkername + ", t04assignto=" + t04assignto + ", t04_accno="
+				+ t04_accno + ", t04_oners=" + t04_oners + "]";
 	}
+
+
+ 
+	public Export_SamplingFile(String remarks) {
+ 		this.remarks = remarks;
+	}
+
+
+ 
 
 }

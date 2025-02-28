@@ -17,15 +17,15 @@ public interface SruUploadService {
 
 	public String insertSruUploadFile(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertsrufile(String callid, String policyno, String applicationno, String assigneddate,
-			String assignedtime, String assignedby, String assigneegroup, String assigneesubgroup, String assignee,
-			String notesbyassignor, String notesbyassignee, String recvddate, String calltype, String subtype,
-			String tracker, String callstatus, String source, String reference, double tat, String callcategory,
-			String owner, String hni, String productname, String prodcode, String agentid, String advisorname,
-			String status, String closuretype, String firstname, String lastname, String emailid, String mobileno,
-			String phone1, String phone2, String location, List<MapSqlParameterSource> list, HttpSession s);
-
+	public void insertsrufile(String callid, String custType, String recvddate, String recvdTime, String assigneddate,
+			String assignedtime, String assignedby, String callcategory, String masterCallType, String calltype,
+			String subtype, String owner, int commitTat, String escDate, String tracker, String CallSourceRef,
+			String status, String aging, String agingHHMM, String hni, String prodcode, String nri,
+			String applicationno, String policyno,String channelDiscreption, String notesByAssignor, List<MapSqlParameterSource> list, HttpSession s);
+	
 	public String queryExe(HttpSession s);
+
+	// -------------------------------------------------------------------------------------------------------------------------------------------
 
 	public String insertEmailData(List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -58,8 +58,18 @@ public interface SruUploadService {
 			String clientid, String bankdetailsremarks, String pmmremarks, String minoraltrremark, String remark,
 			List<MapSqlParameterSource> list);
 
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
 	public String prnnoquery();
 
 	public List<SruModel> sruFileCount();
+
+
+	public String insertpaymentData(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertpaymentData(String callid, String policyno, String prn, List<MapSqlParameterSource> paramList,
+			HttpSession s);
+
+	public String prnmanualExe(HttpSession s);
 
 }

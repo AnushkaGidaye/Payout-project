@@ -22,18 +22,34 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 	}
 
 	@Override
-	public boolean insertpartialok(BaseFile coinitiated, String policyno) {
-		return basefilerepo.insertpartialok(coinitiated, policyno);
+	public boolean insertpartialok(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertpartialok(coinitiated, policyno, isOneRupeeNotDone);
 	}
 
 	@Override
 	public boolean insertneedtobecheck(BaseFile coinitiated, String policyno) {
 		return basefilerepo.insertneedtobecheck(coinitiated, policyno);
 	}
+	
+//	@Override
+//	public boolean insertDataEntry(BaseFile coinitiated, String policyno, String Vaccountnumber, String ifsccode) {
+//		return basefilerepo.insertDataEntry(coinitiated, policyno, Vaccountnumber,ifsccode);
+//	}
+
 
 	@Override
-	public int getLatestCountPartial(String empId, String currentdate) {
-		return basefilerepo.getLatestCountPartial(empId, currentdate);
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertDataEntry(coinitiated, policyno,isOneRupeeNotDone );
+		}
+
+	@Override
+	public boolean insertdiscrepancyT01(BaseFile coinitiated, String policyno, boolean isOneRupeeNotDone) {
+		return basefilerepo.insertdiscrepancyT01(coinitiated, policyno,isOneRupeeNotDone );
+		}
+	
+	@Override
+	public int getLatestCountPartial() {
+		return basefilerepo.getLatestCountPartial();
 	}
 
 	@Override
@@ -47,8 +63,8 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 	}
 
 	@Override
-	public int getLatestCountNtbc(String empId, String currentdate) {
-		return basefilerepo.getLatestCountNtbc(empId, currentdate);
+	public int getLatestCountNtbc() {
+		return basefilerepo.getLatestCountNtbc();
 	}
 
 	@Override
@@ -65,6 +81,11 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 	public BaseFile searchpolicyPartialOk(String policyData) {
 		return basefilerepo.searchpolicyPartialOk(policyData);
 	}
+	
+	@Override
+	public BaseFile searchpolicyDataEntry(String policyData) {
+		return basefilerepo.searchpolicyDataEntry(policyData);
+	}
 
 	@Override
 	public BaseFile searchpolicyNeedToBeCheck(String policyData) {
@@ -80,5 +101,56 @@ public class BaseFileT_01ServiceImpl implements BaseFileT_01Service {
 	public List<BaseFileStatus> countOfT01() {
 		return basefilerepo.countOfT01();
 	}
+
+	@Override
+	public int getLatestDataEntryCount(String empId, String currentdate) {
+		return basefilerepo.getLatestCountDataEntry();
+	}
+
+	@Override
+	public int updateDataEntry(String empId) {
+		
+		return basefilerepo.updateDataEntry(empId);
+	}
+
+	@Override
+	public BaseFile getappDetailsDataEntry(String empId) {
+
+		return basefilerepo.getappDetailsDataEntry(empId);
+	}
+
+	@Override
+	public int updateUserdiscrepany(String empId) {
+		
+		return basefilerepo.updateUserdiscrepany(empId);
+	}
+
+	@Override
+	public BaseFile getappDetailsDiscrepancy(String empId) {
+
+		return basefilerepo.getappDetailsDiscrepancy(empId);
+	}
+
+	@Override
+	public int getLatestCountDataEntry(String userName, String currentdate) {
+		return basefilerepo.getLatestCountDataEntry();
+		}
+
+	@Override
+	public BaseFile oneRsNotDone(BaseFile coinitiated, String policyno) {
+		return basefilerepo.insertOneRsNotDone(coinitiated, policyno);
+		}
+
+	@Override
+	public int getLatestCountDiscrepancy() {
+		return basefilerepo.getLatestCountDiscrepancy();
+		}
+
+	@Override
+	public BaseFile searchpolicyDiscrepancy(String policyData) {
+		return basefilerepo.searchpolicyDiscrepancy(policyData);
+			}
+
+
 
 }

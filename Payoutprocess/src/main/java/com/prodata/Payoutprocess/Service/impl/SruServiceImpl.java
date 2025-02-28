@@ -8,12 +8,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruService;
+import com.prodata.Payoutprocess.model.FreelookModel;
 import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.SruRepo;
 
 @Service
 public class SruServiceImpl implements SruService {
+	
 
 	@Autowired
 	SruRepo assignmentbasedrepo;
@@ -27,6 +29,11 @@ public class SruServiceImpl implements SruService {
 	public boolean insertSruData(SruModel assignment, String policyno) {
 		return assignmentbasedrepo.insertSruData(assignment, policyno);
 	}
+	
+	@Override
+	public boolean insertSruDataSplit(SruModel assignment, String policyno, String callId, HttpSession s) {
+		return assignmentbasedrepo.insertSruDataSplit(assignment, policyno,callId,s);
+		}
 
 	@Override
 	public boolean insertNameChecking(SruModel assignment, String policyno) {
@@ -54,8 +61,8 @@ public class SruServiceImpl implements SruService {
 	}
 
 	@Override
-	public List<SruModel> fetchSruPolicy(String policyNo, HttpSession s, String callId, String Id) {
-		return assignmentbasedrepo.fetchSruPolicy(policyNo, s, callId, Id);
+	public List<SruModel> fetchSruPolicy(String policyNo, HttpSession s, String callId, String Id, String split) {
+		return assignmentbasedrepo.fetchSruPolicy(policyNo, s, callId, Id, split);
 	}
 
 	@Override
@@ -74,41 +81,6 @@ public class SruServiceImpl implements SruService {
 	}
 
 	@Override
-	public List<UserModel> userlist(UserModel user, HttpSession s) {
-		return assignmentbasedrepo.userlist(user, s);
-	}
-
-	@Override
-	public List<UserModel> loginusername(UserModel user, HttpSession s) {
-		return assignmentbasedrepo.loginusername(user, s);
-	}
-
-	@Override
-	public boolean allocationsrucase(String employee, String allocationemployee, int noofcase) {
-		return assignmentbasedrepo.allocationsrucase(employee, allocationemployee, noofcase);
-	}
-
-	@Override
-	public int stopPayemntCount(HttpSession s) {
-		return assignmentbasedrepo.stopPayemntCount(s);
-	}
-
-	@Override
-	public List<SruModel> stopPaymentList(HttpSession s) {
-		return assignmentbasedrepo.stopPaymentList(s);
-	}
-
-	@Override
-	public int unclaimCount(HttpSession s) {
-		return assignmentbasedrepo.unclaimCount(s);
-	}
-
-	@Override
-	public List<SruModel> unclaimList(HttpSession s) {
-		return assignmentbasedrepo.unclaimList(s);
-	}
-
-	@Override
 	public int discrepancyCount(HttpSession s) {
 		return assignmentbasedrepo.discrepancyCount(s);
 	}
@@ -124,18 +96,50 @@ public class SruServiceImpl implements SruService {
 	}
 
 	@Override
-	public List<SruModel> searchStopPayment(HttpSession s, String policyno) {
-		return assignmentbasedrepo.searchStopPayment(s, policyno);
+	public int otherPoolCount(HttpSession s) {
+		return assignmentbasedrepo.otherPoolCount(s);
 	}
 
 	@Override
-	public List<SruModel> searchUnclaim(HttpSession s, String policyno) {
-		return assignmentbasedrepo.searchUnclaim(s, policyno);
+	public List<SruModel> otherPoolList(HttpSession s) {
+		return assignmentbasedrepo.otherPoolList(s);
 	}
 
 	@Override
-	public boolean insertSplitPayment(SruModel assignment) {
-		return assignmentbasedrepo.insertSplitPayment(assignment);
+	public List<SruModel> searchOthers(HttpSession s, String policyno) {
+		return assignmentbasedrepo.searchOthers(s, policyno);
 	}
+
+	@Override
+	public boolean insertOtherData(SruModel assignment, String policyno) {
+		return assignmentbasedrepo.insertOtherData(assignment, policyno);
+	}
+
+	@Override
+	public String insertSplitPayment(SruModel assignment, HttpSession s) {
+		return assignmentbasedrepo.insertSplitPayment(assignment, s);
+	}
+
+	@Override
+	public List<UserModel> userlist(UserModel user, HttpSession s) {
+		return assignmentbasedrepo.userlist(user, s);
+	}
+	
+	@Override
+	public List<UserModel> loginusername(UserModel user, HttpSession s) {
+		return assignmentbasedrepo.loginusername(user, s);
+	}
+	
+	@Override
+	public int SruWebEftResolveCount(HttpSession s) {
+		return assignmentbasedrepo.sruWebEftResolveCount(s);	
+	}
+
+	@Override
+	public List<SruModel> sruWebEftResolveList(HttpSession s) {
+		return assignmentbasedrepo.sruWebEftResolveList(s);
+	}
+
+	
 
 }

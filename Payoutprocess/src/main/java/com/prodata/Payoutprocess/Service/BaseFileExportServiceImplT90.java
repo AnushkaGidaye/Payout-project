@@ -1,0 +1,55 @@
+package com.prodata.Payoutprocess.Service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.model.ExportOneRsData;
+import com.prodata.Payoutprocess.model.ExportPayoutFile;
+import com.prodata.Payoutprocess.model.ExportReferToIpru;
+import com.prodata.Payoutprocess.model.Export_DiscrepancyFile;
+import com.prodata.Payoutprocess.model.Export_SamplingFile;
+ import com.prodata.Payoutprocess.repo.BaseFileExportRepoT90;
+
+@Service
+public class BaseFileExportServiceImplT90 implements BaseFileExportServiceT90 {
+
+	@Autowired
+	BaseFileExportRepoT90 companyinitiatedexportrepo;
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportOKCase(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_DiscrepancyFile> co_InitiatedExportDiscrepancyCase(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_InitiatedExportDiscrepancyCase(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllData(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportOneRsData> co_initiatedAllOneRsData(String startdate, String enddate) {
+		return companyinitiatedexportrepo.co_initiatedAllOneRsData(startdate, enddate);
+		}
+
+	@Override
+	public List<ExportReferToIpru> refertoIpru(String startdate, String enddate) {
+		return companyinitiatedexportrepo.refertoIpru(startdate, enddate);
+		}
+
+	@Override
+	public List<Export_SamplingFile> co_InitiatedExportOKCaseT30(String startdate, String enddate) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+  
+
+}

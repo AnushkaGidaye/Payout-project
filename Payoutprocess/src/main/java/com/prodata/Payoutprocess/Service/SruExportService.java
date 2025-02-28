@@ -2,19 +2,20 @@ package com.prodata.Payoutprocess.Service;
 
 import java.util.List;
 
-import com.prodata.Payoutprocess.model.ExportBoSru;
+import com.prodata.Payoutprocess.model.Export_BoSru;
 import com.prodata.Payoutprocess.model.ExportFC24;
+import com.prodata.Payoutprocess.model.ExportSruMasterfile;
 import com.prodata.Payoutprocess.model.Export_Re1authentication;
 import com.prodata.Payoutprocess.model.Export_SE06;
 import com.prodata.Payoutprocess.model.Export_StopPayment;
 import com.prodata.Payoutprocess.model.Export_Unclaim;
-import com.prodata.Payoutprocess.model.ExportBulkAssignClosure;
-import com.prodata.Payoutprocess.model.ExportBulkAssignCreation;
+import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
+import com.prodata.Payoutprocess.model.Export_BulkAssignCreation;
 import com.prodata.Payoutprocess.model.Export_srufile;
 
 public interface SruExportService {
 
-	List<Export_srufile> srufile(String startdate, String enddate);
+	List<ExportSruMasterfile> srufile(String startdate, String enddate);
 
 	List<Export_srufile> dePool();
 
@@ -40,16 +41,18 @@ public interface SruExportService {
 
 	List<Export_SE06> paymentauthorization(String startdate, String enddate);
 
-	List<ExportBulkAssignCreation> blukassignmentcreation(String startdate, String enddate);
+	List<Export_BulkAssignCreation> blukassignmentcreation(String startdate, String enddate);
 
-	List<ExportBulkAssignClosure> blukassignmentclosure(String startdate, String enddate);
+	List<Export_BulkAssignClosure> blukassignmentclosure(String startdate, String enddate);
 
-	List<Export_Re1authentication> re1exportfile(String startdate, String enddate);
+	List<Export_Re1authentication> re1exportfile();
 
 	List<Export_StopPayment> stopPayment(String startdate, String enddate);
 
 	List<Export_Unclaim> unclaimPayment(String startdate, String enddate);
 
-	List<ExportBoSru> boformatexport();
+	List<Export_BoSru> boformatexport();
+
+	List<ExportSruMasterfile> srufileCallClosed(String startdate, String enddate);
 
 }

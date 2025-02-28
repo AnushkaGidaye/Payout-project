@@ -6,10 +6,51 @@ public class BaseFileStatus {
 			pending_T01, totalCount_T180, totalPartialOk_T180, totalNeedToBeCheck_T180, totalCount_T04,
 			totalPartialOk_T04, totalNeedToBeCheck_T04, totalCount_T01, totalPartialOk_T01, totalNeedToBeCheck_T01;
 	String userName, partialOkDone, needToBeCheckDone, total;
-	String okToProcess, partialOk, needToBeCheck, oneRsNotFound;
+	String okToProcess, partialOk, needToBeCheck, oneRsNotFound, discrepancyCases, okToProcessOneRs, checkingDone,
+			noMandate, consoCount, partialOkPending, needToBeCheckPending,dataEntry,dataEntryPending,finalRemark,maturitydate,remarkStatus,detachmentPending,detachmentDone;
 
 	public BaseFileStatus() {
 
+	}
+
+	public String getRemarkStatus() {
+		return remarkStatus;
+	}
+
+	public void setRemarkStatus(String remarkStatus) {
+		this.remarkStatus = remarkStatus;
+	}
+
+	public String getFinalRemark() {
+		return finalRemark;
+	}
+
+	public void setFinalRemark(String finalRemark) {
+		this.finalRemark = finalRemark;
+	}
+
+	public String getMaturitydate() {
+		return maturitydate;
+	}
+
+	public void setMaturitydate(String maturitydate) {
+		this.maturitydate = maturitydate;
+	}
+	
+	public String getDetachmentPending() {
+		return detachmentPending;
+	}
+
+	public void setDetachmentPending(String detachmentPending) {
+		this.detachmentPending = detachmentPending;
+	}
+
+	public String getDetachmentDone() {
+		return detachmentDone;
+	}
+
+	public void setDetachmentDone(String detachmentDone) {
+		this.detachmentDone = detachmentDone;
 	}
 
 	public BaseFileStatus(String total_T180, String done_T180, String pending_T180, String type, String total_T04,
@@ -18,7 +59,7 @@ public class BaseFileStatus {
 			String totalPartialOk_T04, String totalNeedToBeCheck_T04, String totalCount_T01, String totalPartialOk_T01,
 			String totalNeedToBeCheck_T01, String userName, String partialOkDone, String needToBeCheckDone,
 			String total, String okToProcess, String partialOk, String needToBeCheck, String oneRsNotFound) {
-		
+
 		this.total_T180 = total_T180;
 		this.done_T180 = done_T180;
 		this.pending_T180 = pending_T180;
@@ -46,6 +87,70 @@ public class BaseFileStatus {
 		this.partialOk = partialOk;
 		this.needToBeCheck = needToBeCheck;
 		this.oneRsNotFound = oneRsNotFound;
+	}
+
+	public String getDataEntry() {
+		return dataEntry;
+	}
+
+	public void setDataEntry(String dataEntry) {
+		this.dataEntry = dataEntry;
+	}
+
+	public String getConsoCount() {
+		return consoCount;
+	}
+
+	public void setConsoCount(String consoCount) {
+		this.consoCount = consoCount;
+	}
+
+	public String getPartialOkPending() {
+		return partialOkPending;
+	}
+
+	public void setPartialOkPending(String partialOkPending) {
+		this.partialOkPending = partialOkPending;
+	}
+
+	public String getNeedToBeCheckPending() {
+		return needToBeCheckPending;
+	}
+
+	public void setNeedToBeCheckPending(String needToBeCheckPending) {
+		this.needToBeCheckPending = needToBeCheckPending;
+	}
+
+	public String getOkToProcessOneRs() {
+		return okToProcessOneRs;
+	}
+
+	public void setOkToProcessOneRs(String okToProcessOneRs) {
+		this.okToProcessOneRs = okToProcessOneRs;
+	}
+
+	public String getCheckingDone() {
+		return checkingDone;
+	}
+
+	public void setCheckingDone(String checkingDone) {
+		this.checkingDone = checkingDone;
+	}
+
+	public String getNoMandate() {
+		return noMandate;
+	}
+
+	public void setNoMandate(String noMandate) {
+		this.noMandate = noMandate;
+	}
+
+	public String getDiscrepancyCases() {
+		return discrepancyCases;
+	}
+
+	public void setDiscrepancyCases(String discrepancyCases) {
+		this.discrepancyCases = discrepancyCases;
 	}
 
 	public String getOkToProcess() {
@@ -264,6 +369,14 @@ public class BaseFileStatus {
 		this.total = total;
 	}
 
+	public String getDataEntryPending() {
+		return dataEntryPending;
+	}
+
+	public void setDataEntryPending(String dataEntryPending) {
+		this.dataEntryPending = dataEntryPending;
+	}
+
 	@Override
 	public String toString() {
 		return "BaseFileStatus [total_T180=" + total_T180 + ", done_T180=" + done_T180 + ", pending_T180="
@@ -276,7 +389,12 @@ public class BaseFileStatus {
 				+ totalPartialOk_T01 + ", totalNeedToBeCheck_T01=" + totalNeedToBeCheck_T01 + ", userName=" + userName
 				+ ", partialOkDone=" + partialOkDone + ", needToBeCheckDone=" + needToBeCheckDone + ", total=" + total
 				+ ", okToProcess=" + okToProcess + ", partialOk=" + partialOk + ", needToBeCheck=" + needToBeCheck
-				+ ", oneRsNotFound=" + oneRsNotFound + "]";
+				+ ", oneRsNotFound=" + oneRsNotFound + ", discrepancyCases=" + discrepancyCases + ", okToProcessOneRs="
+				+ okToProcessOneRs + ", checkingDone=" + checkingDone + ", noMandate=" + noMandate + ", consoCount="
+				+ consoCount + ", partialOkPending=" + partialOkPending + ", needToBeCheckPending="
+				+ needToBeCheckPending + ", dataEntry=" + dataEntry + ", dataEntryPending=" + dataEntryPending
+				+ ", finalRemark=" + finalRemark + ", maturitydate=" + maturitydate + ", remarkStatus=" + remarkStatus
+				+ ", detachmentPending=" + detachmentPending + ", detachmentDone=" + detachmentDone + "]";
 	}
 
 }

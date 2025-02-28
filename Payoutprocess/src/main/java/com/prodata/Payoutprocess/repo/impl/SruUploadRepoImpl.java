@@ -183,7 +183,7 @@ public class SruUploadRepoImpl implements SruUploadRepo {
 	public List<SruModel> countOfCurrentStatus() {
 
 		List<SruModel> li = jdbctemplate.query(
-				"select (select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='DE POOL') as dePool,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='ReOne POOL') as reOnePool,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL') as discrepancyPool,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='OK TO PROCESS') as okToProcess,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='PARTIAL OK') as partialOK,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='NEED TO BE CHECK') as needToBeCheck,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='STOP PAYMENT POOL') as stopPayment,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='UNCLAIM PAYMENT POOL') as unclaim,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='PAYMENT CREATION POOL') as paymentCreationPool",
+				"select (select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='DE POOL') as dePool,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='ReOne POOL') as reOnePool,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='DISCREPANCY POOL') as discrepancyPool,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='OK TO PROCESS') as okToProcess,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='PARTIAL OK') as partialOK,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='NEED TO BE CHECK') as needToBeCheck,(select count(*) from [payout].[dbo].[sru_masterfile] where remarks='Stop Payment' and onersstatus = 'One Rs Ok') as stopPayment,(select count(*) from [payout].[dbo].[sru_masterfile] where remarks='Unclaim' and onersstatus = 'One Rs Ok') as unclaim,(select count(*) from [payout].[dbo].[sru_masterfile] where CurrentStatus='PAYMENT CREATION DONE') as paymentCreationPool",
 				new countOfCurrentRowMapper());
 		return li;
 	}
@@ -203,5 +203,11 @@ public class SruUploadRepoImpl implements SruUploadRepo {
 			sruModel.setPaymentCreationPool(rs.getString("paymentCreationPool"));
 			return sruModel;
 		}
+	}
+
+	@Override
+	public String insertpaymentData(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
 	}
 }

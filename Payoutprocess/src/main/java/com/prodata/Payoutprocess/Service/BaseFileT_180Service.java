@@ -15,7 +15,9 @@ public interface BaseFileT_180Service {
 
 	public boolean onerscanso();
 
-	public boolean exequerypayout();
+	public boolean exeOneRsUploadQuery();
+
+	public boolean exequerypayout(String DateT01);
 
 	public boolean exepayoutfile();
 
@@ -27,7 +29,7 @@ public interface BaseFileT_180Service {
 
 	boolean insertneedtobecheck(BaseFile coinitiated, String policyno);
 
-	int getLatestCountPartial(String empId, String currentdate);
+	int getLatestCountPartial(String userName, String currentdate);
 
 	BaseFile getappDetailsPartial(String empId);
 
@@ -43,8 +45,35 @@ public interface BaseFileT_180Service {
 
 	public BaseFile searchpolicyNeedToBeCheck(String policyData);
 
+	public BaseFile searchPolicyDiscrepancy(String policyData);
+
 	public List<BaseFileStatus> baseFileStatus();
 
 	public List<BaseFileStatus> countOfT180();
 
-}
+	int getLatestCountDiscrepancy(String userName, String currentdate);
+
+	BaseFile getappDetailsDiscrepancy(String empId);
+
+	int updateUserDiscrepancy(String empId);
+
+	boolean insertdiscrepancyCase(BaseFile coinitiated, String policyno);
+
+	public int getLatestCountDataEntry(String userName, String currentdate);
+
+	public int updateDataEntry(String userName);
+
+	public BaseFile getappDetailsDataEntry(String empid);
+
+	public BaseFile searchpolicyDataEntry(String policyData);
+
+	public boolean insertDataEntry(BaseFile coinitiated, String policyno);
+
+	public boolean exequeryAnnuityEpm();
+
+	public BaseFile oneRsNotDoneT180(BaseFile coinitiated, String policyno);
+
+	public boolean exeQueryEmpT_3();
+
+	public boolean exeQueryEmpT_90();
+ }

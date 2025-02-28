@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Sru Title</title>
+<title>Sru Home Page</title>
 <spring:url value="/css/bootstrap.min.css" var="bootstrapmincss" />
 <link rel="stylesheet" href="${ bootstrapmincss }">
 
@@ -42,7 +42,7 @@
 		<c:forEach var="countOfCurrentStatus"
 			items="${ countOfCurrentStatus }">
 			<marquee width="100%" direction="left" height="50px"
-				scrollamount="17">
+				scrollamount="19">
 				<b> DE POOL = <label>"${ countOfCurrentStatus.getDePool() }"</label>
 					ReOne POOL = <label>"${ countOfCurrentStatus.getReOnePool() }"</label>
 					DISCREPANCY POOL = <label>"${ countOfCurrentStatus.getDiscrepancyPool() }"</label>
@@ -64,12 +64,10 @@
 						<li><a
 							href="../SruProcess/toDoListDiscrepancy?status=discrepancyPool">Discrepancy
 								Pool</a></li>
-						<li><a
-							href="../SruProcess/toDoListStopPayemnt?status=stopPaymentPool">Stop
-								Payment</a></li>
-						<li><a
-							href="../SruProcess/toDoListUnclaim?status=unclaimPool">Unclaim
-								Payment</a></li>
+						<li><a href="../SruProcess/toDoListOthers?status=others">Others</a></li>
+<!-- 						<li><a href="../SruProcess/sruWebEftResolve?status=webeft">Web-EFT</a></li> -->
+						
+
 					</ul>
 				</li>
 				<li><a href="../SruProcess/toDoListNameChecking">Name Check</a></li>
@@ -83,7 +81,8 @@
 				<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
 				<form action="../UploadSruFiles/uploadFiles" name="excel"
 					enctype="multipart/form-data">
-					<b>Select File:</b> <select name="dropdownfiles">
+					<b>Select File:</b> <select name="dropdownfiles"
+						style="width: 200px; height: 30px">
 						<option>--------select--------</option>
 						<c:forEach var="uploadList" items="${uploadList }">
 							<option value="${uploadList}">${uploadList}</option>
@@ -123,25 +122,25 @@
 			<div class="col-md-6 col-sm-6">
 				<form action="../Sruexport/Exportfile" method="post">
 					<div style="margin-left: 71px">
-						<b>Select File:</b> <select name="srudropdown">
-							<option>Re1 Authentication File</option>
-							<option>Payment Creation - FC24</option>
-							<option>Payment Authorization - SE06</option>
-							<option>Bulk Assignment Closure File</option>
-							<option>Bulk Assignment Creation File</option>
-							<option>Sru Master File</option>
-							<option>BO Format Upload File</option>
-							<option>Stop Payment File</option>
+						<b>Select File:</b> <select name="srudropdown"
+							style="width: 200px; height: 30px">
+							<option>BO Upload(Fresh Case)</option>
+							<option>Re1 Authentication</option>
+							<option>Payment Creation</option>
+							<option>Payment Authorization</option>
+							<option>Bulk Assignment Closure</option>
+							<option>Bulk Assignment Creation</option>
+							<option>Stop Payment</option>
 							<option>Unclaim File</option>
+							<option>Sru Master File</option>
 						</select>
 					</div>
 					<br> <b>Start Date :</b> <input type="text"
 						class="datepicker1" name="startdate" autocomplete="off"> <b>End
 						Date :</b> <input type="text" class="datepicker1" name="enddate"
-						autocomplete="off"> <br>
-					<br> <input type="submit" class="mybutton2"
-						style="margin-left: 190px" formmethod="post"
-						value="Download Report">
+						autocomplete="off"> <br> <br> <input
+						type="submit" class="mybutton2" style="margin-left: 190px"
+						formmethod="post" value="Download Report">
 				</form>
 			</div>
 		</div>

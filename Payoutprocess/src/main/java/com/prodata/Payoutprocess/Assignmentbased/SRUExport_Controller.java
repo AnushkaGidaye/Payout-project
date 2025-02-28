@@ -28,7 +28,7 @@ public class SRUExport_Controller {
 			@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate, HttpSession s)
 			throws IOException, IndexOutOfBoundsException {
 		
-		System.out.println("startdate "+startdate +"enddate "+enddate);
+//		//System.out.println("startdate "+startdate +"enddate "+enddate);
 
 		ResponseEntity<InputStreamResource> response = null;
 		try {
@@ -39,31 +39,31 @@ public class SRUExport_Controller {
 
 				export = context.getBean(SRUMaterFile_Export.class);
 
-			} else if ("Bulk Assignment Creation File".equalsIgnoreCase(srudropdown)) {
+			} else if ("Bulk Assignment Creation".equalsIgnoreCase(srudropdown)) {
 
 				export = context.getBean(BulkAssignmentCreation_Export.class);
 
-			} else if ("Bulk Assignment Closure File".equalsIgnoreCase(srudropdown)) {
+			} else if ("Bulk Assignment Closure".equalsIgnoreCase(srudropdown)) {
 
 				export = context.getBean(BulkAssignmentClosure_Export.class);
 
-			} else if ("Payment Creation - FC24".equalsIgnoreCase(srudropdown)) {
+			} else if ("Payment Creation".equalsIgnoreCase(srudropdown)) {
 
 				export = context.getBean(PaymentCreation_FC24_Export.class);
 
-			} else if ("Payment Authorization - SE06".equalsIgnoreCase(srudropdown)) {
+			} else if ("Payment Authorization".equalsIgnoreCase(srudropdown)) {
 
 				export = context.getBean(PaymentAuthorization_Export.class);
 
-			} else if ("Re1 Authentication File".equalsIgnoreCase(srudropdown)) {
+			} else if ("Re1 Authentication".equalsIgnoreCase(srudropdown)) {
 
 				export = context.getBean(ReOneAuthentication_Export.class);
 
-			} else if ("BO Format Upload File".equalsIgnoreCase(srudropdown)) {
+			} else if ("BO Upload(Fresh Case)".equalsIgnoreCase(srudropdown)) {
 
 				export = context.getBean(SRUBo_Export.class);
 
-			} else if ("Stop Payment File".equalsIgnoreCase(srudropdown)) {
+			} else if ("Stop Payment".equalsIgnoreCase(srudropdown)) {
 
 				export = context.getBean(StopPayment_Export.class);
 

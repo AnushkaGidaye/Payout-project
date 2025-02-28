@@ -58,6 +58,9 @@ public class MainBaseFile_Upload implements UploadProcessor {
 			}
 
 			uplfilesservice.insertpayout_file(paramList, s);
+			
+			//jdbctemplate.update("update [payout].[dbo].[payoutfile] set [maturitydate] = FORMAT(cast([maturitydate] as date),'dd-MM-yyyy') where appno is NULL");
+			jdbctemplate.update("update payoutfile set maturitydate=CONCAT(SUBSTRING(maturitydate,9,2),SUBSTRING(maturitydate,5,3),'-',SUBSTRING(maturitydate,1,4)) where [maturitydate] like '%00:%'");
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Payout File'");
 
 		} catch (Exception e) {

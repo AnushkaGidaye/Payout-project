@@ -38,6 +38,7 @@
 
 </head>
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
+<link href="../css/dataentry.css" rel='stylesheet' type='text/css' />
 <body>
 	<div class="container border">
 		<div class="row ">
@@ -113,7 +114,7 @@
 
 							</tr>
 							<tr>
-								<td scope="row" align="left"><b>Payment Creation</b></td>
+								<td scope="row" align="left"><b>Payment Creation Done</b></td>
 								<td data-title="Released" align="center">${ countOfCurrentStatus.getPaymentCreationPool() }</td>
 								<td data-title="Studio" align="center"><a id=""
 									href="../statusExportSRU/paymentCreationExport">Download</a></td>
@@ -139,10 +140,8 @@
 					<button type="submit" formaction="../SruProcess/searchStatusPolicy">
 						<i class="fa fa-search"></i>
 					</button>
-
 				</form>
-				<!-- 				<button type="submit" formaction="../SruProcess/SruPage" name="back" -->
-				<!-- 					style="margin-right: 45px;" formmethod="get">Back</button> -->
+
 
 				<br>
 				<table class="responsive-table" id="statusTable1">
@@ -169,7 +168,7 @@
 				<table class="responsive-table" id="statusTable1">
 					<thead>
 						<tr>
-							<th scope="col" align="center"><b>Current Status</b></th>
+							<th scope="col" align="center"><b>Remarks</b></th>
 						</tr>
 					</thead>
 					<tbody>
