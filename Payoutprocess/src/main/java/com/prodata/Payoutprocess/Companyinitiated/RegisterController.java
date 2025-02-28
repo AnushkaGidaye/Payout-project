@@ -25,86 +25,68 @@ import com.prodata.Payoutprocess.repo.RegisterRepo;
 @Controller
 @RequestMapping("/register")
 public class RegisterController {
- 
+
 	final static Logger Logger = LoggerFactory.getLogger(RegisterController.class);
-	
+
 	@Autowired
 	RegisterRepo registerRepo;
-	
+
 	@Autowired
 	ApplicationContext context;
-	
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
 	@GetMapping("/registerPage")
 	public String RegisterPage() {
-
 		return "COI_RegisterPage";
-
 	}
+
 	@GetMapping("/exeQuery")
 	public String exeQuery() {
-
 		registerRepo.exeQuery();
-
 		return "COI_RegisterPage";
-
 	}
 
 	@GetMapping("/getFile")
 	public String getFile(Model m) {
-		
-
-		 
- 		List<String> downloadlist = registerRepo.fetchdownloadlistName();
+		List<String> downloadlist = registerRepo.fetchdownloadlistName();
 		m.addAttribute("downloadlist", downloadlist);
-		
-	 
 		return "COI_RegisterPage";
-
 	}
- 
+
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
-		
 
 		jdbctemplate.batchUpdate("update [payout].[dbo].[RegisterFile] set Flag='Y'");
-		
- 		List<String> uploadList = registerRepo.fetchFileName();
+
+		List<String> uploadList = registerRepo.fetchFileName();
 		m.addAttribute("uploadList", uploadList);
-		
-	 
+
 		return "COI_RegisterPage";
 
 	}
-	
-	
+
 	@PostMapping("/exportfile")
-	public ResponseEntity<InputStreamResource>Exportfile(
-		@RequestParam("registerdropdown")String registerdropdown, Model model,
-		@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate,
-		HttpSession s) throws IOException,IndexOutOfBoundsException	{
-		
-		
-		ResponseEntity<InputStreamResource> response=null;
-		
+	public ResponseEntity<InputStreamResource> Exportfile(@RequestParam("registerdropdown") String registerdropdown,
+			Model model, @RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate,
+			HttpSession s) throws IOException, IndexOutOfBoundsException {
+
+		ResponseEntity<InputStreamResource> response = null;
+
 		try {
-			ExportProcessor export=null;
-			
+			ExportProcessor export = null;
+
 			if ("Register_Master_Export".equalsIgnoreCase(registerdropdown)) {
-				
-			
-				export=context.getBean(Register_Master_Export.class);
+
+				export = context.getBean(Register_Master_Export.class);
 			}
-			  
+
 			response = export.fileexport(startdate, enddate, s);
-		}
-		catch (Exception e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		return response;
 	}
-	
+
 }

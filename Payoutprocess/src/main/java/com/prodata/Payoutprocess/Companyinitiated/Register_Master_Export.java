@@ -395,7 +395,7 @@ public class Register_Master_Export implements ExportProcessor {
 			callId.setCellValue(transactionList.get(row - 1).getChqCallId());
 			tof.setCellValue(transactionList.get(row - 1).getTof());
 			source.setCellValue(transactionList.get(row - 1).getSource());
-			callDescription.setCellValue(transactionList.get(row - 1).getCallDesc());
+			callDescription.setCellValue(transactionList.get(row - 1).getHoldcallDesc());
 			ownership.setCellValue(transactionList.get(row - 1).getOwnership());
 			department.setCellValue(transactionList.get(row - 1).getDepartment());
 			callIdField.setCellValue(transactionList.get(row - 1).getCallId());
