@@ -1451,89 +1451,89 @@ jdbctemplate.update(
 		
 		else if (T_04Flag.equals("N")) {
 			
-			jdbctemplate.update("insert into [payout].[dbo].[tbl_payoutfileT04] ([contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
-					+ "[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
-					+ "[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
-					+ "[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
-					+ "[bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
-					+ "[subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
-					+ "[Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status],\r\n"
-					+ "[RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],\r\n"
-					+ "[assignto],[flag],[processdate],[upl_date],[upl_name],[T04_finalRemarks],[T04_ProcessDate],[T04_Flag],\r\n"
-					+ "[T04_assignto],[len_IfscCode],[Bank_Proof],[T04_DueDate],[T04_Remarks],[T01_finalRemarks],[T01_ProcessDate],\r\n"
-					+ "[T01_Flag],[T01_assignto],[T01_Remarks],[T04_discripancyreason],[T01_discripancyreason],[T04_KYCName],\r\n"
-					+ "[T04_bankProof_Name],[T04_namediscripancy],[T01_KYCName],[T01_bankProof_Name],[T01_namediscripancy],\r\n"
-					+ "[T04_AccNo],[count],[T01_AccNo],[dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy],\r\n"
-					+ "[nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark]) SELECT [contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
-					+ "[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
-					+ "[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
-					+ "[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
-					+ "[bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
-					+ "[subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
-					+ "[Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status],\r\n"
-					+ "[RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],[assignto],\r\n"
-					+ "[flag],[processdate],[upl_date],[upl_name],[T04_finalRemarks],[T04_ProcessDate],[T04_Flag],[T04_assignto],\r\n"
-					+ "[len_IfscCode],[Bank_Proof],[T04_DueDate],[T04_Remarks],[T01_finalRemarks],[T01_ProcessDate],[T01_Flag] ,\r\n"
-					+ "[T01_assignto],[T01_Remarks],[T04_discripancyreason],[T01_discripancyreason],[T04_KYCName],\r\n"
-					+ "[T04_bankProof_Name],[T04_namediscripancy],[T01_KYCName] ,[T01_bankProof_Name],[T01_namediscripancy],\r\n"
-					+ "[T04_AccNo],[count],[T01_AccNo],[dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy],\r\n"
-					+ "[nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark] FROM [payout].[dbo].[payoutfile] where maturitydate='"+ DateT01 +"'");
-			
-//			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_payoutfileT04] (\r\n"
-//					+ "    contractno, maturitydate, type, appno, calldesc, recvd, epmac, truefasle, mandaterefno,\r\n"
-//					+ "    reqntype, effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1,\r\n"
-//					+ "    mode, nmcode, deathdate, srcebus, trusteeclientid, trusteename, assigneeid, assigneename,\r\n"
-//					+ "    clientnumber, custfullname, rs1name, onersifsc, onersaccno, bank_status, bank_remark,\r\n"
-//					+ "    micrcode, mergeifsc, bankname, branchname, custname, onersname, callid, source, subtype,\r\n"
-//					+ "    Hold_Date, Till_Date, Hold_Ageing, Calltype, recvdby, Hold_Calldesc, ownership, Department,\r\n"
-//					+ "    Holdflag, kyc_name, bankProof_Name, appLockedDate, len_AccNo, current_Status, RepatFlag,\r\n"
-//					+ "    remark, namediscripancy, discripancyreason, status, finalRemark, assignto,\r\n"
-//					+ "    flag, processdate, upl_date, upl_name, T04_finalRemarks, T04_ProcessDate, T04_Flag,\r\n"
-//					+ "    T04_assignto, len_IfscCode, Bank_Proof, T04_DueDate, T04_Remarks, T01_finalRemarks,\r\n"
-//					+ "    T01_ProcessDate, T01_Flag, T01_assignto, T01_Remarks, T04_discripancyreason,\r\n"
-//					+ "    T01_discripancyreason, T04_KYCName, T04_bankProof_Name, T04_namediscripancy, T01_KYCName,\r\n"
-//					+ "    T01_bankProof_Name, T01_namediscripancy, T04_AccNo, count, T01_AccNo, dateflag,\r\n"
-//					+ "    epmCustnameT1, ClientNo, sheet_BeneName, setdiscrepancy, nrenro, SheetUplDate,\r\n"
-//					+ "    finaldisreason, updateflag, PayinPayoutRemark, T04_sheet_BeneName, T04_onersaccno,\r\n"
-//					+ "    T04_bank_status, T04_bank_remark, T04_SheetUplDate, T04_onersifsc, mandate_flag,\r\n"
-//					+ "    cpdEleFlag, T90_AccNo, T90_assignto, T90_bank_remark, T90_bank_status, T90_bankProof_Name,\r\n"
-//					+ "    T90_discripancyreason, T90_DueDate, T90_finalRemarks, T90_Flag, T90_KYCName,\r\n"
-//					+ "    T90_namediscripancy, T90_onersaccno, T90_onersifsc, T90_ProcessDate, T90_Remarks,\r\n"
-//					+ "    T90_sheet_BeneName, T90_SheetUplDate,T30_AccNo, T30_assignto, T30_bank_remark, T30_bank_status, T30_bankProof_Name,\r\n"
-//					+ "    T30_discripancyreason, T30_DueDate, T30_finalRemarks, T30_Flag, T30_KYCName,\r\n"
-//					+ "    T30_namediscripancy, T30_onersaccno, T30_onersifsc, T30_ProcessDate, T30_Remarks,\r\n"
-//					+ "    T30_sheet_BeneName, T30_SheetUplDate, detachment_status, detachment_done_flag,\r\n"
-//					+ "    MakerCheckerStatus, checkername, Tagging, Contract_Status, productcode, statcode,\r\n"
-//					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus\r\n"
-//					+ ")\r\n"
-//					+ "SELECT\r\n"
-//					+ "    contractno, maturitydate, type, appno, calldesc, recvd, epmac, truefasle, mandaterefno,\r\n"
-//					+ "    reqntype, effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1,\r\n"
-//					+ "    mode, nmcode, deathdate, srcebus, trusteeclientid, trusteename, assigneeid, assigneename,\r\n"
-//					+ "    clientnumber, custfullname, rs1name, onersifsc, onersaccno, bank_status, bank_remark,\r\n"
-//					+ "    micrcode, mergeifsc, bankname, branchname, custname, onersname, callid, source, subtype,\r\n"
-//					+ "    Hold_Date, Till_Date, Hold_Ageing, Calltype, recvdby, Hold_Calldesc, ownership, Department,\r\n"
-//					+ "    Holdflag, kyc_name, bankProof_Name, appLockedDate, len_AccNo, current_Status, RepatFlag,\r\n"
-//					+ "    remark, namediscripancy, discripancyreason, status, finalRemark, assignto,\r\n"
-//					+ "    flag, processdate, upl_date, upl_name, T04_finalRemarks, T04_ProcessDate, T04_Flag,\r\n"
-//					+ "    T04_assignto, len_IfscCode, Bank_Proof, T04_DueDate, T04_Remarks, T01_finalRemarks,\r\n"
-//					+ "    T01_ProcessDate, T01_Flag, T01_assignto, T01_Remarks, T04_discripancyreason,\r\n"
-//					+ "    T01_discripancyreason, T04_KYCName, T04_bankProof_Name, T04_namediscripancy, T01_KYCName,\r\n"
-//					+ "    T01_bankProof_Name, T01_namediscripancy, T04_AccNo, count, T01_AccNo, dateflag,\r\n"
-//					+ "    epmCustnameT1, ClientNo, sheet_BeneName, setdiscrepancy, nrenro, SheetUplDate,\r\n"
-//					+ "    finaldisreason, updateflag, PayinPayoutRemark, T04_sheet_BeneName, T04_onersaccno,\r\n"
-//					+ "    T04_bank_status, T04_bank_remark, T04_SheetUplDate, T04_onersifsc, mandate_flag,\r\n"
-//					+ "    cpdEleFlag, T90_AccNo, T90_assignto, T90_bank_remark, T90_bank_status, T90_bankProof_Name,\r\n"
-//					+ "    T90_discripancyreason, T90_DueDate, T90_finalRemarks, T90_Flag, T90_KYCName,\r\n"
-//					+ "    T90_namediscripancy, T90_onersaccno, T90_onersifsc, T90_ProcessDate, T90_Remarks,\r\n"
-//					+ "    T90_sheet_BeneName, T90_SheetUplDate,T30_AccNo, T30_assignto, T30_bank_remark, T30_bank_status, T30_bankProof_Name,\r\n"
-//					+ "    T30_discripancyreason, T30_DueDate, T30_finalRemarks, T30_Flag, T30_KYCName,\r\n"
-//					+ "    T30_namediscripancy, T30_onersaccno, T30_onersifsc, T30_ProcessDate, T30_Remarks,\r\n"
-//					+ "    T30_sheet_BeneName, T30_SheetUplDate, detachment_status, detachment_done_flag,\r\n"
-//					+ "    MakerCheckerStatus, checkername, Tagging, Contract_Status, productcode, statcode,\r\n"
-//					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus\r\n"
-//					+ "FROM [payout].[dbo].[tbl_payoutfileT30]\r\n"
-//					+ "WHERE CONVERT(date, maturitydate, 105) = '"+ DateT01 +"'");
+//			jdbctemplate.update("insert into [payout].[dbo].[tbl_payoutfileT04] ([contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
+//					+ "[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
+//					+ "[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
+//					+ "[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
+//					+ "[bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
+//					+ "[subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
+//					+ "[Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status],\r\n"
+//					+ "[RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],\r\n"
+//					+ "[assignto],[flag],[processdate],[upl_date],[upl_name],[T04_finalRemarks],[T04_ProcessDate],[T04_Flag],\r\n"
+//					+ "[T04_assignto],[len_IfscCode],[Bank_Proof],[T04_DueDate],[T04_Remarks],[T01_finalRemarks],[T01_ProcessDate],\r\n"
+//					+ "[T01_Flag],[T01_assignto],[T01_Remarks],[T04_discripancyreason],[T01_discripancyreason],[T04_KYCName],\r\n"
+//					+ "[T04_bankProof_Name],[T04_namediscripancy],[T01_KYCName],[T01_bankProof_Name],[T01_namediscripancy],\r\n"
+//					+ "[T04_AccNo],[count],[T01_AccNo],[dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy],\r\n"
+//					+ "[nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark]) SELECT [contractno],[maturitydate],[type],[appno],[calldesc],\r\n"
+//					+ "[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[bankaccno],[mandatestatus],\r\n"
+//					+ "[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],\r\n"
+//					+ "[assigneeid],[assigneename],[clientnumber],[custfullname],[rs1name],[onersifsc],[onersaccno],[bank_status],\r\n"
+//					+ "[bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source],\r\n"
+//					+ "[subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership],\r\n"
+//					+ "[Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status],\r\n"
+//					+ "[RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark],[assignto],\r\n"
+//					+ "[flag],[processdate],[upl_date],[upl_name],[T04_finalRemarks],[T04_ProcessDate],[T04_Flag],[T04_assignto],\r\n"
+//					+ "[len_IfscCode],[Bank_Proof],[T04_DueDate],[T04_Remarks],[T01_finalRemarks],[T01_ProcessDate],[T01_Flag] ,\r\n"
+//					+ "[T01_assignto],[T01_Remarks],[T04_discripancyreason],[T01_discripancyreason],[T04_KYCName],\r\n"
+//					+ "[T04_bankProof_Name],[T04_namediscripancy],[T01_KYCName] ,[T01_bankProof_Name],[T01_namediscripancy],\r\n"
+//					+ "[T04_AccNo],[count],[T01_AccNo],[dateflag],[epmCustnameT1],[ClientNo],[sheet_BeneName],[setdiscrepancy],\r\n"
+//					+ "[nrenro],[SheetUplDate],[finaldisreason],[updateflag],[PayinPayoutRemark] FROM [payout].[dbo].[payoutfile] where maturitydate='"+ DateT01 +"'");
+ 			
+			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_payoutfileT04] (\r\n"
+					+ "    contractno, maturitydate, type, appno, calldesc, recvd, epmac, truefasle, mandaterefno,\r\n"
+					+ "    reqntype, effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1,\r\n"
+					+ "    mode, nmcode, deathdate, srcebus, trusteeclientid, trusteename, assigneeid, assigneename,\r\n"
+					+ "    clientnumber, custfullname, rs1name, onersifsc, onersaccno, bank_status, bank_remark,\r\n"
+					+ "    micrcode, mergeifsc, bankname, branchname, custname, onersname, callid, source, subtype,\r\n"
+					+ "    Hold_Date, Till_Date, Hold_Ageing, Calltype, recvdby, Hold_Calldesc, ownership, Department,\r\n"
+					+ "    Holdflag, kyc_name, bankProof_Name, appLockedDate, len_AccNo, current_Status, RepatFlag,\r\n"
+					+ "    remark, namediscripancy, discripancyreason, status, finalRemark, assignto,\r\n"
+					+ "    flag, processdate, upl_date, upl_name, T04_finalRemarks, T04_ProcessDate, T04_Flag,\r\n"
+					+ "    T04_assignto, len_IfscCode, Bank_Proof, T04_DueDate, T04_Remarks, T01_finalRemarks,\r\n"
+					+ "    T01_ProcessDate, T01_Flag, T01_assignto, T01_Remarks, T04_discripancyreason,\r\n"
+					+ "    T01_discripancyreason, T04_KYCName, T04_bankProof_Name, T04_namediscripancy, T01_KYCName,\r\n"
+					+ "    T01_bankProof_Name, T01_namediscripancy, T04_AccNo, count, T01_AccNo, dateflag,\r\n"
+					+ "    epmCustnameT1, ClientNo, sheet_BeneName, setdiscrepancy, nrenro, SheetUplDate,\r\n"
+					+ "    finaldisreason, updateflag, PayinPayoutRemark, T04_sheet_BeneName, T04_onersaccno,\r\n"
+					+ "    T04_bank_status, T04_bank_remark, T04_SheetUplDate, T04_onersifsc, mandate_flag,\r\n"
+					+ "    cpdEleFlag, T90_AccNo, T90_assignto, T90_bank_remark, T90_bank_status, T90_bankProof_Name,\r\n"
+					+ "    T90_discripancyreason, T90_DueDate, T90_finalRemarks, T90_Flag, T90_KYCName,\r\n"
+					+ "    T90_namediscripancy, T90_onersaccno, T90_onersifsc, T90_ProcessDate, T90_Remarks,\r\n"
+					+ "    T90_sheet_BeneName, T90_SheetUplDate,T30_AccNo, T30_assignto, T30_bank_remark, T30_bank_status, T30_bankProof_Name,\r\n"
+					+ "    T30_discripancyreason, T30_DueDate, T30_finalRemarks, T30_Flag, T30_KYCName,\r\n"
+					+ "    T30_namediscripancy, T30_onersaccno, T30_onersifsc, T30_ProcessDate, T30_Remarks,\r\n"
+					+ "    T30_sheet_BeneName, T30_SheetUplDate, detachment_status, detachment_done_flag,\r\n"
+					+ "    MakerCheckerStatus, checkername, Tagging, Contract_Status, productcode, statcode,\r\n"
+					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus\r\n"
+					+ ")\r\n"
+					+ "SELECT\r\n"
+					+ "    contractno, maturitydate, type, appno, calldesc, recvd, epmac, truefasle, mandaterefno,\r\n"
+					+ "    reqntype, effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1,\r\n"
+					+ "    mode, nmcode, deathdate, srcebus, trusteeclientid, trusteename, assigneeid, assigneename,\r\n"
+					+ "    clientnumber, custfullname, rs1name, onersifsc, onersaccno, bank_status, bank_remark,\r\n"
+					+ "    micrcode, mergeifsc, bankname, branchname, custname, onersname, callid, source, subtype,\r\n"
+					+ "    Hold_Date, Till_Date, Hold_Ageing, Calltype, recvdby, Hold_Calldesc, ownership, Department,\r\n"
+					+ "    Holdflag, kyc_name, bankProof_Name, appLockedDate, len_AccNo, current_Status, RepatFlag,\r\n"
+					+ "    remark, namediscripancy, discripancyreason, status, finalRemark, assignto,\r\n"
+					+ "    flag, processdate, upl_date, upl_name, T04_finalRemarks, T04_ProcessDate, T04_Flag,\r\n"
+					+ "    T04_assignto, len_IfscCode, Bank_Proof, T04_DueDate, T04_Remarks, T01_finalRemarks,\r\n"
+					+ "    T01_ProcessDate, T01_Flag, T01_assignto, T01_Remarks, T04_discripancyreason,\r\n"
+					+ "    T01_discripancyreason, T04_KYCName, T04_bankProof_Name, T04_namediscripancy, T01_KYCName,\r\n"
+					+ "    T01_bankProof_Name, T01_namediscripancy, T04_AccNo, count, T01_AccNo, dateflag,\r\n"
+					+ "    epmCustnameT1, ClientNo, sheet_BeneName, setdiscrepancy, nrenro, SheetUplDate,\r\n"
+					+ "    finaldisreason, updateflag, PayinPayoutRemark, T04_sheet_BeneName, T04_onersaccno,\r\n"
+					+ "    T04_bank_status, T04_bank_remark, T04_SheetUplDate, T04_onersifsc, mandate_flag,\r\n"
+					+ "    cpdEleFlag, T90_AccNo, T90_assignto, T90_bank_remark, T90_bank_status, T90_bankProof_Name,\r\n"
+					+ "    T90_discripancyreason, T90_DueDate, T90_finalRemarks, T90_Flag, T90_KYCName,\r\n"
+					+ "    T90_namediscripancy, T90_onersaccno, T90_onersifsc, T90_ProcessDate, T90_Remarks,\r\n"
+					+ "    T90_sheet_BeneName, T90_SheetUplDate,T30_AccNo, T30_assignto, T30_bank_remark, T30_bank_status, T30_bankProof_Name,\r\n"
+					+ "    T30_discripancyreason, T30_DueDate, T30_finalRemarks, T30_Flag, T30_KYCName,\r\n"
+					+ "    T30_namediscripancy, T30_onersaccno, T30_onersifsc, T30_ProcessDate, T30_Remarks,\r\n"
+					+ "    T30_sheet_BeneName, T30_SheetUplDate, detachment_status, detachment_done_flag,\r\n"
+					+ "    MakerCheckerStatus, checkername, Tagging, Contract_Status, productcode, statcode,\r\n"
+					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus\r\n"
+					+ "FROM [payout].[dbo].[tbl_payoutfileT30]\r\n"
+					+ "WHERE CONVERT(date, maturitydate, 105) = '"+ DateT01 +"'");
 			
 			
 			
@@ -1717,30 +1717,30 @@ jdbctemplate.update(
 		
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[tbl_payoutfileT04] \r\n"
-				+ " SET  \r\n"
+				+ "SET  \r\n"
 				+ " T04_Remarks = 'Ok To Process',\r\n"
 				+ " [current_Status] = 'REONE DONE', \r\n"
 				+ " T04_finalRemarks = 'OK TO PROCESS ONE RS',\r\n"
 				+ " T04_Flag = 'N',\r\n"
 				+ " T04_assignto = 'System Done'\r\n"
 				+ " WHERE \r\n"
-				+ " T04_AccNo = bankaccno \r\n"
-				+ " AND remark = 'OK TO PROCESS' \r\n"
+				+ " T04_AccNo = T30_AccNo \r\n"
+				+ " AND T30_finalRemarks = 'OK TO PROCESS' \r\n"
 				+ " AND (recvd != '' OR recvd IS NOT NULL) \r\n"
 				+ " AND (maturitydate != '' OR maturitydate IS NOT NULL)\r\n"
 				+ " AND DATEDIFF(DAY, CONVERT(date, recvd, 105), CONVERT(date,CONVERT(date, maturitydate, 105), 23)) > 90 \r\n"
 				+ " AND CONVERT(DATE, maturitydate, 105) = '"+ DateT01 +"'");
 
-		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_assignto = 'System Done' where T04_AccNo = epmac and custfullname =  T04_sheet_BeneName and T04_bank_remark = 'Transaction Success'  and  convert(date,maturitydate,105)='"+ DateT01 +"'");
+		jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04]  SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_assignto = 'System Done' where T04_AccNo = epmac and custfullname =  T04_sheet_BeneName and T04_bank_remark = 'Transaction Success'  and  convert(date,maturitydate,105)='"+ DateT01 +"'");
 		
 		
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Ok To Process' , [current_Status] = 'REONE DONE'  , T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_Flag='N' , T04_assignto = 'System Done' where T04_AccNo = bankaccno and remark = 'OK TO PROCESS' and recvd is null  and convert(date,maturitydate,105)='"+ DateT01 +"'");
+				" update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Ok To Process' , [current_Status] = 'REONE DONE'  , T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_Flag='N' , T04_assignto = 'System Done' where T04_AccNo = T30_AccNo and T30_finalRemarks = 'OK TO PROCESS' and recvd is null  and convert(date,maturitydate,105)='"+ DateT01 +"'");
 
-		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  SET T04_Remarks = 'Ok To Process',T04_Flag='N' ,  T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_assignto = 'System Done' where custfullname =  T04_sheet_BeneName and T04_bank_remark = 'Transaction Success'   and  convert(date,maturitydate,105)='"+ DateT01 +"'");
+		jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04]  SET T04_Remarks = 'Ok To Process',T04_Flag='N' ,  T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_assignto = 'System Done' where custfullname =  T04_sheet_BeneName and T04_bank_remark = 'Transaction Success'   and  convert(date,maturitydate,105)='"+ DateT01 +"'");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'One Rs Not Found' , T04_Flag='N' , T04_assignto = 'System Done' where T04_sheet_BeneName IS NULL and T04_AccNo is not null and  convert(date,maturitydate,105)='"+ DateT01 +"'");
+				" update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'One Rs Not Found' , T04_Flag='N' , T04_assignto = 'System Done' where T04_sheet_BeneName IS NULL and T04_AccNo is not null and  convert(date,maturitydate,105)='"+ DateT01 +"'");
 
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set truefasle = 'True' where epmac=T04_AccNo");
@@ -1787,7 +1787,7 @@ jdbctemplate.update(
 	  	
 		
 		
-//		jdbctemplate.update("update payoutfile set T04_Remarks = 'Ok To Process' , [current_Status] = 'REONE DONE'  , T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_Flag='N' , T04_assignto = 'System Done' where  recvd != '' and recvd  is not null AND maturitydate != '' and maturitydate is not null AND bankaccno = T04_AccNo  and remark = 'OK TO PROCESS' and  DATEDIFF(DAY, CONVERT(DATETIME, recvd, 105), maturitydate) > 90 and convert(date,maturitydate,105)='"+ DateT01 +"'"); 
+//		jdbctemplate.update("update payoutfile set T04_Remarks = 'Ok To Process' , [current_Status] = 'REONE DONE'  , T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_Flag='N' , T04_assignto = 'System Done' where  recvd != '' and recvd  is not null AND maturitydate != '' and maturitydate is not null AND T30_finalRemarks = T04_AccNo  and T30_finalRemarks = 'OK TO PROCESS' and  DATEDIFF(DAY, CONVERT(DATETIME, recvd, 105), maturitydate) > 90 and convert(date,maturitydate,105)='"+ DateT01 +"'"); 
 //		//System.out.println("flag-----48");
 //		
 		
@@ -1819,7 +1819,7 @@ jdbctemplate.update(
 		
 			
 //		jdbctemplate.update(
-//				"update payoutfile set truefasle = 'False' where bankaccno != T04_AccNo AND recvd != '' and recvd  is not null  AND maturitydate != '' and maturitydate is not null and DATEDIFF(DAY, CONVERT(DATETIME, recvd, 103), maturitydate) < 90 and convert(date,maturitydate,105)='"+ DateT01 +"'");
+//				"update payoutfile set truefasle = 'False' where T30_finalRemarks != T04_AccNo AND recvd != '' and recvd  is not null  AND maturitydate != '' and maturitydate is not null and DATEDIFF(DAY, CONVERT(DATETIME, recvd, 103), maturitydate) < 90 and convert(date,maturitydate,105)='"+ DateT01 +"'");
 		
 		
 //		jdbctemplate.update(
@@ -1879,69 +1879,69 @@ jdbctemplate.update(
 //	 
 	 
 		jdbctemplate.update(
-				"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y', T04_assignto = 'System Done' WHERE  bankaccno = T04_AccNo and T04_AccNo = epmac and convert(date,maturitydate,105) = '"+ DateT01 + "'");
+				"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y', T04_assignto = 'System Done' WHERE  T30_AccNo = T04_AccNo and T04_AccNo = epmac and convert(date,maturitydate,105) = '"+ DateT01 + "'");
 		
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y',T04_assignto = 'System Done' WHERE  \r\n"
-				+ " (bankaccno IS NOT NULL AND bankaccno != '')  \r\n"
+				+ " (T30_AccNo IS NOT NULL AND T30_AccNo != '')  \r\n"
 				+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
-				+ " AND (bankaccno = T04_AccNo)  \r\n"
+				+ " AND (T30_AccNo = T04_AccNo)  \r\n"
 				+ " AND (recvd = '' OR recvd IS NULL) \r\n"
 				+ " AND convert(date,maturitydate,105) = '"+ DateT01 + "'");
 		
 		jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' , \r\n"
 				+ " [current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' ,  \r\n"
 				+ " T04_Flag='N' , T04_assignto = 'System Done' \r\n"
-				+ " WHERE remark like '%Dis%' and \r\n"
-				+ " T04_AccNo = bankaccno and \r\n"
+				+ " WHERE T30_finalRemarks like '%Dis%' and \r\n"
+				+ " T04_AccNo = T30_AccNo and \r\n"
 				+ " DATEDIFF(DAY, CONVERT(date, recvd, 105), CONVERT(date,CONVERT(date, maturitydate, 105), 23)) > 90\r\n"
 				+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
-				+ " AND (bankaccno != '' AND bankaccno IS NOT NULL)   \r\n"
-				+ " AND (bankaccno = T04_AccNo)   \r\n"
+				+ " AND (T30_AccNo != '' AND T30_AccNo IS NOT NULL)   \r\n"
+				+ " AND (T30_AccNo = T04_AccNo)   \r\n"
 				+ " AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
 		//System.out.println("flag-----49");
 		
-		jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' , [current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' , T04_Flag='N' , T04_assignto = 'System Done' WHERE remark like '%Dis%' and  \r\n"
-				+ " (bankaccno IS NOT NULL AND bankaccno != '')  \r\n"
+		jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' , [current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' , T04_Flag='N' , T04_assignto = 'System Done' WHERE T30_finalRemarks like '%Dis%' and  \r\n"
+				+ " (T30_AccNo IS NOT NULL AND T30_AccNo != '')  \r\n"
 				+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
-				+ " AND (bankaccno != '' AND bankaccno IS NOT NULL)  \r\n"
-				+ " AND (bankaccno = T04_AccNo)  \r\n"
+				+ " AND (T30_AccNo != '' AND T30_AccNo IS NOT NULL)  \r\n"
+				+ " AND (T30_AccNo = T04_AccNo)  \r\n"
 				+ " AND (recvd = '' OR recvd IS NULL) \r\n"
 				+ " AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
 		//System.out.println("flag-----49");
 		
-		jdbctemplate.update(" UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'N' ,T04_assignto = 'System Done' WHERE  (T04_AccNo = bankaccno)  \r\n"
+		jdbctemplate.update(" UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'N' ,T04_assignto = 'System Done' WHERE  (T04_AccNo = T30_AccNo)  \r\n"
 				+ " AND (T04_AccNo = epmac)  \r\n"
-				+ " AND (bankaccno = epmac) and (remark='Ok To Process' or finalRemark='OK TO PROCESS ONE RS')\r\n"
+				+ " AND (T30_AccNo = epmac) and (T30_finalRemarks='Ok To Process' or finalRemark='OK TO PROCESS ONE RS')\r\n"
 				+ " AND  convert(date,maturitydate,105)='"+ DateT01 + "'");
 		
 //		jdbctemplate.update(
 //				"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y' WHERE \r\n"
-//				+ " (bankaccno IS NOT NULL AND bankaccno != '') \r\n"
+//				+ " (T30_finalRemarks IS NOT NULL AND T30_finalRemarks != '') \r\n"
 //				+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL) \r\n"
-//				+ " AND (bankaccno = T04_AccNo) \r\n"
+//				+ " AND (T30_finalRemarks = T04_AccNo) \r\n"
 //				+ " AND (recvd = '' OR recvd IS NULL) \r\n"
 //				+ " AND convert(date,maturitydate,105) = '"+ DateT01 + "'");
 		
 //		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' ,\r\n"
 //				+ "[current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' , \r\n"
 //				+ "T04_Flag='N' , T04_assignto = 'System Done'\r\n"
-//				+ "WHERE remark = 'Discrepacy' and  \r\n"
-//				+ "T04_AccNo = bankaccno and remark = 'Discrepacy' and \r\n"
+//				+ "WHERE T30_finalRemarks = 'Discrepacy' and  \r\n"
+//				+ "T04_AccNo = T30_finalRemarks and T30_finalRemarks = 'Discrepacy' and \r\n"
 //				+ "DATEDIFF(DAY, CONVERT(date, recvd, 105), CONVERT(date,CONVERT(date, maturitydate, 105), 23)) > 90\r\n"
 //				+ "AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
-//				+ "AND (bankaccno != '' AND bankaccno IS NOT NULL)  \r\n"
-//				+ "AND (bankaccno = T04_AccNo)  \r\n"
+//				+ "AND (T30_finalRemarks != '' AND T30_finalRemarks IS NOT NULL)  \r\n"
+//				+ "AND (T30_finalRemarks = T04_AccNo)  \r\n"
 //				+ "AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Discrepacy' , \r\n"
 				+ " [current_Status] = 'DISCREPANCY POOL'  , T04_finalRemarks = 'Discrepacy' ,   \r\n"
 				+ " T04_Flag='N' , T04_assignto = 'System Done' \r\n"
-				+ " WHERE remark like '%Dis%' and   \r\n"
-				+ " T04_AccNo = bankaccno and remark = 'Discrepacy' \r\n"
+				+ " WHERE T30_finalRemarks like '%Dis%' and   \r\n"
+				+ " T04_AccNo = T30_AccNo and T30_finalRemarks = 'Discrepacy' \r\n"
 				+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)   \r\n"
-				+ " AND (bankaccno != '' AND bankaccno IS NOT NULL) \r\n"
-				+ " AND (bankaccno = T04_AccNo)   \r\n"
+				+ " AND (T30_AccNo != '' AND T30_AccNo IS NOT NULL) \r\n"
+				+ " AND (T30_AccNo = T04_AccNo)   \r\n"
 				+ " AND convert(date,maturitydate,105) = '"+ DateT01 +"'"); 
 		
 		jdbctemplate.update(
@@ -1978,7 +1978,7 @@ jdbctemplate.update(
 					+ " [bank_remark],[micrcode],[mergeifsc],[bankname],[branchname],[custname],[onersname],[callid],[source], \r\n"
 					+ " [subtype],[Hold_Date],[Till_Date],[Hold_Ageing],[Calltype],[recvdby],[Hold_Calldesc],[ownership], \r\n"
 					+ " [Department],[Holdflag],[kyc_name],[bankProof_Name],[appLockedDate],[len_AccNo],[current_Status], \r\n"
-					+ " [RepatFlag],[accno remark],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark], \r\n"
+					+ " [RepatFlag],[accno T30_AccNo],[remark],[namediscripancy],[discripancyreason],[status],[finalRemark], \r\n"
 					+ " [assignto],[flag],[processdate],[upl_date],[upl_name],[T04_finalRemarks],[T04_ProcessDate],[T04_Flag], \r\n"
 					+ " [T04_assignto],[len_IfscCode],[Bank_Proof],[T04_DueDate],[T04_Remarks],[T01_finalRemarks],[T01_ProcessDate], \r\n"
 					+ " [T01_Flag],[T01_assignto],[T01_Remarks],[T04_discripancyreason],[T01_discripancyreason],[T04_KYCName], \r\n"

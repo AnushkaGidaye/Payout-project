@@ -72,26 +72,26 @@ public class RegisterIPLUpload implements UploadProcessor	 {
 					String city = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
 					String state = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
 					String pincode = row.getCell(15) != null ? row.getCell(15).getRawValue() : "";
-					String address4 = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
-					String category = row.getCell(17) != null ? row.getCell(17).getStringCellValue() : "";
-					String cycle = row.getCell(18) != null ? row.getCell(18).getStringCellValue() : "";
+					String address4 = row.getCell(16) != null ? row.getCell(16).getRawValue() : "";
+					String category = row.getCell(17) != null ? row.getCell(17).getRawValue() : "";
+					String cycle = row.getCell(18) != null ? row.getCell(18).getRawValue() : "";
 					String gross = row.getCell(19) != null ? row.getCell(19).getRawValue() : "";
 					String tds = row.getCell(20) != null ? row.getCell(20).getRawValue() : "";
-					String servicetax = row.getCell(21) != null ? row.getCell(21).getStringCellValue() : "";
-					String netamount = row.getCell(22) != null ? row.getCell(22).getStringCellValue() : "";
-					String date1 = row.getCell(23) != null ? row.getCell(23).getStringCellValue() : "";
+					String servicetax = row.getCell(21) != null ? row.getCell(21).getRawValue() : "";
+					String netamount = row.getCell(22) != null ? row.getCell(22).getRawValue() : "";
+					String date1 = row.getCell(23) != null ? row.getCell(23).getRawValue() : "";
 					String creditaccount = row.getCell(24) != null ? row.getCell(24).getRawValue() : "";
-					String ifsccode = row.getCell(25) != null ? row.getCell(25).getStringCellValue() : "";
-					String utrno = row.getCell(26) != null ? row.getCell(26).getStringCellValue() : "";
-					String modeofpay = row.getCell(27) != null ? row.getCell(27).getStringCellValue() : "";
-					String status = row.getCell(28) != null ? row.getCell(28).getStringCellValue() : "";
+					String ifsccode = row.getCell(25) != null ? row.getCell(25).getRawValue() : "";
+					String utrno = row.getCell(26) != null ? row.getCell(26).getRawValue() : "";
+					String modeofpay = row.getCell(27) != null ? row.getCell(27).getRawValue() : "";
+					String status = row.getCell(28) != null ? row.getCell(28).getRawValue() : "";
 					String batchno = row.getCell(29) != null ? row.getCell(29).getRawValue() : "";
-					String paymentrefno = row.getCell(30) != null ? row.getCell(30).getStringCellValue() : "";
+					String paymentrefno = row.getCell(30) != null ? row.getCell(30).getRawValue() : "";
 					String prnnodebitnarrationreferanceno = row.getCell(31) != null ? row.getCell(31).getRawValue() : "";
 					String usercreditreferenc = row.getCell(32) != null ? row.getCell(32).getRawValue() : "";
 					String debitaccountno = row.getCell(33) != null ? row.getCell(33).getRawValue() : "";
-					String prn = row.getCell(34) != null ? row.getCell(34).getStringCellValue() : "";
-					String reciveddate = row.getCell(35) != null ? row.getCell(35).getStringCellValue() : "";
+					String prn = row.getCell(34) != null ? row.getCell(34).getRawValue() : "";
+					String reciveddate = row.getCell(35) != null ? row.getCell(35).getRawValue() : "";
 					
 
 				 	registerUploadService.uplRegisterIPL(serialno, date, chequeno, cleintno,
