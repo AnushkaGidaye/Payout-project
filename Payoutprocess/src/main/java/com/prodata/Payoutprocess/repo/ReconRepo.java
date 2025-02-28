@@ -1,0 +1,33 @@
+package com.prodata.Payoutprocess.repo;
+
+import java.util.List;
+
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.stereotype.Component;
+import com.prodata.Payoutprocess.model.ReconModel;
+
+@Component
+public interface ReconRepo {
+
+	
+	List<String> fetchFileName();
+	
+	List<String> exportFetchFile();
+	
+	
+	boolean executequery();
+	
+	
+	//===================================================================================================
+	
+	public String insertBaseFile(String query,List<MapSqlParameterSource> params);
+
+	public String insertConsoRegisterFile(String query,List<MapSqlParameterSource> params);
+
+	//==================================Export==============================================================
+
+    List<ReconModel> reconbaseExportfile(String startdate,String enddate);
+
+
+
+}
