@@ -62,7 +62,7 @@ public class StaleUpload implements UploadProcessor {
 				String trn2 = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue().trim();
 				String trnNum2 = null, trnAmt2 = null;
 				
-				if(trn2 != "" && trn2!=null) {
+				if( trn2!=null && !trn2.equals("")) {
 					System.out.println("#### "+trn2);
 					String[] trnArr2 = trn2.split(" ");
 					trnNum2 = trnArr2[0];
@@ -71,14 +71,14 @@ public class StaleUpload implements UploadProcessor {
 				}
 				String trn3 = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue().trim();
 				String trnNum3= null, trnAmt3= null;
-				if(trn3 != "" && trn3 != null) {
+				if(trn3 !=null  && !trn3.equals("")) {
 					String[] trnArr3 = trn3.split(" ");
 					trnNum3 = trnArr3[0];
 					trnAmt3= trnArr3[trnArr3.length -5 ];
 				}
 				String trn4 = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue().trim();
 				String trnNum4= null, trnAmt4= null;
-				if(trn4 != "" && trn4 != null) {
+				if(trn4 != null && !trn4.equals("")) {
 					String[] trnArr4 = trn4.split(" ");
 					trnNum4 = trnArr4[0];
 					trnAmt4= trnArr4[trnArr4.length -5 ];
@@ -87,7 +87,7 @@ public class StaleUpload implements UploadProcessor {
 				
 				String trn5 = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue().trim();
 				String trnNum5= null, trnAmt5= null;
-				if(trn5 != "" && trn5 != null) {
+				if(trn5 != null  && !trn5.equals("") ) {
 					String[] trnArr5 = trn5.split(" ");
 					trnNum5 = trnArr5[0];
 					trnAmt5= trnArr5[trnArr5.length -5 ];
