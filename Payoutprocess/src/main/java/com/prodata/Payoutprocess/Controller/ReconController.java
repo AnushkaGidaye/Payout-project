@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
@@ -30,11 +31,14 @@ import com.prodata.Payoutprocess.Cncbased.ChequeStoppayment01072023Export;
 import com.prodata.Payoutprocess.Cncbased.DeathCaseExportChequeExport;
 import com.prodata.Payoutprocess.Cncbased.HoldReasonChequeExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.Service.ReconService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.impl.ReconServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ReconRepo;
 
 @Controller
-@RequestMapping("/Recon")
+@RequestMapping("/recon")
 public class ReconController {
 	
 	@Autowired
@@ -42,6 +46,22 @@ public class ReconController {
 	
 	@Autowired
 	ReconRepo reconRepo;
+	
+	@Autowired
+	ReconServiceImpl reconServiceImpl;	
+	
+	
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+	
+	
+	
+	@GetMapping("/reconPage")
+	public String reconPage() {
+		
+		return "ReconPage";
+	}
+
 	
 	@GetMapping("/ReconInput")
 	public String ReconPage(Model m) {
@@ -94,6 +114,10 @@ public class ReconController {
 			
 			fileProcessor =context.getBean(ReconConsoRegisterUploadController.class);
 			
+		} else if("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
+			
+			fileProcessor =context.getBean(ReconGlRegisterUplCont.class);
+			
 		}
 		
 		else {
@@ -109,6 +133,16 @@ public class ReconController {
 		if (response.equals("BaseFileSucess")) {
 
 			model.addAttribute("validationMessage", "Basefile upload File Sucessfully Uploaded ...!");
+
+		} 
+		else if (response.equals("ReconSucess")) {
+
+			model.addAttribute("validationMessage", "Conso_Register upload File Sucessfully Uploaded ...!");
+
+		} 
+		else if (response.equals("GlSucess")) {
+
+			model.addAttribute("validationMessage", "GL regster Query upload File Sucessfully Uploaded ...!");
 
 		} 
 
@@ -140,7 +174,13 @@ public class ReconController {
 
 				export = context.getBean(ReconMasterFileController.class);
 
-			} 
+			} else if("Recon BO".equalsIgnoreCase(recondropdown)) {
+				  
+                export = context.getBean(ReconBoContractOutputCon.class);
+
+			
+				
+			}
 		
 			response = export.fileexport(startdate, enddate, s);
 
@@ -151,7 +191,34 @@ public class ReconController {
 		return response;
 
 	}
+	
+	
+	
+	@PostMapping("/uplSpoolConsoFile")
+	public String uplSpoolfile(Model m, @RequestParam("disSpoolVal") String disSpoolVal, HttpSession s) {
 
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (disSpoolVal.contains("disSpoolVal")) {
+
+			int i;
+			i = reconServiceImpl.uplSpool();
+
+			jdbcTemplate.update(
+					"update [payout].[dbo].[tbl_ReconSpoolFileConso] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbcTemplate.update("update [payout].[dbo].[tbl_ReconSpoolFileConso] set upl_name = '" + userName + "'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Spool file conso File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Spool file conso not uploaded sucessfully");
+			}
+
+		}
+
+		return "header";
+	}
 	
 	
 	

@@ -122,6 +122,8 @@
 												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../annuity/annuityPage">Annuity</a></li>
 												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../register/registerPage">Register</a></li>
 												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../coiMISProcess/CoiMisPage">New COI MIS </a></li>
+                                                <li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../recon/reconPage">Recon</a></li>
+												
 											</ul>
 										</div>
 									</div>

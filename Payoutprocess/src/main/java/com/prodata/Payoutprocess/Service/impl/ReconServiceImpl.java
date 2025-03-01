@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.io.File;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -28,8 +29,7 @@ public class ReconServiceImpl implements ReconService{
 		String username = user.getEmpid();
 
 		jdbcTemplate.update("truncate table [payout].[dbo].[tbl_ReconBaseFile]");
-		String sql = "insert into [payout].[dbo].[tbl_ReconBaseFile] ([policy_no],[TYPE],[PAYOUT_DATE],[upl_date],[upl_name]) values (:policyNo,:type,:payoutDate,,(SELECT CAST( GETDATE() AS Date )),('"
-				+ username + "'))";
+		String sql = "insert into [payout].[dbo].[tbl_ReconBaseFile] ([policy_no],[TYPE],[PAYOUT_DATE],[upl_date],[upl_name]) values (:policyNo,:type,:payoutDate,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		return reconRepo.insertBaseFile(sql, paramList);
 
 	}
@@ -90,10 +90,77 @@ public class ReconServiceImpl implements ReconService{
 		param.addValue("ownershipDetails", ownershipDetails);
        paramList.add(param);
 	}
+//===========================================================================================================================================================
+	
+	@Override
+	public String insertGlRegisterFile(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbcTemplate.update("truncate table [payout].[dbo].[tbl_reconRegisterQuery]");
+		String sql = "insert into [payout].[dbo].[tbl_reconRegisterQuery] ([Contract],[ProductCode],[Statcode],[CustIndicator],[DeathDate],[Srcebus],[upl_date],[upl_name]) values (:contract,:productCode,:statcode,:custIndicator,:deathDate,:srcebus,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		return reconRepo.insertGlRegisterFile(sql, paramList);
+
+	}
+
+	@Override
+	public void insertGlRegisterFile(String contract, String productCode, String statcode, String custIndicator,
+			String deathDate, String srcebus, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contract", contract);
+		param.addValue("productCode", productCode);
+		param.addValue("statcode", statcode);
+		param.addValue("custIndicator", custIndicator);
+		param.addValue("deathDate", deathDate);
+		param.addValue("srcebus", srcebus);
+		paramList.add(param);
+	
+	}
+	
+	
+	
 	
 //===========================================================================================================================================================
 	
 	
+
+	public int uplSpool() {
+
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("Spool file conso")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = reconRepo.uplDisSpoolfile(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
+//===========================================================================================================================================================
+
+
 	
 	
 //===========================================================================================================================================================
