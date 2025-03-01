@@ -23,10 +23,18 @@ public interface ReconRepo {
 	public String insertBaseFile(String query,List<MapSqlParameterSource> params);
 
 	public String insertConsoRegisterFile(String query,List<MapSqlParameterSource> params);
+	
+	public String insertGlRegisterFile(String query,List<MapSqlParameterSource> params);
 
+
+	boolean uplDisSpoolfile(String string);
+
+	
 	//==================================Export==============================================================
 
     List<ReconModel> reconbaseExportfile(String startdate,String enddate);
+
+    List<ReconModel> reconBofile(String startdate,String enddate);
 
 
 

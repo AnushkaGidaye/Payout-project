@@ -32,7 +32,7 @@ public class ReconConsoRegisterUploadController implements UploadProcessor{
 		try {
 
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(0);
+			XSSFSheet sheet = workbook.getSheetAt(1);
 //			List<String> excelColums = new ArrayList<String>();
 //			XSSFRow headerRow = sheet.getRow(0);
 //			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
@@ -65,7 +65,7 @@ public class ReconConsoRegisterUploadController implements UploadProcessor{
 				String remark = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
 				String reason = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
 				String holdData = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
-				String callDesc = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
+				String callDesc = row.getCell(17) == null ? "" : row.getCell(17).getRawValue();
 				String ownership = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String department = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
 				String callId = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();

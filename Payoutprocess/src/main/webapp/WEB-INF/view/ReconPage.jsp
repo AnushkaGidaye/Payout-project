@@ -29,8 +29,13 @@
 <link rel="stylesheet" href="${ fontawesome }">
 
 
+
+<spring:url value="../js/Recon.js" var="Reconjs" /> 
+ <script src="${ Reconjs }"></script> 
+
 <!-- <spring:url value="../js/Reversal.js" var="Reversaljs" /> --!>
  <!--  <script src="${ Reversaljs }"></script> --!>
+
 
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <!-- <link href="../css/style.css" rel='stylesheet' type='text/css' /> -->
@@ -58,7 +63,7 @@
 
 							<div class="card-body p-4 p-lg-5 text-black">
 
-								<form action="../Recon/uploadFile" name="excel"
+								<form action="../recon/uploadFile" name="excel"
 									enctype="multipart/form-data" method="get">
 
 									<div class="d-flex align-items-center mb-3 pb-1">
@@ -79,20 +84,20 @@
 												<option value="${uploadList}">${uploadList}</option>
 											</c:forEach>
 										</select> <input type="submit" id="reUpload" class="upload"
-											formaction="../Recon/ReconInput" value="Get Files"
+											formaction="../recon/ReconInput" value="Get Files"
 											style="">
 
 									</div>
 
 									<div class="form-outline ">
-										<input type="file" name="file"
+										<input type="file"  id="choose" name="file"
 											class="file form-control form-control-md " />
 									</div>
 
 									<div class="row">
 										<div class="col-md-6 mb-4">
 											<div class="form-outline">
-												<input type="submit" class="mybutton2"
+												<input type="submit" class="mybutton2" id="upload"
 													style="margin-left: 20px; margin-top: 45px;"
 													formmethod="post" formmethod="post" value="Upload Report">
 											</div>
@@ -115,6 +120,11 @@
 
 
 								</form>
+								
+								<form action="../recon/uplSpoolConsoFile" method="post">
+															<button id="disSpoobtn" name="disSpoolVal" class="upload"
+																value="distotVal">Upload File</button>
+								</form>
 
 							</div>
 
@@ -122,7 +132,7 @@
 						<div class="col-md-6 col-lg-6 d-flex align-items-center">
 							<div class="card-body p-4 p-lg-5 text-black">
 
-								<form action="../Recon/exportfile" name="excel"
+								<form action="../recon/exportfile" name="excel"
 									enctype="multipart/form-data" method="get">
 
 									<div class="d-flex align-items-center mb-3 pb-1">
@@ -143,7 +153,7 @@
 												<option value="${downloadfile}">${downloadfile}</option>
 											</c:forEach>
 										</select> <input type="submit" id="reUpload" class="upload"
-											formaction="../Recon/ReconExport" value="Get Files"
+											formaction="../recon/ReconExport" value="Get Files"
 											style="">
 
 									</div>
@@ -171,18 +181,7 @@
 									<!-- 	
 								value="Download Report"> -->
 
-									<div class="row"  id="ownershipBox">
-										<div class="col-md-6 mb-4">
-											<div class="form-outline">
-												<select name="ownership" id="ownership"
-													style="width: 250px; height: 200px" multiple>
-													<option></option>
-													<option></option>
-												</select>
-											</div>
-										</div>
 
-									</div>
 
 
 									<div class="row">

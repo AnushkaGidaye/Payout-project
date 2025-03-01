@@ -6,7 +6,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -274,12 +273,12 @@ public class ReconMasterFileController  implements ExportProcessor{
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/ReversalReprocessAutomation/Reversal Reprocess Export" + today + ".xlsx")) {
+				"//192.168.6.211//upload/COI Recon Automation/Output/Recon Master Export" + today + ".xlsx")) {
 //				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today + ".xlsx")) {
 			workbook.write(outputStream);
 //			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today
 //					+ ".xlsx";
-			String fileName = "//192.168.6.211//upload/ReversalReprocessAutomation/Reversal Reprocess Export" + today
+			String fileName = "//192.168.6.211//upload/COI Recon Automation/Output/Recon Master Export" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);

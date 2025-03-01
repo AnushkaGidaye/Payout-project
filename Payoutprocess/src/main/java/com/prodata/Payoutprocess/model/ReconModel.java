@@ -255,6 +255,11 @@ public class ReconModel {
 		this.holdReason = holdReason;
 	}
 
+	public ReconModel(String contractNo) {
+		super();
+		this.contractNo = contractNo;
+	}
+
 	
 	
 	

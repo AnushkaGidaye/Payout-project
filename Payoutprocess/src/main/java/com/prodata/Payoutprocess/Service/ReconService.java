@@ -29,4 +29,13 @@ public void insertConsoRegisterFile(String policyNo,String applicationNumber ,St
 //==================================================================================================================================================
 
 
+
+public String insertGlRegisterFile(List<MapSqlParameterSource> paramList,HttpSession s);
+
+
+public void insertGlRegisterFile(String contract,String productCode ,String statcode ,String custIndicator ,String deathDate ,String srcebus,List<MapSqlParameterSource> list);
+
+//==================================================================================================================================================
+
+
 }
