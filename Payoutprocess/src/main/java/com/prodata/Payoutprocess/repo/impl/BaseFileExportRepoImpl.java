@@ -700,6 +700,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		
 		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_discripancyreason=finalRemark where T04_Remarks like'%Discre%' and T04_discripancyreason is null and TRY_CONVERT(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
 
+		jdbcTemplate.update("update tbl_payoutfileT04 set T04_discripancyreason = T30_discripancyreason   where T04_assignto = 'System Done' and T04_discripancyreason  = 'Discrepancy Maker' and TRY_CONVERT(date,maturitydate,105) between '"+ startdate +  "' and '" + enddate + "'");
+ 		
 		jdbcTemplate.update("update [SheetKraft].[dbo].[tbl_SamplingOneRs] set formattedDate = CAST(RIGHT(upldate , 4 ) + SUBSTRING(upldate , 3 , 2 ) + LEFT (upldate , 2 ) as Date ) where formattedDate is null");
   		
 		
@@ -742,7 +744,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 				+ "  [payout].[dbo].[tbl_payoutfileT04] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b\r\n"
 				+ "  ON a.T04_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND \r\n"
 				+ "  a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T04_SheetUplDate\r\n"
-				+ "  COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T04_Remarks like '%ONE%'");
+				+ "  COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate and a.T04_Remarks like '%ONE%'");
 		 
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check'\r\n"
@@ -755,6 +757,10 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T04_Flag='N'  WHERE (SUBSTRING(custfullname,LEN(custfullname)-5,LEN(custfullname)) = SUBSTRING(T04_sheet_BeneName,LEN(T04_sheet_BeneName)-5,LEN(T04_sheet_BeneName)) or SUBSTRING(custfullname,0,7) = SUBSTRING(T04_sheet_BeneName,0,7) or SUBSTRING(T04_sheet_BeneName,0,LEN(T04_sheet_BeneName)/2) = SUBSTRING(custfullname,0,LEN(custfullname)/2))  and T04_Remarks like '%ONE%'");
 		 
+		jdbcTemplate.update(
+				"update tbl_payoutfileT04 set T04_discripancyreason = T30_discripancyreason  where T04_discripancyreason = 'Discrepancy Maker' and T04_assignto = 'System Done'");
+		 
+		
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Remarks = 'Ok To Process',\r\n"
 				+ "  current_Status = 'REONE DONE',  T04_Flag = 'N', T04_assignto = 'System Done' where T04_sheet_BeneName = custfullname and\r\n"
@@ -1234,7 +1240,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 				+ " [payout].[dbo].[tbl_payoutfileT30] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b  \r\n"
 				+ " ON a.T30_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND  \r\n"
 				+ " a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T30_SheetUplDate   \r\n"
-				+ " COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T30_Remarks like '%ONE%'");
+				+ " COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate and a.T30_Remarks like '%ONE%'");
 		 
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks = 'Need To Be Check'\r\n"

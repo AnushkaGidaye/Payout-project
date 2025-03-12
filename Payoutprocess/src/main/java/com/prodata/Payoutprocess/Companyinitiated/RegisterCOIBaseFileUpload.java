@@ -56,7 +56,7 @@ public class RegisterCOIBaseFileUpload implements FileProcessor {
 	}
 
 	public int uplCOIBaseFile() {	
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\COI Register and MIS\\");
 		String[] n = directory.list();
 	File file1 = null;
 	int flag = 0;
@@ -82,7 +82,7 @@ public class RegisterCOIBaseFileUpload implements FileProcessor {
 	}
 
 	public int uplEpmCallLogFile() {	
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\COI Register and MIS\\");
 		String[] n = directory.list();
 	File file1 = null;
 	int flag = 0;
@@ -108,7 +108,7 @@ public class RegisterCOIBaseFileUpload implements FileProcessor {
 	}
 
 	public int uplSamplingStatusConso() {	
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\COI Register and MIS\\");
 		String[] n = directory.list();
 	File file1 = null;
 	int flag = 0;
@@ -134,7 +134,7 @@ public class RegisterCOIBaseFileUpload implements FileProcessor {
 	}
 
 	public int RegisterTOF() {	
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\COI Register and MIS\\");
 		String[] n = directory.list();
 	File file1 = null;
 	int flag = 0;
@@ -160,7 +160,7 @@ public class RegisterCOIBaseFileUpload implements FileProcessor {
 	}
 
 	public int RegisterMIS() {	
-		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\COI Register and MIS\\");
 		String[] n = directory.list();
 	File file1 = null;
 	int flag = 0;

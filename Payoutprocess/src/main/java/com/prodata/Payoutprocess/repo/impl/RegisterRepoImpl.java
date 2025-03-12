@@ -163,10 +163,10 @@ public class RegisterRepoImpl implements RegisterRepo {
 
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[RegisterMasterConso] WHERE sacsCurBal not like '-%'");
 		
-		jdbctemplate.update("UPDATE [payout].[dbo].[RegisterMasterConso]  \r\n"
-				+ "SET sacsCurBal = LEFT(sacsCurBal, CHARINDEX('.', sacsCurBal) + 2)  \r\n"
-				+ "WHERE sacsCurBal LIKE '%.%';");
-		
+//		jdbctemplate.update("UPDATE [payout].[dbo].[RegisterMasterConso]  \r\n"
+//				+ "SET sacsCurBal = LEFT(sacsCurBal, CHARINDEX('.', sacsCurBal) + 2)  \r\n"
+//				+ "WHERE sacsCurBal LIKE '%.%';");
+//		
 
 		jdbctemplate.update("delete from [payout].[dbo].[RegisterMasterConso] where LEN(policyNo) > 8");
 		jdbctemplate.update(

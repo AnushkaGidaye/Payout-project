@@ -83,50 +83,70 @@
 					<ul class="navbar-nav mx-auto mb-2 mb-lg-0">
 
 
-<!-- 						<li class="nav-item dropdown dropdown-mega position-static"> -->
-<!-- 							<a class="nav-link1 dropdown-toggle" href="#" -->
-<!-- 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183; -->
-<!-- 								<b>Branch</b> -->
-<!-- 						</a> -->
+						<!-- 						<li class="nav-item dropdown dropdown-mega position-static"> -->
+						<!-- 							<a class="nav-link1 dropdown-toggle" href="#" -->
+						<!-- 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183; -->
+						<!-- 								<b>Branch</b> -->
+						<!-- 						</a> -->
 
-<!-- 							<div class="dropdown-menu shadow" -->
-<!-- 								style="margin-left: 500px; width: -webkit-fill-available;"> -->
-<!-- 								<div class="border container-fluid"> -->
-<!-- 									<div class="row"> -->
-<!-- 										<div class="col-sm-4 col-md-4"> -->
+						<!-- 							<div class="dropdown-menu shadow" -->
+						<!-- 								style="margin-left: 500px; width: -webkit-fill-available;"> -->
+						<!-- 								<div class="border container-fluid"> -->
+						<!-- 									<div class="row"> -->
+						<!-- 										<div class="col-sm-4 col-md-4"> -->
 
-<!-- 											<a class="custom" href="../branch/ExportReport" -->
-<!-- 												data-bs-auto-close="outside">Export</a> -->
+						<!-- 											<a class="custom" href="../branch/ExportReport" -->
+						<!-- 												data-bs-auto-close="outside">Export</a> -->
 
-<!-- 										</div> -->
+						<!-- 										</div> -->
 
 
-<!-- 									</div> -->
-<!-- 								</div> -->
-<!-- 							</div> -->
-<!-- 						</li> -->
+						<!-- 									</div> -->
+						<!-- 								</div> -->
+						<!-- 							</div> -->
+						<!-- 						</li> -->
 
 						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
 								<b>Co Initiated</b>
 						</a>
-							<div class="dropdown-menu shadow">
-								<div class="mega-content px-md-3">
-									<div class="border container-fluid" style="margin-left: 486px;">
-										<div class="row">
-
-											<ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../basefileprocess/basefile">SB-AM-FR</a></li>
-												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../Comapny/coIniPage">Co Initiated MIS</a></li>
-												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../annuity/annuityPage">Annuity</a></li>
-												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../register/registerPage">Register</a></li>
-												<li class="nav-item" style="padding-right: 10%"><a class="nav-link" href="../coiMISProcess/CoiMisPage">New COI MIS </a></li>
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
+							 <div class="dropdown-menu shadow">
+        <div class="mega-content px-md-3">
+            <div class="border container-fluid" style="margin-left: 486px;">
+                <div class="row">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item" style="padding-right: 10%;">
+                            <a class="nav-link" href="../basefileprocess/basefile">SB-AM-FR</a>
+                        </li>
+                        <li class="nav-item" style="padding-right: 10%;">
+                            <a class="nav-link" href="../Comapny/coIniPage">Co Initiated MIS</a>
+                        </li>
+                        <li class="nav-item" style="padding-right: 10%;">
+                            <a class="nav-link" href="../annuity/annuityPage">Annuity</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                Co-Initiated
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="../register/registerPage">Register</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="../coiMISProcess/CoiMisPage">New COI MIS</a>
+                                </li>
+                                   <li class="nav-item">
+                                    <a class="nav-link" href="../CoiClientMerger/CoiClietMergerPage">Client Merger</a>
+                                </li>
+                                
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 						</li>
 
 
@@ -669,9 +689,9 @@
 																<option>NewBankMergeList</option>
 																<option>Disbursal Spool</option>
 																<option>DisbursalTotFile</option>
-															   <option>Aging</option>
-															   <option>CNCSPC</option>
-															   
+																<option>Aging</option>
+																<option>CNCSPC</option>
+
 
 																<!-- 															    <option>NatureOfRefund</option> -->
 
@@ -816,10 +836,9 @@
 																					href="../disFileUpload/upldisbursalfile"><b>
 																						Disbursal </b></a> <a class="list-group-item"
 																					href="../disFileUpload/seachData"><b>PRN
-																						Life Cycle</b></a>
-																						<a class="list-group-item"
+																						Life Cycle</b></a> <a class="list-group-item"
 																					href="../disFileUpload/disbursalsk"><b>DisbursalSK</b></a>
-																						
+
 																			</div>
 
 																		</div>
@@ -894,7 +913,7 @@
 								</div>
 							</div>
 						</li>
-						
+
 						<li class="nav-item dropdown dropdown-mega position-static">
 							<a class="nav-link1 dropdown-toggle" href="#"
 							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
@@ -912,11 +931,11 @@
 													data-bs-auto-close="outside">Finops Payout MIS</a>
 
 											</div>
-	                                           <div class="col-sm-6 col-md-6">
+											<div class="col-sm-6 col-md-6">
 
 												<a class="custom" href="../PolicyBajar/PBPage"
 													data-bs-auto-close="outside">Policy Bazar</a>
-												
+
 
 											</div>
 

@@ -1524,6 +1524,34 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		
 		return companyinitiateduplrepo.insertMandateAttachT90_file(sql, paramList1);
 	}
+
+	@Override
+	public void insertemail_file(String policyno, String callid, String calltype, String subtype, String calldesc, List<MapSqlParameterSource> paramList) {	
+		
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		
+			param.addValue("policyno", policyno);
+			param.addValue("callid", callid);
+			param.addValue("calltype", calltype);
+			param.addValue("subtype", subtype);
+			param.addValue("calldesc", calldesc);
+ 			
+			paramList.add(param);
+
+	}
+
+	@Override
+	public String insertemail_file(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[MailFileTest]");
+
+		String sql = "insert into [payout].[dbo].[MailFileTest](policyno, callid, calltype,subtype,calldesc)\r\n"
+				+ "values(:policyno,:callid,:calltype,:subtype,:calldesc)";
+	
+		
+		return companyinitiateduplrepo.insertemail_file(sql, paramList);
+	}
  
  
 	
