@@ -69,7 +69,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 				+ "[payout].[dbo].[tbl_payoutfileT01] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b  \r\n"
 				+ "ON a.T01_AccNo COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND  \r\n"
 				+ "a.custfullname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.T01_SheetUplDate   \r\n"
-				+ "COLLATE SQL_Latin1_General_CP1_CI_AS = b.upldate and a.T01_Remarks like '%ONE%'");
+				+ "COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate and a.T01_Remarks like '%ONE%'");
 		 
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks = 'Need To Be Check' \r\n"

@@ -277,16 +277,19 @@ public class RegisterUplController {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 
+		String oldDate = jdbctemplate.queryForObject("select top(1)upl_date from YesturdayRegisterMasterConsoBKP", String.class);
+		
 		if (RegisterMIS.contains("RegisterMIS")) {
 
 			int i;
 			i = registerCOIBaseFileUpload.RegisterMIS();
 
-		 
-			if (i == 1) {
+			String newDate = jdbctemplate.queryForObject("select top(1)upl_date from YesturdayRegisterMasterConsoBKP", String.class);
+			
+			if (!newDate.equals(oldDate))  {
 				m.addAttribute("validationMessage", "Register MIS File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Register MIS not uploaded sucessfully !!!!");
+				m.addAttribute("validationMessage", "!!!MIS Of Register not uploaded sucessfully !!!!");
 			}
 
 		}

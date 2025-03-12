@@ -3487,9 +3487,11 @@ java.io.EOFException: null
 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
 	at java.base/java.lang.Thread.run(Thread.java:833)
+
 2025-02-28 14:56:18,960 ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] [DirectJDKLog.java:175] - Servlet.service() for servlet [dispatcherServlet] in context with path [/Payoutprocess] threw exception [Request processing failed; nested exception is java.lang.NullPointerException: Cannot invoke "com.prodata.Payoutprocess.model.UserModel.getEmpid()" because "loginuser" is null] with root cause
 java.lang.NullPointerException: Cannot invoke "com.prodata.Payoutprocess.model.UserModel.getEmpid()" because "loginuser" is null
 	at com.prodata.Payoutprocess.Controller.UserController.login(UserController.java:89)
+
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -3540,6 +3542,7 @@ java.lang.NullPointerException: Cannot invoke "com.prodata.Payoutprocess.model.U
 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
 	at java.base/java.lang.Thread.run(Thread.java:833)
+
 2025-02-28 14:56:22,605 ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] [DirectJDKLog.java:175] - Servlet.service() for servlet [dispatcherServlet] in context with path [/Payoutprocess] threw exception [Request processing failed; nested exception is java.lang.NullPointerException: Cannot invoke "com.prodata.Payoutprocess.model.UserModel.getEmpid()" because "loginuser" is null] with root cause
 java.lang.NullPointerException: Cannot invoke "com.prodata.Payoutprocess.model.UserModel.getEmpid()" because "loginuser" is null
 	at com.prodata.Payoutprocess.Controller.UserController.login(UserController.java:89)
@@ -3669,13 +3672,11 @@ com.microsoft.sqlserver.jdbc.SQLServerException: The TCP/IP connection to the ho
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
 	at java.base/java.lang.Thread.run(Thread.java:833)
 2025-02-28 16:31:12,584 ERROR o.s.b.d.LoggingFailureAnalysisReporter [LoggingFailureAnalysisReporter.java:40] - 
-
 ***************************
 APPLICATION FAILED TO START
 ***************************
 
 Description:
-
 Web server failed to start. Port 8080 was already in use.
 
 Action:

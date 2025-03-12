@@ -327,6 +327,8 @@ public interface BaseFileUploadRepo {
 
 		public String insertElePaymentData(String sql, List<MapSqlParameterSource> paramList);
 
+		public String insertemail_file(String sql, List<MapSqlParameterSource> paramList);
+
 	
 	
 

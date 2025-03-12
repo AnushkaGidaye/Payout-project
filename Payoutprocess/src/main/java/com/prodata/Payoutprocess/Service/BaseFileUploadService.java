@@ -300,6 +300,10 @@ public interface BaseFileUploadService {
 
 	public String insertMandateAttachT90_file(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertemail_file(String policyno, String callid, String calltype, String subtype, String calldesc, List<MapSqlParameterSource> paramList);
+
+	public String insertemail_file(List<MapSqlParameterSource> paramList, HttpSession s);
+
 	 
 	 
 }

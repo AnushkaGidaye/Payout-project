@@ -61,7 +61,8 @@ public class RegisterUpload implements UploadProcessor {
 					String rldgAcct = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
 					String origCurr = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
 					String sacsTyp = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
-					String sacsCurBal = row.getCell(6) == null ? "" : row.getCell(6).getRawValue();
+					String sacsCurBal = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
+//					String sacsCurBal = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 					String userProfile = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 					String jobName = row.getCell(8) == null ? "" : row.getCell(8).getRawValue();
 					String datime = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();

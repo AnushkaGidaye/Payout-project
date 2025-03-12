@@ -69,7 +69,14 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(EpmFile_180_Upload.class);
 
-		} else if ("Gl Query".equalsIgnoreCase(dropdownfiles)) {
+		}
+		else if ("Email File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(EmailFileTest_Upload.class);
+
+		}
+		
+		else if ("Gl Query".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(GlQuery_Upload.class);
 
@@ -119,8 +126,7 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(PayinPayout_UploadT30.class);
 
-		} 
-		else if ("Epm File-90".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Epm File-90".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(EpmFile_90_Upload.class);
 
@@ -136,29 +142,26 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(PayinPayout_UploadT90.class);
 
-		} 
-		else if ("Mandate Attach".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Mandate Attach".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Mandate_Detachment_Upload.class);
 
-		} 
-		else if ("Mandate Attachment T90".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Mandate Attachment T90".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Mandate_AttachmentT90_Upload.class);
 
-		} 
-		else if ("T90 Mandate Attachment BKP Remark".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("T90 Mandate Attachment BKP Remark".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Mandate_Attach_UploadT90.class);
 
-		} 
-		
+		}
+
 		else if ("Mandate Attach BKP Remark".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Mandate_DetachmentBKPRemark_Upload.class);
 
-		} 
-		
+		}
+
 		else if ("IPRU Name Mismatch Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(IPRU_Name_Mismatch_Confirmation.class);
@@ -167,13 +170,12 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(DetachmentDoneUploadCon.class);
 
-		} 
-		 else if ("T90 Detachment Done".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("T90 Detachment Done".equalsIgnoreCase(dropdownfiles)) {
 
-				fileProcessor = context.getBean(DetachmentDoneUploadConT90.class);
+			fileProcessor = context.getBean(DetachmentDoneUploadConT90.class);
 
-			} 
-		
+		}
+
 		else if ("Repat Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
@@ -226,20 +228,18 @@ public class BaseFile_UploadController {
 			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");
 
 		}
-		
-		
+
 		else if (response.equals("payoutpayin T30 sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin T30 File Sucessfully Uploaded");
 
-		} 
-		
+		}
+
 		else if (response.equals("payoutpayin T90 sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin T90 File Sucessfully Uploaded");
 
-		} 
-		else if (response.equals("payout sucess")) {
+		} else if (response.equals("payout sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout File Sucessfully Uploaded");
 
@@ -264,26 +264,23 @@ public class BaseFile_UploadController {
 			model.addAttribute("validationMessageass", "Detachment File Sucessfully Uploaded");
 
 		}
-		
+
 		else if (response.equals("successDetachT90")) {
 
 			model.addAttribute("validationMessageass", "T90 Detachment File Sucessfully Uploaded");
 
 		}
-		
-		
+
 		else if (response.equals("Attachment sucess")) {
 
 			model.addAttribute("validationMessageass", "Attachment T90 File Sucessfully Uploaded");
 
-		}
-		else if (response.equals("Attach T90 success")) {
+		} else if (response.equals("Attach T90 success")) {
 
 			model.addAttribute("validationMessageass", "Attachment T90 File Sucessfully Uploaded");
 
 		}
-		
-		
+
 		else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");

@@ -1,0 +1,29 @@
+package com.prodata.Payoutprocess.repo;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.prodata.Payoutprocess.model.Export_ClientMergerFile;
+
+@Service
+public interface ClientMergerRepo {
+
+	
+	List<String> fetchFileName();
+
+	boolean exeQuery();
+
+	List<String> fetchdownloadlistName();
+ 
+
+	List<Export_ClientMergerFile> ClientMergerExport(String startdate, String enddate);
+
+	List<Export_ClientMergerFile> BankFundedExport(String startdate, String enddate);
+
+	List<Export_ClientMergerFile> SelfFundedExport(String startdate, String enddate);
+
+	List<Export_ClientMergerFile> ClientCpdEleExport(String startdate, String enddate);
+ 
+ 
+}
