@@ -226,7 +226,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='ANNUITY' where DESCR like 'AN%' ");
 		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='IPRU' where DESCR like 'DG%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[disbursalspoolcases] set Vendor='PRODATA' where DESCR like 'EX CALL ID%'");
+				"update [payout].[dbo].[disbursalspoolcases] set Vendor='CAMS' where DESCR like 'EX CALL ID%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='IPRU' where DESCR like 'INTERIM BOUNS%'");
 		jdbctemplate.update(
@@ -385,6 +385,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[Exception_Base_File] set EXCEPTION_STATUS='Action',flag='Done'  where EXCEPTION_STATUS in ('CONFIRMATION','CONFIRMATION_OK') and Remark='Reversal' and flag is null");
 
+		//extra query 
+		jdbctemplate.update("update [payout].[dbo].[Exception_Base_File] set  EXCEPTION_STATUS ='CONFIRMATION_Product_Code E38-Other than in force'  where Product_Code='E38' and Cont_Status!='In Force'");
 		return false;
 	}
 
@@ -1126,7 +1128,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ startdate + "' and '" + enddate + "'";
 		}
 
-		//System.out.println("query " + query);
+		System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeAttachedCPDELELoanModel>>() {
 			@Override

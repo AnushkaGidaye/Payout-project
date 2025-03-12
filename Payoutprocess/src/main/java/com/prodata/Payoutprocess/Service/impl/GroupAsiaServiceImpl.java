@@ -533,9 +533,7 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaReOneRepoMis]");
 //		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GAMisOneRs]");
 
-		String sql = "insert into [payout].[dbo].[tbl_GroupAsiaReOneRepoMis]([MasterCode],[ProductCode],[ApplicationNo],[MasterPolicy],[SourceCode_AgentCode],[AssigneeCode],"
-				+ "[MasterName],[BankAccountNo],[BankName],[NMCode],[IFSCCode],[Remarks],[AccountAuthenticationStatus],[AccountAuthenticationDate],"
-				+ "[NameAsPerBank],[NameMatch],[SPOC],[upl_date],[upl_name]) values "
+		String sql = "insert into [payout].[dbo].[tbl_GAMisOneRs]([POLICY_NO],[LIFE_ASIA_COMPLETE_NAME],[ACCOUNT_NO],[IFSC_CODE],[PAYMENT_REASON],[UPLOADED_BY],[UPLOADED_ON],[BANK_BENE_NAME],[BANK_STATUS],[BANK_REF_NO],[STATUS_REMARK],[STATUS],[BANKRRN],[NAME_MATCH_PERCENTAGE],[NAME_MATCHED],[upl_date],[upl_name]) values "
 				+ "(:policyNo,:lifeAsiaCompleteName,:accountNo,:ifscCode,:paymentReason,:uploadedBy,:uploadedOn,:bankBenName,"
 				+ ":bankStatus,:bankRefNo,:statusRemark,:status,:bankrrn,:nameMatchPercentage,:nameMatched,'" + today + "',('" + username + "'))";
 		return groupAsiaRepo.insertReOne(sql, paramList);

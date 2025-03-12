@@ -28,7 +28,7 @@ public class PrnRequireUpload implements UploadProcessor {
 	public String processFile(MultipartFile file, HttpSession s) {
 		try {
 			
-			System.out.println(System.currentTimeMillis());
+//			System.out.println(System.currentTimeMillis());
 
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
 			XSSFSheet sheet = workbook.getSheetAt(0);
@@ -70,7 +70,7 @@ public class PrnRequireUpload implements UploadProcessor {
 			e.printStackTrace();
 			return "column";
 		}
-		System.out.println(System.currentTimeMillis());
+//		System.out.println(System.currentTimeMillis());
 		return "prnrequire sucess";
 	}
 

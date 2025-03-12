@@ -49,12 +49,12 @@ public class GAMasterChecklistClaims  implements UploadProcessor{
 				String productCode = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
 				String applicationNo = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String masterPolicyNo = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-				String sourceCode = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
+				String sourceCode = row.getCell(4) == null ? "" : row.getCell(4).getRawValue();
 				String assigneeCode = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
 				String masterName = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String bankAccountNo = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 				String bankName = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
-				String nmCode = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
+				String nmCode = row.getCell(9) == null ? "" : row.getCell(9).getRawValue();
 				String ifscCode = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String remarks = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
 				String accountAuthenticationstatus = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
