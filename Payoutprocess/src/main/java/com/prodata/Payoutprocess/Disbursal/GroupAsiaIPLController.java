@@ -44,26 +44,27 @@ public class GroupAsiaIPLController implements UploadProcessor {
 //					break;
 				String serialNo = row.getCell(0) == null ? "" : row.getCell(0).getRawValue();
 				String date = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String chequeNo = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
-				String clientNo = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-				String advisorNo = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
+				String chequeNo = row.getCell(2) == null ? "" : row.getCell(2).getRawValue();
+				String clientNo = row.getCell(3) == null ? "" : row.getCell(3).getRawValue();
+				String advisorNo = row.getCell(4) == null ? "" : row.getCell(4).getRawValue();
 				String beneficiaryName = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
 				String amount = row.getCell(6) == null ? "" : row.getCell(6).getRawValue();
-				String areaCode = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+				String areaCode = row.getCell(7) == null ? "" : row.getCell(7).getRawValue();
 				String branch = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
 				String oldChequeNo = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
-				String address1 = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
+				String address1 = row.getCell(10) == null ? "" : row.getCell(10).getRawValue();
 				String address2 = row.getCell(11) == null ? "" : row.getCell(11).getRawValue();
 				String address3 = row.getCell(12) == null ? "" : row.getCell(12).getRawValue();
 				String city = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
 				String state = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
-				String pincode = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
+				String pincode = row.getCell(15) == null ? "" : row.getCell(14).getRawValue();
+
 				String address4 = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
 				String category = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
 				String cycle = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
-				String gross = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
-				String tds = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
-				String serviceTax = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();
+				String gross = row.getCell(19) == null ? "" : row.getCell(19).getRawValue();
+				String tds = row.getCell(20) == null ? "" : row.getCell(20).getRawValue();
+				String serviceTax = row.getCell(21) == null ? "" : row.getCell(21).getRawValue();
 				String netAmount = row.getCell(22) == null ? "" : row.getCell(22).getStringCellValue();
 				String debitAccountNo = row.getCell(23) == null ? "" : row.getCell(23).getStringCellValue();
 				String creditAccount = row.getCell(24) == null ? "" : row.getCell(24).getStringCellValue();
@@ -76,7 +77,7 @@ public class GroupAsiaIPLController implements UploadProcessor {
 				String paymentRefNo = row.getCell(31) == null ? "" : row.getCell(31).getStringCellValue();
 				String custRemarks = row.getCell(32) == null ? "" : row.getCell(32).getRawValue();
 				String userCreditReference = row.getCell(33) == null ? "" : row.getCell(33).getStringCellValue();
-				String creditNarration = row.getCell(34) == null ? "" : row.getCell(34).getStringCellValue();
+				String creditNarration = row.getCell(34) == null ? "" : row.getCell(34).getRawValue();
 //				String utrNoAj = row.getCell(35) == null ? "" : row.getCell(35).getStringCellValue();
 
 				groupAsiaService.insertIplReport(serialNo, date, chequeNo, clientNo, advisorNo, beneficiaryName, amount,

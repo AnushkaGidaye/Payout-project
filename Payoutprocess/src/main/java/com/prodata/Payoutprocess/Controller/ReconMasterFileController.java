@@ -5,17 +5,26 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
 
 import javax.servlet.http.HttpSession;
 
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.DataFormat;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
 import org.apache.poi.xssf.usermodel.XSSFFont;
@@ -26,13 +35,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
-import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.ReconModel;
-import com.prodata.Payoutprocess.model.ReversalReprocessModel;
+import com.prodata.Payoutprocess.model.ReconPivotModel;
 import com.prodata.Payoutprocess.repo.ReconRepo;
+import com.prodata.Payoutprocess.repo.impl.ReconRepoimpl;
 
 @Service
 public class ReconMasterFileController  implements ExportProcessor{
@@ -40,12 +50,320 @@ public class ReconMasterFileController  implements ExportProcessor{
 	
 	@Autowired
 	ReconRepo reconRepo;
+	
+	int prorow=0;
 
-	@Override
-	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
-			throws IOException {
+	
+	@Autowired
+	ReconRepoimpl reconRepoimpl;
+	
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+	
+	DecimalFormat formatter=new DecimalFormat("#,###");
 
+		
+		
+		private void reconPivot(XSSFWorkbook workbook,XSSFSheet sheet1,String startdate, String enddate ) {
+
+		
+
+		prorow=0;
+		
+		List<ReconPivotModel> reconStatus=reconRepoimpl.reconPivotCountStatus(startdate,enddate);
+		
+		Map<String, Map<String,String>> rcMISMap=new HashMap();
+		
+		for(ReconPivotModel rcModel: reconStatus) {
+			
+			
+//			 System.out.println("Before "+rcModel.getDueDate());
+			
+			Map<String,String> finalRemMap= rcMISMap.get(rcModel.getDueDate());
+           if(finalRemMap ==null) {
+        	   finalRemMap =new HashMap();
+        	   rcMISMap.put(rcModel.getDueDate(), finalRemMap);
+        	   finalRemMap.put(rcModel.getSource() + "#" + rcModel.getFinalRemarks(),rcModel.getCount());        	   
+           }else {
+        	   
+        	   String sourceVal=finalRemMap.get(rcModel.getSource() + "#" + rcModel.getFinalRemarks());
+            if(sourceVal==null) {
+         	   finalRemMap.put(rcModel.getSource() + "#" + rcModel.getFinalRemarks(),rcModel.getCount());        	   
+
+            }
+           }
+			
+		}
+
+		
+		
+
+		XSSFRow rowHeader01 = sheet1.createRow(++prorow);
+		XSSFCell headerCell01 = rowHeader01.createCell(0);
+		XSSFCell headerCell02 = rowHeader01.createCell(1);
+		XSSFCell headerCell03 = rowHeader01.createCell(2);
+		XSSFCell headerCell04 = rowHeader01.createCell(3);
+		XSSFCell headerCell05 = rowHeader01.createCell(4);
+		XSSFCell headerCell06 = rowHeader01.createCell(5);
+
+		
+		XSSFRow rowHeader02 = sheet1.createRow(++prorow);
+		XSSFCell headerCell07 = rowHeader02.createCell(0);
+		XSSFCell headerCell08 = rowHeader02.createCell(1);
+		XSSFCell headerCell09 = rowHeader02.createCell(2);
+		XSSFCell headerCell10 = rowHeader02.createCell(3);
+		XSSFCell headerCell11 = rowHeader02.createCell(4);
+		XSSFCell headerCell12 = rowHeader02.createCell(5);
+		
+		
+		
+		
+
+		XSSFFont font30 = workbook.createFont();
+		font30.setFontName("Mulish SemiBold");
+		font30.setFontHeightInPoints((short) 11);
+		font30.setBold(false);
+
+		XSSFFont font31 = workbook.createFont();
+		font31.setFontName("Mulish SemiBold");
+		font31.setColor(IndexedColors.WHITE.getIndex());
+		font31.setBold(true);
+		font31.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt6 = workbook.createDataFormat();
+		CellStyle cellStyle31 = workbook.createCellStyle();
+		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+		XSSFCellStyle style30 = workbook.createCellStyle();
+		style30.setFont(font31);
+		style30.setDataFormat(fmt6.getFormat("@"));
+		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style30.setBorderTop(BorderStyle.THIN);
+		style30.setBorderBottom(BorderStyle.THIN);
+		style30.setBorderRight(BorderStyle.THIN);
+		style30.setBorderLeft(BorderStyle.THIN);
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("B2:C2"));
+		sheet1.addMergedRegion(CellRangeAddress.valueOf("D2:E2"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("A2:A3"));
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("F2:F3"));
+
+
+		
+		
+
+		XSSFCellStyle style31 = workbook.createCellStyle();
+		style31.setFont(font30);
+		style31.setDataFormat(fmt6.getFormat("@"));
+		style31.setBorderTop(BorderStyle.THIN);
+		style31.setBorderBottom(BorderStyle.THIN);
+		style31.setBorderRight(BorderStyle.THIN);
+		style31.setBorderLeft(BorderStyle.THIN);
+//		sheet1.addMergedRegion(CellRangeAddress.valueOf("A11:A13"));
+		
+		
+		
+		XSSFCellStyle styleRighAlign = workbook.createCellStyle();
+		styleRighAlign.setFont(font30);
+		styleRighAlign.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAlign.setDataFormat(fmt6.getFormat("@"));
+		styleRighAlign.setBorderTop(BorderStyle.THIN);
+		styleRighAlign.setBorderBottom(BorderStyle.THIN);
+		styleRighAlign.setBorderRight(BorderStyle.THIN);
+		styleRighAlign.setBorderLeft(BorderStyle.THIN);
+		
+		XSSFCellStyle styleRighAligngt = workbook.createCellStyle();
+		styleRighAligngt.setFont(font31);
+		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+		styleRighAligngt.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		styleRighAligngt.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		styleRighAligngt.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+		styleRighAligngt.setBorderTop(BorderStyle.THIN);
+		styleRighAligngt.setBorderBottom(BorderStyle.THIN);
+		styleRighAligngt.setBorderRight(BorderStyle.THIN);
+		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
+		
+
+		XSSFCellStyle style32 = workbook.createCellStyle();
+		style32.setFont(font30);
+		style32.setDataFormat(fmt6.getFormat("@"));
+		style32.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+		style32.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style32.setAlignment(HorizontalAlignment.RIGHT);
+		style32.setDataFormat(fmt6.getFormat("@"));
+        style32.setBorderTop(BorderStyle.THIN);
+		style32.setBorderBottom(BorderStyle.THIN);
+		style32.setBorderRight(BorderStyle.THIN);
+		style32.setBorderLeft(BorderStyle.THIN);
+		
+		
+		XSSFCellStyle style33 = workbook.createCellStyle();
+		style33.setFont(font30);
+		style33.setDataFormat(fmt6.getFormat("@"));
+		style33.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+		style33.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style33.setBorderTop(BorderStyle.THIN);
+		style33.setBorderBottom(BorderStyle.THIN);
+		style33.setBorderRight(BorderStyle.THIN);
+		style33.setBorderLeft(BorderStyle.THIN);
+
+		
+		headerCell01.setCellValue("");
+		headerCell01.setCellStyle(style30);
+
+		
+		headerCell02.setCellValue("Base");
+		headerCell02.setCellStyle(style30);
+
+		headerCell03.setCellValue("");
+		headerCell03.setCellStyle(style30);
+		
+		headerCell04.setCellValue("Non Base");
+		headerCell04.setCellStyle(style30);
+
+
+		headerCell05.setCellValue("");
+		headerCell05.setCellStyle(style30);
+		
+		headerCell06.setCellValue("");
+		headerCell06.setCellStyle(style30);
+
+
+		headerCell07.setCellValue("Due Date");
+		headerCell07.setCellStyle(style30);
+
+		headerCell08.setCellValue("Not Processed");
+		headerCell08.setCellStyle(style30);
+
+		headerCell09.setCellValue("Processed");
+		headerCell09.setCellStyle(style30);
+
+		headerCell10.setCellValue("Not Processed");
+		headerCell10.setCellStyle(style30);
+
+		headerCell11.setCellValue("Processed");
+		headerCell11.setCellStyle(style30);
+		
+		headerCell12.setCellValue("Grand Total");
+		headerCell12.setCellStyle(style30);
+	
+		
+		
+
+		
+		List<String> sortedKeys =new ArrayList<>(rcMISMap.keySet());
+		
+		Collections.sort(sortedKeys);
+		
+		Set<Entry<String,Map<String,String>>> entrySet=rcMISMap.entrySet();
+		
+		for(String key: sortedKeys) {
+			
+			
+			Map<String,String>valueMap=(Map<String, String>) rcMISMap.get(key);
+		
+            String basNotPro = valueMap.get("Base#Not Processed") == null ? "" : valueMap.get("Base#Not Processed");
+            String basPro = valueMap.get("Base#Processed") == null ? "" : valueMap.get("Base#Processed");
+           
+            String nonBasNotPro = valueMap.get("Non Base#Not Processed") == null ? "" : valueMap.get("Non Base#Not Processed");
+            String nonBasPro = valueMap.get("Non Base#Processed") == null ? "" : valueMap.get("Non Base#Processed");
+
+            int grandTotal =(basNotPro.isEmpty() ? 0:Integer.parseInt(basNotPro))+
+            		(basPro.isEmpty() ? 0:Integer.parseInt(basPro))+
+            		(nonBasNotPro.isEmpty() ? 0:Integer.parseInt(nonBasNotPro))+
+            		(nonBasPro.isEmpty() ? 0:Integer.parseInt(nonBasPro));
+
+		
+			XSSFRow rowHeadernri = sheet1.createRow(++prorow);
+            XSSFCell headerCellnris = rowHeadernri.createCell(0);
+            XSSFCell headerCellnris0 = rowHeadernri.createCell(1);
+			XSSFCell headerCellnris1 = rowHeadernri.createCell(2);
+			XSSFCell headerCellnris2 = rowHeadernri.createCell(3);
+			XSSFCell headerCellnris3 = rowHeadernri.createCell(4);
+            XSSFCell headerCellnris4 = rowHeadernri.createCell(5);
+			
+
+			headerCellnris.setCellValue(key);
+			headerCellnris.setCellStyle(style31);
+			
+			headerCellnris0.setCellValue(basNotPro);
+			headerCellnris0.setCellStyle(styleRighAlign);
+			
+
+		    headerCellnris1.setCellValue(basPro);
+			headerCellnris1.setCellStyle(styleRighAlign);
+
+			headerCellnris2.setCellValue(nonBasNotPro);
+			headerCellnris2.setCellStyle(styleRighAlign);
+			
+			headerCellnris3.setCellValue(nonBasPro);
+			headerCellnris3.setCellStyle(styleRighAlign);
+			
+
+			headerCellnris4.setCellValue(grandTotal);
+			headerCellnris4.setCellStyle(styleRighAlign);
+			
+		}
+		
+		
+		// Grand Total
+
+		// ===========================================================================================================================
+
+			++prorow;
+			
+			int baseNotProTot=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_ReconWorkingBaseFile] where [Source]='Base' and FinalRemarks='Not Processed' and convert(date,DueDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+			
+			int baseProTot=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_ReconWorkingBaseFile] where [Source]='Base' and FinalRemarks='Processed' and convert(date,DueDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+
+			int nonBaseNotProTot=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_ReconWorkingBaseFile] where [Source]='Non Base' and FinalRemarks='Not Processed' and convert(date,DueDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+
+			int nonBaseProTot=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_ReconWorkingBaseFile] where [Source]='Non Base' and FinalRemarks='Processed' and convert(date,DueDate,105)  between '" + startdate + "' and '" + enddate + "'", Integer.class);
+
+			int allTot=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_ReconWorkingBaseFile]", Integer.class);
+	
+			XSSFRow TotalBRow = sheet1.createRow(prorow);
+			XSSFCell totalBCell1 = TotalBRow.createCell(0);
+			XSSFCell totalBCell2 = TotalBRow.createCell(1);
+			XSSFCell totalBCell3 = TotalBRow.createCell(2);
+			XSSFCell totalBCell4 = TotalBRow.createCell(3);
+			XSSFCell totalBCell5 = TotalBRow.createCell(4);
+			XSSFCell totalBCell6 = TotalBRow.createCell(5);
+
+
+			
+			totalBCell1.setCellValue("Grand Total");
+			totalBCell1.setCellStyle(style30);
+
+		    totalBCell2.setCellValue(formatter.format(baseNotProTot));
+			totalBCell2.setCellStyle(styleRighAligngt);
+
+			totalBCell3.setCellValue(formatter.format(baseProTot));
+			totalBCell3.setCellStyle(styleRighAligngt);
+
+			totalBCell4.setCellValue(formatter.format(nonBaseNotProTot));
+			totalBCell4.setCellStyle(styleRighAligngt);
+			
+
+			totalBCell5.setCellValue(formatter.format(nonBaseProTot));
+			totalBCell5.setCellStyle(styleRighAligngt);
+			
+			totalBCell6.setCellValue(formatter.format(allTot));
+			totalBCell6.setCellStyle(styleRighAligngt);
+			
+	}
+		
+		@Override
+		public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
+				throws IOException {     
 		XSSFWorkbook workbook = new XSSFWorkbook();
+
+		
+		  XSSFSheet sheet1 = workbook.createSheet("Table");
+
+	       reconPivot(workbook, sheet1,startdate,enddate);
+
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
@@ -227,7 +545,7 @@ public class ReconMasterFileController  implements ExportProcessor{
             mode.setCellValue(transactionList.get(row - 1).getMode());
             appNo.setCellValue(transactionList.get(row - 1).getAppNo());
             customerName.setCellValue(transactionList.get(row - 1).getCustomerName());
-            productCode2.setCellValue(transactionList.get(row - 1).getProductCode());
+            productCode2.setCellValue(transactionList.get(row - 1).getProductCode2());
             type2.setCellValue(transactionList.get(row - 1).getType());
             accNo.setCellValue(transactionList.get(row - 1).getAccNo());
             ifsc.setCellValue(transactionList.get(row - 1).getIfsc());
@@ -273,13 +591,13 @@ public class ReconMasterFileController  implements ExportProcessor{
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/COI Recon Automation/Output/Recon Master Export" + today + ".xlsx")) {
-//				"//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today + ".xlsx")) {
+//				"//192.168.6.211//upload/COI Recon Automation/Output/Recon Master Export" + today + ".xlsx")) {
+				"/C://ChequeAutomation/Recon Master Export" + today + ".xlsx")) {
 			workbook.write(outputStream);
-//			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/Cheque Reprocessing Revalidation/Unclaim Reinstatement" + today
+			String fileName = "/C://ChequeAutomation/Recon Master Export" + today + ".xlsx";
 //					+ ".xlsx";
-			String fileName = "//192.168.6.211//upload/COI Recon Automation/Output/Recon Master Export" + today
-					+ ".xlsx";
+//			String fileName = "//192.168.6.211//upload/COI Recon Automation/Output/Recon Master Export" + today
+//					+ ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

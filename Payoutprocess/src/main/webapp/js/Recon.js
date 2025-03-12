@@ -3,6 +3,8 @@ $(document).ready(function() {
 	
 	
 		$("#disSpoobtn").hide();
+		$("#rcBasebtn").hide();
+
 		
 		
 		$("#dropdownfiles").change(function(){
@@ -13,7 +15,16 @@ $(document).ready(function() {
 		if (selectedValue == 'Spool file conso') {
 			$("#choose, #upload").hide();
 			$("#disSpoobtn").show();
+			$("#rcBasebtn").hide();
+
 			
+
+			
+		}else if(selectedValue == 'Base file'){
+			
+		    $("#choose, #upload").hide();
+			$("#disSpoobtn").hide();
+			$("#rcBasebtn").show();
 
 			
 		}
@@ -23,6 +34,7 @@ $(document).ready(function() {
 			else  {
 			$("#choose, #upload").show();
 			$("#disSpoobtn").hide();
+			$("#rcBasebtn").hide();
 			
 		}
 		}

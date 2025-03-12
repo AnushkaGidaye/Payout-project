@@ -107,7 +107,7 @@
 											<div class="form-outline">
 												<input type="submit" class="mybutton2"
 													style="background-color: dodgerblue; margin-top: 45px;"
-													formaction="../Recon/excuteQuery" formmethod="get"
+													formaction="../recon/excuteQuery" formmethod="get"
 													value="Execute Report">
 											</div>
 
@@ -123,7 +123,12 @@
 								
 								<form action="../recon/uplSpoolConsoFile" method="post">
 															<button id="disSpoobtn" name="disSpoolVal" class="upload"
-																value="distotVal">Upload File</button>
+																value="disSpoolVal">Upload File</button>
+								</form>
+								
+								<form action="../recon/uplBaseFile" method="post">
+															<button id="rcBasebtn" name="recbaseVal" class="upload"
+																value="recbaseVal">Upload File</button>
 								</form>
 
 							</div>
