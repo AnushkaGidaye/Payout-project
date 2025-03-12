@@ -137,7 +137,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE]  set truFal='false', DataEntrystatus='Payment Creation Pending to Owner', Checkingstatus='Noc Letter Available' where TOT_clientId !=ClientNumberAssigneeBO and DE_Status='Noc Letter Available'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true', DataEntrystatus='Payment process to Owner' ,  PaymentStatus='Payment process to Owner',Checkingstatus='Noc Letter Available'  where TOT_clientId=ClientNumberAssigneeBO and  DE_Status='Noc Letter Available'");
-		//add one column 
+		// add one column
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='true',DataEntrystatus='Payment process to assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId=ClientNumberAssigneeBO and DE_Status='Noc Letter Not Available'");
 		jdbctemplate.update(
@@ -148,10 +148,10 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set truFal='false',DataEntrystatus='Payment Creation Pending to Assignee',Checkingstatus='Noc Letter Not Available' where TOT_clientId!=ClientNumberAssigneeBO and DE_Status='SPS'");
 		jdbctemplate.update(
 				"update a set a.DE_MWPA_Status=b.DE_MWPA_Status,  a.MwpaName=b.MwpaName from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] a,[payout].[dbo].[NeedCheckDEMwpa] b where a.Policyno=b.ContractNO");
-		//add one column lookup
-		jdbctemplate.update(  
+		// add one column lookup
+		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='As per process DC/CN/NB/EX/FLCFI/WD cases only payment process to owner' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available' and Statcode in ('DC','CN','NB','EX','WD','FL')");
-		//change column policystatus to state code 
+		// change column policystatus to state code
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
 		jdbctemplate.update(
@@ -162,10 +162,10 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' ,DataEntryMWPA='Payment process to Owner-OCR Cases' where TOT_clientId=ClientNumberAssigneeBO and DE_MWPA_Status='OCR' and vendor='OCR'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available' , paymentStatusMWPA='Payment process to MWPA',DataEntryMWPA='Payment process to MWPA' where TOT_clientId!=ClientNumberAssigneeBO and DE_MWPA_Status='MWPA Form Available'");
-		//add one new column 
+		// add one new column
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_AssigneeMWPABASEFILE] set CheckingStatusMWPA='MWPA Form Available',DataEntryMWPA='Data entry done in Favour of Owner' where DE_MWPA_Status='MWPA Form Available' and PRN is not null and TOT_clientId!=ClientNumberAssigneeBO");
-		
+
 		return false;
 	}
 
@@ -188,8 +188,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update a set a.VENDOR=b.vendor FROM [payout].[dbo].[disbursalspoolcases] a ,[payout].[dbo].[Nature_OF_Refund] b  where a.PYMTSURC=b.Type");
 		jdbctemplate
 				.update("update[payout].[dbo].[disbursalspoolcases] set Vendor='SRU CASES' where DESCR  like '%SRU%' ");
-		jdbctemplate
-				.update("update[payout].[dbo].[disbursalspoolcases] set Vendor ='CAMS'  where  DESCR like '%SUPW%'");
+		jdbctemplate.update(
+				"update[payout].[dbo].[disbursalspoolcases] set Vendor ='DATAMATICS'  where  DESCR like '%SUPW%'");
 		jdbctemplate
 				.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='GROUP LOAN' where DESCR  like '%GL%'");
 		jdbctemplate.update(
@@ -211,8 +211,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='UNCLAIM TEAM' where DESCR  like '%I BANK ACTIVITY%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='UNCLAIM TEAM' where DESCR  like '%CSB TO %' ");
-		jdbctemplate
-				.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='CAMS' where DESCR  like '%SUPW %' ");
+		jdbctemplate.update(
+				"update [payout].[dbo].[disbursalspoolcases] set Vendor='DATAMATICS' where DESCR  like '%SUPW %' ");
 		jdbctemplate.update(
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='IPRU' where DESCR  like '%PENAL INTEREST%'");
 		jdbctemplate
@@ -225,8 +225,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='CHQ PRODATA' where DESCR like '%cheques reprocessing%'");
 		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='ANNUITY' where DESCR like 'AN%' ");
 		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='IPRU' where DESCR like 'DG%'");
-		jdbctemplate.update(
-				"update [payout].[dbo].[disbursalspoolcases] set Vendor='CAMS' where DESCR like 'EX CALL ID%'");
+		jdbctemplate
+				.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='CAMS' where DESCR like 'EX CALL ID%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='IPRU' where DESCR like 'INTERIM BOUNS%'");
 		jdbctemplate.update(
@@ -235,13 +235,15 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='CLAIM TEAM' where DESCR like  'CLAIM CASE%' ");
 		jdbctemplate.update(
 				"update [payout].[dbo].[disbursalspoolcases] set Vendor='CLAIM TEAM' where DESCR  like 'REPROCESS CLAIM CASE%' ");
-		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='LOAN' where DESCR  like 'LAN#%'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[disbursalspoolcases] set Vendor='GROUP LOAN' where DESCR  like 'LAN#%'");
 		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Vendor='IPRU' where PYMTSURC is null");
 		jdbctemplate.update(
 				"update a set a.Cont_Status=b.[Status] from [payout].[dbo].[disbursalspoolcases] a, [payout].[dbo].[Policy_status] b where a.AREACDEMV=b.AREACDEMV");
 		jdbctemplate
 				.update("update [payout].[dbo].[disbursalspoolcases] set Cont_Status='NA' where Cont_Status is null");
-		jdbctemplate.update("update [payout].[dbo].[disbursalspoolcases] set Stampduty='MAIL' where SDUTY='0' and AREACDEMV='FL'");
+		jdbctemplate.update(
+				"update [payout].[dbo].[disbursalspoolcases] set Stampduty='MAIL' where SDUTY='0' and AREACDEMV='FL'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[disbursalspoolcases] set GPPPolicy='Need to be check cross number in lifeasia' where AREACDEMV='FL' and CNTTYPE like '%I'  and PYMTSURC not in ('IA','RP_I')");
 		jdbctemplate.update(
@@ -254,7 +256,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update [payout].[dbo].[disbursalspoolcases]  set REMARK='REVERSAL', ACTION='REVERSAL',REASON='TOF PROCESS' where DESCR like '%TOF%'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[disbursalspoolcases]  set REMARK='REVERSAL', ACTION='REVERSAL',REASON='NRE  ACCOUNT HOLDER' where PYMTSURC in ('NG','RP_NG') and REQNTYPE not in ('G','F','A')");
-		jdbctemplate.update("update [payout].[dbo].[Bulk_Single_EXCP_Cases] set ExceptionPoint=CONCAT(PRN_NO,'_', EXCEPTION_NAME)");
+		jdbctemplate.update(
+				"update [payout].[dbo].[Bulk_Single_EXCP_Cases] set ExceptionPoint=CONCAT(PRN_NO,'_', EXCEPTION_NAME)");
 		jdbctemplate.update(
 				"insert into  [payout].[dbo].[Exception_Base_File](PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,CREATED_ON,cordys_vendor) select PRN_NO,EXCEPTION_NAME,ExceptionPoint,EXCEPTION_ERROR,EXCEPTION_STATUS,MAX_REC_DATE,VENDOR_ID  from   [payout].[dbo].[Bulk_Single_EXCP_Cases]");
 		jdbctemplate.update(
@@ -362,11 +365,10 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				"update a set  a.Remark=b.ACTION,a.Action=b.ACTION,a.Reason=b.REASON,a.uploadId=b.uploadId  from [payout].[dbo].[Exception_Base_File] a, [payout].[dbo].[Mail_Request_Reversal_PRN] b where a.PRN_NO=b.PRN_NO");
 //		jdbctemplate.update(
 //				"update a set a.Action=b.Action,a.Remark=b.Remark,a.Reason=b.Reason,a.UploadId=b.uploadId FROM [payout].[dbo].[Exception_Base_File] a ,[payout].[dbo].[Bulk_Single_EXCP_Cases] b where a.REQNNO=b.PRN_NO");
-		
-		
+
 		jdbctemplate.update(
 				"update a set a.Action=b.Action,a.Remark=b.Remark,a.Reason=b.Reason,a.UploadId=b.uploadId FROM [payout].[dbo].[Exception_Base_File] a ,[payout].[dbo].[Bulk_Single_EXCP_Cases] b where a.EXCEPTION_POINT=b.ExceptionPoint");
-		
+
 		jdbctemplate.update(
 				"update a set a.uploadname=b.username  from  [payout].[dbo].[Exception_Base_File] a, [payout].[dbo].[tbl_user] b where a.UploadId=b.[emp id]");
 		jdbctemplate.update("UPDATE [payout].[dbo].[Exception_Base_File] SET [Remark] = upper ([Remark]);");
@@ -385,9 +387,19 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[Exception_Base_File] set EXCEPTION_STATUS='Action',flag='Done'  where EXCEPTION_STATUS in ('CONFIRMATION','CONFIRMATION_OK') and Remark='Reversal' and flag is null");
 
-		//extra query 
-		jdbctemplate.update("update [payout].[dbo].[Exception_Base_File] set  EXCEPTION_STATUS ='CONFIRMATION_Product_Code E38-Other than in force'  where Product_Code='E38' and Cont_Status!='In Force'");
+		// extra query
+		jdbctemplate.update(
+				"update [payout].[dbo].[Exception_Base_File] set  EXCEPTION_STATUS ='CONFIRMATION_Product_Code E38-Other than in force'  where Product_Code='E38' and Cont_Status!='In Force'");
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[Exception_Base_File] set OWNERSHIP='Amol and Dhaval' where  EXCEPTION_NAME in ('EXCEPTION_27','EXCEPTION_40','EXCEPTION_41','EXCEPTION_44','EXCEPTION_45')");
+		jdbctemplate.update(
+				"update [payout].[dbo].[Exception_Base_File] set OWNERSHIP='SPC Team' where EXCEPTION_NAME in ('EXCEPTION_38','EXCEPTION_7') and Pymt_Type in ('LN','RP_LN')");
+		
+		jdbctemplate.update("update [payout].[dbo].[Exception_Base_File] set OWNERSHIP='Legal Team' where EXCEPTION_NAME='EXCEPTION_3'");
+
 		return false;
+
 	}
 
 	@Override
@@ -832,7 +844,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,CHEQNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,STDHOME01,STDHOME02,HOMEPH01,HOMEPH02,DESCRIPTION,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,AGNTAD01,AGNTAD02,AGNTAD03,AGNTAD04,AGNTAD05,LANDMARK,PCODE,GROSSPREM,PMISCCHG,SDUTY,ASGNIND,CPDATE,SINSTAMT,PTDATE,SPLINDIC,MBNKREF,RSTAFLAG,RINTERNET,EMAILOFF,AGSTDHOM01,AGSTDHOM02,AGHOMEPH01,AGHOMEPH02,AGEMAILOFF,PYMTSURC,ADSC01,ADSC02,ADSC03,ADSC04,ADSC05,ADSC06,ADSC07,ADSC08,ADSC09,ADSC10,FOR_ATT_OF,NETAMT,BANKACCKEY,BANKDESC,BANKKEY,FUND_AMOUNT,MONIES_DATE,PTRNEFF,DESCR,REGISTER,BRHDESC,BANKCODE,AREACDEMV,STATCODE,COWNNUM,ASGNNUM,BNYCLT,PRMDETAILS,MLRESIND,CHDRSTCD_E,NOTELINE01,NOTELINE02,NOTELINE03,NOTELINE04,NOTELINE05,ZISOLNAME,TDSTOT,GROSS,LANNO,AGCLNTNUM,ZMASTRCD from [payout].[dbo].[disbursalspoolcases]  where  REQNTYPE='1' and convert(date,date,105) between  '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<CPDDataModel>>() {
 			@Override
@@ -903,7 +915,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,CHEQNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,STDHOME01,STDHOME02,HOMEPH01,HOMEPH02,[DESCRIPTION],CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,AGNTAD01,AGNTAD02,AGNTAD03,AGNTAD04,AGNTAD05,LANDMARK,PCODE,GROSSPREM,PMISCCHG,SDUTY,ASGNIND,CPDATE,SINSTAMT,PTDATE,SPLINDIC,MBNKREF,RSTAFLAG,RINTERNET,EMAILOFF,AGSTDHOM01,AGSTDHOM02,AGHOMEPH01,AGHOMEPH02,AGEMAILOFF,PYMTSURC,ADSC01,ADSC02,ADSC03,ADSC04,ADSC05,ADSC06,ADSC07,ADSC08,ADSC09,ADSC10,FOR_ATT_OF,NETAMT,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,RECDATE,AUTHCODE,COLLAMT,STATCODE,COWNNUM,ASGNNUM,BNYCLT,PRMDETAILS,MLRESIND,CHDRSTCD_E,NOTELINE01,NOTELINE02,NOTELINE03,NOTELINE04,NOTELINE05,ZISOLNAME,DESCR,TDSTOT,GROSS,AGCLNTNUM,ZMASTRCD  from [payout].[dbo].[disbursalspoolcases]  where REQNTYPE !='1' and  convert(date,date,105) between  '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ELEDataModel>>() {
 			@Override
@@ -977,7 +989,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		// PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,CREATED_ON,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,LA_Owner,Assignee_No,A_CNo,IFSC,Bank_Name,Beneficy_No,Product_Code,Product_Name,Fund_Source,Cust_Indicator,Cust_Ind_Remark,STATUS,Customer_Name,Remark,Action,Reason,Reversal_Remark,DESCR,VENDOR,OWNERSHIP,INSTRCUTION,cordys_vendor,mail_sub,LPEO,LPPS,LPS,LPMU,LN_LO,LCAP,LCON,LEBR,LCCW,Pay_Type,ReceiptDate,Rec_Date,Aging,UploadStatus
 		// from [payout].[dbo].[Exception_Base_File] where REQNNO is not null and
 		// convert(date,spooldate,105) between '"+ startdate + "' and '"+ enddate + "'";
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ExceptionELECPDCordys>>() {
 			@Override
@@ -1009,7 +1021,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		final String query = " "; // file nko
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ExceptionELECPDModel>>() {
 			@Override
@@ -1071,7 +1083,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select CLNTNUM,REQNNO,CHEQNO,REQNTYPE,CHDRNUM,TTMPRCNO,CNTTYPE,SDUTY,PYMTSURC,DESCR,AREACDEMV from disbursalspoolcases where Stampduty='MAIl' and convert(date,date,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<StampDutyNotDeductedModel>>() {
 			@Override
@@ -1187,7 +1199,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,A_CNo,IFSC,Product_Code,Customer_Name,Remark,Reason,DESCR,VENDOR,  * from [payout].[dbo].[Exception_Base_File]  where Pymt_Type not in ('LN','RP_LN') and EXCEPTION_NAME='EXCEPTION_38' and REQNNO is not null  and VENDOR not in ('CAMS','Datamatic','3i Infotech') and EXCEPTION_STATUS in ('OK','ACTION') and CONVERT (date ,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeAttachedCPDELEIPRUModel>>() {
 			@Override
@@ -1243,7 +1255,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]   where EXCEPTION_NAME='EXCEPTION_7'  and REQNNO is not null and EXCEPTION_STATUS='CONFIRMATION' and CONVERT (date ,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ConfirmationRequiredELECPDLNLOModel>>() {
 			@Override
@@ -1300,7 +1312,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_NAME='EXCEPTION_41' and REQNNO is not null and EXCEPTION_STATUS='CONFIRMATION' and CONVERT (date ,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ConfiReqEmployerEmployeeModel>>() {
 			@Override
@@ -1357,7 +1369,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,A_CNo,IFSC,Product_Code,Customer_Name,Remark,Reason,DESCR,VENDOR,UploadStatus, AUDIT_REMARK from [payout].[dbo].[Exception_Base_File]  where DESCR='CLAIM CASE' and amt > 100000 and EXCEPTION_NAME not in ('EXCEPTION_38','EXCEPTION_41','EXCEPTION_40','EXCEPTION_27','EXCEPTION_3') and Action='PROCESS' and convert(date,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Excep1LakhCheckClaimModel>>() {
 			@Override
@@ -1416,7 +1428,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,A_CNo,IFSC,Product_Code,Customer_Name,Remark,Reason,DESCR,VENDOR,UploadStatus, AUDIT_REMARK from [payout].[dbo].[Exception_Base_File]  where amt > 100000 and DESCR !='CLAIM CASE' and VENDOR not in ('CAMS','DATAMATICS','3I - INFOTECH') and EXCEPTION_NAME not in ('EXCEPTION_38','EXCEPTION_41','EXCEPTION_40','EXCEPTION_27','EXCEPTION_3') and Action='PROCESS' and convert(date,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Excep1LakhCheckProdataModel>>() {
 			@Override
@@ -1475,7 +1487,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,POLICY_NO,CLIENT_NO,EXCEPTION_NAME,EXCEPTION_STATUS,EXCEPTION_ERROR,VENDOR_ID,PAYAMT,CLNTNUM,REQNTYPE,PYMTSURC,PAY_TYPE,MAX_REC_DATE,COWNNUM,AGNTNUM,BANKACCKEY,BANKDESC,IFSC,SALUTL,LGIVNAME,LSURNAME,BNYCLT,CNTTYPE,CTYPEDES,CUST_INDICATOR,DESCR,ACCNT_BAL_LP_EO,ACCNT_BAL_LP_PS,ACCNT_BAL_LP_S,ACCNT_BAL_LP_MU,cACCNT_BAL_LN_LO,ACCNT_BAL_LC_AP,ACCNT_BAL_LC_ON,ACCNT_BAL_LE_BR,ACCNT_BAL_LC_CW from [payout].[dbo].[Bulk_Single_EXCP_Cases] where  upl_date between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ExceptionClaimsProdataModel>>() {
 			@Override
@@ -1536,7 +1548,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select CLNTNUM,REQNNO,CHEQNO,REQNTYPE,CHDRNUM,TTMPRCNO,CNTTYPE,PMISCCHG,PYMTSURC,DESCR,AREACDEMV from disbursalspoolcases where Medical='MAIl' and convert(date,date,105) between ' "
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<MedicalChargesNotDeductedModel>>() {
 			@Override
@@ -1592,7 +1604,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]   where EXCEPTION_NAME='EXCEPTION_40' and EXCEPTION_STATUS='Confirmation' and REQNNO is not null and convert(date,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ServicingPoliciesMWPAModel>>() {
 			@Override
@@ -1648,7 +1660,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ startdate + "' and '" + enddate + "'";
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<EFTControlImplementedExcepLevelModel>>() {
 			@Override
@@ -1705,7 +1717,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,CREATED_ON,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,LA_Owner,Assignee_No,A_CNo,IFSC,Bank_Name,Beneficy_No,Product_Code,Product_Name,Fund_Source,Cust_Indicator,Cust_Ind_Remark,STATUS,Customer_Name,Remark,Action,Reason,Reversal_Remark,DESCR,VENDOR,OWNERSHIP,INSTRCUTION,cordys_vendor,mail_sub,LPEO,LPPS,LPS,LPMU,LN_LO,LCAP,LCON,LEBR,LCCW,Pay_Type,ReceiptDate,Rec_Date,Aging,UploadStatus from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and vendor not in ('CAMS','DATAMATICS','3I - INFOTECH','IPRU') and EXCEPTION_NAME not in ('EXCEPTION_41','EXCEPTION_40','EXCEPTION_44','EXCEPTION_27','EXCEPTION_3','EXCEPTION_45') and REQNNO is not null and convert(date,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ExceptionDiscrepancyReporPDModel>>() {
 			@Override
@@ -1767,7 +1779,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ startdate + "' and '" + enddate + "'";
 
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<BoModel>>() {
 			@Override
@@ -1879,10 +1891,10 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		int index = count /= 1800;
 
-		//System.out.println("abc " + index);
+		// System.out.println("abc " + index);
 
-		//System.out.println(" " + startdate);
-		//System.out.println(" " + enddate);
+		// System.out.println(" " + startdate);
+		// System.out.println(" " + enddate);
 
 		List<UploadSingleExceptionBulkModel> resultList = new ArrayList<>();
 		int batchSize = 1800;
@@ -1916,7 +1928,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 				offset += batchSize;
 			}
 		}
-		//System.out.println(" query = " + baseQuery);
+		// System.out.println(" query = " + baseQuery);
 		return resultList;
 	}
 
@@ -1977,7 +1989,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ "	and Remark in ('process' , 'Reversal') and convert(date,spooldate,105) between '" + startdate
 					+ "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<UploadSingleExceptionBulkModel>>() {
 			@Override
@@ -2031,7 +2043,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,Product_Code,Customer_Name,DESCR,VENDOR from [payout].[dbo].[Exception_Base_File]  where EXCEPTION_STATUS='CONFIRMATION' and EXCEPTION_NAME = 'EXCEPTION_45' and REQNNO is not null and convert(date,spooldate,105) between '"
 					+ startdate + "' and '" + enddate + "'";
 		}
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ProcessConNpsExcepModel>>() {
 			@Override
@@ -2089,7 +2101,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ startdate + "' and '" + enddate + "'";
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ConfirmReqEleTdsCasesModel>>() {
 			@Override
@@ -2153,7 +2165,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ExceptionNeedToCheckLifeasiaModel>>() {
 			@Override
@@ -2215,7 +2227,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select Policyno,Assigneeid,AssigneeName,DataEntrystatus,'' from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where DataEntrystatus='Data Entry Pending'";
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NeedCheckAssigneeModel>>() {
 			@Override
@@ -2276,7 +2288,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 			query = "select Policyno,ClientNumberAssigneeBO,AssigneeName,DE_MWPA_Status,MwpaName from [payout].[dbo].[tbl_AssigneeMWPABASEFILE] where DE_MWPA_Status='Data Entry Pending'";
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NeedCheckDeMWPAModel>>() {
 			@Override
@@ -2339,7 +2351,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeMWPACasesMISCncDataModel>>() {
 			@Override
@@ -2405,7 +2417,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ startdate + "' and '" + enddate + "'";
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeMWPACasesMISMainDataAssigneeeModel>>() {
 			@Override
@@ -2473,7 +2485,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<MaindataMWPAModel>>() {
 			@Override
@@ -2539,7 +2551,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ startdate + "' and '" + enddate + "'";
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeMWPACasesMISBOAssigneeModel>>() {
 			@Override
@@ -2605,7 +2617,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeMWPACasesMISBOMWModel>>() {
 			@Override
@@ -2688,7 +2700,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		}
 
-		//System.out.println("query " + query);
+		// System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<AssigneeMWPAMisTableModel>>() {
 			@Override
@@ -2707,7 +2719,7 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 	@Override
 	public boolean setlUsername(String uname) {
 
-		//System.out.println("username is....." + uname);
+		// System.out.println("username is....." + uname);
 
 		jdbctemplate.update("update [payout].[dbo].[Bulk_Single_EXCP_Cases] set uploadId = ? where uploadId is null",
 				uname);

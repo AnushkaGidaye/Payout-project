@@ -19,19 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.prodata.Payoutprocess.Cncbased.AssigneeAttachedChequeExport;
-import com.prodata.Payoutprocess.Cncbased.CallCloseChequeExport;
-import com.prodata.Payoutprocess.Cncbased.ChequeMisExport;
-import com.prodata.Payoutprocess.Cncbased.ChequePaymentAuthorizationExport;
-import com.prodata.Payoutprocess.Cncbased.ChequePaymentCreationExport;
-import com.prodata.Payoutprocess.Cncbased.ChequeScwfReversalExport;
-import com.prodata.Payoutprocess.Cncbased.ChequeStaleReversalExport;
-import com.prodata.Payoutprocess.Cncbased.ChequeStopPayment01072023JCR;
-import com.prodata.Payoutprocess.Cncbased.ChequeStoppayment01072023Export;
-import com.prodata.Payoutprocess.Cncbased.DeathCaseExportChequeExport;
-import com.prodata.Payoutprocess.Cncbased.HoldReasonChequeExport;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
-import com.prodata.Payoutprocess.Service.ReconService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.Service.impl.ReconServiceImpl;
 import com.prodata.Payoutprocess.model.UserModel;
@@ -86,7 +74,7 @@ public class ReconController {
 		
 		reconRepo.executequery();
 		
-		return null;
+		return "ReconPage";
 	}
 	
 
@@ -104,13 +92,14 @@ public class ReconController {
 
 
 	
-
-		if ("Base file".equalsIgnoreCase(dropdownfiles.trim())) {
-
-			fileProcessor = context.getBean(ReconBaseFileController.class);
-
-
-		} else if("Conso_Register".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//		if ("Base file".equalsIgnoreCase(dropdownfiles.trim())) {
+//
+//			fileProcessor = context.getBean(ReconBaseFileController.class);
+//
+//
+//		}
+		 if("Conso_Register".equalsIgnoreCase(dropdownfiles.trim())) {
 			
 			fileProcessor =context.getBean(ReconConsoRegisterUploadController.class);
 			
@@ -208,6 +197,8 @@ public class ReconController {
 			jdbcTemplate.update(
 					"update [payout].[dbo].[tbl_ReconSpoolFileConso] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			jdbcTemplate.update("update [payout].[dbo].[tbl_ReconSpoolFileConso] set upl_name = '" + userName + "'");
+			jdbcTemplate.update("update [payout].[dbo].[tbl_ReconSpoolFileConso] SET CustomerName = CONCAT(COALESCE(SALUTL + ' ', ''), COALESCE(LGIVNAME + ' ', ''), COALESCE(LSURNAME, '')) WHERE CustomerName IS NULL");
+
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Spool file conso File uploaded sucessfully");
@@ -217,10 +208,38 @@ public class ReconController {
 
 		}
 
-		return "header";
+		return "ReconPage";
 	}
 	
 	
+	
+	
+	@PostMapping("/uplBaseFile")
+	public String uplBaseFile(Model m, @RequestParam("recbaseVal") String recbaseVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (recbaseVal.contains("recbaseVal")) {
+
+			int i;
+			i = reconServiceImpl.uplReconBase();
+
+//			jdbcTemplate.update(
+//					"update [payout].[dbo].[tbl_ReconSpoolFileConso] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbcTemplate.update("update [payout].[dbo].[tbl_ReconSpoolFileConso] set upl_name = '" + userName + "'");
+
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Base File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Base File not uploaded sucessfully");
+			}
+
+		}
+
+		return "ReconPage";
+	}
 	
 	
 

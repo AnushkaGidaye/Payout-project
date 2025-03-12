@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Component;
 import com.prodata.Payoutprocess.model.ReconModel;
+import com.prodata.Payoutprocess.model.ReconPivotModel;
 
 @Component
 public interface ReconRepo {
@@ -28,6 +29,9 @@ public interface ReconRepo {
 
 
 	boolean uplDisSpoolfile(String string);
+	
+
+	boolean uplReconBasefile(String string);
 
 	
 	//==================================Export==============================================================
@@ -36,6 +40,6 @@ public interface ReconRepo {
 
     List<ReconModel> reconBofile(String startdate,String enddate);
 
-
+    List<ReconPivotModel> reconPivotCountStatus(String startdate, String enddate);
 
 }

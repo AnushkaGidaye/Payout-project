@@ -42,7 +42,7 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 
 					XSSFRow row = sheet.getRow(rowIndx);
 
-					Double paydate = row.getCell(0).getNumericCellValue();
+					Double paydate = row.getCell(0).getNumericCellValue();    
 					Double authdate = row.getCell(1).getNumericCellValue();
 					String clntnum = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 					String reqnno = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
@@ -110,8 +110,10 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String adsc09 = row.getCell(64) != null ? row.getCell(64).getStringCellValue() : "";
 					String adsc10 = row.getCell(65) != null ? row.getCell(65).getStringCellValue() : "";
 					String forAttOf = row.getCell(66) != null ? row.getCell(66).getStringCellValue() : "";
-		            String na = row.getCell(67).getRawValue();
-		            BigInteger netamt = "".equals(na) ||na==null? null : new BigInteger(na);	
+					Double netamt = row.getCell(67).getNumericCellValue();
+
+//		            String na = row.getCell(67).getRawValue();
+//		            BigInteger netamt = "".equals(na) ||na==null? null : new BigInteger(na);	
 					String bankacckey = row.getCell(68) != null ? row.getCell(68).getStringCellValue() : "";
 					String ifsc = row.getCell(69) != null ? row.getCell(69).getStringCellValue() : "";
 					String bankkey = row.getCell(70) != null ? row.getCell(70).getStringCellValue() : "";
@@ -146,8 +148,10 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String noteline05 = row.getCell(97) != null ? row.getCell(97).getStringCellValue() : "";
 					String zisolname = row.getCell(98) != null ? row.getCell(98).getStringCellValue() : "";
 			        Double tdstot = row.getCell(99).getNumericCellValue();
-					String gs= row.getCell(100).getRawValue();
-					BigInteger gross = "".equals(gs) ||gs==null? null : new BigInteger(gs);
+			        Double gross = row.getCell(100).getNumericCellValue();
+
+//					String gs= row.getCell(100).getRawValue();
+//					BigInteger gross = "".equals(gs) ||gs==null? null : new BigInteger(gs);
 					String agclntnum = row.getCell(101) != null ? row.getCell(101).getStringCellValue() : "";
 					String zd= row.getCell(102).getRawValue();
 					BigInteger zmastrcd = "".equals(zd) ||zd==null? null : new BigInteger(zd);
@@ -156,11 +160,15 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					Double bonusAmt = row.getCell(105).getNumericCellValue();
 					Double surrval = row.getCell(106).getNumericCellValue();
 					Double staxamt = row.getCell(107).getNumericCellValue();
-					String gv= row.getCell(108).getRawValue();
-					BigInteger gsvalue = "".equals(gv) ||gv==null? null : new BigInteger(gv);
+					Double gsvalue = row.getCell(108).getNumericCellValue();
+
+//					String gv= row.getCell(108).getRawValue();
+//					BigInteger gsvalue = "".equals(gv) ||gv==null? null : new BigInteger(gv);
 					Double taxamt = row.getCell(109).getNumericCellValue();
-					String hv= row.getCell(110).getRawValue();
-					BigInteger hsurval = "".equals(hv) ||hv==null? null : new BigInteger(hv);
+					Double hsurval = row.getCell(110).getNumericCellValue();
+
+//					String hv= row.getCell(110).getRawValue();
+//					BigInteger hsurval = "".equals(hv) ||hv==null? null : new BigInteger(hv);
 					String chgflag = row.getCell(111) != null ? row.getCell(111).getStringCellValue() : "";
 					Double ztranval = row.getCell(112).getNumericCellValue();
 					String validflag = row.getCell(113) != null ? row.getCell(113).getStringCellValue() : "";
@@ -187,10 +195,12 @@ public class GroupAsiaGPAYPFSpoolController implements UploadProcessor {
 					String rtaxidnum = row.getCell(132) != null ? row.getCell(132).getStringCellValue() : "";
 					String grupnum = row.getCell(133) != null ? row.getCell(133).getStringCellValue() : "";
 					String clnttype = row.getCell(134) != null ? row.getCell(134).getStringCellValue() : "";
-				    String at= row.getCell(135).getRawValue();
-					BigInteger annamnt = "".equals(at) ||at==null? null : new BigInteger(at);
+					Double annamnt = row.getCell(135).getNumericCellValue();
+
+//				    String at= row.getCell(135).getRawValue();
+//					BigInteger annamnt = "".equals(at) ||at==null? null : new BigInteger(at);
                     String sum= row.getCell(136).getRawValue();
-					BigInteger sumins = "".equals(sum) ||at==null? null : new BigInteger(sum);
+					BigInteger sumins = "".equals(sum) ||sum==null? null : new BigInteger(sum);
                     Double zrtopusum = row.getCell(137).getNumericCellValue();
 					String od= row.getCell(138).getRawValue();
 					BigInteger occdate = "".equals(od) ||od==null? null : new BigInteger(od);
