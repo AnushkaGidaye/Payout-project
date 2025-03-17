@@ -44,26 +44,37 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 		String today = Formatter.format(date);
 
 		jdbctemplate.update(
-				"insert into [payout].[dbo].[ClientMergerConso] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey ) \r\n"
-						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY from [payout].[dbo].[tbl_disbursalspool]");
+				"insert into [payout].[dbo].[ClientMergerConso] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM )\r\n"
+						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM from [payout].[dbo].[tbl_disbursalspool] where PYMTSURC in ('EO','SB','GCB','MU','FRULIP','IA')");
 
 		jdbctemplate.update(
-				"insert into [payout].[dbo].[ClientMergerConsoForCPD] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey ) \r\n"
-						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY from [payout].[dbo].[tbl_disbursalspool]");
+				"insert into [payout].[dbo].[ClientMergerConsoForCPD] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM )\r\n"
+						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM from [payout].[dbo].[tbl_disbursalspool] where PYMTSURC in ('EO','SB','GCB','MU','FRULIP','IA')");
 
 		jdbctemplate.update(
-				"update [payout].[d	bo].[ClientMergerConso] set upl_date = '" + today + "' where upl_date is null ");
+				"update [payout].[dbo].[ClientMergerConso] set upl_date = '" + today + "' where upl_date is null ");
+
+		jdbctemplate.update("update [payout].[dbo].[ClientMergerConsoForCPD] set upl_date = '" + today
+				+ "' where upl_date is null ");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[ClientMergerConsoForCPD] set upl_date = '" + today + "' where upl_date is null ");
+				"update [payout].[dbo].[ClientMergerConsoForCPD] set remark = 'ELECTRONIC' where reqnType != '1' and upl_date = '"
+						+ today + "'");
 
-				
 		jdbctemplate.update(
-				"update [payout].[dbo].[ClientMergerConsoForCPD] set remark = 'ELECTRONIC' where reqnType != '1'");
+				"update [payout].[dbo].[ClientMergerConsoForCPD] set remark = 'CHEQUE' where reqnType = '1' and upl_date = '"
+						+ today + "'");
 
-		jdbctemplate
-				.update("update [payout].[dbo].[ClientMergerConsoForCPD] set remark = 'CHEQUE' where reqnType = '1'");
+		jdbctemplate.update("update [payout].[dbo].[ClientMergerConsoForCPD]  \r\n" + "set AsgIdNumTF = \r\n"
+				+ "case \r\n" + "	when CLNTNUM = ASGNNUM then 'True' \r\n" + "	else 'False' \r\n" + "	end\r\n"
+				+ "where ASGNIND = 'Y' and upl_date = '" + today + "'");
 
+		jdbctemplate.update("update [payout].[dbo].[ClientMergerConsoForCPD] set BankSelfRemark = \r\n" + "	case\r\n"
+				+ "				when AsgIdNumTF = 'True' and ASGNNUM = '00161187' Then 'SELF FUNDED' \r\n"
+				+ "				when AsgIdNumTF = 'False' and ASGNNUM = '00161187' Then 'OK' \r\n"
+				+ "				when AsgIdNumTF = 'False' and ASGNNUM != '00161187' Then 'BANK FUNDED'\r\n"
+				+ "				when AsgIdNumTF = 'True' and ASGNNUM != '00161187' Then 'Ok'\r\n"
+				+ "				  end where ASGNIND = 'Y' and upl_date = '" + today + "'");
 
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[ClientMergerConso]  \r\n"
 				+ "WHERE chdrNum IN (SELECT chdrNum FROM [payout].[dbo].[ClientMergerConsoReport])");
@@ -81,10 +92,12 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 				+ "WHERE chdrNum IN (SELECT policyno FROM [payout].[dbo].[ClientMergerGCBConsoPayoutFile])");
 
 		jdbctemplate.update(
-				"update a set a.chqEleTot = 'ELE'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_TotElectronic] b where a.chdrNum=b.ContractNo");
+				"update a set a.chqEleTot = 'ELE'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_TotElectronic] b where a.chdrNum=b.ContractNo and a.upl_date = '"
+						+ today + "'");
 
 		jdbctemplate.update(
-				"update a set a.chqEleTot = 'CHQ'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_totcheque] b where a.chdrNum=b.ContractNo");
+				"update a set a.chqEleTot = 'CHQ'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_totcheque] b where a.chdrNum=b.ContractNo and a.upl_date = '"
+						+ today + "'");
 
 //		jdbctemplate.update("DELETE FROM [payout].[dbo].[ClientMergerConso]\r\n"
 //				+ "WHERE chdrNum IN (SELECT ContractNo FROM [payout].[dbo].[tbl_TotElectronic])"); 
@@ -105,7 +118,8 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 	@Override
 	public List<Export_ClientMergerFile> ClientMergerExport(String startdate, String enddate) {
 
-		final String query = "select payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey  from [payout].[dbo].[ClientMergerConso] where chqEleTot is null and pymtSurc !='IA' and upl_date between '"+ startdate + "' and '" + enddate +"'";
+		final String query = "select payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,remark  from [payout].[dbo].[ClientMergerConso] where chqEleTot is null and pymtSurc !='IA' and upl_date between '"
+				+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_ClientMergerFile>>() {
 
@@ -116,7 +130,7 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 					Export_ClientMergerFile oners = new Export_ClientMergerFile(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13), rs.getString(14), rs.getString(15));
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16));
 
 					onersdataList.add(oners);
 
@@ -132,7 +146,8 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 	@Override
 	public List<Export_ClientMergerFile> BankFundedExport(String startdate, String enddate) {
 
-		final String query = "select chdrNum,reqnNo, 'Reverse' as reason, BankSelfRemark   from [payout].[dbo].[ClientMergerConsoForCPD] where BankSelfRemark is not null  AND BankSelfRemark = 'BANK FUNDED' and upl_date between '"+ startdate + "' and '" + enddate +"'";
+		final String query = "select chdrNum,reqnNo, 'Reverse' as reason, BankSelfRemark   from [payout].[dbo].[ClientMergerConsoForCPD] where BankSelfRemark != 'OK' and upl_date between '"
+				+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_ClientMergerFile>>() {
 
@@ -157,7 +172,8 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 	@Override
 	public List<Export_ClientMergerFile> SelfFundedExport(String startdate, String enddate) {
 
-		final String query = "select chdrNum,reqnNo, 'Reverse' as reason, BankSelfRemark   from [payout].[dbo].[ClientMergerConsoForCPD] where BankSelfRemark is not null and glClientNo = '00161187' and clntNum = '00161187' and upl_date between '"+startdate+"' and '"+enddate+"'";
+		final String query = "select chdrNum,reqnNo, 'Reverse' as reason, BankSelfRemark   from [payout].[dbo].[ClientMergerConsoForCPD] where BankSelfRemark='SELF FUNDED' and upl_date between '"
+				+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_ClientMergerFile>>() {
 
@@ -182,7 +198,8 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 	@Override
 	public List<Export_ClientMergerFile> ClientCpdEleExport(String startdate, String enddate) {
 
-		final String query = "select payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,remark  from [payout].[dbo].[ClientMergerConsoForCPD] where upl_date between '"+ startdate + "' and '" + enddate +"'";
+		final String query = "select payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,remark  from [payout].[dbo].[ClientMergerConsoForCPD] where pymtSurc in ('EO','SB','GCB','MU','FRULIP','IA') and upl_date between '"
+				+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_ClientMergerFile>>() {
 

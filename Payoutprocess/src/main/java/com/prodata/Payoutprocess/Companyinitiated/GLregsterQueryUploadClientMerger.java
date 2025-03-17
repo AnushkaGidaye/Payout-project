@@ -153,14 +153,14 @@ public class GLregsterQueryUploadClientMerger implements UploadProcessor {
 
 			}
 			
-			jdbctemplate.update("update a set a.glClientNo = b.clntnum  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[glregqueryR4CM] b where a.chdrNum=b.chdrnum"); 
+			jdbctemplate.update("update a set a.glClientNo = b.clntnum  from [payout].[dbo].[ClientMergerConsoForCPD] a,[payout].[dbo].[glregqueryR2CM] b where a.clntnum=b.clntnum"); 
 			
-			jdbctemplate.update("update a set a.glAssigneeName = b.custfullname from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[glregqueryR5CM] b where a.glClientNo=b.clientnumber"); 
+			jdbctemplate.update("update a set a.glAssigneeName = b.custfullname from [payout].[dbo].[ClientMergerConsoForCPD] a,[payout].[dbo].[glregqueryR3CM] b where a.glClientNo=b.clientnumber"); 
 			
 			
-			jdbctemplate.update("update [payout].[dbo].[ClientMergerConso]  set BankSelfRemark = 'BANK FUNDED' where glAssigneeName like '%Bank%'"); 
+			jdbctemplate.update("update [payout].[dbo].[ClientMergerConsoForCPD]  set BankSelfRemark = 'BANK FUNDED' where glAssigneeName like '%Bank%'"); 
 
-			jdbctemplate.update("update [payout].[dbo].[ClientMergerConso]  set BankSelfRemark = 'SELF FUNDED' where glAssigneeName not like '%Bank%'"); 
+			jdbctemplate.update("update [payout].[dbo].[ClientMergerConsoForCPD]  set BankSelfRemark = 'SELF FUNDED' where glClientNo = '00161187' and clntNum = '00161187'"); 
 
 
 			clientMergerUploadService.insertglquery_fileR5(paramList4, s);

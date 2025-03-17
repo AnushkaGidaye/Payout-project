@@ -30,7 +30,6 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.CoIniModel;
-import com.prodata.Payoutprocess.model.FinopsPayoutMisModel;
 import com.prodata.Payoutprocess.repo.CoInitedRepo;
 
 @Service

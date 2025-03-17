@@ -59,6 +59,31 @@ public class ClientidagainPolicynoClientMerger implements UploadProcessor   {
 
 			clientMergerUploadService.insertCMEpmFileUpload(paramList, s);
 			
+			jdbctemplate.update("WITH CTE AS (\r\n"
+					+ "    SELECT custclient, COUNT(*) AS cnt  \r\n"
+					+ "    FROM [payout].[dbo].[ClientMergerEpmFile]  \r\n"
+					+ "    GROUP BY custclient  \r\n"
+					+ ")  \r\n"
+					+ "UPDATE C  \r\n"
+					+ "SET counts = CTE.cnt  \r\n"
+					+ "FROM [payout].[dbo].[ClientMergerEpmFile] C  \r\n"
+					+ "JOIN CTE ON C.custclient = CTE.custclient;"); 
+			
+			jdbctemplate.update("UPDATE a  \r\n"
+					+ "SET a.epmcount = b.counts  \r\n"
+					+ "FROM [ClientMergerConso] a  \r\n"
+					+ "JOIN [ClientMergerEpmFile] b  \r\n"
+					+ "ON a.clntNum = b.custclient  \r\n"
+					+ "WHERE a.chqEleTot IS NULL  \r\n"
+					+ "AND a.pymtSurc != 'IA'"); 
+			
+			jdbctemplate.update("update [ClientMergerConso] set remark  = \r\n"
+					+ "	case \r\n"
+					+ "	when epmcount = '1' OR epmcount IS NULL then 'NOT REQUIRE'  \r\n"
+					+ "	else 'CLIENT MERGER'\r\n"
+					+ "	end"); 
+			
+	 
 			jdbctemplate.update("update [payout].[dbo].[ClientMergerFileName] set Flag='N' where [FileNames]='client id again Policy no'");
 
 		} catch (Exception e) {
