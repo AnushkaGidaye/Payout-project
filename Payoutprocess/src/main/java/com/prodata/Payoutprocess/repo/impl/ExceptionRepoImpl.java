@@ -985,11 +985,11 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 					+ startdate + "' and '" + enddate + "'";
 		}
 
-		// final String query = "select
+//		 final String query = "select
 		// PRN_NO,EXCEPTION_NAME,EXCEPTION_POINT,EXCEPTION_ERROR,EXCEPTION_STATUS,CREATED_ON,Amt,Client_no,Pymt_Type,Contract,Cont_Status,Pay_Type,LA_Owner,Assignee_No,A_CNo,IFSC,Bank_Name,Beneficy_No,Product_Code,Product_Name,Fund_Source,Cust_Indicator,Cust_Ind_Remark,STATUS,Customer_Name,Remark,Action,Reason,Reversal_Remark,DESCR,VENDOR,OWNERSHIP,INSTRCUTION,cordys_vendor,mail_sub,LPEO,LPPS,LPS,LPMU,LN_LO,LCAP,LCON,LEBR,LCCW,Pay_Type,ReceiptDate,Rec_Date,Aging,UploadStatus
 		// from [payout].[dbo].[Exception_Base_File] where REQNNO is not null and
 		// convert(date,spooldate,105) between '"+ startdate + "' and '"+ enddate + "'";
-		// System.out.println("query " + query);
+		 System.out.println("query " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ExceptionELECPDCordys>>() {
 			@Override
