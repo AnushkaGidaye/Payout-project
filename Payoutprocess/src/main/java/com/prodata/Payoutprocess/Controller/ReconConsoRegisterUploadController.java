@@ -65,6 +65,10 @@ public class ReconConsoRegisterUploadController implements UploadProcessor{
 				String remark = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
 				String reason = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
 				String holdData = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
+//				String holdData = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
+//				String holdData = row.getCell(16).getStringCellValue().equals("null") ? "" : row.getCell(16).getStringCellValue();
+
+
 				String callDesc = row.getCell(17) == null ? "" : row.getCell(17).getRawValue();
 				String ownership = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String department = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();

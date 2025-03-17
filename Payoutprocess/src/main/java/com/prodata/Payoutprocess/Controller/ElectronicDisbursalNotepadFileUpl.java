@@ -67,18 +67,18 @@ public class ElectronicDisbursalNotepadFileUpl implements CollectionFileUpload {
 					// HSSFRow row1 = sheets.getRow(rowIndx);
 
 					String beneficiaryname = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-					String paymentamount = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+					String paymentamount = row.getCell(1) != null ? row.getCell(1).getRawValue() : "";
 					String paymentdate = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 					String payablelocation = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 					String printlocation = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
 					String paytype = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 					String beneaddress1 = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
-					String beneaddress2 = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
-					String beneaddress3 = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
-					String creditaccno = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
+					String beneaddress2 = row.getCell(7) != null ? row.getCell(7).getRawValue() : "";
+					String beneaddress3 = row.getCell(8) != null ? row.getCell(8).getRawValue() : "";
+					String creditaccno = row.getCell(9) != null ? row.getCell(9).getRawValue() : "";
 					String ifsccode = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
-					String debitaccno = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
-					String creditnarration = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
+					String debitaccno = row.getCell(11) != null ? row.getCell(11).getRawValue() : "";
+					String creditnarration = row.getCell(12) != null ? row.getCell(12).getRawValue() : "";
 					String emailid = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
 					String prnno = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
 					String leinumber = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";

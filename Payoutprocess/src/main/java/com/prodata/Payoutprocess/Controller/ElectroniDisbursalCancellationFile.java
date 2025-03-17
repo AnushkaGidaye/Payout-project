@@ -66,22 +66,22 @@ public class ElectroniDisbursalCancellationFile implements CollectionFileUpload 
 
 					// HSSFRow row1 = sheets.getRow(rowIndx);
 
-					String serialno = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
+					String serialno = row.getCell(0) != null ? row.getCell(0).getRawValue() : "";
 					String date = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
-					String chequeno = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
-					String cleintno = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
-					String advisorno = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
+					String chequeno = row.getCell(2) != null ? row.getCell(2).getRawValue() : "";
+					String cleintno = row.getCell(3) != null ? row.getCell(3).getRawValue() : "";
+					String advisorno = row.getCell(4) != null ? row.getCell(4).getRawValue() : "";
 					String beneficiryname = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 					String amount = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 					String areacode = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 					String branch = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
 					String oldchequeno = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
 					String address1 = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
-					String address2 = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
-					String address3 = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
+					String address2 = row.getCell(11) != null ? row.getCell(11).getRawValue(): "";
+					String address3 = row.getCell(12) != null ? row.getCell(12).getRawValue() : "";
 					String city = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
 					String state = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
-					String pincode = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";
+					String pincode = row.getCell(15) != null ? row.getCell(15).getRawValue() : "";
 					String address4 = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
 					String category = row.getCell(17) != null ? row.getCell(17).getStringCellValue() : "";
 					String cycle = row.getCell(18) != null ? row.getCell(18).getStringCellValue() : "";
@@ -98,8 +98,8 @@ public class ElectroniDisbursalCancellationFile implements CollectionFileUpload 
 					String batchno = row.getCell(29) != null ? row.getCell(29).getStringCellValue() : "";
 					String paymentrefno = row.getCell(30) != null ? row.getCell(30).getStringCellValue() : "";
 					String prnnodebitnarrationreferanceno = row.getCell(31) != null ? row.getCell(31).getStringCellValue() : "";
-					String usercreditreferenc = row.getCell(32) != null ? row.getCell(32).getStringCellValue() : "";
-					String debitaccountno = row.getCell(33) != null ? row.getCell(33).getStringCellValue() : "";
+					String usercreditreferenc = row.getCell(32) != null ? row.getCell(32).getRawValue() : "";
+					String debitaccountno = row.getCell(33) != null ? row.getCell(33).getRawValue() : "";
 					String prn = row.getCell(34) != null ? row.getCell(34).getStringCellValue() : "";
 					String reciveddate = row.getCell(35) != null ? row.getCell(35).getStringCellValue() : "";
 					

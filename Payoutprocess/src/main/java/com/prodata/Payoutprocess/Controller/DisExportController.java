@@ -162,7 +162,7 @@ public class DisExportController {
 			XSSFWorkbook workbook = new XSSFWorkbook();
 			XSSFSheet sheet = workbook.createSheet("Sheet1");
 			XSSFRow rowHeader = sheet.createRow(0);
-			XSSFCell headerCell1 = rowHeader.createCell(0); // jevde file header asel tevde ghyche
+			XSSFCell headerCell1 = rowHeader.createCell(0); 
 			XSSFCell headerCell2 = rowHeader.createCell(1);
 			XSSFCell headerCell3 = rowHeader.createCell(2);
 			XSSFCell headerCell4 = rowHeader.createCell(3);
@@ -171,7 +171,7 @@ public class DisExportController {
 			XSSFCell headerCell7 = rowHeader.createCell(6);
 			XSSFCell headerCell8 = rowHeader.createCell(7);
 			XSSFCell headerCell9 = rowHeader.createCell(8);
-			XSSFCell headerCell10 = rowHeader.createCell(9); // jevde file header asel tevde ghyche
+			XSSFCell headerCell10 = rowHeader.createCell(9); 
 			XSSFCell headerCell11 = rowHeader.createCell(10);
 			XSSFCell headerCell12 = rowHeader.createCell(11);
 			XSSFCell headerCell13 = rowHeader.createCell(12);
@@ -211,7 +211,7 @@ public class DisExportController {
 			style1.setBorderRight(BorderStyle.THIN);
 			style1.setBorderLeft(BorderStyle.THIN);
 
-			headerCell1.setCellValue("Auth_Date"); // xl vale header takvae
+			headerCell1.setCellValue("Auth_Date"); 
 			headerCell1.setCellStyle(style);
 
 			headerCell2.setCellValue("REQNNO");
@@ -273,15 +273,15 @@ public class DisExportController {
 				XSSFCell custName = empDataRow.createCell(6);
 				XSSFCell cnttype = empDataRow.createCell(7);
 				XSSFCell pymtsurc1 = empDataRow.createCell(8);
-				XSSFCell descr = empDataRow.createCell(9); // yachat list ahe
-				XSSFCell utrNo1 = empDataRow.createCell(10); // yachat list ahe
+				XSSFCell descr = empDataRow.createCell(9); 
+				XSSFCell utrNo1 = empDataRow.createCell(10); 
 				XSSFCell disbursalDate = empDataRow.createCell(11);
 				XSSFCell statusDecision = empDataRow.createCell(12);
 				XSSFCell remarks = empDataRow.createCell(13);
 				XSSFCell status = empDataRow.createCell(14);
 				XSSFCell finalRemark = empDataRow.createCell(15);
 
-				authDate.setCellValue(transactionList.get(row - 1).getAuthDate()); // data value yete get karun
+				authDate.setCellValue(transactionList.get(row - 1).getAuthDate()); 
 				reqno1.setCellValue(transactionList.get(row - 1).getReqno());
 				payamt.setCellValue(transactionList.get(row - 1).getPayamt());
 				reqnType.setCellValue(transactionList.get(row - 1).getReqnType());
@@ -298,7 +298,7 @@ public class DisExportController {
 				status.setCellValue(transactionList.get(row - 1).getStatus());
 				finalRemark.setCellValue(transactionList.get(row - 1).getFinalRemark());
 
-				authDate.setCellStyle(style1); // style vala yeto call
+				authDate.setCellStyle(style1); 
 				reqno1.setCellStyle(style1);
 				payamt.setCellStyle(style1);
 				reqnType.setCellStyle(style1);

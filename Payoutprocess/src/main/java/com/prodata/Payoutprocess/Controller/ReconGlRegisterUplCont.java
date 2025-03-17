@@ -47,7 +47,7 @@ public class ReconGlRegisterUplCont implements UploadProcessor {
 				String productCode = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String statcode = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
 				String custIndicator = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String deathDate = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+				String deathDate = row.getCell(5) == null ? "" : row.getCell(5).getRawValue();
 				String srcebus = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 
 				

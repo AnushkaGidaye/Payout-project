@@ -139,6 +139,10 @@
                                    <li class="nav-item">
                                     <a class="nav-link" href="../CoiClientMerger/CoiClietMergerPage">Client Merger</a>
                                 </li>
+                                </li>
+                                   <li class="nav-item">
+                                    <a class="nav-link" href="../recon/reconPage">Recon</a>
+                                </li>
                                 
                             </ul>
                         </li>
