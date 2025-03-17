@@ -57,7 +57,8 @@ public class Client_Merger_Export  implements ExportProcessor {
 		XSSFCell headerCell11 = rowHeader.createCell(11);
 		XSSFCell headerCell12 = rowHeader.createCell(12);
 		XSSFCell headerCell13 = rowHeader.createCell(13);
-		XSSFCell headerCell14 = rowHeader.createCell(14); 
+		XSSFCell headerCell14 = rowHeader.createCell(14);
+		XSSFCell headerCell15 = rowHeader.createCell(15);
  		 
 
 		XSSFFont font = workbook.createFont();
@@ -120,7 +121,9 @@ public class Client_Merger_Export  implements ExportProcessor {
 
 		headerCell14.setCellValue("BANKKEY");
 		headerCell14.setCellStyle(style1);
- 
+
+		headerCell15.setCellValue("REMARK");
+		headerCell15.setCellStyle(style1);
 
 	  		List<Export_ClientMergerFile> transactionList = clientMergerRepo.ClientMergerExport(startdate,
 				enddate);
@@ -142,6 +145,7 @@ public class Client_Merger_Export  implements ExportProcessor {
 			XSSFCell ifsc = empDataRow.createCell(12);
 			XSSFCell bankDesc = empDataRow.createCell(13);
 			XSSFCell bankKey = empDataRow.createCell(14); 
+			XSSFCell remark = empDataRow.createCell(15); 
 
 
 			payDate.setCellValue(transactionList.get(row - 1).getPayDate());
@@ -159,7 +163,8 @@ public class Client_Merger_Export  implements ExportProcessor {
 			ifsc.setCellValue(transactionList.get(row - 1).getIfsc());
 			bankDesc.setCellValue(transactionList.get(row - 1).getBankDesc());
 			bankKey.setCellValue(transactionList.get(row - 1).getBankKey());
-			 
+			remark.setCellValue(transactionList.get(row - 1).getRemark());
+				 
 
 			payDate.setCellStyle(style1);
 			authDate.setCellStyle(style1);
@@ -176,6 +181,7 @@ public class Client_Merger_Export  implements ExportProcessor {
 			ifsc.setCellStyle(style1);
 			bankDesc.setCellStyle(style1);
 			bankKey.setCellStyle(style1);
+			remark.setCellStyle(style1);
 			 
 		 
 		}
