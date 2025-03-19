@@ -104,7 +104,7 @@ public class CoiClientMergerController {
 
 	@GetMapping("/saveEmail")
 	public String SaveEmail(Model model, HttpSession s) {
-		 		 
+
 		MapiMessage outlookMessageFile = MapiMessage.load("D:\\FW_ Name Mismatch (T-01).msg");
 
  		for (int i = 0; i < outlookMessageFile.getAttachments().size(); i++) {
@@ -127,5 +127,15 @@ public class CoiClientMergerController {
 		return null;
 
 	}
+	
+	
+	
+
+
+	@GetMapping("/monitoringPage")
+	public String MonitoringPage() {
+		return "UserActivity";
+	}
+
 
 }

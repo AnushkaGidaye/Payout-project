@@ -142,6 +142,10 @@
                                 
                             </ul>
                         </li>
+                         <li class="nav-item" style="padding-right: 10%;">
+                            <a class="nav-link" href="../CoiClientMerger/monitoringPage">Application Monitoring</a>
+                        </li>
+                       
                     </ul>
                 </div>
             </div>
