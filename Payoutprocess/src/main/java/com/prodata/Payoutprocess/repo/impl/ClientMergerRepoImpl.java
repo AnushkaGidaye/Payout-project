@@ -54,6 +54,9 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[ClientMergerConso] set upl_date = '" + today + "' where upl_date is null ");
 
+    jdbctemplate.update("update [payout].[dbo].[ClientMergerConsoForCPD] set upl_date = '" + today + "' where upl_date is null ");
+
+
 		jdbctemplate.update(
 				"update [payout].[dbo].[ClientMergerConsoForCPD] set remark = 'ELECTRONIC' where reqnType != '1' and upl_date = '"
 						+ today + "'");
