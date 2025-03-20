@@ -2,9 +2,12 @@ package com.prodata.Payoutprocess.repo;
 
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.Export_ClientMergerFile;
+import com.prodata.Payoutprocess.model.TrackingModel;
 
 @Service
 public interface ClientMergerRepo {
@@ -24,6 +27,10 @@ public interface ClientMergerRepo {
 	List<Export_ClientMergerFile> SelfFundedExport(String startdate, String enddate);
 
 	List<Export_ClientMergerFile> ClientCpdEleExport(String startdate, String enddate);
+
+ 
+
+	List<TrackingModel> fetchCount(HttpSession s);
  
  
 }

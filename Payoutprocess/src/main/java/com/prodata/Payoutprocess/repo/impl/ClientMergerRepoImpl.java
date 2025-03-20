@@ -9,15 +9,18 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.Export_ClientMergerFile;
+import com.prodata.Payoutprocess.model.TrackingModel;
 import com.prodata.Payoutprocess.repo.ClientMergerRepo;
 
 @Service
@@ -223,4 +226,29 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 
 	}
 
+	@Override
+	public List<TrackingModel> fetchCount(HttpSession s) {
+
+		List<TrackingModel> l = jdbctemplate.query(
+				"SELECT processdate, * \r\n"
+				+ "FROM payoutfile \r\n"
+				+ "WHERE CONVERT(DATE, processdate, 103) = CAST(GETDATE() AS DATE) \r\n"
+				+ "AND processdate IS NOT NULL;",
+				new ToDoListintenalRowMapper1());
+		return l;
+	}
+
+	private static class ToDoListintenalRowMapper1 implements RowMapper<TrackingModel> {
+
+		@Override
+		public TrackingModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+			TrackingModel trk = new TrackingModel();
+//			freelook.setCallid(rs.getString("callid"));
+  
+			return trk;
+		}
+
+	}
+
+	
 }
