@@ -32,6 +32,10 @@ public interface ReconRepo {
 	
 
 	boolean uplReconBasefile(String string);
+	
+	
+	boolean uplConsoRegfile(String string);
+
 
 	
 	//==================================Export==============================================================

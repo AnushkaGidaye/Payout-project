@@ -99,11 +99,13 @@ public class ReconController {
 //
 //
 //		}
-		 if("Conso_Register".equalsIgnoreCase(dropdownfiles.trim())) {
+//		 if("Conso_Register".equalsIgnoreCase(dropdownfiles.trim())) {
+//			
+//			fileProcessor =context.getBean(ReconConsoRegisterUploadController.class);
+//			
+//		} else 
 			
-			fileProcessor =context.getBean(ReconConsoRegisterUploadController.class);
-			
-		} else if("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
+		if("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
 			
 			fileProcessor =context.getBean(ReconGlRegisterUplCont.class);
 			
@@ -225,15 +227,40 @@ public class ReconController {
 			int i;
 			i = reconServiceImpl.uplReconBase();
 
-//			jdbcTemplate.update(
-//					"update [payout].[dbo].[tbl_ReconSpoolFileConso] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
-			jdbcTemplate.update("update [payout].[dbo].[tbl_ReconSpoolFileConso] set upl_name = '" + userName + "'");
+			jdbcTemplate.update("update [payout].[dbo].[tbl_ReconBaseFile] set upl_name = '" + userName + "'");
 
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Base File uploaded sucessfully");
 			} else {
 				m.addAttribute("validationMessage", "Base File not uploaded sucessfully");
+			}
+
+		}
+
+		return "ReconPage";
+	}
+	
+	@PostMapping("/uplConsoRegFile")
+	public String uplConsoRegFile(Model m, @RequestParam("recRegVal") String recRegVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (recRegVal.contains("recRegVal")) {
+
+			int i;
+			i = reconServiceImpl.uplConsoRegister();
+
+//			jdbcTemplate.update(
+//					"update [payout].[dbo].[tbl_ReconSpoolFileConso] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbcTemplate.update("update [payout].[dbo].[tbl_ReconConsoRegister] set upl_name = '" + userName + "'");
+
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Conso_Register File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Conso_Register File not uploaded sucessfully");
 			}
 
 		}

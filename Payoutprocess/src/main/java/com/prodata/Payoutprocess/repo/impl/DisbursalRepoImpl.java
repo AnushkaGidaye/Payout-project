@@ -120,7 +120,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				"update [payout].[dbo].[working_Base_file] set IFSCLength = LEN(IFSC) where IFSCLength is null");
 
 		jdbctemplate.update(
-				"update a set a.SAMPLING_STATUS=b.SAMPLING_STATUS,a.SAMPLING_REMARK=b.SAMPLING_REMARK,a.EXCEPTION_STATUS=b.EXCEPTION_STATUS,a.EXCEPTION_REMARKS=b.EXCEPTION_REMARKS,a.REVERSAL_STATUS=b.REVERSAL_STATUS,a.DISBURSAL_FINAL_STATUS=b.DISBURSAL_FINAL_STATUS,a.CordyRejection=b.REJECTION_REASON FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Disbursal_TOTFile] b  where a.REQNNO=b.REQNNO");
+				"update a set a.Disbursal_Date=b.DISBURSAL_DATE,a.SAMPLING_STATUS=b.SAMPLING_STATUS,a.SAMPLING_REMARK=b.SAMPLING_REMARK,a.EXCEPTION_STATUS=b.EXCEPTION_STATUS,a.EXCEPTION_REMARKS=b.EXCEPTION_REMARKS,a.REVERSAL_STATUS=b.REVERSAL_STATUS,a.DISBURSAL_FINAL_STATUS=b.DISBURSAL_FINAL_STATUS,a.CordyRejection=b.REJECTION_REASON FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Disbursal_TOTFile] b  where a.REQNNO=b.REQNNO");
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Final_Remark='HOLD REVERSAL',Status_Decision=SAMPLING_REMARK, Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED',Status='FAILURE',Instruction='PAYOUT ON HOLD',ReprocessMode='ELECTRONIC',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where SAMPLING_REMARK in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') and (flag in ('Y','N') or flag is null)");
@@ -154,23 +154,31 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 //		jdbctemplate.update(
 //				"update a set a.File_Generation=b.PAYMENT_DATE from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[NOTEPAD] b where a.REQNNO=b.LEI_NUMBER"); // lei
 
-		jdbctemplate.update(
-				"update a set a.File_Generation=b.PAYMENT_DATE ,a.Disbursal_Date=b.PAYMENT_DATE from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_NOTEPAD] b where a.REQNNO=b.PRN_NO"); // lei
-
-		jdbctemplate.update(// not need
-				"update a set a.disGen1=b.disGen1 from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_NOTEPAD] b where a.REQNNO=b.PRN_NO");
-//		
+//		jdbctemplate.update(
+//				"update a set a.File_Generation=b.PAYMENT_DATE ,a.Disbursal_Date=b.PAYMENT_DATE from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_NOTEPAD] b where a.REQNNO=b.PRN_NO"); // lei
+//
+//		jdbctemplate.update(// not need
+//				"update a set a.disGen1=b.disGen1 from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_NOTEPAD] b where a.REQNNO=b.PRN_NO");
+////		
 //		jdbctemplate.update(//changes 
 //				"update a set a.disGen1=b.disGen1 from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_NOTEPAD] b where a.REQNNO=b.LEI_NUMBER");
 
 //		jdbctemplate.update(//not need 
 //				"update [payout].[dbo].[working_Base_file] set Disbursal_Date=disGen1 where File_Generation is not null");
 
+		
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  File_Generation is not null and mode IN ('I', 'F')");
+				"update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  Disbursal_Date is not null and mode IN ('I', 'F')");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file]  set Status_Decision ='NEFT Cordy Process',Remarks=CONCAT('NEFT Process on ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where File_Generation is not null  AND mode IN ('N','R','T')");
+				"update [payout].[dbo].[working_Base_file]  set Status_Decision ='NEFT Cordy Process',Remarks=CONCAT('NEFT Process on ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where Disbursal_Date is not null  AND mode IN ('N','R','T')");
+//============================================================================================
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  File_Generation is not null and mode IN ('I', 'F')");
+//
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[working_Base_file]  set Status_Decision ='NEFT Cordy Process',Remarks=CONCAT('NEFT Process on ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where File_Generation is not null  AND mode IN ('N','R','T')");
+		//============================================================================================
 
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Status_Decision='BANK REJECTION',Disbursal_Date='PRN REVERSED',Status='FAILURE',Final_Remark='CORDYS REVERSAL',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where CordyRejection='P' and (flag in ('Y','N') or flag is null)");
@@ -396,6 +404,10 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set Final_Remark='Disbursal Status Not Found' where Final_Remark is null");
 
+		
+		jdbctemplate.update("update a set a.REJECTION_REASON='Cancelled_P',a.Disbursal_Date='PRN REVERSED',a.Status='FAILURE',a.Final_Remark='CORDYS REVERSAL',a.Status_Decision='Bank Rejection' FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Disbursal_TOTFile] b  \r\n"
+				+ "where a.REQNNO=b.REQNNO and b.REJECTION_REASON='P'");
+		
 		jdbctemplate.update(
 				"WITH q AS ( SELECT ROW_NUMBER() OVER (PARTITION BY UsercreditreferencBR ORDER BY UsercreditreferencBR) AS seq, UsercreditreferencBRcount FROM [payout].[dbo].[working_Base_file])UPDATE q SET UsercreditreferencBRcount=seq");
 
