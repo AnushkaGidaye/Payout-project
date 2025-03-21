@@ -64,7 +64,7 @@ public class ReconRepoimpl implements ReconRepo {
 		
       jdbcTemplate.update("truncate table [payout].[dbo].[tbl_ReconWorkingBaseFile]");
       
-      jdbcTemplate.update("INSERT INTO [payout].[dbo].[tbl_ReconWorkingBaseFile] (PolicyNo, Type, DueDate,upl_date) SELECT policy_no, TYPE, PAYOUT_DATE,upl_date\r\n"
+      jdbcTemplate.update("INSERT INTO [payout].[dbo].[tbl_ReconWorkingBaseFile] (PolicyNo, Type, DueDate,upl_date) SELECT policy_no, TYPE, FomratPayoutDate,upl_date\r\n"
 				+ "FROM [payout].[dbo].[tbl_ReconBaseFile] rb WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_ReconWorkingBaseFile] rwb WHERE rwb.PolicyNo = rb.policy_no)");
 
 	   jdbcTemplate.update("update a set  a.Source='Base' from [payout].[dbo].[tbl_ReconWorkingBaseFile] a,[payout].[dbo].[tbl_ReconBaseFile] b where a.PolicyNo=b.policy_no");
@@ -227,6 +227,25 @@ public class ReconRepoimpl implements ReconRepo {
 		}
 		return true;
 	}
+	
+	
+	@Override
+	public boolean uplConsoRegfile(String string) {
+		try(Connection con = datasource.getConnection()) {
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplReconRegisterFile](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+
+			con.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+	}
+
 //===================================================Export=======================================================================================================================================
 	
 	@Override
@@ -309,6 +328,7 @@ public class ReconRepoimpl implements ReconRepo {
 		}
 
 	}
+
 
 	
 
