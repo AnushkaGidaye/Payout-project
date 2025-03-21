@@ -2,6 +2,7 @@ package com.prodata.Payoutprocess.Companyinitiated;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.http.HttpSession;
 
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.aspose.email.MapiAttachment;
 import com.aspose.email.MapiMessage;
+import com.prodata.Payoutprocess.Controller.TrackingService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.repo.ClientMergerRepo;
 
@@ -32,6 +34,12 @@ public class CoiClientMergerController {
 	ClientMergerRepo clientMergerRepo;
 	 
 	
+	  TrackingService trackingService;
+
+	    public CoiClientMergerController(TrackingService trackingService) {
+	        this.trackingService = trackingService;
+	    }
+	    
 
 	final static Logger Logger = LoggerFactory.getLogger(RegisterController.class);
 
@@ -104,7 +112,7 @@ public class CoiClientMergerController {
 
 	@GetMapping("/saveEmail")
 	public String SaveEmail(Model model, HttpSession s) {
-		 		 
+
 		MapiMessage outlookMessageFile = MapiMessage.load("D:\\FW_ Name Mismatch (T-01).msg");
 
  		for (int i = 0; i < outlookMessageFile.getAttachments().size(); i++) {
@@ -127,5 +135,17 @@ public class CoiClientMergerController {
 		return null;
 
 	}
+	
+  
+	@GetMapping("/monitoringPage")
+	public String MonitoringPage(Model m, HttpSession s) {
+ 
+		 Map<String, Integer> countMap = trackingService.getTrackingCounts();
+	        m.addAttribute("countMap", countMap);
+	
+		return "UserActivity";
+	}
+
+	
 
 }
