@@ -130,6 +130,11 @@
 															<button id="rcBasebtn" name="recbaseVal" class="upload"
 																value="recbaseVal">Upload File</button>
 								</form>
+								
+								<form action="../recon/uplConsoRegFile" method="post">
+															<button id="rcRegbtn" name="recRegVal" class="upload"
+																value="recRegVal">Upload File</button>
+								</form>
 
 							</div>
 
