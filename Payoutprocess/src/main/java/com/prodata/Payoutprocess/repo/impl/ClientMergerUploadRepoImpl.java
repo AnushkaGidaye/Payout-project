@@ -1,8 +1,13 @@
 package com.prodata.Payoutprocess.repo.impl;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
@@ -11,6 +16,9 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.repo.ClientMergerUploadRepo;
 @Service
 public class ClientMergerUploadRepoImpl implements ClientMergerUploadRepo{
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@Autowired
  	NamedParameterJdbcTemplate jdbcTemplate;
@@ -88,6 +96,14 @@ public class ClientMergerUploadRepoImpl implements ClientMergerUploadRepo{
 
 	@Override
 	public String insertCMEpmFileUpload(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+
+	@Override
+	public String insertBaseConsolidateUpload(String query, List<MapSqlParameterSource> params) {
+ 
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}

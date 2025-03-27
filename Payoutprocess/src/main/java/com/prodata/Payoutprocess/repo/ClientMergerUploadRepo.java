@@ -30,4 +30,6 @@ public interface ClientMergerUploadRepo  {
 
 	String insertCMEpmFileUpload(String sql, List<MapSqlParameterSource> paramList);
 
+	String insertBaseConsolidateUpload(String sql, List<MapSqlParameterSource> paramList);
+
 }

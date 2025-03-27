@@ -350,6 +350,7 @@
         									<!-- 	<option >180 Summary File</option>
         										<option >180 Daily Status</option> -->
         										<option>180 Conso Report</option>
+        										<option>180 Monthly Conso Report</option>										        										<option>180 Conso Report</option>
         										<option>Co-initiated Payoutfile</option>
         										<option>Co-initiated Epm Payoutfile</option>
 												<!-- <option>T180 Mis Report</option> -->

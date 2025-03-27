@@ -31,6 +31,11 @@ public class RegisterRepoImpl implements RegisterRepo {
 	@Autowired
 	private DataSource dataSource;
 
+	
+	Date date = Calendar.getInstance().getTime();
+	DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+	String today = Formatter.format(date);
+	
 	@Override
 	public List<String> fetchFileName() { // upload file
 
@@ -68,11 +73,17 @@ public class RegisterRepoImpl implements RegisterRepo {
 
 	@Override
 	public boolean uplEpmCallLogFile(String string) {
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		try {
 			// System.out.println(string + "input of sp");
 			Connection con = dataSource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplRegisterEPMCallLog](?) }");
+			jdbctemplate.update("update [payout].[dbo].[RegisterEPMCallLog] set upl_date = '" + today + "'");
 			cs.setString(1, string);
 			cs.execute();
 			cs.close();
@@ -90,10 +101,17 @@ public class RegisterRepoImpl implements RegisterRepo {
 	@Override
 	public boolean uplSamplingStatusConso(String string) {
 
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 		try {
 			// System.out.println(string + "input of sp");
 			Connection con = dataSource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplRegisterSamplingConso](?) }");
+			
+			jdbctemplate.update("update [payout].[dbo].[RegisterSamplingConso] set upl_date = '"+today+"'");
+			
 			cs.setString(1, string);
 			cs.execute();
 			cs.close();
@@ -110,11 +128,18 @@ public class RegisterRepoImpl implements RegisterRepo {
 
 	@Override
 	public boolean uplRegisterTOF(String string) {
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		try {
 			// System.out.println(string + "input of sp");
 			Connection con = dataSource.getConnection();
 			CallableStatement cs = con.prepareCall("{ call [dbo].[uplRegisterTOF](?) }");
+			jdbctemplate.update("update [payout].[dbo].[RegisterSamplingConso] set upl_date = '"+today+"'");
+			
 			cs.setString(1, string);
 			cs.execute();
 			cs.close();
@@ -138,9 +163,14 @@ public class RegisterRepoImpl implements RegisterRepo {
 //		jdbctemplate.update(
 //				"insert into [payout].[dbo].[YesturdayRegisterMasterConsoBKP] select * from [payout].[dbo].[RegisterMasterConso]");
 
-		jdbctemplate.update("truncate table [payout].[dbo].[RegisterMasterConso]");
+ 
+		
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime)  select RLDGACCT,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME from [payout].[dbo].[RegisterMailFile]");
+		
+		jdbctemplate.update(
+				"update [payout].[dbo].[RegisterMasterConso] set upl_date = '" + today + "' where upl_date is null ");
+ 		
 		jdbctemplate.update("delete from [payout].[dbo].[RegisterMasterConso] where sacstyp ='PS'");
 
 		jdbctemplate.update(
@@ -227,7 +257,7 @@ public class RegisterRepoImpl implements RegisterRepo {
 	@Override
 	public List<Export_RegisterFile> RegisterMasterExportOKCase(String startdate, String enddate) {
 
-		final String query = " select policyNo,applicationNumber,policyStatus,productCode,sacstyp,sacsCurBal,userProfile,datime,todayDate,ageing,ageingBucket,mode,prn,payDate,authDate,remark,reason,accNo,ifscCode,nmCode,YesMode,oneRsName,cordysRemark,callDesc,recDate,ChqPolicyNo,chqCallId,tof,source,holdcallDesc,ownership,department,callId,clientNumber,customerName,assigneeId,assigneeName,deathDate,mwpa,TOTCustName,TOTPRN,clientId,reqnType,paymentReason,TOTAuthDate,statusDecision,TOTRemark,TOTFinalRemark,status,work,sampling,SamplingRemark,rsName,rsStatus,callSource,legalMis,baseNonBase from [payout].[dbo].[RegisterMasterConso]";
+		final String query = " select policyNo,applicationNumber,policyStatus,productCode,sacstyp,sacsCurBal,userProfile,datime,todayDate,ageing,ageingBucket,mode,prn,payDate,authDate,remark,reason,accNo,ifscCode,nmCode,YesMode,oneRsName,cordysRemark,callDesc,recDate,ChqPolicyNo,chqCallId,tof,source,holdcallDesc,ownership,department,callId,clientNumber,customerName,assigneeId,assigneeName,deathDate,mwpa,TOTCustName,TOTPRN,clientId,reqnType,paymentReason,TOTAuthDate,statusDecision,TOTRemark,TOTFinalRemark,status,work,sampling,SamplingRemark,rsName,rsStatus,callSource,legalMis,baseNonBase from [payout].[dbo].[RegisterMasterConso] where upl_date between '"+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_RegisterFile>>() {
 

@@ -74,7 +74,12 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(SamplingCansoExport.class);
 
-			} else if ("130 Conso Report".equalsIgnoreCase(coinitiateddropdown)) {
+			} else if ("180 Monthly Conso Report".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(SamplingMonthlyCansoExport.class);
+
+			} 
+			else if ("130 Conso Report".equalsIgnoreCase(coinitiateddropdown)) {
 
 				export = context.getBean(T30CansoExport.class);
 

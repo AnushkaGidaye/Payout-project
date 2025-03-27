@@ -339,6 +339,23 @@ public class Co_Initiated_Export implements ExportProcessor {
 		XSSFCell headerCell57 = rowHeader11.createCell(27);
 		XSSFCell headerCell58 = rowHeader11.createCell(28);
 		XSSFCell headerCell59 = rowHeader11.createCell(29);
+		XSSFCell headerCell60 = rowHeader11.createCell(30);
+		XSSFCell headerCell61 = rowHeader11.createCell(31);
+		XSSFCell headerCell62 = rowHeader11.createCell(32);
+		XSSFCell headerCell63 = rowHeader11.createCell(33);
+		XSSFCell headerCell64 = rowHeader11.createCell(34);
+		XSSFCell headerCell65 = rowHeader11.createCell(35);
+		XSSFCell headerCell66 = rowHeader11.createCell(36);
+		XSSFCell headerCell67 = rowHeader11.createCell(37);
+		XSSFCell headerCell68 = rowHeader11.createCell(38);
+		XSSFCell headerCell69 = rowHeader11.createCell(39);
+		XSSFCell headerCell70 = rowHeader11.createCell(40);
+		XSSFCell headerCell71 = rowHeader11.createCell(41);
+		XSSFCell headerCell72 = rowHeader11.createCell(42);
+		XSSFCell headerCell73 = rowHeader11.createCell(43);
+		XSSFCell headerCell74 = rowHeader11.createCell(44);
+		XSSFCell headerCell75 = rowHeader11.createCell(45);
+		
  
 		XSSFFont font11 = workbook.createFont();
 		font11.setFontName("Calibri");
@@ -443,9 +460,58 @@ public class Co_Initiated_Export implements ExportProcessor {
 		headerCell58.setCellValue("RS1 STATUS");
 		headerCell58.setCellStyle(style2);
 
-		headerCell59.setCellValue("Remark");
+		headerCell59.setCellValue("T180 Final Remark");
 		headerCell59.setCellStyle(style2);
- 
+
+		headerCell60.setCellValue("T180 Discrepancy Reason");
+		headerCell60.setCellStyle(style2);
+
+		headerCell61.setCellValue("T180 Sampler Name");
+		headerCell61.setCellStyle(style2);
+
+		headerCell62.setCellValue("T180 Maker Name");
+		headerCell62.setCellStyle(style2);
+
+		headerCell63.setCellValue("T180 Checker Name");
+		headerCell63.setCellStyle(style2);
+
+		headerCell64.setCellValue("T180 Sampling Date");
+		headerCell64.setCellStyle(style2);
+
+		headerCell65.setCellValue("T30 Final Remark");
+		headerCell65.setCellStyle(style2);
+
+		headerCell66.setCellValue("T30 Discrepancy Reason");
+		headerCell66.setCellStyle(style2);
+
+		headerCell67.setCellValue("T30 Sampler Name");
+		headerCell67.setCellStyle(style2);
+
+		headerCell68.setCellValue("T30 Sampling Date");
+		headerCell68.setCellStyle(style2);
+
+		headerCell69.setCellValue("T30 Detachment Status");
+		headerCell69.setCellStyle(style2);
+
+		headerCell70.setCellValue("T04 Remark");
+		headerCell70.setCellStyle(style2);
+ 		
+		headerCell71.setCellValue("T04 Final Remark");
+		headerCell71.setCellStyle(style2);
+
+		headerCell72.setCellValue("T04 Discrepancy Reason");
+		headerCell72.setCellStyle(style2);
+
+		headerCell73.setCellValue("T04 Sampler Name");
+		headerCell73.setCellStyle(style2);
+
+		headerCell74.setCellValue("T04 Sampling Date");
+		headerCell74.setCellStyle(style2);
+
+		headerCell75.setCellValue("T04 Detachment Status");
+		headerCell75.setCellStyle(style2);
+
+
 
 		
 		List<ExportPayoutFile> transactionList2 = companyinitiateexportservice.co_initiatedAllData(startdate, enddate);
@@ -481,7 +547,26 @@ public class Co_Initiated_Export implements ExportProcessor {
 			XSSFCell custfullname = empDataRow.createCell(26);
 			XSSFCell rs1name = empDataRow.createCell(27);
 			XSSFCell rs1status = empDataRow.createCell(28);
-			XSSFCell remark = empDataRow.createCell(29);
+		//	XSSFCell remark = empDataRow.createCell(29);
+			XSSFCell t180FinalRemark = empDataRow.createCell(29);
+			XSSFCell t180DiscrepancyReason = empDataRow.createCell(30);
+			XSSFCell t180SamplerName = empDataRow.createCell(31);
+			XSSFCell t180MakerName = empDataRow.createCell(32);
+			XSSFCell t180CheckerName = empDataRow.createCell(33);
+			XSSFCell t180SamplingDate = empDataRow.createCell(34);
+			XSSFCell t30FinalRemark = empDataRow.createCell(35);
+			XSSFCell t30DiscrepancyReason = empDataRow.createCell(36);
+			XSSFCell t30SamplerName = empDataRow.createCell(37);
+			XSSFCell t30SamplingDate = empDataRow.createCell(38);
+			XSSFCell t30DetachmentStatus = empDataRow.createCell(39);
+			XSSFCell t04Remark = empDataRow.createCell(40);
+			XSSFCell t04FinalRemark = empDataRow.createCell(41);
+			XSSFCell t04DiscrepancyReason = empDataRow.createCell(42);
+			XSSFCell t04SamplerName = empDataRow.createCell(43);
+			XSSFCell t04SamplingDate = empDataRow.createCell(44);
+			XSSFCell t04DetachmentStatus = empDataRow.createCell(45);
+
+
 
 			contractnumber.setCellValue(transactionList2.get(row - 1).getContractnumber());
 			maturitydate.setCellValue(transactionList2.get(row - 1).getMaturitydate());
@@ -512,7 +597,23 @@ public class Co_Initiated_Export implements ExportProcessor {
 			custfullname.setCellValue(transactionList2.get(row - 1).getCustfullname());
 			rs1name.setCellValue(transactionList2.get(row - 1).getRs1name());
 			rs1status.setCellValue(transactionList2.get(row - 1).getRs1status());
-			remark.setCellValue(transactionList2.get(row - 1).getRemark());
+		 	t180FinalRemark.setCellValue(transactionList2.get(row - 1).getRemark());
+			t180DiscrepancyReason.setCellValue(transactionList2.get(row - 1).getT180disreason());
+			t180SamplerName.setCellValue(transactionList2.get(row - 1).getT180sampler());
+			t180MakerName.setCellValue(transactionList2.get(row - 1).getT180maker());
+			t180CheckerName.setCellValue(transactionList2.get(row - 1).getT180checker());
+			t180SamplingDate.setCellValue(transactionList2.get(row - 1).getT180samplingDate());
+			t30FinalRemark.setCellValue(transactionList2.get(row - 1).getT30FinalRemarks());
+			t30DiscrepancyReason.setCellValue(transactionList2.get(row - 1).getT30DiscrepancyReason());
+			t30SamplerName.setCellValue(transactionList2.get(row - 1).getT30assignto());
+			t30SamplingDate.setCellValue(transactionList2.get(row - 1).getT30processdate());
+			t30DetachmentStatus.setCellValue(transactionList2.get(row - 1).getT30DetachmentStatus());
+			t04Remark.setCellValue(transactionList2.get(row - 1).getT04Remarks());
+			t04FinalRemark.setCellValue(transactionList2.get(row - 1).getT04FinalRemarks());
+			t04DiscrepancyReason.setCellValue(transactionList2.get(row - 1).getT04DiscrepancyReason());
+			t04SamplerName.setCellValue(transactionList2.get(row - 1).getT04assignto());
+			t04SamplingDate.setCellValue(transactionList2.get(row - 1).getT04processdate());
+			t04DetachmentStatus.setCellValue(transactionList2.get(row - 1).getT04DetachmentStatus());
 
 			contractnumber.setCellStyle(style1);
 			maturitydate.setCellStyle(style2);
@@ -543,19 +644,36 @@ public class Co_Initiated_Export implements ExportProcessor {
 			custfullname.setCellStyle(style1);
 			rs1name.setCellStyle(style1);
 			rs1status.setCellStyle(style1);
-			remark.setCellStyle(style1);
+ 			t180FinalRemark.setCellStyle(style1);
+			t180DiscrepancyReason.setCellStyle(style1);
+			t180SamplerName.setCellStyle(style1);
+			t180MakerName.setCellStyle(style1);
+			t180CheckerName.setCellStyle(style1);
+			t180SamplingDate.setCellStyle(style1);
+			t30FinalRemark.setCellStyle(style1);
+			t30DiscrepancyReason.setCellStyle(style1);
+			t30SamplerName.setCellStyle(style1);
+			t30SamplingDate.setCellStyle(style1);
+			t30DetachmentStatus.setCellStyle(style1);
+			t04Remark.setCellStyle(style1);
+			t04FinalRemark.setCellStyle(style1);
+			t04DiscrepancyReason.setCellStyle(style1);
+			t04SamplerName.setCellStyle(style1);
+			t04SamplingDate.setCellStyle(style1);
+			t04DetachmentStatus.setCellStyle(style1);
+
 
 		}
 		// =============One RS not Done Sheet=====================
 
 		XSSFSheet sheet12 = workbook.createSheet("ONE RS NOT DONE");
 		XSSFRow rowHeader12 = sheet12.createRow(0);
-		XSSFCell headerCell60 = rowHeader12.createCell(0);
-		XSSFCell headerCell61 = rowHeader12.createCell(1);
-		XSSFCell headerCell62 = rowHeader12.createCell(2);
-		XSSFCell headerCell63 = rowHeader12.createCell(3);
-		XSSFCell headerCell64 = rowHeader12.createCell(4);
-		XSSFCell headerCell65 = rowHeader12.createCell(5);
+		XSSFCell headerCell76 = rowHeader12.createCell(0);
+		XSSFCell headerCell77 = rowHeader12.createCell(1);
+		XSSFCell headerCell78 = rowHeader12.createCell(2);
+		XSSFCell headerCell79 = rowHeader12.createCell(3);
+		XSSFCell headerCell80 = rowHeader12.createCell(4);
+		XSSFCell headerCell81 = rowHeader12.createCell(5);
 
 		XSSFFont font12 = workbook.createFont();
 		font12.setFontName("Calibri");
@@ -573,23 +691,24 @@ public class Co_Initiated_Export implements ExportProcessor {
 		style3.setBorderRight(BorderStyle.THIN);
 		style3.setBorderLeft(BorderStyle.THIN);
 
-		headerCell60.setCellValue("POLICY_NO");
-		headerCell60.setCellStyle(style3);
+		headerCell76.setCellValue("POLICY_NO");
+		headerCell76.setCellStyle(style3);
 
-		headerCell61.setCellValue("BENEFICIARY_NAME");
-		headerCell61.setCellStyle(style3);
+		headerCell77.setCellValue("BENEFICIARY_NAME");
+		headerCell77.setCellStyle(style3);
 
-		headerCell62.setCellValue("BENE_ACCOUNT_NO");
-		headerCell62.setCellStyle(style3);
+		headerCell78.setCellValue("BENE_ACCOUNT_NO");
+		headerCell78.setCellStyle(style3);
 
-		headerCell63.setCellValue("IFSC_CODE");
-		headerCell63.setCellStyle(style3);
+		headerCell79.setCellValue("IFSC_CODE");
+		headerCell79.setCellStyle(style3);
 
-		headerCell64.setCellValue("ADDITIONAL_REF_NO");
-		headerCell64.setCellStyle(style3);
+		headerCell80.setCellValue("ADDITIONAL_REF_NO");
+		headerCell80.setCellStyle(style3);
 
-		headerCell65.setCellValue("PAYMENT_REASON");
-		headerCell65.setCellStyle(style3);
+		headerCell81.setCellValue("PAYMENT_REASON");
+		headerCell81.setCellStyle(style3);
+
 
 		List<ExportOneRsData> transactionList4 = companyinitiateexportservice.co_initiatedAllOneRsData(startdate,enddate);
 		//policyNo, beneficiaryName, beneAccountNo, ifscCode, additionalRefNo, paymentReason
@@ -627,18 +746,20 @@ public class Co_Initiated_Export implements ExportProcessor {
 
 				XSSFSheet sheet13 = workbook.createSheet("Refer to ipru");
 				XSSFRow rowHeader13 = sheet13.createRow(0);
-				XSSFCell headerCell66 = rowHeader13.createCell(0);
-				XSSFCell headerCell67 = rowHeader13.createCell(1);
-				XSSFCell headerCell68 = rowHeader13.createCell(2);
-				XSSFCell headerCell69 = rowHeader13.createCell(3);
-				XSSFCell headerCell70 = rowHeader13.createCell(4);
-				XSSFCell headerCell71 = rowHeader13.createCell(5);
-				XSSFCell headerCell72 = rowHeader13.createCell(6);
-				XSSFCell headerCell73 = rowHeader13.createCell(7);
-				XSSFCell headerCell74 = rowHeader13.createCell(8);
-				XSSFCell headerCell75 = rowHeader13.createCell(9);
-				XSSFCell headerCell76 = rowHeader13.createCell(10);
-	 			
+
+				XSSFCell headerCell82 = rowHeader13.createCell(0);
+				XSSFCell headerCell83 = rowHeader13.createCell(1);
+				XSSFCell headerCell84 = rowHeader13.createCell(2);
+				XSSFCell headerCell85 = rowHeader13.createCell(3);
+				XSSFCell headerCell86 = rowHeader13.createCell(4);
+				XSSFCell headerCell87 = rowHeader13.createCell(5);
+				XSSFCell headerCell88 = rowHeader13.createCell(6);
+				XSSFCell headerCell89 = rowHeader13.createCell(7);
+				XSSFCell headerCell90 = rowHeader13.createCell(8);
+				XSSFCell headerCell91 = rowHeader13.createCell(9);
+				XSSFCell headerCell92 = rowHeader13.createCell(10);
+
+				 
 			 
 				XSSFFont font13 = workbook.createFont();
 				font13.setFontName("Calibri");
@@ -656,38 +777,39 @@ public class Co_Initiated_Export implements ExportProcessor {
 				style4.setBorderRight(BorderStyle.THIN);
 				style4.setBorderLeft(BorderStyle.THIN);
 
-				headerCell66.setCellValue("Date");
-				headerCell66.setCellStyle(style3);
+				headerCell82.setCellValue("Date");
+				headerCell82.setCellStyle(style3);
 
-				headerCell67.setCellValue("Policy No");
-				headerCell67.setCellStyle(style3);
+				headerCell83.setCellValue("Policy No");
+				headerCell83.setCellStyle(style3);
 
-				headerCell68.setCellValue("Application No");
-				headerCell68.setCellStyle(style3);
+				headerCell84.setCellValue("Application No");
+				headerCell84.setCellStyle(style3);
 
-				headerCell69.setCellValue("PRN");
-				headerCell69.setCellStyle(style3);
+				headerCell85.setCellValue("PRN");
+				headerCell85.setCellStyle(style3);
 
-				headerCell70.setCellValue("Process Name");
-				headerCell70.setCellStyle(style3);
+				headerCell86.setCellValue("Process Name");
+				headerCell86.setCellStyle(style3);
 
-				headerCell71.setCellValue("Payout Value (Rs.)");
-				headerCell71.setCellStyle(style3);
+				headerCell87.setCellValue("Payout Value (Rs.)");
+				headerCell87.setCellStyle(style3);
 
-				headerCell72.setCellValue("owner/LA as per Life Asia");
-				headerCell72.setCellStyle(style3);
+				headerCell88.setCellValue("owner/LA as per Life Asia");
+				headerCell88.setCellStyle(style3);
 
-				headerCell73.setCellValue("As per bank proof name");
-				headerCell73.setCellStyle(style3);
+				headerCell89.setCellValue("As per bank proof name");
+				headerCell89.setCellStyle(style3);
 
-				headerCell74.setCellValue("Rs.1 name");
-				headerCell74.setCellStyle(style3);
+				headerCell90.setCellValue("Rs.1 name");
+				headerCell90.setCellStyle(style3);
 
-				headerCell75.setCellValue("Full Name as KYC");
-				headerCell75.setCellStyle(style3);
+				headerCell91.setCellValue("Full Name as KYC");
+				headerCell91.setCellStyle(style3);
 
-				headerCell76.setCellValue("REASON");
-				headerCell76.setCellStyle(style3);
+				headerCell92.setCellValue("REASON");
+				headerCell92.setCellStyle(style3);
+
  
 				List<ExportReferToIpru> transactionList5 = companyinitiateexportservice.refertoIpru(startdate,enddate);
 				//policyNo, beneficiaryName, beneAccountNo, ifscCode, additionalRefNo, paymentReason

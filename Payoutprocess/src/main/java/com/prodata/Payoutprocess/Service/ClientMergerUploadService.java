@@ -63,4 +63,11 @@ public interface ClientMergerUploadService {
 
 	String insertCMEpmFileUpload(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	void insertBaseConsolidateUpload(String applicationNumberGcb, String policyNoGcb, Date riskCommencementDate,
+			double billingFrequency, String custFullName, String productCode, String policyStatus, double payoutAmount,
+			Date payoutDate, String month, String customerClientNumber, Date firstIssuanceDate,
+			String sourceOfBusiness, List<MapSqlParameterSource> paramList);
+
+	String insertBaseConsolidateUpload(List<MapSqlParameterSource> paramList, HttpSession s);
+
 }

@@ -9,12 +9,55 @@ public class ExportPayoutFile {
 			t190finalRemark, t190DisReason, t190SamplingName, t190SamplingDate, sheetBeneName, t90SheetBeneName,
 			t90BankRemark, finalRemark, discrepancyReason, assignTo, makerCheckerStatus, checkerName, processDate,
 			t90Remarks, t90DiscrepancyReason, t90AssignTo, t90ProcessDate, t30SheetBeneName, t30BankRemark,
-			t30DiscrepancyReason, t30FinalRemarks, t30accNo, detachmentstatus, t30assignto, t30processdate,bankName,branchName;
+			t30DiscrepancyReason, t30FinalRemarks, t30accNo, detachmentstatus, t30assignto, t30processdate,
+			t30DetachmentStatus, t04Remarks, t04FinalRemarks, t04assignto, t04processdate, t04DetachmentStatus,
+			bankName, branchName, t04DiscrepancyReason, t01DiscrepancyReason, t01Remarks,t01FinalRemarks, t01assignto,
+			t01processdate, t01DetachmentStatus;
 
 	public ExportPayoutFile() {
 
 	}
 
+	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
+			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
+			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
+			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
+			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
+			String rs1status, String remark) {
+		this.contractnumber = contractnumber;
+		this.maturitydate = maturitydate;
+		this.type = type;
+		this.appno = appno;
+		this.calldesc = calldesc;
+		this.recvd = recvd;
+		this.epmac = epmac;
+		this.truefasle = truefasle;
+		this.mandaterefno = mandaterefno;
+		this.reqntype = reqntype;
+		this.effectivedate = effectivedate;
+		this.bankacc = bankacc;
+		this.bankaccno = bankaccno;
+		this.mandatestatus = mandatestatus;
+		this.ifsccode = ifsccode;
+		this.newifsc = newifsc;
+		this.type1 = type1;
+		this.mode = mode;
+		this.nmcode = nmcode;
+		this.deathdate = deathdate;
+		this.srcebus = srcebus;
+		this.trusteeclientid = trusteeclientid;
+		this.trusteename = trusteename;
+		this.assigneeid = assigneeid;
+		this.assigneename = assigneename;
+		this.clientnumber = clientnumber;
+		this.custfullname = custfullname;
+		this.rs1name = rs1name;
+		this.rs1status = rs1status;
+		this.remark = remark;
+	}
+
+	////////////////////////////////////////////////////////////////////////////////////////////////////
+	//////// T30 Export//////////////
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
 			String bankacc, String t30accNo, String mandatestatus, String ifsccode, String newifsc, String type1,
@@ -69,6 +112,133 @@ public class ExportPayoutFile {
 		this.t30assignto = t30assignto;
 		this.t30processdate = t30processdate;
 	}
+////////////////////////////////////    T30 ENDDD////////////////////////////////////////////////////////////////
+
+////////////////////////////////////	T04 ////////////////////////////////////////////////////////////////
+	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
+			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
+			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
+			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
+			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
+			String rs1status, String remark, String t180disreason, String t180sampler, String t180samplingDate,
+			String t180maker, String t180checker, String t30FinalRemarks, String t30DiscrepancyReason,
+			String t30assignto, String t30processdate, String t30DetachmentStatus, String t04Remarks,
+			String t04FinalRemarks, String t04DiscrepancyReason, String t04assignto, String t04processdate,
+			String t04DetachmentStatus) {
+		this.contractnumber = contractnumber;
+		this.maturitydate = maturitydate;
+		this.type = type;
+		this.appno = appno;
+		this.calldesc = calldesc;
+		this.recvd = recvd;
+		this.epmac = epmac;
+		this.truefasle = truefasle;
+		this.mandaterefno = mandaterefno;
+		this.reqntype = reqntype;
+		this.effectivedate = effectivedate;
+		this.bankacc = bankacc;
+		this.bankaccno = bankaccno;
+		this.mandatestatus = mandatestatus;
+		this.ifsccode = ifsccode;
+		this.newifsc = newifsc;
+		this.type1 = type1;
+		this.mode = mode;
+		this.nmcode = nmcode;
+		this.deathdate = deathdate;
+		this.srcebus = srcebus;
+		this.trusteeclientid = trusteeclientid;
+		this.trusteename = trusteename;
+		this.assigneeid = assigneeid;
+		this.assigneename = assigneename;
+		this.clientnumber = clientnumber;
+		this.custfullname = custfullname;
+		this.rs1name = rs1name;
+		this.rs1status = rs1status;
+		this.remark = remark;
+		this.t180disreason = t180disreason;
+		this.t180sampler = t180sampler;
+		this.t180maker = t180maker;
+		this.t180checker = t180checker;
+		this.t180samplingDate = t180samplingDate;
+		this.t30FinalRemarks = t30FinalRemarks;
+		this.t30DiscrepancyReason = t30DiscrepancyReason;
+		this.t30assignto = t30assignto;
+		this.t30processdate = t30processdate;
+		this.t30DetachmentStatus = t30DetachmentStatus;
+		this.t04Remarks = t04Remarks;
+		this.t04FinalRemarks = t04FinalRemarks;
+		this.t04DiscrepancyReason = t04DiscrepancyReason;
+		this.t04assignto = t04assignto;
+		this.t04processdate = t04processdate;
+		this.t04DetachmentStatus = t04DetachmentStatus;
+	}
+////////////////////////////////////  T04  ENDDD ////////////////////////////////////////////////////////////////
+
+	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
+			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
+			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
+			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
+			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
+			String rs1status, String remark, String t180disreason, String t180sampler, String t180samplingDate,
+			String t180maker, String t180checker, String t30FinalRemarks, String t30DiscrepancyReason,
+			String t30assignto, String t30processdate, String t30DetachmentStatus, String t04FinalRemarks,
+			String t04DiscrepancyReason, String t04assignto, String t04processdate, String t04DetachmentStatus,
+			String t01Remarks, String t01FinalRemarks, String t01DiscrepancyReason, String t01assignto, String t01processdate,
+			String t01DetachmentStatus) {
+		this.contractnumber = contractnumber;
+		this.maturitydate = maturitydate;
+		this.type = type;
+		this.appno = appno;
+		this.calldesc = calldesc;
+		this.recvd = recvd;
+		this.epmac = epmac;
+		this.truefasle = truefasle;
+		this.mandaterefno = mandaterefno;
+		this.reqntype = reqntype;
+		this.effectivedate = effectivedate;
+		this.bankacc = bankacc;
+		this.bankaccno = bankaccno;
+		this.mandatestatus = mandatestatus;
+		this.ifsccode = ifsccode;
+		this.newifsc = newifsc;
+		this.type1 = type1;
+		this.mode = mode;
+		this.nmcode = nmcode;
+		this.deathdate = deathdate;
+		this.srcebus = srcebus;
+		this.trusteeclientid = trusteeclientid;
+		this.trusteename = trusteename;
+		this.assigneeid = assigneeid;
+		this.assigneename = assigneename;
+		this.clientnumber = clientnumber;
+		this.custfullname = custfullname;
+		this.rs1name = rs1name;
+		this.rs1status = rs1status;
+		this.remark = remark;
+		this.t180disreason = t180disreason;
+		this.t180sampler = t180sampler;
+		this.t180maker = t180maker;
+		this.t180checker = t180checker;
+		this.t180samplingDate = t180samplingDate;
+		this.t30FinalRemarks = t30FinalRemarks;
+		this.t30DiscrepancyReason = t30DiscrepancyReason;
+		this.t30assignto = t30assignto;
+		this.t30processdate = t30processdate;
+		this.t30DetachmentStatus = t30DetachmentStatus;
+		this.t04FinalRemarks = t04FinalRemarks;
+		this.t04DiscrepancyReason = t04DiscrepancyReason;
+		this.t04assignto = t04assignto;
+		this.t04processdate = t04processdate;
+		this.t04DetachmentStatus = t04DetachmentStatus;
+		this.t01Remarks = t01Remarks;
+		this.t01FinalRemarks = t01FinalRemarks;
+		this.t01DiscrepancyReason = t01DiscrepancyReason;
+		this.t01assignto = t01assignto;
+		this.t01processdate = t01processdate;
+		this.t01DetachmentStatus = t01DetachmentStatus;
+	}
+
+////////////////////////////////////T90  START ////////////////////////////////////////////////////////////////
 
 	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
 			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
@@ -120,15 +290,14 @@ public class ExportPayoutFile {
 		this.detachmentstatus = detachmentstatus;
 
 	}
-	
-	 
-	 
- 
-	public ExportPayoutFile(String contractnumber,String appno,String reqntype,String t30accNo,String ifsccode,
+
+////////////////////////////////////T90  ENDD ////////////////////////////////////////////////////////////////
+
+	public ExportPayoutFile(String contractnumber, String appno, String reqntype, String t30accNo, String ifsccode,
 			String nmcode, String bankName, String branchName, String custfullname, String clientnumber,
-			String t30DiscrepancyReason, String t30FinalRemarks,String t30assignto, String t30processdate,
+			String t30DiscrepancyReason, String t30FinalRemarks, String t30assignto, String t30processdate,
 			String maturitydate) {
- 		this.contractnumber = contractnumber;
+		this.contractnumber = contractnumber;
 		this.appno = appno;
 		this.reqntype = reqntype;
 		this.t30accNo = t30accNo;
@@ -146,53 +315,15 @@ public class ExportPayoutFile {
 
 	}
 
-	public ExportPayoutFile(String contractnumber, String maturitydate, String type, String appno, String calldesc,
-			String recvd, String epmac, String truefasle, String mandaterefno, String reqntype, String effectivedate,
-			String bankacc, String bankaccno, String mandatestatus, String ifsccode, String newifsc, String type1,
-			String mode, String nmcode, String deathdate, String srcebus, String trusteeclientid, String trusteename,
-			String assigneeid, String assigneename, String clientnumber, String custfullname, String rs1name,
-			String rs1status, String remark) {
-		this.contractnumber = contractnumber;
-		this.maturitydate = maturitydate;
-		this.type = type;
-		this.appno = appno;
-		this.calldesc = calldesc;
-		this.recvd = recvd;
-		this.epmac = epmac;
-		this.truefasle = truefasle;
-		this.mandaterefno = mandaterefno;
-		this.reqntype = reqntype;
-		this.effectivedate = effectivedate;
-		this.bankacc = bankacc;
-		this.bankaccno = bankaccno;
-		this.mandatestatus = mandatestatus;
-		this.ifsccode = ifsccode;
-		this.newifsc = newifsc;
-		this.type1 = type1;
-		this.mode = mode;
-		this.nmcode = nmcode;
-		this.deathdate = deathdate;
-		this.srcebus = srcebus;
-		this.trusteeclientid = trusteeclientid;
-		this.trusteename = trusteename;
-		this.assigneeid = assigneeid;
-		this.assigneename = assigneename;
-		this.clientnumber = clientnumber;
-		this.custfullname = custfullname;
-		this.rs1name = rs1name;
-		this.rs1status = rs1status;
-		this.remark = remark;
-	}
-
-	public ExportPayoutFile(String contractnumber, String custfullname, String t30accNo, String ifsccode, String clientnumber,
-			String remark) {
+	public ExportPayoutFile(String contractnumber, String custfullname, String t30accNo, String ifsccode,
+			String clientnumber, String remark) {
 		this.contractnumber = contractnumber;
 		this.custfullname = custfullname;
 		this.t30accNo = t30accNo;
 		this.ifsccode = ifsccode;
 		this.clientnumber = clientnumber;
 		this.remark = remark;
-		
+
 	}
 
 	public String getBranchName() {
@@ -697,6 +828,110 @@ public class ExportPayoutFile {
 
 	public void setT30processdate(String t30processdate) {
 		this.t30processdate = t30processdate;
+	}
+
+	public String getT30DetachmentStatus() {
+		return t30DetachmentStatus;
+	}
+
+	public void setT30DetachmentStatus(String t30DetachmentStatus) {
+		this.t30DetachmentStatus = t30DetachmentStatus;
+	}
+
+	public String getT04FinalRemarks() {
+		return t04FinalRemarks;
+	}
+
+	public void setT04FinalRemarks(String t04FinalRemarks) {
+		this.t04FinalRemarks = t04FinalRemarks;
+	}
+
+	public String getT04assignto() {
+		return t04assignto;
+	}
+
+	public void setT04assignto(String t04assignto) {
+		this.t04assignto = t04assignto;
+	}
+
+	public String getT04processdate() {
+		return t04processdate;
+	}
+
+	public void setT04processdate(String t04processdate) {
+		this.t04processdate = t04processdate;
+	}
+
+	public String getT04DetachmentStatus() {
+		return t04DetachmentStatus;
+	}
+
+	public void setT04DetachmentStatus(String t04DetachmentStatus) {
+		this.t04DetachmentStatus = t04DetachmentStatus;
+	}
+
+	public String getT04DiscrepancyReason() {
+		return t04DiscrepancyReason;
+	}
+
+	public void setT04DiscrepancyReason(String t04DiscrepancyReason) {
+		this.t04DiscrepancyReason = t04DiscrepancyReason;
+	}
+
+	public String getT01DiscrepancyReason() {
+		return t01DiscrepancyReason;
+	}
+
+	public void setT01DiscrepancyReason(String t01DiscrepancyReason) {
+		this.t01DiscrepancyReason = t01DiscrepancyReason;
+	}
+
+	public String getT01FinalRemarks() {
+		return t01FinalRemarks;
+	}
+
+	public void setT01FinalRemarks(String t01FinalRemarks) {
+		this.t01FinalRemarks = t01FinalRemarks;
+	}
+
+	public String getT01assignto() {
+		return t01assignto;
+	}
+
+	public void setT01assignto(String t01assignto) {
+		this.t01assignto = t01assignto;
+	}
+
+	public String getT01processdate() {
+		return t01processdate;
+	}
+
+	public void setT01processdate(String t01processdate) {
+		this.t01processdate = t01processdate;
+	}
+
+	public String getT01DetachmentStatus() {
+		return t01DetachmentStatus;
+	}
+
+	public void setT01DetachmentStatus(String t01DetachmentStatus) {
+		this.t01DetachmentStatus = t01DetachmentStatus;
+	}
+
+	public String getT04Remarks() {
+		return t04Remarks;
+	}
+
+	public void setT04Remarks(String t04Remarks) {
+		this.t04Remarks = t04Remarks;
+	}
+
+	public String getT01Remarks() {
+		return t01Remarks;
+	}
+
+	public void setT01Remarks(String t01Remarks) {
+		this.t01Remarks = t01Remarks;
 	}
 
 	@Override

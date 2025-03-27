@@ -722,6 +722,11 @@ public class BaseFileExportServiceImpl implements BaseFileExportService {
 		return companyinitiatedexportrepo.MandateDetachedReportT90(startdate, enddate);
 		}
 
+	@Override
+	public List<Export_SamplingFile_Second> samplingMonthlyConsoReport(String startdate, String enddate) {
+		return companyinitiatedexportrepo.samplingMonthlyConsoReport(startdate, enddate);
+		}
+
 	
 
 
