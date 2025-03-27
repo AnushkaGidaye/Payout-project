@@ -529,6 +529,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'"); 	
 
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where finalRemark = 'Discrepancy Maker' and assignto is not null"); 
+		
 		//		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to IPRU' where discripancyreason = 'ACC HOLDER NAME MISMATCH'");
 
