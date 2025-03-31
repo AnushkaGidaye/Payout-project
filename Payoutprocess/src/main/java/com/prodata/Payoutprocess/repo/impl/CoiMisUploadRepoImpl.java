@@ -67,6 +67,13 @@ public class CoiMisUploadRepoImpl implements CoiMisUploadRepo{
 
 
 	@Override
+	public String insertCoiMisReversalReprocess(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+
+	@Override
 	public String insertCoiMisCordySpool(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();

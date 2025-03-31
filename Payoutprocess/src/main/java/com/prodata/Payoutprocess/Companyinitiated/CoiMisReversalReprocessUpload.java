@@ -49,17 +49,11 @@ public class CoiMisReversalReprocessUpload  implements UploadProcessor  {
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
- 		
-				String reqnNo = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+ 	 			String reqnNo = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String caseDate = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				
-			
-				Date d1 = row.getCell(2).getDateCellValue(); 
+	 			Date d1 = row.getCell(2).getDateCellValue(); 
 		  	 	String spoolDate = (d1 == null) ? "" : formatter.format(d1);
-		  	 	
-		  	 //	String spoolDate = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
-				
-				String spoolName = row.getCell(3) == null ? "" : row.getCell(3).getRawValue();
+	 			String spoolName = row.getCell(3) == null ? "" : row.getCell(3).getRawValue();
 				String reversalRecDate = row.getCell(4) == null ? "" : row.getCell(4).getRawValue();
 				String reversalDownloadTime = row.getCell(5) == null ? "" : row.getCell(5).getRawValue();
 				String authDate = row.getCell(6) == null ? "" : row.getCell(6).getRawValue();
@@ -87,7 +81,7 @@ public class CoiMisReversalReprocessUpload  implements UploadProcessor  {
 				String epmCallDis = row.getCell(28) == null ? "" : row.getCell(28).getRawValue();
 				String paymentType = row.getCell(29) == null ? "" : row.getCell(29).getRawValue();
 				String callId = row.getCell(30) == null ? "" : row.getCell(30).getStringCellValue();
-				String reason = row.getCell(31) == null ? "" : row.getCell(31).getRawValue();
+				String reason = row.getCell(31) == null ? "" : row.getCell(31).getStringCellValue();
 				String approvalByIpru = row.getCell(32) == null ? "" : row.getCell(32).getRawValue();
 				String newAcNumber = row.getCell(33) == null ? "" : row.getCell(33).getRawValue();
 				String newIfscCode = row.getCell(34) == null ? "" : row.getCell(34).getRawValue();
@@ -100,11 +94,11 @@ public class CoiMisReversalReprocessUpload  implements UploadProcessor  {
 				String samplingDiscrepancy = row.getCell(41) == null ? "" : row.getCell(41).getRawValue();
 				String delayRemark = row.getCell(42) == null ? "" : row.getCell(42).getRawValue();
 				String paymentCreationDate = row.getCell(43) == null ? "" : row.getCell(43).getRawValue();
-				String reprocessPrn = row.getCell(44) == null ? "" : row.getCell(44).getRawValue();
-				String chequeReprocessing = row.getCell(45) == null ? "" : row.getCell(45).getRawValue();
-				String chequeReprocessingPrn = row.getCell(46) == null ? "" : row.getCell(46).getRawValue();
-				String baseNonBase = row.getCell(47) == null ? "" : row.getCell(47).getRawValue();
-				String delayReason = row.getCell(48) == null ? "" : row.getCell(48).getRawValue();
+				String reprocessPrn = row.getCell(45) == null ? "" : row.getCell(45).getStringCellValue();
+				String chequeReprocessing = row.getCell(46) == null ? "" : row.getCell(46).getRawValue();
+				String chequeReprocessingPrn = row.getCell(47) == null ? "" : row.getCell(47).getRawValue();
+				String baseNonBase = row.getCell(48) == null ? "" : row.getCell(48).getRawValue();
+				String delayReason = row.getCell(49) == null ? "" : row.getCell(49).getRawValue();
 
 
 

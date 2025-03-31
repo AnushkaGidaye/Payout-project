@@ -1479,7 +1479,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 			String ifscCode, String accno, String accType, String name, String amount, String type, String dispatchedBy,
 			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
 			String bankDetailRemark, String pmRemaRK, String mialt, String remark,
-			List<MapSqlParameterSource> paramList1) {	
+			List<MapSqlParameterSource> paramList1) {
 		
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
@@ -1526,7 +1526,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	}
 
 	@Override
-	public void insertemail_file(String policyno, String callid, String calltype, String subtype, String calldesc, List<MapSqlParameterSource> paramList) {	
+	public void insertemail_file(String policyno, String callid, String calltype, String subtype, String calldesc, List<MapSqlParameterSource> paramList) {
 		
 		MapSqlParameterSource param = new MapSqlParameterSource();
 

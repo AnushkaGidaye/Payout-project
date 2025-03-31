@@ -122,9 +122,21 @@ public  class CoiMisRepoImpl implements CoiMisRepo {
 	 	
 		jdbctemplate.update(
 				"update a set  a.assigneeName=b.custfullname from [payout].[dbo].[COI_MIS_Export_Conso] a, [payout].[dbo].[RegisterglregqueryR3] b  where a.assigneeId = b.clientnumber");
-	
 		jdbctemplate.update(
-				"update a set  a.reason=b.finalRemark ,a.reprocessPrn = b.reqnNo from [payout].[dbo].[COI_MIS_Export_Conso] a, [payout].[dbo].[CoiMisReversalReprocess] b  where a.prn = b.reqnNo");
+				"update a set  a.productname=b.ProductName from [payout].[dbo].[COI_MIS_Export_Conso] a, [payout].[dbo].[COI_MIS_ProductCode] b  where a.productCode = b.productCode");
+		
+		jdbctemplate.update(
+				" WITH OrderedData AS (\r\n"
+				+ "    SELECT *, ROW_NUMBER() OVER (PARTITION BY reqnNo ORDER BY reqnNo DESC) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[CoiMisReversalReprocess]\r\n"
+				+ ")\r\n"
+				+ "UPDATE a\r\n"
+				+ "SET  \r\n"
+				+ "    a.reason = b.finalRemark,  \r\n"
+				+ "    a.reprocessPrn = b.reprocessPrn  \r\n"
+				+ "FROM [payout].[dbo].[COI_MIS_Export_Conso] a  \r\n"
+				+ "JOIN OrderedData b ON a.prn = b.reqnNo  \r\n"
+				+ "WHERE b.rn = 1;");
 	
 //		jdbctemplate.update(
 //				"update a set  a.reason=b.finalRemark ,a.reprocessPrn = b.reqnNo from [payout].[dbo].[COI_MIS_Export_Conso] a, [payout].[dbo].[CoiMisReversalReprocess] b  where a.prn = b.reqnNo");

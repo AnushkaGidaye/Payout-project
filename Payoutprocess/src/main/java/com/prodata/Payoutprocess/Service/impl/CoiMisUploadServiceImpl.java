@@ -285,7 +285,7 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 	             ":samplingDiscrepancy, :delayRemark, :paymentCreationDate, :reprocessPrn, :chequeReprocessing, " +
 	             ":chequeReprocessingPrn, :baseNonBase, :delayReason)";
 
-		return coiMisRepo.insertCoiMisCordySpool(sql, paramList);
+		return coiMisRepo.insertCoiMisReversalReprocess(sql, paramList);
 	}
 
 	@Override

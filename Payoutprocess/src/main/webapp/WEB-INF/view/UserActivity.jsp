@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
- <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
- <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
 
 
 <!doctype html>
@@ -38,14 +38,20 @@
 <spring:url value="../css/jquery-confirm.min.css" var="jqueryconfirmcss" />
 <link rel="stylesheet" href="${ jqueryconfirmcss }">
 
+<spring:url value="../js/activitymonitor.js" var="activitymonitorjs" />
+<script src="${ activitymonitorjs }"></script>
+
+
 <%-- <spring:url value="../css/activityMonitor.css" var="activityMonitorcss" /> --%>
 <%-- <link rel="stylesheet" href="${ activityMonitorcss }"> --%>
 
 <style>
-@keyframes fadeIn {
-    0% { opacity: 0; transform: translateY(-20px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
+@
+keyframes fadeIn { 0% {
+	opacity: 0;
+	transform: translateY(-20px);
+}100%{opacity:1;transform:translateY(0);}}
+
 </style>
 
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
@@ -69,98 +75,36 @@
 				<p
 					style="text-align: center; font-size: 50px; color: darkgoldenrod; font-weight: bold; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); animation: fadeIn 2s ease-in-out;">
 					Application Usage Tracking System</p>
-					
-					 
+
+
 				<div class="app-main__inner">
-				        <c:forEach var="entry" items="${countMap}">
-				        <c:set var="trackingKeys" value="T180,T30,T04,T01" />
-				        
-				        <c:forEach var="key" items="${fn:split(trackingKeys, ',')}">
-				        
-				<div class="row">
-				
-				        
-						<div class="col-md-4 col-xl-3">
-							<div class="card mb-3 widget-content">
-								<div class="widget-content-outer">
-									<div class="widget-content-wrapper">
-										<div class="widget-content-left">
-											<div class="widget-heading">T180 Total Count:</div>
-											<br>
-											<div class="widget-subheading">Total work done today</div>
+
+
+					<div class="row">
+
+
+						<c:forEach var="entry" items="${countMap}">
+							<div class="col-md-4 col-xl-3">
+								<div class="card mb-3 widget-content">
+									<div class="widget-content-outer">
+										<div class="widget-content-wrapper">
+											<div class="widget-content-left">
+												<div class="widget-heading">Total Count Of
+													${entry.key}</div>
+												<br>
+												<div class="widget-subheading">Total work done today</div>
+											</div>
+											<div class="widget-content-right">
+												<div class="widget-numbers text-success">${entry.value.totalCount}</div>
+												<div class="widget-numbers text-success">${entry.value.processCount}</div>
+
+											</div>
+
 										</div>
-										<div class="widget-content-right">
-											<div class="widget-numbers text-success">${entry.key}</div>
-											<div class="widget-numbers text-success">${entry.value}</div>
-										</div>
-										 
 									</div>
 								</div>
 							</div>
-						</div>
-						<div class="col-md-4 col-xl-3">
-							<div class="card mb-3 widget-content">
-								<div class="widget-content-outer">
-									<div class="widget-content-wrapper">
-										<div class="widget-content-left">
-											<div class="widget-heading">T130 Total Count:</div>
-											<br>
-											<div class="widget-subheading">Total work done today</div>
-										</div>
-										<div class="widget-content-right">
-										<!-- 	<div class="widget-numbers text-success">938</div>
-											<div class="widget-numbers text-success">40</div> -->
-
-												<div class="widget-numbers text-success">${entry.key}</div>
-												<div class="widget-numbers text-success">${entry.value}</div>
-
-											</div>
- 									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-4 col-xl-3">
-							<div class="card mb-3 widget-content">
-								<div class="widget-content-outer">
-									<div class="widget-content-wrapper">
-										<div class="widget-content-left">
-											<div class="widget-heading">T04 Total Count:</div>
-											<br>
-											<div class="widget-subheading">Total work done today</div>
-										</div>
-										<div class="widget-content-right">
-<!-- 											<div class="widget-numbers text-success">583</div> -->
-<!-- 											<div class="widget-numbers text-success">55</div> -->
-											<div class="widget-numbers text-success">${entry.key}</div>
-											<div class="widget-numbers text-success">${entry.value}</div>
-
-
-										</div>
- 									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-4 col-xl-3">
-							<div class="card mb-3 widget-content">
-								<div class="widget-content-outer">
-									<div class="widget-content-wrapper">
-										<div class="widget-content-left">
-											<div class="widget-heading">T01 Total Count:</div>
-											<br>
-											
-											<div class="widget-subheading">Total work done today</div>
-										</div>
-										<div class="widget-content-right">
-<!-- 											<div class="widget-numbers text-success">948</div> -->
-<!-- 											<div class="widget-numbers text-success">43</div> -->
-											<div class="widget-numbers text-success">${entry.key}</div>
-											<div class="widget-numbers text-success">${entry.value}</div>
-
-										</div>
- 									</div>
-								</div>
-							</div>
-						</div>
+						</c:forEach>
 
 					</div>
 					<div class="row">
@@ -169,15 +113,15 @@
 								<div class="widget-content-outer">
 									<div class="widget-content-wrapper">
 										<div class="widget-content-left">
-											<div class="widget-heading">Register MIS:</div>
+											<div class="widget-heading">Client Merger Cases:</div>
 											<br>
-											<div class="widget-subheading">Total work done today</div>
+											<div class="widget-subheading">CPD Cases</div>
 										</div>
 										<div class="widget-content-right">
-											<div class="widget-numbers text-success">17432</div>
-											<div class="widget-numbers text-success">17432</div>
+											<div class="widget-numbers text-success">${TotalCountClient }</div>
+											<div class="widget-numbers text-success">${TotalCountCPD}</div>
 										</div>
- 									</div>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -191,10 +135,10 @@
 											<div class="widget-subheading">Total work done today</div>
 										</div>
 										<div class="widget-content-right">
-											<div class="widget-numbers text-success">5302</div>
-											<div class="widget-numbers text-success">5302</div>
+											<div class="widget-numbers text-success">${TotalCountCOI}</div>
+											<div class="widget-numbers text-success">${TotalCountCOI}</div>
 										</div>
- 									</div>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -203,16 +147,16 @@
 								<div class="widget-content-outer">
 									<div class="widget-content-wrapper">
 										<div class="widget-content-left">
-											<div class="widget-heading">Client Merger</div>
+											<div class="widget-heading">Register :</div>
 											<br>
-											
+
 											<div class="widget-subheading">Total work done today</div>
 										</div>
 										<div class="widget-content-right">
-											<div class="widget-numbers text-success">16732</div>
-											<div class="widget-numbers text-success">358</div>
+											<div class="widget-numbers text-success">${TotalRegister }</div>
+											<div class="widget-numbers text-success">${TotalRegister }</div>
 										</div>
- 									</div>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -234,7 +178,7 @@
 						</div>
 
 					</div>
-					
+
 					<div class="row">
 						<div class="col-md-6 col-lg-3">
 							<div
@@ -243,23 +187,28 @@
 									<div class="widget-content-outer">
 										<div class="widget-content-wrapper">
 											<div class="widget-content-left pr-2 fsize-1">
-												<div class="widget-numbers mt-0 fsize-3 text-danger">71%</div>
+												<input type="hidden" id="CLientMergerOk"
+													value="${CLientMergerOk}">
+												<div class="widget-numbers mt-0 fsize-3 text-danger"
+													id="widget-numbers-client-merger"></div>
 											</div>
 											<div class="widget-content-right w-100">
 												<div class="progress-bar-xs progress">
-													<div class="progress-bar bg-danger" role="progressbar"
-														aria-valuenow="71" aria-valuemin="0" aria-valuemax="100"
-														style="width: 71%;"></div>
+													<div class="progress-bar bg-danger"
+														id="progress-bar-client-merger" role="progressbar"
+														aria-valuemin="0" aria-valuemax="100"></div>
 												</div>
 											</div>
 										</div>
 										<div class="widget-content-left fsize-1">
-											<div class="text-muted opacity-6">File Upload In Client Merger</div>
+											<div class="text-muted opacity-6">File Upload In Client
+												Merger</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
+
 						<div class="col-md-6 col-lg-3">
 							<div
 								class="card-shadow-success mb-3 widget-chart widget-chart2 text-left card">
@@ -267,23 +216,28 @@
 									<div class="widget-content-outer">
 										<div class="widget-content-wrapper">
 											<div class="widget-content-left pr-2 fsize-1">
-												<div class="widget-numbers mt-0 fsize-3 text-success">54%</div>
+												<input type="hidden" id="checkRegisterOk"
+													value="${checkRegisterOK}">
+												<div class="widget-numbers mt-0 fsize-3 text-success"
+													id="widget-numbers-register"></div>
 											</div>
 											<div class="widget-content-right w-100">
 												<div class="progress-bar-xs progress">
-													<div class="progress-bar bg-success" role="progressbar"
-														aria-valuenow="54" aria-valuemin="0" aria-valuemax="100"
-														style="width: 54%;"></div>
+													<div class="progress-bar bg-success"
+														id="progress-bar-register" role="progressbar"
+														aria-valuemin="0" aria-valuemax="100"></div>
 												</div>
 											</div>
 										</div>
 										<div class="widget-content-left fsize-1">
-											<div class="text-muted opacity-6">File Upload In Register</div>
+											<div class="text-muted opacity-6">File Upload In
+												Register</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
+
 						<div class="col-md-6 col-lg-3">
 							<div
 								class="card-shadow-warning mb-3 widget-chart widget-chart2 text-left card">
@@ -291,23 +245,28 @@
 									<div class="widget-content-outer">
 										<div class="widget-content-wrapper">
 											<div class="widget-content-left pr-2 fsize-1">
-												<div class="widget-numbers mt-0 fsize-3 text-warning">32%</div>
+												<input type="hidden" id="checkCoiMisOk"
+													value="${checkCOIMISOK}">
+												<div class="widget-numbers mt-0 fsize-3 text-warning"
+													id="widget-numbers-coi-mis"></div>
 											</div>
 											<div class="widget-content-right w-100">
 												<div class="progress-bar-xs progress">
-													<div class="progress-bar bg-warning" role="progressbar"
-														aria-valuenow="32" aria-valuemin="0" aria-valuemax="100"
-														style="width: 32%;"></div>
+													<div class="progress-bar bg-warning"
+														id="progress-bar-coi-mis" role="progressbar"
+														aria-valuemin="0" aria-valuemax="100"></div>
 												</div>
 											</div>
 										</div>
 										<div class="widget-content-left fsize-1">
-											<div class="text-muted opacity-6">File Upload In COI MIS</div>
+											<div class="text-muted opacity-6">File Upload In COI
+												MIS</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
+
 						<div class="col-md-6 col-lg-3">
 							<div
 								class="card-shadow-info mb-3 widget-chart widget-chart2 text-left card">
@@ -315,13 +274,15 @@
 									<div class="widget-content-outer">
 										<div class="widget-content-wrapper">
 											<div class="widget-content-left pr-2 fsize-1">
-												<div class="widget-numbers mt-0 fsize-3 text-info">20%</div>
+												<input type="hidden" id="checkReconOk"
+													value="${checkReconOK}">
+												<div class="widget-numbers mt-0 fsize-3 text-info"
+													id="widget-numbers-recon"></div>
 											</div>
 											<div class="widget-content-right w-100">
 												<div class="progress-bar-xs progress">
-													<div class="progress-bar bg-info" role="progressbar"
-														aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"
-														style="width: 20%;"></div>
+													<div class="progress-bar bg-info" id="progress-bar-recon"
+														role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
 												</div>
 											</div>
 										</div>
@@ -333,7 +294,7 @@
 							</div>
 						</div>
 					</div>
-					
+
 					<div class="row">
 						<div class="col-md-12">
 							<div class="main-card mb-3 card">
@@ -341,137 +302,54 @@
 									Active Users
 									<div class="btn-actions-pane-right">
 										<div role="group" class="btn-group-sm btn-group">
-											<button class="active btn btn-focus">Last Week</button>
+											<button class="btn btn-focus" id="PannelHide">Hide
+												Pannel</button>
+
+											<button class="btn btn-focus">Last Week</button>
 											<button class="btn btn-focus">All Month</button>
 										</div>
 									</div>
 								</div>
 								<div class="table-responsive">
+
 									<table
 										class="align-middle mb-0 table table-borderless table-striped table-hover">
 										<thead>
 											<tr>
-												<th class="text-center">Sr No</th>
-												<th>Name</th>
+												<th>Sr No</th>
+												<th>File Name</th>
 												<th class="text-center">Team</th>
-												<th class="text-center">Process</th>
-												<th class="text-center">Count</th>
+												<th class="text-center">Status</th>
 											</tr>
-										</thead>
-<!-- 										<tbody> -->
-<!-- 											<tr> -->
-<!-- 												<td class="text-center text-muted">#345</td> -->
-<!-- 												<td> -->
-<!-- 													<div class="widget-content p-0"> -->
-<!-- 														<div class="widget-content-wrapper"> -->
-<!-- 															<div class="widget-content-left mr-3"> -->
-<!-- 																<div class="widget-content-left"> -->
-<!-- 																	<img width="40" class="rounded-circle" -->
-<!-- 																		src="assets/images/avatars/4.jpg" alt=""> -->
-<!-- 																</div> -->
-<!-- 															</div> -->
-<!-- 															<div class="widget-content-left flex2"> -->
-<!-- 																<div class="widget-heading">John Doe</div> -->
-<!-- 																<div class="widget-subheading opacity-7">Web -->
-<!-- 																	Developer</div> -->
-<!-- 															</div> -->
-<!-- 														</div> -->
-<!-- 													</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center">Madrid</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<div class="badge badge-warning">Pending</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<button type="button" id="PopoverCustomT-1" -->
-<!-- 														class="btn btn-primary btn-sm">Details</button> -->
-<!-- 												</td> -->
-<!-- 											</tr> -->
-<!-- 											<tr> -->
-<!-- 												<td class="text-center text-muted">#347</td> -->
-<!-- 												<td> -->
-<!-- 													<div class="widget-content p-0"> -->
-<!-- 														<div class="widget-content-wrapper"> -->
-<!-- 															<div class="widget-content-left mr-3"> -->
-<!-- 																<div class="widget-content-left"> -->
-<!-- 																	<img width="40" class="rounded-circle" -->
-<!-- 																		src="assets/images/avatars/3.jpg" alt=""> -->
-<!-- 																</div> -->
-<!-- 															</div> -->
-<!-- 															<div class="widget-content-left flex2"> -->
-<!-- 																<div class="widget-heading">Ruben Tillman</div> -->
-<!-- 																<div class="widget-subheading opacity-7">Etiam sit -->
-<!-- 																	amet orci eget</div> -->
-<!-- 															</div> -->
-<!-- 														</div> -->
-<!-- 													</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center">Berlin</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<div class="badge badge-success">Completed</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<button type="button" id="PopoverCustomT-2" -->
-<!-- 														class="btn btn-primary btn-sm">Details</button> -->
-<!-- 												</td> -->
-<!-- 											</tr> -->
-<!-- 											<tr> -->
-<!-- 												<td class="text-center text-muted">#321</td> -->
-<!-- 												<td> -->
-<!-- 													<div class="widget-content p-0"> -->
-<!-- 														<div class="widget-content-wrapper"> -->
-<!-- 															<div class="widget-content-left mr-3"> -->
-<!-- 																<div class="widget-content-left"> -->
-<!-- 																	<img width="40" class="rounded-circle" -->
-<!-- 																		src="assets/images/avatars/2.jpg" alt=""> -->
-<!-- 																</div> -->
-<!-- 															</div> -->
-<!-- 															<div class="widget-content-left flex2"> -->
-<!-- 																<div class="widget-heading">Elliot Huber</div> -->
-<!-- 																<div class="widget-subheading opacity-7">Lorem -->
-<!-- 																	ipsum dolor sic</div> -->
-<!-- 															</div> -->
-<!-- 														</div> -->
-<!-- 													</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center">London</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<div class="badge badge-danger">In Progress</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<button type="button" id="PopoverCustomT-3" -->
-<!-- 														class="btn btn-primary btn-sm">Details</button> -->
-<!-- 												</td> -->
-<!-- 											</tr> -->
-<!-- 											<tr> -->
-<!-- 												<td class="text-center text-muted">#55</td> -->
-<!-- 												<td> -->
-<!-- 													<div class="widget-content p-0"> -->
-<!-- 														<div class="widget-content-wrapper"> -->
-<!-- 															<div class="widget-content-left mr-3"> -->
-<!-- 																<div class="widget-content-left"> -->
-<!-- 																	<img width="40" class="rounded-circle" -->
-<!-- 																		src="assets/images/avatars/1.jpg" alt=""> -->
-<!-- 																</div> -->
-<!-- 															</div> -->
-<!-- 															<div class="widget-content-left flex2"> -->
-<!-- 																<div class="widget-heading">Vinnie Wagstaff</div> -->
-<!-- 																<div class="widget-subheading opacity-7">UI -->
-<!-- 																	Designer</div> -->
-<!-- 															</div> -->
-<!-- 														</div> -->
-<!-- 													</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center">Amsterdam</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<div class="badge badge-info">On Hold</div> -->
-<!-- 												</td> -->
-<!-- 												<td class="text-center"> -->
-<!-- 													<button type="button" id="PopoverCustomT-4" -->
-<!-- 														class="btn btn-primary btn-sm">Details</button> -->
-<!-- 												</td> -->
-<!-- 											</tr> -->
-<!-- 										</tbody> -->
+										<tbody id="fileListHide">
+											<c:forEach var="fileList" items="${fileList}">
+
+												<tr>
+
+													<td class="text-center text-muted">${fileList.srno }</td>
+													<td>
+														<div class="widget-content p-0">
+															<div class="widget-content-wrapper">
+																<div class="widget-content-left mr-3">
+																	<div class="widget-content-left">
+																		<img width="40" class="rounded-circle"
+																			src="assets/images/avatars/4.jpg" alt="">
+																	</div>
+																</div>
+																<div class="widget-content-left flex2">
+																	<div class="widget-heading">${fileList.fIleNames }</div>
+																	<div class="widget-subheading opacity-7"></div>
+																</div>
+															</div>
+														</div>
+													</td>
+													<td class="text-center">${fileList.Team}</td>
+													<td class="text-center">
+														<div class="badge badge-warning">${fileList.status}</div>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
 									</table>
 								</div>
 								<div class="d-block text-center card-footer">
@@ -484,9 +362,7 @@
 							</div>
 						</div>
 					</div>
-					</c:forEach>
-					</c:forEach>
-					
+
 				</div>
 
 			</div>
