@@ -137,7 +137,7 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
-		final String query = " SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,T01_Remarks FROM [payout].[dbo].[tbl_payoutfileT01]  WHERE T01_Flag = 'Y' and  convert(date,maturitydate,105) BETWEEN '"
+		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,remark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_finalRemarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status,T04_finalRemarks,T04_discripancyreason,T04_assignto,T04_ProcessDate,detachment_status,T01_Remarks,T01_finalRemarks,T01_discripancyreason,T01_assignto,T01_ProcessDate,detachment_status FROM [payout].[dbo].[tbl_payoutfileT01]  WHERE T01_Flag = 'Y' and  convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query3 " + query);
@@ -153,7 +153,11 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
 							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
-							rs.getString(29), rs.getString(30));
+							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
+							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45), rs.getString(46), rs.getString(47), rs.getString(48),
+							rs.getString(49), rs.getString(50), rs.getString(51));
 					studentList.add(student);
 				}
 				return studentList;

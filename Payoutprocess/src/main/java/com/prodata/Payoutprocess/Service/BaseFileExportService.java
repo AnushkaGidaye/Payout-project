@@ -139,4 +139,6 @@ public interface BaseFileExportService {
 	List<Export_MandateAttachFile> MandateAttachedT190(String startdate, String enddate);
 
 	List<Export_SamplingFile> MandateDetachedReportT90(String startdate, String enddate);
+
+	List<Export_SamplingFile_Second> samplingMonthlyConsoReport(String startdate, String enddate);
 }

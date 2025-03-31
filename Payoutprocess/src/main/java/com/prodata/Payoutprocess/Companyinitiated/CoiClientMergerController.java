@@ -1,6 +1,10 @@
 package com.prodata.Payoutprocess.Companyinitiated;
 
 import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -11,6 +15,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.io.InputStreamResource;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
@@ -136,16 +141,103 @@ public class CoiClientMergerController {
 
 	}
 	
-  
 	@GetMapping("/monitoringPage")
 	public String MonitoringPage(Model m, HttpSession s) {
- 
-		 Map<String, Integer> countMap = trackingService.getTrackingCounts();
-	        m.addAttribute("countMap", countMap);
-	
-		return "UserActivity";
-	}
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		String CLientMergerOk = "", checkRegisterOK = "", checkCOIMISOK = "" ,checkReconOK= "";
+		
+		Map<String, Map<String, Integer>> countMap = trackingService.getTrackingCounts();	
+		List<Map<String, Object>> fileList = trackingService.getFileList();
+		List <Map<String, Object>> fileStatus = trackingService.getFileStatus();
+		
+//	    String checkClient = jdbctemplate.queryForObject("select top(1)upl_date from [ClientMergerConsoForCPD] where upl_date = '" + today + "'", String.class);	 
+//	    String checkCoiMIs = jdbctemplate.queryForObject("select top(1)upl_date from [COI_MIS_Export_Conso] where upl_date = '" + today + "'", String.class);	 
+//		String TotalCountClient = jdbctemplate.queryForObject("select COUNT(*)  from [payout].[dbo].[ClientMergerConso] where chqEleTot is null and pymtSurc !='IA' and upl_date = '" + today + "'", String.class);	 
+//	    String TotalCountCPD = jdbctemplate.queryForObject("select COUNT(*) from [ClientMergerConsoForCpd] where upl_date = '" + today + "'", String.class);	 
+//	    String TotalCountCOI = jdbctemplate.queryForObject("select COUNT(*) from COI_MIS_Export_Conso", String.class);	 
+//	    String TotalRegister = jdbctemplate.queryForObject("select COUNT(*) from RegisterMasterConso", String.class);	 
 
+		String checkClient = "",checkCoiMIs = "",TotalCountClient="",TotalCountCPD="", TotalCountCOI="",TotalRegister="";
+		
+try {
+    checkClient = jdbctemplate.queryForObject(
+        "select top(1)upl_date from [ClientMergerConsoForCPD] where upl_date = ?",
+        String.class, today);
+    checkClient = (checkClient != null) ? checkClient : "0";
+} catch (EmptyResultDataAccessException e) {
+    checkClient = "0";
+}
+
+ 
+try {
+     checkCoiMIs = jdbctemplate.queryForObject(
+        "select top(1)upl_date from [COI_MIS_Export_Conso] where upl_date = ?",
+        String.class, today);
+    checkCoiMIs = (checkCoiMIs != null) ? checkCoiMIs : "0";
+} catch (EmptyResultDataAccessException e) {
+    checkCoiMIs = "0";
+}
+
+try {
+     TotalCountClient = jdbctemplate.queryForObject(
+        "select COUNT(*) from [payout].[dbo].[ClientMergerConso] where chqEleTot is null and pymtSurc !='IA' and upl_date = ?",
+        String.class, today);
+    TotalCountClient = (TotalCountClient != null) ? TotalCountClient : "0";
+} catch (EmptyResultDataAccessException e) {
+    TotalCountClient = "0";
+}
+
+try {
+     TotalCountCPD = jdbctemplate.queryForObject(
+        "select COUNT(*) from [ClientMergerConsoForCpd] where upl_date = ?",
+        String.class, today);
+    TotalCountCPD = (TotalCountCPD != null) ? TotalCountCPD : "0";
+} catch (EmptyResultDataAccessException e) {
+    TotalCountCPD = "0";
+}
+
+try {
+     TotalCountCOI = jdbctemplate.queryForObject(
+        "select COUNT(*) from COI_MIS_Export_Conso",
+        String.class);
+    TotalCountCOI = (TotalCountCOI != null) ? TotalCountCOI : "0";
+} catch (EmptyResultDataAccessException e) {
+    TotalCountCOI = "0";
+}
+
+try {
+     TotalRegister = jdbctemplate.queryForObject(
+        "select COUNT(*) from RegisterMasterConso",
+        String.class);
+    TotalRegister = (TotalRegister != null) ? TotalRegister : "0";
+} catch (EmptyResultDataAccessException e) {
+    TotalRegister = "0";
+}
+	    //String checkRegister = jdbctemplate.queryForObject("select top(1)upl_date FROM RegisterMasterConso where  upl_date = '" + today + "'", String.class);	 
 	
+	    checkCOIMISOK = checkCoiMIs;
+	    
+		if (checkClient.equals(today)) {
+			CLientMergerOk = "OK";
+		}
+		checkRegisterOK = "RegOk";
+    
+	    System.out.println(checkRegisterOK);
+	    m.addAttribute("TotalCountClient",TotalCountClient);
+	    m.addAttribute("fileList",fileList);
+	    m.addAttribute("TotalRegister",TotalRegister);
+	    m.addAttribute("TotalCountCOI",TotalCountCOI);
+	    m.addAttribute("TotalCountCPD",TotalCountCPD);
+	    m.addAttribute("CLientMergerOk",CLientMergerOk);
+	    m.addAttribute("checkRegisterOK",checkRegisterOK);
+	    m.addAttribute("checkCOIMISOK",checkCOIMISOK);
+	    m.addAttribute("checkReconOK",checkReconOK);
+	    m.addAttribute("checkCOIMISOK", checkCOIMISOK);
+	    m.addAttribute("countMap", countMap);
+	      
+	    return "UserActivity";
+	}
 
 }
