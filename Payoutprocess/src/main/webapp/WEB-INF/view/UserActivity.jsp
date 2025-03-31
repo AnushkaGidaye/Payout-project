@@ -51,7 +51,6 @@ keyframes fadeIn { 0% {
 	opacity: 0;
 	transform: translateY(-20px);
 }100%{opacity:1;transform:translateY(0);}}
-
 </style>
 
 <spring:url value="../css/font-awesome.min.css" var="fontawesome" />
@@ -321,9 +320,7 @@ keyframes fadeIn { 0% {
 												<th class="text-center">Team</th>
 												<th class="text-center">Status</th>
 											</tr>
-										<tbody id="fileListHide">
-											<c:forEach var="fileList" items="${fileList}">
-
+											<tbody id="fileListHide"><c:forEach var="fileList" items="${fileList}">
 												<tr>
 
 													<td class="text-center text-muted">${fileList.srno }</td>

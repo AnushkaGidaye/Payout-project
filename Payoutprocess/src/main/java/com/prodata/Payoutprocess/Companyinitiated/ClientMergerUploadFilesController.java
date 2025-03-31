@@ -82,7 +82,12 @@ public class ClientMergerUploadFilesController {
 
 			fileProcessor = context.getBean(ClientidagainPolicynoClientMerger.class);
 
+		}else if ("Base II Consolidated Data_V2".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(BaseIIConsolidatedData_V2ClientMerger.class);
+
 		}
+
 
 
 		else {
@@ -122,6 +127,11 @@ public class ClientMergerUploadFilesController {
 		else if (response.equals("epmclientmergersuccess")) {
 
 			model.addAttribute("validationMessage", "Client Id Against Policy No Sucessfully Uploaded ...!");
+
+		}
+		else if (response.equals("BaseIIConsolidatedData_V2success")) {
+
+			model.addAttribute("validationMessage", "Base II Consolidated Data_V2 Sucessfully Uploaded ...!");
 
 		}
 

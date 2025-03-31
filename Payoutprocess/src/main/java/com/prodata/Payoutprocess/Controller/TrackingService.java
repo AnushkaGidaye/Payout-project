@@ -11,9 +11,9 @@ import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
-
 @Service
-public class TrackingService  {
+
+public class TrackingService {
 	 private final JdbcTemplate jdbcTemplate;
 
 	    public TrackingService(JdbcTemplate jdbcTemplate) {
@@ -123,9 +123,7 @@ public class TrackingService  {
 
 			
 			System.out.println(results);
-
-			
-			
-			return null;
+  
+      return null;
 		}
 	}

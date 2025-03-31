@@ -1,5 +1,9 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -23,6 +27,10 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 	RegisterUploadRepo registerUploadRepo;
 
 	
+
+	Date date = Calendar.getInstance().getTime();
+	DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+	String today = Formatter.format(date);
 
 	@Override
 	public void insertChqRpsMIS(String date, String recvdDate, String subType, String callCategory, String callId,
@@ -120,10 +128,18 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 
 	@Override
 	public String inserRegistertbasicd_file(List<MapSqlParameterSource> paramList, HttpSession s) {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Registerbasic_d]");
 
 		String sql = "insert into [payout].[dbo].[Registerbasic_d](contractno,customerclientno,custfullname,policystatus,applicationno) values (:contractno,:customerclientno,:custfullname,:policystatus,:applicationno)";
+
+		jdbctemplate.update("update [payout].[dbo].[Registerbasic_d] set upl_date = '"+today+"'");
+
+		
 		return registerUploadRepo.insertbasicd_file(sql, paramList);
 	}
 	
@@ -132,10 +148,18 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 						//
 	@Override
 	public String insertglquery_fileR1(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		jdbctemplate.update("truncate table [payout].[dbo].[registerglregqueryR1]");
 
 		String sql = "insert into [payout].[dbo].[registerglregqueryR1](contractno,productcode,statcode,custindicato,deathdate,srcebus) values(:contractno,:productcode,:statcode,:custindicato,:deathdate,:srcebus)";
+
+		jdbctemplate.update("update [payout].[dbo].[registerglregqueryR1] set upl_date = '"+today+"'");
+		
 		return registerUploadRepo.insertglquery_fileR1(sql, paramList);
 	}
 
@@ -158,6 +182,10 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[registerglregqueryR2]");
 
 		String sql = "insert into [payout].[dbo].[registerglregqueryR2](contractno,clntnum,rolediscription) values(:contractno,:clntnum,:rolediscription)";
+		
+		jdbctemplate.update("update [payout].[dbo].[registerglregqueryR2] set upl_date = '"+today+"'");
+		
+		
 		return registerUploadRepo.insertglquery_fileR2(sql, paramList);
 	}
 
@@ -178,6 +206,10 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[registerglregqueryR3]");
 
 		String sql = "insert into [payout].[dbo].[registerglregqueryR3](clientnumber,custfullname) values(:clientnumber,:custfullname)";
+		
+		jdbctemplate.update("update [payout].[dbo].[registerglregqueryR3] set upl_date = '"+today+"'");
+		
+		
 		return registerUploadRepo.insertglquery_fileR3(sql, paramList);
 	}
 
@@ -197,6 +229,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[registerglregqueryR4]");
 
 		String sql = "insert into [payout].[dbo].[registerglregqueryR4](chdrnum,role,clntnum) values(:chdrnum,:role,:clntnum)";
+		jdbctemplate.update("update [payout].[dbo].[registerglregqueryR4] set upl_date = '"+today+"'");
+		
 		return registerUploadRepo.insertglquery_fileR4(sql, paramList);
 	}
 
@@ -216,6 +250,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[registerglregqueryR5]");
 
 		String sql = "insert into [payout].[dbo].[registerglregqueryR5](clientnumber,custfullname) values(:clientnumber,:custfullname)";
+		jdbctemplate.update("update [payout].[dbo].[registerglregqueryR5] set upl_date = '"+today+"'");
+		
 		return registerUploadRepo.insertglquery_fileR5(sql, paramList);
 	}
 
@@ -292,6 +328,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		String sql = "insert into [payout].[dbo].[registerCoiBaseFile] (policy, type, payoutDate, month, ttmprcNo, lgivName, reqnType, clntNum, bankAccKey, ifsc, bankKey, rs1Name, oStatus, remarkOners, finalRemarkOners, originalNameRs1, ipruRemark, actionable, iciciNonIcici, nikitaRemark, finalRemark, navneetRemark, reasonCodeNew, reason, callId1, callId2, recvdDateDateFormat, callDesc, epm, repatStatus, mandateDetachmentIpruConfirmationMailBy, nameMismatchIpruRemark, nameMismatchIpruConfirmationMailBy, rs1NameDuplicate, spoolName, t_f, nameStatus, xxxx) " +
 	             "values (:policy, :type, :payoutDate, :month, :ttmprcNo, :lgivName, :reqnType, :clntNum, :bankAccKey, :ifsc, :bankKey, :rs1Name, :oStatus, :remarkOners, :finalRemarkOners, :originalNameRs1, :ipruRemark, :actionable, :iciciNonIcici, :nikitaRemark, :finalRemark, :navneetRemark, :reasonCodeNew, :reason, :callId, :callid, :recvdDateDateFormat, :callDesc, :epm, :repatStatus, :mandateDetachmentIpruConfirmationMailBy, :nameMismatchIpruRemark, :nameMismatchIpruConfirmationMailBy, :rs1NameDuplicate, :spoolName, :t_f, :nameStatus, :xxxx)";
 
+		jdbctemplate.update("update [payout].[dbo].[RegisterCoiBaseFile] set upl_date = '"+today+"'");
+		
 		return registerUploadRepo.insertCoiBaseFile(sql, paramList);
 	}
 
@@ -336,6 +374,11 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 
 	@Override
 	public String insertRegisterStatus(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		jdbctemplate.update("truncate table [payout].[dbo].[RegisterStatus]");
 
@@ -347,6 +390,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 	             ":datime, :todayDate, :ageing, :ageingBucket, :mode, :prn, :payDate, :authDate, :remark, :reason, " +
 	             ":holdData, :callDesc, :ownership, :department, :callId, :baseNonBase, :ownershipStatus)";
 
+		jdbctemplate.update("update [payout].[dbo].[RegisterStatus] set upl_date = '"+today+"'");
+		
 		return registerUploadRepo.insertRegisterStatus(sql, paramList);
 	}
 
@@ -391,6 +436,11 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 
 	@Override
 	public String insertRegisterLegalMIS(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		jdbctemplate.update("truncate table [payout].[dbo].[registerLegalMIS]");
 		
@@ -402,6 +452,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 	             ":recvdBy, :policyStatus, :glSuspense, :amount, :clientId, :clientName, :prn, :remark, :requirement, " +
 	             ":accountNo, :ifscCode, :nmCode, :holdCallId, :notes)";
 
+		jdbctemplate.update("update [payout].[dbo].[registerLegalMIS] set upl_date = '"+today+"'");
+		
 		return registerUploadRepo.insertRegisterLegalMIS(sql, paramList);
 	}
 
@@ -440,6 +492,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		String sql = "insert into [payout].[dbo].[RegisterTOF] (callId, holdDate, tillDate, ageing, contractNo, source, callType, subType, recvdBy, callDesc, ownership, department) " +
 	             "values (:callId, :holdDate, :tillDate, :ageing, :contractNo, :source, :callType, :subType, :recvdBy, :callDesc, :ownership, :department)";
 
+		jdbctemplate.update("update [payout].[dbo].[RegisterTOF] set upl_date = '"+today+"'");
+		
 
 		return registerUploadRepo.insertRegisterTOF(sql, paramList);
 	}
@@ -497,6 +551,11 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 
 	@Override
 	public String uplRegisterIPL(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		jdbctemplate.update("truncate table [payout].[dbo].[RegisterIPL]");
 		
@@ -510,6 +569,7 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 	            ":netamount, :date1, :creditaccount, :ifsccode, :utrno, :modeofpay, :status, :batchno, :paymentrefno, " +
 	            ":prnnodebitnarrationreferanceno, :usercreditreferenc, :debitaccountno)";
 
+		jdbctemplate.update("update [payout].[dbo].[RegisterIPL] set upl_date = '"+today+"'");
 		
 
 
@@ -543,6 +603,11 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 
 		@Override
 		public String insertRegisterMail(List<MapSqlParameterSource> paramList, HttpSession s) {
+			
+			Date date = Calendar.getInstance().getTime();
+			DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+			String today = Formatter.format(date);
+			
 		
 		jdbctemplate.update("truncate table [payout].[dbo].[RegisterMailFile]");
 		
@@ -551,6 +616,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 	             "JOB_NAME, DATIME, STATCODE) " +
 	             "VALUES (:rldgcoy, :sacsCode, :rldgPfx, :rldgAcct, :origCurr, :sacsTyp, :sacsCurBal, :userProfile, " +
 	             ":jobName, :datime, :statCode)";
+		
+		jdbctemplate.update("update [payout].[dbo].[RegisterMailFile] set upl_date = '"+today+"'");
 		
 		return registerUploadRepo.insertRegisterMail(sql, paramList);
 	}

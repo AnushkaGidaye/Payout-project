@@ -60,7 +60,7 @@ public  class CoiMisRepoImpl implements CoiMisRepo {
 				+ "    reprocessPrn, reason,  payeeName2, accountNo, ifsc, \r\n"
 				+ "    beneficiaryNameAsPerBank, oneRsStatus, remark, status, finalRemark, \r\n"
 				+ "    holdReason, actionedBy \r\n"
-				+ "FROM [payout].[dbo].[COI_MIS_Export_Conso]";
+				+ "FROM [payout].[dbo].[COI_MIS_Export_Conso] where upl_date between '"+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_coiMisFile>>() {
 
@@ -92,13 +92,18 @@ public  class CoiMisRepoImpl implements CoiMisRepo {
 		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
 		String today = Formatter.format(date);
 		
-		jdbctemplate.update(
-				"truncate table [payout].[dbo].[COI_MIS_Export_Conso]");
+		
+	//		jdbctemplate.update(
+	//				"truncate table [payout].[dbo].[COI_MIS_Export_Conso]");
 	 
+		
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[COI_MIS_Export_Conso] (authDate,clientNo,prn,amount,policyNo,appNo,ownerBeneficiaryName,productCode,type,accountNo,ifsc,mode) \r\n"
 				+ "select authDate,clntNum,reqnNo,amount,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,remark from [payout].[dbo].[CoiMisCpdEle]");
 
+		jdbctemplate.update(
+				"update [payout].[dbo].[COI_MIS_Export_Conso] set upl_date = '" + today + "' where upl_date is null ");
+		
 		jdbctemplate.update(
 				"update a set  a.holdReason=b.source from [payout].[dbo].[COI_MIS_Export_Conso] a, [payout].[dbo].[holdfile] b  where a.policyNo = b.[contract no]");
 
@@ -166,8 +171,7 @@ public  class CoiMisRepoImpl implements CoiMisRepo {
 				"update [payout].[dbo].[COI_MIS_Export_Conso] set status = 'REVERSED' where remark in ('Mismatch')");
 							
 		jdbctemplate.update(
-				"UPDATE [payout].[dbo].[COI_MIS_Export_Conso] \r\n"
-				+ "SET authDate = CONVERT(VARCHAR, CAST(LEFT(authDate, 10) AS DATE), 105)");
+				"UPDATE [payout].[dbo].[COI_MIS_Export_Conso] SET authDate = CONVERT(VARCHAR, TRY_CAST(LEFT(authDate, 10) AS DATE), 105) WHERE TRY_CAST(LEFT(authDate, 10) AS DATE) IS NOT NULL");
 	
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[COI_MIS_Export_Conso]\r\n"
