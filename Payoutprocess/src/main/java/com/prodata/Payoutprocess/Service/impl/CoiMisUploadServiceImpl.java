@@ -326,7 +326,6 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 	             ":approvalByIpru, :newAcNumber, :newIfscCode, :nmCode, :mode, :oneRsName, :finalRemark, :holdFile, :ipru, " +
 	             ":samplingDiscrepancy, :delayRemark, :paymentCreationDate, :reprocessPrn, :chequeReprocessing, " +
 	             ":chequeReprocessingPrn, :baseNonBase, :delayReason)";
-
 		jdbctemplate.update("update [payout].[dbo].[CoiMisReversalReprocess] set upl_date = '"+today+"'");
 		
 		return coiMisRepo.insertCoiMisCordySpool(sql, paramList);

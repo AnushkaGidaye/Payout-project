@@ -22,6 +22,8 @@ public interface CoiMisUploadRepo {
 
 	String insertCoiMisAnnuity(String sql, List<MapSqlParameterSource> paramList);
 
+	String insertCoiMisReversalReprocess(String sql, List<MapSqlParameterSource> paramList);
+
 	String insertCoiMisCordySpool(String sql, List<MapSqlParameterSource> paramList);
 
 }

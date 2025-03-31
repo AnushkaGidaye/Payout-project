@@ -202,7 +202,16 @@ public class RegisterRepoImpl implements RegisterRepo {
 		jdbctemplate.update(
 				"update a set a.ageingBucket = b.ageing   from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[registerAgeingList] b  where a.ageing = b.days");
 		jdbctemplate.update(
-				" update a set a.callDesc = b.callDesc ,a.recDate=b.recvdDateDateFormat  from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[RegisterEPMCallLog] b  where a.policyNo = b.policyNo");
+				"WITH CTE AS (\r\n"
+				+ "    SELECT *, ROW_NUMBER() OVER (PARTITION BY policyNo ORDER BY callId DESC) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[RegisterEPMCallLog]\r\n"
+				+ ")\r\n"
+				+ "UPDATE a\r\n"
+				+ "SET a.callDesc = c.callDesc, \r\n"
+				+ "    a.recDate = c.recvdDateDateFormat\r\n"
+				+ "FROM [payout].[dbo].[RegisterMasterConso] a\r\n"
+				+ "JOIN CTE c ON a.policyNo = c.policyNo\r\n"
+				+ "WHERE c.rn = 1;");
 	
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[RegisterMasterConso]  \r\n"
@@ -228,9 +237,47 @@ public class RegisterRepoImpl implements RegisterRepo {
 		jdbctemplate.update(
 				"update a set  a.productcode = b.productcode,  a.deathDate=b.deathdate ,a.mwpa = b.srcebus from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[RegisterglregqueryR1] b  where a.policyNo = b.contractno");
 		jdbctemplate.update(
-				"update a set  a.TOTCustName=b.CustomerName, a.TOTPRN= b.PRN,a.clientId=b.ClientID,a.reqnType=b.ReqnType,a.paymentReason=b.PaymentReason,a.TOTAuthDate=b.AuthDate,a.statusDecision=b.StatusDecision,a.TOTRemark=b.Remarks,a.TOTFinalRemark=b.FinalRemark from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[tbl_TotElectronic] b  where a.policyNo = b.ContractNo and b.PaymentReason in ('GCB', 'SB', 'RP_AM', 'RP_FRU', 'RP_SB', 'FRULIP', 'RP_GCB', 'RP_MU', 'RP_EO', 'EO', 'AM', 'MU')");
+				"WITH OrderedData AS (\r\n"
+				+ "    SELECT *, ROW_NUMBER() OVER (PARTITION BY ContractNo ORDER BY PRN DESC) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[tbl_TotElectronic]\r\n"
+				+ "    WHERE PaymentReason IN ('GCB', 'SB', 'RP_AM', 'RP_FRU', 'RP_SB', 'FRULIP', 'RP_GCB', 'RP_MU', 'RP_EO', 'EO', 'AM', 'MU')\r\n"
+				+ ")\r\n"
+				+ "UPDATE a\r\n"
+				+ "SET  \r\n"
+				+ "    a.TOTCustName = b.CustomerName,  \r\n"
+				+ "    a.TOTPRN = b.PRN,  \r\n"
+				+ "    a.clientId = b.ClientID,  \r\n"
+				+ "    a.reqnType = b.ReqnType,  \r\n"
+				+ "    a.paymentReason = b.PaymentReason,  \r\n"
+				+ "    a.TOTAuthDate = b.AuthDate,  \r\n"
+				+ "    a.statusDecision = b.StatusDecision,  \r\n"
+				+ "    a.TOTRemark = b.Remarks,  \r\n"
+				+ "    a.TOTFinalRemark = b.FinalRemark  \r\n"
+				+ "FROM [payout].[dbo].[RegisterMasterConso] a  \r\n"
+				+ "JOIN OrderedData b ON a.policyNo = b.ContractNo  \r\n"
+				+ "WHERE b.rn = 1;\r\n"
+				+ "");
 		jdbctemplate.update(
-				"update a set  a.TOTCustName=b.CustomerName, a.TOTPRN= b.PRNNo,a.clientId=b.ClientNo,a.reqnType=b.PaymentType,a.paymentReason=b.PaymentReason,a.TOTAuthDate=b.AuthDate,a.statusDecision=b.FinalDestination,a.TOTRemark=b.FinalDecision,a.TOTFinalRemark=b.StandardRemarks from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[tbl_totcheque] b  where a.policyNo = b.contractNo and b.PaymentReason in ('GCB', 'SB', 'RP_AM', 'RP_FRU', 'RP_SB', 'FRULIP', 'RP_GCB', 'RP_MU', 'RP_EO', 'EO', 'AM', 'MU')");
+				"WITH OrderedData AS (\r\n"
+				+ "    SELECT *, ROW_NUMBER() OVER (PARTITION BY ContractNo ORDER BY PRNNo DESC) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[tbl_totcheque]\r\n"
+				+ "    WHERE PaymentReason IN ('GCB', 'SB', 'RP_AM', 'RP_FRU', 'RP_SB', 'FRULIP', 'RP_GCB', 'RP_MU', 'RP_EO', 'EO', 'AM', 'MU')\r\n"
+				+ ")\r\n"
+				+ "UPDATE a\r\n"
+				+ "SET  \r\n"
+				+ "    a.TOTCustName = b.CustomerName,  \r\n"
+				+ "    a.TOTPRN = b.PRNNo,  \r\n"
+				+ "    a.clientId = b.ClientNo,  \r\n"
+				+ "    a.reqnType = b.PaymentType,  \r\n"
+				+ "    a.paymentReason = b.PaymentReason,  \r\n"
+				+ "    a.TOTAuthDate = b.AuthDate,  \r\n"
+				+ "    a.statusDecision = b.FinalDestination,  \r\n"
+				+ "    a.TOTRemark = b.FinalDecision,  \r\n"
+				+ "    a.TOTFinalRemark = b.StandardRemarks  \r\n"
+				+ "FROM [payout].[dbo].[RegisterMasterConso] a  \r\n"
+				+ "JOIN OrderedData b ON a.policyNo = b.ContractNo  \r\n"
+				+ "WHERE b.rn = 1;\r\n"
+				+ "");
 		jdbctemplate.update(
 				"update a set  a.sampling=b.sampling, a.SamplingRemark= b.remark2,a.rsName=b.rs1Name,a.rsStatus=b.remarkOners from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[RegisterSamplingConso] b  where a.TOTPRN = b.reqnNo");
 		jdbctemplate.update(
@@ -240,7 +287,13 @@ public class RegisterRepoImpl implements RegisterRepo {
 		jdbctemplate.update(
 				"update a set  a.baseNonBase=b.payoutDate from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[RegisterCoiBaseFile] b  where a.policyNo = b.policy");
 		jdbctemplate.update(
+				"update a set  a.reason=b.reason from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[CoiMisReversalReprocess] b  where a.policyNo = b.chdrNum and a.reason is null");
+		jdbctemplate.update(
+				"update a set  a.finalRemark=b.finalRemark from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[CoiMisReversalReprocess] b  where a.policyNo = b.chdrNum and a.finalRemark is null");
+		
+		jdbctemplate.update(
 				" update [payout].[dbo].[RegisterMasterConso] set baseNonBase = 'Base' where baseNonBase is not null");
+
 		jdbctemplate.update(
 				" update [payout].[dbo].[RegisterMasterConso] set baseNonBase = 'Non base' where baseNonBase is null");
 
