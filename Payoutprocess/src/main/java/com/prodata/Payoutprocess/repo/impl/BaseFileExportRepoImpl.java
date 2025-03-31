@@ -506,47 +506,32 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 	@Override
 	public List<Export_SamplingFile_Second> samplingConsoReport(String startdate, String enddate) {
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'No Mandate' ,finalRemark = 'No Mandate'  where remark = 'No Mandate'");
 
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' ");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where remark = 'Need To Be Check' and assignto is null ");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  assignto = null, finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where finalRemark ='One Rs Not Found' and remark = 'Need To Be Check' ");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where remark = 'Partial OK' and assignto is null and discripancyreason is null");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  assignto = null, finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where finalRemark ='One Rs Not Found' and remark = 'Partial OK' ");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'Discrepancy' where discripancyreason is not null and remark = 'Need To Be Check'   and  checkername is not null");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'No Action',setdiscrepancy = 'No Action' where remark ='No Action'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'No Mandate' ,finalRemark = 'No Mandate'  where remark = 'No Mandate'");
 
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' "); 	
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where remark = 'Need To Be Check' and assignto is null ");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  assignto = null, finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where finalRemark ='One Rs Not Found' and remark = 'Need To Be Check' ");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where remark = 'Partial OK' and assignto is null and discripancyreason is null");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  assignto = null, finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where finalRemark ='One Rs Not Found' and remark = 'Partial OK' ");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Discrepancy' where discripancyreason is not null and remark = 'Need To Be Check'   and  checkername is not null"); 	
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'No Action',setdiscrepancy = 'No Action' where remark ='No Action'");
+		 
+		
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'"); 	
 
-		// jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark =
-		// 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where finalRemark = 'Discrepancy Maker' and assignto is not null"); 
+		
+		//		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to IPRU' where discripancyreason = 'ACC HOLDER NAME MISMATCH'");
 
 //	jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
