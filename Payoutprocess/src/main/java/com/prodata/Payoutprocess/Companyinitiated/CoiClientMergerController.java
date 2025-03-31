@@ -305,37 +305,5 @@ try {
 	      
 	    return "UserActivity";
 	}
-try {
-     TotalRegister = jdbctemplate.queryForObject(
-        "select COUNT(*) from RegisterMasterConso",
-        String.class);
-    TotalRegister = (TotalRegister != null) ? TotalRegister : "0";
-} catch (EmptyResultDataAccessException e) {
-    TotalRegister = "0";
-}
-	    //String checkRegister = jdbctemplate.queryForObject("select top(1)upl_date FROM RegisterMasterConso where  upl_date = '" + today + "'", String.class);	 
-	
-	    checkCOIMISOK = checkCoiMIs;
-	    
-		if (checkClient.equals(today)) {
-			CLientMergerOk = "OK";
-		}
-		checkRegisterOK = "RegOk";
-    
-	    System.out.println(checkRegisterOK);
-	    m.addAttribute("TotalCountClient",TotalCountClient);
-	    m.addAttribute("fileList",fileList);
-	    m.addAttribute("TotalRegister",TotalRegister);
-	    m.addAttribute("TotalCountCOI",TotalCountCOI);
-	    m.addAttribute("TotalCountCPD",TotalCountCPD);
-	    m.addAttribute("CLientMergerOk",CLientMergerOk);
-	    m.addAttribute("checkRegisterOK",checkRegisterOK);
-	    m.addAttribute("checkCOIMISOK",checkCOIMISOK);
-	    m.addAttribute("checkReconOK",checkReconOK);
-	    m.addAttribute("checkCOIMISOK", checkCOIMISOK);
-	    m.addAttribute("countMap", countMap);
-	      
-	    return "UserActivity";
-	}
 
 }
