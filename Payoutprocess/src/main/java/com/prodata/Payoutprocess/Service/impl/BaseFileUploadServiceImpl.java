@@ -30,7 +30,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 	@Autowired
 	NamedParameterJdbcTemplate namedJdbcTemplate;
-	
+
 	@Override
 	public void insertbasicd_file_Annuity(String contractno, String customerclientno, String custfullname,
 			String policystatus, String applicationno, List<MapSqlParameterSource> paramList) {
@@ -119,9 +119,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[Annuity_emp](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
 		return companyinitiateduplrepo.insertAnnuityemp_file(sql, paramList);
 	}
- 
-	
-	
+
 	@Override
 	public void insertemp_fileT3(String policyno, String callid, String calltype, String subtype, String calldesc,
 			Date recvdate, List<MapSqlParameterSource> paramList) {
@@ -144,7 +142,6 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertemp_fileT3(sql, paramList);
 	}
 
-	
 	@Override
 	public String insertemp_file(List<MapSqlParameterSource> paramList, HttpSession s) {
 
@@ -638,90 +635,80 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		paramList.add(param);
 	}
 
-
-	
 //--------------------------------------------------------------------------------------------------------------------------------------------
-
 
 	@Override
 	public void insertDeatchment(String policy, String type, String payoutDate, String callid,
 			List<MapSqlParameterSource> paramList) {
 
-	
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("policy", policy);
 		param.addValue("type", type);
 		param.addValue("payoutDate", payoutDate);
 		param.addValue("callid", callid);
 		paramList.add(param);
-		}
-
+	}
 
 	@Override
 	public String insertDeatchment(List<MapSqlParameterSource> paramList, HttpSession s) {
-	
+
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
-	
-		
-		
-		
-		
+
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_DetachmentDone]");
 
-		String sql = "insert into [payout].[dbo].[tbl_DetachmentDone](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"+ today + "',('" + username + "'))";
-		
-		
+		String sql = "insert into [payout].[dbo].[tbl_DetachmentDone](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"
+				+ today + "',('" + username + "'))";
+
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
-		 
-		jdbctemplate.update("update payoutfile set detachment_status='Discrepancy-Detachment' where detachment_status is null and finalRemark = 'Discrepancy'");
-		
-		jdbctemplate.update("update a set a.detachment_status='Discrepancy-Detachment Pending', a.callid = b.CALLID from  [payout].[dbo].[payoutfile] a , [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.maturitydate = b.PAYOUT_DATE  and a.callid is null");
-		  
-		jdbctemplate.update("update a set a.Final_Remark='Discrepancy-Detachment Done', a.detachementCallId = b.CALLID from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
-				+ " [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and a.detachementCallId is not null");
-		
-		
-		
+
+		jdbctemplate.update(
+				"update payoutfile set detachment_status='Discrepancy-Detachment' where detachment_status is null and finalRemark = 'Discrepancy'");
+
+		jdbctemplate.update(
+				"update a set a.detachment_status='Discrepancy-Detachment Pending', a.callid = b.CALLID from  [payout].[dbo].[payoutfile] a , [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.maturitydate = b.PAYOUT_DATE  and a.callid is null");
+
+		jdbctemplate.update(
+				"update a set a.Final_Remark='Discrepancy-Detachment Done', a.detachementCallId = b.CALLID from  [payout].[dbo].[BaseFileMISAllData] a ,\r\n"
+						+ " [payout].[dbo].[tbl_DetachmentDone] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and a.detachementCallId is not null");
+
 		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
-	
+
 	}
 
-	//--------------------------------------------------------------------------------------------------------------------------------------------
+	// --------------------------------------------------------------------------------------------------------------------------------------------
 
 	@Override
 	public void insertRepatConFile(String policy, String type, String payoutDate, String remark, String reason,
 			List<MapSqlParameterSource> paramList) {
-    MapSqlParameterSource param = new MapSqlParameterSource();
+		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("policy", policy);
 		param.addValue("type", type);
 		param.addValue("payoutDate", payoutDate);
 		param.addValue("remark", remark);
 		param.addValue("reason", reason);
 		paramList.add(param);
-		}
-
+	}
 
 	@Override
 	public String insertRepatConFile(List<MapSqlParameterSource> paramList, HttpSession s) {
-	
+
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
-	
+
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_RepatConfirmation]");
 
-		String sql = "insert into [payout].[dbo].[tbl_RepatConfirmation](Policy,TYPE,PAYOUT_DATE,Remark,Reason,Upl_date,upl_name) values(:policy,:type,:payoutDate,:remark,:reason,'"+ today + "',('" + username + "'))";
-		
-		
-		
+		String sql = "insert into [payout].[dbo].[tbl_RepatConfirmation](Policy,TYPE,PAYOUT_DATE,Remark,Reason,Upl_date,upl_name) values(:policy,:type,:payoutDate,:remark,:reason,'"
+				+ today + "',('" + username + "'))";
+
 //		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 		/*
 		 * jdbctemplate.update(
@@ -730,11 +717,10 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		 * " [payout].[dbo].[tbl_RepatConfirmation] b  where a.contractno = b.Policy  and a.PAYOUT_DATE = b.PAYOUT_DATE  and  b.Remark like '%Not Ok For Repat%'"
 		 * );
 		 * 
-		 */		 
+		 */
 		return companyinitiateduplrepo.insertNmCodeList(sql, paramList);
-	
-	}
 
+	}
 
 	@Override
 	public void insertbasicd_fileT30(String contractno, String customerclientno, String custfullname,
@@ -779,7 +765,6 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertglquery_fileR1T30(sql, paramList);
 	}
 
-
 	@Override
 	public void insertglquery_fileR2T30(String contractno, String clntnum, String rolediscription,
 			List<MapSqlParameterSource> paramList) {
@@ -790,8 +775,6 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		paramList.add(param);
 	}
 
-
- 
 	@Override
 	public String insertglquery_fileR2T30(List<MapSqlParameterSource> paramList1, HttpSession s) {
 
@@ -801,7 +784,6 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertglquery_fileR2T30(sql, paramList1);
 	}
 
-	
 	@Override
 	public void insertglquery_fileR3T30(String clientnumber, String custfullname,
 			List<MapSqlParameterSource> paramList2) {
@@ -820,7 +802,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertglquery_fileR3T30(sql, paramList2);
 	}
 
-   @Override
+	@Override
 	public void insertglquery_fileR4T30(String chdrnum, String role, String clntnum,
 			List<MapSqlParameterSource> paramList3) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -838,7 +820,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[glregqueryR4T30](chdrnum,role,clntnum) values(:chdrnum,:role,:clntnum)";
 		return companyinitiateduplrepo.insertglquery_fileR4T30(sql, paramList3);
 	}
- 
+
 	@Override
 	public void insertglquery_fileR5T30(String clientnumber, String custfullname,
 			List<MapSqlParameterSource> paramList4) {
@@ -857,7 +839,6 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertglquery_fileR5T30(sql, paramList4);
 	}
 
- 
 	@Override
 	public void insertpayinpayout_fileR1T30(String contractno, String mandateref, String reqntype, String effdate,
 			String bankacc, String bankaccno, String mandatestatus, List<MapSqlParameterSource> paramList) {
@@ -907,8 +888,8 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR2T30](chdrnum,bankacckey,bankkey,effdate,mandatestatus,mandateref,facthous,ifsc,modify_banckAccNo) values(:chdrnum,:bankacckey,:bankkey,:effdate,:mandatestatus,:mandateref,:facthous,:ifsc,:modify_banckAccNo)";
 		return companyinitiateduplrepo.insertpayinpayout_fileR2T30(sql, paramList1);
 	}
-	
-   	@Override
+
+	@Override
 	public void insertnameMisMarchIpru(String contractno, String applicationno, String payoutdate, String accountno,
 			String ifsccode, String custname, String clientno, String onersname, String makersremark,
 			String samplerremark, String ipruremark, List<MapSqlParameterSource> paramList) {
@@ -924,7 +905,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("makersremark", makersremark);
 		param.addValue("samplerremark", samplerremark);
 		param.addValue("ipruremark", ipruremark);
-		
+
 		paramList.add(param);
 	}
 
@@ -935,7 +916,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		String sql = "insert into [payout].[dbo].[NameismatchIpruT180](contractno,applicationno,payoutdate,accountno,ifsccode,custname,clientno,onersname,makersremark,samplerremark,ipruremark) \r\n"
 				+ "values(:contractno,:applicationno,:payoutdate,:accountno,:ifsccode,:custname,:clientno,:onersname,:makersremark,:samplerremark,:ipruremark)";
-		
+
 		/*
 		 * int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new
 		 * SqlParameterSource[paramList.size()]));
@@ -958,13 +939,9 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		 * " [payout].[dbo].[NameismatchIpruT180] b  where a.contractno = b.contractno  and a.BANKACCKEY = b.accountno and a.IFSC = b.ifsccode and b.ipruremark like '%Death Claim%'"
 		 * );
 		 */
-		
-		
-		return companyinitiateduplrepo.insertnameMisMarchIpru(sql, paramList);
-		
-		
 
-		
+		return companyinitiateduplrepo.insertnameMisMarchIpru(sql, paramList);
+
 	}
 
 	@Override
@@ -1009,7 +986,6 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[basic_dT90](contractno,customerclientno,custfullname,policystatus,applicationno) values (:contractno,:customerclientno,:custfullname,:policystatus,:applicationno)";
 		return companyinitiateduplrepo.insertbasicd_fileT90(sql, paramList);
 	}
-
 
 	@Override
 	public void insertglquery_fileR1T90(String contractno, String productcode, String statcode, String custindicato,
@@ -1069,6 +1045,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[glregqueryR3T90](clientnumber,custfullname) values(:clientnumber,:custfullname)";
 		return companyinitiateduplrepo.insertglquery_fileR3T90(sql, paramList2);
 	}
+
 	@Override
 	public void insertglquery_fileR4T90(String chdrnum, String role, String clntnum,
 			List<MapSqlParameterSource> paramList3) {
@@ -1087,7 +1064,8 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[glregqueryR4T90](chdrnum,role,clntnum) values(:chdrnum,:role,:clntnum)";
 		return companyinitiateduplrepo.insertglquery_fileR4T90(sql, paramList3);
 	}
- 	@Override
+
+	@Override
 	public void insertglquery_fileR5T90(String clientnumber, String custfullname,
 			List<MapSqlParameterSource> paramList4) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -1152,11 +1130,9 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[payinpayoutdetailsR2T90]");
 
 		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR2T90](chdrnum,bankacckey,bankkey,effdate,mandatestatus,mandateref,facthous,ifsc,modify_banckAccNo) values(:chdrnum,:bankacckey,:bankkey,:effdate,:mandatestatus,:mandateref,:facthous,:ifsc,:modify_banckAccNo)";
-		
-  		return companyinitiateduplrepo.insertpayinpayout_fileR2T90(sql, paramList1);
-		
-		
-		
+
+		return companyinitiateduplrepo.insertpayinpayout_fileR2T90(sql, paramList1);
+
 	}
 
 	@Override
@@ -1164,35 +1140,33 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 			String ifscCode, String accno, String accType, String name, String amount, String type, String dispatchedBy,
 			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
 			String bankDetailRemark, String pmRemaRK, String mialt, String remark,
-			List<MapSqlParameterSource> paramList1) {	
-		
+			List<MapSqlParameterSource> paramList1) {
+
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
-		
-			param.addValue("contractno", contractno);
-			param.addValue("mop", mop);
-			param.addValue("factoryHouse", factoryHouse);
-			param.addValue("bankBranchCode", bankBranchCode);
-			param.addValue("ifscCode", ifscCode);
-			param.addValue("accno", accno);
-			param.addValue("accType", accType);
-			param.addValue("name", name);
-			param.addValue("amount", amount);
-			param.addValue("type", type);
-			param.addValue("dispatchedBy", dispatchedBy);
-			param.addValue("branchName", branchName);
-			param.addValue("instruction", instruction);
-			param.addValue("gmid", gmid);
-			param.addValue("sasCode", sasCode);
-			param.addValue("sasType", sasType);
-			param.addValue("clientId", clientId);
-			param.addValue("bankDetailRemark", bankDetailRemark);
-			param.addValue("pmRemaRK", pmRemaRK);
-			param.addValue("mialt", mialt);
-			param.addValue("remark", remark);
-			
-			
-			paramList1.add(param);
+		param.addValue("contractno", contractno);
+		param.addValue("mop", mop);
+		param.addValue("factoryHouse", factoryHouse);
+		param.addValue("bankBranchCode", bankBranchCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("accno", accno);
+		param.addValue("accType", accType);
+		param.addValue("name", name);
+		param.addValue("amount", amount);
+		param.addValue("type", type);
+		param.addValue("dispatchedBy", dispatchedBy);
+		param.addValue("branchName", branchName);
+		param.addValue("instruction", instruction);
+		param.addValue("gmid", gmid);
+		param.addValue("sasCode", sasCode);
+		param.addValue("sasType", sasType);
+		param.addValue("clientId", clientId);
+		param.addValue("bankDetailRemark", bankDetailRemark);
+		param.addValue("pmRemaRK", pmRemaRK);
+		param.addValue("mialt", mialt);
+		param.addValue("remark", remark);
+
+		paramList1.add(param);
 
 	}
 
@@ -1205,14 +1179,16 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 				+ " GMID, SAScode, SAStype, ClientId, Bank_details_remark, PMMM_remark,Minor_Altr_remark,Remark4)"
 				+ " values(:contractno,:mop,:factoryHouse,:bankBranchCode,:ifscCode,:accno,:accType,:name,:amount,:type,:dispatchedBy"
 				+ ",:branchName,:instruction,:gmid,:sasCode,:sasType,:clientId,:bankDetailRemark,:pmRemaRK,:mialt,:remark)";
-	
-		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList1.toArray(new SqlParameterSource[paramList1.size()]));
-   		
-		jdbctemplate.update("update [payout].[dbo].[MandateDetachment] set AcountNo = replace(replace(AcountNo, '.', ''),',','')");
 
-		jdbctemplate.update(" update a set a.detachment_status = 'Mandate Attach Done' from [payout].[dbo].[payoutfile] a inner join [payout].[dbo].[MandateDetachment] b on a.contractno = b.ContractNo and a.bankaccno = b.AcountNo");
-		
-   		
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql,
+				paramList1.toArray(new SqlParameterSource[paramList1.size()]));
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[MandateDetachment] set AcountNo = replace(replace(AcountNo, '.', ''),',','')");
+
+		jdbctemplate.update(
+				" update a set a.detachment_status = 'Mandate Attach Done' from [payout].[dbo].[payoutfile] a inner join [payout].[dbo].[MandateDetachment] b on a.contractno = b.ContractNo and a.bankaccno = b.AcountNo");
+
 		return companyinitiateduplrepo.insertMandateDetach_file(sql, paramList1);
 	}
 
@@ -1224,7 +1200,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 			String pmRemaRK, String mialt, String remark, String mndt, String status, String uid, String fileName,
 			String ownerId, String cg20, String payoutrowId, String oldprn, String bankCode, String bankCode2,
 			String clientrole, String bankName, String micr, String appNo, List<MapSqlParameterSource> paramList) {
-		
+
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
 		param.addValue("rowid", rowid);
@@ -1268,7 +1244,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("appNo", appNo);
 
 		paramList.add(param);
- 	}
+	}
 
 	@Override
 	public String insertMandateDetachExtra_file(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -1280,21 +1256,21 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 				+ " name, amount, type, dispatchedBy, branchName, instruction, gmid, sasCode, \r\n"
 				+ " sasType, jobType, lotNo, clientId, processStep, bankDetailRemark, pmRemaRK, \r\n"
 				+ " mialt, remark, mndt, status, uid, fileName, ownerId, cg20, payoutrowId, oldprn, \r\n"
-				+ " bankCode, bankCode2, clientrole, bankName, micr, appNo)\r\n"
-				+ "VALUES \r\n"
+				+ " bankCode, bankCode2, clientrole, bankName, micr, appNo)\r\n" + "VALUES \r\n"
 				+ "(:rowid, :contractno, :mop, :factoryHouse, :bankBranchCode, :ifscCode, :accno, :accType, \r\n"
 				+ " :name, :amount, :type, :dispatchedBy, :branchName, :instruction, :gmid, :sasCode, \r\n"
 				+ " :sasType, :jobType, :lotNo, :clientId, :processStep, :bankDetailRemark, :pmRemaRK, \r\n"
 				+ " :mialt, :remark, :mndt, :status, :uid, :fileName, :ownerId, :cg20, :payoutrowId, :oldprn, \r\n"
 				+ " :bankCode, :bankCode2, :clientrole, :bankName, :micr, :appNo)";
-	
-//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
-   		
-		jdbctemplate.update("update [payout].[dbo].[MandateDetachExtra_file] set accno = replace(replace(accno, '.', ''),',','')");
 
-		jdbctemplate.update("update a set  a.bank_details_remark_Mandate = b.bankDetailRemark,a.jobDate = b.jobType,a.attachDetachStatus=b.status, a.detachment_status = 'Mandate Attach Done' from [payout].[dbo].[payoutfile] a inner join [payout].[dbo].[MandateDetachExtra_file] b on a.contractno = b.ContractNo and a.bankaccno = b.accno");
-		
-   		
+//		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update [payout].[dbo].[MandateDetachExtra_file] set accno = replace(replace(accno, '.', ''),',','')");
+
+		jdbctemplate.update(
+				"update a set  a.bank_details_remark_Mandate = b.bankDetailRemark,a.jobDate = b.jobType,a.attachDetachStatus=b.status, a.detachment_status = 'Mandate Attach Done' from [payout].[dbo].[payoutfile] a inner join [payout].[dbo].[MandateDetachExtra_file] b on a.contractno = b.ContractNo and a.bankaccno = b.accno");
+
 		return companyinitiateduplrepo.insertMandateDetachExtra_file(sql, paramList);
 	}
 
@@ -1303,35 +1279,33 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 			String ifscCode, String accno, String accType, String name, String amount, String type, String dispatchedBy,
 			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
 			String bankDetailRemark, String pmRemaRK, String mialt, String remark,
-			List<MapSqlParameterSource> paramList1) {	
-		
+			List<MapSqlParameterSource> paramList1) {
+
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
-		
-			param.addValue("contractno", contractno);
-			param.addValue("mop", mop);
-			param.addValue("factoryHouse", factoryHouse);
-			param.addValue("bankBranchCode", bankBranchCode);
-			param.addValue("ifscCode", ifscCode);
-			param.addValue("accno", accno);
-			param.addValue("accType", accType);
-			param.addValue("name", name);
-			param.addValue("amount", amount);
-			param.addValue("type", type);
-			param.addValue("dispatchedBy", dispatchedBy);
-			param.addValue("branchName", branchName);
-			param.addValue("instruction", instruction);
-			param.addValue("gmid", gmid);
-			param.addValue("sasCode", sasCode);
-			param.addValue("sasType", sasType);
-			param.addValue("clientId", clientId);
-			param.addValue("bankDetailRemark", bankDetailRemark);
-			param.addValue("pmRemaRK", pmRemaRK);
-			param.addValue("mialt", mialt);
-			param.addValue("remark", remark);
-			
-			
-			paramList1.add(param);
+		param.addValue("contractno", contractno);
+		param.addValue("mop", mop);
+		param.addValue("factoryHouse", factoryHouse);
+		param.addValue("bankBranchCode", bankBranchCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("accno", accno);
+		param.addValue("accType", accType);
+		param.addValue("name", name);
+		param.addValue("amount", amount);
+		param.addValue("type", type);
+		param.addValue("dispatchedBy", dispatchedBy);
+		param.addValue("branchName", branchName);
+		param.addValue("instruction", instruction);
+		param.addValue("gmid", gmid);
+		param.addValue("sasCode", sasCode);
+		param.addValue("sasType", sasType);
+		param.addValue("clientId", clientId);
+		param.addValue("bankDetailRemark", bankDetailRemark);
+		param.addValue("pmRemaRK", pmRemaRK);
+		param.addValue("mialt", mialt);
+		param.addValue("remark", remark);
+
+		paramList1.add(param);
 
 	}
 
@@ -1344,7 +1318,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 				+ " GMID, SAScode, SAStype, ClientId, Bank_details_remark, PMMM_remark,Minor_Altr_remark,Remark4)"
 				+ " values(:contractno,:mop,:factoryHouse,:bankBranchCode,:ifscCode,:accno,:accType,:name,:amount,:type,:dispatchedBy"
 				+ ",:branchName,:instruction,:gmid,:sasCode,:sasType,:clientId,:bankDetailRemark,:pmRemaRK,:mialt,:remark)";
-	
+
 		// int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList1.toArray(new
 		// SqlParameterSource[paramList1.size()]));
 
@@ -1364,7 +1338,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 			String pmRemaRK, String mialt, String remark, String mndt, String status, String uid, String fileName,
 			String ownerId, String cg20, String payoutrowId, String oldprn, String bankCode, String bankCode2,
 			String clientrole, String bankName, String micr, String appNo, List<MapSqlParameterSource> paramList) {
-		
+
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
 		param.addValue("rowid", rowid);
@@ -1408,7 +1382,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("appNo", appNo);
 
 		paramList.add(param);
- 	}
+	}
 
 	@Override
 	public String insertMandateDetachExtra_fileT90(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -1420,18 +1394,15 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 				+ " name, amount, type, dispatchedBy, branchName, instruction, gmid, sasCode, \r\n"
 				+ " sasType, jobType, lotNo, clientId, processStep, bankDetailRemark, pmRemaRK, \r\n"
 				+ " mialt, remark, mndt, status, uid, fileName, ownerId, cg20, payoutrowId, oldprn, \r\n"
-				+ " bankCode, bankCode2, clientrole, bankName, micr, appNo)\r\n"
-				+ "VALUES \r\n"
+				+ " bankCode, bankCode2, clientrole, bankName, micr, appNo)\r\n" + "VALUES \r\n"
 				+ "(:rowid, :contractno, :mop, :factoryHouse, :bankBranchCode, :ifscCode, :accno, :accType, \r\n"
 				+ " :name, :amount, :type, :dispatchedBy, :branchName, :instruction, :gmid, :sasCode, \r\n"
 				+ " :sasType, :jobType, :lotNo, :clientId, :processStep, :bankDetailRemark, :pmRemaRK, \r\n"
 				+ " :mialt, :remark, :mndt, :status, :uid, :fileName, :ownerId, :cg20, :payoutrowId, :oldprn, \r\n"
 				+ " :bankCode, :bankCode2, :clientrole, :bankName, :micr, :appNo)";
-	
+
 //		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
-   		
-			
-   		
+
 		return companyinitiateduplrepo.insertMandateDetachExtra_fileT90(sql, paramList);
 	}
 
@@ -1439,39 +1410,31 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	public void insertDeatchmentT90(String policy, String type, String payoutDate, String callid,
 			List<MapSqlParameterSource> paramList) {
 
-	
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("policy", policy);
 		param.addValue("type", type);
 		param.addValue("payoutDate", payoutDate);
 		param.addValue("callid", callid);
 		paramList.add(param);
-		}
+	}
 
 	@Override
 	public String insertDeatchmentT90(List<MapSqlParameterSource> paramList, HttpSession s) {
-	
+
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
-	
-		
-		
-		
-		
+
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_DetachmentDoneT90]");
 
-		String sql = "insert into [payout].[dbo].[tbl_DetachmentDoneT90](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"+ today + "',('" + username + "'))";
-		
-		
-		
-		
-		
+		String sql = "insert into [payout].[dbo].[tbl_DetachmentDoneT90](Policy,TYPE,PAYOUT_DATE,CALLID,Upl_date,upl_name) values(:policy,:type,:payoutDate,:callid,'"
+				+ today + "',('" + username + "'))";
+
 		return companyinitiateduplrepo.insertDeatchmentT90(sql, paramList);
-	
+
 	}
 
 	@Override
@@ -1480,34 +1443,32 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 			String branchName, String instruction, String gmid, String sasCode, String sasType, String clientId,
 			String bankDetailRemark, String pmRemaRK, String mialt, String remark,
 			List<MapSqlParameterSource> paramList1) {
-		
+
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
-		
-			param.addValue("contractno", contractno);
-			param.addValue("mop", mop);
-			param.addValue("factoryHouse", factoryHouse);
-			param.addValue("bankBranchCode", bankBranchCode);
-			param.addValue("ifscCode", ifscCode);
-			param.addValue("accno", accno);
-			param.addValue("accType", accType);
-			param.addValue("name", name);
-			param.addValue("amount", amount);
-			param.addValue("type", type);
-			param.addValue("dispatchedBy", dispatchedBy);
-			param.addValue("branchName", branchName);
-			param.addValue("instruction", instruction);
-			param.addValue("gmid", gmid);
-			param.addValue("sasCode", sasCode);
-			param.addValue("sasType", sasType);
-			param.addValue("clientId", clientId);
-			param.addValue("bankDetailRemark", bankDetailRemark);
-			param.addValue("pmRemaRK", pmRemaRK);
-			param.addValue("mialt", mialt);
-			param.addValue("remark", remark);
-			
-			
-			paramList1.add(param);
+		param.addValue("contractno", contractno);
+		param.addValue("mop", mop);
+		param.addValue("factoryHouse", factoryHouse);
+		param.addValue("bankBranchCode", bankBranchCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("accno", accno);
+		param.addValue("accType", accType);
+		param.addValue("name", name);
+		param.addValue("amount", amount);
+		param.addValue("type", type);
+		param.addValue("dispatchedBy", dispatchedBy);
+		param.addValue("branchName", branchName);
+		param.addValue("instruction", instruction);
+		param.addValue("gmid", gmid);
+		param.addValue("sasCode", sasCode);
+		param.addValue("sasType", sasType);
+		param.addValue("clientId", clientId);
+		param.addValue("bankDetailRemark", bankDetailRemark);
+		param.addValue("pmRemaRK", pmRemaRK);
+		param.addValue("mialt", mialt);
+		param.addValue("remark", remark);
+
+		paramList1.add(param);
 
 	}
 
@@ -1520,24 +1481,23 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 				+ " GMID, SAScode, SAStype, ClientId, Bank_details_remark, PMMM_remark,Minor_Altr_remark,Remark4)"
 				+ " values(:contractno,:mop,:factoryHouse,:bankBranchCode,:ifscCode,:accno,:accType,:name,:amount,:type,:dispatchedBy"
 				+ ",:branchName,:instruction,:gmid,:sasCode,:sasType,:clientId,:bankDetailRemark,:pmRemaRK,:mialt,:remark)";
-	
-		
+
 		return companyinitiateduplrepo.insertMandateAttachT90_file(sql, paramList1);
 	}
 
 	@Override
-	public void insertemail_file(String policyno, String callid, String calltype, String subtype, String calldesc, List<MapSqlParameterSource> paramList) {
-		
+	public void insertemail_file(String policyno, String callid, String calltype, String subtype, String calldesc,
+			List<MapSqlParameterSource> paramList) {
+
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
-		
-			param.addValue("policyno", policyno);
-			param.addValue("callid", callid);
-			param.addValue("calltype", calltype);
-			param.addValue("subtype", subtype);
-			param.addValue("calldesc", calldesc);
- 			
-			paramList.add(param);
+		param.addValue("policyno", policyno);
+		param.addValue("callid", callid);
+		param.addValue("calltype", calltype);
+		param.addValue("subtype", subtype);
+		param.addValue("calldesc", calldesc);
+
+		paramList.add(param);
 
 	}
 
@@ -1548,15 +1508,8 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		String sql = "insert into [payout].[dbo].[MailFileTest](policyno, callid, calltype,subtype,calldesc)\r\n"
 				+ "values(:policyno,:callid,:calltype,:subtype,:calldesc)";
-	
-		
+
 		return companyinitiateduplrepo.insertemail_file(sql, paramList);
 	}
- 
- 
-	
-
-
-	
 
 }
