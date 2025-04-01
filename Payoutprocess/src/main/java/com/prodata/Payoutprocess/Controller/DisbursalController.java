@@ -150,6 +150,7 @@ public class DisbursalController {
 		}
 
 		UploadProcessor fileProcessor = null;
+		
 		if ("Electronic Payment Data".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(ElePaymentDataFileUpload.class);
@@ -181,9 +182,9 @@ public class DisbursalController {
 		// System.out.println("listFileName " + listFileName);
 		m.addAttribute("listFileName", listFileName);
 
-		String filePath = "//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Input/";
+//		String filePath = "//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Input/";
 
-		// String filePath = "C://ElectronicDisbursal/";
+		 String filePath = "C://ElectronicDisbursal/";
 
 		CollectionFileUpload fileupload = null;
 
@@ -193,29 +194,29 @@ public class DisbursalController {
 
 		if ("Disbursal Spool Cases".equalsIgnoreCase(dropdownvalue)) {
 
-//			String i = ""; 
-//
-//			i = disbursalService.UploadDisbursalSpool();
-//		
-//
-//			if (i == "sucess_disbursalspool") { 
-//				m.addAttribute("validationMessageass", "Disbursal Spool File Uploaded Sucessfully ...");
-//			} else if (i == "wrong") {
-//				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
-//		}
-//                   java through code 		 	
+			String i = ""; 
 
-			String i = "";
+			i = disbursalService.UploadDisbursalSpool();
+		
 
-			filePath = filePath + "DisbursalSpoolCases.xlsx";
-			fileupload = context.getBean(ElectroncDisbursalUplDisbursalSpoolCaseFile.class);
-			String response = fileupload.fileUpload(new File(filePath), s);
-
-			if (response.equals("sucess_disbursalspool")) {
+			if (i == "sucess_disbursalspool") { 
 				m.addAttribute("validationMessageass", "Disbursal Spool File Uploaded Sucessfully ...");
 			} else if (i == "wrong") {
 				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
-			}
+		}
+//                   java through code 		 	
+//
+//			String i = "";
+//
+//			filePath = filePath + "DisbursalSpoolCases.xlsx";
+//			fileupload = context.getBean(ElectroncDisbursalUplDisbursalSpoolCaseFile.class);
+//			String response = fileupload.fileUpload(new File(filePath), s);
+//
+//			if (response.equals("sucess_disbursalspool")) {
+//				m.addAttribute("validationMessageass", "Disbursal Spool File Uploaded Sucessfully ...");
+//			} else if (i == "wrong") {
+//				m.addAttribute("notvalidationMessageass", "Please Check File and Column");
+//			}
 
 		} else if ("Disbursal Cordys Tot".equalsIgnoreCase(dropdownvalue)) {
 			String j = "";

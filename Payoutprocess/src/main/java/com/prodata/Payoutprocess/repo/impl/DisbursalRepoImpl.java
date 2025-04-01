@@ -51,9 +51,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-//		jdbctemplate.update(
-//				"insert into [payout].[dbo].[working_Base_file](Pay_Date,Auth_Date,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC1,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS,Spool,date) select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,gross,Spool,date from [payout].[dbo].[tbl_disbursalspoolcases]");
-//	
+
 
 		jdbctemplate.update("INSERT INTO [payout].[dbo].[working_Base_file] (\r\n"
 				+ "    Pay_Date, Auth_Date, CLNTNUM, REQNNO, PAYAMT, REQNTYPE, CHDRNUM, TTMPRCNO, SALUTL, LGIVNAME, LSURNAME, CLTADDR01,\r\n"
@@ -64,12 +62,14 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				+ "    PAYDATE, AUTHDATE, CLNTNUM, REQNNO, PAYAMT, REQNTYPE, CHDRNUM, TTMPRCNO, SALUTL, LGIVNAME, LSURNAME, CLTADDR01,\r\n"
 				+ "    CLTADDR02, CLTADDR03, CLTADDR04, CLTADDR05, LANDMARK, CLTPCODE, RMBLPHONE, CNTTYPE, CTYPEDES, AGNTNUM, AGGIVNAME, AGSURNAME,\r\n"
 				+ "    PMISCCHG, SDUTY, SINSTAMT, MBNKREF, RINTERNET, EMAILOFF, PYMTSURC, ADSC01, BANKACCKEY, IFSC, BANKKEY, BANKDESC, BRANCHDESC,\r\n"
-				+ "    BANKACCDSC, REMITTYPE, ZISOLNAME, DESCR, TDSTOT, GROSS, Spool, date\r\n"
-				+ "FROM [payout].[dbo].[tbl_disbursalspoolcases] AS src\r\n" + "WHERE NOT EXISTS (\r\n"
+				+ "    BANKACCDSC, REMITTYPE, ZISOLNAME, DESCR, TDSTOT, GROSS, Spool, Spooldate\r\n"
+				+ "FROM [payout].[dbo].[tbl_disbursalspool] AS src\r\n" + "WHERE NOT EXISTS (\r\n"
 				+ "    SELECT 1 \r\n" + "    FROM [payout].[dbo].[working_Base_file] AS dest\r\n"
 				+ "    WHERE  src.REQNNO = dest.REQNNO)");
 
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[working_Base_file] WHERE REQNTYPE= '1'");
+		
+//		jdbctemplate.update("UPDATE [payout].[dbo].[working_Base_file]   SET [Date] = FORMAT(CAST(SpoolDate AS DATETIME), 'dd-MM-yyyy') where [Date] is null");
 		// jdbctemplate.update("update [Disbursal].[dbo].[working_Base_file] set
 		// Date=(SELECT CAST( GETDATE() AS Date) )");
 		// jdbctemplate.update(
@@ -80,9 +80,9 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		// FORMAT(cast(Date as date),'dd-MM-yyyy')");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set Pay_Date = FORMAT(cast(Pay_Date as date),'dd-MMM-yyyy')");
+				"update [payout].[dbo].[working_Base_file] set PayDateFormat = FORMAT(cast(Pay_Date as date),'dd-MMM-yyyy') where PayDateFormat is null ");
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set Auth_Date= FORMAT(cast(Auth_Date as date),'dd-MMM-yyyy')");
+				"update [payout].[dbo].[working_Base_file] set AuthDateFormat= FORMAT(cast(Auth_Date as date),'dd-MMM-yyyy') where AuthDateFormat is null");
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set mode='N' where (PAYAMT) < 200000 and REQNTYPE='B' ");
 		jdbctemplate.update(
@@ -119,19 +119,40 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[working_Base_file] set IFSCLength = LEN(IFSC) where IFSCLength is null");
 
-		jdbctemplate.update(
-				"update a set a.Disbursal_Date=b.DISBURSAL_DATE,a.SAMPLING_STATUS=b.SAMPLING_STATUS,a.SAMPLING_REMARK=b.SAMPLING_REMARK,a.EXCEPTION_STATUS=b.EXCEPTION_STATUS,a.EXCEPTION_REMARKS=b.EXCEPTION_REMARKS,a.REVERSAL_STATUS=b.REVERSAL_STATUS,a.DISBURSAL_FINAL_STATUS=b.DISBURSAL_FINAL_STATUS,a.CordyRejection=b.REJECTION_REASON FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Disbursal_TOTFile] b  where a.REQNNO=b.REQNNO");
+//		jdbctemplate.update(
+//				"update a set a.Disbursal_Date=b.DISBURSAL_DATE,a.SAMPLING_STATUS=b.SAMPLING_STATUS,a.SAMPLING_REMARK=b.SAMPLING_REMARK,a.EXCEPTION_STATUS=b.EXCEPTION_STATUS,a.EXCEPTION_REMARKS=b.EXCEPTION_REMARKS,a.REVERSAL_STATUS=b.REVERSAL_STATUS,a.DISBURSAL_FINAL_STATUS=b.DISBURSAL_FINAL_STATUS,a.CordyRejection=b.REJECTION_REASON FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Disbursal_TOTFile] b  where a.REQNNO=b.REQNNO");
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set Final_Remark='HOLD REVERSAL',Status_Decision=SAMPLING_REMARK, Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED',Status='FAILURE',Instruction='PAYOUT ON HOLD',ReprocessMode='ELECTRONIC',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where SAMPLING_REMARK in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') and (flag in ('Y','N') or flag is null)");
+				"update a set a.Disbursal_Date=b.DISBURSAL_DATE,a.REVERSAL_REMARKS=b.REVERSAL_REMARKS,a.SAMPLING_STATUS=b.SAMPLING_STATUS,a.SAMPLING_REMARK=b.SAMPLING_REMARK,a.EXCEPTION_STATUS=b.EXCEPTION_STATUS,a.EXCEPTION_REMARKS=b.EXCEPTION_REMARKS,a.REVERSAL_STATUS=b.REVERSAL_STATUS,a.DISBURSAL_FINAL_STATUS=b.DISBURSAL_FINAL_STATUS,a.CordyRejection=b.REJECTION_REASON FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_DisbursalTOTFile] b  where a.REQNNO=b.REQNNO");
 
-		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set Status_Decision=SAMPLING_REMARK,Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED', Status='FAILURE' , Final_Remark='SAMPLING REVERSAL', ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where  SAMPLING_REMARK not in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') AND  SAMPLING_STATUS!='PROCESS' and (flag in ('Y','N') or flag is null)");
-		jdbctemplate.update( /// this
-				"update [payout].[dbo].[working_Base_file]  set Status_Decision=EXCEPTION_REMARKS,Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED' ,Status='FAILURE',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),Final_Remark='EXCEPTION REVERSAL',flag='done' where EXCEPTION_STATUS='REVERSAL' and SAMPLING_STATUS!='REVERSAL' and (flag in ('Y','N') or flag is null)");
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Status_Decision=REVERSAL_REMARKS,Final_Remark='CORDYS REVERSAL'  where REVERSAL_STATUS like  '%REVERS%' and DISBURSAL_FINAL_STATUS!='DISBURSED'");
 
-		jdbctemplate.update(
-				"update a set a.Status_Decision=b.[REVERSAL_REMARKS]   from [payout].[dbo].[working_Base_file] a ,[payout].[dbo].[tbl_Disbursal_TOTFile] b where a.REQNNO=b.REQNNO");
+		
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Final_Remark='HOLD REVERSAL', ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done',\r\n"
+				+ "Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED',Status='FAILURE',Instruction='PAYOUT ON HOLD',ReprocessMode='ELECTRONIC'\r\n"
+				+ "where Status_Decision in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') and (flag in ('Y','N') or flag is null)");
+
+		
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file]  set Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED' ,Status='FAILURE',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),Final_Remark='EXCEPTION REVERSAL',flag='done', Instruction='EXCEPTION & SAMPLING',ReprocessMode='Action Accordingly' where EXCEPTION_STATUS='REVERSAL' and SAMPLING_STATUS!='REVERSAL' and (flag in ('Y','N') or flag is null)");
+
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED' ,Instruction='EXCEPTION & SAMPLING',ReprocessMode='Action Accordingly',\r\n"
+				+ "Status='FAILURE' , Final_Remark='SAMPLING REVERSAL', ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' \r\n"
+				+ "where  Status_Decision not in ('Cordys IT Issue','CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') AND REQNTYPE!='A' and SAMPLING_STATUS!='PROCESS' and (flag in ('Y','N') or flag is null)");
+		
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[working_Base_file] set Final_Remark='HOLD REVERSAL',Status_Decision=SAMPLING_REMARK, Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED',Status='FAILURE',Instruction='PAYOUT ON HOLD',ReprocessMode='ELECTRONIC',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where SAMPLING_REMARK in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') and (flag in ('Y','N') or flag is null)");
+//
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[working_Base_file] set Status_Decision=SAMPLING_REMARK,Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED', Status='FAILURE' , Final_Remark='SAMPLING REVERSAL', ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where  SAMPLING_REMARK not in ('CALL LOG','CALL-LOG','CALL_LOG','DOR','GLENYS','LEGAL','RISK','SPL_RET','SPL-RET','SPL RET','SPL_RET_F','SPL RET F','SPL-RET-F','OMBUDSMAN') AND  SAMPLING_STATUS!='PROCESS' and (flag in ('Y','N') or flag is null)");
+		
+//		jdbctemplate.update( /// this
+//				"update [payout].[dbo].[working_Base_file]  set Status_Decision=EXCEPTION_REMARKS,Disbursal_Date='PRN REVERSED',Remarks='PRN REVERSED' ,Status='FAILURE',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),Final_Remark='EXCEPTION REVERSAL',flag='done' where EXCEPTION_STATUS='REVERSAL' and SAMPLING_STATUS!='REVERSAL' and (flag in ('Y','N') or flag is null)");
+
+//		jdbctemplate.update(
+//				"update a set a.Status_Decision=b.[REVERSAL_REMARKS],a.[REVERSAL_REMARKS]=b.[REVERSAL_REMARKS]  from [payout].[dbo].[working_Base_file] a ,[payout].[dbo].[tbl_DisbursalTOTFile] b where a.REQNNO=b.REQNNO");
+//		jdbctemplate.update( //query merge in upper so this query close now 
+//				"update a set a.Status_Decision=b.[REVERSAL_REMARKS]   from [payout].[dbo].[working_Base_file] a ,[payout].[dbo].[tbl_DisbursalTOTFile] ] b where a.REQNNO=b.REQNNO");
+		
 		jdbctemplate.update(
 				"update  [payout].[dbo].[working_Base_file] set Status_Decision='MANUAL HOLD'  where EXCEPTION_STATUS='REVERSAL'and EXCEPTION_REMARKS is null and (flag in ('Y','N') or flag is null)");
 
@@ -181,15 +202,16 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		//============================================================================================
 
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set Status_Decision='BANK REJECTION',Disbursal_Date='PRN REVERSED',Status='FAILURE',Final_Remark='CORDYS REVERSAL',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where CordyRejection='P' and (flag in ('Y','N') or flag is null)");
+				"update [payout].[dbo].[working_Base_file] set Status_Decision=CONCAT('BANK REJECTION','-',REVERSAL_REMARKS),Disbursal_Date='PRN REVERSED',Status='FAILURE',Final_Remark='CORDYS REVERSAL',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where CordyRejection='P' and (flag in ('Y','N') or flag is null)");
 		jdbctemplate.update(
 				"update a set a.UTR_No=b.CMSNO from [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Instrument_Report] b where a.REQNNO=b.PRN");
 		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Status='SUCCESS' where  UTR_No is not null");
+		
 		jdbctemplate.update(
-				"update a set a.dateBR=b.Date,a.BeneficiryNameBR=b.Beneficiry_Name,a.AmountBR=b.Amount,a.UTRNoBR=b.UTR_No,a.ModeofPayBR=b.Mode_of_Pay,a.StatusNoBR=b.Status,a.BatchNoBR=b.Batch_No ,a.Payment_ref_noBR=b.Payment_ref_no,a.PRNnodebitnarrationReferancenoBR=b.PRNnoDebitnarrationReferanceno,a.UsercreditreferencBR=b.PRN  FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Cancellation] b where a.REQNNO=b.PRN");
+				"update a set a.Cancellation_Bank_Rejection_reason=b.UTR_No,a.RecievedDate=b.RecivedDate, a.dateBR=b.Date,a.BeneficiryNameBR=b.Beneficiry_Name,a.AmountBR=b.Amount,a.UTRNoBR=b.UTR_No,a.ModeofPayBR=b.Mode_of_Pay,a.StatusNoBR=b.Status,a.BatchNoBR=b.Batch_No ,a.Payment_ref_noBR=b.Payment_ref_no,a.PRNnodebitnarrationReferancenoBR=b.PRNnoDebitnarrationReferanceno,a.UsercreditreferencBR=b.PRN  FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Cancellation] b where a.REQNNO=b.PRN");
 
-		jdbctemplate.update(
-				"update a set a.Cancellation_Bank_Rejection_reason=b.UTR_No,a.RecievedDate=b.RecivedDate from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_Cancellation] b where a.REQNNO=b.PRN");
+//		jdbctemplate.update(
+//				"update a set a.Cancellation_Bank_Rejection_reason=b.UTR_No,a.RecievedDate=b.RecivedDate from [payout].[dbo].[working_Base_file] a, [payout].[dbo].[tbl_Cancellation] b where a.REQNNO=b.PRN");
 		jdbctemplate
 				.update("update [payout].[dbo].[working_Base_file] set RecievedDate= FORMAT(GETDATE(),'dd-MMM-yy')");
 		jdbctemplate.update(
@@ -405,8 +427,11 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				"update [payout].[dbo].[working_Base_file] set Final_Remark='Disbursal Status Not Found' where Final_Remark is null");
 
 		
-		jdbctemplate.update("update a set a.REJECTION_REASON='Cancelled_P',a.Disbursal_Date='PRN REVERSED',a.Status='FAILURE',a.Final_Remark='CORDYS REVERSAL',a.Status_Decision='Bank Rejection' FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Disbursal_TOTFile] b  \r\n"
-				+ "where a.REQNNO=b.REQNNO and b.REJECTION_REASON='P'");
+		jdbctemplate.update("update a set a.REJECTION_REASON='Cancelled_P',a.Disbursal_Date='PRN REVERSED',a.Status='FAILURE',a.Final_Remark='CORDYS REVERSAL',a.Status_Decision=CONCAT('BANK REJECTION','-',a.REVERSAL_REMARKS) FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_DisbursalTOTFile] b  \r\n"
+				+ "where a.REQNNO=b.REQNNO and b.REJECTION_REASON='P'"); // change this query CONCAT('BANK REJECTION','-',REVERSAL_REMARKS)
+		
+//		jdbctemplate.update("update a set a.REJECTION_REASON='Cancelled_P',a.Disbursal_Date='PRN REVERSED',a.Status='FAILURE',a.Final_Remark='CORDYS REVERSAL',a.Status_Decision='Bank Rejection' FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_DisbursalTOTFile] b  \r\n"
+//				+ "where a.REQNNO=b.REQNNO and b.REJECTION_REASON='P'");
 		
 		jdbctemplate.update(
 				"WITH q AS ( SELECT ROW_NUMBER() OVER (PARTITION BY UsercreditreferencBR ORDER BY UsercreditreferencBR) AS seq, UsercreditreferencBRcount FROM [payout].[dbo].[working_Base_file])UPDATE q SET UsercreditreferencBRcount=seq");
@@ -418,7 +443,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 	@Override
 	public List<String> disbursalFileName() {
 
-		return jdbctemplate.queryForList("select fileName from [payout].[dbo].[disbursal_fileName]", String.class);
+		return jdbctemplate.queryForList("select fileName from [payout].[dbo].[disbursal_fileName]  where flag='Y'", String.class);
 	} // list lihat aahot mhnun queryforlist ji list anychi ahe tycha database madhe
 		// table banvycha
 
@@ -427,7 +452,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		try {
 			Connection con = dataSource.getConnection();
-			CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[SP_DisbursalSpoolCasesUpload](?) }"); // store
+			CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[uplElecDisbursalSpoolFile](?) }"); // store
 																													// procedure
 																													// name
 			cs.setString(1, string);
@@ -449,11 +474,11 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		try {
 			// System.out.println("in sP");
 			Connection con = dataSource.getConnection();
-			CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[SP_EletctronicDisbursalCordysTot](?,?) }"); // store
+			CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[SP_EletctronicDisbursalCordysTot](?) }"); // store
 			// procedure
 			// name
 			cs.setString(1, string);
-			cs.setString(2, username);
+//			cs.setString(2, username);
 
 			cs.execute();
 			cs.close();
@@ -644,7 +669,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 	@Override
 	public List<ElectronicPaymentDataModel> electronicPaymentDatafile(String startdate, String enddate) {
 
-		final String query = "select Pay_Date,Auth_Date,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,Mode,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC1,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS from [payout].[dbo].[working_Base_file]";
+		final String query = "select PayDateFormat,AuthDateFormat,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,Mode,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC1,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS from [payout].[dbo].[working_Base_file]";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<ElectronicPaymentDataModel>>() {
 			@Override
@@ -710,7 +735,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 
 		final String query = "select Date,CLNTNUM,REQNNO,CountIf,GROSS,PAYAMT,TDSTOT,REQNTYPE,CHDRNUM,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,PYMTSURC1,BANKACCKEY,AccountLength,IFSC,IFSCLength,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,Disbursal_Date,Status_Decision,Remarks,Status,REJECTION_REASON,Mode,Spool,UTR_No,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,DESCR,Final_Remark,ReprocessStatus from [payout].[dbo].[working_Base_file] where (  mode!='A' and convert(date,Date,105)  between '"
 				+ startdate + "' and '" + enddate + "')";
-		// System.out.println("====== " + query);
+//		 System.out.println("====== " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<NEFT_DC_ECS_MasterConsoModel>>() {
 			@Override
@@ -766,7 +791,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 	@Override
 	public List<TotElectronicPaymentDataModel> totElectronicPaymentDatafile(String startdate, String enddate) {
 
-		final String query = "select date,Pay_Date,Auth_Date,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,Mode,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC1,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS,Spool from [payout].[dbo].[working_Base_file] where convert(date,Date,105)  between '"
+		final String query = "select date,PayDateFormat,AuthDateFormat,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,Mode,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC1,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS,Spool from [payout].[dbo].[working_Base_file] where convert(date,Date,105)  between '"
 				+ startdate + "' and '" + enddate + "'";
 
 //		final String query = "select date,Pay_Date,Auth_Date,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,Mode,CHDRNUM,TTMPRCNO,SALUTL,LGIVNAME,LSURNAME,Customer_Name,CLTADDR01,CLTADDR02,CLTADDR03,CLTADDR04,CLTADDR05,LANDMARK,CLTPCODE,RMBLPHONE,CNTTYPE,CTYPEDES,AGNTNUM,AGGIVNAME,AGSURNAME,PMISCCHG,SDUTY,SINSTAMT,MBNKREF,RINTERNET,EMAILOFF,PYMTSURC1,ADSC01,BANKACCKEY,IFSC,BANKKEY,BANKDESC,BRANCHDESC,BANKACCDSC,REMITTYPE,ZISOLNAME,DESCR,TDSTOT,GROSS,Spool from working_Base_file";
@@ -909,7 +934,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 	@Override
 	public List<BaseFileModel> workingbasefile() {
 
-		final String query = "select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where exportflag ='Y'";
+		final String query = "select AuthDateFormat,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where exportflag ='Y'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<BaseFileModel>>() {
@@ -937,7 +962,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 			// System.out.println("PolicyNo:" + policyNo);
 
 			List<BaseFileModel> list = jdbctemplate.query(
-					"select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where CHDRNUM = '"
+					"select AuthDateFormat,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where CHDRNUM = '"
 							+ policyNo + "'",
 					new fetchDataReOne());
 
@@ -950,7 +975,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 			// System.out.println("REQNO:" + reqno);
 
 			List<BaseFileModel> list = jdbctemplate.query(
-					"select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where REQNNO = '"
+					"select AuthDateFormat,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where REQNNO = '"
 							+ reqno + "'",
 					new fetchDataReOne());
 
@@ -963,7 +988,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 			// System.out.println("UTRNO:" + utrNo);
 
 			List<BaseFileModel> list = jdbctemplate.query(
-					"select Auth_Date,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where UTR_No = '"
+					"select AuthDateFormat,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,Customer_Name,CNTTYPE,PYMTSURC1,DESCR,UTR_No,Disbursal_Date,Status_Decision,Remarks,Status,Final_Remark from [payout].[dbo].[working_Base_file] where UTR_No = '"
 							+ utrNo + "'",
 					new fetchDataReOne());
 

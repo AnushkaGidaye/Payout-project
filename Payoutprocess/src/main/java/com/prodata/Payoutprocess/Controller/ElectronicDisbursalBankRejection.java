@@ -67,16 +67,16 @@ public class ElectronicDisbursalBankRejection implements CollectionFileUpload {
 
 					// HSSFRow row1 = sheets.getRow(rowIndx);
 
-					String todaysDate = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-					String receivedDate = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+					String todaysDate = row.getCell(0) != null ? row.getCell(0).getRawValue() : "";
+					String receivedDate = row.getCell(1) != null ? row.getCell(1).getRawValue() : "";
 					String agingTat = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 					String date = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 					String beneficiryName = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
-					String amount = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
+					String amount = row.getCell(5) != null ? row.getCell(5).getRawValue() : "";
 					String utrNo = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 					String modeofPay = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 					String status = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
-					String batchNo = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
+					String batchNo = row.getCell(9) != null ? row.getCell(9).getRawValue() : "";
 					String paymentrefno = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
 					String usercreditreferenc = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
 					String remarks = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
