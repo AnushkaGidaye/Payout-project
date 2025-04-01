@@ -1312,7 +1312,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> MisPivotRegPenReasonIcPDCHList(String regulatoryTAT) {
 		List<FinopsPayoutMisModel> l=jdbctemplate.query("select RegulatoryTAT, STANDARDREMARK,Ageing,count(*) as count from tbl_FinopsMISBaseFile\r\n"
-				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA  Chennai'\r\n"
+				+ "where RegulatoryTAT=? and ChannelDescription='ICICI Channel'  and OWNERSHIP='PRODATA - CHENNAI'\r\n"
 				+ "group by RegulatoryTAT,STANDARDREMARK,Ageing order by RegulatoryTAT, STANDARDREMARK,Ageing",
 		new FinopsCaseReasonSubtypeRowMapper(),regulatoryTAT);
 		

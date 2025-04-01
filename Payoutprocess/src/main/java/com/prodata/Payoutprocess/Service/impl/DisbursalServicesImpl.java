@@ -203,7 +203,9 @@ public class DisbursalServicesImpl {
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
-		File directory = new File("//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Input/");
+//		File directory = new File("//192.168.6.211/upload/Web Reversal/ElectronicDisbursal/Input/");
+
+		File directory = new File("C://ElectronicDisbursal/");
 
 		String[] n = directory.list();
 		File file = null;

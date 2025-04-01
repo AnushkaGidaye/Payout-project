@@ -68,7 +68,8 @@ $("#mifscCode").blur(
 	$("#totcheqbtn").hide();
 	$("#disbtn").hide();
 	$("#distotbtn").hide();
-
+    $("#basebtn").hide();
+    
 	$("#centralChoice").change(function() {
 
 		var selectedValue = $("#centralChoice").val();
@@ -82,6 +83,8 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
  	$("#cncspcbtn").hide();	
+ 	            $("#basebtn").hide();
+
 
 			
 		}
@@ -94,7 +97,9 @@ $("#mifscCode").blur(
 			$("#cncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-			 	$("#cncspcbtn").hide();
+            $("#cncspcbtn").hide();
+            $("#basebtn").hide();
+
 		}
 
 		else if (selectedValue == 'Hold File') {
@@ -105,7 +110,9 @@ $("#mifscCode").blur(
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-			 	 	$("#cncspcbtn").hide();
+            $("#cncspcbtn").hide();
+            $("#basebtn").hide();
+
 		}
 		else if (selectedValue == 'TOT Electronic') {
 			$("#choose, #upload").hide();
@@ -116,7 +123,8 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#totcheqbtn").hide();
 			$("#distotbtn").hide();
-			 	 	$("#cncspcbtn").hide();
+            $("#cncspcbtn").hide();
+            $("#basebtn").hide();
 
 		}
 		else if (selectedValue == 'TOT Cheque') {
@@ -128,7 +136,8 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").show();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-			  	$("#cncspcbtn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
 			
 		}else if (selectedValue == 'Disbursal Spool') {
 			$("#choose, #upload").hide();
@@ -139,8 +148,35 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").show();
 			$("#distotbtn").hide();
-			 	$("#cncspcbtn").hide();
-		}else if (selectedValue == 'DisbursalTotFile') {
+            $("#cncspcbtn").hide();
+            $("#basebtn").hide();
+			 	
+		}else if (selectedValue == 'Disbursal Spool 4PM') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").hide();
+			$("#disbtn").show();
+			$("#distotbtn").hide();
+            $("#cncspcbtn").hide();
+            $("#basebtn").hide();
+			 	
+		}else if (selectedValue == 'Disbursal Spool 6PM') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").hide();
+			$("#disbtn").show();
+			$("#distotbtn").hide();
+            $("#cncspcbtn").hide();
+            $("#basebtn").hide();
+			 	
+		}
+		else if (selectedValue == 'DisbursalTotFile') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
 			$("#cncbtn").hide();
@@ -150,6 +186,7 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#distotbtn").show();
 		 	$("#cncspcbtn").hide();
+		 	$("#basebtn").hide();
 		}
 		else if (selectedValue == 'CNCSPC') {
 			$("#choose, #upload").hide();
@@ -160,7 +197,21 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
+			$("#basebtn").hide();
 		 	$("#cncspcbtn").show();
+		 	
+		}
+		else if (selectedValue == 'Base file') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").hide();
+			$("#disbtn").hide();
+			$("#distotbtn").hide();
+		 	$("#cncspcbtn").hide;
+		 	$("#basebtn").show();
 		}
 		else {
 			$("#choose, #upload").show();
@@ -170,7 +221,8 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#totcheqbtn").hide();
 			$("#distotbtn").hide();
-			  	$("#cncspcbtn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
 
 		}
 	});

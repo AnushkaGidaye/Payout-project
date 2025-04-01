@@ -696,9 +696,13 @@
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
 																<option>Disbursal Spool</option>
+                                                                <option>Disbursal Spool 4PM</option>
+																<option>Disbursal Spool 6PM</option>
 																<option>DisbursalTotFile</option>
 																<option>Aging</option>
 																<option>CNCSPC</option>
+																<option>Base file</option>
+																
 
 
 																<!-- 															    <option>NatureOfRefund</option> -->
@@ -759,6 +763,10 @@
 														<form action="../Upload/upldisTotFile" method="post">
 															<button id="distotbtn" name="distotVal" class="upload"
 																value="distotVal">Upload File</button>
+														</form>
+														<form action="../Upload/uplBaseFile" method="post">
+															<button id="basebtn" name="recbaseVal" class="upload"
+																value="recbaseVal">Upload File</button>
 														</form>
 
 													</div>
