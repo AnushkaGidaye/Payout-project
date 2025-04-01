@@ -1,5 +1,9 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -20,7 +24,11 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 
 	@Autowired
 	CoiMisUploadRepo coiMisRepo;
-
+	
+	Date date = Calendar.getInstance().getTime();
+	DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+	String today = Formatter.format(date);
+	
 	@Override
 	public void insertCpdEle(String payDate, String authDate, String clntNum, String reqnNo, String amount,
 			String reqnType, String chdrNum, String ttmPrcNo, String sapName, String cntType, String pymtSurc,
@@ -51,11 +59,18 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 	@Override
 	public String insertCpdEle(List<MapSqlParameterSource> paramList, HttpSession s) {
 
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
+		
 		jdbctemplate.update("truncate table [payout].[dbo].[CoiMisCpdEle]");
 
 		String sql = "INSERT INTO [payout].[dbo].[CoiMisCpdEle] (payDate, authDate, clntNum, reqnNo, amount, reqnType, chdrNum, ttmPrcNo, sapName, cntType, pymtSurc, bankAccKey, ifsc, bankDesc, bankKey, remark) "
 				+ "VALUES (:payDate, :authDate, :clntNum, :reqnNo, :amount, :reqnType, :chdrNum, :ttmPrcNo, :sapName, :cntType, :pymtSurc, :bankAccKey, :ifsc, :bankDesc, :bankKey, :remark)";
 
+		jdbctemplate.update("update [payout].[dbo].[CoiMisCpdEle] set upl_date = '"+today+"'");
+		
 		return coiMisRepo.coiMisRepo(sql, paramList);
 
 	}
@@ -65,10 +80,18 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 	//
 	@Override
 	public String insertglquery_fileR1(List<MapSqlParameterSource> paramList, HttpSession s) {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 
 		jdbctemplate.update("truncate table [payout].[dbo].[COIMISglregqueryR1]");
 
 		String sql = "insert into [payout].[dbo].[COIMISglregqueryR1](contractno,productcode,statcode,custindicato,deathdate,srcebus) values(:contractno,:productcode,:statcode,:custindicato,:deathdate,:srcebus)";
+
+		
+		jdbctemplate.update("update [payout].[dbo].[COIMISglregqueryR1] set upl_date = '"+today+"'");
+		
 		return coiMisRepo.insertglquery_fileR1(sql, paramList);
 	}
 
@@ -179,10 +202,18 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 	@Override
 	public String insertCoiMisAnnuity(List<MapSqlParameterSource> paramList, HttpSession s) {
 
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
+		
 		jdbctemplate.update("truncate table [payout].[dbo].[CoiMisAnnuityBaseFile]");
 
 		String sql = "INSERT INTO [payout].[dbo].[CoiMisAnnuityBaseFile] (chdrNum, repnum, applicationNo, remark, regPayFreq, totAmnt, newOldRemark, nextPayDate, custName, clientId) "
 				+ "VALUES (:chdrNum, :repnum, :applicationNo, :remark, :regPayFreq, :totAmnt, :newOldRemark, :nextPayDate, :custName, :clientId)";
+		
+		jdbctemplate.update("update [payout].[dbo].[CoiMisAnnuityBaseFile] set upl_date = '"+today+"'");
+		
 		return coiMisRepo.insertCoiMisAnnuity(sql, paramList);
 	}
 
@@ -246,6 +277,10 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 	@Override
 	public String insertCoiMisCordySpool(List<MapSqlParameterSource> paramList, HttpSession s) {
 
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
 		jdbctemplate.update("truncate table [payout].[dbo].[CoiMISCordysSpool]");
 
 		String sql = "INSERT INTO [payout].[dbo].[CoiMISCordysSpool] (reqnNo, authDate, clntNum, payAmt, tdsTot, "
@@ -262,11 +297,18 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 				+ ":spaarcCallStatus, :bankPayType, :chequeSortingSeq, :disbursalFinalStatus, :bankAccKey, :rejectionReason, "
 				+ ":sequenceNo, :exceptionRemarks, :samplingRemark, :dependentNo, :memberNo, :policyAdminSystem)";
 
+		jdbctemplate.update("update [payout].[dbo].[CoiMISCordysSpool] set upl_date = '"+today+"'");
+		
 		return coiMisRepo.insertCoiMisCordySpool(sql, paramList);
 	}
 
 	@Override
 	public String insertCoiMisReversalReprocess(List<MapSqlParameterSource> paramList, HttpSession s) {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+		
+		
 
 		jdbctemplate.update("truncate table [payout].[dbo].[CoiMisReversalReprocess]");
 
@@ -284,7 +326,8 @@ public class CoiMisUploadServiceImpl implements COIMISUploadService {
 	             ":approvalByIpru, :newAcNumber, :newIfscCode, :nmCode, :mode, :oneRsName, :finalRemark, :holdFile, :ipru, " +
 	             ":samplingDiscrepancy, :delayRemark, :paymentCreationDate, :reprocessPrn, :chequeReprocessing, " +
 	             ":chequeReprocessingPrn, :baseNonBase, :delayReason)";
-
+		jdbctemplate.update("update [payout].[dbo].[CoiMisReversalReprocess] set upl_date = '"+today+"'");
+		
 		return coiMisRepo.insertCoiMisCordySpool(sql, paramList);
 	}
 

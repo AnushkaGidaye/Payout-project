@@ -94,6 +94,8 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[ClientMergerConso]  \r\n"
 				+ "WHERE chdrNum IN (SELECT policyno FROM [payout].[dbo].[ClientMergerGCBConsoPayoutFile])");
 
+		jdbctemplate.update("DELETE FROM [payout].[dbo].[ClientMergerConso] WHERE chdrNum IN (SELECT policynoGcb FROM [payout].[dbo].[BaseToConsolidateDataV2])");
+
 		jdbctemplate.update(
 				"update a set a.chqEleTot = 'ELE'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_TotElectronic] b where a.chdrNum=b.ContractNo and a.upl_date = '"
 						+ today + "'");
@@ -149,7 +151,7 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 	@Override
 	public List<Export_ClientMergerFile> BankFundedExport(String startdate, String enddate) {
 
-		final String query = "select chdrNum,reqnNo, 'Reverse' as reason, BankSelfRemark   from [payout].[dbo].[ClientMergerConsoForCPD] where BankSelfRemark != 'OK' and upl_date between '"
+		final String query = "select chdrNum,reqnNo, 'Reverse' as reason, BankSelfRemark   from [payout].[dbo].[ClientMergerConsoForCPD] where BankSelfRemark != 'OK' and  PYMTSURC !='IA' and upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_ClientMergerFile>>() {

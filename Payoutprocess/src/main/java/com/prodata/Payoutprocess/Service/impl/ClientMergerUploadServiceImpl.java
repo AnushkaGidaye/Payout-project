@@ -1,5 +1,8 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -271,6 +274,51 @@ public class ClientMergerUploadServiceImpl implements ClientMergerUploadService 
 		String sql = "insert into [payout].[dbo].[ClientMergerEpmFile](custclient,contractno) values(:custclient,:contractno)";
 		return clientMergerUploadRepo.insertCMEpmFileUpload(sql, paramList);
 	}
+
+	@Override
+	public void insertBaseConsolidateUpload(String applicationNumberGcb, String policyNoGcb,
+	        Date riskCommencementDate, double billingFrequency, String custFullName, String productCode,
+	        String policyStatus, double payoutAmount, Date payoutDate, String month, String customerClientNumber,
+	        Date firstIssuanceDate, String sourceOfBusiness, List<MapSqlParameterSource> paramList) {
+	    
+	    MapSqlParameterSource param = new MapSqlParameterSource();
+	    param.addValue("applicationNumberGcb", applicationNumberGcb);
+	    param.addValue("policyNoGcb", policyNoGcb);
+	    param.addValue("riskCommencementDate", riskCommencementDate);
+	    param.addValue("billingFrequency", billingFrequency);
+	    param.addValue("custFullName", custFullName);
+	    param.addValue("productCode", productCode);
+	    param.addValue("policyStatus", policyStatus);
+	    param.addValue("payoutAmount", payoutAmount);
+	    param.addValue("payoutDate", payoutDate);
+	    param.addValue("month", month);
+	    param.addValue("customerClientNumber", customerClientNumber);
+	    param.addValue("firstIssuanceDate", firstIssuanceDate);
+	    param.addValue("sourceOfBusiness", sourceOfBusiness);
+	    
+	    paramList.add(param);
+	}
+
+
+	@Override
+	public String insertBaseConsolidateUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+
+ 		jdbctemplate.update("truncate table [payout].[dbo].[BaseToConsolidateDataV2]");
+		
+
+	    String sql = "INSERT INTO [payout].[dbo].[BaseToConsolidateDataV2] (applicationNumberGcb, policyNoGcb, "
+	               + "riskCommencementDate, billingFrequency, custFullName, productCode, policyStatus, payoutAmount, "
+	               + "payoutDate, month, customerClientNumber, firstIssuanceDate, sourceOfBusiness) "
+	               + "VALUES (:applicationNumberGcb, :policyNoGcb, :riskCommencementDate, :billingFrequency, "
+	               + ":custFullName, :productCode, :policyStatus, :payoutAmount, :payoutDate, :month, "
+	               + ":customerClientNumber, :firstIssuanceDate, :sourceOfBusiness)";
+ 
+
+		
+		 return clientMergerUploadRepo.insertBaseConsolidateUpload(sql, paramList);
+	}
+
 
 
 }

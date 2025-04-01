@@ -350,11 +350,12 @@
         									<!-- 	<option >180 Summary File</option>
         										<option >180 Daily Status</option> -->
         										<option>180 Conso Report</option>
-        										<option>Co-initiated Payoutfile</option>
-        										<option>Co-initiated Epm Payoutfile</option>
+
+												<option>T30 Co-initiated Payoutfile</option>
+<!-- 												<option>T90 Co-initiated Payoutfile</option> -->
+        										<option>T04 Co-initiated Payoutfile</option>
+        										<option>T01 Co-initiated Epm Payoutfile</option>
 												<!-- <option>T180 Mis Report</option> -->
-												<option>Co-initiated T30 Payoutfile</option>
-												<option>Co-initiated T90 Payoutfile</option>
 												<option value="MandateAttach">Mandate Attach</option>
 <!--         										<option value="MandateAttachT180Cases">Mandate Attach T180 Cases</option> -->
         										<option value="MandateDetach">Mandate Detach</option>
