@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 @Service
 
 public class TrackingService {
-	 private final JdbcTemplate jdbcTemplate;
+	  public final JdbcTemplate jdbcTemplate;
 
 	    public TrackingService(JdbcTemplate jdbcTemplate) {
 	        this.jdbcTemplate = jdbcTemplate;
@@ -53,77 +53,60 @@ public class TrackingService {
 	        return counts;
 	    }
 
-		public List<Map<String, Object>> getFileList() {
-			
-			List<Map<String, Object>> results = jdbcTemplate.queryForList(
-				    "SELECT * FROM [payout].[dbo].[TrackingFileList]"
-				);
+	    public List<Map<String, Object>> getFileList() {
+	        List<Map<String, Object>> results = jdbcTemplate.queryForList("SELECT * FROM [payout].[dbo].[TrackingFileList]");
+	        System.out.println(results);
+	        return results;
+	    }
 
-			System.out.println(results);
+	    public List<Map<String, Object>> getFileStatus() {
+	        Date date = Calendar.getInstance().getTime();
+	        DateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+	        String today = formatter.format(date);
 
-			return results;
-			
-		}
+	        Map<String, String> queries = new LinkedHashMap<>();
+	        queries.put("CNC", "select top(1) upl_date from [payout].[dbo].[cncfile]");
+	        queries.put("CNC I Bank", "select top(1) upl_date from [payout].[dbo].[IBankCNC]");
+	        queries.put("Hold", "select top(1) upl_date from [payout].[dbo].[holdfile]");
+	        queries.put("TOT ELE", "select top(1) upl_date from [payout].[dbo].[tbl_TotElectronic]");
+	        queries.put("TOT CHQ", "select top(1) upl_date from [payout].[dbo].[tbl_totcheque]");
+	        queries.put("Disbursal Spool", "select top(1) upl_date from [payout].[dbo].[tbl_disbursalspool]");
+	        queries.put("Cheque Reprocessing MIS", "select top(1) uplDate from [payout].[dbo].[RegisterChequeReprocessingMis]");
+	        queries.put("Register MIS", "select top(1) upl_date from [payout].[dbo].[YesturdayRegisterMasterConsoBKP]");
+	        queries.put("Basic D", "select top(1) upl_date from [payout].[dbo].[Registerbasic_d]");
+	        queries.put("GL register Query", "select top(1) upl_date from [payout].[dbo].[RegisterglregqueryR1]");
+	        queries.put("COI Base File", "select top(1) upl_date from [payout].[dbo].[RegisterCoiBaseFile]");
+	        queries.put("EPM CALL LOG File", "select top(1) upl_date from [payout].[dbo].[RegisterEPMCallLog]");
+	        queries.put("Sampling Status Conso", "select top(1) upl_date from [payout].[dbo].[RegisterSamplingConso]");
+	        queries.put("IPL", "select top(1) upl_date from [payout].[dbo].[RegisterIPL]");
+	        queries.put("Register Mail", "select top(1) upl_date from [payout].[dbo].[RegisterMailFile]");
+	        queries.put("Register Master Conso", "select top(1) upl_date from [payout].[dbo].[RegisterMasterConso]");
+	        queries.put("Register Status", "select top(1) upl_date from [payout].[dbo].[RegisterStatus]");
+	        queries.put("Legal MIS", "select top(1) upl_date from [payout].[dbo].[RegisterLegalMis]");
+	        queries.put("TOF", "select top(1) upl_date from [payout].[dbo].[RegisterTOF]");
+	        queries.put("CPD File", "select top(1) upl_date from [payout].[dbo].[CoiMisCpdEle]");
+	        queries.put("Cordys Spool", "select top(1) upl_date from [payout].[dbo].[CoiMISCordysSpool]");
+	        queries.put("Annuity Base file", "select top(1) upl_date from [payout].[dbo].[CoiMisAnnuityBaseFile]");
+	        queries.put("Reversal Reprocess", "select top(1) upl_date from [payout].[dbo].[CoiMisReversalReprocess]");
+	        queries.put("COI GL register Query", "select top(1) upl_date from [payout].[dbo].[COIMISglregqueryR1]");
 
-		public List<Map<String, Object>> getFileStatus() {
-		 
-			
-			Date date = Calendar.getInstance().getTime();
-			DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
-			String today = Formatter.format(date);
-			
-			
-			Map<String, String> queries = Map.ofEntries(
-				    Map.entry("CNC", "select top(1) upl_date from [payout].[dbo].[cncfile]"),
-				    Map.entry("CNC I Bank", "select top(1) upl_date from [payout].[dbo].[IBankCNC]"),
-				    Map.entry("Hold", "select top(1) upl_date from [payout].[dbo].[holdfile]"),
-				    Map.entry("TOT ELE", "select top(1) upl_date from [payout].[dbo].[tbl_TotElectronic]"),
-				    Map.entry("TOT CHQ", "select top(1) upl_date from [payout].[dbo].[tbl_totcheque]"),
-				    Map.entry("Disbursal Spool", "select top(1) upl_date from [payout].[dbo].[tbl_disbursalspool]"),
-				    Map.entry("Cheque Reprocessing MIS", "select top(1) uplDate from [payout].[dbo].[RegisterChequeReprocessingMis]"),
-				    Map.entry("Register MIS", "select top(1) upl_date from [payout].[dbo].[YesturdayRegisterMasterConsoBKP]"),
-				    Map.entry("Basic D", "select top(1) upl_date from [payout].[dbo].[Registerbasic_d]"),
-				    Map.entry("GL register Query", "select top(1) upl_date from [payout].[dbo].[RegisterglregqueryR1]"),
-				    Map.entry("COI Base File", "select top(1) upl_date from [payout].[dbo].[RegisterCoiBaseFile]"),
-				    Map.entry("EPM CALL LOG File", "select top(1) upl_date from [payout].[dbo].[RegisterEPMCallLog]"),
-				    Map.entry("Sampling Status Conso", "select top(1) upl_date from [payout].[dbo].[RegisterSamplingConso]"),
-				    Map.entry("IPL", "select top(1) upl_date from [payout].[dbo].[RegisterIPL]"),
-				    Map.entry("Register Mail", "select top(1) upl_date from [payout].[dbo].[RegisterMailFile]"),
-				    Map.entry("Register Master Conso", "select top(1) upl_date from [payout].[dbo].[RegisterMasterConso]"),
-				    Map.entry("Register Status", "select top(1) upl_date from [payout].[dbo].[RegisterStatus]"),
-				    Map.entry("Legal MIS", "select top(1) upl_date from [payout].[dbo].[RegisterLegalMis]"),
-				    Map.entry("TOF", "select top(1) upl_date from [payout].[dbo].[RegisterTOF]"),
-				    Map.entry("CPD File", "select top(1) upl_date from [payout].[dbo].[CoiMisCpdEle]"),
-				    Map.entry("Cordys Spool", "select top(1) upl_date from [payout].[dbo].[CoiMISCordysSpool]"),
-				    Map.entry("Annuity Base file", "select top(1) upl_date from [payout].[dbo].[CoiMisAnnuityBaseFile]"),
-				    Map.entry("Reversal Reprocess", "select top(1) upl_date from [payout].[dbo].[CoiMisReversalReprocess]"),
-				    Map.entry("COI GL register Query", "select top(1) upl_date from [payout].[dbo].[COIMISglregqueryR1]")
-				);
+	        System.out.println(queries);
 
-			
-			System.out.println(queries);
-			
-				for (Map.Entry<String, String> entry : queries.entrySet()) {
-				    String fileName = entry.getKey();
-				    String query = entry.getValue();
-				    
-				    String uploadDate = jdbcTemplate.queryForObject(query, String.class);
-				    
-				    if (uploadDate != null && uploadDate.equals(today)) {
-				        jdbcTemplate.update("update [payout].[dbo].[TrackingFileList] set status = 'Done' where fIleNames = ?", fileName);
-				    }
-				    else {
-				        jdbcTemplate.update("update [payout].[dbo].[TrackingFileList] set status = 'Pending' where fIleNames = ?", fileName);
-				    }
+	        for (Map.Entry<String, String> entry : queries.entrySet()) {
+	            String fileName = entry.getKey();
+	            String query = entry.getValue();
 
-				}
+	            String uploadDate = jdbcTemplate.queryForObject(query, String.class);
 
-			
-			List<Map<String, Object>> results = jdbcTemplate.queryForList("SELECT * FROM [payout].[dbo].[TrackingFileList]");
+	            if (uploadDate != null && uploadDate.equals(today)) {
+	                jdbcTemplate.update("update [payout].[dbo].[TrackingFileList] set status = 'Done' where fIleNames = ?", fileName);
+	            } else {
+	                jdbcTemplate.update("update [payout].[dbo].[TrackingFileList] set status = 'Pending' where fIleNames = ?", fileName);
+	            }
+	        }
 
-			
-			System.out.println(results);
-  
-      return null;
-		}
+	        List<Map<String, Object>> results = jdbcTemplate.queryForList("SELECT * FROM [payout].[dbo].[TrackingFileList]");
+	        System.out.println(results);
+	        return results;
+	    }
 	}
