@@ -114,7 +114,9 @@ public class CoiClientMergerController {
 	}
 
 	@GetMapping("/saveEmail")
-	public String SaveEmail(Model model, HttpSession s) {  File directory = new File("D:\\Akriti\\");
+	public String SaveEmail(Model model, HttpSession s) {  
+		
+		File directory = new File("D:\\Akriti\\");
 
     // Check if directory exists
     if (!directory.exists() || !directory.isDirectory()) {
@@ -130,66 +132,77 @@ public class CoiClientMergerController {
     if (matchingFiles != null && matchingFiles.length > 0) {
         File outlookFile = matchingFiles[0]; // Pick the first matching file
         System.out.println("Processing email file: " + outlookFile.getAbsolutePath());
-
         try {
-            MapiMessage outlookMessageFile = MapiMessage.load(outlookFile.getAbsolutePath());
-            String saveDirPath = "D:\\Files\\Email\\";
-            File saveDir = new File(saveDirPath);
-
-            if (!saveDir.exists() && !saveDir.mkdirs()) {
-                System.err.println("Failed to create directory: " + saveDirPath);
-                return "ClientMergerActivity";
-            }
+            MapiMessage outlookMessageFile = MapiMessage.load("D:\\Akriti\\TestingEmails.msg");
+//            String saveDirPath = "D:\\Files\\Email\\";
+//            File saveDir = new File(saveDirPath);
+//
+//            if (!saveDir.exists() && !saveDir.mkdirs()) {
+//                System.err.println("Failed to create directory: " + saveDirPath);
+//                 
+//                return "ClientMergerActivity";
+//            }
 
             // Process each attachment
             for (int i = 0; i < outlookMessageFile.getAttachments().size(); i++) {
                 MapiAttachment attachment = (MapiAttachment) outlookMessageFile.getAttachments().get_Item(i);
+                
+                
+                // Display attachment type
+                System.out.println("Att Type : " + attachment.getMimeTag());
+                
+                // Display attached file name
+                System.out.println("File Name : " + attachment.getLongFileName());
+                
+                // Save attachment to the disk
+                attachment.save("D:\\Files\\Email\\" + attachment.getDisplayName());
 
                 // Skip inline images (Check PR_ATTACH_CONTENT_ID or PR_ATTACH_FLAGS properties)
-                if (attachment.getProperties().containsKey(MapiPropertyTag.PR_ATTACH_CONTENT_ID) || 
-                    (attachment.getProperties().containsKey(MapiPropertyTag.PR_ATTACH_FLAGS) &&
-                    (attachment.getProperties().get_Item(MapiPropertyTag.PR_ATTACH_FLAGS).getLong() & 4) != 0)) {
-                    System.out.println("Skipping inline attachment: " + attachment.getFileName());
-                    continue;
-                }
+//                if (attachment.getProperties().containsKey(MapiPropertyTag.PR_ATTACH_CONTENT_ID) || 
+//                    (attachment.getProperties().containsKey(MapiPropertyTag.PR_ATTACH_FLAGS) &&
+//                    (attachment.getProperties().get_Item(MapiPropertyTag.PR_ATTACH_FLAGS).getLong() & 4) != 0)) {
+//                    System.out.println("Skipping inline attachment: " + attachment.getFileName());
+//                    continue;
+//                }
 
                 // Get file name
-                String fileName = attachment.getLongFileName();
-                if (fileName == null || fileName.trim().isEmpty()) {
-                    fileName = attachment.getFileName();
-                }
-
-                // Validate file name
-                if (fileName == null || fileName.trim().isEmpty()) {
-                    System.err.println("Skipping attachment with no valid name.");
-                    continue;
-                }
+//                String fileName = attachment.getLongFileName();
+//                if (fileName == null || fileName.trim().isEmpty()) {
+//                    fileName = attachment.getFileName();
+//                }
+//
+//                // Validate file name
+//                if (fileName == null || fileName.trim().isEmpty()) {
+//                    System.err.println("Skipping attachment with no valid name.");
+//                    continue;
+//                }
 
                 // Ensure the save path is valid
-                File savedFile = new File(saveDir, fileName);
-                System.out.println("Saving attachment to: " + savedFile.getAbsolutePath());
+                //File savedFile = new File(saveDir, fileName);
+                //System.out.println("Saving attachment to: " + savedFile.getAbsolutePath());
 
                 // Save attachment
-                try (FileOutputStream fos = new FileOutputStream(savedFile)) {
-                    byte[] fileData = attachment.getBinaryData();
-                    if (fileData != null && fileData.length > 0) {
-                        fos.write(fileData);
-                        fos.flush();
-                        System.out.println("Attachment saved successfully to: " + savedFile.getAbsolutePath());
-                    } else {
-                        System.err.println("Attachment data is null or empty for: " + fileName);
-                    }
-                } catch (Exception e) {
-                    System.err.println("Error saving attachment: " + fileName);
-                    e.printStackTrace();
-                }
+//                try (FileOutputStream fos = new FileOutputStream(savedFile)) {
+//                    byte[] fileData = attachment.getBinaryData();
+//                    if (fileData != null && fileData.length > 0) {
+//                        fos.write(fileData);
+//                        fos.flush();
+//                        System.out.println("Attachment saved successfully to: " + savedFile.getAbsolutePath());
+//                    } else {
+//                        System.err.println("Attachment data is null or empty for: " + fileName);
+//                    }
+//                } catch (Exception e) {
+//                    System.err.println("Error saving attachment: " + fileName);
+//                    e.printStackTrace();
+//                }
             }
 
             // Open the .msg file in Outlook
             if (System.getProperty("os.name").toLowerCase().contains("win")) {
                 new ProcessBuilder("cmd", "/c", "start", outlookFile.getAbsolutePath()).start();
                 System.out.println("Opening Outlook message: " + outlookFile.getAbsolutePath());
-            } else {
+            } 
+            else {
                 System.err.println("Opening Outlook files is only supported on Windows.");
             }
 
