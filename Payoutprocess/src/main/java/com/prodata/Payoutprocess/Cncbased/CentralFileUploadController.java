@@ -387,7 +387,11 @@ public class CentralFileUploadController {
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Disbursal Spool File uploaded sucessfully");
-			} else {
+			}  else if (i == 2) {
+				m.addAttribute("validationMessage", "Disbursal Spool File 4PM uploaded sucessfully");
+			} else if (i == 3 ){
+				m.addAttribute("validationMessage", "Disbursal Spool File 6PM uploaded sucessfully");
+			}else {
 				m.addAttribute("validationMessage", "Disbursal Spool File uploaded Unsucessfully");
 			}
 
@@ -396,6 +400,9 @@ public class CentralFileUploadController {
 		return "header";
 	}
 	
+	
+	
+
 	
 	@PostMapping("/upldisTotFile")
 	public String upldisTotFile(Model m, @RequestParam("distotVal") String distotVal, HttpSession s) {
@@ -408,9 +415,10 @@ public class CentralFileUploadController {
 			int i;
 			i = uplserviceimpl.uplDisTotSpool();
 
-			Jdbctemplate.update(
-					"update [payout].[dbo].[tbl_DisbursalTOTFile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
-			Jdbctemplate.update("update [payout].[dbo].[tbl_DisbursalTOTFile] set upl_name = '" + userName + "'");
+//			Jdbctemplate.update("update [payout].[dbo].[tbl_DisbursalTOTFile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+//			Jdbctemplate.update("update [payout].[dbo].[tbl_DisbursalTOTFile] set upl_name = '" + userName + "'");
+////			Jdbctemplate.update(
+//					"with cte as(select * from [payout].[dbo].[tbl_DisbursalTOTFile] t1 where t1.[upl_date] = (select max([upl_date]) from [payout].[dbo].[tbl_DisbursalTOTFile] t2 where t2.[REQNNO] = t1.[REQNNO]) )update cte set PRNFlag='Y'");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Disbursal TOT File uploaded sucessfully");
@@ -423,6 +431,31 @@ public class CentralFileUploadController {
 		return "header";
 	}
 	
+	
+	@PostMapping("/uplBaseFile")
+	public String uplBaseFile(Model m, @RequestParam("recbaseVal") String recbaseVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (recbaseVal.contains("recbaseVal")) {
+
+			int i;
+			i = uplserviceimpl.uplReconBase();
+
+			Jdbctemplate.update("update [payout].[dbo].[tbl_ReconBaseFile] set upl_name = '" + userName + "'");
+
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Base File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Base File not uploaded sucessfully");
+			}
+
+		}
+
+		return "header";
+	}
 	
 
 }

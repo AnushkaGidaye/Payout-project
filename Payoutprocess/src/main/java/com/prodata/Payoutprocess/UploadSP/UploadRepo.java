@@ -19,7 +19,13 @@ public interface UploadRepo {
 	
 	boolean uplDisTotfile(String string);
 
+	//multiple sheet 
+//	boolean uplDisTotfile(String string,String sheetName);
+
 	boolean uplcncSPCFile(String string);
+	
+	boolean uplReconBasefile(String string);
+
 
 	
 }

@@ -73,7 +73,7 @@ public class ElectroniDisbursalCancellationFile implements CollectionFileUpload 
 					String advisorno = row.getCell(4) != null ? row.getCell(4).getRawValue() : "";
 					String beneficiryname = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 					String amount = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
-					String areacode = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
+					String areacode = row.getCell(7) != null ? row.getCell(7).getRawValue() : "";
 					String branch = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
 					String oldchequeno = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
 					String address1 = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";

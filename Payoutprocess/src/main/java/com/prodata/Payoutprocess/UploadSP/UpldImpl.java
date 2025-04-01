@@ -114,15 +114,17 @@ public class UpldImpl implements UploadRepo {
 			cs.setString(1, string);
 			cs.execute();
 			cs.close();
-
 			con.close();
 
 		} catch (Exception e) {
+			
 			e.printStackTrace();
+			
 			return false;
 		}
 		return true;
 	}
+	
 
 	@Override
 	public boolean uplDisTotfile(String string) {
@@ -141,6 +143,40 @@ public class UpldImpl implements UploadRepo {
 		return true;
 	}
 
+	
+	
+//	//multiple sheet code
+//	public boolean uplDisTotfile(String fileName, String sheetName) {
+//	    try (Connection con = datasource.getConnection()) {
+//	        CallableStatement cs = con.prepareCall("{ call [dbo].[uplCentralSpoolTOTFile](?, ?) }");
+//	        cs.setString(1, fileName);
+//	        cs.setString(2, sheetName);
+//	        cs.execute();
+//	        cs.close();
+//	    } catch (Exception e) {
+//	        e.printStackTrace();
+//	        return false;
+//	    }
+//	    return true;
+//	}
+	
+//	public boolean uplDisTotfile(String fileName, String sheetName, String directoryPath) {
+//	    String escapedPath = directoryPath.replace("/", "\\\\"); // Fix path formatting for SQL Server
+//	    try (Connection con = datasource.getConnection();
+//	         CallableStatement cs = con.prepareCall("{ call [dbo].[uplCentralSpoolTOTFile](?, ?, ?) }")) {
+//	        cs.setString(1, fileName);
+//	        cs.setString(2, sheetName);
+//	        cs.setString(3, escapedPath); // Use escaped path
+//	        cs.execute();
+//	    } catch (Exception e) {
+//	        System.err.println("Database error while processing: " + fileName + " | Sheet: " + sheetName);
+//	        e.printStackTrace();
+//	        return false;
+//	    }
+//	    return true;
+//	}
+
+	
 	@Override
 	public boolean uplcncSPCFile(String string) {
 		try(Connection con = datasource.getConnection()) {
@@ -158,6 +194,24 @@ public class UpldImpl implements UploadRepo {
 		return true;
 	}
 
+	
+	@Override
+	public boolean uplReconBasefile(String string) {
+		try(Connection con = datasource.getConnection()) {
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplReconBaseFile](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+
+			con.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+	}
+	
 
 	
 }
