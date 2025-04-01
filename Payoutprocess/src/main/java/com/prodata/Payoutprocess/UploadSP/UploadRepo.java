@@ -17,10 +17,10 @@ public interface UploadRepo {
 
 	boolean uplDisSpoolfile(String string);
 	
-	boolean uplDisTotfile(String string);
+//	boolean uplDisTotfile(String string);
 
 	//multiple sheet 
-//	boolean uplDisTotfile(String string,String sheetName);
+	boolean uplDisTotfile(String string,String sheetName);
 
 	boolean uplcncSPCFile(String string);
 	

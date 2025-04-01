@@ -199,42 +199,6 @@ public int uplIBankcnc() {
 	
 	
 	
-	public int uplDisSpool() {
-
-		int flag = 0;
-//		File directory = new File("C:\\ChequeAutomation\\");
-        File directory = new File("//192.168.6.211/upload/Payout Upload/");
-		String[] n = directory.list();
-
-		File file = null;
-		for (String string : n) {
-			if (string.contains("DisbursalSpoolFile")) {
-				file = new File(directory, string);
-				if (file.exists()) {
-					try {
-						boolean f = upldrepo.uplDisSpoolfile(string);
-
-						if (f == true) {
-
-							flag = 1;
-
-						}
-
-					}
-
-					catch (Exception e) {
-						flag = 0;
-						e.printStackTrace();
-
-					}
-				}
-			}
-		}
-		return flag;
-	}
-	
-	
-
 //	public int uplDisSpool() {
 //
 //		int flag = 0;
@@ -264,55 +228,14 @@ public int uplIBankcnc() {
 //
 //					}
 //				}
-//			}else if (string.contains("DisbursalSpoolFile4PM")) {
-//				file = new File(directory, string);
-//				if (file.exists()) {
-//					try {
-//						boolean f = upldrepo.uplDisSpoolfile(string);
-//
-//						if (f == true) {
-//
-//							flag = 2;
-//
-//						}
-//
-//					}
-//
-//					catch (Exception e) {
-//						flag = 0;
-//						e.printStackTrace();
-//
-//					}
-//				}
-//			}else if (string.contains("DisbursalSpoolFile6PM")) {
-//				file = new File(directory, string);
-//				if (file.exists()) {
-//					try {
-//						boolean f = upldrepo.uplDisSpoolfile(string);
-//
-//						if (f == true) {
-//
-//							flag = 3;
-//
-//						}
-//
-//					}
-//
-//					catch (Exception e) {
-//						flag = 0;
-//						e.printStackTrace();
-//
-//					}
-//				}
 //			}
 //		}
 //		return flag;
 //	}
 	
 	
-	
-	
-	public int uplDisTotSpool() {
+
+	public int uplDisSpool() {
 
 		int flag = 0;
 //		File directory = new File("C:\\ChequeAutomation\\");
@@ -321,15 +244,55 @@ public int uplIBankcnc() {
 
 		File file = null;
 		for (String string : n) {
-			if (string.contains("DisbursalTotFile")) {
+			if (string.contains("DisbursalSpoolFile")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
-						boolean f = upldrepo.uplDisTotfile(string);
+						boolean f = upldrepo.uplDisSpoolfile(string);
 
 						if (f == true) {
 
 							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}else if (string.contains("DisbursalSpoolFile4PM")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = upldrepo.uplDisSpoolfile(string);
+
+						if (f == true) {
+
+							flag = 2;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}else if (string.contains("DisbursalSpoolFile6PM")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = upldrepo.uplDisSpoolfile(string);
+
+						if (f == true) {
+
+							flag = 3;
 
 						}
 
@@ -347,60 +310,97 @@ public int uplIBankcnc() {
 	}
 	
 	
-	//multiple sheet apply  
+	
 	
 //	public int uplDisTotSpool() {
-//	    int flag = 0;
-//	    File directoryPath = new File("C:/ChequeAutomation/");
-//	    String[] files = directoryPath.list();
 //
-//	    if (files == null) return flag;  // Return if no files found
+//		int flag = 0;
+////		File directory = new File("C:\\ChequeAutomation\\");
+//        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+//		String[] n = directory.list();
 //
-//	    for (String fileName : files) {
-//	        if (fileName.contains("DisbursalTotFile")) {
-//	            File file = new File(directoryPath, fileName);
-//	            try {
-//	                // Read all sheet names
-//	                List<String> sheetNames = getSheetNames(file.getAbsolutePath());
-//	                System.out.println("Printing sheet names: " + String.join(", ", sheetNames));
+//		File file = null;
+//		for (String string : n) {
+//			if (string.contains("DisbursalTotFile")) {
+//				file = new File(directory, string);
+//				if (file.exists()) {
+//					try {
+//						boolean f = upldrepo.uplDisTotfile(string);
 //
-//	                for (String sheetName : sheetNames) {
-//	                    boolean success = upldrepo.uplDisTotfile(fileName, sheetName);
-//	                    System.out.println("Printing sheet" + sheetName);
-//	                    if (success) flag = 1;
-//	                }
-//	            } catch (Exception e) {
-//	                e.printStackTrace();
-//	            }
-//	        }
-//	    }
-//	    return flag;
+//						if (f == true) {
+//
+//							flag = 1;
+//
+//						}
+//
+//					}
+//
+//					catch (Exception e) {
+//						flag = 0;
+//						e.printStackTrace();
+//
+//					}
+//				}
+//			}
+//		}
+//		return flag;
 //	}
-//
-//	public static List<String> getSheetNames(String filePath) {
-//	    List<String> sheetNames = new ArrayList<>();
-//	    FileInputStream fis = null;
-//	    XSSFWorkbook workbook = null;
-//
-//	    try {
-//	        fis = new FileInputStream(new File(filePath));
-//	        workbook = new XSSFWorkbook(fis); // No need to close in older POI versions
-//
-//	        int sheetCount = workbook.getNumberOfSheets();
-//	        for (int i = 0; i < sheetCount; i++) {
-//	            sheetNames.add(workbook.getSheetName(i));
-//	        }
-//	    } catch (Exception e) {
-//	        e.printStackTrace();
-//	    } finally {
-//	        try {
-//	            if (fis != null) fis.close(); // Close only the FileInputStream
-//	        } catch (IOException e) {
-//	            e.printStackTrace();
-//	        }
-//	    }
-//	    return sheetNames;
-//	}
+	
+	
+	//multiple sheet apply  
+	
+	public int uplDisTotSpool() {
+	    int flag = 0;
+	    File directoryPath = new File("C:/ChequeAutomation/");
+	    String[] files = directoryPath.list();
+
+	    if (files == null) return flag;  // Return if no files found
+
+	    for (String fileName : files) {
+	        if (fileName.contains("DisbursalTotFile")) {
+	            File file = new File(directoryPath, fileName);
+	            try {
+	                // Read all sheet names
+	                List<String> sheetNames = getSheetNames(file.getAbsolutePath());
+	                System.out.println("Printing sheet names: " + String.join(", ", sheetNames));
+
+	                for (String sheetName : sheetNames) {
+	                    boolean success = upldrepo.uplDisTotfile(fileName, sheetName);
+	                    System.out.println("Printing sheet" + sheetName);
+	                    if (success) flag = 1;
+	                }
+	            } catch (Exception e) {
+	                e.printStackTrace();
+	            }
+	        }
+	    }
+	    return flag;
+	}
+
+	public static List<String> getSheetNames(String filePath) {
+	    List<String> sheetNames = new ArrayList<>();
+	    FileInputStream fis = null;
+	    XSSFWorkbook workbook = null;
+
+	    try {
+	        fis = new FileInputStream(new File(filePath));
+	        workbook = new XSSFWorkbook(fis); // No need to close in older POI versions
+
+	        int sheetCount = workbook.getNumberOfSheets();
+	        for (int i = 0; i < sheetCount; i++) {
+	            sheetNames.add(workbook.getSheetName(i));
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    } finally {
+	        try {
+	            if (fis != null) fis.close(); // Close only the FileInputStream
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        }
+	    }
+	    return sheetNames;
+	}
 
 
 
