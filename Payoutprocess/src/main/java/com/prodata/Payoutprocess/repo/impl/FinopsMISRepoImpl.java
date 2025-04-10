@@ -350,7 +350,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		final String query = "select RecvdDate,DateAssign,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,\r\n"
 				+ "Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,\r\n"
 				+ "OWNERSHIP,STANDARDREMARK,FinalREMARK,Days,Ageing,DaysAssignAgeing,AssignAging,Reason from [payout].[dbo].[tbl_FinopsMISBaseFile] \r\n"
-				+ "where FinalREMARK='Pending with SPC'  and DateAssign is not null ";
+				+ "where FinalREMARK='Pending with SPC'  and DateAssign is not null and DateAssign!=''";
 
 	
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
@@ -383,7 +383,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		final String query = "select RecvdDate,DateAssign,CallType,Subtype,OwnerWiseSubtypes,Callcategory,RegulatoryTAT,Callid,Policyno,\r\n"
 				+ "Owner,Callsource,Location1,State,Calldesc,Custid,Applicationno,Callstatus,TodaysDate,Recvdby,Prodcode,PD_OWNERSHIP,\r\n"
 				+ "OWNERSHIP,STANDARDREMARK,FinalREMARK,Days,Ageing,DaysAssignAgeing,AssignAging,Reason from \r\n"
-				+ "[payout].[dbo].[tbl_FinopsMISBaseFile] where FinalREMARK='Pending with CSU Resolution'";
+				+ "[payout].[dbo].[tbl_FinopsMISBaseFile] where FinalREMARK='Pending with CSU Resolution' and DateAssign is not null and DateAssign!=''";
 
 	
 		return jdbctemplate.query(query, new ResultSetExtractor<List<FinopsPayoutMisModel>>() {
@@ -1697,7 +1697,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> bodSPCMisSub() {
 		
-		List<FinopsPayoutMisModel> l=jdbctemplate.query("select Subtype,AssignAging,COUNT(*) as count from tbl_FinopsMISBaseFile where FinalREMARK='Pending with SPC'  and DateAssign is not null \r\n"
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select Subtype,AssignAging,COUNT(*) as count from tbl_FinopsMISBaseFile where FinalREMARK='Pending with SPC'  and DateAssign is not null and DateAssign!='' \r\n"
 				+ "group by Subtype ,AssignAging order by Subtype ,AssignAging", new SPCMisRowmapper());
 		return l;
 	}
@@ -1706,7 +1706,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 	@Override
 	public List<FinopsPayoutMisModel> csuMisSub() {
 	
-		List<FinopsPayoutMisModel> l=jdbctemplate.query("select Subtype,AssignAging,COUNT(*) as count from tbl_FinopsMISBaseFile where FinalREMARK='Pending with CSU Resolution'  and DateAssign is not null \r\n"
+		List<FinopsPayoutMisModel> l=jdbctemplate.query("select Subtype,AssignAging,COUNT(*) as count from tbl_FinopsMISBaseFile where FinalREMARK='Pending with CSU Resolution'  and DateAssign is not null and DateAssign!='' \r\n"
 				+ "group by Subtype ,AssignAging order by Subtype ,AssignAging", new SPCMisRowmapper());
 		return l;
 	

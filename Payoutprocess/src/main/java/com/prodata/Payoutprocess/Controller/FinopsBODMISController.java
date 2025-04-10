@@ -56,9 +56,11 @@ public class FinopsBODMISController implements ExportProcessor {
 	
 	SimpleDateFormat sdf=new SimpleDateFormat("MMM d,yyyy");
 	
-	String dateStr=sdf.format(new Date());
+	
 	
 	private void firstBodMis(XSSFWorkbook workbook ,XSSFSheet sheet1) {
+		
+		String dateStr=sdf.format(new Date());
 		
 		List<FinopsPayoutMisModel> pdmuCount=finopsMISRepoImpl.bodMisPdmuCount();
 		
@@ -696,7 +698,9 @@ public class FinopsBODMISController implements ExportProcessor {
 
 	
      private  void 	secondBodMisTable(XSSFWorkbook workbook,XSSFSheet sheet1){
-    	 
+    	
+ 		String dateStr=sdf.format(new Date());
+
     	 ++prorow;
     	 
  		List<FinopsPayoutMisModel> pdmuCount=finopsMISRepoImpl.bodMisPdmuCount();
