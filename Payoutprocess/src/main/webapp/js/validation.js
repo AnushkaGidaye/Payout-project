@@ -69,6 +69,10 @@ $("#mifscCode").blur(
 	$("#disbtn").hide();
 	$("#distotbtn").hide();
     $("#basebtn").hide();
+     $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
+
     
 	$("#centralChoice").change(function() {
 
@@ -82,8 +86,11 @@ $("#mifscCode").blur(
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
- 	$("#cncspcbtn").hide();	
- 	            $("#basebtn").hide();
+ 	        $("#cncspcbtn").hide();	
+ 	        $("#basebtn").hide();
+ 	         $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 
 
 			
@@ -99,6 +106,9 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
             $("#cncspcbtn").hide();
             $("#basebtn").hide();
+             $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 
 		}
 
@@ -112,6 +122,9 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
             $("#cncspcbtn").hide();
             $("#basebtn").hide();
+             $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 
 		}
 		else if (selectedValue == 'TOT Electronic') {
@@ -125,6 +138,9 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
             $("#cncspcbtn").hide();
             $("#basebtn").hide();
+             $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 
 		}
 		else if (selectedValue == 'TOT Cheque') {
@@ -138,8 +154,11 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
 			$("#cncspcbtn").hide();
 			$("#basebtn").hide();
+			 $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 			
-		}else if (selectedValue == 'Disbursal Spool') {
+		}else if (selectedValue == 'DisbursalSpoolFile9AM') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
 			$("#cncbtn").hide();
@@ -150,30 +169,56 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
             $("#cncspcbtn").hide();
             $("#basebtn").hide();
+            $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
+
+
 			 	
-		}else if (selectedValue == 'Disbursal Spool 4PM') {
+		}else if (selectedValue == 'DisbursalSpoolFile4PM') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
 			$("#cncbtn").hide();
 			$("#totelcbtn").hide();
 			$("#IBankcncbtn").hide();
 			$("#totcheqbtn").hide();
-			$("#disbtn").show();
+			$("#disbtn").hide();
 			$("#distotbtn").hide();
             $("#cncspcbtn").hide();
             $("#basebtn").hide();
+            $("#dis4btn").show();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 			 	
-		}else if (selectedValue == 'Disbursal Spool 6PM') {
+		}else if (selectedValue == 'DisbursalSpoolFile6PM') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
 			$("#cncbtn").hide();
 			$("#totelcbtn").hide();
 			$("#IBankcncbtn").hide();
 			$("#totcheqbtn").hide();
-			$("#disbtn").show();
+			$("#disbtn").hide();
 			$("#distotbtn").hide();
             $("#cncspcbtn").hide();
             $("#basebtn").hide();
+            $("#dis6btn").show();
+			$("#dis4btn").hide();
+            $("#dis8btn").hide();
+           
+		}else if (selectedValue == 'DisbursalSpoolFile8PM') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").hide();
+			$("#disbtn").hide();
+			$("#distotbtn").hide();
+            $("#cncspcbtn").hide();
+            $("#basebtn").hide();
+            $("#dis8btn").show();
+             $("#dis4btn").hide();
+            $("#dis6btn").hide();
 			 	
 		}
 		else if (selectedValue == 'DisbursalTotFile') {
@@ -187,6 +232,9 @@ $("#mifscCode").blur(
 			$("#distotbtn").show();
 		 	$("#cncspcbtn").hide();
 		 	$("#basebtn").hide();
+		 	 $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 		}
 		else if (selectedValue == 'CNCSPC') {
 			$("#choose, #upload").hide();
@@ -199,6 +247,9 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
 			$("#basebtn").hide();
 		 	$("#cncspcbtn").show();
+		 	 $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 		 	
 		}
 		else if (selectedValue == 'Base file') {
@@ -210,8 +261,11 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-		 	$("#cncspcbtn").hide;
+		 	$("#cncspcbtn").hide();
 		 	$("#basebtn").show();
+		 	 $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 		}
 		else {
 			$("#choose, #upload").show();
@@ -223,6 +277,9 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
 			$("#cncspcbtn").hide();
 			$("#basebtn").hide();
+			 $("#dis4btn").hide();
+            $("#dis6btn").hide();
+            $("#dis8btn").hide();
 
 		}
 	});

@@ -199,42 +199,6 @@ public int uplIBankcnc() {
 	
 	
 	
-//	public int uplDisSpool() {
-//
-//		int flag = 0;
-////		File directory = new File("C:\\ChequeAutomation\\");
-//        File directory = new File("//192.168.6.211/upload/Payout Upload/");
-//		String[] n = directory.list();
-//
-//		File file = null;
-//		for (String string : n) {
-//			if (string.contains("DisbursalSpoolFile")) {
-//				file = new File(directory, string);
-//				if (file.exists()) {
-//					try {
-//						boolean f = upldrepo.uplDisSpoolfile(string);
-//
-//						if (f == true) {
-//
-//							flag = 1;
-//
-//						}
-//
-//					}
-//
-//					catch (Exception e) {
-//						flag = 0;
-//						e.printStackTrace();
-//
-//					}
-//				}
-//			}
-//		}
-//		return flag;
-//	}
-	
-	
-
 	public int uplDisSpool() {
 
 		int flag = 0;
@@ -244,55 +208,15 @@ public int uplIBankcnc() {
 
 		File file = null;
 		for (String string : n) {
-			if (string.contains("DisbursalSpoolFile")) {
+			if (string.contains("DisbursalSpoolFile9AM")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
-						boolean f = upldrepo.uplDisSpoolfile(string);
+						boolean f = upldrepo.uplDisSpool9AMfile(string);
 
 						if (f == true) {
 
 							flag = 1;
-
-						}
-
-					}
-
-					catch (Exception e) {
-						flag = 0;
-						e.printStackTrace();
-
-					}
-				}
-			}else if (string.contains("DisbursalSpoolFile4PM")) {
-				file = new File(directory, string);
-				if (file.exists()) {
-					try {
-						boolean f = upldrepo.uplDisSpoolfile(string);
-
-						if (f == true) {
-
-							flag = 2;
-
-						}
-
-					}
-
-					catch (Exception e) {
-						flag = 0;
-						e.printStackTrace();
-
-					}
-				}
-			}else if (string.contains("DisbursalSpoolFile6PM")) {
-				file = new File(directory, string);
-				if (file.exists()) {
-					try {
-						boolean f = upldrepo.uplDisSpoolfile(string);
-
-						if (f == true) {
-
-							flag = 3;
 
 						}
 
@@ -309,6 +233,206 @@ public int uplIBankcnc() {
 		return flag;
 	}
 	
+	
+	public int uplDis4PMSpool() {
+
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("DisbursalSpoolFile4PM")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = upldrepo.uplDisSpool4PMfile(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
+	
+	public int uplDis6PMSpool() {
+
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("DisbursalSpoolFile6PM")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = upldrepo.uplDisSpool6PMile(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
+	
+	
+	public int uplDis8PMSpool() {
+
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("DisbursalSpoolFile8PM")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = upldrepo.uplDisSpool8PMfile(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
+
+	
+
+//	public int uplDisSpool() {
+//
+//		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+////        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+//		String[] n = directory.list();
+//
+//		File file = null;
+//		for (String string : n) {
+//			if (string.contains("DisbursalSpoolFile9AM")) {
+//				file = new File(directory, string);
+//				if (file.exists()) {
+//					try {
+//						boolean f = upldrepo.uplDisSpool9AMfile(string);
+//
+//						if (f == true) {
+//
+//							flag = 1;
+//
+//						}
+//
+//					}
+//
+//					catch (Exception e) {
+//						flag = 0;
+//						e.printStackTrace();
+//
+//					}
+//				}
+//			}else if (string.contains("DisbursalSpoolFile4PM")) {
+//				file = new File(directory, string);
+//				if (file.exists()) {
+//					try {
+//						boolean f = upldrepo.uplDisSpool4PMfile(string);
+//
+//						if (f == true) {
+//
+//							flag = 2;
+//
+//						}
+//
+//					}
+//
+//					catch (Exception e) {
+//						flag = 0;
+//						e.printStackTrace();
+//
+//					}
+//				}
+//			}else if (string.contains("DisbursalSpoolFile6PM")) {
+//				file = new File(directory, string);
+//				if (file.exists()) {
+//					try {
+//						boolean f = upldrepo.uplDisSpool6PMile(string);
+//
+//						if (f == true) {
+//
+//							flag = 3;
+//
+//						}
+//
+//					}
+//
+//					catch (Exception e) {
+//						flag = 0;
+//						e.printStackTrace();
+//
+//					}
+//				}
+//			}else if (string.contains("DisbursalSpoolFile8PM")) {
+//				file = new File(directory, string);
+//				if (file.exists()) {
+//					try {
+//						boolean f = upldrepo.uplDisSpool8PMfile(string);
+//
+//						if (f == true) {
+//
+//							flag = 3;
+//
+//						}
+//
+//					}
+//
+//					catch (Exception e) {
+//						flag = 0;
+//						e.printStackTrace();
+//
+//					}
+//				}
+//			}
+//		}
+//		return flag;
+//	}
+//	
 	
 	
 	
@@ -351,7 +475,7 @@ public int uplIBankcnc() {
 	
 	public int uplDisTotSpool() {
 	    int flag = 0;
-	    File directoryPath = new File("C:/ChequeAutomation/");
+	    File directoryPath = new File("//192.168.6.211/upload/Payout Upload/");
 	    String[] files = directoryPath.list();
 
 	    if (files == null) return flag;  // Return if no files found

@@ -166,10 +166,10 @@ public class FinopsCSUExportController implements ExportProcessor{
 			headerCell03.setCellValue("11-15 Days");
 			headerCell03.setCellStyle(style30);
 
-			headerCell04.setCellValue("7-10 Days");
+			headerCell04.setCellValue("8-10 Days");
 			headerCell04.setCellStyle(style30);
 
-			headerCell05.setCellValue("5-6 Days");
+			headerCell05.setCellValue("5-7 Days");
 			headerCell05.setCellStyle(style30);
 
 			headerCell06.setCellValue("2-4 Days");
@@ -232,9 +232,9 @@ public class FinopsCSUExportController implements ExportProcessor{
 					OwnLi15 += spcSubtypeList.get(indx).getCount();
 				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("11-15 Days")) {
 					OwnLi11 += spcSubtypeList.get(indx).getCount();
-				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("7-10 Days")) {
+				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("8-10 Days")) {
 					OwnLi7 += spcSubtypeList.get(indx).getCount();
-				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("5-6 Days")) {
+				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("5-7 Days")) {
 					OwnLi5 += spcSubtypeList.get(indx).getCount();
 				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("2-4 Days")) {
 					OwnLi2 += spcSubtypeList.get(indx).getCount();
@@ -244,26 +244,7 @@ public class FinopsCSUExportController implements ExportProcessor{
 				
 //				System.out.println("Ageing value "+ spcSubtypeList.get(indx).getAssignAging());
 				
-//				if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("> 15 Days")) {
-//					OwnLi15M += spcSubtypeList.get(indx).getCount();
-//					
-//				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("15 Days")) {
-//					OwnLi15 += spcSubtypeList.get(indx).getCount();
-//					
-//				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("14 Days")) {
-//					OwnLi14 += spcSubtypeList.get(indx).getCount();
-//				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("11-13 Days")) {
-//					OwnLi11 += spcSubtypeList.get(indx).getCount();
-//					
-//				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("10 Days")) {
-//					OwnLi10 += spcSubtypeList.get(indx).getCount();
-//				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("9 Days")) {
-//					OwnLi9 += spcSubtypeList.get(indx).getCount();
-//				}else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("8 Days")) {
-//					OwnLi8 += spcSubtypeList.get(indx).getCount();
-//				}else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("7 Days")) {
-//					OwnLi7 +=spcSubtypeList.get(indx).getCount();
-//				}
+//				
 			
 		}
 

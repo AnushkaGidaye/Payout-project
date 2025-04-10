@@ -135,7 +135,10 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 	@Override
 	public String insertemp_fileT03(List<MapSqlParameterSource> paramList, HttpSession s) {
-
+		
+		
+        jdbctemplate.update("insert into [payout].[dbo].[Bkup_EPMT30] select * from [payout].[dbo].[EPMT30]");
+		
 		jdbctemplate.update("truncate table [payout].[dbo].[EPMT30]");
 
 		String sql = "insert into [payout].[dbo].[EPMT30](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";

@@ -695,9 +695,10 @@
 																<option>TOT Cheque</option>
 																<option>TOT Electronic</option>
 																<option>NewBankMergeList</option>
-																<option>Disbursal Spool</option>
-                                                                <option>Disbursal Spool 4PM</option>
-																<option>Disbursal Spool 6PM</option>
+																<option>DisbursalSpoolFile9AM</option>
+                                                                <option>DisbursalSpoolFile4PM</option>
+																<option>DisbursalSpoolFile6PM</option>
+															    <option>DisbursalSpoolFile8PM</option>
 																<option>DisbursalTotFile</option>
 																<option>Aging</option>
 																<option>CNCSPC</option>
@@ -760,6 +761,16 @@
 															<button id="disbtn" name="disVal" class="upload"
 																value="disVal">Upload File</button>
 														</form>
+															<form action="../Upload/upldisSpool4PmFile" method="post">
+															<button id="dis4btn" name="disVal" class="upload"
+																value="disVal">Upload File</button>
+														</form>	<form action="../Upload/upldisSpool6PmFile" method="post">
+															<button id="dis6btn" name="disVal" class="upload"
+																value="disVal">Upload File</button>
+														</form>	<form action="../Upload/upldisSpool8PmFile" method="post">
+															<button id="dis8btn" name="disVal" class="upload"
+																value="disVal">Upload File</button>
+														</form>
 														<form action="../Upload/upldisTotFile" method="post">
 															<button id="distotbtn" name="distotVal" class="upload"
 																value="distotVal">Upload File</button>
@@ -768,6 +779,7 @@
 															<button id="basebtn" name="recbaseVal" class="upload"
 																value="recbaseVal">Upload File</button>
 														</form>
+														
 
 													</div>
 

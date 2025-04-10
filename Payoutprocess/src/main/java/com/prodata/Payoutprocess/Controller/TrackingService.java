@@ -89,6 +89,14 @@ public class TrackingService {
 	        queries.put("Annuity Base file", "select top(1) upl_date from [payout].[dbo].[CoiMisAnnuityBaseFile]");
 	        queries.put("Reversal Reprocess", "select top(1) upl_date from [payout].[dbo].[CoiMisReversalReprocess]");
 	        queries.put("COI GL register Query", "select top(1) upl_date from [payout].[dbo].[COIMISglregqueryR1]");
+	        queries.put("DisbursalTotFile", "select top(1) upl_date from [payout].[dbo].[tbl_DisbursalTOTFile]");
+	        queries.put("DisbursalSpoolFile9AM", "select top(1) upl_date from [payout].[dbo].[tbl_disbursalspool9AM] where Spool='9AM'");
+	        queries.put("DisbursalSpoolFile4PM", "select top(1) upl_date from [payout].[dbo].[tbl_disbursalspool4PM] where Spool='4PM'");
+	        queries.put("DisbursalSpoolFile6PM", "select top(1) upl_date from [payout].[dbo].[tbl_disbursalspool6PM] where Spool='6PM'");
+	        queries.put("DisbursalSpoolFile8PM", "select top(1) upl_date from [payout].[dbo].[tbl_disbursalspool8PM] where Spool='8PM'");
+	        queries.put("Base file", "select top(1) upl_date from [payout].[dbo].[tbl_ReconBaseFile]");
+
+
 
 	        System.out.println(queries);
 

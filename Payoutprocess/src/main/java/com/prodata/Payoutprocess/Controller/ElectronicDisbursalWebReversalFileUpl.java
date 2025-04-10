@@ -66,16 +66,16 @@ public class ElectronicDisbursalWebReversalFileUpl implements CollectionFileUplo
 
 					// HSSFRow row1 = sheets.getRow(rowIndx);
 
-					String date = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-					String month = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
+					String date = row.getCell(0) != null ? row.getCell(0).getRawValue() : "";
+					String month = row.getCell(1) != null ? row.getCell(1).getRawValue() : "";
 					String benfcname = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
 					String prn = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
-					String countif = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
+					String countif = row.getCell(4) != null ? row.getCell(4).getRawValue() : "";
 					String policyno = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
-					String countifg = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
-					String amount = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
-					String netamt = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
-					String tdsamt = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
+					String countifg = row.getCell(6) != null ? row.getCell(6).getRawValue() : "";
+					String amount = row.getCell(7) != null ? row.getCell(7).getRawValue() : "";
+					String netamt = row.getCell(8) != null ? row.getCell(8).getRawValue() : "";
+					String tdsamt = row.getCell(9) != null ? row.getCell(9).getRawValue() : "";
 					String clientno = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
 					String paymenttype = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
 					String postdate = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
@@ -83,7 +83,7 @@ public class ElectronicDisbursalWebReversalFileUpl implements CollectionFileUplo
 					String ddpayloc = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
 					String micr = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";
 					String bankacckey = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
-					String countifr = row.getCell(17) != null ? row.getCell(17).getStringCellValue() : "";
+					String countifr = row.getCell(17) != null ? row.getCell(17).getRawValue() : "";
 					String gateway = row.getCell(18) != null ? row.getCell(18).getStringCellValue() : "";
 					String reason = row.getCell(19) != null ? row.getCell(19).getStringCellValue() : "";
 					String remarks = row.getCell(20) != null ? row.getCell(20).getStringCellValue() : "";
