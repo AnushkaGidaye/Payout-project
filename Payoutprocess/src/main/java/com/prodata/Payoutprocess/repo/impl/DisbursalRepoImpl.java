@@ -125,7 +125,8 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 		jdbctemplate.update(
 				"update a set a.Disbursal_Date=b.DISBURSAL_DATE,a.REVERSAL_REMARKS=b.REVERSAL_REMARKS,a.SAMPLING_STATUS=b.SAMPLING_STATUS,a.SAMPLING_REMARK=b.SAMPLING_REMARK,a.EXCEPTION_STATUS=b.EXCEPTION_STATUS,a.EXCEPTION_REMARKS=b.EXCEPTION_REMARKS,a.REVERSAL_STATUS=b.REVERSAL_STATUS,a.DISBURSAL_FINAL_STATUS=b.DISBURSAL_FINAL_STATUS,a.CordyRejection=b.REJECTION_REASON FROM [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_DisbursalTOTFile] b  where a.REQNNO=b.REQNNO");
 
-		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Status_Decision=REVERSAL_REMARKS,Final_Remark='CORDYS REVERSAL'  where REVERSAL_STATUS like  '%REVERS%' and DISBURSAL_FINAL_STATUS!='DISBURSED'");
+		//change this query 16-04-2025
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Status_Decision=REVERSAL_REMARKS,Final_Remark='CORDYS REVERSAL',Remarks='PRN REVERSED',Status='FAILURE',Disbursal_Date='PRN REVERSED'  where REVERSAL_STATUS like  '%REVERS%' and DISBURSAL_FINAL_STATUS!='DISBURSED'");
 
 		
 		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Final_Remark='HOLD REVERSAL', ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done',\r\n"
@@ -187,12 +188,17 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 //		jdbctemplate.update(//not need 
 //				"update [payout].[dbo].[working_Base_file] set Disbursal_Date=disGen1 where File_Generation is not null");
 
+		//here now is correct change this query 11-04-2025
+		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  Disbursal_Date not in ('PRN REVERSED','HOLD','PENDING','') and Disbursal_Date is not null and mode IN ('I', 'F')");
 		
 		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  Disbursal_Date is not null and mode IN ('I', 'F')");
+				"update [payout].[dbo].[working_Base_file]  set Status_Decision ='NEFT Cordy Process',Remarks=CONCAT('NEFT Process on ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where Disbursal_Date not in ('PRN REVERSED','HOLD','PENDING','') and Disbursal_Date is not null  AND mode IN ('N','R','T')");
+	
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  Disbursal_Date is not null and mode IN ('I', 'F')");
 
-		jdbctemplate.update(
-				"update [payout].[dbo].[working_Base_file]  set Status_Decision ='NEFT Cordy Process',Remarks=CONCAT('NEFT Process on ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where Disbursal_Date is not null  AND mode IN ('N','R','T')");
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[working_Base_file]  set Status_Decision ='NEFT Cordy Process',Remarks=CONCAT('NEFT Process on ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where Disbursal_Date is not null  AND mode IN ('N','R','T')");
 //============================================================================================
 //		jdbctemplate.update(
 //				"update [payout].[dbo].[working_Base_file] set  Status_Decision ='DC Cordy Process',Remarks=CONCAT('Direct Credit Processed on  ', Disbursal_Date),Final_Remark='PROCESSED',Status='RELEASE' where  File_Generation is not null and mode IN ('I', 'F')");
@@ -205,6 +211,7 @@ public class DisbursalRepoImpl implements DisbursalRepo {
 				"update [payout].[dbo].[working_Base_file] set Status_Decision=CONCAT('BANK REJECTION','-',REVERSAL_REMARKS),Disbursal_Date='PRN REVERSED',Status='FAILURE',Final_Remark='CORDYS REVERSAL',ReprocessStatus=(SELECT CAST( GETDATE() AS Date )),flag='done' where CordyRejection='P' and (flag in ('Y','N') or flag is null)");
 		jdbctemplate.update(
 				"update a set a.UTR_No=b.CMSNO from [payout].[dbo].[working_Base_file] a,[payout].[dbo].[tbl_Instrument_Report] b where a.REQNNO=b.PRN");
+		
 		jdbctemplate.update("update [payout].[dbo].[working_Base_file] set Status='SUCCESS' where  UTR_No is not null");
 		
 		jdbctemplate.update(
