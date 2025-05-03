@@ -791,7 +791,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			"update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[basic_dT30] b where a.contractno=b.contractno");
  	
 	jdbctemplate.update(
-			" update a set a.calldesc = b.calldesc,a.recvd = b.recvdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[epmt30] b where b.flag='Y' and a.contractno=b.policyno");
+			"update a set a.calldesc = b.calldesc,a.recvd = b.recvdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[epmt30] b where b.flag='Y' and a.contractno=b.policyno");
  	
 	jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set [epmac] = (select TOP 1 CASE when CHARINDEX('Account NO:',calldesc)> 0 then REVERSE(LEFT(REVERSE(calldesc),CHARINDEX(':',REVERSE(calldesc))-1)) else 'NA' end from [payout].[dbo].[tbl_payoutfileT30] acc where tbl_payoutfileT30.contractno = acc.contractno)");
 	
@@ -806,7 +806,6 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	
 	jdbctemplate.update(
 			"update a set a.effectivedate = b.effdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.effectivedate is null");
- 
 			
 	jdbctemplate.update(
 			"update a set a.bankacc = b.bankkey from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.bankacc is null");

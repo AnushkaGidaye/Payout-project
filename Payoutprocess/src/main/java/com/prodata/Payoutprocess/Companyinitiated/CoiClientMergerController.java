@@ -28,7 +28,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.aspose.email.MapiAttachment;
 import com.aspose.email.MapiMessage;
 import com.prodata.Payoutprocess.Controller.TrackingService;
+import com.prodata.Payoutprocess.Service.ClientMergerUploadService;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ClientMergerRepo;
 
 @Controller
@@ -38,6 +40,9 @@ public class CoiClientMergerController {
 	@Autowired
 	ClientMergerRepo clientMergerRepo;
 
+	@Autowired
+	ClientMergerUploadService clientMergerUploadService;
+	
 	TrackingService trackingService;
 
 	public CoiClientMergerController(TrackingService trackingService) {
@@ -109,6 +114,7 @@ public class CoiClientMergerController {
 		}
 		return response;
 	}
+	
 
 	@GetMapping("/saveEmail")
 	public String SaveEmail(Model model, HttpSession s) {  

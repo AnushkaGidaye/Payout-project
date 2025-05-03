@@ -46,14 +46,31 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
 		String today = Formatter.format(date);
 
-		jdbctemplate.update(
-				"insert into [payout].[dbo].[ClientMergerConso] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM )\r\n"
-						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM from [payout].[dbo].[tbl_disbursalspool] where PYMTSURC in ('EO','SB','GCB','MU','FRULIP','IA')");
+//		jdbctemplate.update(
+//				"insert into [payout].[dbo].[ClientMergerConso] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM )\r\n"
+//						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM from [payout].[dbo].[tbl_ClientMergerdisbursalspool] where PYMTSURC in ('EO','SB','GCB','MU','FRULIP','IA')");
 
-		jdbctemplate.update(
-				"insert into [payout].[dbo].[ClientMergerConsoForCPD] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM )\r\n"
-						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM from [payout].[dbo].[tbl_disbursalspool] where PYMTSURC in ('EO','SB','GCB','MU','FRULIP','IA')");
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[ClientMergerConso] (\r\n"
+				+ "    payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM\r\n"
+				+ ")\r\n"
+				+ "SELECT \r\n"
+				+ "    PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME, LSURNAME) AS SAPNAME,CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM\r\n"
+				+ "FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] AS src\r\n"
+				+ "WHERE PYMTSURC IN ('EO', 'SB', 'GCB', 'MU', 'FRULIP', 'IA')\r\n"
+				+ "  AND NOT EXISTS (\r\n"
+				+ "      SELECT 1 \r\n"
+				+ "      FROM [payout].[dbo].[ClientMergerConso] AS tgt\r\n"
+				+ "      WHERE tgt.reqnNo = src.REQNNO)");
+		
+//		jdbctemplate.update(
+//				"insert into [payout].[dbo].[ClientMergerConsoForCPD] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM )\r\n"
+//						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM from [payout].[dbo].[tbl_ClientMergerdisbursalspool] where PYMTSURC in ('EO','SB','GCB','MU','FRULIP','IA')");
 
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[ClientMergerConsoForCPD] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM)\r\n"
+				+ "SELECT PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME, LSURNAME) AS SAPNAME,CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM\r\n"
+				+ "FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] AS src\r\n"
+				+ "WHERE PYMTSURC IN ('EO', 'SB', 'GCB', 'MU', 'FRULIP', 'IA') AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[ClientMergerConsoForCPD] AS tgt WHERE tgt.reqnNo = src.REQNNO)");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[ClientMergerConso] set upl_date = '" + today + "' where upl_date is null ");
 
@@ -123,7 +140,7 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 	@Override
 	public List<Export_ClientMergerFile> ClientMergerExport(String startdate, String enddate) {
 
-		final String query = "select payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,remark  from [payout].[dbo].[ClientMergerConso] where chqEleTot is null and pymtSurc !='IA' and upl_date between '"
+		final String query = "select payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,remark  from [payout].[dbo].[ClientMergerConso] where chqEleTot is null and pymtSurc !='IA' and  epmcount > '1' and  upl_date between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_ClientMergerFile>>() {

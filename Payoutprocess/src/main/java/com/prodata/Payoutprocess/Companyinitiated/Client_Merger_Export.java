@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Companyinitiated;
 
 import java.io.File;
+
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -125,7 +126,7 @@ public class Client_Merger_Export  implements ExportProcessor {
 		headerCell15.setCellValue("REMARK");
 		headerCell15.setCellStyle(style1);
 
-	  		List<Export_ClientMergerFile> transactionList = clientMergerRepo.ClientMergerExport(startdate,
+	  List<Export_ClientMergerFile> transactionList = clientMergerRepo.ClientMergerExport(startdate,
 				enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
@@ -191,9 +192,9 @@ public class Client_Merger_Export  implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Client_Merger_Export_" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/ClientMargerAutomation/Client_Merger_Export_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Client_Merger_Export_" + today + ".xlsx";
+			String fileName = "//192.168.6.211//upload/ClientMargerAutomation/Client_Merger_Export_" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

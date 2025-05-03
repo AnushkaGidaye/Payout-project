@@ -1,5 +1,6 @@
 package com.prodata.Payoutprocess.Service.impl;
 
+import java.io.File;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -14,6 +15,7 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ClientMergerUploadService;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ClientMergerUploadRepo;
 
 @Service
@@ -269,9 +271,17 @@ public class ClientMergerUploadServiceImpl implements ClientMergerUploadService 
 	@Override
 	public String insertCMEpmFileUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
 
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+		
 		jdbctemplate.update("truncate table [payout].[dbo].[ClientMergerEpmFile]");
 
-		String sql = "insert into [payout].[dbo].[ClientMergerEpmFile](custclient,contractno) values(:custclient,:contractno)";
+		String sql = "insert into [payout].[dbo].[ClientMergerEpmFile](custclient,contractno,upl_date,upl_name) values(:custclient,:contractno,'" + today + "',('" + username + "'))";
 		return clientMergerUploadRepo.insertCMEpmFileUpload(sql, paramList);
 	}
 
@@ -319,6 +329,38 @@ public class ClientMergerUploadServiceImpl implements ClientMergerUploadService 
 		 return clientMergerUploadRepo.insertBaseConsolidateUpload(sql, paramList);
 	}
 
+	public int uplDisSpool() {
 
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/ClientMargerAutomation/");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("ClientMergerDisbursalSpoolFile")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = clientMergerUploadRepo.uplDisSpoolFile(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
 
 }

@@ -1,10 +1,14 @@
 package com.prodata.Payoutprocess.repo.impl;
 
+import java.sql.CallableStatement;
+import java.sql.Connection;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+
+import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,6 +26,10 @@ public class ClientMergerUploadRepoImpl implements ClientMergerUploadRepo{
 
 	@Autowired
  	NamedParameterJdbcTemplate jdbcTemplate;
+	
+	@Autowired
+	private DataSource datasource;
+
 
 	
 	@Override
@@ -106,6 +114,25 @@ public class ClientMergerUploadRepoImpl implements ClientMergerUploadRepo{
  
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
+	}
+
+
+	@Override
+	public boolean uplDisSpoolFile(String string) {
+		try(Connection con = datasource.getConnection()) {
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplClientMergerSpoolFile](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+			con.close();
+
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+			
+			return false;
+		}
+		return true;
 	}
 
 }

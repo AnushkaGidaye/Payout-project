@@ -165,11 +165,30 @@ public class RegisterRepoImpl implements RegisterRepo {
 
  
 		
+//		jdbctemplate.update(
+//				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime)  select RLDGACCT,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME from [payout].[dbo].[RegisterMailFile]");
+//	
+	
+		jdbctemplate.update("delete  from [payout].[dbo].[RegisterMasterConso] where  upl_date = '" + today + "'");
 		jdbctemplate.update(
-				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime)  select RLDGACCT,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME from [payout].[dbo].[RegisterMailFile]");
+				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime,upl_date)  select RLDGACCT,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME,upl_date from [payout].[dbo].[RegisterMailFile]");
+
 		
-		jdbctemplate.update(
-				"update [payout].[dbo].[RegisterMasterConso] set upl_date = '" + today + "' where upl_date is null ");
+//		jdbctemplate.update("INSERT INTO [payout].[dbo].[RegisterMasterConso] \r\n"
+//			    + "    (policyNo, sacstyp, sacsCurBal, userProfile, datime)\r\n"
+//			    + "SELECT \r\n"
+//			    + "    RLDGACCT, SACSTYP, SACSCURBAL, USER_PROFILE, DATIME\r\n"
+//			    + "FROM \r\n"
+//			    + "    [payout].[dbo].[RegisterMailFile] AS rmf\r\n"
+//			    + "WHERE \r\n"
+//			    + "    NOT EXISTS (\r\n"
+//			    + "        SELECT 1\r\n"
+//			    + "        FROM [payout].[dbo].[RegisterMasterConso] AS rmc\r\n"
+//			    + "        WHERE rmc.policyNo = rmf.RLDGACCT\r\n"
+//			    + "    )");
+
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[RegisterMasterConso] set upl_date = '" + today + "' where upl_date is null ");
  		
 		jdbctemplate.update("delete from [payout].[dbo].[RegisterMasterConso] where sacstyp ='PS'");
 
@@ -310,7 +329,7 @@ public class RegisterRepoImpl implements RegisterRepo {
 	@Override
 	public List<Export_RegisterFile> RegisterMasterExportOKCase(String startdate, String enddate) {
 
-		final String query = " select policyNo,applicationNumber,policyStatus,productCode,sacstyp,sacsCurBal,userProfile,datime,todayDate,ageing,ageingBucket,mode,prn,payDate,authDate,remark,reason,accNo,ifscCode,nmCode,YesMode,oneRsName,cordysRemark,callDesc,recDate,ChqPolicyNo,chqCallId,tof,source,holdcallDesc,ownership,department,callId,clientNumber,customerName,assigneeId,assigneeName,deathDate,mwpa,TOTCustName,TOTPRN,clientId,reqnType,paymentReason,TOTAuthDate,statusDecision,TOTRemark,TOTFinalRemark,status,work,sampling,SamplingRemark,rsName,rsStatus,callSource,legalMis,baseNonBase from [payout].[dbo].[RegisterMasterConso] where upl_date between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select policyNo,applicationNumber,policyStatus,productCode,sacstyp,sacsCurBal,userProfile,datime,todayDate,ageing,ageingBucket,mode,prn,payDate,authDate,remark,reason,accNo,ifscCode,nmCode,YesMode,oneRsName,cordysRemark,callDesc,recDate,ChqPolicyNo,chqCallId,tof,source,holdcallDesc,ownership,department,callId,clientNumber,customerName,assigneeId,assigneeName,deathDate,mwpa,TOTCustName,TOTPRN,clientId,reqnType,paymentReason,TOTAuthDate,statusDecision,TOTRemark,TOTFinalRemark,status,work,sampling,SamplingRemark,rsName,rsStatus,callSource,legalMis,baseNonBase from [payout].[dbo].[RegisterMasterConso] where upl_date between '"+ startdate + "' and '" + enddate + "'";
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_RegisterFile>>() {
 
