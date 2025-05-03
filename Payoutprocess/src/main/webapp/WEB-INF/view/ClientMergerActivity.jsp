@@ -40,9 +40,15 @@
 <link rel="stylesheet" href="${ fontawesome }">
 <jsp:include page="freelookHeader.jsp"></jsp:include>
 
+<spring:url value="../js/ClientMerger.js" var="clientmergerjs" />
+<script src="${ clientmergerjs }"></script>
+
 <!-- <link href="../css/style.css" rel='stylesheet' type='text/css' />
  -->
 <link href="../css/leftnav.css" rel='stylesheet' type='text/css' />
+
+
+
 
 </head>
 <body>
@@ -101,6 +107,12 @@
 														style="margin-left: 50px; margin-top: 45px;"
 														formmethod="post" formmethod="post" value="Upload Report">
 												</div>
+												
+												</form>
+														<form action="../UploadClientMergerFile/upldisSpoolFile" method="post">
+															<button id="disbtn" name="disVal" class="upload"
+																value="disVal">Upload File</button>
+												</form>
 											</div>
 										</div>
 

@@ -1,6 +1,10 @@
 package com.prodata.Payoutprocess.Cncbased;
 
 import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 
 import javax.servlet.http.HttpSession;
 
@@ -237,6 +241,8 @@ public class CentralFileUploadController {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
+		
+		
 
 		if (cncVal.contains("cncVal")) {
 
@@ -375,19 +381,35 @@ public class CentralFileUploadController {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
+		
+	
+
 
 		if (disVal.contains("disVal")) {
 
 			int i;
 			i = uplserviceimpl.uplDisSpool();
 
-//			Jdbctemplate.update(
-//					"update [payout].[dbo].[tbl_disbursalspool9AM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_disbursalspool9AM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			
 			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool9AM] set upl_name = '" + userName + "'");
 			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+//					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
+
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
+			
+//
+//			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag9AM='Y'  where SpoolFlag9AM is null");
+			
+//			Jdbctemplate.update("DELETE FROM [tbl_ClientMergerdisbursalspool] WHERE   SpoolFlag9AM='Y'  and  CAST(upl_date AS DATE) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE)");
+		
+//			Jdbctemplate.update("delete from tbl_ClientMergerdisbursalspool where upl_date !=(select MAX (upl_date) from tbl_ClientMergerdisbursalspool where SpoolFlag9AM='Y')");
+
+			
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded sucessfully");
 			}else {
@@ -416,6 +438,14 @@ public class CentralFileUploadController {
 			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+//					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
+
+			
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
+
+//			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag4PM='Y'  where SpoolFlag4PM is null");
+			
 			if (i == 1) {
 		
 				m.addAttribute("validationMessage", "Disbursal Spool File 4PM uploaded sucessfully");
@@ -446,6 +476,13 @@ public class CentralFileUploadController {
 			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+//					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
+
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
+
+//			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag6PM='Y'  where SpoolFlag6PM is null");
+		
 			if (i == 1) {
 		
 				m.addAttribute("validationMessage", "Disbursal Spool File 6PM uploaded sucessfully");
@@ -476,6 +513,14 @@ public class CentralFileUploadController {
 			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+//					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
+//
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
+
+//			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag8PM='Y'  where SpoolFlag8PM is null");
+		
+			
 			if (i == 1) {
 		
 				m.addAttribute("validationMessage", "Disbursal Spool File 8PM uploaded sucessfully");

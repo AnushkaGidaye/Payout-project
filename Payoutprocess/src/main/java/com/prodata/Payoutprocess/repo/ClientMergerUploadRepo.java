@@ -32,4 +32,7 @@ public interface ClientMergerUploadRepo  {
 
 	String insertBaseConsolidateUpload(String sql, List<MapSqlParameterSource> paramList);
 
+	boolean uplDisSpoolFile(String string);
+
+
 }

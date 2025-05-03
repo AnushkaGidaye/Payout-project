@@ -33,7 +33,7 @@ $("#mifscCode").blur(
 //				type: "GET",
 //				dataType: 'json',
 //				url: "/Payoutprocess/LoanDE/getIfscDetails",
-//				data: Str,
+//			F	data: Str,
 //				cache: false,
 //				success: function(data) {
 //					$("#mergeifsc").val(data.mergeIfsc),

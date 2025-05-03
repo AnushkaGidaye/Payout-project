@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+import com.prodata.Payoutprocess.Service.impl.ClientMergerUploadServiceImpl;
+import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ClientMergerRepo;
 
 @Controller
@@ -31,6 +33,9 @@ public class ClientMergerUploadFilesController {
 	@Autowired
 	ClientMergerRepo clientMergerRepo;
 
+	@Autowired
+	ClientMergerUploadServiceImpl clientMergerUploadServiceImpl;
+	
 	@Autowired
 	ApplicationContext context;
 
@@ -89,7 +94,6 @@ public class ClientMergerUploadFilesController {
 		}
 
 
-
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
@@ -142,5 +146,34 @@ public class ClientMergerUploadFilesController {
 
 		return "ClientMergerActivity";
 	}
+	
+	
+	@PostMapping("/upldisSpoolFile")
+	public String upldisSpool6PmFile(Model m, @RequestParam("disVal") String disVal, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (disVal.contains("disVal")) {
+
+			int i;
+			i = clientMergerUploadServiceImpl.uplDisSpool();
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set upl_name = '" + userName + "'");
+			if (i == 1) {
+		
+				m.addAttribute("validationMessage", "ClientMerger Disbursal Spool File  uploaded sucessfully");
+			
+			}else {
+				m.addAttribute("validationMessage", "ClientMerger Disbursal Spool File  uploaded Unsucessfully");
+			}
+
+		}
+
+		return "ClientMergerActivity";
+	}
+
 
 }

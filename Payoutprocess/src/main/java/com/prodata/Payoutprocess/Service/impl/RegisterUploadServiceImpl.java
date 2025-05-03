@@ -604,20 +604,22 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		@Override
 		public String insertRegisterMail(List<MapSqlParameterSource> paramList, HttpSession s) {
 			
-			Date date = Calendar.getInstance().getTime();
-			DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
-			String today = Formatter.format(date);
-			
+//			Date date = Calendar.getInstance().getTime();
+//			DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+//			String today = Formatter.format(date);
 		
+			UserModel user = (UserModel) s.getAttribute("user");
+			String username = user.getEmpid();
+
 		jdbctemplate.update("truncate table [payout].[dbo].[RegisterMailFile]");
 		
 		String sql = "INSERT INTO [payout].[dbo].[RegisterMailFile] " +
 	             "(RLDGCOY, SACSCODE, RLDGPFX, RLDGACCT, ORIGCURR, SACSTYP, SACSCURBAL, USER_PROFILE, " +
-	             "JOB_NAME, DATIME, STATCODE) " +
+	             "JOB_NAME, DATIME, STATCODE,[upl_date],[upl_name]) " +
 	             "VALUES (:rldgcoy, :sacsCode, :rldgPfx, :rldgAcct, :origCurr, :sacsTyp, :sacsCurBal, :userProfile, " +
-	             ":jobName, :datime, :statCode)";
+	             ":jobName, :datime, :statCode,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		
-		jdbctemplate.update("update [payout].[dbo].[RegisterMailFile] set upl_date = '"+today+"'");
+//		jdbctemplate.update("update [payout].[dbo].[RegisterMailFile] set upl_date = '"+today+"'");
 		
 		return registerUploadRepo.insertRegisterMail(sql, paramList);
 	}
