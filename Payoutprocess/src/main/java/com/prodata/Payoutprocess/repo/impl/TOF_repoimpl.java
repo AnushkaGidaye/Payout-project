@@ -239,8 +239,11 @@ public class TOF_repoimpl implements TOF_repo {
 
 	@Override
 	public int getCncCount() {
+//		return jdbctemplate.queryForObject(
+//				"select count(*) from [payout].[dbo].[cncfile] where upl_date = convert(varchar, getdate(), 23) and Mapp_Flag='Mapped'",
+//				Integer.class);
 		return jdbctemplate.queryForObject(
-				"select count(*) from [payout].[dbo].[cncfile] where upl_date = convert(varchar, getdate(), 23) and Mapp_Flag='Mapped'",
+				"select count(*) from [payout].[dbo].[cncfile] where upl_date = convert(varchar, getdate(), 23) and calltype='Transfer of Funds'",
 				Integer.class);
 
 	}
