@@ -51,6 +51,8 @@ public class TargetBoFileupl implements FileProcessor {
 				String custfullname = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 				String custindicator = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 				Double dateofdeath = row.getCell(8) != null ? row.getCell(8).getNumericCellValue() : 0;
+				String productCode = row.getCell(6) != null ? row.getCell(9).getStringCellValue() : "";
+				String statCode = row.getCell(7) != null ? row.getCell(10).getStringCellValue() : "";
 				
 //				List<String> targetcontractno = tofuplservices.targetcontractno();
 
@@ -63,7 +65,7 @@ public class TargetBoFileupl implements FileProcessor {
 				
 
 				tofuplservices.targetBoOutput(contractno, assignedid, assignedname, clientnumber, policystatus,
-						suspenseamt, custfullname, custindicator, dateofdeath, paramList);
+						suspenseamt, custfullname, custindicator, dateofdeath,productCode,statCode, paramList);
 			}
 			
 		

@@ -24,8 +24,8 @@ public interface FinopsMisService {
 
 	public void insertassigntome(String callid, String custtype, String recvddate, String recvdtime, String dateassign,
 			String timeassign, String assignedby, String callcategory, String mastercalltype, String calltype,
-			String subtype, String owner, Double committat, String escdate, String tracker, String callsourceref,
-			String state, Double aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
+			String subtype, String owner, String committat, String escdate, String tracker, String callsourceref,
+			String state, String aging, String aginghhmm, String hni, String prodcode, String nri, String applicationno,
 			String policyno, String channelDescription, List<MapSqlParameterSource> paramList);
 
 	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s);

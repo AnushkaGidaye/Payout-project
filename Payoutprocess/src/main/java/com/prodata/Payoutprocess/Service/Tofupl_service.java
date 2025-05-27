@@ -28,7 +28,7 @@ public interface Tofupl_service {
 			String channel13, String channel, String targetchannel10, String targetchannel10final,
 			String targetchannel13, String targetchannel13final, String targetstructure,
 			String targetproductcategoryfinal, String salezone, String salestate, String approver, String approver2,
-			String approvaldnprenewal, Double fv, Double sv, List<MapSqlParameterSource> list);
+			String approvaldnprenewal, String fv, String sv, List<MapSqlParameterSource> list);
 
 	public String tioreportquery();
 
@@ -49,7 +49,7 @@ public interface Tofupl_service {
 	public String insertbofile(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertbofile(String contractno, String assignedid, String assignedname, String clientnumber,
-			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,
+			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,String productCode,String statCode,
 			List<MapSqlParameterSource> list);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
@@ -57,7 +57,7 @@ public interface Tofupl_service {
 	public String targetBoOutput(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void targetBoOutput(String contractno, String assignedid, String assignedname, String clientnumber,
-			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,
+			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,String productCode,String statCode,
 			List<MapSqlParameterSource> list);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------

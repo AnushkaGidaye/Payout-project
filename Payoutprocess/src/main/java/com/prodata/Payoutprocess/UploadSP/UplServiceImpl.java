@@ -202,8 +202,8 @@ public int uplIBankcnc() {
 	public int uplDisSpool() {
 
 		int flag = 0;
-		File directory = new File("C:\\ChequeAutomation\\");
-//        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
 
 		File file = null;
@@ -237,8 +237,8 @@ public int uplIBankcnc() {
 	public int uplDis4PMSpool() {
 
 		int flag = 0;
-		File directory = new File("C:\\ChequeAutomation\\");
-//        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
 
 		File file = null;
@@ -271,8 +271,8 @@ public int uplIBankcnc() {
 	public int uplDis6PMSpool() {
 
 		int flag = 0;
-		File directory = new File("C:\\ChequeAutomation\\");
-//        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
 
 		File file = null;
@@ -306,8 +306,8 @@ public int uplIBankcnc() {
 	public int uplDis8PMSpool() {
 
 		int flag = 0;
-		File directory = new File("C:\\ChequeAutomation\\");
-//        File directory = new File("//192.168.6.211/upload/Payout Upload/");
+//		File directory = new File("C:\\ChequeAutomation\\");
+        File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
 
 		File file = null;

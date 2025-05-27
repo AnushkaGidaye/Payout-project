@@ -78,9 +78,9 @@ public class SprcAssigFinopsMIsUplConto implements UploadProcessor {
 				
 //				Double suspensAmt = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
 
-				Double committat = row.getCell(12).getNumericCellValue();
-//		        String committat = row.getCell(12).getStringCellValue().equals("null") ? ""
-//						: row.getCell(12).getStringCellValue();
+//				Double committat = row.getCell(12).getStringCellValue();
+		        String committat = row.getCell(12).getStringCellValue().equals("null") ? ""
+						: row.getCell(12).getStringCellValue();
 				
 				XSSFCell cellescdate = row.getCell(13);
 				String escdate = (cellescdate == null || "null".equals(cellescdate.getRawValue())) ? "" : cellescdate.getRawValue();
@@ -102,11 +102,12 @@ public class SprcAssigFinopsMIsUplConto implements UploadProcessor {
 //
 //				String state = row.getCell(16).getStringCellValue().equals("null") ? ""
 //						: row.getCell(16).getStringCellValue();
-				Double aging = row.getCell(17).getNumericCellValue();
-//				String aging = row.getCell(17).getStringCellValue().equals("null") ? ""
-//						: row.getCell(17).getStringCellValue();
+//				Double aging = row.getCell(17).getNumericCellValue();
+				String aging = row.getCell(17).getStringCellValue().equals("null") ? ""
+						: row.getCell(17).getStringCellValue();
 				XSSFCell cellaginghhmm = row.getCell(18);
-				String aginghhmm = (cellaginghhmm == null || cellaginghhmm.getStringCellValue().equals("null")) ? "" : cell.getStringCellValue();
+//				String aginghhmm = (cellaginghhmm == null || cellaginghhmm.getStringCellValue().equals("null")) ? "" : cell.getStringCellValue();
+				String aginghhmm = (cell == null || "null".equals(cell.getRawValue())) ? "" : cell.getRawValue();
 
 //				String aginghhmm = row.getCell(18).getStringCellValue().equals("null") ? ""
 //						: row.getCell(18).getStringCellValue();
