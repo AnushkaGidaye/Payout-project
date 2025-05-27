@@ -320,12 +320,12 @@
 
 
 
-												<!-- 												<div class="col-sm-3 col-md-3"> -->
+																								<div class="col-sm-3 col-md-3">
 
-<!-- 																									<a class="custom" href="../tofprocess/tofpage" -->
-<!-- 																										data-bs-auto-close="outside">TOF</a> -->
+																									<a class="custom" href="../tofprocess/tofpage"
+																										data-bs-auto-close="outside">TOF</a>
 
-												<!-- 												</div> -->
+																								</div>
 
 												<div class="col-sm-3 col-md-3">
 
@@ -758,8 +758,8 @@
 																value="cheqVal">Upload File</button>
 														</form>
 														<form action="../Upload/upldisSpoolFile" method="post">
-															<button id="disbtn" name="disVal" class="upload"
-																value="disVal">Upload File</button>
+															<button id="disbtn" name="dis9Val" class="upload"
+																value="dis9Val">Upload File</button>
 														</form>
 															<form action="../Upload/upldisSpool4PmFile" method="post">
 															<button id="dis4btn" name="disVal" class="upload"

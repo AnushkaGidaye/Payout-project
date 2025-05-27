@@ -51,7 +51,7 @@ public class Tofuplcontroller {
 
 		if ("Tio Report".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(ToiReportFileupl.class);
+			fileProcessor = context.getBean(ToiReportFileupl.class);  // done 
 
 		} else if ("Nastie Output".equalsIgnoreCase(dropdownfiles)) {
 
@@ -68,6 +68,10 @@ public class Tofuplcontroller {
 		} else if ("LPPS File".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Lppsfileupl.class);
+
+		}else if ("LPPS New File".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(TofLppsCon.class);
 
 		}
 
@@ -130,6 +134,10 @@ public class Tofuplcontroller {
 		}else if (response.equals("prn sucess")) {
 
 			model.addAttribute("validationMessage", "PRN No. Sucessfully Uploaded ...!");
+
+		}else if (response.equals("lppsSucess")) {
+
+			model.addAttribute("validationMessage", "Lpps New File Sucessfully Uploaded ...!");
 
 		}
 

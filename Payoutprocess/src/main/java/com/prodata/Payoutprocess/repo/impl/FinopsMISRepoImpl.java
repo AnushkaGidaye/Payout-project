@@ -87,10 +87,13 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update a set a.AssignAging=b.Ageing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.DaysAssignAgeing=b.Days");
 		
+		
 		jdbctemplate.update(
 				"update a set a.Ageing=b.Ageing,a.bodAging=b.BodAgeing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.Days=b.Days");
 		
 		
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set Ageing='> 15 Days'  where Days > 1000");
+
 		jdbctemplate.update("WITH MaxAuthDateCTE AS (\r\n"
 				+ "    SELECT \r\n"
 				+ "        ContractNo, \r\n"
@@ -131,7 +134,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 		jdbctemplate.update(
 				"update a set a.PrnSpool=b.REQNNO from [payout].[dbo].[tbl_FinopsMISBaseFile]  a, [payout].[dbo].[tbl_disbursalspool] b where a.Policyno=b.CHDRNUM");
-	jdbctemplate.update("update a set a.StopCallID=b.CallId,a.STOPPAYMENTSTATUS=b.PRNNo from  [payout].[dbo].[tbl_FinopsMISBaseFile]  a,[payout].[dbo].[tbl_StopPaymentFinops] b where a.Callid=b.CallId");
+	   jdbctemplate.update("update a set a.StopCallID=b.CallId,a.STOPPAYMENTSTATUS=b.PRNNo from  [payout].[dbo].[tbl_FinopsMISBaseFile]  a,[payout].[dbo].[tbl_StopPaymentFinops] b where a.Callid=b.CallId");
 		jdbctemplate.update(
 				"update a set a.OwnerWiseSubtypes=b.OwnerwiseSubtypes,a.OWNERSHIP=b.OWNERSHIP,a.PD_OWNERSHIP=b.PDOWNERSHIP from [payout].[dbo].[tbl_FinopsMISBaseFile] a, [payout].[dbo].[tbl_FinopsOwnership] b  where a.subtype=b.subtype");
 
@@ -234,8 +237,6 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile]  set ChannelDescription='Other Channel' where ChannelDescription is null");
 	   
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing-Hold Release Today' ,FinalREMARK='WIP',HOLD=null,HOLDReason='null' where HOLD like 'spl%' and (Days not in ('0','1','2','3') or Prodcode like 'G%' or ChannelDescription='ICICI Channel')");
-		
-		
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI'  where UNCLAIMSTATUS='Belong to CAMS'");
 		

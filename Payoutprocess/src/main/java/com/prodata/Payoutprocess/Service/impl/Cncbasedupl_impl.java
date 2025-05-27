@@ -161,6 +161,42 @@ public class Cncbasedupl_impl implements Cncbasedupl_service{
 		paramList.add(param);
 	}
 	// ========================================================================================================================
+	
+	@Override
+	public String lppsTofFileUplaod(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_TOFLPPS]");
+		String sql = "insert into [payout].[dbo].[tbl_TOFLPPS] ([Contract_Number],[Client_Number],[Sacscode],[Sacstyp],[Sacscurbal],[Tran_Date],[Product_Code],[Product_Name],[Job_Name],[User_Profile],[Current_data],[Day],[Channel_Description_9],[Srcebus],[upl_date],[upl_name]) values(:contractnumber,:clientnumber,:sacscode,:sacstyp,:sacscurbal,:trandate,:productcode,:productname,:jobname,:userprofile,:currentdata,:day,:channeldescription,:srcebus,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+		return uplfilerepo.insertlppsfile(sql, paramList);
+	}
+
+	@Override
+	public void lppsTofFileUplaod(String contractnumber, String clientnumber, String sacscode, String sacstyp,
+			String sacscurbal, Double trandate, String productcode, String productname, String jobname,
+			String userprofile, String currentdata, String day, String channeldescription, String srcebus,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractnumber", contractnumber);
+		param.addValue("clientnumber", clientnumber);
+		param.addValue("sacscode", sacscode);
+		param.addValue("sacstyp", sacstyp);
+		param.addValue("sacscurbal", sacscurbal);
+		param.addValue("trandate", trandate);
+		param.addValue("productcode", productcode);
+		param.addValue("productname", productname);
+		param.addValue("jobname", jobname);
+		param.addValue("userprofile", userprofile);
+		param.addValue("currentdata", currentdata);
+		param.addValue("day", day);
+		param.addValue("channeldescription", channeldescription);
+		param.addValue("srcebus", srcebus);
+		paramList.add(param);
+	}
+	// ========================================================================================================================
 
 	@Override
 	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -470,5 +506,7 @@ public class Cncbasedupl_impl implements Cncbasedupl_service{
 				+ username + "'))";
 		return uplfilerepo.inertchequetot(sql, paramList);
 	}
+
+
 
 }

@@ -39,6 +39,12 @@ public interface Cncbasedupl_service {
 			String sacstyp, Double sacscurbal, String userprofile, String jobname, String datime, String statcode,
 			List<MapSqlParameterSource> list);
 
+	
+	public String lppsTofFileUplaod(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void lppsTofFileUplaod(String contractnumber, String clientnumber, String sacscode, String sacstyp, String sacscurbal,
+			Double trandate, String productcode, String productname, String jobname, String userprofile, String currentdata,String day, String channeldescription,String srcebus,
+			List<MapSqlParameterSource> list);
 	// ========================================================================================================================
 
 	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s);

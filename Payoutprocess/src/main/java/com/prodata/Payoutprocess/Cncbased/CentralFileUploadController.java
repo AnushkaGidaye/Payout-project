@@ -377,7 +377,7 @@ public class CentralFileUploadController {
 	}
 
 	@PostMapping("/upldisSpoolFile")
-	public String upldisSpoolFile(Model m, @RequestParam("disVal") String disVal, HttpSession s) {
+	public String upldisSpoolFile(Model m, @RequestParam("dis9Val") String dis9Val, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
@@ -385,7 +385,7 @@ public class CentralFileUploadController {
 	
 
 
-		if (disVal.contains("disVal")) {
+		if (dis9Val.contains("dis9Val")) {
 
 			int i;
 			i = uplserviceimpl.uplDisSpool();

@@ -53,7 +53,7 @@ public class Tofupl_impl implements Tofupl_service {
 			String channel13, String channel, String targetchannel10, String targetchannel10final,
 			String targetchannel13, String targetchannel13final, String targetstructure,
 			String targetproductcategoryfinal, String salezone, String salestate, String approver, String approver2,
-			String approvaldnprenewal, Double fv, Double sv, List<MapSqlParameterSource> paramList) {
+			String approvaldnprenewal, String fv, String sv, List<MapSqlParameterSource> paramList) {
 
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("callid", callid);
@@ -189,10 +189,12 @@ public class Tofupl_impl implements Tofupl_service {
 		jdbctemplate.update(
 				"update a set a.mainageing=b.ageing from [payout].[dbo].[TI Report] a,  [payout].[dbo].[ageingformat] b  where a.days=b.days");
 		
-		jdbctemplate.update(
-				"update [payout].[dbo].[TI Report] set Recvddate = FORMAT(cast(Recvddate as date),'dd-MM-yyyy') where Dateflag is NULL");
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[TI Report] set Recvddate = FORMAT(cast(Recvddate as date),'dd-MM-yyyy') where Dateflag is NULL");
 
-		
+	// change by priti
+		jdbctemplate.update(
+				"update [payout].[dbo].[TI Report] set Recvddate = FORMAT(cast(Recvddate as date),'dd-MM-yyyy') where Dateflag is NULL AND ISDATE(Recvddate) = 1");
 		
 		// ------------------------------------------------------------------------------------------- Tof file upload summary cnc-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -317,14 +319,14 @@ public class Tofupl_impl implements Tofupl_service {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 		jdbctemplate.update("truncate table [payout].[dbo].[BoTof]");
-		String sql = "insert into [payout].[dbo].[BoTof]([contractno],[assigneeid],[assigneename],[clientno],[policystatus],[suspenseamt],[custfullname],[custindicator],[dateofdeathe],upl_name,upl_date) values (:contractno,:assignedid,:assignedname,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath,'"
+		String sql = "insert into [payout].[dbo].[BoTof]([contractno],[assigneeid],[assigneename],[clientno],[policystatus],[suspenseamt],[custfullname],[custindicator],[dateofdeathe],[productCode],[statCode],upl_name,upl_date) values (:contractno,:assignedid,:assignedname,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath,:productCode,:statCode,'"
 				+ username + "',(SELECT CAST( GETDATE() AS Date )))";
 		return tofrepo.insertbofile(sql, paramList);
 	}
 
 	@Override
 	public void insertbofile(String contractno, String assignedid, String assignedname, String clientnumber,
-			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,
+			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,String productCode ,String statCode ,
 			List<MapSqlParameterSource> paramList) {
 
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -338,6 +340,8 @@ public class Tofupl_impl implements Tofupl_service {
 		param.addValue("policystatus", policystatus);
 		param.addValue("custindicator", custindicator);
 		param.addValue("dateofdeath", dateofdeath);
+		param.addValue("productCode", productCode);
+		param.addValue("statCode", statCode);
 		paramList.add(param);
 
 	}
@@ -350,14 +354,14 @@ public class Tofupl_impl implements Tofupl_service {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 		jdbctemplate.update("truncate table [payout].[dbo].[TargetBoTof]");
-		String sql = "insert into [payout].[dbo].[TargetBoTof]([contractno],[assigneeid],[assigneename],[clientno],[policystatus],[suspenseamt],[custfullname],[custindicator],[dateofdeathe],upl_name,upl_date) values (:contractno,:assignedid,:assignedname,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath,'"
+		String sql = "insert into [payout].[dbo].[TargetBoTof]([contractno],[assigneeid],[assigneename],[clientno],[policystatus],[suspenseamt],[custfullname],[custindicator],[dateofdeathe],[productCode],[statCode],upl_name,upl_date) values (:contractno,:assignedid,:assignedname,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath,:productCode,:statCode,'"
 				+ username + "',(SELECT CAST( GETDATE() AS Date )))";
 		return tofrepo.insertbofile(sql, paramList);
 	}
 
 	@Override
 	public void targetBoOutput(String contractno, String assignedid, String assignedname, String clientnumber,
-			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,
+			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,String productCode,String statCode,
 			List<MapSqlParameterSource> paramList) {
 
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -371,7 +375,9 @@ public class Tofupl_impl implements Tofupl_service {
 		param.addValue("policystatus", policystatus);
 		param.addValue("custindicator", custindicator);
 		param.addValue("dateofdeath", dateofdeath);
-		paramList.add(param);
+		param.addValue("productCode", productCode);
+        param.addValue("statCode", statCode);
+        paramList.add(param);
 
 	}
 
@@ -386,7 +392,7 @@ public class Tofupl_impl implements Tofupl_service {
 	@Override
 	public List<String> approver1List() {
 
-		return jdbctemplate.queryForList("select [Name] from [payout].[dbo].[Approver1]", String.class);
+		return jdbctemplate.queryForList("select [Name] from [payout].[dbo].select [Name] from [payout].[dbo].[Approver1]", String.class);
 
 	}
 

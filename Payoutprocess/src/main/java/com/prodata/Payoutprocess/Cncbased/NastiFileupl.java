@@ -49,8 +49,8 @@ public class NastiFileupl implements FileProcessor {
 				
 				String status = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
 				String rundate = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
-				String starttime = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
-				String endtime = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
+				String starttime = row.getCell(2) != null ? row.getCell(2).getRawValue() : "";
+				String endtime = row.getCell(3) != null ? row.getCell(3).getRawValue() : "";
 				String messages = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
 				String messagedata = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 				String contno = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
