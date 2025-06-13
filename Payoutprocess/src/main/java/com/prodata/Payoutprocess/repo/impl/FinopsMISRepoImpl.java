@@ -5,7 +5,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.ListableBeanFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -255,9 +254,14 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update a set a.PayoutSpoc=b.PayoutSpoc from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsMisSPOCNonRegOther] b where a.OwnerWiseSubtypes=b.RegulatorySubType and a.RegulatoryTAT='Non Regulatory' and a.ChannelDescription='Other Channel'");
 
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Dinesh Rajbhar' ,OWNERSHIP='CAMS - MUMBAI',OwnerWiseSubtypes=CONCAT (OwnerWiseSubtypes,' (GL)')  "
+//				+ "where PD_OWNERSHIP='Priya P' and ChannelDescription='ICICI Channel' and OwnerWiseSubtypes in ('New Business Refund','Freelook & Refund of Premium')");
+
+		//--Query Change 12-06-2025
+		
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Dinesh Rajbhar' ,OWNERSHIP='CAMS - MUMBAI',OwnerWiseSubtypes=CONCAT (OwnerWiseSubtypes,' (GL)')  "
-				+ "where PD_OWNERSHIP='Priya P' and ChannelDescription='ICICI Channel' and OwnerWiseSubtypes in ('New Business Refund','Freelook & Refund of Premium')");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='DATAMATICS' ,OWNERSHIP='DATAMATICS' where PD_OWNERSHIP='Priya P' and ChannelDescription='ICICI Channel' and OwnerWiseSubtypes in ('New Business Refund','Freelook & Refund of Premium')");
 	
 		
 	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set PayoutSpoc='Dinesh Rajbhar' where  OwnerWiseSubtypes in ('New Business Refund (GL)','Freelook & Refund of Premium (GL)')");
