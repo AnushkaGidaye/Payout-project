@@ -1991,6 +1991,15 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set current_status='Call Closed',status='Call Closed' where [payout].[dbo].[cheque_reprocessing_revalidation].callid not in (select callid from cncfile)");
 
+		jdbctemplate.update("INSERT INTO tbl_cheque_reprocessing_revalidationBakup\r\n"
+				+ "SELECT * \r\n"
+				+ "FROM cheque_reprocessing_revalidation AS source\r\n"
+				+ "WHERE NOT EXISTS (\r\n"
+				+ "    SELECT 1 \r\n"
+				+ "    FROM tbl_cheque_reprocessing_revalidationBakup AS target\r\n"
+				+ "    WHERE target.callid = source.callid\r\n"
+				+ ");\r\n"
+				+ "");
 
 		jdbctemplate.update(
 				"INSERT INTO [payout].[dbo].[ChequeReprocessingCallClose] (InwardDate, RecvdDate, Subtype, Callcategory, CallID,\r\n"
@@ -2007,7 +2016,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 //				"delete FROM [payout].[dbo].[cheque_reprocessing_revalidation]  WHERE currentdate != CONVERT(varchar, GETDATE(), 105) and  status='Call Closed'");
 
 		jdbctemplate.update("Delete FROM [payout].[dbo].[cheque_reprocessing_revalidation]  WHERE currentdate != CONVERT(varchar, GETDATE(), 105) and  status='Call Closed' and [payout].[dbo].[cheque_reprocessing_revalidation].callid not in (select callid from cncfile)");
-		jdbctemplate.update("");
+	
 		jdbctemplate.update("");
 		return false;
 

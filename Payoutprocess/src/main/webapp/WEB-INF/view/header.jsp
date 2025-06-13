@@ -143,6 +143,10 @@
                                    <li class="nav-item">
                                     <a class="nav-link" href="../recon/reconPage">Recon</a>
                                 </li>
+                                </li>
+                                   <li class="nav-item">
+                                    <a class="nav-link" href="../autoSampling/autoSamplingPage">Auto Sampling</a>
+                                </li>
                                 
                             </ul>
                         </li>
@@ -981,6 +985,44 @@
 							</div>
 						</li>
 
+						<li class="nav-item dropdown dropdown-mega position-static">
+							<a class="nav-link1 dropdown-toggle" href="#"
+							data-bs-toggle="dropdown" data-bs-auto-close="outside">&#128183;
+								<b>Recon</b>
+						</a>
+							<div class="dropdown-menu shadow">
+								<div class="mega-content px-md-4">
+									<div class="border container-fluid"
+										style="margin-left: 469px; width: fit-content;">
+										<div class="row">
+
+											<div class="col-sm-6 col-md-6">
+
+												<a class="custom" href="../BankRej/RcPage"
+													data-bs-auto-close="outside">Bank Rejection Recon MIS</a>
+
+											</div>
+<!-- 											<div class="col-sm-6 col-md-6"> -->
+
+<!-- 												<a class="custom" href="../PolicyBajar/PBPage" -->
+<!-- 													data-bs-auto-close="outside">Policy Bazar</a> -->
+
+
+<!-- 											</div> -->
+
+											<!-- 											<div class="col-sm-6 col-md-6"> -->
+
+											<!-- 												<a class="custom" href="../reOneAuthentication/RsOneStatus" -->
+											<!-- 													data-bs-auto-close="outside">&#8377 1 Status</a> -->
+
+											<!-- 											</div> -->
+
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</li>
 
 					</ul>
 				</div>
