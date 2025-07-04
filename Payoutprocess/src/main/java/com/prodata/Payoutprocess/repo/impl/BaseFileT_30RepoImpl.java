@@ -377,7 +377,9 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 			} else {
  
 				jdbctemplate.update(
-						"Update [payout].[dbo].[tbl_payoutfileT30] set T30_AccNo=? ,T30_sheet_BeneName=?, T30_onersaccno=?,T30_onersifsc=?,[T30_KYCName] = ? , [T30_bankProof_Name] = ? , [T30_namediscripancy] = ? ,  [T30_assignto] = ? , [T30_ProcessDate] = ? ,  T30_Flag = 'Y' , status = ? ,  [T30_finalRemarks] = 'OK TO PROCESS ONE RS' , [T30_Remarks] = 'OK TO PROCESS' ,   [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks='Partial OK'",
+						"Update [payout].[dbo].[tbl_payoutfileT30] set T30_AccNo=? ,T30_sheet_BeneName=?, T30_onersaccno=?,T30_onersifsc=?,[T30_KYCName] = ? , [T30_bankProof_Name] = ? , [T30_namediscripancy] = ? ,  "
+						+ "[T30_assignto] = ? , [T30_ProcessDate] = ? ,  T30_Flag = 'Y' , status = ? ,  [T30_finalRemarks] = 'OK TO PROCESS ONE RS' , "
+						+ "[T30_Remarks] = 'OK TO PROCESS' ,   [current_Status] = 'REONE DONE',Bank_Proof = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks='Partial OK'",
 						coinitiated.getT30_AccNo(),coinitiated.getT30_sheet_BeneName(),coinitiated.getT30_onersaccno(),coinitiated.getT30_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getCheckName(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getRemarks(),
@@ -534,7 +536,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT30] set T30_AccNo=? ,T30_sheet_BeneName=?,  T30_bank_remark=?,T30_bank_status=?,T30_onersaccno=?,T30_onersifsc=?,"
 						+ " [T30_discripancyreason] = ? , [T30_assignto] = ? , "
-								+ "[T30_ProcessDate] = ? ,  T30_Flag = 'D',T30_Remarks = 'Discrepacy',  T30_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
+								+ "[T30_ProcessDate] = ? ,  T30_Flag = 'D',T30_Remarks = 'Discrepancy',  T30_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
 								+ "  where contractno = ? ",
 								coinitiated.getT30_AccNo(), coinitiated.getT30_sheet_BeneName(), coinitiated.getBankRemarks(),
 								coinitiated.getBankStatus(), coinitiated.getT30_onersaccno(), coinitiated.getT30_onersifsc(),
@@ -584,7 +586,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 
 			jdbctemplate.update(
 
-					"Update [payout].[dbo].[tbl_payoutfileT30] set  T30_AccNo=? ,T30_sheet_BeneName=?, T30_onersaccno=?,T30_onersifsc=?, [T30_discripancyreason] = ? , [T30_assignto] = ? , [T30_ProcessDate] = ? ,  T30_Flag = 'D',T30_Remarks = 'Discrepacy',  T30_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
+					"Update [payout].[dbo].[tbl_payoutfileT30] set  T30_AccNo=? ,T30_sheet_BeneName=?, T30_onersaccno=?,T30_onersifsc=?, [T30_discripancyreason] = ? , [T30_assignto] = ? , [T30_ProcessDate] = ? ,  T30_Flag = 'D',T30_Remarks = 'Discrepancy',  T30_finalRemarks='DISCREPANCY', [current_Status] = 'DISCREPANCY POOL'"
 							+ "  where contractno = ? ",
 							coinitiated.getT30_AccNo(),coinitiated.getT30_sheet_BeneName(),coinitiated.getT30_onersaccno(),coinitiated.getT30_onersifsc(),coinitiated.getDiscripancytag(), coinitiated.getUsername(), coinitiated.getRemarkdate(),
 					coinitiated.getPolicyno());

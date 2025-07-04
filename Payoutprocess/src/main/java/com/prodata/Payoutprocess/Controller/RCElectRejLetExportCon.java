@@ -15,6 +15,7 @@ import javax.servlet.http.HttpSession;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.DataFormat;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
@@ -43,15 +44,135 @@ public class RCElectRejLetExportCon implements ExportProcessor {
 
 	@Autowired
 	RCBankRejRepo bankRejRepo;
+	
+	int prorow=0;
+	
+	
+private void 	  disbursalStatus(XSSFWorkbook workbook,XSSFSheet sheet1){
+		 
+	  prorow=0;
+	  
+	  
+	  String smsCount=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_RCBankRejBasefile] where finalRemark='SMS Sent'", String.class);
+	  
+	  String comnotsentCount=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_RCBankRejBasefile] where finalRemark='Communication Not Sent'", String.class);
+	  
+	  String total=jdbcTemplate.queryForObject("select COUNT(*) from [payout].[dbo].[tbl_RCBankRejBasefile] WHERE finalRemark IN ('SMS Sent', 'Communication Not Sent')", String.class);
+
+			  
+		XSSFRow rowHeader01 = sheet1.createRow(++prorow);
+		XSSFCell headerCell01 = rowHeader01.createCell(0);
+		XSSFCell headerCell02 = rowHeader01.createCell(1);
+
+		XSSFRow rowHeader02 = sheet1.createRow(++prorow);
+		XSSFCell headerCell03 = rowHeader02.createCell(0);
+		XSSFCell headerCell04 = rowHeader02.createCell(1);
+	
+		XSSFRow rowHeader03 = sheet1.createRow(++prorow);
+		XSSFCell headerCell05 = rowHeader03.createCell(0);
+		XSSFCell headerCell06 = rowHeader03.createCell(1);
+	
+		XSSFRow rowHeader04 = sheet1.createRow(++prorow);
+		XSSFCell headerCell07 = rowHeader04.createCell(0);
+		XSSFCell headerCell08 = rowHeader04.createCell(1);
+	
+	  
+
+		XSSFFont font30 = workbook.createFont();
+		font30.setFontName("Mulish SemiBold");
+		font30.setFontHeightInPoints((short) 11);
+		font30.setBold(false);
+
+		XSSFFont font31 = workbook.createFont();
+		font31.setFontName("Mulish SemiBold");
+		font31.setColor(IndexedColors.WHITE.getIndex());
+		font31.setBold(true);
+		font31.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt6 = workbook.createDataFormat();
+		CellStyle cellStyle31 = workbook.createCellStyle();
+		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+		XSSFCellStyle style30 = workbook.createCellStyle();
+		style30.setFont(font31);
+		style30.setDataFormat(fmt6.getFormat("@"));
+		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style30.setBorderTop(BorderStyle.THIN);
+		style30.setBorderBottom(BorderStyle.THIN);
+		style30.setBorderRight(BorderStyle.THIN);
+		style30.setBorderLeft(BorderStyle.THIN);
+
+		XSSFCellStyle style31 = workbook.createCellStyle();
+		style31.setFont(font30);
+		style31.setDataFormat(fmt6.getFormat("@"));
+		style31.setBorderTop(BorderStyle.THIN);
+		style31.setBorderBottom(BorderStyle.THIN);
+		style31.setBorderRight(BorderStyle.THIN);
+		style31.setBorderLeft(BorderStyle.THIN);
+		
+		
+		
+		XSSFCellStyle styleRighAlign = workbook.createCellStyle();
+		styleRighAlign.setFont(font30);
+		styleRighAlign.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAlign.setDataFormat(fmt6.getFormat("@"));
+		styleRighAlign.setBorderTop(BorderStyle.THIN);
+		styleRighAlign.setBorderBottom(BorderStyle.THIN);
+		styleRighAlign.setBorderRight(BorderStyle.THIN);
+		styleRighAlign.setBorderLeft(BorderStyle.THIN);
+		
+		XSSFCellStyle styleRighAligngt = workbook.createCellStyle();
+		styleRighAligngt.setFont(font31);
+		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+		styleRighAligngt.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		styleRighAligngt.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		styleRighAligngt.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+		styleRighAligngt.setBorderTop(BorderStyle.THIN);
+		styleRighAligngt.setBorderBottom(BorderStyle.THIN);
+		styleRighAligngt.setBorderRight(BorderStyle.THIN);
+		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
+
+		headerCell01.setCellValue("Row Labels");
+		headerCell01.setCellStyle(style30);
+
+		headerCell02.setCellValue("Count of Final Remark");
+		headerCell02.setCellStyle(style30);
+
+		headerCell03.setCellValue("SMS Sent");
+		headerCell03.setCellStyle(style31);
+
+		headerCell04.setCellValue(smsCount);
+		headerCell04.setCellStyle(style31);
+
+		headerCell05.setCellValue("Communication not sent");
+		headerCell05.setCellStyle(style31);
+
+		headerCell06.setCellValue(comnotsentCount);
+		headerCell06.setCellStyle(style31);
+
+		headerCell07.setCellValue("Grand Total");
+		headerCell07.setCellStyle(style30);
+
+		headerCell08.setCellValue(total);
+		headerCell08.setCellStyle(style30);
+
+
+	
+
+		
+
+}
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException {
 		XSSFWorkbook workbook = new XSSFWorkbook();
 
-		XSSFSheet sheet1 = workbook.createSheet("Table");
+		XSSFSheet sheet1 = workbook.createSheet("Summary");
 
-//		  disbursalStatus(workbook, sheet1);
+		  disbursalStatus(workbook, sheet1);
 
 		XSSFSheet sheet = workbook.createSheet("Rejection_Letter");
 		XSSFRow rowHeader = sheet.createRow(0);
@@ -415,9 +536,9 @@ public class RCElectRejLetExportCon implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//Upload/Bank Rejection Recon/Output/Electronic_Rejection_Letter" + today + ".xlsx")) {
+				"//192.168.6.211//Upload/Communication Recon Automation/Bank Rejection Recon/Output/Electronic_Rejection_Letter" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//Upload/Bank Rejection Recon/Output/Electronic_Rejection_Letter" + today + ".xlsx";
+			String fileName = "//192.168.6.211//Upload/Communication Recon Automation/Bank Rejection Recon/Output/Electronic_Rejection_Letter" + today + ".xlsx";
 			File file = new File(fileName);
 			// System.out.println("file name is............. " + file);
 			String filename = file.toString();

@@ -44,6 +44,14 @@ public class AutoSamplingExportController {
 
 				export = context.getBean(AutoSamplingExport.class);
 
+			}else if ("Company Export".equalsIgnoreCase(autoSamplingdropdown)) {   // done
+
+				export = context.getBean(ASCompanyExportController.class);
+
+			}else if ("customer Export".equalsIgnoreCase(autoSamplingdropdown)) {   // done
+				
+				export = context.getBean(ASCustomberExport.class);
+
 			}
 		
 			response = export.fileexport(s);

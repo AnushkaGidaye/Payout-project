@@ -292,7 +292,7 @@ public class ReversalReprocessFileConsoExport implements ReversalExport {
 				String.class);
 
 		
-		 String vol43=jdbctemplate.queryForObject("select COUNT(*)  from [payout].[dbo].[ReversalReprocess] where Vendor='PRODATA' and OWNERSHIP like '%Shrimant%' and [Aging Tat]='0-1 Days' and FinalReprocessStatus='Pending' and convert(date,ReprocessRequestDate,105) between '" + startdate + "' and '" + enddate + "'", String.class);
+		   String vol43=jdbctemplate.queryForObject("select COUNT(*)  from [payout].[dbo].[ReversalReprocess] where Vendor='PRODATA' and OWNERSHIP like '%Shrimant%' and [Aging Tat]='0-1 Days' and FinalReprocessStatus='Pending' and convert(date,ReprocessRequestDate,105) between '" + startdate + "' and '" + enddate + "'", String.class);
 			
 			String vol44=jdbctemplate.queryForObject("select COUNT(*)  from [payout].[dbo].[ReversalReprocess] where Vendor='PRODATA' and OWNERSHIP like '%Shrimant%' and [Aging Tat]='2-5 Days' and FinalReprocessStatus='Pending' and convert(date,ReprocessRequestDate,105) between '" + startdate + "' and '" + enddate + "'", String.class);
 

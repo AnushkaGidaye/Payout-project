@@ -50,20 +50,14 @@ public class RCElecRejLetterUploadCon implements UploadProcessor {
 //						break;
 
 				Double srNo = row.getCell(0).getNumericCellValue();
-				
-				Date dateOfPrinting = row.getCell(0).getDateCellValue(); 
-
-//				String dateOfPrinting ;
-//				if(row.getCell(1).getRawValue().equalsIgnoreCase("#N/A")) dateOfPrinting = "#N/A";
-//				else
-//					dateOfPrinting = row.getCell(1) == null ? ""  : row.getCell(1).getStringCellValue();
-				
-//              String dateOfPrinting = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String prnNo = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
+				Date dateOfPrinting = row.getCell(1).getDateCellValue();
+			    String prnNo ;
+							if(row.getCell(2).getRawValue().equalsIgnoreCase("#N/A")) prnNo = "#N/A";
+							else
+								prnNo = row.getCell(2) == null ? ""  : row.getCell(2).getStringCellValue();
 				String contractNo = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
 				String appNo = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
 				Double paymentAmount = row.getCell(5).getNumericCellValue();
-//				String paymentAmount = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
 				String bankAccountNumber = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
 				String nameOfBank = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 				String paymentType = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
@@ -71,7 +65,6 @@ public class RCElecRejLetterUploadCon implements UploadProcessor {
 				String status = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String rejectionReason = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
 				Date releaseDate = row.getCell(12).getDateCellValue(); 
-//				String releaseDate = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
 				String productCode = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
 				String productName = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
 				String payeeSalutation = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
