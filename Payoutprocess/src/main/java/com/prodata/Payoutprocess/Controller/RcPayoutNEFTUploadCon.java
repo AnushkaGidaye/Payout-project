@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Controller;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -53,13 +54,17 @@ public class RcPayoutNEFTUploadCon implements UploadProcessor {
 				if(row.getCell(2).getRawValue().equalsIgnoreCase("#N/A")) polno = "#N/A";
 				else
 					polno = row.getCell(2) == null ? ""  : row.getCell(2).getStringCellValue();
-				
 //				String polno = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 				String emailAdd = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-				String sentDate = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String transactionId = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
+//				String sentDate = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
+				Date sentDate = row.getCell(4).getDateCellValue(); 
+
+				Double transactionId = row.getCell(5).getNumericCellValue();
+//				String transactionId = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
 				String bounce = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String status = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
+				Double status = row.getCell(7).getNumericCellValue();
+
+//				String status = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
 				String remarks = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
 
 				elecRejService.insertPayoutNEFT(payty, payTyp, polno, emailAdd, sentDate, transactionId, bounce, status,

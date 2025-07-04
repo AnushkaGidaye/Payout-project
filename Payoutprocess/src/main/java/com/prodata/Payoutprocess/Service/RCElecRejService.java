@@ -24,8 +24,8 @@ public interface RCElecRejService {
 	// ==================================================================================================================
 	public String insertPayoutNEFT(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertPayoutNEFT(String payty, String payTyp, String polno, String emailAdd, String sentDate,
-			String transactionId, String bounce, String status, String remarks, List<MapSqlParameterSource> paramList);
+	public void insertPayoutNEFT(String payty, String payTyp, String polno, String emailAdd, Date sentDate,
+			Double transactionId, String bounce, Double status, String remarks, List<MapSqlParameterSource> paramList);
 	// ==================================================================================================================
 
 }

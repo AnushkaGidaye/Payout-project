@@ -51,6 +51,317 @@ public class AutoSamplingExport implements AutoExportProcessor {
 
 	int prorow = 0;
 
+	
+	private void finalSummary(XSSFWorkbook workbook, XSSFSheet sheet2) {
+
+
+		prorow = 0;
+
+		XSSFRow rowHeader01 = sheet2.createRow(++prorow);
+		XSSFCell headerCell1 = rowHeader01.createCell(0);
+		XSSFCell headerCell2 = rowHeader01.createCell(1);
+		XSSFCell headerCell3 = rowHeader01.createCell(2);
+		XSSFCell headerCell4 = rowHeader01.createCell(3);
+		XSSFCell headerCell5 = rowHeader01.createCell(4);
+
+		XSSFFont font30 = workbook.createFont();
+		font30.setFontName("Mulish SemiBold");
+		font30.setFontHeightInPoints((short) 11);
+		font30.setBold(false);
+
+		XSSFFont font31 = workbook.createFont();
+		font31.setFontName("Mulish SemiBold");
+		font31.setColor(IndexedColors.WHITE.getIndex());
+		font31.setBold(true);
+		font31.setFontHeightInPoints((short) 11);
+
+		XSSFFont font32 = workbook.createFont();
+		font32.setFontName("Mulish SemiBold");
+		font32.setBold(true);
+		font32.setFontHeightInPoints((short) 11);
+
+		DataFormat fmt6 = workbook.createDataFormat();
+		CellStyle cellStyle31 = workbook.createCellStyle();
+		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+
+		XSSFCellStyle style30 = workbook.createCellStyle();
+		style30.setFont(font31);
+		style30.setDataFormat(fmt6.getFormat("@"));
+		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		style30.setBorderTop(BorderStyle.THIN);
+		style30.setBorderBottom(BorderStyle.THIN);
+		style30.setBorderRight(BorderStyle.THIN);
+		style30.setBorderLeft(BorderStyle.THIN);
+		// sheet1.addMergedRegion(CellRangeAddress.valueOf("E2:H2"));
+
+		XSSFCellStyle style32 = workbook.createCellStyle();
+		style32.setFont(font32);
+		style32.setDataFormat(fmt6.getFormat("@"));
+//		style32.setFillForegroundColor(IndexedColors.BLACK.getIndex());
+//        style32.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        style32.setBorderTop(BorderStyle.THIN);
+		style32.setBorderBottom(BorderStyle.THIN);
+		style32.setBorderRight(BorderStyle.THIN);
+		style32.setBorderLeft(BorderStyle.THIN);
+
+		XSSFCellStyle style31 = workbook.createCellStyle();
+		style31.setFont(font30);
+		style31.setDataFormat(fmt6.getFormat("@"));
+		style31.setBorderTop(BorderStyle.THIN);
+		style31.setBorderBottom(BorderStyle.THIN);
+		style31.setBorderRight(BorderStyle.THIN);
+		style31.setBorderLeft(BorderStyle.THIN);
+
+		XSSFCellStyle styleRighAlign = workbook.createCellStyle();
+		styleRighAlign.setFont(font30);
+		styleRighAlign.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAlign.setDataFormat(fmt6.getFormat("@"));
+		styleRighAlign.setBorderTop(BorderStyle.THIN);
+		styleRighAlign.setBorderBottom(BorderStyle.THIN);
+		styleRighAlign.setBorderRight(BorderStyle.THIN);
+		styleRighAlign.setBorderLeft(BorderStyle.THIN);
+
+		XSSFCellStyle styleRighAlignICOTH = workbook.createCellStyle();
+		styleRighAlignICOTH.setFont(font32);
+		styleRighAlignICOTH.setDataFormat(fmt6.getFormat("@"));
+		styleRighAlignICOTH.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+		styleRighAlignICOTH.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		styleRighAlignICOTH.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAlignICOTH.setBorderTop(BorderStyle.THIN);
+		styleRighAlignICOTH.setBorderBottom(BorderStyle.THIN);
+		styleRighAlignICOTH.setBorderRight(BorderStyle.THIN);
+		styleRighAlignICOTH.setBorderLeft(BorderStyle.THIN);
+
+		XSSFCellStyle styleRighAligngt = workbook.createCellStyle();
+		styleRighAligngt.setFont(font31);
+		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+		styleRighAligngt.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		styleRighAligngt.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		styleRighAligngt.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAligngt.setBorderTop(BorderStyle.THIN);
+		styleRighAligngt.setBorderBottom(BorderStyle.THIN);
+		styleRighAligngt.setBorderRight(BorderStyle.THIN);
+		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
+
+		headerCell1.setCellValue("Sr No.");
+		headerCell1.setCellStyle(style30);
+
+		headerCell2.setCellValue("Final Remarks");
+		headerCell2.setCellStyle(style30);
+
+		headerCell3.setCellValue("Total");
+		headerCell3.setCellStyle(style30);
+
+		headerCell4.setCellValue("Actionable");
+		headerCell4.setCellStyle(style30);
+
+		headerCell5.setCellValue("Actionable Team");
+		headerCell5.setCellStyle(style30);
+
+		String coipaymnetcount = jdbcTemplate.queryForObject(
+				"select COUNT(*) as count from  tbl_AutoSamplingBase where (VENDOR_NAME in ('PRO DATA','PRODATA','') or VENDOR_NAME is null) and  Final_Remaks='COMPANY INTIATED PAYMENT'",
+				String.class);
+
+		XSSFRow rowHeaderpdc = sheet2.createRow(++prorow);
+		XSSFCell headerCellPdMu1 = rowHeaderpdc.createCell(0);
+		XSSFCell headerCellPdMu2 = rowHeaderpdc.createCell(1);
+		XSSFCell headerCellPdMu3 = rowHeaderpdc.createCell(2);
+		XSSFCell headerCellPdMu4 = rowHeaderpdc.createCell(3);
+		XSSFCell headerCellPdMu5 = rowHeaderpdc.createCell(4);
+
+		headerCellPdMu1.setCellValue("1");
+		headerCellPdMu1.setCellStyle(style32);
+
+		headerCellPdMu2.setCellValue("COMPANY INTIATED PAYMENT");
+		headerCellPdMu2.setCellStyle(style32);
+
+		headerCellPdMu3.setCellValue(coipaymnetcount);
+		headerCellPdMu3.setCellStyle(style32);
+
+		headerCellPdMu4.setCellValue("");
+		headerCellPdMu4.setCellStyle(style32);
+
+		headerCellPdMu5.setCellValue("");
+		headerCellPdMu5.setCellStyle(style32);
+
+//			COMPANY INTIATED PAYMENT list 
+
+		int coiCount = 0;
+		String remarkFinal = "";
+		String actionable = "";
+
+		List<AutoSamplingModel> coiPayList = autoSamplingRepoImpl.coiPayList();
+		List<AutoSamplingModel> coiLi = new ArrayList<>();
+
+		for (int indx = 0; indx < coiPayList.size(); indx++) {
+
+			AutoSamplingModel current = coiPayList.get(indx);
+			if (current == null)
+				continue;
+
+			if (!remarkFinal.equalsIgnoreCase(current.getPayType()) && !remarkFinal.equals("")) {
+				// Add previous group''
+				  
+				AutoSamplingModel model = new AutoSamplingModel();
+				model.setFinalRemaks("COMPANY INITIATED PAYMENT");
+				model.setPayType(remarkFinal);
+				model.setCount(coiCount);
+				model.setActionable(actionable);
+				coiLi.add(model);
+				
+				// Reset counter
+				coiCount = 0;
+			}
+
+			// Update counters
+			remarkFinal = current.getPayType();
+			actionable = current.getActionable();
+			coiCount += current.getCount();
+		}
+
+		// Add last group
+		if (!remarkFinal.equals("")) {
+			AutoSamplingModel model = new AutoSamplingModel();
+			model.setFinalRemaks("COMPANY INITIATED PAYMENT");
+			model.setPayType(remarkFinal);
+			model.setCount(coiCount);
+			model.setActionable(actionable);
+			coiLi.add(model);
+		}
+
+		for (AutoSamplingModel model : coiLi) {
+			XSSFRow rowHeaderpv = sheet2.createRow(++prorow);
+
+			XSSFCell headerCell0 = rowHeaderpv.createCell(0);
+			XSSFCell headerCell10 = rowHeaderpv.createCell(1);
+			XSSFCell headerCell11 = rowHeaderpv.createCell(2);
+			XSSFCell headerCell12 = rowHeaderpv.createCell(3);
+			XSSFCell headerCell13 = rowHeaderpv.createCell(4);
+
+			headerCell0.setCellValue("");
+			headerCell0.setCellStyle(style31);
+
+			headerCell10.setCellValue(model.getPayType()); // e.g., IA, GCB
+			headerCell10.setCellStyle(style31);
+
+			headerCell11.setCellValue(model.getCount());
+			headerCell11.setCellStyle(styleRighAlign);
+
+			headerCell12.setCellValue(model.getActionable());
+			headerCell12.setCellStyle(style31);
+
+			headerCell13.setCellValue("COI-Navneet");
+			headerCell13.setCellStyle(style31);
+		}
+
+		int nonCoiCount = 0;
+		String actionableTeam = "";
+
+		int srNo=2;
+
+		List<AutoSamplingModel> nonCoiPayList = autoSamplingRepoImpl.finalSummaryPayList();
+		List<AutoSamplingModel> nonCoiLi = new ArrayList<>();
+
+		for (int indx = 0; indx < nonCoiPayList.size(); indx++) {
+			AutoSamplingModel current = nonCoiPayList.get(indx);
+			if (current == null)
+				continue;
+
+			if ((!remarkFinal.equalsIgnoreCase(current.getFinalRemaks())
+					|| !actionable.equalsIgnoreCase(current.getActionable())) && !remarkFinal.equals("")) {
+
+				   if (nonCoiCount > 0) { 
+				AutoSamplingModel model = new AutoSamplingModel();
+				model.setFinalRemaks(remarkFinal);
+				model.setActionable(actionable);
+				model.setCount(nonCoiCount);
+				model.setActionableTeam(actionableTeam);
+				nonCoiLi.add(model);
+				   }
+				// Reset counter
+				nonCoiCount = 0;
+			}
+
+			// Update tracking values
+			remarkFinal = current.getFinalRemaks();
+			actionable = current.getActionable();
+			actionableTeam=current.getActionableTeam();
+			nonCoiCount += current.getCount();
+		}
+
+// Add last group
+		if (!remarkFinal.equals("")  && nonCoiCount > 0) {
+			AutoSamplingModel model = new AutoSamplingModel();
+			model.setFinalRemaks(remarkFinal);
+			model.setActionable(actionable);
+			model.setActionableTeam(actionableTeam);
+            model.setCount(nonCoiCount);
+			nonCoiLi.add(model);
+		}
+
+		for (AutoSamplingModel model : nonCoiLi) {
+			XSSFRow rowHeaderpv = sheet2.createRow(++prorow);
+
+			XSSFCell headerCell0 = rowHeaderpv.createCell(0);
+			XSSFCell headerCell20 = rowHeaderpv.createCell(1);
+			XSSFCell headerCell21 = rowHeaderpv.createCell(2);
+			XSSFCell headerCell22 = rowHeaderpv.createCell(3);
+			XSSFCell headerCell23 = rowHeaderpv.createCell(4);
+
+
+			headerCell0.setCellValue(srNo++);
+			headerCell0.setCellStyle(style31);
+
+			
+			headerCell20.setCellValue(model.getFinalRemaks());
+			headerCell20.setCellStyle(style31);
+
+			headerCell21.setCellValue(model.getCount());
+			headerCell21.setCellStyle(styleRighAlign);
+
+			headerCell22.setCellValue(model.getActionable());
+			headerCell22.setCellStyle(style31);
+			
+			headerCell23.setCellValue(model.getActionableTeam());
+			headerCell23.setCellStyle(style31);
+		}
+		
+		
+		String grandTotal=  jdbcTemplate.queryForObject("SELECT  count (*) FROM [payout].[dbo].[tbl_AutoSamplingBase] where  (VENDOR_NAME in ('PRO DATA','PRODATA','') or VENDOR_NAME is null) and \r\n"
+				+ "Reasons!='IBank Cases'",
+				String.class);
+
+		XSSFRow rowHeader03 = sheet2.createRow(++prorow);
+		XSSFCell headerCell110 = rowHeader03.createCell(0);
+        XSSFCell headerCell111 = rowHeader03.createCell(1);
+		XSSFCell headerCell112 = rowHeader03.createCell(2);
+		XSSFCell headerCell113 = rowHeader03.createCell(3);
+		XSSFCell headerCell114 = rowHeader03.createCell(4);
+
+
+
+		
+		headerCell110.setCellValue("");
+		headerCell110.setCellStyle(style31);
+		
+		headerCell111.setCellValue("Grand Total");
+		headerCell111.setCellStyle(style30);
+		
+		headerCell112.setCellValue(grandTotal);
+		headerCell112.setCellStyle(style30);
+		
+
+		headerCell113.setCellValue("");
+		headerCell113.setCellStyle(style31);
+
+		headerCell114.setCellValue("");
+		headerCell114.setCellStyle(style31);
+		
+//================================================================================================================================	
+
+	}
+	
 	private void firstBodMis(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
 
@@ -366,9 +677,16 @@ public class AutoSamplingExport implements AutoExportProcessor {
 			throws IOException {
 		XSSFWorkbook workbook = new XSSFWorkbook();
 
+		XSSFSheet sheet2 = workbook.createSheet("Final Summary");
+
+		
 		XSSFSheet sheet1 = workbook.createSheet("Summary");
+		
+
 
 		firstBodMis(workbook, sheet1);
+		
+		finalSummary( workbook,  sheet2);
 
 		XSSFSheet sheet = workbook.createSheet("Prodata");
 		XSSFRow rowHeader = sheet.createRow(0);

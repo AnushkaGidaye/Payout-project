@@ -71,10 +71,11 @@
 
 									<h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Upload
 										Your Excel Files</h5>
+                                    <div class="form-outline mb-4">
 										
-										<div class="row">
-										<div class="col-md-6 mb-6">
-											<div class="form-outline">
+<!-- 										<div class="row"> -->
+<!-- 										<div class="col-md-6 mb-6"> -->
+<!-- 											<div class="form-outline"> -->
 											<select name="dropdownfiles" id="dropdownfiles"
 											class="selectpicker show-menu-arrow form-control form-control-md ">
 
@@ -83,17 +84,22 @@
 												<option value="${uploadList}">${uploadList}</option>
 											</c:forEach>
 										</select>
-											</div>
-										</div>
-
-										
-									</div>
-									<div class="form-outline mb-4">
-									<input type="submit" id="reUpload" class="upload"
+										<input type="submit" id="reUpload" class="upload"
 											formaction="../BankRej/RcPage" value="Get Files"
 											style="">
+<!-- 											</div> -->
+<!-- 										</div> -->
+
+</div>
+
+										
+<!-- 									</div> -->
+<!-- 									<div class="form-outline mb-4"> -->
+<!-- 									<input type="submit" id="reUpload" class="upload" -->
+<!-- 											formaction="../BankRej/RcPage" value="Get Files" -->
+<!-- 											style=""> -->
 									
-									</div>
+<!-- 									</div> -->
 
 
 
@@ -115,7 +121,7 @@
 											<div class="form-outline">
 												<input type="submit" class="mybutton2"
 													style="background-color: dodgerblue; margin-top: 45px;"
-													formaction="../PolicyBajar/executeQuery" formmethod="get"
+													formaction="../BankRej/executeQuery" formmethod="get"
 													value="Execute Report">
 											</div>
 
@@ -135,7 +141,7 @@
 						<div class="col-md-6 col-lg-6 d-flex align-items-center">
 							<div class="card-body p-4 p-lg-5 text-black">
 
-								<form action="../PolicyBajar/exportfile" name="excel"
+								<form action="../BankRej/exportfile" name="excel"
 									enctype="multipart/form-data" method="get">
 
 									<div class="d-flex align-items-center mb-3 pb-1">
@@ -156,7 +162,7 @@
 												<option value="${downloadfile}">${downloadfile}</option>
 											</c:forEach>
 										</select> <input type="submit" id="reUpload" class="upload"
-											formaction="../PolicyBajar/exportfile" value="Get Files"
+											formaction="../BankRej/exportfile" value="Get Files"
 											style="">
 
 									</div>

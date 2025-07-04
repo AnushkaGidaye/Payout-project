@@ -159,8 +159,19 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1] set bankaccno = RTRIM(bankaccno)");
 		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1] set bankaccno = LTRIM(bankaccno)");
 	//	jdbctemplate.update("delete from payinpayoutdetailsR1 where reqntype in ('1','A','8')");
-		jdbctemplate.update("with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
-
+//		jdbctemplate.update("with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
+      //Query Change by priti
+		jdbctemplate.update("WITH ranked AS (\r\n"
+        		+ "    SELECT *, \r\n"
+        		+ "           ROW_NUMBER() OVER (\r\n"
+        		+ "               PARTITION BY contractno \r\n"
+        		+ "               ORDER BY CONVERT(DATE, effdate, 103) DESC\r\n"
+        		+ "           ) AS rn\r\n"
+        		+ "    FROM [payout].[dbo].[payinpayoutdetailsR1]\r\n"
+        		+ ")\r\n"
+        		+ "UPDATE ranked\r\n"
+        		+ "SET flag = 'Y'\r\n"
+        		+ "WHERE rn = 1");
 		return false;
 	}
 
@@ -179,9 +190,20 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		jdbctemplate
 				.update("update [payout].[dbo].[emp] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
 		jdbctemplate.update("delete from [payout].[dbo].[emp] where recvdate is NULL");
-		jdbctemplate.update(
-				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
-
+//		jdbctemplate.update(
+//				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+		jdbctemplate.update("WITH cte AS (\r\n"
+				+ "    SELECT * \r\n"
+				+ "    FROM emp t1 \r\n"
+				+ "    WHERE CONVERT(DATE, t1.recvdate, 103) = (\r\n"
+				+ "        SELECT MAX(CONVERT(DATE, t2.recvdate, 103))\r\n"
+				+ "        FROM emp t2 \r\n"
+				+ "        WHERE t2.policyno = t1.policyno\r\n"
+				+ "    )\r\n"
+				+ ")\r\n"
+				+ "UPDATE cte \r\n"
+				+ "SET flag = 'Y'");
+		
 		return false;
 	}
 

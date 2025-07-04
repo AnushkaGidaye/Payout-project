@@ -620,6 +620,7 @@ public class ChequeController {
 
 		ChequeDataEntryModel ifscdetails;
 		try {
+			
 			ifscdetails = checkReprocessingService.getifsccode(ifscCode);
 
 			//System.out.println("Ifsc ====" + ifscCode);

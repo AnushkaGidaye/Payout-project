@@ -926,7 +926,7 @@ jdbctemplate.update(
 	jdbctemplate.update(
 			"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='No Mandate Found' , T30_Flag = 'Y' where  T30_AccNo is null and convert(date,maturitydate,105) = '"+ DateT01 +"'");
 	
-	jdbctemplate.update(" UPDATE [payout].[dbo].[tbl_payoutfileT30] \r\n"
+	jdbctemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT30] \r\n"
 			+ " SET T30_Remarks = 'Ok To Process',\r\n"
 			+ " [current_Status] = 'REONE DONE',\r\n"
 			+ " T30_finalRemarks = 'OK TO PROCESS ONE RS',\r\n"

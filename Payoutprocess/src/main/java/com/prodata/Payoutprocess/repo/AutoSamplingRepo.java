@@ -27,8 +27,15 @@ public interface AutoSamplingRepo {
 
 
     List<AutoSamplingModel> nonCoiPayList();
+
+    List<AutoSamplingModel> finalSummaryPayList();
     
     List<AutoSamplingModel> autoSamplingMis();
+    
+    List<AutoSamplingModel> autoSamplingComapnyExport();
+
+    List<AutoSamplingModel> autoSamplingCustomberExport();
+
 
 
 }

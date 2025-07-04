@@ -85,7 +85,7 @@ public class RCElecRejServiceImpl implements RCElecRejService {
 		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_RCPayoutNEFT]");
-		String sql = "insert into [payout].[dbo].[tbl_RCPayoutNEFT] ( [Payty],[PayTyp],[Polno],[EMAIL_ADD],[SENTDATE],[Transaction_id],[Bounce],[STATUS],[REMARKS],[upl_date],[upl_name],[upl_date],[upl_name]) "
+		String sql = "insert into [payout].[dbo].[tbl_RCPayoutNEFT] ([Payty],[PayTyp],[Polno],[EMAIL_ADD],[SENTDATE],[Transaction_id],[Bounce],[STATUS],[REMARKS],[upl_date],[upl_name]) "
 				+ "values(:payty,:payTyp,:polno,:emailAdd,:sentDate,:transactionId,:bounce,:status,:remarks ,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
@@ -95,8 +95,8 @@ public class RCElecRejServiceImpl implements RCElecRejService {
 	}
 
 	@Override
-	public void insertPayoutNEFT(String payty, String payTyp, String polno, String emailAdd, String sentDate,
-			String transactionId, String bounce, String status, String remarks, List<MapSqlParameterSource> paramList) {
+	public void insertPayoutNEFT(String payty, String payTyp, String polno, String emailAdd, Date sentDate,
+			Double transactionId, String bounce, Double status, String remarks, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("payty", payty);
 		param.addValue("payTyp", payTyp);
