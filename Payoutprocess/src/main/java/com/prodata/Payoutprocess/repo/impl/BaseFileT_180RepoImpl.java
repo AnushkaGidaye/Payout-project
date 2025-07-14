@@ -120,10 +120,14 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 				"update [payout].[dbo].[onersconso] set [ibankupldate] = FORMAT(cast([ibankupldate] as date),'dd/MM/yyyy') where count is NULL");
 		jdbctemplate.update(
 				"with cte as(select * from [payout].[dbo].[onersconso] t1 where t1.[ibankupldate] = (select max([ibankupldate]) from [payout].[dbo].[onersconso] t2 where t2.bankrefno = t1.bankrefno))update cte set flag='Y'");
+		
 		jdbctemplate.update("delete from [payout].[dbo].[onersconso] where flag is NULL");
+		
 		jdbctemplate.update(
 				"WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY bankrefno ORDER BY bankrefno) AS seq,count FROM [payout].[dbo].[onersconso])UPDATE t SET  count = CASE WHEN seq = 1 THEN '1' WHEN seq = 2 THEN '2'  else '3' END");
+		
 		jdbctemplate.update("delete from [payout].[dbo].[onersconso] where count <> '1'");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[onersconso]  set policyno= (RIGHT('00000000'+CAST(ISNULL(policyno,0) AS VARCHAR),8))");
 
@@ -147,8 +151,24 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		jdbctemplate
 				.update("update [payout].[dbo].[emp] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
 		jdbctemplate.update("delete from [payout].[dbo].[emp] where recvdate is NULL");
+//		jdbctemplate.update(
+//				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+//      Changes done by 09-07-2025
+
 		jdbctemplate.update(
-				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+				"WITH cte AS (\r\n"
+				+ "    SELECT *,\r\n"
+				+ "           ROW_NUMBER() OVER (\r\n"
+				+ "               PARTITION BY policyno\r\n"
+				+ "               ORDER BY recvdate DESC\r\n"
+				+ "           ) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[emp]\r\n"
+				+ ")\r\n"
+				+ "UPDATE t\r\n"
+				+ "SET flag = 'Y'\r\n"
+				+ "FROM [payout].[dbo].[emp] t\r\n"
+				+ "JOIN cte ON t.policyno = cte.policyno \r\n"
+				+ "WHERE cte.rn = 1;");
 
 		return false;
 	}
@@ -160,7 +180,8 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1] set bankaccno = LTRIM(bankaccno)");
 	//	jdbctemplate.update("delete from payinpayoutdetailsR1 where reqntype in ('1','A','8')");
 //		jdbctemplate.update("with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
-      //Query Change by priti
+      //Query 09-07-2025
+		
 		jdbctemplate.update("WITH ranked AS (\r\n"
         		+ "    SELECT *, \r\n"
         		+ "           ROW_NUMBER() OVER (\r\n"
@@ -952,8 +973,24 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		jdbctemplate
 				.update("update [payout].[dbo].[EPMT30] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
 		jdbctemplate.update("delete from [payout].[dbo].[EPMT30] where recvdate is NULL");
+		//08-07-2025 chnage done
+//		jdbctemplate.update(
+//				"with cte as(select * from [payout].[dbo].[EPMT30] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[EPMT30] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+
 		jdbctemplate.update(
-				"with cte as(select * from [payout].[dbo].[EPMT30] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[EPMT30] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
+				"WITH cte AS (\r\n"
+				+ "    SELECT *,\r\n"
+				+ "           ROW_NUMBER() OVER (\r\n"
+				+ "               PARTITION BY policyno\r\n"
+				+ "               ORDER BY recvdate DESC\r\n"
+				+ "           ) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[EPMT30]\r\n"
+				+ ")\r\n"
+				+ "UPDATE t\r\n"
+				+ "SET flag = 'Y'\r\n"
+				+ "FROM [payout].[dbo].[EPMT30] t\r\n"
+				+ "JOIN cte ON t.policyno = cte.policyno \r\n"
+				+ "WHERE cte.rn = 1;");
 
 		return false;
 	}

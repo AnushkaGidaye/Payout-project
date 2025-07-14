@@ -117,7 +117,7 @@ public class PBWebReversalController implements UploadProcessor {
 				String receiptCancellation = row.getCell(26) == null ? "" : row.getCell(26).getStringCellValue();
 				String ibkUploadFile = row.getCell(27) == null ? "" : row.getCell(27).getStringCellValue();
 				String debitDate = row.getCell(28) == null ? "" : row.getCell(28).getStringCellValue();
-				String arn = row.getCell(29) == null ? "" : row.getCell(29).getStringCellValue();
+				String arn = row.getCell(29) == null ? "" : row.getCell(29).getRawValue();
 				String remark = row.getCell(30) == null ? "" : row.getCell(30).getStringCellValue();
 				String applicationNo = row.getCell(31) == null ? "" : row.getCell(31).getStringCellValue();
 				String finalRemark = row.getCell(32) == null ? "" : row.getCell(32).getStringCellValue();
