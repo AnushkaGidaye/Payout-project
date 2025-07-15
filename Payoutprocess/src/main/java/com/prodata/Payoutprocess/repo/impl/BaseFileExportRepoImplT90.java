@@ -28,9 +28,9 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 	public List<Export_SamplingFile> co_InitiatedExportOKCase(String startdate, String enddate) {
 
 		
-		final String query = "select contractno,appno,reqntype,T30_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T30_finalRemarks,T30_assignto,T30_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks='Ok To Process' and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,T30_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T30_finalRemarks,T30_assignto,T30_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks in ('Ok To Process','OK TO PROCESS ONE RS') and convert(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
-		//System.out.println("query " + query);
+//		System.out.println("query " + query);
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile>>() {
 			@Override
