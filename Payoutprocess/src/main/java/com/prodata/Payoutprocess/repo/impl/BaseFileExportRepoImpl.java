@@ -524,14 +524,22 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  assignto = null, finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where finalRemark ='One Rs Not Found' and remark = 'Partial OK' ");
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Discrepancy' where discripancyreason is not null and remark = 'Need To Be Check'   and  checkername is not null"); 	
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'No Action',setdiscrepancy = 'No Action' where remark ='No Action'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Other than COI',setdiscrepancy = 'No Action' where remark ='No Action'");
 		 
 		
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'"); 	
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS',CheckCaseRemark='OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'"); 	
 
 		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where finalRemark = 'Discrepancy Maker' and assignto is not null"); 
 		
-		//		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
+		
+		
+		// changes 18-07-2025
+//		jdbcTemplate.update("update payoutfile set finalRemark='Refer To Repat Team' where discripancyreason like '%nre%'");
+//	
+//		jdbcTemplate.update("update payoutfile set finalRemark='Refer To Repat Team' where discripancyreason like  '%Froz%'");
+
+		
+//		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to IPRU' where discripancyreason = 'ACC HOLDER NAME MISMATCH'");
 
 //	jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
@@ -1486,12 +1494,18 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update(
 				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
 		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'No Action',setdiscrepancy = 'No Action' where remark ='No Action'");
+				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'Other than COI',setdiscrepancy = 'No Action' where remark ='No Action'");
 
 		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'");
+				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS',CheckCaseRemark='OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'");
 
-		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus FROM [payout].[dbo].[payoutfileDuplicate] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile] set finalRemark='Discrepancy' where discripancyreason in ('ACC HOLDER NAME MISMATCH','ACC HOLDER NAME MISMATCH')");
+
+//		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus FROM [payout].[dbo].[payoutfileDuplicate] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
+//				+ startdate + "' and '" + enddate + "' order by maturitydate";
+		
+		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark,finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus FROM [payout].[dbo].[payoutfileDuplicate] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "' order by maturitydate";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<Export_SamplingFile_Second>>() {
