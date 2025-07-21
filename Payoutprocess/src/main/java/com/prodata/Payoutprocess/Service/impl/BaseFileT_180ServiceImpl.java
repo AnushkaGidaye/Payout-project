@@ -393,7 +393,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			//old query jdbctemplate.update("UPDATE a SET a.finalRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process',a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO AND a.custname COLLATE SQL_Latin1_General_CP1_CI_AS = b.Bene_Name  and a.SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate and a.remark is null");
 		
 			jdbctemplate.update("  UPDATE a \r\n"
-					+ "  SET a.finalRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process',a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN\r\n"
+					+ "  SET a.finalRemark = 'OK TO PROCESS',a.CheckCaseRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process',a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN\r\n"
 					+ " [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON\r\n"
 					+ " a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO and\r\n"
 					+ " a.ifsccode COLLATE SQL_Latin1_General_CP1_CI_AS = b.IFSC_CODE\r\n"
@@ -402,7 +402,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ " and a.SheetUplDate COLLATE SQL_Latin1_General_CP1_CI_AS = b.formattedDate\r\n"
 					+ " and a.remark = 'One Rs Not Found' ");
 			
-			jdbctemplate.update("UPDATE a  SET a.finalRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process',a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN\r\n"
+			jdbctemplate.update("UPDATE a  SET a.finalRemark = 'OK TO PROCESS',a.CheckCaseRemark = 'OK TO PROCESS ONE RS', a.remark = 'Ok To Process',a.[current_Status] = 'REONE DONE', a.flag = 'N', a.assignto = 'System Done' FROM [payout].[dbo].[payoutfile] a INNER JOIN\r\n"
 					+ " [SheetKraft].[dbo].[tbl_SamplingOneRs] b ON\r\n"
 					+ " a.bankaccno COLLATE SQL_Latin1_General_CP1_CI_AS = b.CREDIT_ACCOUNT_NO \r\n"
 					+ " AND a.custname\r\n"
@@ -452,9 +452,9 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check', [current_Status] = 'REONE PENDING' where custname != sheet_BeneName and remark is null");
 
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS ONE RS' , flag='N' , assignto = 'System Done' where custname = sheet_BeneName and bankaccno = onersaccno and ifsccode = onersifsc");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS',CheckCaseRemark = 'OK TO PROCESS ONE RS', flag='N' , assignto = 'System Done' where custname = sheet_BeneName and bankaccno = onersaccno and ifsccode = onersifsc");
 			
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS ONE RS' , flag='N' , assignto = 'System Done' where custname = sheet_BeneName and bankaccno = onersaccno and ifsccode like 'ICIC%'");
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Ok To Process' , [current_Status] = 'REONE DONE'  , finalRemark = 'OK TO PROCESS',CheckCaseRemark = 'OK TO PROCESS ONE RS', flag='N' , assignto = 'System Done' where custname = sheet_BeneName and bankaccno = onersaccno and ifsccode like 'ICIC%'");
 //			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where onersname = 'NA'");
 //			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark ='Partial OK' , [current_Status] = 'REONE PENDING'  WHERE (SUBSTRING(custname,LEN(custname)-5,LEN(custname)) = SUBSTRING(onersname,LEN(onersname)-5,LEN(onersname)) or SUBSTRING(custname,0,7) = SUBSTRING(onersname,0,7) or SUBSTRING(onersname,0,LEN(onersname)/2) = SUBSTRING(custname,0,LEN(custname)/2)) and remark is NULL");
 //			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'Need To Be Check' , [current_Status] = 'REONE PENDING' where remark is NULL and [accno remark] != 'No Mandate'");
@@ -712,7 +712,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
   			
   			jdbctemplate.update("update [payout].[dbo].[payoutfile] set finalRemark = 'Discrepancy' where remark='Discrepancy'"); 			
 
-  			jdbctemplate.update(" update [payout].[dbo].[payoutfile] set remark = 'No Action' , finalRemark = 'No Action', discripancyreason = 'Invalid Policy Status' where statcode in ('SU','DH','CF','NV','FL','RD','DR','SO','WD')"); 			
+  			jdbctemplate.update("update [payout].[dbo].[payoutfile] set remark = 'No Action' , finalRemark = 'Other than COI', discripancyreason = 'Invalid Policy Status' where statcode in ('SU','DH','CF','NV','FL','RD','DR','SO','WD')"); 			
 
 
 			//==================New Data entry spool query added on 22-10-2024======================================
