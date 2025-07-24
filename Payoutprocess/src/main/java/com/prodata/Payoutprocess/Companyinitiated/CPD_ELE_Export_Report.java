@@ -193,9 +193,9 @@ public class CPD_ELE_Export_Report   implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("CPD_ELE_Export_" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/COI Automation Export/CPD_ELE_Export_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "CPD_ELE_Export_" + today + ".xlsx";
+			String fileName = "//192.168.6.211//upload/COI Automation Export/CPD_ELE_Export_" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

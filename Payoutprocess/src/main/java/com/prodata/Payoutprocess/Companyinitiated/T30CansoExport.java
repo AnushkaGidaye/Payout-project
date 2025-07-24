@@ -742,9 +742,9 @@ public class T30CansoExport implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Co-Initiated Export_" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/COI Automation Export/Co-Initiated Export_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Co-Initiated Export_" + today + ".xlsx";
+			String fileName = "//192.168.6.211//upload/COI Automation Export/Co-Initiated Export_" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

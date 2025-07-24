@@ -48,10 +48,14 @@ public class ClientMergerUploadServiceImpl implements ClientMergerUploadService 
 	@Override
 	public String insertconsoRawData(List<MapSqlParameterSource> paramList, HttpSession s) {
 
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
 //		jdbctemplate.update("truncate table [payout].[dbo].[ClientMergerRawData]");
 
-		String sql = "INSERT INTO [payout].[dbo].[ClientMergerRawData] (policyNo, type, payoutdate, xx, recDate, fy, fileName) "
-				+ "VALUES (:policyNo, :type, :maturitydate, :xx, :recDate, :fy, :fileName)";
+		String sql = "INSERT INTO [payout].[dbo].[ClientMergerRawData] (policyNo, type, payoutdate, xx, recDate, fy, fileName,[upl_date],[upl_name]) "
+				+ "VALUES (:policyNo, :type, :maturitydate, :xx, :recDate, :fy, :fileName,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 
 		return clientMergerUploadRepo.insertconsoRawData(sql, paramList);
 

@@ -57,9 +57,14 @@ public class FinopsMisControllerExport implements ExportProcessor {
 	DecimalFormat formatter = new DecimalFormat("#,###");
 
 	SimpleDateFormat sdf = new SimpleDateFormat("MMM d,yyyy");
-
+	
+	
+	
 	private void firstTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
+
 //		String dateStr=sdf.format(new Date());
+		
+
 
 		prorow = 0;
 
@@ -632,9 +637,33 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 	}
 
+	
+	private String generateFormattedDate() {
+	    Date date = new Date();
+	    Calendar cal = Calendar.getInstance();
+	    cal.setTime(date);
+	    int day = cal.get(Calendar.DAY_OF_MONTH);
+	    String suffix = getDaySuffix(day);
+	    SimpleDateFormat monthYearFormat = new SimpleDateFormat("MMMM yyyy");
+	    return day + suffix + " " + monthYearFormat.format(date);
+	}
+
+	private String getDaySuffix(int day) {
+	    if (day >= 11 && day <= 13) return "th";
+	    switch (day % 10) {
+	        case 1: return "st";
+	        case 2: return "nd";
+	        case 3: return "rd";
+	        default: return "th";
+	    }
+	}
+
 	private void thirdRegSubyTypeTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
-		String dateStr = sdf.format(new Date());
+		  String dateStr = generateFormattedDate(); 
+		
+		
+
 
 		++prorow;
 		List<FinopsPayoutMisModel> RegIcicount = finopsMISRepoImpl.MisRegIciCount("Regulatory");
@@ -1168,7 +1197,10 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 	private void fourthRegSubyTypeTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
-		String dateStr = sdf.format(new Date());
+//		String dateStr = sdf.format(new Date());
+		
+		  String dateStr = generateFormattedDate(); 
+
 
 		++prorow;
 
@@ -1713,7 +1745,10 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 	private void fifthhRegPenRemSubyTypeTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
-		String dateStr = sdf.format(new Date());
+//		String dateStr = sdf.format(new Date());
+		
+		  String dateStr = generateFormattedDate(); 
+
 
 		++prorow;
 
@@ -4574,7 +4609,10 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 	private void sixthNonRegPenRemTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
-		String dateStr = sdf.format(new Date());
+//		String dateStr = sdf.format(new Date());
+		
+		  String dateStr = generateFormattedDate(); 
+
 
 		++prorow;
 
@@ -7432,7 +7470,10 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 	private void sevRegPenReasonSubTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
-		String dateStr = sdf.format(new Date());
+//		String dateStr = sdf.format(new Date());
+		
+		  String dateStr = generateFormattedDate(); 
+
 
 		++prorow;
 
@@ -10285,7 +10326,10 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 	private void eigNonRegPenReasonSubTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
-		String dateStr = sdf.format(new Date());
+//		String dateStr = sdf.format(new Date());
+		
+		  String dateStr = generateFormattedDate(); 
+
 
 		++prorow;
 
@@ -13151,7 +13195,10 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 	private void nineHoldTable(XSSFWorkbook workbook, XSSFSheet sheet1) {
 
-		String dateStr = sdf.format(new Date());
+//		String dateStr = sdf.format(new Date());
+		
+		  String dateStr = generateFormattedDate(); 
+
 
 		List<FinopsPayoutMisModel> holdIcCount = finopsMISRepoImpl.holdIcCount();
 

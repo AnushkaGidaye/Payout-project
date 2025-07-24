@@ -32,6 +32,7 @@ import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile_Second;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
 import com.prodata.Payoutprocess.model.ExportcallClosure;
+import com.prodata.Payoutprocess.model.ReferToRepatModel;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.BaseFileExportRepo;
 
@@ -534,9 +535,13 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		
 		
 		// changes 18-07-2025
-//		jdbcTemplate.update("update payoutfile set finalRemark='Refer To Repat Team' where discripancyreason like '%nre%'");
-//	
-//		jdbcTemplate.update("update payoutfile set finalRemark='Refer To Repat Team' where discripancyreason like  '%Froz%'");
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='Refer To Repat Team' where discripancyreason like '%nre%'");
+	
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='Refer To Repat Team' where discripancyreason like  '%Froz%'");
+
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='OK TO PROCESS'  where RepatStatus like '%Ok For Repat%'");
+
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='Discrepancy',discripancyreason=RepatReason  where RepatStatus='Not Ok'");
 
 		
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
@@ -587,6 +592,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 			}
 		});
 	}
+	
 
 	@Override
 	public List<Export_SamplingFile> DiscrepancyStatusReport(String startdate, String enddate) {
@@ -1520,6 +1526,30 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 							rs.getString(17), rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21),
 							rs.getString(22), rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26),
 							rs.getString(27), rs.getString(28), rs.getString(29), rs.getString(30));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<ReferToRepatModel> referToRepat(String startdate, String enddate) {
+
+//		jdbcTemplate.update(
+//				"update [payout].[dbo].[payoutfile] set finalRemark='Discrepancy' where discripancyreason in ('ACC HOLDER NAME MISMATCH','ACC HOLDER NAME MISMATCH')");
+
+		
+		final String query = "select maturitydate,contractno,appno,type,Amount,reqntype,'',''  from [payout].[dbo].[payoutfile] where finalRemark='Refer To Repat Team' and CONVERT(DATE, maturitydate, 105) BETWEEN '"
+				+ startdate + "' and '" + enddate + "' order by maturitydate";
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ReferToRepatModel>>() {
+			@Override
+			public List<ReferToRepatModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ReferToRepatModel> studentList = new ArrayList<ReferToRepatModel>();
+				while (rs.next()) {
+					ReferToRepatModel student = new ReferToRepatModel(rs.getString(1),
+							rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),rs.getString(8));
 					studentList.add(student);
 				}
 				return studentList;

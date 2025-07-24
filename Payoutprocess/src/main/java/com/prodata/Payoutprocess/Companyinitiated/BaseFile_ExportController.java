@@ -142,6 +142,10 @@ public class BaseFile_ExportController {
 
 				export = context.getBean(T180MISExport.class);
 
+			}else if ("Repat Team ReportT180".equalsIgnoreCase(coinitiateddropdown)) {
+
+				export = context.getBean(RepatTeamReport.class);
+
 			}
 
 			response = export.fileexport(startdate, enddate, s);

@@ -725,6 +725,43 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 	}
 
+	
+	@Override
+	public void insertRepatConT180File(String dueDate,String policy, String applicationNo, String type, String amount, String mode,
+			String finalRemark,String reason, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		
+        param.addValue("dueDate", dueDate);
+        param.addValue("policy", policy);
+		param.addValue("applicationNo", applicationNo);
+		param.addValue("type", type);
+		param.addValue("amount", amount);
+		param.addValue("mode", mode);
+		param.addValue("finalRemark", finalRemark);
+		param.addValue("reason", reason);
+		
+        paramList.add(param);
+		
+	}
+
+	@Override
+	public String insertRepatConT180File(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_RepatT180Confirmation]");
+
+
+		String sql = "insert into [payout].[dbo].[tbl_RepatT180Confirmation]([maturitydate],[PolicyNo],[ApplicationNo],[Type],[Amount],[Mode],[FinalRemark],[Reason],[Upl_date],[upl_name]) values(:dueDate,:policy,:applicationNo,:type,:amount,:mode,:finalRemark,:reason,(SELECT CAST( GETDATE() AS Date )),('"
+		+ username + "'))";
+		
+		return companyinitiateduplrepo.insertRepatT180conList(sql, paramList);
+
+	}
+	
+	
 	@Override
 	public void insertbasicd_fileT30(String contractno, String customerclientno, String custfullname,
 			String policystatus, String applicationno, List<MapSqlParameterSource> paramList) {
@@ -1514,5 +1551,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		return companyinitiateduplrepo.insertemail_file(sql, paramList);
 	}
+
+
 
 }

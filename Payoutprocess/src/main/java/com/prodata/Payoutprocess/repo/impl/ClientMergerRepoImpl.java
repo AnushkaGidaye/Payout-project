@@ -165,6 +165,35 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 
 	}
 
+	
+	@Override
+	public List<Export_ClientMergerFile> ClientMergerExcludeExport(String startdate, String enddate) {
+
+		final String query = "select payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,remark  from [payout].[dbo].[ClientMergerConso] where chqEleTot is not null and pymtSurc !='IA' and  upl_date between '"
+				+ startdate + "' and '" + enddate + "'";
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<Export_ClientMergerFile>>() {
+
+			@Override
+			public List<Export_ClientMergerFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_ClientMergerFile> onersdataList = new ArrayList<Export_ClientMergerFile>();
+				while (rs.next()) {
+					Export_ClientMergerFile oners = new Export_ClientMergerFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16));
+
+					onersdataList.add(oners);
+
+				}
+				return onersdataList;
+
+			}
+
+		});
+
+	}
+
 	@Override
 	public List<Export_ClientMergerFile> BankFundedExport(String startdate, String enddate) {
 
@@ -269,5 +298,6 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 
 	}
 
+	
 	
 }

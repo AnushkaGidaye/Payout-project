@@ -152,6 +152,11 @@ public interface BaseFileUploadService {
 
 	public String insertRepatConFile(List<MapSqlParameterSource> paramList, HttpSession s);
 	
+	public void insertRepatConT180File( String dueDate,String policy, String applicationNo,String type, String amount, String mode,String finalRemark,String reason ,List<MapSqlParameterSource> paramList);
+
+	public String insertRepatConT180File(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+
 
 
 	public void insertbasicd_fileT30(String contractno, String customerclientno, String custfullname,

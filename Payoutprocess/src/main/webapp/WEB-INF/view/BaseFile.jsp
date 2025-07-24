@@ -361,6 +361,8 @@
         										<option value="MandateDetach">Mandate Detach</option>
         										<option value="Mandate Detach T90">Mandate Detach T90</option>
 												<option>Mandate Attach T90 Cases</option>
+												<option>Repat Team ReportT180</option>
+												
 <!--         										<option value="BulkCallCreationFormat">Bulk Call Creation Format</option> -->
 <!--         										<option value="CoinitiatedMisSummery">Coinitiated Mis Summery</option> -->
     </select>

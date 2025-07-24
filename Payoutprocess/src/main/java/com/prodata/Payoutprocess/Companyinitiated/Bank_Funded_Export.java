@@ -110,9 +110,9 @@ public class Bank_Funded_Export implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("Bank_Funded_" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/COI Automation Export/Bank_Funded_" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "Bank_Funded_" + today + ".xlsx";
+			String fileName = "//192.168.6.211//upload/COI Automation Export/Bank_Funded_" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
