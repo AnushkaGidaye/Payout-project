@@ -19,6 +19,7 @@ import com.prodata.Payoutprocess.model.Export_SamplingFile;
 import com.prodata.Payoutprocess.model.Export_SamplingFile_Second;
 import com.prodata.Payoutprocess.model.Export_re1uplcordy;
 import com.prodata.Payoutprocess.model.ExportcallClosure;
+import com.prodata.Payoutprocess.model.ReferToRepatModel;
 
 public interface BaseFileExportRepo {
 
@@ -47,6 +48,8 @@ public interface BaseFileExportRepo {
 	List<Export_SamplingFile> productivityDiscrepancyCases(String startdate, String enddate);
 
 	List<Export_SamplingFile_Second> samplingConsoReport(String startdate, String enddate);
+
+	List<ReferToRepatModel> referToRepat(String startdate, String enddate);
 
 	// =================================================================================================================================
 
@@ -147,4 +150,6 @@ public interface BaseFileExportRepo {
 	List<Export_SamplingFile> MandateDetachedReportT90(String startdate, String enddate);
 
 	List<Export_SamplingFile_Second> samplingMonthlyConsoReport(String startdate, String enddate);
+	
+
 }

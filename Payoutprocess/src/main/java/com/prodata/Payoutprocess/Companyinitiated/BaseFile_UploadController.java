@@ -180,6 +180,10 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(RepatConfirmationUploadController.class);
 		}
+		else if ("RepatTeamT180Confirmation".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(RepatTeamT180ConfirmationUpl.class);
+		}
 
 		else {
 
@@ -278,6 +282,10 @@ public class BaseFile_UploadController {
 		} else if (response.equals("Attach T90 success")) {
 
 			model.addAttribute("validationMessageass", "Attachment T90 File Sucessfully Uploaded");
+
+		}else if (response.equals("successRepatT180")) {
+
+			model.addAttribute("validationMessageass", "RepatTeamT180Confirmation File Sucessfully Uploaded");
 
 		}
 

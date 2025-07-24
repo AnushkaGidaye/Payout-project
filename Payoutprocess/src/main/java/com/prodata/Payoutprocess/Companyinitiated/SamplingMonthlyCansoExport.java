@@ -296,9 +296,9 @@ public class SamplingMonthlyCansoExport implements ExportProcessor {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		try (FileOutputStream outputStream = new FileOutputStream("180 Monthly Conso Status" + today + ".xlsx")) {
+		try (FileOutputStream outputStream = new FileOutputStream("//192.168.6.211//upload/COI Automation Export/180 Monthly Conso Status" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "180 Monthly Conso Status" + today + ".xlsx";
+			String fileName = "//192.168.6.211//upload/COI Automation Export/180 Monthly Conso Status" + today + ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

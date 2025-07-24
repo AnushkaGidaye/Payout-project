@@ -42,6 +42,9 @@ public interface BaseFileUploadRepo {
 	public String insertNmCodeList(String query, List<MapSqlParameterSource> params);
 
 	public String insertRepatconList(String query, List<MapSqlParameterSource> params);
+	
+	public String insertRepatT180conList(String query, List<MapSqlParameterSource> params);
+
 
 	
 	public String insertDetachmentList(String query, List<MapSqlParameterSource> params);
