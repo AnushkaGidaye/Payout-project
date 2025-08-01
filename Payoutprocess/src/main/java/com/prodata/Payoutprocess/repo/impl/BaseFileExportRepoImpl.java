@@ -508,42 +508,128 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	@Override
 	public List<Export_SamplingFile_Second> samplingConsoReport(String startdate, String enddate) {
 
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'No Mandate' ,finalRemark = 'No Mandate'  where remark = 'No Mandate'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy='Discrepancy' where finalRemark is not null and finalRemark not in ('OK TO PROCESS','OK TO PROCESS ONE RS') and setdiscrepancy is null ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy=finalRemark where finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'No Mandate' ,finalRemark = 'No Mandate'  where remark = 'No Mandate'");
 
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' "); 	
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where remark = 'Need To Be Check' and assignto is null ");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  assignto = null, finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where finalRemark ='One Rs Not Found' and remark = 'Need To Be Check' ");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where remark = 'Partial OK' and assignto is null and discripancyreason is null");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]	  set  assignto = null, finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where finalRemark ='One Rs Not Found' and remark = 'Partial OK' ");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Discrepancy' where discripancyreason is not null and remark = 'Need To Be Check'   and  checkername is not null"); 	
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Other than COI',setdiscrepancy = 'No Action' where remark ='No Action'");
-		 
-		
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS',CheckCaseRemark='OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'"); 	
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'DataEntryPool' ,finalRemark = 'DataEntryPool'  where remark = 'DataEntryPool'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'One Rs Not Found' ,finalRemark = 'One Rs Not Found'  where remark = 'One Rs Not Found'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where remark = 'Need To Be Check' and assignto is null ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  assignto = null, finalRemark = 'Need To Be Check' , setdiscrepancy = 'Need To Be Check' where finalRemark ='One Rs Not Found' and remark = 'Need To Be Check' ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where remark = 'Partial OK' and assignto is null and discripancyreason is null");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]	  set  assignto = null, finalRemark = 'Partial OK' , setdiscrepancy = 'Partial OK' where finalRemark ='One Rs Not Found' and remark = 'Partial OK' ");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'Discrepancy' where discripancyreason is not null and remark = 'Need To Be Check'   and  checkername is not null");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'OK TO PROCESS' where finalRemark in ('OK TO PROCESS ONE RS','OK TO PROCESS') and remark !='Ok To Process'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'Other than COI',setdiscrepancy = 'No Action' where remark ='No Action'");
 
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where finalRemark = 'Discrepancy Maker' and assignto is not null"); 
-		
-		
-		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  finalRemark = 'OK TO PROCESS',CheckCaseRemark='OK TO PROCESS ONE RS' where remark = 'Ok To Process' and assignto = 'System Done' and finalRemark = 'Discrepancy'");
+
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where finalRemark = 'Discrepancy Maker' and assignto is not null");
+
 		// changes 18-07-2025
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='Refer To Repat Team' where discripancyreason like '%nre%'");
-	
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='Refer To Repat Team' where discripancyreason like  '%Froz%'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile] set finalRemark='Refer To Repat Team' where discripancyreason like '%nre%'");
 
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='OK TO PROCESS'  where RepatStatus like '%Ok For Repat%'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile] set finalRemark='Refer To Repat Team' where discripancyreason like  '%Froz%'");
 
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set finalRemark='Discrepancy',discripancyreason=RepatReason  where RepatStatus='Not Ok'");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile] set finalRemark='OK TO PROCESS'  where RepatStatus like '%Ok For Repat%'");
+
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile] set finalRemark='Discrepancy',discripancyreason=RepatReason  where RepatStatus='Not Ok'");
+
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set  MWPA='MWPA' where srcebus='MW'");
+
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  ICICI_NONICICI='ICICI BANK' WHERE ifsccode LIKE 'ICIC%' AND LEN(bankaccno) = 12");
+
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  ICICI_NONICICI='Non ICICI BANK' WHERE ICICI_NONICICI is null");
+
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='Rectification Pending',Actionable='Discrepancy',FinalMandateStatus='Detachment pending' where  finalRemark in ('Need To Be Check','DataEntryPool','One Rs Not Found','Partial OK')");
+
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='Refer to Repat Team',Actionable='Discrepancy',FinalMandateStatus='Detachment pending' where  finalRemark='Refer To Repat Team'");
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='Detachment pending',Actionable='Discrepancy',FinalMandateStatus='Detachment pending'  where  finalRemark='Discrepancy' and RepatStatus is null and MandateDetachedCallId is null and NameMismatchipruRemark is null and NameMismatchIPRUConfrimationMailBy is null and MandateDeatchmentIPRUConfrimationMailBy is null");
+		
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='OK TO PROCESS',Actionable='Process',FinalMandateStatus='Mandate Attached' where  finalRemark='OK TO PROCESS' ");
+
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set IPRUREMARK='Detachment pending',Actionable='Discrepancy',FinalMandateStatus='Detachment pending',finalRemark='Discrepancy'  where RepatStatus like '%Not Ok%'");
+		
+		jdbcTemplate.update(
+				"update a set a.ReasonCodeNew=b.ReasonCodeNew from [payout].[dbo].[payoutfile] a,[payout].[dbo].[tbl_MandateDetachmentRemark] b where a.discripancyreason=b.DiscrepancyReason");
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile] set ReasonCodeNew=discripancyreason  where discripancyreason  like '%Account inoperative%' and  discripancyreason is not null and ReasonCodeNew is null");
+
+		jdbcTemplate.update(
+				"update payoutfile set ReasonCodeNew='NRE premium payment proof not available' where discripancyreason  like '%Kindly provide NRE bank statement for premium%'  and ReasonCodeNew is null");
+
+		jdbcTemplate.update(
+				"update [payout].[dbo].[payoutfile] set ReasonCodeNew=discripancyreason where discripancyreason  like '%account type%'  and ReasonCodeNew is null");
+
+		//no mandate 
+//		jdbcTemplate.update(
+//				"update a set IPRUREMARK='Name Mismatch Confirmation Received From IPRU-Ok To Process',Actionable='Process',FinalMandateStatus='Mandate Attached' from   payoutfile a ,tbl_NameMimsatchApporval b where a.contractno=b.policyno and a.maturitydate=b.DueDate and b.NameMismatchIpruRemark in ('ok','okay','Okay to process','Ok to Process','Okay','okay to process','okay to process basis payin method','okay to process based on revised 1 Rs','Okay-payin method')");
 
 		
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile]  set IPRUREMARK='Name Mismatch Confirmation Received From IPRU-Ok To Process',Actionable='Process',FinalMandateStatus='Mandate Attached' from   [payout].[dbo].[payoutfile] where NameMismatchIpruRemark in ('ok','okay','Okay to process','Ok to Process','Okay','okay to process','okay to process basis payin method','okay to process based on revised 1 Rs','Okay-payin method')");
+
+//		jdbcTemplate.update(
+//				"update a set IPRUREMARK='Ok To Process',Actionable='Process',FinalMandateStatus='Mandate Attached' from   payoutfile a ,tbl_NameMimsatchApporval b where a.contractno=b.policyno and a.maturitydate=b.DueDate and b.NameMismatchIpruRemark like '%100%%'");
+//		
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set IPRUREMARK='Ok To Process',Actionable='Process',FinalMandateStatus='Mandate Attached'  where NameMismatchipruRemark like '%100%%'");
+//		jdbcTemplate.update(
+//				"update a set IPRUREMARK='Detachment Done-Name Mismatch Confirmation Received From IPRU-Not Ok',Actionable='Discrepancy',FinalMandateStatus='Detachment Done' from   payoutfile a ,tbl_NameMimsatchApporval b where a.contractno=b.policyno and a.maturitydate=b.DueDate and b.NameMismatchIpruRemark like '%Not%%'");
+//		
+		
+		
+		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set IPRUREMARK='Detachment Done-Name Mismatch Confirmation Received From IPRU-Not Ok',Actionable='Discrepancy',FinalMandateStatus='Detachment Done' where NameMismatchipruRemark like '%Not%%'");
+		jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='Detachment done',Actionable='Discrepancy',FinalMandateStatus='Detachment done' where  MandateDetachedCallId is not null and MandateDetachedCallId!=''");
+		jdbcTemplate.update("UPDATE [payoutfile]\r\n"
+				+ "SET mandateName = \r\n"
+				+ "    CASE \r\n"
+				+ "        WHEN mandatestatus = '10' THEN 'Payin'\r\n"
+				+ "        WHEN mandatestatus = 'AC' THEN 'Payout'\r\n"
+				+ "        WHEN mandatestatus IS NULL THEN 'No Mandate'\r\n"
+				+ "        ELSE mandateName\r\n"
+				+ "    END;");
+		jdbcTemplate.update("UPDATE [payout].[dbo].[payoutfile]  SET Month = FORMAT(CONVERT(date, maturitydate, 105), 'MMM_yy')");
+		jdbcTemplate.update("");
+		jdbcTemplate.update("");
+		jdbcTemplate.update("");
+		jdbcTemplate.update("");
+        jdbcTemplate.update(
+				"update  [payout].[dbo].[payoutfile] set  ICICI_NONICICI='No Mandate',IPRUREMARK='No Mandate',Actionable='No Mandate',FinalMandateStatus='No Mandate' where finalRemark in ('Other than COI','No Mandate')");
+
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to IPRU' where discripancyreason = 'ACC HOLDER NAME MISMATCH'");
 
@@ -566,10 +652,13 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 //				+ "    OR discripancyreason IS NOT NULL \r\n"
 //				+ "    OR setdiscrepancy = 'Discrepancy'");
 
-		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
+//		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus,MWPA,assigneeid,assigneename,mandatestatus,Amount,'','','',Actionable,ICICI_NONICICI,'','','','','','','','','','' FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
+//				+ startdate + "' and '" + enddate + "' order by maturitydate";
+
+		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark,finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,deathdate,MWPA,assigneeid,assigneename,mandateName,Amount,Month,ReasonCodeNew,IPRUREMARK,Actionable,ICICI_NONICICI,FinalMandateStatus,MandateDetachedCallId,MandateDeatchCallDes,RecvdDateDateFormat,RepatStatus,RepatReason,MandateDeatchmentIPRUConfrimationMailBy,NameMismatchipruRemark,NameMismatchIPRUConfrimationMailBy FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "' order by maturitydate";
-		
-//		System.out.println("EXport Priti"+query);
+
+		System.out.println("EXport Priti" + query);
 //		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,setdiscrepancy,CASE\r\n"
 //				+ "    WHEN discripancyreason IS not NULL AND assignto IS not NULL THEN 'Discrepancy'  ELSE finalremark\r\n"
 //				+ "  END AS finalremark,discripancyreason, assignto + ' ' + MakerCheckerStatus AS assign,processdate,maturitydate,type FROM payoutfile WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
@@ -585,14 +674,16 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 							rs.getString(12), rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16),
 							rs.getString(17), rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21),
 							rs.getString(22), rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26),
-							rs.getString(27), rs.getString(28), rs.getString(29), rs.getString(30));
+							rs.getString(27), rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31),
+							rs.getString(32), rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36),
+							rs.getString(37), rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41),
+							rs.getString(42), rs.getString(43), rs.getString(44), rs.getString(45), rs.getString(46));
 					studentList.add(student);
 				}
 				return studentList;
 			}
 		});
 	}
-	
 
 	@Override
 	public List<Export_SamplingFile> DiscrepancyStatusReport(String startdate, String enddate) {
@@ -1510,7 +1601,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 //		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus FROM [payout].[dbo].[payoutfileDuplicate] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
 //				+ startdate + "' and '" + enddate + "' order by maturitydate";
-		
+
 		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark,finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus FROM [payout].[dbo].[payoutfileDuplicate] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "' order by maturitydate";
 
@@ -1539,7 +1630,6 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 //		jdbcTemplate.update(
 //				"update [payout].[dbo].[payoutfile] set finalRemark='Discrepancy' where discripancyreason in ('ACC HOLDER NAME MISMATCH','ACC HOLDER NAME MISMATCH')");
 
-		
 		final String query = "select maturitydate,contractno,appno,type,Amount,reqntype,'',''  from [payout].[dbo].[payoutfile] where finalRemark='Refer To Repat Team' and CONVERT(DATE, maturitydate, 105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "' order by maturitydate";
 
@@ -1548,8 +1638,8 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 			public List<ReferToRepatModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<ReferToRepatModel> studentList = new ArrayList<ReferToRepatModel>();
 				while (rs.next()) {
-					ReferToRepatModel student = new ReferToRepatModel(rs.getString(1),
-							rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),rs.getString(8));
+					ReferToRepatModel student = new ReferToRepatModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8));
 					studentList.add(student);
 				}
 				return studentList;

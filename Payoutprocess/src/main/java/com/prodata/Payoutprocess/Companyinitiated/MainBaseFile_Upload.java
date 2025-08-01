@@ -52,8 +52,10 @@ public class MainBaseFile_Upload implements UploadProcessor {
 				String contractno = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
 				Date maturitydate = row.getCell(1) != null ? row.getCell(1).getDateCellValue() : null;
 				String type = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
+				String amount = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
 
-				uplfilesservice.insertpayout_file(contractno, maturitydate, type, paramList);
+
+				uplfilesservice.insertpayout_file(contractno, maturitydate, type,amount, paramList);
 
 			}
 

@@ -2,10 +2,174 @@ package com.prodata.Payoutprocess.model;
 
 public class Export_SamplingFile_Second {
 
-	
 	String contractNo, applicationNo, paymentMode, bankAccNo, ifscCode, nmCode, bankName, branchName, custFullName,
-	clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
-	setdiscrepancy, bankStatus, bankremark, re1custName,maturitydate,type,makerCheckerStatus,checkername,onersname,bankRemark,tagging,contratstatus,prodcode,statcode,detachmentstatus,bankdetailsremarkMandate,jobDate,attachDetachStatus;
+			clientNumber, remarks, finalRemarks, discrepancyReason, processByName, processByDate, deuDate, bankproof,
+			setdiscrepancy, bankStatus, bankremark, re1custName, maturitydate, type, makerCheckerStatus, checkername,
+			onersname, bankRemark, tagging, contratstatus, prodcode, statcode, detachmentstatus,
+			bankdetailsremarkMandate, jobDate, attachDetachStatus, deathDate, mwpa, assignee, assigneeName,
+			mandateStatus, payableAmount, month, reasonCodeNew, ipruRemark, actionable, iciciNonicici, mandateStatus2,
+			callId, callDesc, recvdDateDateFormat, repatStatus, repatReason, mandateDetachIpruConfirmationBy,
+			nameMismatchIpruRemark, nameMismatchIpruConfirmationBy;
+
+	public String getDeathDate() {
+		return deathDate;
+	}
+
+	public void setDeathDate(String deathDate) {
+		this.deathDate = deathDate;
+	}
+
+	public String getMwpa() {
+		return mwpa;
+	}
+
+	public void setMwpa(String mwpa) {
+		this.mwpa = mwpa;
+	}
+
+	public String getAssignee() {
+		return assignee;
+	}
+
+	public void setAssignee(String assignee) {
+		this.assignee = assignee;
+	}
+
+	public String getAssigneeName() {
+		return assigneeName;
+	}
+
+	public void setAssigneeName(String assigneeName) {
+		this.assigneeName = assigneeName;
+	}
+
+	public String getMandateStatus() {
+		return mandateStatus;
+	}
+
+	public void setMandateStatus(String mandateStatus) {
+		this.mandateStatus = mandateStatus;
+	}
+
+	public String getPayableAmount() {
+		return payableAmount;
+	}
+
+	public void setPayableAmount(String payableAmount) {
+		this.payableAmount = payableAmount;
+	}
+
+	public String getMonth() {
+		return month;
+	}
+
+	public void setMonth(String month) {
+		this.month = month;
+	}
+
+	public String getReasonCodeNew() {
+		return reasonCodeNew;
+	}
+
+	public void setReasonCodeNew(String reasonCodeNew) {
+		this.reasonCodeNew = reasonCodeNew;
+	}
+
+	public String getIpruRemark() {
+		return ipruRemark;
+	}
+
+	public void setIpruRemark(String ipruRemark) {
+		this.ipruRemark = ipruRemark;
+	}
+
+	public String getActionable() {
+		return actionable;
+	}
+
+	public void setActionable(String actionable) {
+		this.actionable = actionable;
+	}
+
+	public String getIciciNonicici() {
+		return iciciNonicici;
+	}
+
+	public void setIciciNonicici(String iciciNonicici) {
+		this.iciciNonicici = iciciNonicici;
+	}
+
+	public String getMandateStatus2() {
+		return mandateStatus2;
+	}
+
+	public void setMandateStatus2(String mandateStatus2) {
+		this.mandateStatus2 = mandateStatus2;
+	}
+
+	public String getCallId() {
+		return callId;
+	}
+
+	public void setCallId(String callId) {
+		this.callId = callId;
+	}
+
+	public String getCallDesc() {
+		return callDesc;
+	}
+
+	public void setCallDesc(String callDesc) {
+		this.callDesc = callDesc;
+	}
+
+	public String getRecvdDateDateFormat() {
+		return recvdDateDateFormat;
+	}
+
+	public void setRecvdDateDateFormat(String recvdDateDateFormat) {
+		this.recvdDateDateFormat = recvdDateDateFormat;
+	}
+
+	public String getRepatStatus() {
+		return repatStatus;
+	}
+
+	public void setRepatStatus(String repatStatus) {
+		this.repatStatus = repatStatus;
+	}
+
+	public String getRepatReason() {
+		return repatReason;
+	}
+
+	public void setRepatReason(String repatReason) {
+		this.repatReason = repatReason;
+	}
+
+	public String getMandateDetachIpruConfirmationBy() {
+		return mandateDetachIpruConfirmationBy;
+	}
+
+	public void setMandateDetachIpruConfirmationBy(String mandateDetachIpruConfirmationBy) {
+		this.mandateDetachIpruConfirmationBy = mandateDetachIpruConfirmationBy;
+	}
+
+	public String getNameMismatchIpruRemark() {
+		return nameMismatchIpruRemark;
+	}
+
+	public void setNameMismatchIpruRemark(String nameMismatchIpruRemark) {
+		this.nameMismatchIpruRemark = nameMismatchIpruRemark;
+	}
+
+	public String getNameMismatchIpruConfirmationBy() {
+		return nameMismatchIpruConfirmationBy;
+	}
+
+	public void setNameMismatchIpruConfirmationBy(String nameMismatchIpruConfirmationBy) {
+		this.nameMismatchIpruConfirmationBy = nameMismatchIpruConfirmationBy;
+	}
 
 	public String getContractNo() {
 		return contractNo;
@@ -222,7 +386,7 @@ public class Export_SamplingFile_Second {
 	public void setBankRemark(String bankRemark) {
 		this.bankRemark = bankRemark;
 	}
-  	  
+
 	public String getTagging() {
 		return tagging;
 	}
@@ -254,7 +418,6 @@ public class Export_SamplingFile_Second {
 	public void setStatcode(String statcode) {
 		this.statcode = statcode;
 	}
-	
 
 	public String getDetachmentstatus() {
 		return detachmentstatus;
@@ -295,13 +458,15 @@ public class Export_SamplingFile_Second {
 		super();
 	}
 
+	// previous export con
 	public Export_SamplingFile_Second(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
-			String ifscCode, String nmCode, String bankName, String branchName, String custFullName,String onersname,
-			String bankStatus, String bankRemark,String clientNumber, String remarks, String finalRemarks, 
-			String discrepancyReason, String processByName,String makerCheckerStatus,String checkername, 
-			String processByDate, String maturitydate, String type ,String tagging, String contratstatus, String prodcode,
-			String statcode,String detachmentstatus, String bankdetailsremarkMandate, String jobDate,String attachDetachStatus) {
- 		this.contractNo = contractNo;
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName, String onersname,
+			String bankStatus, String bankRemark, String clientNumber, String remarks, String finalRemarks,
+			String discrepancyReason, String processByName, String makerCheckerStatus, String checkername,
+			String processByDate, String maturitydate, String type, String tagging, String contratstatus,
+			String prodcode, String statcode, String detachmentstatus, String bankdetailsremarkMandate, String jobDate,
+			String attachDetachStatus) {
+		this.contractNo = contractNo;
 		this.applicationNo = applicationNo;
 		this.paymentMode = paymentMode;
 		this.bankAccNo = bankAccNo;
@@ -321,9 +486,9 @@ public class Export_SamplingFile_Second {
 		this.makerCheckerStatus = makerCheckerStatus;
 		this.checkername = checkername;
 		this.processByDate = processByDate;
- 		this.maturitydate = maturitydate;
+		this.maturitydate = maturitydate;
 		this.type = type;
- 		this.tagging = tagging;
+		this.tagging = tagging;
 		this.contratstatus = contratstatus;
 		this.prodcode = prodcode;
 		this.statcode = statcode;
@@ -332,9 +497,6 @@ public class Export_SamplingFile_Second {
 		this.jobDate = jobDate;
 		this.attachDetachStatus = attachDetachStatus;
 	}
-
- 	
-	 
 
 	@Override
 	public String toString() {
@@ -348,10 +510,75 @@ public class Export_SamplingFile_Second {
 				+ re1custName + ", maturitydate=" + maturitydate + ", type=" + type + ", makerCheckerStatus="
 				+ makerCheckerStatus + ", checkername=" + checkername + ", onersname=" + onersname + ", bankRemark="
 				+ bankRemark + ", tagging=" + tagging + ", contratstatus=" + contratstatus + ", prodcode=" + prodcode
-				+ ", statcode=" + statcode + "]";
+				+ ", statcode=" + statcode + ", detachmentstatus=" + detachmentstatus + ", bankdetailsremarkMandate="
+				+ bankdetailsremarkMandate + ", jobDate=" + jobDate + ", attachDetachStatus=" + attachDetachStatus
+				+ ", deathDate=" + deathDate + ", mwpa=" + mwpa + ", assignee=" + assignee + ", assigneeName="
+				+ assigneeName + ", mandateStatus=" + mandateStatus + ", payableAmount=" + payableAmount + ", month="
+				+ month + ", reasonCodeNew=" + reasonCodeNew + ", ipruRemark=" + ipruRemark + ", actionable="
+				+ actionable + ", iciciNonicici=" + iciciNonicici + ", mandateStatus2=" + mandateStatus2 + ", callId="
+				+ callId + ", callDesc=" + callDesc + ", recvdDateDateFormat=" + recvdDateDateFormat + ", repatStatus="
+				+ repatStatus + ", repatReason=" + repatReason + ", mandateDetachIpruConfirmationBy="
+				+ mandateDetachIpruConfirmationBy + ", nameMismatchIpruRemark=" + nameMismatchIpruRemark
+				+ ", nameMismatchIpruConfirmationBy=" + nameMismatchIpruConfirmationBy + "]";
 	}
 
-	
-	
-	
+	public Export_SamplingFile_Second(String contractNo, String applicationNo, String paymentMode, String bankAccNo,
+			String ifscCode, String nmCode, String bankName, String branchName, String custFullName, String onersname,
+			String bankStatus, String bankRemark, String clientNumber, String remarks, String finalRemarks,
+			String discrepancyReason, String processByName, String makerCheckerStatus, String checkername,
+			String processByDate, String maturitydate, String type, String tagging, String contratstatus,
+			String prodcode, String statcode,String deathDate, String mwpa, String assignee, String assigneeName,
+			String mandateStatus, String payableAmount, String month, String reasonCodeNew, String ipruRemark,
+			String actionable, String iciciNonicici, String mandateStatus2, String callId, String callDesc,
+			String recvdDateDateFormat, String repatStatus, String repatReason, String mandateDetachIpruConfirmationBy,
+			String nameMismatchIpruRemark, String nameMismatchIpruConfirmationBy) {
+		super();
+		this.contractNo = contractNo;
+		this.applicationNo = applicationNo;
+		this.paymentMode = paymentMode;
+		this.bankAccNo = bankAccNo;
+		this.ifscCode = ifscCode;
+		this.nmCode = nmCode;
+		this.bankName = bankName;
+		this.branchName = branchName;
+		this.custFullName = custFullName;
+		this.onersname = onersname;
+		this.bankStatus = bankStatus;
+		this.bankRemark = bankRemark;
+		this.clientNumber = clientNumber;
+		this.remarks = remarks;
+		this.finalRemarks = finalRemarks;
+		this.discrepancyReason = discrepancyReason;
+		this.processByName = processByName;
+		this.makerCheckerStatus = makerCheckerStatus;
+		this.checkername = checkername;
+		this.processByDate = processByDate;
+		this.maturitydate = maturitydate;
+		this.type = type;
+		this.tagging = tagging;
+		this.contratstatus = contratstatus;
+		this.prodcode = prodcode;
+		this.statcode = statcode;
+        this.deathDate = deathDate;
+		this.mwpa = mwpa;
+		this.assignee = assignee;
+		this.assigneeName = assigneeName;
+		this.mandateStatus = mandateStatus;
+		this.payableAmount = payableAmount;
+		this.month = month;
+		this.reasonCodeNew = reasonCodeNew;
+		this.ipruRemark = ipruRemark;
+		this.actionable = actionable;
+		this.iciciNonicici = iciciNonicici;
+		this.mandateStatus2 = mandateStatus2;
+		this.callId = callId;
+		this.callDesc = callDesc;
+		this.recvdDateDateFormat = recvdDateDateFormat;
+		this.repatStatus = repatStatus;
+		this.repatReason = repatReason;
+		this.mandateDetachIpruConfirmationBy = mandateDetachIpruConfirmationBy;
+		this.nameMismatchIpruRemark = nameMismatchIpruRemark;
+		this.nameMismatchIpruConfirmationBy = nameMismatchIpruConfirmationBy;
+	}
+
 }

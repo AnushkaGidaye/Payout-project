@@ -42,7 +42,7 @@ public interface BaseFileUploadService {
 
 	public String insertpayout_file(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertpayout_file(String contractno, Date maturitydate, String type, List<MapSqlParameterSource> list);
+	public void insertpayout_file(String contractno, Date maturitydate, String type,String amount, List<MapSqlParameterSource> list);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -148,6 +148,25 @@ public interface BaseFileUploadService {
 	public String insertDeatchment(List<MapSqlParameterSource> paramList, HttpSession s);
 	
 	// -------------------------------------------------------------------------------------------------------------------------------------------
+	public void  insertMandateDetachmentRemarkUpl(String discrepancyReason, String reasonCodeNew,List<MapSqlParameterSource> paramList);
+
+	public String insertMandateDetachmentRemarkUpl(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	
+	
+	public void  MandateDeatchmentApporvalUpl(String policyNo, String dueDate,String mandateDeatchmentCallID,String callDesc,String recvdDateDateFormat,String mandateDeatchmentIPRUconfrimationmailby,List<MapSqlParameterSource> paramList);
+
+	public String MandateDeatchmentApporvalUpl(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	
+	public void  NameMimsatchApporvalUpl(String policyNo, String dueDate,String nameMismatchipruRemark,String nameMismatchIPRUconfrimationmailby,List<MapSqlParameterSource> paramList);
+
+	public String NameMimsatchApporvalUpl(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
+	
 	public void insertRepatConFile(String policy, String type, String payoutDate, String remark,String reason ,List<MapSqlParameterSource> paramList);
 
 	public String insertRepatConFile(List<MapSqlParameterSource> paramList, HttpSession s);

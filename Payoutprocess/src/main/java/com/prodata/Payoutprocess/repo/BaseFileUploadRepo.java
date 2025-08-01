@@ -45,8 +45,13 @@ public interface BaseFileUploadRepo {
 	
 	public String insertRepatT180conList(String query, List<MapSqlParameterSource> params);
 
+	public String insertMandateDetachmentRemarList(String query, List<MapSqlParameterSource> params);
+
+	public String insertMandateDeatchmentApporvalList(String query, List<MapSqlParameterSource> params);
 
 	
+	public String insertNameMimsatchApporvalList(String query, List<MapSqlParameterSource> params);
+
 	public String insertDetachmentList(String query, List<MapSqlParameterSource> params);
 
 	List<String> fetchFileName();

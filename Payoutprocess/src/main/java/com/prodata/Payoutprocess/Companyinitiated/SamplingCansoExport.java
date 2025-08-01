@@ -70,11 +70,32 @@ public class SamplingCansoExport implements ExportProcessor {
 		XSSFCell headerCell24 = rowHeader.createCell(23);
 		XSSFCell headerCell25 = rowHeader.createCell(24);
 		XSSFCell headerCell26 = rowHeader.createCell(25);
-		XSSFCell headerCell27 = rowHeader.createCell(26);
-		XSSFCell headerCell28 = rowHeader.createCell(27);
-		XSSFCell headerCell29 = rowHeader.createCell(28);
-		XSSFCell headerCell30 = rowHeader.createCell(29);
-		
+//		XSSFCell headerCell27 = rowHeader.createCell(26);
+//		XSSFCell headerCell28 = rowHeader.createCell(27);
+//		XSSFCell headerCell29 = rowHeader.createCell(28);
+//		XSSFCell headerCell30 = rowHeader.createCell(29);
+		XSSFCell headerCell30 = rowHeader.createCell(26);
+        XSSFCell headerCell31 = rowHeader.createCell(27);
+		XSSFCell headerCell32 = rowHeader.createCell(28);
+		XSSFCell headerCell33 = rowHeader.createCell(29);
+		XSSFCell headerCell34 = rowHeader.createCell(30);
+		XSSFCell headerCell35 = rowHeader.createCell(31);
+		XSSFCell headerCell36 = rowHeader.createCell(32);
+		XSSFCell headerCell37 = rowHeader.createCell(33);
+		XSSFCell headerCell38 = rowHeader.createCell(34);
+		XSSFCell headerCell39 = rowHeader.createCell(35);
+		XSSFCell headerCell40 = rowHeader.createCell(36);
+		XSSFCell headerCell41 = rowHeader.createCell(37);
+		XSSFCell headerCell42 = rowHeader.createCell(38);
+		XSSFCell headerCell43 = rowHeader.createCell(39);
+		XSSFCell headerCell44 = rowHeader.createCell(40);
+		XSSFCell headerCell45 = rowHeader.createCell(41);
+		XSSFCell headerCell46 = rowHeader.createCell(42);
+		XSSFCell headerCell47 = rowHeader.createCell(43);
+		XSSFCell headerCell48 = rowHeader.createCell(44);
+		XSSFCell headerCell49 = rowHeader.createCell(45);
+//		XSSFCell headerCell50 = rowHeader.createCell(49);
+
 		
 
 		XSSFFont font = workbook.createFont();
@@ -171,17 +192,78 @@ public class SamplingCansoExport implements ExportProcessor {
 		headerCell26.setCellValue("statcode");
 		headerCell26.setCellStyle(style1);
 
-		headerCell27.setCellValue("Mandate Attach Detach Status");
-		headerCell27.setCellStyle(style1);
-
-		headerCell28.setCellValue("Mandate Remark");
-		headerCell28.setCellStyle(style1);
-
-		headerCell29.setCellValue("Job Date");
-		headerCell29.setCellStyle(style1);
-
-		headerCell30.setCellValue("Status");
+//		headerCell27.setCellValue("Mandate Attach Detach Status");
+//		headerCell27.setCellStyle(style1);
+//
+//		headerCell28.setCellValue("Mandate Remark");
+//		headerCell28.setCellStyle(style1);
+//
+//		headerCell29.setCellValue("Job Date");
+//		headerCell29.setCellStyle(style1);
+//
+//		headerCell30.setCellValue("Status");
+//		headerCell30.setCellStyle(style1);
+//		
+		headerCell30.setCellValue("Deathdate");
 		headerCell30.setCellStyle(style1);
+		
+		headerCell31.setCellValue("MWPA");
+		headerCell31.setCellStyle(style1);
+
+		headerCell32.setCellValue("Assignee");
+		headerCell32.setCellStyle(style1);
+
+		headerCell33.setCellValue("Assignee Name");
+		headerCell33.setCellStyle(style1);
+
+		headerCell34.setCellValue("Mandate Status");
+		headerCell34.setCellStyle(style1);
+
+		headerCell35.setCellValue("Payable Amount");
+		headerCell35.setCellStyle(style1);
+
+		headerCell36.setCellValue("Month");
+		headerCell36.setCellStyle(style1);
+
+		headerCell37.setCellValue("Reason Code New");
+		headerCell37.setCellStyle(style1);
+
+		headerCell38.setCellValue("IPRUREMARK");
+		headerCell38.setCellStyle(style1);
+
+		headerCell39.setCellValue("Actionable");
+		headerCell39.setCellStyle(style1);
+
+		headerCell40.setCellValue("ICICI/NONICICI");
+		headerCell40.setCellStyle(style1);
+
+		headerCell41.setCellValue("Mandate status");
+		headerCell41.setCellStyle(style1);
+
+		headerCell42.setCellValue("CallID");
+		headerCell42.setCellStyle(style1);
+
+		headerCell43.setCellValue("Call Desc");
+		headerCell43.setCellStyle(style1);
+
+		headerCell44.setCellValue("RecvdDateDateFormat");
+		headerCell44.setCellStyle(style1);
+
+		headerCell45.setCellValue("Repat status");
+		headerCell45.setCellStyle(style1);
+
+		headerCell46.setCellValue("Repat reason");
+		headerCell46.setCellStyle(style1);
+
+		headerCell47.setCellValue("Mandate Deatchment IPRU confrimation mail by");
+		headerCell47.setCellStyle(style1);
+
+		headerCell48.setCellValue("Name Mismatch ipru Remark");
+		headerCell48.setCellStyle(style1);
+
+		headerCell49.setCellValue("Name Mismatch IPRU confrimation mail by");
+		headerCell49.setCellStyle(style1);
+
 		 
 		
 		
@@ -217,10 +299,33 @@ public class SamplingCansoExport implements ExportProcessor {
 			XSSFCell contractStatus = empDataRow.createCell(23);
 			XSSFCell prodcode = empDataRow.createCell(24);
 			XSSFCell statcode = empDataRow.createCell(25);
-			XSSFCell adStatus = empDataRow.createCell(26);
-			XSSFCell bdr = empDataRow.createCell(27);
-			XSSFCell jDate = empDataRow.createCell(28);
-			XSSFCell MandateStatus = empDataRow.createCell(29);
+//			XSSFCell adStatus = empDataRow.createCell(26);
+//			XSSFCell bdr = empDataRow.createCell(27);
+//			XSSFCell jDate = empDataRow.createCell(28);
+//			XSSFCell MandateStatus = empDataRow.createCell(29);
+			XSSFCell deathDate = empDataRow.createCell(26);
+			XSSFCell mwpa = empDataRow.createCell(27);
+			XSSFCell assignee = empDataRow.createCell(28);
+			XSSFCell assigneeName = empDataRow.createCell(29);
+			XSSFCell mandateStatus = empDataRow.createCell(30);
+			XSSFCell payableAmount = empDataRow.createCell(31);
+			XSSFCell month = empDataRow.createCell(32);
+			XSSFCell reasonCodeNew = empDataRow.createCell(33);
+			XSSFCell ipruRemark = empDataRow.createCell(34);
+			XSSFCell actionable = empDataRow.createCell(35);
+			XSSFCell iciciNonicici = empDataRow.createCell(36);
+			XSSFCell mandateStatus2 = empDataRow.createCell(37);
+			XSSFCell callId = empDataRow.createCell(38);
+			XSSFCell callDesc = empDataRow.createCell(39);
+			XSSFCell recvdDateDateFormat = empDataRow.createCell(40);
+			XSSFCell repatStatus = empDataRow.createCell(41);
+			XSSFCell repatReason = empDataRow.createCell(42);
+			XSSFCell mandateDetachIpruConfirmationBy = empDataRow.createCell(43);
+			XSSFCell nameMismatchIpruRemark = empDataRow.createCell(44);
+			XSSFCell nameMismatchIpruConfirmationBy = empDataRow.createCell(45);
+
+
+
 			
 			
 
@@ -250,10 +355,30 @@ public class SamplingCansoExport implements ExportProcessor {
 			contractStatus.setCellValue(transactionList.get(row - 1).getContratstatus());
 			prodcode.setCellValue(transactionList.get(row - 1).getProdcode());
 			statcode.setCellValue(transactionList.get(row - 1).getStatcode());
-			adStatus.setCellValue(transactionList.get(row - 1).getDetachmentstatus());
-			bdr.setCellValue(transactionList.get(row - 1).getBankdetailsremarkMandate());
-			jDate.setCellValue(transactionList.get(row - 1).getJobDate());
-			MandateStatus.setCellValue(transactionList.get(row - 1).getAttachDetachStatus());
+//			adStatus.setCellValue(transactionList.get(row - 1).getDetachmentstatus());
+//			bdr.setCellValue(transactionList.get(row - 1).getBankdetailsremarkMandate());
+//			jDate.setCellValue(transactionList.get(row - 1).getJobDate());
+//			MandateStatus.setCellValue(transactionList.get(row - 1).getAttachDetachStatus());
+			deathDate.setCellValue(transactionList.get(row - 1).getDeathDate());
+			mwpa.setCellValue(transactionList.get(row - 1).getMwpa());
+			assignee.setCellValue(transactionList.get(row - 1).getAssignee());
+			assigneeName.setCellValue(transactionList.get(row - 1).getAssigneeName());
+			mandateStatus.setCellValue(transactionList.get(row - 1).getMandateStatus());
+			payableAmount.setCellValue(transactionList.get(row - 1).getPayableAmount());
+			month.setCellValue(transactionList.get(row - 1).getMonth());
+			reasonCodeNew.setCellValue(transactionList.get(row - 1).getReasonCodeNew());
+			ipruRemark.setCellValue(transactionList.get(row - 1).getIpruRemark());
+			actionable.setCellValue(transactionList.get(row - 1).getActionable());
+			iciciNonicici.setCellValue(transactionList.get(row - 1).getIciciNonicici());
+			mandateStatus2.setCellValue(transactionList.get(row - 1).getMandateStatus2());
+			callId.setCellValue(transactionList.get(row - 1).getCallId());
+			callDesc.setCellValue(transactionList.get(row - 1).getCallDesc());
+			recvdDateDateFormat.setCellValue(transactionList.get(row - 1).getRecvdDateDateFormat());
+			repatStatus.setCellValue(transactionList.get(row - 1).getRepatStatus());
+			repatReason.setCellValue(transactionList.get(row - 1).getRepatReason());
+			mandateDetachIpruConfirmationBy.setCellValue(transactionList.get(row - 1).getMandateDetachIpruConfirmationBy());
+			nameMismatchIpruRemark.setCellValue(transactionList.get(row - 1).getNameMismatchIpruRemark());
+			nameMismatchIpruConfirmationBy.setCellValue(transactionList.get(row - 1).getNameMismatchIpruConfirmationBy());
 
 			
 			
@@ -283,10 +408,31 @@ public class SamplingCansoExport implements ExportProcessor {
 			contractStatus.setCellStyle(style1);
 			prodcode.setCellStyle(style1);
 			statcode.setCellStyle(style1);
-			adStatus.setCellStyle(style1);
-			bdr.setCellStyle(style1);
-			jDate.setCellStyle(style1);
-			MandateStatus.setCellStyle(style1);
+//			adStatus.setCellStyle(style1);
+//			bdr.setCellStyle(style1);
+//			jDate.setCellStyle(style1);
+//			MandateStatus.setCellStyle(style1);
+			deathDate.setCellStyle(style1);
+            mwpa.setCellStyle(style1);
+			assignee.setCellStyle(style1);
+			assigneeName.setCellStyle(style1);
+			mandateStatus.setCellStyle(style1);
+			payableAmount.setCellStyle(style1);
+			month.setCellStyle(style1);
+			reasonCodeNew.setCellStyle(style1);
+			ipruRemark.setCellStyle(style1);
+			actionable.setCellStyle(style1);
+			iciciNonicici.setCellStyle(style1);
+			mandateStatus2.setCellStyle(style1);
+			callId.setCellStyle(style1);
+			callDesc.setCellStyle(style1);
+			recvdDateDateFormat.setCellStyle(style1);
+			repatStatus.setCellStyle(style1);
+			repatReason.setCellStyle(style1);
+			mandateDetachIpruConfirmationBy.setCellStyle(style1);
+			nameMismatchIpruRemark.setCellStyle(style1);
+			nameMismatchIpruConfirmationBy.setCellStyle(style1);
+
 			
 
 			

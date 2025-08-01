@@ -183,6 +183,15 @@ public class BaseFile_UploadController {
 		else if ("RepatTeamT180Confirmation".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(RepatTeamT180ConfirmationUpl.class);
+		}else if ("Mandate Detachment Format Remark".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(MandateDetachmentRemarkUpl.class);
+		}else if ("Mandate Deatchment Apporval".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(MandateDeatchmentApporvalCont.class);
+		}else if ("Name Mimsatch Apporval".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(NameMimsatchApporvalUpl.class);
 		}
 
 		else {
@@ -286,6 +295,18 @@ public class BaseFile_UploadController {
 		}else if (response.equals("successRepatT180")) {
 
 			model.addAttribute("validationMessageass", "RepatTeamT180Confirmation File Sucessfully Uploaded");
+
+		}else if (response.equals("successMandateDetachmentT180")) {
+
+			model.addAttribute("validationMessageass", "Mandate Detachment Format Remark File Sucessfully Uploaded");
+
+		}else if (response.equals("successMandDeatApp")) {
+
+			model.addAttribute("validationMessageass", "Mandate Deatchment Apporval File Sucessfully Uploaded");
+
+		}else if (response.equals("successNameMismatchApp")) {
+
+			model.addAttribute("validationMessageass", "Name Mimsatch Apporval File Sucessfully Uploaded");
 
 		}
 
