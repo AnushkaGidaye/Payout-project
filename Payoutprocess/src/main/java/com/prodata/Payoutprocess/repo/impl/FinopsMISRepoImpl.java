@@ -91,7 +91,7 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 				"update a set a.Ageing=b.Ageing,a.bodAging=b.BodAgeing from [payout].[dbo].[tbl_FinopsMISBaseFile] a,[payout].[dbo].[tbl_FinopsAging] b where a.Days=b.Days");
 		
 		
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set Ageing='> 15 Days'  where Days > 1000");
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set Ageing='> 7 Days'  where Days > 1000");
 
 		jdbctemplate.update("WITH MaxAuthDateCTE AS (\r\n"
 				+ "    SELECT \r\n"

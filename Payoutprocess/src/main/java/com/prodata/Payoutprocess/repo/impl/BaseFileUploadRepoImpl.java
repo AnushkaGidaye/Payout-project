@@ -212,6 +212,36 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	
 	
 	@Override
+	public String insertMandateDetachmentRemarList(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+	@Override
+	public String insertMandateDeatchmentApporvalList(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	
+	@Override
+	public String insertNameMimsatchApporvalList(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+
+ 
+
+	
+	
+
+
+	
+
+
+
+	@Override
 	public List<UserModel> fetchEmpId() {
 
 //		List<UserModel> li = jdbctemplate.query("select username from [payout].[dbo].[tbl_user]  where processName = 'Sampling' order by username asc",	new UserDataRowMapper());
@@ -490,7 +520,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public List<String> fetchFileNameT180() {
 
-		return jdbctemplate.queryForList(" select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File') and flag = 'Y'",
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File','Mandate Detachment Format Remark','Mandate Deatchment Apporval','Name Mimsatch Apporval','RepatTeamT180Confirmation') and flag = 'Y'",
 				String.class);
 
 	}
@@ -1448,14 +1478,6 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 
 
-
-
-	
-
- 
-
-	
-	
 	
 	
 	

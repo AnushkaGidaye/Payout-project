@@ -260,19 +260,20 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 
-		String sql = "insert into [payout].[dbo].[payoutfile](contractno,maturitydate,type,T04_DueDate,upl_date,upl_name,flag) values(:contractno,:maturitydate,:type,:maturitydate,'"
+		String sql = "insert into [payout].[dbo].[payoutfile](contractno,maturitydate,type,Amount,T04_DueDate,upl_date,upl_name,flag) values(:contractno,:maturitydate,:type,:amount,:maturitydate,'"
 				+ today + "',('" + username + "'),'Y')";
 		return companyinitiateduplrepo.insertpayout_file(sql, paramList);
 	}
 
 	@Override
-	public void insertpayout_file(String contractno, Date maturitydate, String type,
+	public void insertpayout_file(String contractno, Date maturitydate, String type,String amount,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractno", contractno);
 		param.addValue("maturitydate", maturitydate);
 		param.addValue("type", type);
 		param.addValue("deuDate", maturitydate);
+        param.addValue("amount", amount);
 		paramList.add(param);
 	}
 
@@ -760,6 +761,105 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertRepatT180conList(sql, paramList);
 
 	}
+	
+	
+	@Override
+	public void MandateDeatchmentApporvalUpl(String policyNo, String dueDate, String mandateDeatchmentCallID,
+			String callDesc, String recvdDateDateFormat, String mandateDeatchmentIPRUconfrimationmailby,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		
+        param.addValue("policyNo", policyNo);
+        param.addValue("dueDate", dueDate);
+        param.addValue("mandateDeatchmentCallID", mandateDeatchmentCallID);
+        param.addValue("callDesc", callDesc);
+        param.addValue("recvdDateDateFormat", recvdDateDateFormat);
+        param.addValue("mandateDeatchmentIPRUconfrimationmailby", mandateDeatchmentIPRUconfrimationmailby);
+        paramList.add(param);
+		
+	}
+	
+
+	@Override
+	public String MandateDeatchmentApporvalUpl(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MandateDetachmentApporval]");
+
+
+		String sql = "insert into [payout].[dbo].[tbl_MandateDetachmentApporval]([PolicyNo],[DueDate],[MandateDeatchmentCallID],[CallDesc],[RecvdDateDateFormat],[MandateDeatchmentIPRUConfrimationMailBy],[Upl_date],[upl_name]) values(:policyNo,:dueDate,:mandateDeatchmentCallID,:callDesc,:recvdDateDateFormat,:mandateDeatchmentIPRUconfrimationmailby,(SELECT CAST( GETDATE() AS Date )),('"
+		+ username + "'))";
+		
+		return companyinitiateduplrepo.insertMandateDeatchmentApporvalList(sql, paramList);
+
+	}
+
+	
+
+	@Override
+	public void NameMimsatchApporvalUpl(String policyNo, String dueDate, String nameMismatchipruRemark,
+			String nameMismatchIPRUconfrimationmailby, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		
+        param.addValue("policyNo", policyNo);
+        param.addValue("dueDate", dueDate);
+        param.addValue("nameMismatchipruRemark", nameMismatchipruRemark);
+        param.addValue("nameMismatchIPRUconfrimationmailby", nameMismatchIPRUconfrimationmailby);
+        paramList.add(param);
+		
+	}
+	
+
+	@Override
+	public String NameMimsatchApporvalUpl(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_NameMimsatchApporval]");
+
+
+		String sql = "insert into [payout].[dbo].[tbl_NameMimsatchApporval]([PolicyNo],[DueDate],[NameMismatchIpruRemark],[NameMismatchIPRUConfrimationMailBy],[Upl_date],[upl_name]) values(:policyNo,:dueDate,:nameMismatchipruRemark,:nameMismatchIPRUconfrimationmailby,(SELECT CAST( GETDATE() AS Date )),('"
+		+ username + "'))";
+		return companyinitiateduplrepo.insertNameMimsatchApporvalList(sql, paramList);
+
+	}
+
+
+
+	
+	@Override
+	public void insertMandateDetachmentRemarkUpl(String discrepancyReason, String reasonCodeNew,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		
+        param.addValue("discrepancyReason", discrepancyReason);
+        param.addValue("reasonCodeNew", reasonCodeNew);
+        paramList.add(param);
+		
+	}
+
+	@Override
+	public String insertMandateDetachmentRemarkUpl(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_MandateDetachmentRemark]");
+
+
+		String sql = "insert into [payout].[dbo].[tbl_MandateDetachmentRemark]([DiscrepancyReason],[ReasonCodeNew],[Upl_date],[upl_name]) values(:discrepancyReason,:reasonCodeNew,(SELECT CAST( GETDATE() AS Date )),('"
+		+ username + "'))";
+		
+		return companyinitiateduplrepo.insertMandateDetachmentRemarList(sql, paramList);
+
+	}
+
 	
 	
 	@Override
@@ -1552,6 +1652,6 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertemail_file(sql, paramList);
 	}
 
-
+	
 
 }
