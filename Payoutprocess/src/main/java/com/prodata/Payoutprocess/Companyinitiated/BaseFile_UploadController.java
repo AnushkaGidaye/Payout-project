@@ -65,9 +65,9 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(BasicD_Upload.class);
 
-		} else if ("Epm File-180".equalsIgnoreCase(dropdownfiles)) {
-
-			fileProcessor = context.getBean(EpmFile_180_Upload.class);
+//		} else if ("Epm File-180".equalsIgnoreCase(dropdownfiles)) {
+//
+//			fileProcessor = context.getBean(EpmFile_180_Upload.class);
 
 		}
 		else if ("Email File".equalsIgnoreCase(dropdownfiles)) {

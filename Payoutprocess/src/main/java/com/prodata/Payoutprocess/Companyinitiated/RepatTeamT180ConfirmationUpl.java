@@ -71,7 +71,7 @@ public class RepatTeamT180ConfirmationUpl implements UploadProcessor {
 
 			uplfilesservice.insertRepatConT180File(paramList, s);
 			
-			jdbctemplate.update("update a set  a.RepatStatus=b.FinalRemark ,a.RepatReason=b.Reason,a.RepatTeamDate=b.Upl_date ,a.RepatTeamUsername=b.upl_name    from [payout].[dbo].[payoutfile] a,[tbl_RepatT180Confirmation] b   where a.contractno=b.PolicyNo and a.maturitydate=b.maturitydate");
+			jdbctemplate.update("update a set  a.RepatStatus=b.FinalRemark ,a.RepatReason=b.Reason,a.RepatTeamDate=b.Upl_date ,a.RepatTeamUsername=b.upl_name from [payout].[dbo].[payoutfile] a,[tbl_RepatT180Confirmation] b   where a.contractno=b.PolicyNo and a.maturitydate=b.maturitydate");
 
 		
 		} catch (Exception e) {
