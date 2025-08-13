@@ -93,8 +93,19 @@ public class ClientMergerUploadServiceImpl implements ClientMergerUploadService 
 
 //		jdbctemplate.update("truncate table [payout].[dbo].[ClientMergerConsoReport]");
 
-		String sql = "INSERT INTO [payout].[dbo].[ClientMergerConsoReport] (payDate, authDate, clntNum, reqnNo, amount, reqnType, chdrNum, ttmPrcNo, sapName, cntType, pymtSurc, bankAccKey, ifsc, bankDesc, bankKey, remark) "
-				+ "VALUES (:payDate, :authDate, :clntNum, :reqnNo, :amount, :reqnType, :chdrNum, :ttmPrcNo, :sapName, :cntType, :pymtSurc, :bankAccKey, :ifsc, :bankDesc, :bankKey, :remark)";
+		
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+		
+		
+		
+		String sql = "INSERT INTO [payout].[dbo].[ClientMergerConsoReport] (payDate, authDate, clntNum, reqnNo, amount, reqnType, chdrNum, ttmPrcNo, sapName, cntType, pymtSurc, bankAccKey, ifsc, bankDesc, bankKey, remark,upl_date,upl_name) "
+				+ "VALUES (:payDate, :authDate, :clntNum, :reqnNo, :amount, :reqnType, :chdrNum, :ttmPrcNo, :sapName, :cntType, :pymtSurc, :bankAccKey, :ifsc, :bankDesc, :bankKey, :remark,'" + today + "',('" + username + "'))";
 
 		return clientMergerUploadRepo.insertCMConsoReportUpload(sql, paramList);
 

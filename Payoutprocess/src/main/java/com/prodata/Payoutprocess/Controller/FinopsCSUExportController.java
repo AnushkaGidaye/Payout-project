@@ -66,12 +66,12 @@ public class FinopsCSUExportController implements ExportProcessor{
         XSSFRow rowHeader01 = sheet.createRow(++prorow);
 		XSSFCell headerCell01 = rowHeader01.createCell(0);
 		XSSFCell headerCell02 = rowHeader01.createCell(1);
-		XSSFCell headerCell03 = rowHeader01.createCell(2);
-		XSSFCell headerCell04 = rowHeader01.createCell(3);
-		XSSFCell headerCell05 = rowHeader01.createCell(4);
-		XSSFCell headerCell06 = rowHeader01.createCell(5);
-		XSSFCell headerCell07 = rowHeader01.createCell(6);
-		XSSFCell headerCell010 = rowHeader01.createCell(7);
+//		XSSFCell headerCell03 = rowHeader01.createCell(2);
+//		XSSFCell headerCell04 = rowHeader01.createCell(3);
+		XSSFCell headerCell05 = rowHeader01.createCell(2);
+		XSSFCell headerCell06 = rowHeader01.createCell(3);
+		XSSFCell headerCell07 = rowHeader01.createCell(4);
+		XSSFCell headerCell010 = rowHeader01.createCell(5);
 		
 		    XSSFFont font30 = workbook.createFont();
 			font30.setFontName("Mulish SemiBold");
@@ -160,14 +160,14 @@ public class FinopsCSUExportController implements ExportProcessor{
 			headerCell01.setCellValue("Subtypes");
 			headerCell01.setCellStyle(style30);
 
-			headerCell02.setCellValue("> 15 Days");
+			headerCell02.setCellValue("> 7 Days");
 			headerCell02.setCellStyle(style30);
 
-			headerCell03.setCellValue("11-15 Days");
-			headerCell03.setCellStyle(style30);
-
-			headerCell04.setCellValue("8-10 Days");
-			headerCell04.setCellStyle(style30);
+//			headerCell03.setCellValue("11-15 Days");
+//			headerCell03.setCellStyle(style30);
+//
+//			headerCell04.setCellValue("8-10 Days");
+//			headerCell04.setCellStyle(style30);
 
 			headerCell05.setCellValue("5-7 Days");
 			headerCell05.setCellStyle(style30);
@@ -228,12 +228,12 @@ public class FinopsCSUExportController implements ExportProcessor{
 				
 				
 				
-				if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("> 15 Days")) {
+				if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("> 7 Days")) {
 					OwnLi15 += spcSubtypeList.get(indx).getCount();
-				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("11-15 Days")) {
-					OwnLi11 += spcSubtypeList.get(indx).getCount();
-				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("8-10 Days")) {
-					OwnLi7 += spcSubtypeList.get(indx).getCount();
+//				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("11-15 Days")) {
+//					OwnLi11 += spcSubtypeList.get(indx).getCount();
+//				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("8-10 Days")) {
+//					OwnLi7 += spcSubtypeList.get(indx).getCount();
 				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("5-7 Days")) {
 					OwnLi5 += spcSubtypeList.get(indx).getCount();
 				} else if (spcSubtypeList.get(indx).getAssignAging().equalsIgnoreCase("2-4 Days")) {
@@ -278,12 +278,12 @@ public class FinopsCSUExportController implements ExportProcessor{
 				XSSFRow rowHeaderpv = sheet.createRow(++prorow);
 				XSSFCell headerCellpro = rowHeaderpv.createCell(0);
 				XSSFCell headerCellpro2 = rowHeaderpv.createCell(1);
-				XSSFCell headerCellpro3 = rowHeaderpv.createCell(2);
-				XSSFCell headerCellpro4 = rowHeaderpv.createCell(3);
-				XSSFCell headerCellpro5 = rowHeaderpv.createCell(4);
-				XSSFCell headerCellpro6 = rowHeaderpv.createCell(5);
-				XSSFCell headerCellpro7 = rowHeaderpv.createCell(6);
-				XSSFCell headerCellpro10 = rowHeaderpv.createCell(7);
+//				XSSFCell headerCellpro3 = rowHeaderpv.createCell(2);
+//				XSSFCell headerCellpro4 = rowHeaderpv.createCell(3);
+				XSSFCell headerCellpro5 = rowHeaderpv.createCell(2);
+				XSSFCell headerCellpro6 = rowHeaderpv.createCell(3);
+				XSSFCell headerCellpro7 = rowHeaderpv.createCell(4);
+				XSSFCell headerCellpro10 = rowHeaderpv.createCell(5);
 
 
 				headerCellpro.setCellValue(model.getRegChannelSubType());
@@ -295,11 +295,11 @@ public class FinopsCSUExportController implements ExportProcessor{
 				headerCellpro2.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 				headerCellpro2.setCellStyle(styleRighAlign);
 
-				headerCellpro3.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
-				headerCellpro3.setCellStyle(styleRighAlign);
-
-				headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-				headerCellpro4.setCellStyle(styleRighAlign);
+//				headerCellpro3.setCellValue(model.getD11_15().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD11_15())));
+//				headerCellpro3.setCellStyle(styleRighAlign);
+//
+//				headerCellpro4.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+//				headerCellpro4.setCellStyle(styleRighAlign);
 
 				headerCellpro5.setCellValue(model.getD5_6().equals("0") ? "" :formatter.format(Integer.parseInt(model.getD5_6())));
 				headerCellpro5.setCellStyle(styleRighAlign);
@@ -334,12 +334,12 @@ public class FinopsCSUExportController implements ExportProcessor{
 			    XSSFRow grandTotalRow = sheet.createRow(++prorow);
 			    XSSFCell grandTotalCell1 = grandTotalRow.createCell(0);
 	            XSSFCell grandTotalCell2 = grandTotalRow.createCell(1);
-			    XSSFCell grandTotalCell3 = grandTotalRow.createCell(2);
-			    XSSFCell grandTotalCell4 = grandTotalRow.createCell(3);
-			    XSSFCell grandTotalCell5 = grandTotalRow.createCell(4);
-			    XSSFCell grandTotalCell6 = grandTotalRow.createCell(5);
-			    XSSFCell grandTotalCell7 = grandTotalRow.createCell(6);
-			    XSSFCell grandTotalCell8 = grandTotalRow.createCell(7);
+//			    XSSFCell grandTotalCell3 = grandTotalRow.createCell(2);
+//			    XSSFCell grandTotalCell4 = grandTotalRow.createCell(3);
+			    XSSFCell grandTotalCell5 = grandTotalRow.createCell(2);
+			    XSSFCell grandTotalCell6 = grandTotalRow.createCell(3);
+			    XSSFCell grandTotalCell7 = grandTotalRow.createCell(4);
+			    XSSFCell grandTotalCell8 = grandTotalRow.createCell(5);
 			   
 
 			    
@@ -351,11 +351,11 @@ public class FinopsCSUExportController implements ExportProcessor{
 			    grandTotalCell2.setCellValue(formatter.format(grandTotal15));
 			    grandTotalCell2.setCellStyle(styleRighAligngt);
 
-			    grandTotalCell3.setCellValue(formatter.format(grandTotal11));
-			    grandTotalCell3.setCellStyle(styleRighAligngt);
-
-			    grandTotalCell4.setCellValue(formatter.format(grandTotal7));
-			    grandTotalCell4.setCellStyle(styleRighAligngt);
+//			    grandTotalCell3.setCellValue(formatter.format(grandTotal11));
+//			    grandTotalCell3.setCellStyle(styleRighAligngt);
+//
+//			    grandTotalCell4.setCellValue(formatter.format(grandTotal7));
+//			    grandTotalCell4.setCellStyle(styleRighAligngt);
 
 			    grandTotalCell5.setCellValue(formatter.format(grandTotal5));
 			    grandTotalCell5.setCellStyle(styleRighAligngt);
