@@ -107,7 +107,13 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
-		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T30_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_Remarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status  FROM [payout].[dbo].[tbl_payoutfileT30] WHERE convert(date,maturitydate,105) BETWEEN '"
+		//modT30
+//		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T30_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_Remarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status  FROM [payout].[dbo].[tbl_payoutfileT30] WHERE convert(date,maturitydate,105) BETWEEN '"
+//				+ startdate + "' and '" + enddate + "'";
+		
+		jdbcTemplate.update("update tbl_payoutfileT30 set T30_discripancyreason=null where recvd is not null and  T30_Remarks='Ok To Process' and finalRemark='Discrepancy'");
+		
+		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno30],[reqntype30],[effectivedate30],[bankacc30],[T30_AccNo],[mandatestatus30],[ifsccode30],[newifsc],[type1],[mode],[nmcode30],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_Remarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status  FROM [payout].[dbo].[tbl_payoutfileT30] WHERE convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query3 " + query);
@@ -162,9 +168,9 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 	@Override
 	public List<ExportReferToIpru> refertoIpru(String startdate, String enddate) {
 
-		final String query = "select  FORMAT (getdate(), 'dd-MM-yy'),contractno,appno,'','','',custfullname,T30_bankProof_Name,T30_sheet_BeneName,T30_KYCName,'Name Mis Matched' from [payout].[dbo].[tbl_payoutfileT30] where T30_finalRemarks='REFER TO IPRU' AND convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
+		final String query = "select  FORMAT (getdate(), 'dd-MM-yy'),contractno,appno,'','','',custfullname,T30_bankProof_Name,T30_sheet_BeneName,T30_KYCName,T30_discripancyreason from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks='REFER TO IPRU' AND convert(date,maturitydate,105) between'" + startdate + "' and '" + enddate + "'";
 
-		//System.out.println("query4 " + query);
+//		System.out.println("ipru " + query);
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportReferToIpru>>() {
 
 			@Override
