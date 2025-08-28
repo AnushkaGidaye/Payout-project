@@ -122,7 +122,9 @@ public class ReversalReprocessImpl implements ReprocessReversalRepo {
 				+ ");\r\n" + "");
 		jdbctemplate.update(
 				"update [payout].[dbo].[ReversalReprocess] set ReprocessRequestDate=CONVERT(varchar, GETDATE(), 105)  where ReprocessRequestDate is null");
-		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set TillDate=CONVERT(varchar, GETDATE(), 105)");
+		
+		jdbctemplate.update("update [payout].[dbo].[ReversalReprocess] set TillDate=CONVERT(varchar, GETDATE(), 105) where TillDate is null");
+		
 		jdbctemplate.update("UPDATE [payout].[dbo].[ReversalReprocess]\r\n" + "SET [ageing] = \r\n" + "    CASE \r\n"
 				+ "        WHEN TRY_CONVERT(DATE, [TillDate], 120) IS NOT NULL AND TRY_CONVERT(DATE, [ReprocessRequestDate], 120) IS NOT NULL \r\n"
 				+ "        THEN DATEDIFF(DAY, CONVERT(DATE, [TillDate], 120), CONVERT(DATE, [ReprocessRequestDate], 120))\r\n"

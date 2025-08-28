@@ -66,7 +66,9 @@ public class EpmFile_180_Upload implements UploadProcessor {
 			}
 
 			uplfilesservice.insertemp_file(paramList, s);
+			
 			companyinitiatedservice.exequeryemp();
+			
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Epm File-180'");
 
 		} catch (Exception e) {

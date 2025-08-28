@@ -956,8 +956,10 @@ public class BaseFile_T180Controller {
 			}
 
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
+			
+			//Remove Epm File-180
 			jdbctemplate.update(
-					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Payout File','Gl Query','Basic D','Epm File-180','Payin Payout File','RepatTeamReport','Mandate Detachment Format Remark','Mandate Deatchment Apporval','Name Mimsatch Apporval','RepatTeamT180Confirmation')");
+					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Payout File','Gl Query','Basic D','Payin Payout File','RepatTeamReport','Mandate Detachment Format Remark','Mandate Deatchment Apporval','Name Mimsatch Apporval','RepatTeamT180Confirmation')");
 
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT180();
 			m.addAttribute("uploadList", uploadList);
