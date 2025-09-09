@@ -103,14 +103,14 @@ public class AutoSamplingRepoImpl implements AutoSamplingRepo {
 				+ "    FROM tbl_AutoSamplingBase AS tgt\r\n"
 				+ "    WHERE tgt.PRN_NO = src.prnNo\r\n"
 				+ ")");
-		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='COMPANY INTIATED PAYMENT' ,Actionable='WIP', ActionableTeam='COI-Navneet' where Pay_Type  in ('AN','EO','FRULIP','MU','RP_EO','RP_FRU','RP_MU','RP_SB','RP_AN','ST','RP_ST','RP_FRULIP','') or Pay_Type is null");
-		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set  Final_Remaks='COMPANY INTIATED PAYMENT' ,ActionableTeam='COI-Navneet', Actionable='As per Previous Payout (Need to Submit)'  where Pay_Type in ('IA','IA_RP','RP_IA','GCB','RP_GCB')");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='COMPANY INTIATED PAYMENT' ,Actionable='WIP', ActionableTeam='COI' where Pay_Type  in ('AN','EO','FRULIP','MU','RP_EO','RP_FRU','RP_MU','RP_SB','RP_AN','ST','RP_ST','RP_FRULIP','') or Pay_Type is null");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set  Final_Remaks='COMPANY INTIATED PAYMENT' ,ActionableTeam='COI', Actionable='As per Previous Payout (Need to Submit)'  where Pay_Type in ('IA','IA_RP','RP_IA','GCB','RP_GCB')");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='PRN START WITH GA',ActionableTeam='PRN START WITH GA',Actionable='Group Payment - but in Cordys still cases moved in Name Mismatch pool' where PRN_NO like 'GA%'");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='PARTNER CLAIM CASES',ActionableTeam='PARTNER CLAIM CASES', Actionable='No Action'  where Reasons='IBank Cases'");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='CLAIM CASES',ActionableTeam='CLAIM CASES', Actionable='No Action'  where Pay_Type in ('CL','RC','HC','RP_CL','RP_RC','RP_HC')");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='SUPW CASES',ActionableTeam='Akshata' , Actionable='WIP'  where Pay_Type in ('SU','PW','RP_SU','RP_PW') ");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='LOAN CASES_CAMS',ActionableTeam='LOAN CASES_CAMS' , Actionable='WIP'  where Pay_Type in ('LN','RP_LN') ");
-		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='NRI GST CASES', ActionableTeam='COI-Navneet' , Actionable='WIP'  where Pay_Type in ('NG','RP_NG')");
+		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='NRI GST CASES', ActionableTeam='COI' , Actionable='WIP'  where Pay_Type in ('NG','RP_NG')");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='PAYMENT PROCESSED - IPRU', ActionableTeam='PAYMENT PROCESSED - IPRU', Actionable='As per Previous Payout (Need to Submit)' where Pay_Type in ('PI','RP_PI','PL','RP_PL','RP_PR')  ");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='NB_FL REFUND CASES',ActionableTeam='Priya' , Actionable='WIP'  where Pay_Type in ('CN','CR','DECLINE','DECLNE','FLCFI','POSTPN','RP_CN','RP_CR','RP_DECLINE','RP_FLCFI','RP_POSTPN')");
 		jdbcTemplate.update("update [payout].[dbo].[tbl_AutoSamplingBase] set Final_Remaks='Need To be Check' ,ActionableTeam='Need To be Check' where Pay_Type is null");

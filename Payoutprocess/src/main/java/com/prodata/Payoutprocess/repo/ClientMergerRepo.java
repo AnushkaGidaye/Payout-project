@@ -24,7 +24,9 @@ public interface ClientMergerRepo {
 	
 	List<Export_ClientMergerFile> ClientMergerExcludeExport(String startdate, String enddate);
 
+	List<Export_ClientMergerFile> ClientMergerExcludeElectronicExport(String startdate, String enddate);
 
+	
 	List<Export_ClientMergerFile> BankFundedExport(String startdate, String enddate);
 
 	List<Export_ClientMergerFile> SelfFundedExport(String startdate, String enddate);

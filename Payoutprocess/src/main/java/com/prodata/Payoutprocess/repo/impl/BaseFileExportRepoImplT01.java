@@ -136,6 +136,10 @@ public class BaseFileExportRepoImplT01 implements BaseFileExportRepoT01 {
 	}
 	@Override
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
+		
+		
+		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT01] SET [ifsccode] = 'ICIC000' + LEFT([T01_AccNo], 4) WHERE [ifsccode] LIKE '%ICIC%' AND [reqntype] = '5'");
+		
 
 		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T01_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T01_sheet_BeneName,T01_bank_remark,remark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_finalRemarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status,T04_finalRemarks,T04_discripancyreason,T04_assignto,T04_ProcessDate,detachment_status,T01_Remarks,T01_finalRemarks,T01_discripancyreason,T01_assignto,T01_ProcessDate,detachment_status FROM [payout].[dbo].[tbl_payoutfileT01]  WHERE T01_Flag = 'Y' and  convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";

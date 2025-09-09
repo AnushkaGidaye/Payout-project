@@ -111,7 +111,10 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 //		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T30_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_Remarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status  FROM [payout].[dbo].[tbl_payoutfileT30] WHERE convert(date,maturitydate,105) BETWEEN '"
 //				+ startdate + "' and '" + enddate + "'";
 		
-		jdbcTemplate.update("update tbl_payoutfileT30 set T30_discripancyreason=null where recvd is not null and  T30_Remarks='Ok To Process' and finalRemark='Discrepancy'");
+		
+		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT30] SET [ifsccode30] = 'ICIC000' + LEFT([T30_AccNo], 4) WHERE [ifsccode30] LIKE '%ICIC%' AND [reqntype30] = '5'");
+		
+		jdbcTemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_discripancyreason=null where recvd is not null and  T30_Remarks='Ok To Process' and finalRemark='Discrepancy'");
 		
 		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno30],[reqntype30],[effectivedate30],[bankacc30],[T30_AccNo],[mandatestatus30],[ifsccode30],[newifsc],[type1],[mode],[nmcode30],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T30_sheet_BeneName,T30_bank_remark,finalRemark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_Remarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status  FROM [payout].[dbo].[tbl_payoutfileT30] WHERE convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";

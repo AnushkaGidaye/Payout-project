@@ -101,6 +101,7 @@ public class CoiClientMergerController {
 			if ("Client_Merger_Exclude_Export".equalsIgnoreCase(clientMergerdropdown)) {
 
 				export = context.getBean(Client_Merger_Exclude_Export.class);
+				
 			}else if ("Bank_Funded".equalsIgnoreCase(clientMergerdropdown)) {
 
 				export = context.getBean(Bank_Funded_Export.class);

@@ -51,7 +51,7 @@ public class Tofuplcontroller {
 
 		if ("Tio Report".equalsIgnoreCase(dropdownfiles)) {
 
-			fileProcessor = context.getBean(ToiReportFileupl.class);  // done 
+			fileProcessor = context.getBean(ToiReportFileupl.class);  
 
 		} else if ("Nastie Output".equalsIgnoreCase(dropdownfiles)) {
 

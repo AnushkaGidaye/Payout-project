@@ -170,6 +170,7 @@ public class RegisterRepoImpl implements RegisterRepo {
 //	
 	
 		jdbctemplate.update("delete  from [payout].[dbo].[RegisterMasterConso] where  upl_date = '" + today + "'");
+		
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime,upl_date)  select RLDGACCT,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME,upl_date from [payout].[dbo].[RegisterMailFile]");
 
