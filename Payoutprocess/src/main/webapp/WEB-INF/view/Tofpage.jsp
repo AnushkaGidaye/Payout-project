@@ -38,18 +38,31 @@
 <body>
 
 	<div class="timeline1">
-		<marquee behavior="scroll" direction="left" onmouseover="this.stop();"
-			onmouseout="this.start();">
-			<h2>Upload Files Count :</h2>
-			<h2>CNC File = "${cnc }"</h2>
-			<h2>TIO Report = "${tioreport }"</h2>
-			<h2>Source BO = "${sourcebo }"</h2>
-			<h2>Target BO = "${targetbo }"</h2>
-			<h2>Nastie Output = "${nastieoutput }"</h2>
-			<h2>LPPS File = "${lpps }"</h2>
+<!-- 		<marquee behavior="scroll" direction="left" onmouseover="this.stop();" -->
+<!-- 			onmouseout="this.start();"> -->
+<!-- 			<h2>Upload Files Count :</h2> -->
+<%-- 			<h2>CNC File = "${cnc }"</h2> --%>
+<%-- 			<h2>TIO Report = "${tioreport }"</h2> --%>
+<%-- 			<h2>Source BO = "${sourcebo }"</h2> --%>
+<%-- 			<h2>Target BO = "${targetbo }"</h2> --%>
+<%-- 			<h2>Nastie Output = "${nastieoutput }"</h2> --%>
+<%-- 			<h2>LPPS File = "${lpps }"</h2> --%>
 
 
-		</marquee>
+<!-- 		</marquee> -->
+
+<marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+    <span style="display: inline-block; margin-right: 40px;">
+        <h2 style="display:inline; margin-right:20px;">Upload Files Count :</h2>
+        <h2 style="display:inline; margin-right:20px;">CNC File = "${cnc}"</h2>
+        <h2 style="display:inline; margin-right:20px;">TIO Report = "${tioreport}"</h2>
+        <h2 style="display:inline; margin-right:20px;">Source BO = "${sourcebo}"</h2>
+        <h2 style="display:inline; margin-right:20px;">Target BO = "${targetbo}"</h2>
+        <h2 style="display:inline; margin-right:20px;">Nastie Output = "${nastieoutput}"</h2>
+        <h2 style="display:inline; margin-right:20px;">LPPS File = "${lpps}"</h2>
+    </span>
+</marquee>
+
 	</div>
 	<div class="container border">
 		<h1 align="center" class="title">TOF Process File Upload and
