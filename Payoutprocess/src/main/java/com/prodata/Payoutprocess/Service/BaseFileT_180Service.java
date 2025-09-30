@@ -22,6 +22,14 @@ public interface BaseFileT_180Service {
 	public boolean exepayoutfile();
 
 	public boolean exepayinfile();
+	
+	public boolean exepayoutfileT30();
+
+	public boolean exepayinfileT30();
+
+	public boolean exepayoutfileT04();
+
+	public boolean exepayinfileT04();
 
 	List<String> discripancytag();
 

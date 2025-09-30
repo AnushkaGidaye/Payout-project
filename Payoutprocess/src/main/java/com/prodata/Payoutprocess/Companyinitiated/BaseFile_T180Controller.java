@@ -1047,7 +1047,7 @@ public class BaseFile_T180Controller {
 
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
 			jdbctemplate.update(
-					"  update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-04')");
+					"  update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query T04','Basic D T04','Payin Payout File T04','Epm File-04')");
 
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT04();
 			m.addAttribute("uploadList", uploadList);

@@ -118,13 +118,25 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(BasicD_UploadT30.class);
 
-		} else if ("Gl Query T30".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Basic D T04".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(BasicD_UploadT04.class);
+
+		}else if ("Gl Query T30".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(GlQuery_UploadT30.class);
+
+		}else if ("Gl Query T04".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(GlQuery_UploadT04.class);
 
 		} else if ("Payin Payout File T30".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(PayinPayout_UploadT30.class);
+
+		} else if ("Payin Payout File T04".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PayinPayout_UploadT04.class);
 
 		} else if ("Epm File-90".equalsIgnoreCase(dropdownfiles)) {
 
@@ -210,15 +222,23 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "BasicD File Sucessfully Uploaded");
 
-		} else if (response.equals("bascidT30 sucess")) {
+		}else if (response.equals("bascidT30 sucess")) {
 
 			model.addAttribute("validationMessageass", "BasicD T30 File Sucessfully Uploaded");
+
+		}else if (response.equals("bascid04 sucess")) {
+
+			model.addAttribute("validationMessageass", "BasicD T04 File Sucessfully Uploaded");
 
 		}
 
 		else if (response.equals("emp sucess")) {
 
 			model.addAttribute("validationMessageass", "EMP File Sucessfully Uploaded");
+
+		}else if (response.equals("emp04 sucess")) {
+
+			model.addAttribute("validationMessageass", "EMP04 File Sucessfully Uploaded");
 
 		} else if (response.equals("NameMissMatch T180 sucess")) {
 
@@ -231,6 +251,10 @@ public class BaseFile_UploadController {
 		} else if (response.equals("glquery T30 sucess")) {
 
 			model.addAttribute("validationMessageass", "Gl Query T30 File Sucessfully Uploaded");
+
+		}else if (response.equals("glquery T04 sucess")) {
+
+			model.addAttribute("validationMessageass", "Gl Query T04 File Sucessfully Uploaded");
 
 		} else if (response.equals("glquery T90 sucess")) {
 
@@ -247,7 +271,11 @@ public class BaseFile_UploadController {
 			model.addAttribute("validationMessageass", "Payout_Payin T30 File Sucessfully Uploaded");
 
 		}
+		else if (response.equals("payoutpayinT04 sucess")) {
 
+			model.addAttribute("validationMessageass", "Payout_Payin T04 File Sucessfully Uploaded");
+
+		} 
 		else if (response.equals("payoutpayin T90 sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin T90 File Sucessfully Uploaded");

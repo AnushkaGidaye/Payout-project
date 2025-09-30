@@ -53,8 +53,8 @@ public class SourceBoFileupl implements FileProcessor {
 				String custfullname = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 				String custindicator = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
 				Double dateofdeath = row.getCell(8) != null ? row.getCell(8).getNumericCellValue() : 0;
-				String productCode = row.getCell(6) != null ? row.getCell(9).getStringCellValue() : "";
-				String statCode = row.getCell(7) != null ? row.getCell(10).getStringCellValue() : "";
+				String productCode = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
+				String statCode = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
 				
 				tofuplservices.insertbofile(contractno, assignedid, assignedname, clientnumber, policystatus,
 						suspenseamt, custfullname, custindicator, dateofdeath,productCode ,statCode,paramList);

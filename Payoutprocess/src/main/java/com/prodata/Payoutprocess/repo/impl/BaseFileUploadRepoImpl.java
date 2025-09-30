@@ -40,6 +40,11 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 	
 	@Override
+	public String insertbasicd04_file(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	@Override
 	public String insertMandateDetach_file(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
@@ -64,6 +69,15 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+	
+	@Override
+	public String insertemp_fileT04(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+
+	
 	
 	@Override
 	public String insertemp_file(String query, List<MapSqlParameterSource> params) {
@@ -536,7 +550,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public List<String> fetchFileNameT04() {
 
-		return jdbctemplate.queryForList(" select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-04') and flag = 'Y'",
+		return jdbctemplate.queryForList(" select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Gl Query T04','Basic D T04','Payin Payout File T04','Epm File-04') and flag = 'Y'",
 				String.class);
 
 	}
@@ -1478,7 +1492,6 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 
 
-	
 	
 	
 

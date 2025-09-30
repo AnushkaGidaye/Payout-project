@@ -392,7 +392,9 @@ public class Tofupl_impl implements Tofupl_service {
 	@Override
 	public List<String> approver1List() {
 
-		return jdbctemplate.queryForList("select [Name] from [payout].[dbo].select [Name] from [payout].[dbo].[Approver1]", String.class);
+		return jdbctemplate.queryForList("select [Name] from [payout].[dbo].[Approver1]", String.class);
+
+//		return jdbctemplate.queryForList("select [Name] from [payout].[dbo].select [Name] from [payout].[dbo].[Approver1]", String.class);
 
 	}
 

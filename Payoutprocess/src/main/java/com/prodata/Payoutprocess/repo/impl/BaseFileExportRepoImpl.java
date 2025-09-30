@@ -938,13 +938,10 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 	public List<ExportPayoutFile> co_initiatedAllData(String startdate, String enddate) {
 
 		
-		
-		
-		
 		jdbcTemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT04] SET [ifsccode] = 'ICIC000' + LEFT([T04_AccNo], 4) WHERE [ifsccode] LIKE '%ICIC%' AND [reqntype] = '5'");
 
 		
-		final String query = " SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype],[effectivedate],[bankacc],[T04_AccNo],[mandatestatus],[ifsccode],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T04_sheet_BeneName,T04_bank_remark,remark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_finalRemarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status,T04_Remarks,T04_finalRemarks,T04_discripancyreason,T04_assignto,T04_ProcessDate,detachment_status FROM [payout].[dbo].[tbl_payoutfileT04]  WHERE convert(date,maturitydate,105) BETWEEN '"
+		final String query = "SELECT [contractno],[maturitydate],[type],[appno],[calldesc],[recvd],[epmac],[truefasle],[mandaterefno],[reqntype04],[effectivedate04],[bankacc04],[T04_AccNo],[mandatestatus04],[ifsccode04],[newifsc],[type1],[mode],[nmcode],[deathdate],[srcebus],[trusteeclientid],[trusteename],[assigneeid],[assigneename],[clientnumber],[custfullname],T04_sheet_BeneName,T04_bank_remark,remark,discripancyreason,assignto,MakerCheckerStatus,checkername,processdate,T30_Remarks,T30_discripancyreason,T30_assignto,T30_ProcessDate,detachment_status,T04_Remarks,T04_finalRemarks,T04_discripancyreason,T04_assignto,T04_ProcessDate,detachment_status FROM [payout].[dbo].[tbl_payoutfileT04]  WHERE convert(date,maturitydate,105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "'";
 
 		// System.out.println("query3 " + query);

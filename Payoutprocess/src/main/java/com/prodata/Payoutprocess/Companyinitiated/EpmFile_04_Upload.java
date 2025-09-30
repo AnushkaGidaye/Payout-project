@@ -61,11 +61,11 @@ public class EpmFile_04_Upload implements UploadProcessor {
 				String calldesc = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 				Date recvdate = row.getCell(6) != null ? row.getCell(6).getDateCellValue() : null;
 
-				uplfilesservice.insertemp_file(policyno, callid, calltype, subtype, calldesc, recvdate, paramList);
+				uplfilesservice.insertemp_fileT04(policyno, callid, calltype, subtype, calldesc, recvdate, paramList);
 
 			}
 
-			uplfilesservice.insertemp_file(paramList, s);
+			uplfilesservice.insertemp_fileT04(paramList, s);
 			companyinitiatedservice.exeQueryEmpT_04();
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Epm File-04'");
 
@@ -73,7 +73,7 @@ public class EpmFile_04_Upload implements UploadProcessor {
 			e.printStackTrace();
 			return "column";
 		}
-		return "emp sucess";
+		return "emp04 sucess";
 	}
 
 	public boolean validateHeader(List<String> allHeader) {

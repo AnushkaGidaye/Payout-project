@@ -82,7 +82,7 @@ public class BaseFileExportRepoImplT90 implements BaseFileExportRepoT90 {
 		
 	
 	  	
-		final String query = "select contractno,appno,reqntype,T30_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T30_discripancyreason,T30_finalRemarks,T30_assignto,T30_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks like'%Discre%' and TRY_CONVERT(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select contractno,appno,reqntype,T30_AccNo,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,T30_discripancyreason,T30_Remarks,T30_assignto,T30_ProcessDate,maturitydate from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks like'%Discre%' and TRY_CONVERT(date,maturitydate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		//System.out.println("query2 " + query);
 

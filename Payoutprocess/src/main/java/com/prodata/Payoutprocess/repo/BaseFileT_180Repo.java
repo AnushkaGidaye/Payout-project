@@ -21,9 +21,20 @@ public interface BaseFileT_180Repo {
 	public boolean exequerypayout();
 
 	public boolean exepayoutfile();
+	
+	public boolean exepayoutfileT30();
+
+	
+	public boolean exepayoutfileT04();
 
 	public boolean exepayinfile();
 
+	public boolean exepayinfileT30();
+
+	
+
+	public boolean exepayinfileT04();
+	
 	List<String> discripancytag();
 
 	boolean insertpartialok(BaseFile coinitiated, String policyno);

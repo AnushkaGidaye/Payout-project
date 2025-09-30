@@ -182,20 +182,37 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 //		jdbctemplate.update("with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
       //Query 09-07-2025
 		
+//		jdbctemplate.update("WITH ranked AS (\r\n"
+//        		+ "    SELECT *, \r\n"
+//        		+ "           ROW_NUMBER() OVER (\r\n"
+//        		+ "               PARTITION BY contractno \r\n"
+//        		+ "               ORDER BY CONVERT(DATE, effdate, 103) DESC\r\n"
+//        		+ "           ) AS rn\r\n"
+//        		+ "    FROM [payout].[dbo].[payinpayoutdetailsR1]\r\n"
+//        		+ ")\r\n"
+//        		+ "UPDATE ranked\r\n"
+//        		+ "SET flag = 'Y'\r\n"
+//        		+ "WHERE rn = 1");
+		
 		jdbctemplate.update("WITH ranked AS (\r\n"
-        		+ "    SELECT *, \r\n"
-        		+ "           ROW_NUMBER() OVER (\r\n"
-        		+ "               PARTITION BY contractno \r\n"
-        		+ "               ORDER BY CONVERT(DATE, effdate, 103) DESC\r\n"
-        		+ "           ) AS rn\r\n"
-        		+ "    FROM [payout].[dbo].[payinpayoutdetailsR1]\r\n"
-        		+ ")\r\n"
-        		+ "UPDATE ranked\r\n"
-        		+ "SET flag = 'Y'\r\n"
-        		+ "WHERE rn = 1");
+				+ "    SELECT *, \r\n"
+				+ "           ROW_NUMBER() OVER (\r\n"
+				+ "               PARTITION BY contractno \r\n"
+				+ "               ORDER BY TRY_CONVERT(DATE, effdate, 103) DESC\r\n"
+				+ "           ) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[payinpayoutdetailsR1]\r\n"
+				+ ")\r\n"
+				+ "UPDATE ranked\r\n"
+				+ "SET flag = 'Y'\r\n"
+				+ "WHERE rn = 1");
+		
+		
 		return false;
 	}
 
+	
+	
+	
 	@Override
 	public boolean exepayinfile() {
 
@@ -206,24 +223,118 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 	}
 
 	@Override
+	public boolean exepayoutfileT30() {
+
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1T30] set bankaccno = RTRIM(bankaccno)");
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1T30] set bankaccno = LTRIM(bankaccno)");
+	//	jdbctemplate.update("delete from payinpayoutdetailsR1 where reqntype in ('1','A','8')");
+//		jdbctemplate.update("with cte as(select * from [payout].[dbo].[payinpayoutdetailsR1] t1 where t1.effdate = (select max(effdate) from [payout].[dbo].[payinpayoutdetailsR1] t2 where t2.contractno = t1.contractno)) update cte set flag='Y'");
+      //Query 09-07-2025
+		
+//		jdbctemplate.update("WITH ranked AS (\r\n"
+//        		+ "    SELECT *, \r\n"
+//        		+ "           ROW_NUMBER() OVER (\r\n"
+//        		+ "               PARTITION BY contractno \r\n"
+//        		+ "               ORDER BY CONVERT(DATE, effdate, 103) DESC\r\n"
+//        		+ "           ) AS rn\r\n"
+//        		+ "    FROM [payout].[dbo].[payinpayoutdetailsR1]\r\n"
+//        		+ ")\r\n"
+//        		+ "UPDATE ranked\r\n"
+//        		+ "SET flag = 'Y'\r\n"
+//        		+ "WHERE rn = 1");
+		
+		jdbctemplate.update("WITH ranked AS (\r\n"
+				+ "    SELECT *, \r\n"
+				+ "           ROW_NUMBER() OVER (\r\n"
+				+ "               PARTITION BY contractno \r\n"
+				+ "               ORDER BY TRY_CONVERT(DATE, effdate, 103) DESC\r\n"
+				+ "           ) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[payinpayoutdetailsR1T30]\r\n"
+				+ ")\r\n"
+				+ "UPDATE ranked\r\n"
+				+ "SET flag = 'Y'\r\n"
+				+ "WHERE rn = 1");
+		
+		
+		return false;
+	}
+	
+	@Override
+	public boolean exepayinfileT30() {
+
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR2T30] set bankacckey = RTRIM(bankacckey)");
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR2T30] set bankacckey = LTRIM(bankacckey)");
+
+		return false;
+	}
+
+
+	
+	@Override
+	public boolean exepayoutfileT04() {
+
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1T04] set bankaccno = RTRIM(bankaccno)");
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1T04] set bankaccno = LTRIM(bankaccno)");
+	
+		
+		jdbctemplate.update("WITH ranked AS (\r\n"
+        		+ "    SELECT *, \r\n"
+        		+ "           ROW_NUMBER() OVER (\r\n"
+        		+ "               PARTITION BY contractno \r\n"
+        		+ "               ORDER BY CONVERT(DATE, effdate, 103) DESC\r\n"
+        		+ "           ) AS rn\r\n"
+        		+ "    FROM [payout].[dbo].[payinpayoutdetailsR1T04]\r\n"
+        		+ ")\r\n"
+        		+ "UPDATE ranked\r\n"
+        		+ "SET flag = 'Y'\r\n"
+        		+ "WHERE rn = 1");
+		
+		return false;
+	}
+
+	@Override
+	public boolean exepayinfileT04() {
+
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR2T04] set bankacckey = RTRIM(bankacckey)");
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR2T04] set bankacckey = LTRIM(bankacckey)");
+
+		return false;
+	}
+
+	@Override
 	public boolean exeQueryEmpT_04() {
 
 		jdbctemplate
-				.update("update [payout].[dbo].[emp] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
-		jdbctemplate.update("delete from [payout].[dbo].[emp] where recvdate is NULL");
+				.update("update [payout].[dbo].[EPMT04] set [recvdate] = FORMAT(cast([recvdate] as date),'dd/MM/yyyy')");
+		jdbctemplate.update("delete from [payout].[dbo].[EPMT04] where recvdate is NULL");
 //		jdbctemplate.update(
 //				"with cte as(select * from [payout].[dbo].[emp] t1 where t1.recvdate = (select max(recvdate) from [payout].[dbo].[emp] t2 where t2.policyno = t1.policyno)) update cte set flag='Y'");
-		jdbctemplate.update("WITH cte AS (\r\n"
-				+ "    SELECT * \r\n"
-				+ "    FROM emp t1 \r\n"
-				+ "    WHERE CONVERT(DATE, t1.recvdate, 103) = (\r\n"
-				+ "        SELECT MAX(CONVERT(DATE, t2.recvdate, 103))\r\n"
-				+ "        FROM emp t2 \r\n"
-				+ "        WHERE t2.policyno = t1.policyno\r\n"
-				+ "    )\r\n"
+//		jdbctemplate.update("WITH cte AS (\r\n"
+//				+ "    SELECT * \r\n"
+//				+ "    FROM [payout].[dbo].[EPMT04] t1 \r\n"
+//				+ "    WHERE CONVERT(DATE, t1.recvdate, 103) = (\r\n"
+//				+ "        SELECT MAX(CONVERT(DATE, t2.recvdate, 103))\r\n"
+//				+ "        FROM [payout].[dbo].[EPMT04] t2 \r\n"
+//				+ "        WHERE t2.policyno = t1.policyno\r\n"
+//				+ "    )\r\n"
+//				+ ")\r\n"
+//				+ "UPDATE cte \r\n"
+//				+ "SET flag = 'Y'");
+		
+		jdbctemplate.update(
+				"WITH cte AS (\r\n"
+				+ "    SELECT *,\r\n"
+				+ "           ROW_NUMBER() OVER (\r\n"
+				+ "               PARTITION BY policyno\r\n"
+				+ "               ORDER BY recvdate DESC\r\n"
+				+ "           ) AS rn\r\n"
+				+ "    FROM [payout].[dbo].[EPMT04]\r\n"
 				+ ")\r\n"
-				+ "UPDATE cte \r\n"
-				+ "SET flag = 'Y'");
+				+ "UPDATE t\r\n"
+				+ "SET flag = 'Y'\r\n"
+				+ "FROM [payout].[dbo].[EPMT04] t\r\n"
+				+ "JOIN cte ON t.policyno = cte.policyno \r\n"
+				+ "WHERE cte.rn = 1;");
 		
 		return false;
 	}
@@ -1006,6 +1117,8 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 
 		return false;
 	}
+
+	
 
 
 	

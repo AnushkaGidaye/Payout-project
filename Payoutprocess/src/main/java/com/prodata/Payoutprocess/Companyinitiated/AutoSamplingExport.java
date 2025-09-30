@@ -251,7 +251,7 @@ public class AutoSamplingExport implements AutoExportProcessor {
 			headerCell12.setCellValue(model.getActionable());
 			headerCell12.setCellStyle(style31);
 
-			headerCell13.setCellValue("COI-Navneet");
+			headerCell13.setCellValue("COI");
 			headerCell13.setCellStyle(style31);
 		}
 
@@ -561,7 +561,7 @@ public class AutoSamplingExport implements AutoExportProcessor {
 			headerCell12.setCellValue(model.getActionable());
 			headerCell12.setCellStyle(style31);
 
-			headerCell13.setCellValue("COI-Navneet");
+			headerCell13.setCellValue("COI");
 			headerCell13.setCellStyle(style31);
 		}
 
