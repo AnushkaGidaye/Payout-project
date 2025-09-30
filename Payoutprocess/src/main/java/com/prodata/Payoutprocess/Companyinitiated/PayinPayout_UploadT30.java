@@ -67,7 +67,7 @@ public class PayinPayout_UploadT30  implements UploadProcessor {
 			}
 
 			uplfilesservice.insertpayinpayout_fileR1T30(paramList, s);
-			companyinitiatedservice.exepayoutfile();
+			companyinitiatedservice.exepayoutfileT30();
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			
 
@@ -102,7 +102,7 @@ public class PayinPayout_UploadT30  implements UploadProcessor {
 			}
 
 			uplfilesservice.insertpayinpayout_fileR2T30(paramList1, s);
-			companyinitiatedservice.exepayinfile();
+			companyinitiatedservice.exepayinfileT30();
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Payin Payout File T30'");
 
 		}

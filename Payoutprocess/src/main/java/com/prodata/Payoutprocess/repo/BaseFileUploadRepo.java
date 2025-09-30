@@ -15,6 +15,8 @@ public interface BaseFileUploadRepo {
 
 	public String insertbasicd_file(String query, List<MapSqlParameterSource> params);
 	
+	public String insertbasicd04_file(String query, List<MapSqlParameterSource> params);
+
 	public String insertbasicdepmfile(String query, List<MapSqlParameterSource> params);
 
 	public String insertemp_file(String query, List<MapSqlParameterSource> params);
@@ -298,6 +300,9 @@ public interface BaseFileUploadRepo {
 		public int baseProNovDisCount(HttpSession s);
 
 		public String insertemp_fileT3(String query, List<MapSqlParameterSource> params);
+		
+		public String insertemp_fileT04(String query, List<MapSqlParameterSource> params);
+
 
 		public List<String> fetchFileNameT90();
 

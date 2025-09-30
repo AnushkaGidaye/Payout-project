@@ -513,7 +513,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T30_finalRemarks = 'Partial OK',  T30_Flag = 'Y',"
 						+ "T30_AccNo=? ,T30_sheet_BeneName=?,  T30_bank_remark=?,T30_bank_status=?,T30_onersaccno=?,T30_onersifsc=?,"
-								+ " [T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool',''",
+								+ " [T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log')",
 						coinitiated.getT30_AccNo(), coinitiated.getT30_sheet_BeneName(), coinitiated.getBankRemarks(),
 						coinitiated.getBankStatus(), coinitiated.getT30_onersaccno(), coinitiated.getT30_onersifsc(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
