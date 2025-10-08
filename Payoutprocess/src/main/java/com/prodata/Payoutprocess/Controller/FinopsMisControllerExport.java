@@ -1834,9 +1834,9 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 		List<FinopsPayoutMisModel> RegPenRemPDMuList = finopsMISRepoImpl.MisPivotRegPenRemIcList("Regulatory");
 
-		List<FinopsPayoutMisModel> RegPenRemIcPDCHCount = finopsMISRepoImpl.MisRegPenRemIcPDCHCount("Regulatory");
-
-		List<FinopsPayoutMisModel> RegPenRemIcPDChList = finopsMISRepoImpl.MisPivotRegPenRemIcPDCHList("Regulatory");
+//		List<FinopsPayoutMisModel> RegPenRemIcPDCHCount = finopsMISRepoImpl.MisRegPenRemIcPDCHCount("Regulatory");
+//
+//		List<FinopsPayoutMisModel> RegPenRemIcPDChList = finopsMISRepoImpl.MisPivotRegPenRemIcPDCHList("Regulatory");
 
 		List<FinopsPayoutMisModel> RegPenRemIcCAMUCount = finopsMISRepoImpl.MisRegPenRemIcCAMUCount("Regulatory");
 
@@ -2077,7 +2077,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// Regulatory - Pending Remark's (PRODATA - MUMBAI)
 
 		int drprpm15 = 0, drprpm11 = 0, drprpm7 = 0, drprpm5 = 0, drprpm2 = 0, drprpm = 0;
-		String regPenRemPDMu = "PRODATA - MUMBAI";
+		String regPenRemPDMu = "PRODATA";
 
 		if (RegPenRemPDMuCount.size() > 0) {
 
@@ -2246,179 +2246,179 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 		// Regulatory - Pending Remark's (PRODATA - CHENNAI)
 
-		int drprpc15 = 0, drprpc11 = 0, drprpc7 = 0, drprpc5 = 0, drprpc2 = 0, drprpc = 0;
-		String regPenRemPDCh = "PRODATA-CHENNAI";
-
-		if (RegPenRemIcPDCHCount.size() > 0) {
-
-			++prorow;
-			XSSFRow rowHeaderpd2 = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < RegPenRemIcPDCHCount.size(); indx++) {
-				XSSFCell headerCellRegPenPDCh = rowHeaderpd2.createCell(0);
-				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd2.createCell(1);
-//				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd2.createCell(2);
-//				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd2.createCell(3);
-				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd2.createCell(2);
-				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd2.createCell(3);
-				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd2.createCell(4);
-				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd2.createCell(5);
-
-//				 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-//				 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
-
-				if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					drprpc15 += RegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					drprpc11 += RegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+//		int drprpc15 = 0, drprpc11 = 0, drprpc7 = 0, drprpc5 = 0, drprpc2 = 0, drprpc = 0;
+//		String regPenRemPDCh = "PRODATA-CHENNAI";
 //
-//					drprpc7 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					drprpc5 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					drprpc2 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					drprpc += RegPenRemIcPDCHCount.get(indx).getCount();
-				}
-
-				headerCellRegPenPDCh.setCellValue(regPenRemPDCh);
-				headerCellRegPenPDCh.setCellStyle(style32);
-
-				headerCellRegPenPDCh1.setCellValue(drprpc15 == 0 ? "" : formatter.format(drprpc15));
-				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellRegPenPDCh2.setCellValue(drprpc11 == 0 ? "" : formatter.format(drprpc11));
-//				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
+//		if (RegPenRemIcPDCHCount.size() > 0) {
 //
-//				headerCellRegPenPDCh3.setCellValue(drprpc7 == 0 ? "" : formatter.format(drprpc7));
-//				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh4.setCellValue(drprpc5 == 0 ? "" : formatter.format(drprpc5));
-				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh5.setCellValue(drprpc2 == 0 ? "" : formatter.format(drprpc2));
-				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh6.setCellValue(drprpc == 0 ? "" : formatter.format(drprpc));
-				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh7
-						.setCellValue(formatter.format(drprpc15 + drprpc11 + drprpc7 + drprpc5 + drprpc2 + drprpc));
-				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
-
-			}
-//   	   					++prorow;
-
-			// Regulatory - Pending Remark's (Prodata - CHENNAI) Subtype
-
-			int dRegpenIcPDCHs15 = 0, dRegpenIcPDCHs11 = 0, dRegpenIcPDCHs7 = 0, dRegpenIcPDCHs5 = 0,
-					dRegpenIcPDCHs2 = 0, dRegpenIcPDCHs = 0;
-			String remarkRegPenIproCheSub = "";
-
-			List<FinOppsModel> regPenRemIcPDChList = new ArrayList<>();
-
-			for (int indx = 0; indx < RegPenRemIcPDChList.size(); indx++) {
-
-				if (!remarkRegPenIproCheSub.equalsIgnoreCase(RegPenRemIcPDChList.get(indx).getFinalRemark())) {
-					if ((remarkRegPenIproCheSub != null && !remarkRegPenIproCheSub.equals(""))) {
-
-						FinOppsModel regModelPenPC = new FinOppsModel(remarkRegPenIproCheSub,
-								String.valueOf(dRegpenIcPDCHs15), String.valueOf(dRegpenIcPDCHs11),
-								String.valueOf(dRegpenIcPDCHs7), String.valueOf(dRegpenIcPDCHs5),
-								String.valueOf(dRegpenIcPDCHs2), String.valueOf(dRegpenIcPDCHs),
-								String.valueOf(dRegpenIcPDCHs15 + dRegpenIcPDCHs11 + dRegpenIcPDCHs7 + dRegpenIcPDCHs5
-										+ dRegpenIcPDCHs2 + dRegpenIcPDCHs));
-						regPenRemIcPDChList.add(regModelPenPC);
-
-					}
-
-					remarkRegPenIproCheSub = RegPenRemIcPDChList.get(indx).getFinalRemark();
-
-					dRegpenIcPDCHs15 = 0;
-					dRegpenIcPDCHs11 = 0;
-					dRegpenIcPDCHs7 = 0;
-					dRegpenIcPDCHs5 = 0;
-					dRegpenIcPDCHs2 = 0;
-					dRegpenIcPDCHs = 0;
-
-				}
-
-//   	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dRegpenIcPDCHs15 += RegPenRemIcPDChList.get(indx).getCount();
-//				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dRegpenIcPDCHs11 += RegPenRemIcPDChList.get(indx).getCount();
-//				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dRegpenIcPDCHs7 += RegPenRemIcPDChList.get(indx).getCount();
-				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dRegpenIcPDCHs5 += RegPenRemIcPDChList.get(indx).getCount();
-				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dRegpenIcPDCHs2 += RegPenRemIcPDChList.get(indx).getCount();
-				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dRegpenIcPDCHs += RegPenRemIcPDChList.get(indx).getCount();
-				}
-			}
-
-			FinOppsModel regModelPenPC = new FinOppsModel(remarkRegPenIproCheSub, String.valueOf(dRegpenIcPDCHs15),
-					String.valueOf(dRegpenIcPDCHs11), String.valueOf(dRegpenIcPDCHs7), String.valueOf(dRegpenIcPDCHs5),
-					String.valueOf(dRegpenIcPDCHs2), String.valueOf(dRegpenIcPDCHs), String.valueOf(dRegpenIcPDCHs15
-							+ dRegpenIcPDCHs11 + dRegpenIcPDCHs7 + dRegpenIcPDCHs5 + dRegpenIcPDCHs2 + dRegpenIcPDCHs));
-			regPenRemIcPDChList.add(regModelPenPC);
-
-			Collections.sort(regPenRemIcPDChList, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : regPenRemIcPDChList) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellRegPenICPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellRegPenICPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellRegPenICPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellRegPenICPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenICPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellRegPenICPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenICPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellRegPenICPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellRegPenICPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellRegPenICPDCHSub1.setCellStyle(style31);
-
-				headerCellRegPenICPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellRegPenICPDCHSub2.setCellStyle(styleRighAlign);
-
-//				headerCellRegPenICPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellRegPenICPDCHSub3.setCellStyle(styleRighAlign);
+//			++prorow;
+//			XSSFRow rowHeaderpd2 = sheet1.createRow(prorow);
 //
-//				headerCellRegPenICPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellRegPenICPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellRegPenICPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellRegPenICPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellRegPenICPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellRegPenICPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellRegPenICPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellRegPenICPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellRegPenICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellRegPenICPDCHSub8.setCellStyle(styleRighAlign);
-
-			}
-		}
+//			for (int indx = 0; indx < RegPenRemIcPDCHCount.size(); indx++) {
+//				XSSFCell headerCellRegPenPDCh = rowHeaderpd2.createCell(0);
+//				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd2.createCell(1);
+////				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd2.createCell(2);
+////				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd2.createCell(3);
+//				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd2.createCell(2);
+//				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd2.createCell(3);
+//				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd2.createCell(4);
+//				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd2.createCell(5);
+//
+////				 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+////				 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//
+//				if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					drprpc15 += RegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					drprpc11 += RegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////
+////					drprpc7 += RegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					drprpc5 += RegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					drprpc2 += RegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					drprpc += RegPenRemIcPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellRegPenPDCh.setCellValue(regPenRemPDCh);
+//				headerCellRegPenPDCh.setCellStyle(style32);
+//
+//				headerCellRegPenPDCh1.setCellValue(drprpc15 == 0 ? "" : formatter.format(drprpc15));
+//				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellRegPenPDCh2.setCellValue(drprpc11 == 0 ? "" : formatter.format(drprpc11));
+////				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellRegPenPDCh3.setCellValue(drprpc7 == 0 ? "" : formatter.format(drprpc7));
+////				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh4.setCellValue(drprpc5 == 0 ? "" : formatter.format(drprpc5));
+//				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh5.setCellValue(drprpc2 == 0 ? "" : formatter.format(drprpc2));
+//				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh6.setCellValue(drprpc == 0 ? "" : formatter.format(drprpc));
+//				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh7
+//						.setCellValue(formatter.format(drprpc15 + drprpc11 + drprpc7 + drprpc5 + drprpc2 + drprpc));
+//				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
+//
+//			}
+////   	   					++prorow;
+//
+//			// Regulatory - Pending Remark's (Prodata - CHENNAI) Subtype
+//
+//			int dRegpenIcPDCHs15 = 0, dRegpenIcPDCHs11 = 0, dRegpenIcPDCHs7 = 0, dRegpenIcPDCHs5 = 0,
+//					dRegpenIcPDCHs2 = 0, dRegpenIcPDCHs = 0;
+//			String remarkRegPenIproCheSub = "";
+//
+//			List<FinOppsModel> regPenRemIcPDChList = new ArrayList<>();
+//
+//			for (int indx = 0; indx < RegPenRemIcPDChList.size(); indx++) {
+//
+//				if (!remarkRegPenIproCheSub.equalsIgnoreCase(RegPenRemIcPDChList.get(indx).getFinalRemark())) {
+//					if ((remarkRegPenIproCheSub != null && !remarkRegPenIproCheSub.equals(""))) {
+//
+//						FinOppsModel regModelPenPC = new FinOppsModel(remarkRegPenIproCheSub,
+//								String.valueOf(dRegpenIcPDCHs15), String.valueOf(dRegpenIcPDCHs11),
+//								String.valueOf(dRegpenIcPDCHs7), String.valueOf(dRegpenIcPDCHs5),
+//								String.valueOf(dRegpenIcPDCHs2), String.valueOf(dRegpenIcPDCHs),
+//								String.valueOf(dRegpenIcPDCHs15 + dRegpenIcPDCHs11 + dRegpenIcPDCHs7 + dRegpenIcPDCHs5
+//										+ dRegpenIcPDCHs2 + dRegpenIcPDCHs));
+//						regPenRemIcPDChList.add(regModelPenPC);
+//
+//					}
+//
+//					remarkRegPenIproCheSub = RegPenRemIcPDChList.get(indx).getFinalRemark();
+//
+//					dRegpenIcPDCHs15 = 0;
+//					dRegpenIcPDCHs11 = 0;
+//					dRegpenIcPDCHs7 = 0;
+//					dRegpenIcPDCHs5 = 0;
+//					dRegpenIcPDCHs2 = 0;
+//					dRegpenIcPDCHs = 0;
+//
+//				}
+//
+////   	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   	   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dRegpenIcPDCHs15 += RegPenRemIcPDChList.get(indx).getCount();
+////				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dRegpenIcPDCHs11 += RegPenRemIcPDChList.get(indx).getCount();
+////				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dRegpenIcPDCHs7 += RegPenRemIcPDChList.get(indx).getCount();
+//				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dRegpenIcPDCHs5 += RegPenRemIcPDChList.get(indx).getCount();
+//				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dRegpenIcPDCHs2 += RegPenRemIcPDChList.get(indx).getCount();
+//				} else if (RegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dRegpenIcPDCHs += RegPenRemIcPDChList.get(indx).getCount();
+//				}
+//			}
+//
+//			FinOppsModel regModelPenPC = new FinOppsModel(remarkRegPenIproCheSub, String.valueOf(dRegpenIcPDCHs15),
+//					String.valueOf(dRegpenIcPDCHs11), String.valueOf(dRegpenIcPDCHs7), String.valueOf(dRegpenIcPDCHs5),
+//					String.valueOf(dRegpenIcPDCHs2), String.valueOf(dRegpenIcPDCHs), String.valueOf(dRegpenIcPDCHs15
+//							+ dRegpenIcPDCHs11 + dRegpenIcPDCHs7 + dRegpenIcPDCHs5 + dRegpenIcPDCHs2 + dRegpenIcPDCHs));
+//			regPenRemIcPDChList.add(regModelPenPC);
+//
+//			Collections.sort(regPenRemIcPDChList, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : regPenRemIcPDChList) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellRegPenICPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellRegPenICPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellRegPenICPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellRegPenICPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenICPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellRegPenICPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenICPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellRegPenICPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellRegPenICPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellRegPenICPDCHSub1.setCellStyle(style31);
+//
+//				headerCellRegPenICPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellRegPenICPDCHSub2.setCellStyle(styleRighAlign);
+//
+////				headerCellRegPenICPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellRegPenICPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellRegPenICPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellRegPenICPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenICPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellRegPenICPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenICPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellRegPenICPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenICPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellRegPenICPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellRegPenICPDCHSub8.setCellStyle(styleRighAlign);
+//
+//			}
+//		}
 
 		// ===========================================================================================================================
 
@@ -3373,7 +3373,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 //   					// Regulatory - Pending Remark's Other channel (PRODATA - MUMBAI)
 		//
 		int drprothpm15 = 0, drprothpm11 = 0, drprothpm7 = 0, drprothpm5 = 0, drprothpm2 = 0, drprothpm = 0;
-		String regPenRemOthPDMu = "PRODATA - MUMBAI";
+		String regPenRemOthPDMu = "PRODATA";
 
 		if (RegPenRemOthPDMuCount.size() > 0) {
 			++prorow;
@@ -3546,184 +3546,184 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		}
 		// ===========================================================================================================================
 
-		// Regulatory - Pending Remark's Other Channel(PRODATA - CHENNAI)
-
-		int drprothpc15 = 0, drprothpc11 = 0, drprothpc7 = 0, drprothpc5 = 0, drprothpc2 = 0, drprothpc = 0;
-		String regPenRemOthPDCh = "PRODATA-CHENNAI";
-
-		if (RegPenRemOthPDCHCount.size() > 0) {
-
-			++prorow;
-			XSSFRow rowHeaderpd5 = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < RegPenRemOthPDCHCount.size(); indx++) {
-				XSSFCell headerCellRegPenOthPDCh = rowHeaderpd5.createCell(0);
-				XSSFCell headerCellRegPenOthPDCh1 = rowHeaderpd5.createCell(1);
-//				XSSFCell headerCellRegPenOthPDCh2 = rowHeaderpd5.createCell(2);
-//				XSSFCell headerCellRegPenOthPDCh3 = rowHeaderpd5.createCell(3);
-				XSSFCell headerCellRegPenOthPDCh4 = rowHeaderpd5.createCell(2);
-				XSSFCell headerCellRegPenOthPDCh5 = rowHeaderpd5.createCell(3);
-				XSSFCell headerCellRegPenOthPDCh6 = rowHeaderpd5.createCell(4);
-				XSSFCell headerCellRegPenOthPDCh7 = rowHeaderpd5.createCell(5);
-
-				// System.out.println("Ageing value: " +
-				// RegPenRemIcPDCHCount.get(indx).getCount());
-//					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
-
-				if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					drprothpc15 += RegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					drprothpc11 += RegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					drprothpc7 += RegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					drprothpc5 += RegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					drprothpc2 += RegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					drprothpc += RegPenRemOthPDCHCount.get(indx).getCount();
-				}
-
-				headerCellRegPenOthPDCh.setCellValue(regPenRemOthPDCh);
-				headerCellRegPenOthPDCh.setCellStyle(style32);
-
-				headerCellRegPenOthPDCh1.setCellValue(drprothpc15 == 0 ? "" : formatter.format(drprothpc15));
-				headerCellRegPenOthPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellRegPenOthPDCh2.setCellValue(drprothpc11 == 0 ? "" : formatter.format(drprothpc11));
-//				headerCellRegPenOthPDCh2.setCellStyle(styleRighAlignICOTH);
+//		// Regulatory - Pending Remark's Other Channel(PRODATA - CHENNAI)
 //
-//				headerCellRegPenOthPDCh3.setCellValue(drprothpc7 == 0 ? "" : formatter.format(drprothpc7));
-//				headerCellRegPenOthPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenOthPDCh4.setCellValue(drprothpc5 == 0 ? "" : formatter.format(drprothpc5));
-				headerCellRegPenOthPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenOthPDCh5.setCellValue(drprothpc2 == 0 ? "" : formatter.format(drprothpc2));
-				headerCellRegPenOthPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenOthPDCh6.setCellValue(drprothpc == 0 ? "" : formatter.format(drprothpc));
-				headerCellRegPenOthPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenOthPDCh7.setCellValue(
-						formatter.format(drprothpc15 + drprothpc11 + drprothpc7 + drprothpc5 + drprothpc2 + drprothpc));
-				headerCellRegPenOthPDCh7.setCellStyle(styleRighAlignICOTH);
-
-//   				
-			}
-
-			// Regulatory - Pending Remark's (Prodata - CHENNAI) Subtype
-
-//   					++prorow;
-
-			int dRegpenOthPDCHs15 = 0, dRegpenOthPDCHs11 = 0, dRegpenOthPDCHs7 = 0, dRegpenOthPDCHs5 = 0,
-					dRegpenOthPDCHs2 = 0, dRegpenOthPDCHs = 0;
-			String remarkRegPenOthproCheSub = "";
-
-			List<FinOppsModel> regPenRemOthPDChList = new ArrayList<>();
-
-			for (int indx = 0; indx < RegPenRemOthPDChList.size(); indx++) {
-
-				if (!remarkRegPenOthproCheSub.equalsIgnoreCase(RegPenRemOthPDChList.get(indx).getFinalRemark())) {
-					if ((remarkRegPenOthproCheSub != null && !remarkRegPenOthproCheSub.equals(""))) {
-
-						FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenOthproCheSub,
-								String.valueOf(dRegpenOthPDCHs15), String.valueOf(dRegpenOthPDCHs11),
-								String.valueOf(dRegpenOthPDCHs7), String.valueOf(dRegpenOthPDCHs5),
-								String.valueOf(dRegpenOthPDCHs2), String.valueOf(dRegpenOthPDCHs),
-								String.valueOf(dRegpenOthPDCHs15 + dRegpenOthPDCHs11 + dRegpenOthPDCHs7
-										+ dRegpenOthPDCHs5 + dRegpenOthPDCHs2 + dRegpenOthPDCHs));
-						regPenRemOthPDChList.add(regModelOthPC);
-
-					}
-
-					remarkRegPenOthproCheSub = RegPenRemOthPDChList.get(indx).getFinalRemark();
-
-					dRegpenOthPDCHs15 = 0;
-					dRegpenOthPDCHs11 = 0;
-					dRegpenOthPDCHs7 = 0;
-					dRegpenOthPDCHs5 = 0;
-					dRegpenOthPDCHs2 = 0;
-					dRegpenOthPDCHs = 0;
-
-				}
-
-//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dRegpenOthPDCHs15 += RegPenRemOthPDChList.get(indx).getCount();
-//				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dRegpenOthPDCHs11 += RegPenRemOthPDChList.get(indx).getCount();
-//				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dRegpenOthPDCHs7 += RegPenRemOthPDChList.get(indx).getCount();
-				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dRegpenOthPDCHs5 += RegPenRemOthPDChList.get(indx).getCount();
-				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dRegpenOthPDCHs2 += RegPenRemOthPDChList.get(indx).getCount();
-				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dRegpenOthPDCHs += RegPenRemOthPDChList.get(indx).getCount();
-				}
-			}
-
-			FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenOthproCheSub, String.valueOf(dRegpenOthPDCHs15),
-					String.valueOf(dRegpenOthPDCHs11), String.valueOf(dRegpenOthPDCHs7),
-					String.valueOf(dRegpenOthPDCHs5), String.valueOf(dRegpenOthPDCHs2), String.valueOf(dRegpenOthPDCHs),
-					String.valueOf(dRegpenOthPDCHs15 + dRegpenOthPDCHs11 + dRegpenOthPDCHs7 + dRegpenOthPDCHs5
-							+ dRegpenOthPDCHs2 + dRegpenOthPDCHs));
-			regPenRemOthPDChList.add(regModelOthPC);
-
-			Collections.sort(regPenRemOthPDChList, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : regPenRemOthPDChList) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellRegPenOthPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellRegPenOthPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellRegPenOthPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellRegPenOthPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenOthPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellRegPenOthPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenOthPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellRegPenOthPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellRegPenOthPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellRegPenOthPDCHSub1.setCellStyle(style31);
-
-				headerCellRegPenOthPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellRegPenOthPDCHSub2.setCellStyle(styleRighAlign);
-
-//				headerCellRegPenOthPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellRegPenOthPDCHSub3.setCellStyle(styleRighAlign);
+//		int drprothpc15 = 0, drprothpc11 = 0, drprothpc7 = 0, drprothpc5 = 0, drprothpc2 = 0, drprothpc = 0;
+//		String regPenRemOthPDCh = "PRODATA-CHENNAI";
 //
-//				headerCellRegPenOthPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellRegPenOthPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellRegPenOthPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellRegPenOthPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellRegPenOthPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellRegPenOthPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellRegPenOthPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellRegPenOthPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellRegPenOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellRegPenOthPDCHSub8.setCellStyle(styleRighAlign);
-
-			}
-		}
+//		if (RegPenRemOthPDCHCount.size() > 0) {
+//
+//			++prorow;
+//			XSSFRow rowHeaderpd5 = sheet1.createRow(prorow);
+//
+//			for (int indx = 0; indx < RegPenRemOthPDCHCount.size(); indx++) {
+//				XSSFCell headerCellRegPenOthPDCh = rowHeaderpd5.createCell(0);
+//				XSSFCell headerCellRegPenOthPDCh1 = rowHeaderpd5.createCell(1);
+////				XSSFCell headerCellRegPenOthPDCh2 = rowHeaderpd5.createCell(2);
+////				XSSFCell headerCellRegPenOthPDCh3 = rowHeaderpd5.createCell(3);
+//				XSSFCell headerCellRegPenOthPDCh4 = rowHeaderpd5.createCell(2);
+//				XSSFCell headerCellRegPenOthPDCh5 = rowHeaderpd5.createCell(3);
+//				XSSFCell headerCellRegPenOthPDCh6 = rowHeaderpd5.createCell(4);
+//				XSSFCell headerCellRegPenOthPDCh7 = rowHeaderpd5.createCell(5);
+//
+//				// System.out.println("Ageing value: " +
+//				// RegPenRemIcPDCHCount.get(indx).getCount());
+////					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//
+//				if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					drprothpc15 += RegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					drprothpc11 += RegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					drprothpc7 += RegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					drprothpc5 += RegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					drprothpc2 += RegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					drprothpc += RegPenRemOthPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellRegPenOthPDCh.setCellValue(regPenRemOthPDCh);
+//				headerCellRegPenOthPDCh.setCellStyle(style32);
+//
+//				headerCellRegPenOthPDCh1.setCellValue(drprothpc15 == 0 ? "" : formatter.format(drprothpc15));
+//				headerCellRegPenOthPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellRegPenOthPDCh2.setCellValue(drprothpc11 == 0 ? "" : formatter.format(drprothpc11));
+////				headerCellRegPenOthPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellRegPenOthPDCh3.setCellValue(drprothpc7 == 0 ? "" : formatter.format(drprothpc7));
+////				headerCellRegPenOthPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenOthPDCh4.setCellValue(drprothpc5 == 0 ? "" : formatter.format(drprothpc5));
+//				headerCellRegPenOthPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenOthPDCh5.setCellValue(drprothpc2 == 0 ? "" : formatter.format(drprothpc2));
+//				headerCellRegPenOthPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenOthPDCh6.setCellValue(drprothpc == 0 ? "" : formatter.format(drprothpc));
+//				headerCellRegPenOthPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenOthPDCh7.setCellValue(
+//						formatter.format(drprothpc15 + drprothpc11 + drprothpc7 + drprothpc5 + drprothpc2 + drprothpc));
+//				headerCellRegPenOthPDCh7.setCellStyle(styleRighAlignICOTH);
+//
+////   				
+//			}
+//
+//			// Regulatory - Pending Remark's (Prodata - CHENNAI) Subtype
+//
+////   					++prorow;
+//
+//			int dRegpenOthPDCHs15 = 0, dRegpenOthPDCHs11 = 0, dRegpenOthPDCHs7 = 0, dRegpenOthPDCHs5 = 0,
+//					dRegpenOthPDCHs2 = 0, dRegpenOthPDCHs = 0;
+//			String remarkRegPenOthproCheSub = "";
+//
+//			List<FinOppsModel> regPenRemOthPDChList = new ArrayList<>();
+//
+//			for (int indx = 0; indx < RegPenRemOthPDChList.size(); indx++) {
+//
+//				if (!remarkRegPenOthproCheSub.equalsIgnoreCase(RegPenRemOthPDChList.get(indx).getFinalRemark())) {
+//					if ((remarkRegPenOthproCheSub != null && !remarkRegPenOthproCheSub.equals(""))) {
+//
+//						FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenOthproCheSub,
+//								String.valueOf(dRegpenOthPDCHs15), String.valueOf(dRegpenOthPDCHs11),
+//								String.valueOf(dRegpenOthPDCHs7), String.valueOf(dRegpenOthPDCHs5),
+//								String.valueOf(dRegpenOthPDCHs2), String.valueOf(dRegpenOthPDCHs),
+//								String.valueOf(dRegpenOthPDCHs15 + dRegpenOthPDCHs11 + dRegpenOthPDCHs7
+//										+ dRegpenOthPDCHs5 + dRegpenOthPDCHs2 + dRegpenOthPDCHs));
+//						regPenRemOthPDChList.add(regModelOthPC);
+//
+//					}
+//
+//					remarkRegPenOthproCheSub = RegPenRemOthPDChList.get(indx).getFinalRemark();
+//
+//					dRegpenOthPDCHs15 = 0;
+//					dRegpenOthPDCHs11 = 0;
+//					dRegpenOthPDCHs7 = 0;
+//					dRegpenOthPDCHs5 = 0;
+//					dRegpenOthPDCHs2 = 0;
+//					dRegpenOthPDCHs = 0;
+//
+//				}
+//
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dRegpenOthPDCHs15 += RegPenRemOthPDChList.get(indx).getCount();
+////				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dRegpenOthPDCHs11 += RegPenRemOthPDChList.get(indx).getCount();
+////				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dRegpenOthPDCHs7 += RegPenRemOthPDChList.get(indx).getCount();
+//				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dRegpenOthPDCHs5 += RegPenRemOthPDChList.get(indx).getCount();
+//				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dRegpenOthPDCHs2 += RegPenRemOthPDChList.get(indx).getCount();
+//				} else if (RegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dRegpenOthPDCHs += RegPenRemOthPDChList.get(indx).getCount();
+//				}
+//			}
+//
+//			FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenOthproCheSub, String.valueOf(dRegpenOthPDCHs15),
+//					String.valueOf(dRegpenOthPDCHs11), String.valueOf(dRegpenOthPDCHs7),
+//					String.valueOf(dRegpenOthPDCHs5), String.valueOf(dRegpenOthPDCHs2), String.valueOf(dRegpenOthPDCHs),
+//					String.valueOf(dRegpenOthPDCHs15 + dRegpenOthPDCHs11 + dRegpenOthPDCHs7 + dRegpenOthPDCHs5
+//							+ dRegpenOthPDCHs2 + dRegpenOthPDCHs));
+//			regPenRemOthPDChList.add(regModelOthPC);
+//
+//			Collections.sort(regPenRemOthPDChList, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : regPenRemOthPDChList) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellRegPenOthPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellRegPenOthPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellRegPenOthPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellRegPenOthPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenOthPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellRegPenOthPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenOthPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellRegPenOthPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellRegPenOthPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellRegPenOthPDCHSub1.setCellStyle(style31);
+//
+//				headerCellRegPenOthPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellRegPenOthPDCHSub2.setCellStyle(styleRighAlign);
+//
+////				headerCellRegPenOthPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellRegPenOthPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellRegPenOthPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellRegPenOthPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenOthPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellRegPenOthPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenOthPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellRegPenOthPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenOthPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellRegPenOthPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellRegPenOthPDCHSub8.setCellStyle(styleRighAlign);
+//
+//			}
+//		}
 		// ===========================================================================================================================
 
 		// Regulatory - Pending Remark's Other Channel (CAMS - CHENNAI)
@@ -4953,7 +4953,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 //		// Non Regulatory - Pending Remark's (PRODATA - MUMBAI) icic channel
 
 		int dnrpripm15 = 0, dnrpripm11 = 0, dnrpripm7 = 0, dnrpripm5 = 0, dnrpripm2 = 0, dnrpripm = 0;
-		String nonregPenRemPDMu = "PRODATA - MUMBAI";
+		String nonregPenRemPDMu = "PRODATA";
 
 		if (NonRegPenRemPDMuCount.size() > 0) {
 			++prorow;
@@ -5121,181 +5121,181 @@ public class FinopsMisControllerExport implements ExportProcessor {
 //======================================================================================================================================
 
 		// Non Regulatory - Pending Remark's icici (PRODATA - CHENNAI) Final remark
-
-		int dnrprpc15 = 0, dnrprpc11 = 0, dnrprpc7 = 0, dnrprpc5 = 0, dnrprpc2 = 0, dnrprpc = 0;
-		String nonRegPenRemPDCh = "PRODATA-CHENNAI";
-
-		if (NonRegPenRemIcPDCHCount.size() > 0) {
-
-			++prorow;
-			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < NonRegPenRemIcPDCHCount.size(); indx++) {
-				XSSFCell headerCellRegPenPDCh = rowHeaderpd.createCell(0);
-				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd.createCell(1);
-//				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd.createCell(2);
-//				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd.createCell(2);
-				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd.createCell(4);
-				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd.createCell(5);
-
-//   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-//   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
-
-				if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dnrprpc11 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dnrprpc7 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dnrprpc5 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dnrprpc2 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dnrprpc += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				}
-
-				headerCellRegPenPDCh.setCellValue(nonRegPenRemPDCh);
-				headerCellRegPenPDCh.setCellStyle(style32);
-
-				headerCellRegPenPDCh1.setCellValue(dnrprpc15 == 0 ? "" : formatter.format(dnrprpc15));
-				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellRegPenPDCh2.setCellValue(dnrprpc11 == 0 ? "" : formatter.format(dnrprpc11));
-//				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
 //
-//				headerCellRegPenPDCh3.setCellValue(dnrprpc7 == 0 ? "" : formatter.format(dnrprpc7));
-//				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh4.setCellValue(dnrprpc5 == 0 ? "" : formatter.format(dnrprpc5));
-				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh5.setCellValue(dnrprpc2 == 0 ? "" : formatter.format(dnrprpc2));
-				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh6.setCellValue(dnrprpc == 0 ? "" : formatter.format(dnrprpc));
-				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh7.setCellValue(
-						formatter.format(dnrprpc15 + dnrprpc11 + dnrprpc7 + dnrprpc5 + dnrprpc2 + dnrprpc));
-				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
-			}
-
-			// Non Regulatory - Pending Remark's icic (Prodata - CHENNAI) Subtype
-
-			int dNonRegpenIcPDCHs15 = 0, dNonRegpenIcPDCHs11 = 0, dNonRegpenIcPDCHs7 = 0, dNonRegpenIcPDCHs5 = 0,
-					dNonRegpenIcPDCHs2 = 0, dNonRegpenIcPDCHs = 0;
-			String remarkNonRegPenIproCheSub = "";
-
-			List<FinOppsModel> nonRegPenRemIcPDChList = new ArrayList<>();
-
-			for (int indx = 0; indx < NonRegPenRemIcPDChList.size(); indx++) {
-
-				if (!remarkNonRegPenIproCheSub.equalsIgnoreCase(NonRegPenRemIcPDChList.get(indx).getFinalRemark())) {
-					if ((remarkNonRegPenIproCheSub != null && !remarkNonRegPenIproCheSub.equals(""))) {
-
-						FinOppsModel regModelOthPM = new FinOppsModel(remarkNonRegPenIproCheSub,
-								String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
-								String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
-								String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
-								String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7
-										+ dNonRegpenIcPDCHs5 + dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
-						nonRegPenRemIcPDChList.add(regModelOthPM);
-
-					}
-
-					remarkNonRegPenIproCheSub = NonRegPenRemIcPDChList.get(indx).getFinalRemark();
-
-					dNonRegpenIcPDCHs15 = 0;
-					dNonRegpenIcPDCHs11 = 0;
-					dNonRegpenIcPDCHs7 = 0;
-					dNonRegpenIcPDCHs5 = 0;
-					dNonRegpenIcPDCHs2 = 0;
-					dNonRegpenIcPDCHs = 0;
-
-				}
-
-//			 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//			 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dNonRegpenIcPDCHs15 += NonRegPenRemIcPDChList.get(indx).getCount();
-//				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dNonRegpenIcPDCHs11 += NonRegPenRemIcPDChList.get(indx).getCount();
-//				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dNonRegpenIcPDCHs7 += NonRegPenRemIcPDChList.get(indx).getCount();
-				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dNonRegpenIcPDCHs5 += NonRegPenRemIcPDChList.get(indx).getCount();
-				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dNonRegpenIcPDCHs2 += NonRegPenRemIcPDChList.get(indx).getCount();
-				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
-				}
-
-			}
-
-			FinOppsModel regModelOthPM = new FinOppsModel(remarkNonRegPenIproCheSub,
-					String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
-					String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
-					String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
-					String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7 + dNonRegpenIcPDCHs5
-							+ dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
-			nonRegPenRemIcPDChList.add(regModelOthPM);
-
-			Collections.sort(nonRegPenRemIcPDChList, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : nonRegPenRemIcPDChList) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellNonRegPenICPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellNonRegPenICPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellNonRegPenICPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellNonRegPenICPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenICPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellNonRegPenICPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenICPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellNonRegPenICPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellNonRegPenICPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellNonRegPenICPDCHSub1.setCellStyle(style31);
-
-				headerCellNonRegPenICPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellNonRegPenICPDCHSub2.setCellStyle(styleRighAlign);
+//		int dnrprpc15 = 0, dnrprpc11 = 0, dnrprpc7 = 0, dnrprpc5 = 0, dnrprpc2 = 0, dnrprpc = 0;
+//		String nonRegPenRemPDCh = "PRODATA-CHENNAI";
 //
-//				headerCellNonRegPenICPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellNonRegPenICPDCHSub3.setCellStyle(styleRighAlign);
+//		if (NonRegPenRemIcPDCHCount.size() > 0) {
 //
-//				headerCellNonRegPenICPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellNonRegPenICPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellNonRegPenICPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellNonRegPenICPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellNonRegPenICPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellNonRegPenICPDCHSub8.setCellStyle(styleRighAlign);
-
-			}
-
-		}
+//			++prorow;
+//			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
+//
+//			for (int indx = 0; indx < NonRegPenRemIcPDCHCount.size(); indx++) {
+//				XSSFCell headerCellRegPenPDCh = rowHeaderpd.createCell(0);
+//				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd.createCell(1);
+////				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd.createCell(2);
+////				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd.createCell(2);
+//				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd.createCell(4);
+//				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd.createCell(5);
+//
+////   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+////   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//
+//				if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dnrprpc11 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dnrprpc7 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dnrprpc5 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dnrprpc2 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dnrprpc += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellRegPenPDCh.setCellValue(nonRegPenRemPDCh);
+//				headerCellRegPenPDCh.setCellStyle(style32);
+//
+//				headerCellRegPenPDCh1.setCellValue(dnrprpc15 == 0 ? "" : formatter.format(dnrprpc15));
+//				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellRegPenPDCh2.setCellValue(dnrprpc11 == 0 ? "" : formatter.format(dnrprpc11));
+////				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellRegPenPDCh3.setCellValue(dnrprpc7 == 0 ? "" : formatter.format(dnrprpc7));
+////				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh4.setCellValue(dnrprpc5 == 0 ? "" : formatter.format(dnrprpc5));
+//				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh5.setCellValue(dnrprpc2 == 0 ? "" : formatter.format(dnrprpc2));
+//				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh6.setCellValue(dnrprpc == 0 ? "" : formatter.format(dnrprpc));
+//				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh7.setCellValue(
+//						formatter.format(dnrprpc15 + dnrprpc11 + dnrprpc7 + dnrprpc5 + dnrprpc2 + dnrprpc));
+//				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
+//			}
+//
+//			// Non Regulatory - Pending Remark's icic (Prodata - CHENNAI) Subtype
+//
+//			int dNonRegpenIcPDCHs15 = 0, dNonRegpenIcPDCHs11 = 0, dNonRegpenIcPDCHs7 = 0, dNonRegpenIcPDCHs5 = 0,
+//					dNonRegpenIcPDCHs2 = 0, dNonRegpenIcPDCHs = 0;
+//			String remarkNonRegPenIproCheSub = "";
+//
+//			List<FinOppsModel> nonRegPenRemIcPDChList = new ArrayList<>();
+//
+//			for (int indx = 0; indx < NonRegPenRemIcPDChList.size(); indx++) {
+//
+//				if (!remarkNonRegPenIproCheSub.equalsIgnoreCase(NonRegPenRemIcPDChList.get(indx).getFinalRemark())) {
+//					if ((remarkNonRegPenIproCheSub != null && !remarkNonRegPenIproCheSub.equals(""))) {
+//
+//						FinOppsModel regModelOthPM = new FinOppsModel(remarkNonRegPenIproCheSub,
+//								String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
+//								String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
+//								String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
+//								String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7
+//										+ dNonRegpenIcPDCHs5 + dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
+//						nonRegPenRemIcPDChList.add(regModelOthPM);
+//
+//					}
+//
+//					remarkNonRegPenIproCheSub = NonRegPenRemIcPDChList.get(indx).getFinalRemark();
+//
+//					dNonRegpenIcPDCHs15 = 0;
+//					dNonRegpenIcPDCHs11 = 0;
+//					dNonRegpenIcPDCHs7 = 0;
+//					dNonRegpenIcPDCHs5 = 0;
+//					dNonRegpenIcPDCHs2 = 0;
+//					dNonRegpenIcPDCHs = 0;
+//
+//				}
+//
+////			 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////			 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dNonRegpenIcPDCHs15 += NonRegPenRemIcPDChList.get(indx).getCount();
+////				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dNonRegpenIcPDCHs11 += NonRegPenRemIcPDChList.get(indx).getCount();
+////				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dNonRegpenIcPDCHs7 += NonRegPenRemIcPDChList.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dNonRegpenIcPDCHs5 += NonRegPenRemIcPDChList.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dNonRegpenIcPDCHs2 += NonRegPenRemIcPDChList.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dNonRegpenIcPDCHs += NonRegPenRemIcPDChList.get(indx).getCount();
+//				}
+//
+//			}
+//
+//			FinOppsModel regModelOthPM = new FinOppsModel(remarkNonRegPenIproCheSub,
+//					String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
+//					String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
+//					String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
+//					String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7 + dNonRegpenIcPDCHs5
+//							+ dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
+//			nonRegPenRemIcPDChList.add(regModelOthPM);
+//
+//			Collections.sort(nonRegPenRemIcPDChList, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : nonRegPenRemIcPDChList) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellNonRegPenICPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellNonRegPenICPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellNonRegPenICPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellNonRegPenICPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenICPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellNonRegPenICPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenICPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellNonRegPenICPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellNonRegPenICPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellNonRegPenICPDCHSub1.setCellStyle(style31);
+//
+//				headerCellNonRegPenICPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellNonRegPenICPDCHSub2.setCellStyle(styleRighAlign);
+////
+////				headerCellNonRegPenICPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellNonRegPenICPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellNonRegPenICPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellNonRegPenICPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellNonRegPenICPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellNonRegPenICPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellNonRegPenICPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellNonRegPenICPDCHSub8.setCellStyle(styleRighAlign);
+//
+//			}
+//
+//		}
 //====================================================================================================================
 
 		// Non Regulatory - Pending Remark's ICICI Channel (Cams- MUMBAI)
@@ -6247,7 +6247,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// NOn Regulatory - Pending Remark's Other Channel (Prodata mumbai)
 
 		int dnrprOthpm15 = 0, dnrprOthpm11 = 0, dnrprOthpm7 = 0, dnrprOthpm5 = 0, dnrprOthpm2 = 0, dnrprOthpm = 0;
-		String nonregPenRemOthPM = "PRODATA - MUMBAI";
+		String nonregPenRemOthPM = "PRODATA";
 
 		if (NonRegPenRemOthPDMuCount.size() > 0) {
 			++prorow;
@@ -6423,178 +6423,178 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 		// ==============================================================================================================================
 		// Non Regulatory - Pending Remark's Other Channel(PRODATA - CHENNAI)
-
-		int dnrprothpc15 = 0, dnrprothpc11 = 0, dnrprothpc7 = 0, dnrprothpc5 = 0, dnrprothpc2 = 0, dnrprothpc = 0;
-		String nonRegPenRemOthPDCh = "PRODATA-CHENNAI";
-		if (NonRegPenRemOthPDCHCount.size() > 0) {
-			prorow++;
-
-			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < NonRegPenRemOthPDCHCount.size(); indx++) {
-				XSSFCell headerCellNonRegPenOthPDCh = rowHeaderpd.createCell(0);
-				XSSFCell headerCellNonRegPenOthPDCh1 = rowHeaderpd.createCell(1);
-//				XSSFCell headerCellNonRegPenOthPDCh2 = rowHeaderpd.createCell(2);
-//				XSSFCell headerCellNonRegPenOthPDCh3 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCh4 = rowHeaderpd.createCell(2);
-				XSSFCell headerCellNonRegPenOthPDCh5 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCh6 = rowHeaderpd.createCell(4);
-				XSSFCell headerCellNonRegPenOthPDCh7 = rowHeaderpd.createCell(5);
-
-//					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getCount());
-//					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getAgeing());
-
-				if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dnrprothpc15 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dnrprothpc11 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dnrprothpc7 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dnrprothpc5 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dnrprothpc2 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				}
-
-				headerCellNonRegPenOthPDCh.setCellValue(nonRegPenRemOthPDCh);
-				headerCellNonRegPenOthPDCh.setCellStyle(style32);
-
-				headerCellNonRegPenOthPDCh1.setCellValue(dnrprothpc15 == 0 ? "" : formatter.format(dnrprothpc15));
-				headerCellNonRegPenOthPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellNonRegPenOthPDCh2.setCellValue(dnrprothpc11 == 0 ? "" : formatter.format(dnrprothpc11));
-//				headerCellNonRegPenOthPDCh2.setCellStyle(styleRighAlignICOTH);
 //
-//				headerCellNonRegPenOthPDCh3.setCellValue(dnrprothpc7 == 0 ? "" : formatter.format(dnrprothpc7));
-//				headerCellNonRegPenOthPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh4.setCellValue(dnrprothpc5 == 0 ? "" : formatter.format(dnrprothpc5));
-				headerCellNonRegPenOthPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh5.setCellValue(dnrprothpc2 == 0 ? "" : formatter.format(dnrprothpc2));
-				headerCellNonRegPenOthPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh6.setCellValue(dnrprothpc == 0 ? "" : formatter.format(dnrprothpc));
-				headerCellNonRegPenOthPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh7.setCellValue(formatter
-						.format(dnrprothpc15 + dnrprothpc11 + dnrprothpc7 + dnrprothpc5 + dnrprothpc2 + dnrprothpc));
-				headerCellNonRegPenOthPDCh7.setCellStyle(styleRighAlignICOTH);
-
-			}
-
-			// Non Regulatory - Pending Remark's (Prodata - CHENNAI) Subtype
-
-			int dNRegpenOthPDCHs15 = 0, dNRegpenOthPDCHs11 = 0, dNRegpenOthPDCHs7 = 0, dNRegpenOthPDCHs5 = 0,
-					dNRegpenOthPDCHs2 = 0, dNRegpenOthPDCHs = 0;
-			String nonRegPenOthproCheSub = "";
-
-			List<FinOppsModel> nonRegPenRemOthPDChlist = new ArrayList<>();
-
-			for (int indx = 0; indx < NonRegPenRemOthPDChList.size(); indx++) {
-
-				if (!nonRegPenOthproCheSub.equalsIgnoreCase(NonRegPenRemOthPDChList.get(indx).getFinalRemark())) {
-					if ((nonRegPenOthproCheSub != null && !nonRegPenOthproCheSub.equals(""))) {
-
-						FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub,
-								String.valueOf(dNRegpenOthPDCHs15), String.valueOf(dNRegpenOthPDCHs11),
-								String.valueOf(dNRegpenOthPDCHs7), String.valueOf(dNRegpenOthPDCHs5),
-								String.valueOf(dNRegpenOthPDCHs2), String.valueOf(dNRegpenOthPDCHs),
-								String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11 + dNRegpenOthPDCHs7
-										+ dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
-						nonRegPenRemOthPDChlist.add(nonRegModelOthPC);
-
-					}
-
-					nonRegPenOthproCheSub = NonRegPenRemOthPDChList.get(indx).getFinalRemark();
-
-					dNRegpenOthPDCHs15 = 0;
-					dNRegpenOthPDCHs11 = 0;
-					dNRegpenOthPDCHs7 = 0;
-					dNRegpenOthPDCHs5 = 0;
-					dNRegpenOthPDCHs2 = 0;
-					dNRegpenOthPDCHs = 0;
-
-				}
-
-//		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dNRegpenOthPDCHs15 += NonRegPenRemOthPDChList.get(indx).getCount();
-//				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dNRegpenOthPDCHs11 += NonRegPenRemOthPDChList.get(indx).getCount();
-//				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dNRegpenOthPDCHs7 += NonRegPenRemOthPDChList.get(indx).getCount();
-				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dNRegpenOthPDCHs5 += NonRegPenRemOthPDChList.get(indx).getCount();
-				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dNRegpenOthPDCHs2 += NonRegPenRemOthPDChList.get(indx).getCount();
-				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dNRegpenOthPDCHs += NonRegPenRemOthPDChList.get(indx).getCount();
-				}
-			}
-
-			FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub, String.valueOf(dNRegpenOthPDCHs15),
-					String.valueOf(dNRegpenOthPDCHs11), String.valueOf(dNRegpenOthPDCHs7),
-					String.valueOf(dNRegpenOthPDCHs5), String.valueOf(dNRegpenOthPDCHs2),
-					String.valueOf(dNRegpenOthPDCHs), String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11
-							+ dNRegpenOthPDCHs7 + dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
-			nonRegPenRemOthPDChlist.add(nonRegModelOthPC);
-
-			Collections.sort(nonRegPenRemOthPDChlist, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : nonRegPenRemOthPDChlist) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellNonRegPenOthPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellNonRegPenOthPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellNonRegPenOthPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellNonRegPenOthPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellNonRegPenOthPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellNonRegPenOthPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellNonRegPenOthPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellNonRegPenOthPDCHSub1.setCellStyle(style31);
-
-				headerCellNonRegPenOthPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellNonRegPenOthPDCHSub2.setCellStyle(styleRighAlign);
-
-//				headerCellNonRegPenOthPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellNonRegPenOthPDCHSub3.setCellStyle(styleRighAlign);
+//		int dnrprothpc15 = 0, dnrprothpc11 = 0, dnrprothpc7 = 0, dnrprothpc5 = 0, dnrprothpc2 = 0, dnrprothpc = 0;
+//		String nonRegPenRemOthPDCh = "PRODATA-CHENNAI";
+//		if (NonRegPenRemOthPDCHCount.size() > 0) {
+//			prorow++;
 //
-//				headerCellNonRegPenOthPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellNonRegPenOthPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellNonRegPenOthPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellNonRegPenOthPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellNonRegPenOthPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellNonRegPenOthPDCHSub8.setCellStyle(styleRighAlign);
-			}
-		}
-
+//			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
+//
+//			for (int indx = 0; indx < NonRegPenRemOthPDCHCount.size(); indx++) {
+//				XSSFCell headerCellNonRegPenOthPDCh = rowHeaderpd.createCell(0);
+//				XSSFCell headerCellNonRegPenOthPDCh1 = rowHeaderpd.createCell(1);
+////				XSSFCell headerCellNonRegPenOthPDCh2 = rowHeaderpd.createCell(2);
+////				XSSFCell headerCellNonRegPenOthPDCh3 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCh4 = rowHeaderpd.createCell(2);
+//				XSSFCell headerCellNonRegPenOthPDCh5 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCh6 = rowHeaderpd.createCell(4);
+//				XSSFCell headerCellNonRegPenOthPDCh7 = rowHeaderpd.createCell(5);
+//
+////					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getCount());
+////					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getAgeing());
+//
+//				if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dnrprothpc15 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dnrprothpc11 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dnrprothpc7 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dnrprothpc5 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dnrprothpc2 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellNonRegPenOthPDCh.setCellValue(nonRegPenRemOthPDCh);
+//				headerCellNonRegPenOthPDCh.setCellStyle(style32);
+//
+//				headerCellNonRegPenOthPDCh1.setCellValue(dnrprothpc15 == 0 ? "" : formatter.format(dnrprothpc15));
+//				headerCellNonRegPenOthPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellNonRegPenOthPDCh2.setCellValue(dnrprothpc11 == 0 ? "" : formatter.format(dnrprothpc11));
+////				headerCellNonRegPenOthPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellNonRegPenOthPDCh3.setCellValue(dnrprothpc7 == 0 ? "" : formatter.format(dnrprothpc7));
+////				headerCellNonRegPenOthPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh4.setCellValue(dnrprothpc5 == 0 ? "" : formatter.format(dnrprothpc5));
+//				headerCellNonRegPenOthPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh5.setCellValue(dnrprothpc2 == 0 ? "" : formatter.format(dnrprothpc2));
+//				headerCellNonRegPenOthPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh6.setCellValue(dnrprothpc == 0 ? "" : formatter.format(dnrprothpc));
+//				headerCellNonRegPenOthPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh7.setCellValue(formatter
+//						.format(dnrprothpc15 + dnrprothpc11 + dnrprothpc7 + dnrprothpc5 + dnrprothpc2 + dnrprothpc));
+//				headerCellNonRegPenOthPDCh7.setCellStyle(styleRighAlignICOTH);
+//
+//			}
+//
+//			// Non Regulatory - Pending Remark's (Prodata - CHENNAI) Subtype
+//
+//			int dNRegpenOthPDCHs15 = 0, dNRegpenOthPDCHs11 = 0, dNRegpenOthPDCHs7 = 0, dNRegpenOthPDCHs5 = 0,
+//					dNRegpenOthPDCHs2 = 0, dNRegpenOthPDCHs = 0;
+//			String nonRegPenOthproCheSub = "";
+//
+//			List<FinOppsModel> nonRegPenRemOthPDChlist = new ArrayList<>();
+//
+//			for (int indx = 0; indx < NonRegPenRemOthPDChList.size(); indx++) {
+//
+//				if (!nonRegPenOthproCheSub.equalsIgnoreCase(NonRegPenRemOthPDChList.get(indx).getFinalRemark())) {
+//					if ((nonRegPenOthproCheSub != null && !nonRegPenOthproCheSub.equals(""))) {
+//
+//						FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub,
+//								String.valueOf(dNRegpenOthPDCHs15), String.valueOf(dNRegpenOthPDCHs11),
+//								String.valueOf(dNRegpenOthPDCHs7), String.valueOf(dNRegpenOthPDCHs5),
+//								String.valueOf(dNRegpenOthPDCHs2), String.valueOf(dNRegpenOthPDCHs),
+//								String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11 + dNRegpenOthPDCHs7
+//										+ dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
+//						nonRegPenRemOthPDChlist.add(nonRegModelOthPC);
+//
+//					}
+//
+//					nonRegPenOthproCheSub = NonRegPenRemOthPDChList.get(indx).getFinalRemark();
+//
+//					dNRegpenOthPDCHs15 = 0;
+//					dNRegpenOthPDCHs11 = 0;
+//					dNRegpenOthPDCHs7 = 0;
+//					dNRegpenOthPDCHs5 = 0;
+//					dNRegpenOthPDCHs2 = 0;
+//					dNRegpenOthPDCHs = 0;
+//
+//				}
+//
+////		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dNRegpenOthPDCHs15 += NonRegPenRemOthPDChList.get(indx).getCount();
+////				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dNRegpenOthPDCHs11 += NonRegPenRemOthPDChList.get(indx).getCount();
+////				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dNRegpenOthPDCHs7 += NonRegPenRemOthPDChList.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dNRegpenOthPDCHs5 += NonRegPenRemOthPDChList.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dNRegpenOthPDCHs2 += NonRegPenRemOthPDChList.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dNRegpenOthPDCHs += NonRegPenRemOthPDChList.get(indx).getCount();
+//				}
+//			}
+//
+//			FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub, String.valueOf(dNRegpenOthPDCHs15),
+//					String.valueOf(dNRegpenOthPDCHs11), String.valueOf(dNRegpenOthPDCHs7),
+//					String.valueOf(dNRegpenOthPDCHs5), String.valueOf(dNRegpenOthPDCHs2),
+//					String.valueOf(dNRegpenOthPDCHs), String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11
+//							+ dNRegpenOthPDCHs7 + dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
+//			nonRegPenRemOthPDChlist.add(nonRegModelOthPC);
+//
+//			Collections.sort(nonRegPenRemOthPDChlist, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : nonRegPenRemOthPDChlist) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellNonRegPenOthPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellNonRegPenOthPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellNonRegPenOthPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellNonRegPenOthPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellNonRegPenOthPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellNonRegPenOthPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellNonRegPenOthPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellNonRegPenOthPDCHSub1.setCellStyle(style31);
+//
+//				headerCellNonRegPenOthPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellNonRegPenOthPDCHSub2.setCellStyle(styleRighAlign);
+//
+////				headerCellNonRegPenOthPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellNonRegPenOthPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellNonRegPenOthPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellNonRegPenOthPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellNonRegPenOthPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellNonRegPenOthPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellNonRegPenOthPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellNonRegPenOthPDCHSub8.setCellStyle(styleRighAlign);
+//			}
+//		}
+//
 //==============================================================================================================================
 
 		// Non Regulatory - Pending Remark's Other Channel (Cams- MUMBAI)
@@ -7789,7 +7789,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// Regulatory - Pending Reason(PRODATA - MUMBAI) count
 
 		int drprpm15 = 0, drprpm11 = 0, drprpm7 = 0, drprpm5 = 0, drprpm2 = 0, drprpm = 0;
-		String regPenRemPDMu = "PRODATA - MUMBAI";
+		String regPenRemPDMu = "PRODATA";
 
 		if (RegPenRemPDMuCount.size() > 0) {
 			++prorow;
@@ -7958,181 +7958,181 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// ===========================================================================================================================
 		// Regulatory - Pending Reason icici (PRODATA - CHENNAI)
 
-		int drprpc15 = 0, drprpc11 = 0, drprpc7 = 0, drprpc5 = 0, drprpc2 = 0, drprpc = 0;
-		String regPenRemPDCh = "PRODATA-CHENNAI";
-
-		if (RegPenRemIcPDCHCount.size() > 0) {
-
-			++prorow;
-
-			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < RegPenRemIcPDCHCount.size(); indx++) {
-				XSSFCell headerCellRegPenPDCh = rowHeaderpd.createCell(0);
-				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd.createCell(1);
-//				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd.createCell(2);
-//				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd.createCell(2);
-				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd.createCell(4);
-				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd.createCell(5);
-
-				if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					drprpc15 += RegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					drprpc11 += RegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					drprpc7 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					drprpc5 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					drprpc2 += RegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					drprpc += RegPenRemIcPDCHCount.get(indx).getCount();
-				}
-
-				headerCellRegPenPDCh.setCellValue(regPenRemPDCh);
-				headerCellRegPenPDCh.setCellStyle(style32);
-
-				headerCellRegPenPDCh1.setCellValue(drprpc15 == 0 ? "" : formatter.format(drprpc15));
-				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellRegPenPDCh2.setCellValue(drprpc11 == 0 ? "" : formatter.format(drprpc11));
-//				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
+//		int drprpc15 = 0, drprpc11 = 0, drprpc7 = 0, drprpc5 = 0, drprpc2 = 0, drprpc = 0;
+//		String regPenRemPDCh = "PRODATA-CHENNAI";
 //
-//				headerCellRegPenPDCh3.setCellValue(drprpc7 == 0 ? "" : formatter.format(drprpc7));
-//				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh4.setCellValue(drprpc5 == 0 ? "" : formatter.format(drprpc5));
-				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh5.setCellValue(drprpc2 == 0 ? "" : formatter.format(drprpc2));
-				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh6.setCellValue(drprpc == 0 ? "" : formatter.format(drprpc));
-				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh7
-						.setCellValue(formatter.format(drprpc15 + drprpc11 + drprpc7 + drprpc5 + drprpc2 + drprpc));
-				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
-
-//								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-//								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
-
-			}
-
-			// Regulatory - Pending Reason (Prodata - CHENNAI) Subtype
-
-			int dRegpenReasIcPDCHs15 = 0, dRegpenReasIcPDCHs11 = 0, dRegReaspenIcPDCHs7 = 0, dRegpenReasIcPDCHs5 = 0,
-					dRegpenReasIcPDCHs2 = 0, dRegpenReasIcPDCHs = 0;
-			String remarkRegPenReasIproCheSub = "";
-
-			List<FinOppsModel> regPenReasIcPDChLi = new ArrayList<>();
-
-			for (int indx = 0; indx < RegPenReasIcPDChList.size(); indx++) {
-
-				if (!remarkRegPenReasIproCheSub.equalsIgnoreCase(RegPenReasIcPDChList.get(indx).getStandardRemark())) {
-					if ((remarkRegPenReasIproCheSub != null && !remarkRegPenReasIproCheSub.equals(""))) {
-
-						FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkRegPenReasIproCheSub,
-								String.valueOf(dRegpenReasIcPDCHs15), String.valueOf(dRegpenReasIcPDCHs11),
-								String.valueOf(dRegReaspenIcPDCHs7), String.valueOf(dRegpenReasIcPDCHs5),
-								String.valueOf(dRegpenReasIcPDCHs2), String.valueOf(dRegpenReasIcPDCHs),
-								String.valueOf(dRegpenReasIcPDCHs15 + dRegpenReasIcPDCHs11 + dRegReaspenIcPDCHs7
-										+ dRegpenReasIcPDCHs5 + dRegpenReasIcPDCHs2 + dRegpenReasIcPDCHs));
-						regPenReasIcPDChLi.add(nonRegModelOthPC);
-
-					}
-
-					remarkRegPenReasIproCheSub = RegPenReasIcPDChList.get(indx).getStandardRemark();
-
-					dRegpenReasIcPDCHs15 = 0;
-					dRegpenReasIcPDCHs11 = 0;
-					dRegReaspenIcPDCHs7 = 0;
-					dRegpenReasIcPDCHs5 = 0;
-					dRegpenReasIcPDCHs2 = 0;
-					dRegpenReasIcPDCHs = 0;
-
-				}
-
-//											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dRegpenReasIcPDCHs15 += RegPenReasIcPDChList.get(indx).getCount();
-//				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dRegpenReasIcPDCHs11 += RegPenReasIcPDChList.get(indx).getCount();
-//				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dRegReaspenIcPDCHs7 += RegPenReasIcPDChList.get(indx).getCount();
-				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dRegpenReasIcPDCHs5 += RegPenReasIcPDChList.get(indx).getCount();
-				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dRegpenReasIcPDCHs2 += RegPenReasIcPDChList.get(indx).getCount();
-				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dRegpenReasIcPDCHs += RegPenReasIcPDChList.get(indx).getCount();
-				}
-			}
-
-			FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkRegPenReasIproCheSub,
-					String.valueOf(dRegpenReasIcPDCHs15), String.valueOf(dRegpenReasIcPDCHs11),
-					String.valueOf(dRegReaspenIcPDCHs7), String.valueOf(dRegpenReasIcPDCHs5),
-					String.valueOf(dRegpenReasIcPDCHs2), String.valueOf(dRegpenReasIcPDCHs),
-					String.valueOf(dRegpenReasIcPDCHs15 + dRegpenReasIcPDCHs11 + dRegReaspenIcPDCHs7
-							+ dRegpenReasIcPDCHs5 + dRegpenReasIcPDCHs2 + dRegpenReasIcPDCHs));
-			regPenReasIcPDChLi.add(nonRegModelOthPC);
-
-			Collections.sort(regPenReasIcPDChLi, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : regPenReasIcPDChLi) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellRegPenReasICPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellRegPenReasICPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellRegPenReasICPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellRegPenReasICPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenReasICPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellRegPenReasICPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenReasICPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellRegPenReasICPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellRegPenReasICPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellRegPenReasICPDCHSub1.setCellStyle(style31);
-
-				headerCellRegPenReasICPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellRegPenReasICPDCHSub2.setCellStyle(styleRighAlign);
-
-//				headerCellRegPenReasICPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellRegPenReasICPDCHSub3.setCellStyle(styleRighAlign);
+//		if (RegPenRemIcPDCHCount.size() > 0) {
 //
-//				headerCellRegPenReasICPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellRegPenReasICPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellRegPenReasICPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellRegPenReasICPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellRegPenReasICPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellRegPenReasICPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellRegPenReasICPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellRegPenReasICPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellRegPenReasICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellRegPenReasICPDCHSub8.setCellStyle(styleRighAlign);
-
-			}
-
-		}
+//			++prorow;
+//
+//			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
+//
+//			for (int indx = 0; indx < RegPenRemIcPDCHCount.size(); indx++) {
+//				XSSFCell headerCellRegPenPDCh = rowHeaderpd.createCell(0);
+//				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd.createCell(1);
+////				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd.createCell(2);
+////				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd.createCell(2);
+//				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd.createCell(4);
+//				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd.createCell(5);
+//
+//				if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					drprpc15 += RegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					drprpc11 += RegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					drprpc7 += RegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					drprpc5 += RegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					drprpc2 += RegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					drprpc += RegPenRemIcPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellRegPenPDCh.setCellValue(regPenRemPDCh);
+//				headerCellRegPenPDCh.setCellStyle(style32);
+//
+//				headerCellRegPenPDCh1.setCellValue(drprpc15 == 0 ? "" : formatter.format(drprpc15));
+//				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellRegPenPDCh2.setCellValue(drprpc11 == 0 ? "" : formatter.format(drprpc11));
+////				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellRegPenPDCh3.setCellValue(drprpc7 == 0 ? "" : formatter.format(drprpc7));
+////				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh4.setCellValue(drprpc5 == 0 ? "" : formatter.format(drprpc5));
+//				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh5.setCellValue(drprpc2 == 0 ? "" : formatter.format(drprpc2));
+//				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh6.setCellValue(drprpc == 0 ? "" : formatter.format(drprpc));
+//				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh7
+//						.setCellValue(formatter.format(drprpc15 + drprpc11 + drprpc7 + drprpc5 + drprpc2 + drprpc));
+//				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
+//
+////								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+////								 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//
+//			}
+//
+//			// Regulatory - Pending Reason (Prodata - CHENNAI) Subtype
+//
+//			int dRegpenReasIcPDCHs15 = 0, dRegpenReasIcPDCHs11 = 0, dRegReaspenIcPDCHs7 = 0, dRegpenReasIcPDCHs5 = 0,
+//					dRegpenReasIcPDCHs2 = 0, dRegpenReasIcPDCHs = 0;
+//			String remarkRegPenReasIproCheSub = "";
+//
+//			List<FinOppsModel> regPenReasIcPDChLi = new ArrayList<>();
+//
+//			for (int indx = 0; indx < RegPenReasIcPDChList.size(); indx++) {
+//
+//				if (!remarkRegPenReasIproCheSub.equalsIgnoreCase(RegPenReasIcPDChList.get(indx).getStandardRemark())) {
+//					if ((remarkRegPenReasIproCheSub != null && !remarkRegPenReasIproCheSub.equals(""))) {
+//
+//						FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkRegPenReasIproCheSub,
+//								String.valueOf(dRegpenReasIcPDCHs15), String.valueOf(dRegpenReasIcPDCHs11),
+//								String.valueOf(dRegReaspenIcPDCHs7), String.valueOf(dRegpenReasIcPDCHs5),
+//								String.valueOf(dRegpenReasIcPDCHs2), String.valueOf(dRegpenReasIcPDCHs),
+//								String.valueOf(dRegpenReasIcPDCHs15 + dRegpenReasIcPDCHs11 + dRegReaspenIcPDCHs7
+//										+ dRegpenReasIcPDCHs5 + dRegpenReasIcPDCHs2 + dRegpenReasIcPDCHs));
+//						regPenReasIcPDChLi.add(nonRegModelOthPC);
+//
+//					}
+//
+//					remarkRegPenReasIproCheSub = RegPenReasIcPDChList.get(indx).getStandardRemark();
+//
+//					dRegpenReasIcPDCHs15 = 0;
+//					dRegpenReasIcPDCHs11 = 0;
+//					dRegReaspenIcPDCHs7 = 0;
+//					dRegpenReasIcPDCHs5 = 0;
+//					dRegpenReasIcPDCHs2 = 0;
+//					dRegpenReasIcPDCHs = 0;
+//
+//				}
+//
+////											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dRegpenReasIcPDCHs15 += RegPenReasIcPDChList.get(indx).getCount();
+////				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dRegpenReasIcPDCHs11 += RegPenReasIcPDChList.get(indx).getCount();
+////				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dRegReaspenIcPDCHs7 += RegPenReasIcPDChList.get(indx).getCount();
+//				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dRegpenReasIcPDCHs5 += RegPenReasIcPDChList.get(indx).getCount();
+//				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dRegpenReasIcPDCHs2 += RegPenReasIcPDChList.get(indx).getCount();
+//				} else if (RegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dRegpenReasIcPDCHs += RegPenReasIcPDChList.get(indx).getCount();
+//				}
+//			}
+//
+//			FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkRegPenReasIproCheSub,
+//					String.valueOf(dRegpenReasIcPDCHs15), String.valueOf(dRegpenReasIcPDCHs11),
+//					String.valueOf(dRegReaspenIcPDCHs7), String.valueOf(dRegpenReasIcPDCHs5),
+//					String.valueOf(dRegpenReasIcPDCHs2), String.valueOf(dRegpenReasIcPDCHs),
+//					String.valueOf(dRegpenReasIcPDCHs15 + dRegpenReasIcPDCHs11 + dRegReaspenIcPDCHs7
+//							+ dRegpenReasIcPDCHs5 + dRegpenReasIcPDCHs2 + dRegpenReasIcPDCHs));
+//			regPenReasIcPDChLi.add(nonRegModelOthPC);
+//
+//			Collections.sort(regPenReasIcPDChLi, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : regPenReasIcPDChLi) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellRegPenReasICPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellRegPenReasICPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellRegPenReasICPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellRegPenReasICPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenReasICPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellRegPenReasICPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenReasICPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellRegPenReasICPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellRegPenReasICPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellRegPenReasICPDCHSub1.setCellStyle(style31);
+//
+//				headerCellRegPenReasICPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellRegPenReasICPDCHSub2.setCellStyle(styleRighAlign);
+//
+////				headerCellRegPenReasICPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellRegPenReasICPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellRegPenReasICPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellRegPenReasICPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenReasICPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellRegPenReasICPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenReasICPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellRegPenReasICPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenReasICPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellRegPenReasICPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenReasICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellRegPenReasICPDCHSub8.setCellStyle(styleRighAlign);
+//
+//			}
+//
+//		}
 
 //===========================================================================================================================
 
@@ -9091,7 +9091,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// Regulatory - Pending Reason Other channel (PRODATA - MUMBAI)
 
 		int drprothpm15 = 0, drprothpm11 = 0, drprothpm7 = 0, drprothpm5 = 0, drprothpm2 = 0, drprothpm = 0;
-		String regPenRemOthPDMu = "PRODATA - MUMBAI";
+		String regPenRemOthPDMu = "PRODATA";
 
 		if (RegPenRemOthPDMuCount.size() > 0) {
 
@@ -9265,182 +9265,182 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// ==================================================================================================================================
 		// Regulatory - Pending Reason Other Channel(PRODATA - CHENNAI)
 
-		int drprothpc15 = 0, drprothpc11 = 0, drprothpc7 = 0, drprothpc5 = 0, drprothpc2 = 0, drprothpc = 0;
-		String regPenRemOthPDCh = "PRODATA-CHENNAI";
-
-		if (RegPenRemOthPDCHCount.size() > 0) {
-			++prorow;
-
-			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < RegPenRemOthPDCHCount.size(); indx++) {
-				XSSFCell headerCellRegPenReasOthPDCh = rowHeaderpd.createCell(0);
-				XSSFCell headerCellRegPenResOthPDCh1 = rowHeaderpd.createCell(1);
-//				XSSFCell headerCellRegPenResOthPDCh2 = rowHeaderpd.createCell(2);
-//				XSSFCell headerCellRegPenResOthPDCh3 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenResOthPDCh4 = rowHeaderpd.createCell(2);
-				XSSFCell headerCellRegPenResOthPDCh5 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenResOthPDCh6 = rowHeaderpd.createCell(4);
-				XSSFCell headerCellRegPenResOthPDCh7 = rowHeaderpd.createCell(5);
-
-				// //System.out.println("Ageing value: " +
-				// RegPenRemIcPDCHCount.get(indx).getCount());
-// 									 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
-
-				if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					drprothpc15 += RegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					drprothpc11 += RegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					drprothpc7 += RegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					drprothpc5 += RegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					drprothpc2 += RegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					drprothpc += RegPenRemOthPDCHCount.get(indx).getCount();
-				}
-
-				headerCellRegPenReasOthPDCh.setCellValue(regPenRemOthPDCh);
-				headerCellRegPenReasOthPDCh.setCellStyle(style32);
-
-				headerCellRegPenResOthPDCh1.setCellValue(drprothpc15 == 0 ? "" : formatter.format(drprothpc15));
-				headerCellRegPenResOthPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellRegPenResOthPDCh2.setCellValue(drprothpc11 == 0 ? "" : formatter.format(drprothpc11));
-//				headerCellRegPenResOthPDCh2.setCellStyle(styleRighAlignICOTH);
+//		int drprothpc15 = 0, drprothpc11 = 0, drprothpc7 = 0, drprothpc5 = 0, drprothpc2 = 0, drprothpc = 0;
+//		String regPenRemOthPDCh = "PRODATA-CHENNAI";
 //
-//				headerCellRegPenResOthPDCh3.setCellValue(drprothpc7 == 0 ? "" : formatter.format(drprothpc7));
-//				headerCellRegPenResOthPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenResOthPDCh4.setCellValue(drprothpc5 == 0 ? "" : formatter.format(drprothpc5));
-				headerCellRegPenResOthPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenResOthPDCh5.setCellValue(drprothpc2 == 0 ? "" : formatter.format(drprothpc2));
-				headerCellRegPenResOthPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenResOthPDCh6.setCellValue(drprothpc == 0 ? "" : formatter.format(drprothpc));
-				headerCellRegPenResOthPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenResOthPDCh7.setCellValue(
-						formatter.format(drprothpc15 + drprothpc11 + drprothpc7 + drprothpc5 + drprothpc2 + drprothpc));
-				headerCellRegPenResOthPDCh7.setCellStyle(styleRighAlignICOTH);
-
-			}
-
-			// Regulatory - Pending Reason (Prodata - CHENNAI) Subtype
-
-			int dRegpenResOthPDCHs15 = 0, dRegpenResOthPDCHs11 = 0, dRegpenResOthPDCHs7 = 0, dRegpenResOthPDCHs5 = 0,
-					dRegpenResOthPDCHs2 = 0, dRegpenResOthPDCHs = 0;
-			String remarkRegPenResOthproCheSub = "";
-
-			List<FinOppsModel> regPenReasOthPDChList = new ArrayList<>();
-
-			for (int indx = 0; indx < RegPenReasOthPDChList.size(); indx++) {
-
-				if (!remarkRegPenResOthproCheSub
-						.equalsIgnoreCase(RegPenReasOthPDChList.get(indx).getStandardRemark())) {
-					if ((remarkRegPenResOthproCheSub != null && !remarkRegPenResOthproCheSub.equals(""))) {
-
-						FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenResOthproCheSub,
-								String.valueOf(dRegpenResOthPDCHs15), String.valueOf(dRegpenResOthPDCHs11),
-								String.valueOf(dRegpenResOthPDCHs7), String.valueOf(dRegpenResOthPDCHs5),
-								String.valueOf(dRegpenResOthPDCHs2), String.valueOf(dRegpenResOthPDCHs),
-								String.valueOf(dRegpenResOthPDCHs15 + dRegpenResOthPDCHs11 + dRegpenResOthPDCHs7
-										+ dRegpenResOthPDCHs5 + dRegpenResOthPDCHs2 + dRegpenResOthPDCHs));
-						regPenReasOthPDChList.add(regModelOthPC);
-
-					}
-
-					remarkRegPenResOthproCheSub = RegPenReasOthPDChList.get(indx).getStandardRemark();
-
-					dRegpenResOthPDCHs15 = 0;
-					dRegpenResOthPDCHs11 = 0;
-					dRegpenResOthPDCHs7 = 0;
-					dRegpenResOthPDCHs5 = 0;
-					dRegpenResOthPDCHs2 = 0;
-					dRegpenResOthPDCHs = 0;
-
-				}
-
-// 												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-// 												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dRegpenResOthPDCHs15 += RegPenReasOthPDChList.get(indx).getCount();
-//				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dRegpenResOthPDCHs11 += RegPenReasOthPDChList.get(indx).getCount();
-//				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dRegpenResOthPDCHs7 += RegPenReasOthPDChList.get(indx).getCount();
-				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dRegpenResOthPDCHs5 += RegPenReasOthPDChList.get(indx).getCount();
-				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dRegpenResOthPDCHs2 += RegPenReasOthPDChList.get(indx).getCount();
-				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dRegpenResOthPDCHs += RegPenReasOthPDChList.get(indx).getCount();
-				}
-			}
-
-			FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenResOthproCheSub,
-					String.valueOf(dRegpenResOthPDCHs15), String.valueOf(dRegpenResOthPDCHs11),
-					String.valueOf(dRegpenResOthPDCHs7), String.valueOf(dRegpenResOthPDCHs5),
-					String.valueOf(dRegpenResOthPDCHs2), String.valueOf(dRegpenResOthPDCHs),
-					String.valueOf(dRegpenResOthPDCHs15 + dRegpenResOthPDCHs11 + dRegpenResOthPDCHs7
-							+ dRegpenResOthPDCHs5 + dRegpenResOthPDCHs2 + dRegpenResOthPDCHs));
-			regPenReasOthPDChList.add(regModelOthPC);
-
-			Collections.sort(regPenReasOthPDChList, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : regPenReasOthPDChList) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellRegPenResOthPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellRegPenResOthPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellRegPenResOthPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellRegPenResOthPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenResOthPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellRegPenResOthPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellRegPenResOthPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellRegPenResOthPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellRegPenResOthPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellRegPenResOthPDCHSub1.setCellStyle(style31);
-
-				headerCellRegPenResOthPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellRegPenResOthPDCHSub2.setCellStyle(styleRighAlign);
+//		if (RegPenRemOthPDCHCount.size() > 0) {
+//			++prorow;
 //
-//				headerCellRegPenResOthPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellRegPenResOthPDCHSub3.setCellStyle(styleRighAlign);
+//			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
 //
-//				headerCellRegPenResOthPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellRegPenResOthPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellRegPenResOthPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellRegPenResOthPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellRegPenResOthPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellRegPenResOthPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellRegPenResOthPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellRegPenResOthPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellRegPenResOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellRegPenResOthPDCHSub8.setCellStyle(styleRighAlign);
-
-			}
-
-		}
+//			for (int indx = 0; indx < RegPenRemOthPDCHCount.size(); indx++) {
+//				XSSFCell headerCellRegPenReasOthPDCh = rowHeaderpd.createCell(0);
+//				XSSFCell headerCellRegPenResOthPDCh1 = rowHeaderpd.createCell(1);
+////				XSSFCell headerCellRegPenResOthPDCh2 = rowHeaderpd.createCell(2);
+////				XSSFCell headerCellRegPenResOthPDCh3 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenResOthPDCh4 = rowHeaderpd.createCell(2);
+//				XSSFCell headerCellRegPenResOthPDCh5 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenResOthPDCh6 = rowHeaderpd.createCell(4);
+//				XSSFCell headerCellRegPenResOthPDCh7 = rowHeaderpd.createCell(5);
+//
+//				// //System.out.println("Ageing value: " +
+//				// RegPenRemIcPDCHCount.get(indx).getCount());
+//// 									 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//
+//				if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					drprothpc15 += RegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					drprothpc11 += RegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					drprothpc7 += RegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					drprothpc5 += RegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					drprothpc2 += RegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (RegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					drprothpc += RegPenRemOthPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellRegPenReasOthPDCh.setCellValue(regPenRemOthPDCh);
+//				headerCellRegPenReasOthPDCh.setCellStyle(style32);
+//
+//				headerCellRegPenResOthPDCh1.setCellValue(drprothpc15 == 0 ? "" : formatter.format(drprothpc15));
+//				headerCellRegPenResOthPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellRegPenResOthPDCh2.setCellValue(drprothpc11 == 0 ? "" : formatter.format(drprothpc11));
+////				headerCellRegPenResOthPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellRegPenResOthPDCh3.setCellValue(drprothpc7 == 0 ? "" : formatter.format(drprothpc7));
+////				headerCellRegPenResOthPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenResOthPDCh4.setCellValue(drprothpc5 == 0 ? "" : formatter.format(drprothpc5));
+//				headerCellRegPenResOthPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenResOthPDCh5.setCellValue(drprothpc2 == 0 ? "" : formatter.format(drprothpc2));
+//				headerCellRegPenResOthPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenResOthPDCh6.setCellValue(drprothpc == 0 ? "" : formatter.format(drprothpc));
+//				headerCellRegPenResOthPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenResOthPDCh7.setCellValue(
+//						formatter.format(drprothpc15 + drprothpc11 + drprothpc7 + drprothpc5 + drprothpc2 + drprothpc));
+//				headerCellRegPenResOthPDCh7.setCellStyle(styleRighAlignICOTH);
+//
+//			}
+//
+//			// Regulatory - Pending Reason (Prodata - CHENNAI) Subtype
+//
+//			int dRegpenResOthPDCHs15 = 0, dRegpenResOthPDCHs11 = 0, dRegpenResOthPDCHs7 = 0, dRegpenResOthPDCHs5 = 0,
+//					dRegpenResOthPDCHs2 = 0, dRegpenResOthPDCHs = 0;
+//			String remarkRegPenResOthproCheSub = "";
+//
+//			List<FinOppsModel> regPenReasOthPDChList = new ArrayList<>();
+//
+//			for (int indx = 0; indx < RegPenReasOthPDChList.size(); indx++) {
+//
+//				if (!remarkRegPenResOthproCheSub
+//						.equalsIgnoreCase(RegPenReasOthPDChList.get(indx).getStandardRemark())) {
+//					if ((remarkRegPenResOthproCheSub != null && !remarkRegPenResOthproCheSub.equals(""))) {
+//
+//						FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenResOthproCheSub,
+//								String.valueOf(dRegpenResOthPDCHs15), String.valueOf(dRegpenResOthPDCHs11),
+//								String.valueOf(dRegpenResOthPDCHs7), String.valueOf(dRegpenResOthPDCHs5),
+//								String.valueOf(dRegpenResOthPDCHs2), String.valueOf(dRegpenResOthPDCHs),
+//								String.valueOf(dRegpenResOthPDCHs15 + dRegpenResOthPDCHs11 + dRegpenResOthPDCHs7
+//										+ dRegpenResOthPDCHs5 + dRegpenResOthPDCHs2 + dRegpenResOthPDCHs));
+//						regPenReasOthPDChList.add(regModelOthPC);
+//
+//					}
+//
+//					remarkRegPenResOthproCheSub = RegPenReasOthPDChList.get(indx).getStandardRemark();
+//
+//					dRegpenResOthPDCHs15 = 0;
+//					dRegpenResOthPDCHs11 = 0;
+//					dRegpenResOthPDCHs7 = 0;
+//					dRegpenResOthPDCHs5 = 0;
+//					dRegpenResOthPDCHs2 = 0;
+//					dRegpenResOthPDCHs = 0;
+//
+//				}
+//
+//// 												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+//// 												 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dRegpenResOthPDCHs15 += RegPenReasOthPDChList.get(indx).getCount();
+////				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dRegpenResOthPDCHs11 += RegPenReasOthPDChList.get(indx).getCount();
+////				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dRegpenResOthPDCHs7 += RegPenReasOthPDChList.get(indx).getCount();
+//				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dRegpenResOthPDCHs5 += RegPenReasOthPDChList.get(indx).getCount();
+//				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dRegpenResOthPDCHs2 += RegPenReasOthPDChList.get(indx).getCount();
+//				} else if (RegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dRegpenResOthPDCHs += RegPenReasOthPDChList.get(indx).getCount();
+//				}
+//			}
+//
+//			FinOppsModel regModelOthPC = new FinOppsModel(remarkRegPenResOthproCheSub,
+//					String.valueOf(dRegpenResOthPDCHs15), String.valueOf(dRegpenResOthPDCHs11),
+//					String.valueOf(dRegpenResOthPDCHs7), String.valueOf(dRegpenResOthPDCHs5),
+//					String.valueOf(dRegpenResOthPDCHs2), String.valueOf(dRegpenResOthPDCHs),
+//					String.valueOf(dRegpenResOthPDCHs15 + dRegpenResOthPDCHs11 + dRegpenResOthPDCHs7
+//							+ dRegpenResOthPDCHs5 + dRegpenResOthPDCHs2 + dRegpenResOthPDCHs));
+//			regPenReasOthPDChList.add(regModelOthPC);
+//
+//			Collections.sort(regPenReasOthPDChList, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : regPenReasOthPDChList) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellRegPenResOthPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellRegPenResOthPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellRegPenResOthPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellRegPenResOthPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenResOthPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellRegPenResOthPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellRegPenResOthPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellRegPenResOthPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellRegPenResOthPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellRegPenResOthPDCHSub1.setCellStyle(style31);
+//
+//				headerCellRegPenResOthPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellRegPenResOthPDCHSub2.setCellStyle(styleRighAlign);
+////
+////				headerCellRegPenResOthPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellRegPenResOthPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellRegPenResOthPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellRegPenResOthPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenResOthPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellRegPenResOthPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenResOthPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellRegPenResOthPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenResOthPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellRegPenResOthPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellRegPenResOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellRegPenResOthPDCHSub8.setCellStyle(styleRighAlign);
+//
+//			}
+//
+//		}
 		// ===========================================================================================================================
 
 		// Regulatory - Pending Reason Other Channel count (Cams- MUMBAI)
@@ -10666,7 +10666,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 // 		// Non Regulatory - Pending Remark's (PRODATA - MUMBAI) icic channel
 
 		int dnrpripm15 = 0, dnrpripm11 = 0, dnrpripm7 = 0, dnrpripm5 = 0, dnrpripm2 = 0, dnrpripm = 0;
-		String nonregPenRemPDMu = "PRODATA - MUMBAI";
+		String nonregPenRemPDMu = "PRODATA";
 
 		if (NonRegPenRemPDMuCount.size() > 0) {
 
@@ -10838,182 +10838,182 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// ===========================================================================================================================
 
 		// Non Regulatory - Pending Reason icici (PRODATA - CHENNAI) Final remark
-
-		int dnrprpc15 = 0, dnrprpc11 = 0, dnrprpc7 = 0, dnrprpc5 = 0, dnrprpc2 = 0, dnrprpc = 0;
-		String nonRegPenRemPDCh = "PRODATA-CHENNAI";
-
-		if (NonRegPenRemIcPDCHCount.size() > 0) {
-
-			++prorow;
-
-			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < NonRegPenRemIcPDCHCount.size(); indx++) {
-				XSSFCell headerCellRegPenPDCh = rowHeaderpd.createCell(0);
-				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd.createCell(1);
-//				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd.createCell(2);
-//				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd.createCell(2);
-				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd.createCell(4);
-				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd.createCell(5);
-
-//		   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
-//		   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
-
-				if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dnrprpc11 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dnrprpc7 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dnrprpc5 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dnrprpc2 += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dnrprpc += NonRegPenRemIcPDCHCount.get(indx).getCount();
-				}
-
-				headerCellRegPenPDCh.setCellValue(nonRegPenRemPDCh);
-				headerCellRegPenPDCh.setCellStyle(style32);
-
-				headerCellRegPenPDCh1.setCellValue(dnrprpc15 == 0 ? "" : formatter.format(dnrprpc15));
-				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellRegPenPDCh2.setCellValue(dnrprpc11 == 0 ? "" : formatter.format(dnrprpc11));
-//				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
 //
-//				headerCellRegPenPDCh3.setCellValue(dnrprpc7 == 0 ? "" : formatter.format(dnrprpc7));
-//				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh4.setCellValue(dnrprpc5 == 0 ? "" : formatter.format(dnrprpc5));
-				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh5.setCellValue(dnrprpc2 == 0 ? "" : formatter.format(dnrprpc2));
-				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh6.setCellValue(dnrprpc == 0 ? "" : formatter.format(dnrprpc));
-				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellRegPenPDCh7.setCellValue(
-						formatter.format(dnrprpc15 + dnrprpc11 + dnrprpc7 + dnrprpc5 + dnrprpc2 + dnrprpc));
-				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
-			}
-
-			// Non Regulatory - Pending Remark's icic (Prodata - CHENNAI) Subtype
-
-			int dNonRegpenIcPDCHs15 = 0, dNonRegpenIcPDCHs11 = 0, dNonRegpenIcPDCHs7 = 0, dNonRegpenIcPDCHs5 = 0,
-					dNonRegpenIcPDCHs2 = 0, dNonRegpenIcPDCHs = 0;
-			String remarkNonRegPenIproCheSub = "";
-
-			List<FinOppsModel> nonRegPenReasIcPDChLi = new ArrayList<>();
-
-			for (int indx = 0; indx < nonRegPenReasIcPDChList.size(); indx++) {
-
-				if (!remarkNonRegPenIproCheSub
-						.equalsIgnoreCase(nonRegPenReasIcPDChList.get(indx).getStandardRemark())) {
-					if ((remarkNonRegPenIproCheSub != null && !remarkNonRegPenIproCheSub.equals(""))) {
-
-						FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkNonRegPenIproCheSub,
-								String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
-								String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
-								String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
-								String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7
-										+ dNonRegpenIcPDCHs5 + dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
-						nonRegPenReasIcPDChLi.add(nonRegModelOthPC);
-
-					}
-
-					remarkNonRegPenIproCheSub = nonRegPenReasIcPDChList.get(indx).getStandardRemark();
-
-					dNonRegpenIcPDCHs15 = 0;
-					dNonRegpenIcPDCHs11 = 0;
-					dNonRegpenIcPDCHs7 = 0;
-					dNonRegpenIcPDCHs5 = 0;
-					dNonRegpenIcPDCHs2 = 0;
-					dNonRegpenIcPDCHs = 0;
-
-				}
-
-//		   								 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//		   								 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dNonRegpenIcPDCHs15 += nonRegPenReasIcPDChList.get(indx).getCount();
-//				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dNonRegpenIcPDCHs11 += nonRegPenReasIcPDChList.get(indx).getCount();
-//				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dNonRegpenIcPDCHs7 += nonRegPenReasIcPDChList.get(indx).getCount();
-				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dNonRegpenIcPDCHs5 += nonRegPenReasIcPDChList.get(indx).getCount();
-				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dNonRegpenIcPDCHs2 += nonRegPenReasIcPDChList.get(indx).getCount();
-				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dNonRegpenIcPDCHs += nonRegPenReasIcPDChList.get(indx).getCount();
-				}
-			}
-
-			FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkNonRegPenIproCheSub,
-					String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
-					String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
-					String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
-					String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7 + dNonRegpenIcPDCHs5
-							+ dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
-			nonRegPenReasIcPDChLi.add(nonRegModelOthPC);
-
-			Collections.sort(nonRegPenReasIcPDChLi, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : nonRegPenReasIcPDChLi) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellNonRegPenICPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellNonRegPenICPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellNonRegPenICPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellNonRegPenICPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenICPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellNonRegPenICPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenICPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellNonRegPenICPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellNonRegPenICPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellNonRegPenICPDCHSub1.setCellStyle(style31);
-
-				headerCellNonRegPenICPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellNonRegPenICPDCHSub2.setCellStyle(styleRighAlign);
-
-//				headerCellNonRegPenICPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellNonRegPenICPDCHSub3.setCellStyle(styleRighAlign);
+//		int dnrprpc15 = 0, dnrprpc11 = 0, dnrprpc7 = 0, dnrprpc5 = 0, dnrprpc2 = 0, dnrprpc = 0;
+//		String nonRegPenRemPDCh = "PRODATA-CHENNAI";
 //
-//				headerCellNonRegPenICPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellNonRegPenICPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellNonRegPenICPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellNonRegPenICPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellNonRegPenICPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellNonRegPenICPDCHSub8.setCellStyle(styleRighAlign);
-
-			}
-
-		}
+//		if (NonRegPenRemIcPDCHCount.size() > 0) {
+//
+//			++prorow;
+//
+//			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
+//
+//			for (int indx = 0; indx < NonRegPenRemIcPDCHCount.size(); indx++) {
+//				XSSFCell headerCellRegPenPDCh = rowHeaderpd.createCell(0);
+//				XSSFCell headerCellRegPenPDCh1 = rowHeaderpd.createCell(1);
+////				XSSFCell headerCellRegPenPDCh2 = rowHeaderpd.createCell(2);
+////				XSSFCell headerCellRegPenPDCh3 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenPDCh4 = rowHeaderpd.createCell(2);
+//				XSSFCell headerCellRegPenPDCh5 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellRegPenPDCh6 = rowHeaderpd.createCell(4);
+//				XSSFCell headerCellRegPenPDCh7 = rowHeaderpd.createCell(5);
+//
+////		   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getCount());
+////		   					 //System.out.println("Ageing value: " + RegPenRemIcPDCHCount.get(indx).getAgeing());
+//
+//				if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dnrprpc15 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dnrprpc11 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dnrprpc7 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dnrprpc5 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dnrprpc2 += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemIcPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dnrprpc += NonRegPenRemIcPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellRegPenPDCh.setCellValue(nonRegPenRemPDCh);
+//				headerCellRegPenPDCh.setCellStyle(style32);
+//
+//				headerCellRegPenPDCh1.setCellValue(dnrprpc15 == 0 ? "" : formatter.format(dnrprpc15));
+//				headerCellRegPenPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellRegPenPDCh2.setCellValue(dnrprpc11 == 0 ? "" : formatter.format(dnrprpc11));
+////				headerCellRegPenPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellRegPenPDCh3.setCellValue(dnrprpc7 == 0 ? "" : formatter.format(dnrprpc7));
+////				headerCellRegPenPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh4.setCellValue(dnrprpc5 == 0 ? "" : formatter.format(dnrprpc5));
+//				headerCellRegPenPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh5.setCellValue(dnrprpc2 == 0 ? "" : formatter.format(dnrprpc2));
+//				headerCellRegPenPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh6.setCellValue(dnrprpc == 0 ? "" : formatter.format(dnrprpc));
+//				headerCellRegPenPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellRegPenPDCh7.setCellValue(
+//						formatter.format(dnrprpc15 + dnrprpc11 + dnrprpc7 + dnrprpc5 + dnrprpc2 + dnrprpc));
+//				headerCellRegPenPDCh7.setCellStyle(styleRighAlignICOTH);
+//			}
+//
+//			// Non Regulatory - Pending Remark's icic (Prodata - CHENNAI) Subtype
+//
+//			int dNonRegpenIcPDCHs15 = 0, dNonRegpenIcPDCHs11 = 0, dNonRegpenIcPDCHs7 = 0, dNonRegpenIcPDCHs5 = 0,
+//					dNonRegpenIcPDCHs2 = 0, dNonRegpenIcPDCHs = 0;
+//			String remarkNonRegPenIproCheSub = "";
+//
+//			List<FinOppsModel> nonRegPenReasIcPDChLi = new ArrayList<>();
+//
+//			for (int indx = 0; indx < nonRegPenReasIcPDChList.size(); indx++) {
+//
+//				if (!remarkNonRegPenIproCheSub
+//						.equalsIgnoreCase(nonRegPenReasIcPDChList.get(indx).getStandardRemark())) {
+//					if ((remarkNonRegPenIproCheSub != null && !remarkNonRegPenIproCheSub.equals(""))) {
+//
+//						FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkNonRegPenIproCheSub,
+//								String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
+//								String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
+//								String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
+//								String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7
+//										+ dNonRegpenIcPDCHs5 + dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
+//						nonRegPenReasIcPDChLi.add(nonRegModelOthPC);
+//
+//					}
+//
+//					remarkNonRegPenIproCheSub = nonRegPenReasIcPDChList.get(indx).getStandardRemark();
+//
+//					dNonRegpenIcPDCHs15 = 0;
+//					dNonRegpenIcPDCHs11 = 0;
+//					dNonRegpenIcPDCHs7 = 0;
+//					dNonRegpenIcPDCHs5 = 0;
+//					dNonRegpenIcPDCHs2 = 0;
+//					dNonRegpenIcPDCHs = 0;
+//
+//				}
+//
+////		   								 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////		   								 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dNonRegpenIcPDCHs15 += nonRegPenReasIcPDChList.get(indx).getCount();
+////				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dNonRegpenIcPDCHs11 += nonRegPenReasIcPDChList.get(indx).getCount();
+////				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dNonRegpenIcPDCHs7 += nonRegPenReasIcPDChList.get(indx).getCount();
+//				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dNonRegpenIcPDCHs5 += nonRegPenReasIcPDChList.get(indx).getCount();
+//				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dNonRegpenIcPDCHs2 += nonRegPenReasIcPDChList.get(indx).getCount();
+//				} else if (nonRegPenReasIcPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dNonRegpenIcPDCHs += nonRegPenReasIcPDChList.get(indx).getCount();
+//				}
+//			}
+//
+//			FinOppsModel nonRegModelOthPC = new FinOppsModel(remarkNonRegPenIproCheSub,
+//					String.valueOf(dNonRegpenIcPDCHs15), String.valueOf(dNonRegpenIcPDCHs11),
+//					String.valueOf(dNonRegpenIcPDCHs7), String.valueOf(dNonRegpenIcPDCHs5),
+//					String.valueOf(dNonRegpenIcPDCHs2), String.valueOf(dNonRegpenIcPDCHs),
+//					String.valueOf(dNonRegpenIcPDCHs15 + dNonRegpenIcPDCHs11 + dNonRegpenIcPDCHs7 + dNonRegpenIcPDCHs5
+//							+ dNonRegpenIcPDCHs2 + dNonRegpenIcPDCHs));
+//			nonRegPenReasIcPDChLi.add(nonRegModelOthPC);
+//
+//			Collections.sort(nonRegPenReasIcPDChLi, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : nonRegPenReasIcPDChLi) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellNonRegPenICPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellNonRegPenICPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellNonRegPenICPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellNonRegPenICPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenICPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellNonRegPenICPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenICPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellNonRegPenICPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellNonRegPenICPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellNonRegPenICPDCHSub1.setCellStyle(style31);
+//
+//				headerCellNonRegPenICPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellNonRegPenICPDCHSub2.setCellStyle(styleRighAlign);
+//
+////				headerCellNonRegPenICPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellNonRegPenICPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellNonRegPenICPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellNonRegPenICPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellNonRegPenICPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellNonRegPenICPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellNonRegPenICPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenICPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellNonRegPenICPDCHSub8.setCellStyle(styleRighAlign);
+//
+//			}
+//
+//		}
 ///=============================================================================================
 
 		// Non Regulatory - Pending Reason ICICI Channel (Cams- MUMBAI)
@@ -11974,7 +11974,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		// Non Regulatory - Pending Reason Other Channel (Prodata mumbai)
 
 		int dnrprOthpm15 = 0, dnrprOthpm11 = 0, dnrprOthpm7 = 0, dnrprOthpm5 = 0, dnrprOthpm2 = 0, dnrprOthpm = 0;
-		String nonregPenRemOthPM = "PRODATA - MUMBAI";
+		String nonregPenRemOthPM = "PRODATA";
 
 		if (NonRegPenRemOthPDMuCount.size() > 0) {
 			++prorow;
@@ -12149,177 +12149,177 @@ public class FinopsMisControllerExport implements ExportProcessor {
 		}
 //==============================================================================================================================
 		// Non Regulatory - Pending Reason Other Channel(PRODATA - CHENNAI)
-
-		int dnrprothpc15 = 0, dnrprothpc11 = 0, dnrprothpc7 = 0, dnrprothpc5 = 0, dnrprothpc2 = 0, dnrprothpc = 0;
-		String nonRegPenRemOthPDCh = "PRODATA-CHENNAI";
-		if (NonRegPenRemOthPDCHCount.size() > 0) {
-			prorow++;
-
-			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
-
-			for (int indx = 0; indx < NonRegPenRemOthPDCHCount.size(); indx++) {
-				XSSFCell headerCellNonRegPenOthPDCh = rowHeaderpd.createCell(0);
-				XSSFCell headerCellNonRegPenOthPDCh1 = rowHeaderpd.createCell(1);
-//				XSSFCell headerCellNonRegPenOthPDCh2 = rowHeaderpd.createCell(2);
-//				XSSFCell headerCellNonRegPenOthPDCh3 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCh4 = rowHeaderpd.createCell(2);
-				XSSFCell headerCellNonRegPenOthPDCh5 = rowHeaderpd.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCh6 = rowHeaderpd.createCell(4);
-				XSSFCell headerCellNonRegPenOthPDCh7 = rowHeaderpd.createCell(5);
-
-//					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getCount());
-//					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getAgeing());
-
-				if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dnrprothpc15 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dnrprothpc11 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dnrprothpc7 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dnrprothpc5 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dnrprothpc2 += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
-				}
-
-				headerCellNonRegPenOthPDCh.setCellValue(nonRegPenRemOthPDCh);
-				headerCellNonRegPenOthPDCh.setCellStyle(style32);
-
-				headerCellNonRegPenOthPDCh1.setCellValue(dnrprothpc15 == 0 ? "" : formatter.format(dnrprothpc15));
-				headerCellNonRegPenOthPDCh1.setCellStyle(styleRighAlignICOTH);
-
-//				headerCellNonRegPenOthPDCh2.setCellValue(dnrprothpc11 == 0 ? "" : formatter.format(dnrprothpc11));
-//				headerCellNonRegPenOthPDCh2.setCellStyle(styleRighAlignICOTH);
 //
-//				headerCellNonRegPenOthPDCh3.setCellValue(dnrprothpc7 == 0 ? "" : formatter.format(dnrprothpc7));
-//				headerCellNonRegPenOthPDCh3.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh4.setCellValue(dnrprothpc5 == 0 ? "" : formatter.format(dnrprothpc5));
-				headerCellNonRegPenOthPDCh4.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh5.setCellValue(dnrprothpc2 == 0 ? "" : formatter.format(dnrprothpc2));
-				headerCellNonRegPenOthPDCh5.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh6.setCellValue(dnrprothpc == 0 ? "" : formatter.format(dnrprothpc));
-				headerCellNonRegPenOthPDCh6.setCellStyle(styleRighAlignICOTH);
-
-				headerCellNonRegPenOthPDCh7.setCellValue(formatter
-						.format(dnrprothpc15 + dnrprothpc11 + dnrprothpc7 + dnrprothpc5 + dnrprothpc2 + dnrprothpc));
-				headerCellNonRegPenOthPDCh7.setCellStyle(styleRighAlignICOTH);
-
-			}
-
-			// Non Regulatory - Pending Reason (Prodata - CHENNAI) Subtype
-
-			int dNRegpenOthPDCHs15 = 0, dNRegpenOthPDCHs11 = 0, dNRegpenOthPDCHs7 = 0, dNRegpenOthPDCHs5 = 0,
-					dNRegpenOthPDCHs2 = 0, dNRegpenOthPDCHs = 0;
-			String nonRegPenOthproCheSub = "";
-
-			List<FinOppsModel> nonRegPenResOthPDChli = new ArrayList<>();
-
-			for (int indx = 0; indx < nonRegPenReasOthPDChList.size(); indx++) {
-
-				if (!nonRegPenOthproCheSub.equalsIgnoreCase(nonRegPenReasOthPDChList.get(indx).getStandardRemark())) {
-					if ((nonRegPenOthproCheSub != null && !nonRegPenOthproCheSub.equals(""))) {
-
-						FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub,
-								String.valueOf(dNRegpenOthPDCHs15), String.valueOf(dNRegpenOthPDCHs11),
-								String.valueOf(dNRegpenOthPDCHs7), String.valueOf(dNRegpenOthPDCHs5),
-								String.valueOf(dNRegpenOthPDCHs2), String.valueOf(dNRegpenOthPDCHs),
-								String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11 + dNRegpenOthPDCHs7
-										+ dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
-						nonRegPenResOthPDChli.add(nonRegModelOthPC);
-
-					}
-
-					nonRegPenOthproCheSub = nonRegPenReasOthPDChList.get(indx).getStandardRemark();
-
-					dNRegpenOthPDCHs15 = 0;
-					dNRegpenOthPDCHs11 = 0;
-					dNRegpenOthPDCHs7 = 0;
-					dNRegpenOthPDCHs5 = 0;
-					dNRegpenOthPDCHs2 = 0;
-					dNRegpenOthPDCHs = 0;
-
-				}
-
-//		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-//		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
-
-				if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					dNRegpenOthPDCHs15 += nonRegPenReasOthPDChList.get(indx).getCount();
-//				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
-//					dNRegpenOthPDCHs11 += nonRegPenReasOthPDChList.get(indx).getCount();
-//				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
-//					dNRegpenOthPDCHs7 += nonRegPenReasOthPDChList.get(indx).getCount();
-				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					dNRegpenOthPDCHs5 += nonRegPenReasOthPDChList.get(indx).getCount();
-				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					dNRegpenOthPDCHs2 += nonRegPenReasOthPDChList.get(indx).getCount();
-				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					dNRegpenOthPDCHs += nonRegPenReasOthPDChList.get(indx).getCount();
-				}
-			}
-
-			FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub, String.valueOf(dNRegpenOthPDCHs15),
-					String.valueOf(dNRegpenOthPDCHs11), String.valueOf(dNRegpenOthPDCHs7),
-					String.valueOf(dNRegpenOthPDCHs5), String.valueOf(dNRegpenOthPDCHs2),
-					String.valueOf(dNRegpenOthPDCHs), String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11
-							+ dNRegpenOthPDCHs7 + dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
-			nonRegPenResOthPDChli.add(nonRegModelOthPC);
-
-			Collections.sort(nonRegPenResOthPDChli, new Comparator<FinOppsModel>() {
-				@Override
-				public int compare(FinOppsModel a1, FinOppsModel a2) {
-					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
-				}
-			});
-
-			for (FinOppsModel model : nonRegPenResOthPDChli) {
-
-				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
-				XSSFCell headerCellNonRegPenOthPDCHSub1 = rowHeadernros.createCell(0);
-				XSSFCell headerCellNonRegPenOthPDCHSub2 = rowHeadernros.createCell(1);
-//				XSSFCell headerCellNonRegPenOthPDCHSub3 = rowHeadernros.createCell(2);
-//				XSSFCell headerCellNonRegPenOthPDCHSub4 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCHSub5 = rowHeadernros.createCell(2);
-				XSSFCell headerCellNonRegPenOthPDCHSub6 = rowHeadernros.createCell(3);
-				XSSFCell headerCellNonRegPenOthPDCHSub7 = rowHeadernros.createCell(4);
-				XSSFCell headerCellNonRegPenOthPDCHSub8 = rowHeadernros.createCell(5);
-
-				headerCellNonRegPenOthPDCHSub1.setCellValue(model.getRegChannelSubType());
-				headerCellNonRegPenOthPDCHSub1.setCellStyle(style31);
-
-				headerCellNonRegPenOthPDCHSub2.setCellValue(
-						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
-				headerCellNonRegPenOthPDCHSub2.setCellStyle(styleRighAlign);
-
-//				headerCellNonRegPenOthPDCHSub3.setCellValue(
-//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
-//				headerCellNonRegPenOthPDCHSub3.setCellStyle(styleRighAlign);
+//		int dnrprothpc15 = 0, dnrprothpc11 = 0, dnrprothpc7 = 0, dnrprothpc5 = 0, dnrprothpc2 = 0, dnrprothpc = 0;
+//		String nonRegPenRemOthPDCh = "PRODATA-CHENNAI";
+//		if (NonRegPenRemOthPDCHCount.size() > 0) {
+//			prorow++;
 //
-//				headerCellNonRegPenOthPDCHSub4.setCellValue(
-//						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
-//				headerCellNonRegPenOthPDCHSub4.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub5.setCellValue(
-						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
-				headerCellNonRegPenOthPDCHSub5.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub6.setCellValue(
-						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
-				headerCellNonRegPenOthPDCHSub6.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub7.setCellValue(
-						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
-				headerCellNonRegPenOthPDCHSub7.setCellStyle(styleRighAlign);
-
-				headerCellNonRegPenOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
-				headerCellNonRegPenOthPDCHSub8.setCellStyle(styleRighAlign);
-			}
-		}
+//			XSSFRow rowHeaderpd = sheet1.createRow(prorow);
+//
+//			for (int indx = 0; indx < NonRegPenRemOthPDCHCount.size(); indx++) {
+//				XSSFCell headerCellNonRegPenOthPDCh = rowHeaderpd.createCell(0);
+//				XSSFCell headerCellNonRegPenOthPDCh1 = rowHeaderpd.createCell(1);
+////				XSSFCell headerCellNonRegPenOthPDCh2 = rowHeaderpd.createCell(2);
+////				XSSFCell headerCellNonRegPenOthPDCh3 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCh4 = rowHeaderpd.createCell(2);
+//				XSSFCell headerCellNonRegPenOthPDCh5 = rowHeaderpd.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCh6 = rowHeaderpd.createCell(4);
+//				XSSFCell headerCellNonRegPenOthPDCh7 = rowHeaderpd.createCell(5);
+//
+////					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getCount());
+////					 //System.out.println("Ageing value: " + NonRegPenRemOthPDCHCount.get(indx).getAgeing());
+//
+//				if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dnrprothpc15 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dnrprothpc11 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+////				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dnrprothpc7 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dnrprothpc5 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dnrprothpc2 += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				} else if (NonRegPenRemOthPDCHCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dnrprothpc += NonRegPenRemOthPDCHCount.get(indx).getCount();
+//				}
+//
+//				headerCellNonRegPenOthPDCh.setCellValue(nonRegPenRemOthPDCh);
+//				headerCellNonRegPenOthPDCh.setCellStyle(style32);
+//
+//				headerCellNonRegPenOthPDCh1.setCellValue(dnrprothpc15 == 0 ? "" : formatter.format(dnrprothpc15));
+//				headerCellNonRegPenOthPDCh1.setCellStyle(styleRighAlignICOTH);
+//
+////				headerCellNonRegPenOthPDCh2.setCellValue(dnrprothpc11 == 0 ? "" : formatter.format(dnrprothpc11));
+////				headerCellNonRegPenOthPDCh2.setCellStyle(styleRighAlignICOTH);
+////
+////				headerCellNonRegPenOthPDCh3.setCellValue(dnrprothpc7 == 0 ? "" : formatter.format(dnrprothpc7));
+////				headerCellNonRegPenOthPDCh3.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh4.setCellValue(dnrprothpc5 == 0 ? "" : formatter.format(dnrprothpc5));
+//				headerCellNonRegPenOthPDCh4.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh5.setCellValue(dnrprothpc2 == 0 ? "" : formatter.format(dnrprothpc2));
+//				headerCellNonRegPenOthPDCh5.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh6.setCellValue(dnrprothpc == 0 ? "" : formatter.format(dnrprothpc));
+//				headerCellNonRegPenOthPDCh6.setCellStyle(styleRighAlignICOTH);
+//
+//				headerCellNonRegPenOthPDCh7.setCellValue(formatter
+//						.format(dnrprothpc15 + dnrprothpc11 + dnrprothpc7 + dnrprothpc5 + dnrprothpc2 + dnrprothpc));
+//				headerCellNonRegPenOthPDCh7.setCellStyle(styleRighAlignICOTH);
+//
+//			}
+//
+//			// Non Regulatory - Pending Reason (Prodata - CHENNAI) Subtype
+//
+//			int dNRegpenOthPDCHs15 = 0, dNRegpenOthPDCHs11 = 0, dNRegpenOthPDCHs7 = 0, dNRegpenOthPDCHs5 = 0,
+//					dNRegpenOthPDCHs2 = 0, dNRegpenOthPDCHs = 0;
+//			String nonRegPenOthproCheSub = "";
+//
+//			List<FinOppsModel> nonRegPenResOthPDChli = new ArrayList<>();
+//
+//			for (int indx = 0; indx < nonRegPenReasOthPDChList.size(); indx++) {
+//
+//				if (!nonRegPenOthproCheSub.equalsIgnoreCase(nonRegPenReasOthPDChList.get(indx).getStandardRemark())) {
+//					if ((nonRegPenOthproCheSub != null && !nonRegPenOthproCheSub.equals(""))) {
+//
+//						FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub,
+//								String.valueOf(dNRegpenOthPDCHs15), String.valueOf(dNRegpenOthPDCHs11),
+//								String.valueOf(dNRegpenOthPDCHs7), String.valueOf(dNRegpenOthPDCHs5),
+//								String.valueOf(dNRegpenOthPDCHs2), String.valueOf(dNRegpenOthPDCHs),
+//								String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11 + dNRegpenOthPDCHs7
+//										+ dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
+//						nonRegPenResOthPDChli.add(nonRegModelOthPC);
+//
+//					}
+//
+//					nonRegPenOthproCheSub = nonRegPenReasOthPDChList.get(indx).getStandardRemark();
+//
+//					dNRegpenOthPDCHs15 = 0;
+//					dNRegpenOthPDCHs11 = 0;
+//					dNRegpenOthPDCHs7 = 0;
+//					dNRegpenOthPDCHs5 = 0;
+//					dNRegpenOthPDCHs2 = 0;
+//					dNRegpenOthPDCHs = 0;
+//
+//				}
+//
+////		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
+////		   											 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+//
+//				if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+//					dNRegpenOthPDCHs15 += nonRegPenReasOthPDChList.get(indx).getCount();
+////				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
+////					dNRegpenOthPDCHs11 += nonRegPenReasOthPDChList.get(indx).getCount();
+////				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
+////					dNRegpenOthPDCHs7 += nonRegPenReasOthPDChList.get(indx).getCount();
+//				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+//					dNRegpenOthPDCHs5 += nonRegPenReasOthPDChList.get(indx).getCount();
+//				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+//					dNRegpenOthPDCHs2 += nonRegPenReasOthPDChList.get(indx).getCount();
+//				} else if (nonRegPenReasOthPDChList.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+//					dNRegpenOthPDCHs += nonRegPenReasOthPDChList.get(indx).getCount();
+//				}
+//			}
+//
+//			FinOppsModel nonRegModelOthPC = new FinOppsModel(nonRegPenOthproCheSub, String.valueOf(dNRegpenOthPDCHs15),
+//					String.valueOf(dNRegpenOthPDCHs11), String.valueOf(dNRegpenOthPDCHs7),
+//					String.valueOf(dNRegpenOthPDCHs5), String.valueOf(dNRegpenOthPDCHs2),
+//					String.valueOf(dNRegpenOthPDCHs), String.valueOf(dNRegpenOthPDCHs15 + dNRegpenOthPDCHs11
+//							+ dNRegpenOthPDCHs7 + dNRegpenOthPDCHs5 + dNRegpenOthPDCHs2 + dNRegpenOthPDCHs));
+//			nonRegPenResOthPDChli.add(nonRegModelOthPC);
+//
+//			Collections.sort(nonRegPenResOthPDChli, new Comparator<FinOppsModel>() {
+//				@Override
+//				public int compare(FinOppsModel a1, FinOppsModel a2) {
+//					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
+//				}
+//			});
+//
+//			for (FinOppsModel model : nonRegPenResOthPDChli) {
+//
+//				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
+//				XSSFCell headerCellNonRegPenOthPDCHSub1 = rowHeadernros.createCell(0);
+//				XSSFCell headerCellNonRegPenOthPDCHSub2 = rowHeadernros.createCell(1);
+////				XSSFCell headerCellNonRegPenOthPDCHSub3 = rowHeadernros.createCell(2);
+////				XSSFCell headerCellNonRegPenOthPDCHSub4 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCHSub5 = rowHeadernros.createCell(2);
+//				XSSFCell headerCellNonRegPenOthPDCHSub6 = rowHeadernros.createCell(3);
+//				XSSFCell headerCellNonRegPenOthPDCHSub7 = rowHeadernros.createCell(4);
+//				XSSFCell headerCellNonRegPenOthPDCHSub8 = rowHeadernros.createCell(5);
+//
+//				headerCellNonRegPenOthPDCHSub1.setCellValue(model.getRegChannelSubType());
+//				headerCellNonRegPenOthPDCHSub1.setCellStyle(style31);
+//
+//				headerCellNonRegPenOthPDCHSub2.setCellValue(
+//						model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
+//				headerCellNonRegPenOthPDCHSub2.setCellStyle(styleRighAlign);
+//
+////				headerCellNonRegPenOthPDCHSub3.setCellValue(
+////						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+////				headerCellNonRegPenOthPDCHSub3.setCellStyle(styleRighAlign);
+////
+////				headerCellNonRegPenOthPDCHSub4.setCellValue(
+////						model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+////				headerCellNonRegPenOthPDCHSub4.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub5.setCellValue(
+//						model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+//				headerCellNonRegPenOthPDCHSub5.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub6.setCellValue(
+//						model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+//				headerCellNonRegPenOthPDCHSub6.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub7.setCellValue(
+//						model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+//				headerCellNonRegPenOthPDCHSub7.setCellStyle(styleRighAlign);
+//
+//				headerCellNonRegPenOthPDCHSub8.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
+//				headerCellNonRegPenOthPDCHSub8.setCellStyle(styleRighAlign);
+//			}
+//		}
 
 //				============================================================================================================================
 
