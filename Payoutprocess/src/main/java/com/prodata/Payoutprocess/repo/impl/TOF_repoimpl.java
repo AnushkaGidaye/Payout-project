@@ -21,10 +21,10 @@ import com.prodata.Payoutprocess.model.SourceTargetDetails;
 import com.prodata.Payoutprocess.model.TargetDetailsModel;
 import com.prodata.Payoutprocess.model.Tof_model;
 import com.prodata.Payoutprocess.model.UserModel;
-import com.prodata.Payoutprocess.repo.TOF_repo;
+import com.prodata.Payoutprocess.repo.TOFRepo;
 
 @Component
-public class TOF_repoimpl implements TOF_repo {
+public class TOF_repoimpl implements TOFRepo {
 
 	@Autowired
 	JdbcTemplate jdbctemplate;
@@ -1189,6 +1189,32 @@ public class TOF_repoimpl implements TOF_repo {
 				"update [TI Report] set TOFDoneUser=NULL where current_Status='MANAGER QUEUE' and managerqueueflag='Y'");
 
 		return null;
+	}
+
+	@Override
+	public boolean executquery() {
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+		
+		
+	
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[Tbl_TofMaster] (Callid, DateAssign, SubType, CallSource, PolicyNo, AdvisorName,upl_date,upl_name)\r\n"
+				+ "SELECT Callid, DateAssign, SubType, CallSource, PolicyNo, AdvisorName,upl_date,upl_name\r\n"
+				+ "FROM [payout].[dbo].[Ti Report Upload]  as t\r\n"
+				+ "WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[Tbl_TofMaster] m WHERE m.Callid = t.Callid);");
+		
+		jdbctemplate.update("update a set  a.CallId2=b.[call id],a.source=b.[source] from [payout].[dbo].[Tbl_TofMaster] a ,[payout].[dbo].[holdfile] b where a.Callid=b.[call id]");
+		
+		jdbctemplate.update("update a set  a.SuspenseAmt=b.Sacscurbal  from [payout].[dbo].[Tbl_TofMaster] a ,[payout].[dbo].[tbl_TOFLPPS] b where a.PolicyNo=b.Contract_Number");
+
+		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster] SET SuspenseAmt = REPLACE(SuspenseAmt, '-', '' ) WHERE SuspenseAmt LIKE '%-%'");
+
+		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster] SET Status='LPPS' WHERE SuspenseAmt  is not null");
+
+		
+		return false;
 	}
 
 }

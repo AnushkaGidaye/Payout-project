@@ -10,13 +10,13 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.Service.TOF_services;
 import com.prodata.Payoutprocess.model.SourceTargetDetails;
 import com.prodata.Payoutprocess.model.Tof_model;
-import com.prodata.Payoutprocess.repo.TOF_repo;
+import com.prodata.Payoutprocess.repo.TOFRepo;
 
 @Service
 public class TOF_impl implements TOF_services{
 
 	@Autowired
-	TOF_repo tofrepo;
+	TOFRepo tofrepo;
 
 	@Override
 	public int tofcasecount() {

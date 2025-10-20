@@ -13,6 +13,8 @@ import com.prodata.Payoutprocess.model.Export_bulkassigclosure;
 import com.prodata.Payoutprocess.model.Export_bulkassigcreation;
 import com.prodata.Payoutprocess.model.NameMatchReport;
 import com.prodata.Payoutprocess.model.NameMismatchReport;
+import com.prodata.Payoutprocess.model.TioReportModel;
+import com.prodata.Payoutprocess.model.TofModel;
 import com.prodata.Payoutprocess.model.TofMwpaExport;
 import com.prodata.Payoutprocess.model.TofPaymentReversal;
 import com.prodata.Payoutprocess.model.TofRecieptingContractNo;
@@ -57,6 +59,12 @@ public interface TOFExportService {
 	List<TofMwpaExport> Mwpa(String startdate, String enddate);
 
 	List<TofPaymentReversal> paymentreversal(String startdate, String enddate);
+	
+	List<TofModel> tofMasterExport(String startdate, String enddate);
+	
+	List<TioReportModel> toftioExport(String startdate, String enddate);
+
+
 
 
 

@@ -266,6 +266,10 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set PayoutSpoc='Dinesh Rajbhar' where  OwnerWiseSubtypes in ('New Business Refund (GL)','Freelook & Refund of Premium (GL)')");
 	    
+	    // add query 14-10-2025
+	    
+	    jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (DATAMATICS)',PD_OWNERSHIP='DATAMATICS' ,OWNERSHIP='DATAMATICS' where OwnerWiseSubtypes like '%Surrender & Partial Withdrawal%' and  ChannelDescription='ICICI Channel'");
+	    
 		jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_FinopsMISBaseFileCallClose] SELECT * FROM [payout].[dbo].[tbl_FinopsMISBaseFile]   where FinalREMARK='Call Closed' or OwnerWiseSubtypes='Co Initiated Payouts (LEGAL)'");
 		
 		

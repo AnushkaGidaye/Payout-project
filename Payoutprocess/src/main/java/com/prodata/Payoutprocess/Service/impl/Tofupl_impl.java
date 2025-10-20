@@ -30,10 +30,22 @@ public class Tofupl_impl implements Tofupl_service {
 		
 		jdbctemplate.update("truncate table [payout].[dbo].[Ti Report Upload]");
 
+	
 
 		String sql = "insert into [payout].[dbo].[Ti Report Upload]([Callid],[Dateassign],[Assignedby],[Assignee],[Calltype],[Subtype],[Tracker],[Callsource],[Callsourceref],[Committat],[Callcategory],[Recvddate],[Owner],[Subset.Hni],[Policyno],[Applicationno],[Closereason],[Advisorname],[Smname],[Calldesc],[Location1],[Blackliststatus],[Tatdate],[Accmgr],[Desc1],[Groupname],[Subgroup],[Strfield2],[Areacode],[Nri],[Agenttype],[Srcappno],[Srccntno],[Target application no1],[Target contract no1],[Amount for transfer1],[Target application no2],[Target contract no2],[Amount for transfer2],[Target application no3],[Target contract no3],[Amount for transfer3],[Amount for excess refund],[Chqno],[Amount],[Cheque defaced],[Agentid],[Prod Desc],[Dbo Custmaster.Hni],[Vipindicator],[Firstname],[Lastname],[Status],[Source of Business],[Date of Death],[Assignee Tag],[Product 1],[Rainvest Tag],[Product 2],[S2S Propensity],[DNP Indi],[BranchCode],[Channel1],[Channel10],[Channel9],[Channel13],[Channel],[Target Channel 10],[Target Channel 10 Final],[Target Channel13],[Target Channel 13 Final],[Target Structure],[Target Product Category Final],[Sales Zone],[Sales State],[Approver],[Approver 2],[Approver DNP Renewal],[FV],[SV],[upl_date],[upl_name]) values (:callid,:dateassign,:assigndby,:assignee,:calltype,:subtype,:tracker,:callsource,:callsourceref,:commitat,:callcategory,:recvddate,:owner,:subsethni,:policyno,:applicationno,:closereason,:advisorname,:smname,:calldesc,:location1,:blackliststatus,:tatdate,:accmgr,:desc1,:groupname,:subgroup,:strfield,:areacode,:nri,:agenttype,:srcappno,:srcnntno,:targetapplicatonno1,:targetcontractno1,:amounttrasfer1,:targetapplicatonno2,:targetcontractno2,:amounttrasfer2,:targetapplicatonno3,:targetcontractno3,:amounttrasfer3,:amountexcessrefund,:cheqno,:amount,:chequedefaced,:agentid,:proddesc,:dbocustmaster,:vipinindicator,:firstname,:lastname,:status,:sourceofbusiness,:dateofdeath,:assigneetag,:product1,:rainvesttag,:product2,:s2spropensity,:dnpindicator,:branchcode,:channel1,:channel10,:channel9,:channel13,:channel,:targetchannel10,:targetchannel10final,:targetchannel13,:targetchannel13final,:targetstructure,:targetproductcategoryfinal,:salezone,:salestate,:approver,:approver2,:approvaldnprenewal,:fv,:sv,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
+		
+		
+
+		
+		
 		return tofrepo.insertToiReport(sql, paramList);
+		
+		
+		
+		
+		
+		
 	}
 
 	@Override
