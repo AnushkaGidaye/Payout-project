@@ -38,15 +38,7 @@
 <body>
 
 	<div class="timeline1">
-<!-- 		<marquee behavior="scroll" direction="left" onmouseover="this.stop();" -->
-<!-- 			onmouseout="this.start();"> -->
-<!-- 			<h2>Upload Files Count :</h2> -->
-<%-- 			<h2>CNC File = "${cnc }"</h2> --%>
-<%-- 			<h2>TIO Report = "${tioreport }"</h2> --%>
-<%-- 			<h2>Source BO = "${sourcebo }"</h2> --%>
-<%-- 			<h2>Target BO = "${targetbo }"</h2> --%>
-<%-- 			<h2>Nastie Output = "${nastieoutput }"</h2> --%>
-<%-- 			<h2>LPPS File = "${lpps }"</h2> --%>
+
 
 
 <!-- 		</marquee> -->
@@ -118,6 +110,10 @@
 			</div>
 
 
+		
+		
+			
+
 			<div class="col-sm-6 col-md-6">
 				<form action="../exporttof/exportfile" method="post">
 					<div style="margin-left: 71px">
@@ -137,6 +133,8 @@
 							<option>SCWF</option>
 							<option>MWPA</option>
 							<option>TOF Output</option>
+							<option>Master File Export</option>
+							
 
 						</select>
 					</div>
@@ -145,43 +143,60 @@
 					<br> <input type="submit" class="mybutton2"
 						style="margin-left: 160px" formmethod="post"
 						value="Download Report">
+					
+						<div class="row">
+						<div class="col-md-6 mb-6">
+											<div class="form-outline">
+												<input type="submit" class="mybutton2"
+													style="background-color: dodgerblue; margin-top: 45px;"
+													formaction="../tofprocess/excuteQuery" formmethod="get"
+													value="Execute Report">
+											</div>
+
+										</div>	
+										
+										</div>
+						
 				</form>
 			</div>
+	
+	
+	
 
 
-			<div class="col-sm-6 col-md-6">
+<!-- 			<div class="col-sm-6 col-md-6"> -->
 
-				<table class="table niya">
-					<thead>
-						<tr class="clr" align="center">
-							<th><b>File Name</b></th>
-							<th><b>Total Count</b></th>
-							<th><b>Matched Count</b></th>
-							<th><b>Unmatched Count</b></th>
+<!-- 				<table class="table niya"> -->
+<!-- 					<thead> -->
+<!-- 						<tr class="clr" align="center"> -->
+<!-- 							<th><b>File Name</b></th> -->
+<!-- 							<th><b>Total Count</b></th> -->
+<!-- 							<th><b>Matched Count</b></th> -->
+<!-- 							<th><b>Unmatched Count</b></th> -->
 
-						</tr>
-					</thead>
-					<tbody id="print">
-						<c:forEach var="listcount" items="${listcount}">
-							<tr align="center" id="myUL">
-								<td align="left">${listcount.getFilename() }</td>
-								<td>${listcount.getTotalcount() }</td>
-								<td>${listcount.getMatchcount() }</td>
-								<c:if test="${listcount.getFilename()  != 'Target Bo Output'}">
-									<td>${listcount.getUnmatchcount() }</td>
-								</c:if>
-								<c:if test="${listcount.getFilename()  == 'Target Bo Output'}">
-									<td style="padding-left: 60px;">${listcount.getUnmatchcount() }
-										<a class="done" href="../exporttof/exportbounmatch"><i
-											class="fa fa-update"></i> Export</a>
-									</td>
-								</c:if>
+<!-- 						</tr> -->
+<!-- 					</thead> -->
+<!-- 					<tbody id="print"> -->
+<%-- 						<c:forEach var="listcount" items="${listcount}"> --%>
+<!-- 							<tr align="center" id="myUL"> -->
+<%-- 								<td align="left">${listcount.getFilename() }</td> --%>
+<%-- 								<td>${listcount.getTotalcount() }</td> --%>
+<%-- 								<td>${listcount.getMatchcount() }</td> --%>
+<%-- 								<c:if test="${listcount.getFilename()  != 'Target Bo Output'}"> --%>
+<%-- 									<td>${listcount.getUnmatchcount() }</td> --%>
+<%-- 								</c:if> --%>
+<%-- 								<c:if test="${listcount.getFilename()  == 'Target Bo Output'}"> --%>
+<%-- 									<td style="padding-left: 60px;">${listcount.getUnmatchcount() } --%>
+<!-- 										<a class="done" href="../exporttof/exportbounmatch"><i -->
+<!-- 											class="fa fa-update"></i> Export</a> -->
+<!-- 									</td> -->
+<%-- 								</c:if> --%>
 
-							</tr>
-						</c:forEach>
-					</tbody>
-				</table>
-			</div>
+<!-- 							</tr> -->
+<%-- 						</c:forEach> --%>
+<!-- 					</tbody> -->
+<!-- 				</table> -->
+<!-- 			</div> -->
 
 
 		</div>

@@ -15,6 +15,8 @@ import com.prodata.Payoutprocess.model.Export_bulkassigclosure;
 import com.prodata.Payoutprocess.model.Export_bulkassigcreation;
 import com.prodata.Payoutprocess.model.NameMatchReport;
 import com.prodata.Payoutprocess.model.NameMismatchReport;
+import com.prodata.Payoutprocess.model.TioReportModel;
+import com.prodata.Payoutprocess.model.TofModel;
 import com.prodata.Payoutprocess.model.TofMwpaExport;
 import com.prodata.Payoutprocess.model.TofPaymentReversal;
 import com.prodata.Payoutprocess.model.TofRecieptingContractNo;
@@ -128,5 +130,15 @@ public class TOFExportImpl implements TOFExportService {
 		return tofexportrepo.paymentreversal(startdate, enddate);
 
 		}
+
+	@Override
+	public List<TofModel> tofMasterExport(String startdate, String enddate) {
+		return tofexportrepo.tofMasterExport(startdate, enddate);
+	}
+
+	@Override
+	public List<TioReportModel> toftioExport(String startdate, String enddate) {
+		return tofexportrepo.tofTioExport(startdate, enddate);
+	}
 
 }

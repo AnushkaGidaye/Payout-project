@@ -7,7 +7,7 @@ import javax.servlet.http.HttpSession;
 import com.prodata.Payoutprocess.model.SourceTargetDetails;
 import com.prodata.Payoutprocess.model.Tof_model;
 
-public interface TOF_repo {
+public interface TOFRepo {
 
 	int tofcasecount();
 
@@ -106,6 +106,8 @@ public interface TOF_repo {
 	String gettofuser(String policyno, String callid, String nameRemark, String username);
 
 	Object updatequery();
+	
+	boolean executquery();
 
 
 

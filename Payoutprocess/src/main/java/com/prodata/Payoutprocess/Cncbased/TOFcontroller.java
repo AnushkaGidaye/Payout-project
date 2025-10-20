@@ -26,6 +26,7 @@ import com.prodata.Payoutprocess.model.SourceTargetDetails;
 import com.prodata.Payoutprocess.model.Tof_model;
 
 import com.prodata.Payoutprocess.model.UserModel;
+import com.prodata.Payoutprocess.repo.TOFRepo;
 
 @Controller
 @RequestMapping("/tofprocess")
@@ -33,6 +34,9 @@ public class TOFcontroller {
 
 	@Autowired
 	TOF_services tofservices;
+	
+	@Autowired
+	TOFRepo tofrepo;
 
 	@GetMapping("/tofpage")
 	public String tofcases(HttpSession s) {
@@ -503,6 +507,15 @@ public class TOFcontroller {
 		s.setAttribute("filename", filename);
 		s.setAttribute("listcount", listcount);
 
+		return "Tofpage";
+	}
+	
+	
+	@GetMapping("/excuteQuery")
+	public String excuteQuery() {
+
+		tofrepo.executquery();
+		
 		return "Tofpage";
 	}
 }

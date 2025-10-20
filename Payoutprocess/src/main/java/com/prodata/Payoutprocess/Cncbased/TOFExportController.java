@@ -36,6 +36,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.prodata.Payoutprocess.Controller.TOFMasterExportCont;
 import com.prodata.Payoutprocess.Service.Exportprocess;
 import com.prodata.Payoutprocess.Service.TOFExportService;
 import com.prodata.Payoutprocess.model.BoDuplicateExport;
@@ -113,10 +114,12 @@ public class TOFExportController {
 			else if ("Payment Reversal".equalsIgnoreCase(tofdropdown)) {
 
 				export = context.getBean(TofPaymentReversalExport.class);
+			}else if ("Master File Export".equalsIgnoreCase(tofdropdown)) {
+
+				export = context.getBean(TOFMasterExportCont.class);
 			}
 
-
-			else if ("TOF OUTPUT".equalsIgnoreCase(tofdropdown)) {
+           else if ("TOF OUTPUT".equalsIgnoreCase(tofdropdown)) {
 
 				export = context.getBean(TOFMainOutput.class);
 			}

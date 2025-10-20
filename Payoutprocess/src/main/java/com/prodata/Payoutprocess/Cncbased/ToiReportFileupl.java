@@ -10,6 +10,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -22,6 +23,9 @@ public class ToiReportFileupl implements FileProcessor {
 
 	@Autowired
 	Tofupl_service tofuplservices;
+	
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	String fileHeaders[] = { "Callid", "Dateassign", "Assignedby", "Assignee", "Calltype", "Subtype", "Tracker",
 			"Callsource" };
@@ -137,12 +141,12 @@ public class ToiReportFileupl implements FileProcessor {
 				String salezone = row.getCell(73) != null ? row.getCell(73).getStringCellValue() : "";
 				String salestate = row.getCell(74) != null ? row.getCell(74).getStringCellValue() : "";
 				String approver = row.getCell(75) != null ? row.getCell(75).getStringCellValue() : "";
-				String approver2 = row.getCell(76) != null ? row.getCell(76).getStringCellValue() : "";
-				String approvaldnprenewal = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
+				String approver2 = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
+				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
 //				String fv = row.getCell(78) != null ? row.getCell(78).getRawValue();
 //				Double fv = (row.getCell(78) != null) ? row.getCell(78).getNumericCellValue() : null;
-				String fv = row.getCell(78) == null ? "" : row.getCell(78).getRawValue();
-				String sv = row.getCell(79) == null ? "" : row.getCell(79).getRawValue();
+				String fv = row.getCell(79) == null ? "" : row.getCell(79).getRawValue();
+				String sv = row.getCell(80) == null ? "" : row.getCell(80).getRawValue();
 
 //				Double sv = (row.getCell(79) != null) ? row.getCell(79).getNumericCellValue() : null;
 //				Double sv = row.getCell(79) != null ? row.getCell(79).getNumericCellValue() : 0;
@@ -198,7 +202,13 @@ public class ToiReportFileupl implements FileProcessor {
 						sv, paramList);
 			}
 
+			
+			
 			tofuplservices.insertToiReport(paramList, s);
+			
+		      jdbctemplate.update("delete from [Ti Report Upload] where Subtype='Freelook Refund - Salvage'");
+				
+			jdbctemplate.update("delete from [Ti Report Upload] where Callsource in ('SRU','Central Misselling')");
 			tofuplservices.tioreportquery();
 
 		} catch (Exception e) {
