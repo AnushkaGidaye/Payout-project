@@ -141,4 +141,22 @@ public class TOFExportImpl implements TOFExportService {
 		return tofexportrepo.tofTioExport(startdate, enddate);
 	}
 
+	@Override
+	public List<TofModel> tofDPTExport(String startdate, String enddate) {
+		return tofexportrepo.tofDPTExport(startdate, enddate);		
+		
+	}
+
+	@Override
+	public List<TofModel> tofFreshExport(String startdate, String enddate) {
+		
+		return tofexportrepo.tofFreshExport(startdate, enddate);
+	}
+
+	@Override
+	public List<TofModel> tofRenewalExport(String startdate, String enddate) {
+		
+		return tofexportrepo.tofRenvExport(startdate, enddate);
+	}
+
 }

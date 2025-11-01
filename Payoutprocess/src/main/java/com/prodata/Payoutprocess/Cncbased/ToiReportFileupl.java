@@ -6,6 +6,7 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -20,6 +21,8 @@ import com.prodata.Payoutprocess.Service.Tofupl_service;
 
 @Service
 public class ToiReportFileupl implements FileProcessor {
+
+	private static final int STRING = 0;
 
 	@Autowired
 	Tofupl_service tofuplservices;
@@ -142,7 +145,36 @@ public class ToiReportFileupl implements FileProcessor {
 				String salestate = row.getCell(74) != null ? row.getCell(74).getStringCellValue() : "";
 				String approver = row.getCell(75) != null ? row.getCell(75).getStringCellValue() : "";
 				String approver2 = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
-				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
+//				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
+//				String approvaldnprenewal = row.getCell(78).getStringCellValue().equals("null") ? "" : row.getCell(78).getStringCellValue();
+//				String approvaldnprenewal = row.getCell(79) == null ? "" : row.getCell(79).getStringCellValue();
+				
+				String approvaldnprenewal = "";
+				Cell cell = row.getCell(79);
+
+				if (cell != null) {
+				    switch (cell.getCellType()) {
+				        case 1:
+				            approvaldnprenewal = cell.getStringCellValue();
+				            break;
+				        case 2:
+				            // If the numeric value is actually an integer or double
+				            approvaldnprenewal = String.valueOf(cell.getNumericCellValue());
+				            break;
+				        case 3:
+				            approvaldnprenewal = String.valueOf(cell.getBooleanCellValue());
+				            break;
+				        case 4:
+				            // Evaluate the formula result properly
+				            approvaldnprenewal = cell.getCellFormula();
+				            break;
+				        default:
+				            approvaldnprenewal = "";
+				    }
+				}
+
+				
+//				String approvaldnprenewal = row.getCell(79) == null ? "" : row.getCell(79).getRawValue();
 //				String fv = row.getCell(78) != null ? row.getCell(78).getRawValue();
 //				Double fv = (row.getCell(78) != null) ? row.getCell(78).getNumericCellValue() : null;
 				String fv = row.getCell(79) == null ? "" : row.getCell(79).getRawValue();
