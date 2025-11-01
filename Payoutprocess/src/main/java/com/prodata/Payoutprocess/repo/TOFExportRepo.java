@@ -61,6 +61,12 @@ public interface TOFExportRepo {
 	List<TioReportModel>  tofTioExport(String startdate, String enddate);
 
 
+	List<TofModel>  tofDPTExport(String startdate, String enddate);
+	
+	List<TofModel>  tofFreshExport(String startdate, String enddate);
+
+
+	List<TofModel>  tofRenvExport(String startdate, String enddate);
 
 
 

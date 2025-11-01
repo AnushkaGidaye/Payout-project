@@ -75,6 +75,10 @@ public class EpmFile_30_Upload implements UploadProcessor {
 
 			uplfilesservice.insertemp_fileT03(paramList, s);
 			companyinitiatedservice.exeQueryEmpT_3();
+			
+			jdbctemplate.update("UPDATE [payout].[dbo].[EPMT30] SET flag = 'N' WHERE TRY_CONVERT(DATE, recvdate, 103) < DATEADD(MONTH, -6, CAST(GETDATE() AS DATE))");
+
+			
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Epm File-30'");
 
 		} catch (Exception e) {

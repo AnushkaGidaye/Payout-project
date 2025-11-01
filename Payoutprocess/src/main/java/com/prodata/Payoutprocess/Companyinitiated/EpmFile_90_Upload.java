@@ -77,6 +77,10 @@ public class EpmFile_90_Upload implements UploadProcessor {
 			companyinitiatedservice.exeQueryEmpT_90();
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Epm File-90'");
 
+			jdbctemplate.update("UPDATE [payout].[dbo].[epmt90] SET flag = 'N' WHERE TRY_CONVERT(DATE, recvdate, 103) < DATEADD(MONTH, -6, CAST(GETDATE() AS DATE))");
+
+			
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";

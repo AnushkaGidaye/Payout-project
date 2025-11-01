@@ -497,7 +497,7 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 				+ " [Target Channel 13 Final],[Target Structure], [Target Product Category Final],[Sales Zone],[Sales State],Approver,\r\n"
 				+ " [Approver 2],[Approver DNP Renewal],FV,SV  from [Ti Report Upload] where upl_date  between '"+ startdate + "' and '" + enddate + "'";
 		
-		System.out.println(" "+query);
+//		System.out.println(" "+query);
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<TioReportModel>>() {
 			@Override
@@ -528,5 +528,174 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 			}
 		});
 	}
+
+	@Override
+	public List<TofModel> tofDPTExport(String startdate, String enddate) {
+
+//		final String query = "select Callid,Dateassign,Assignedby,Assignee,Calltype,Subtype,Tracker,Callsource,Callsourceref,Committat,Callcategory,\r\n"
+//				+ "Received_Date,Owner,[Subset.Hni],Policyno,Applicationno,Closereason,Advisorname,Smname,Calldesc,Location1,Blackliststatus,\r\n"
+//				+ "Tatdate,Accmgr,Desc1,Groupname,Subgroup,Strfield2,Areacode,Nri,Agenttype,Srcappno,Srccntno,[Target application no1],\r\n"
+//				+ "[Target contract no1],[Amount for transfer1],[Target application no2],[Target contract no2],[Amount for transfer2],\r\n"
+//				+ "[Target application no3],[Target contract no3],[Amount for transfer3],[Amount for excess refund],Chqno,Amount,\r\n"
+//				+ "[Cheque defaced],Agentid,[Prod Desc],[Dbo Custmaster.Hni],Vipindicator,Firstname,Lastname,Status,[Source of Business],\r\n"
+//				+ "[Date of Death],[Assignee Tag],[Product 1],[Rainvest Tag],[Product 2],[S2S Propensity],[DNP Indi],BranchCode,\r\n"
+//				+ "Channel1,Channel10,Channel9,Channel13,Channel,[Target Channel 10],[Target Channel 10 Final],[Target Channel13],\r\n"
+//				+ " [Target Channel 13 Final],[Target Structure], [Target Product Category Final],[Sales Zone],[Sales State],Approver,\r\n"
+//				+ " [Approver 2],[Approver DNP Renewal],FV,SV  from [Ti Report Upload] where Subtype='Direct Policy Transfer' and  upl_date  between '"+ startdate + "' and '" + enddate + "'";
+//		
+//		
+
+		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
+				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
+				+ "from Tbl_TofMaster where   Subtype='Direct Policy Transfer' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+		
+		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofModel>>() {
+			@Override
+			public List<TofModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofModel> studentList = new ArrayList<TofModel>();
+				while (rs.next()) {
+					TofModel student = new TofModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+		
+	}
+		
+	@Override
+	public List<TofModel> tofFreshExport(String startdate, String enddate) {
+
+//		final String query = "select Callid,Dateassign,Assignedby,Assignee,Calltype,Subtype,Tracker,Callsource,Callsourceref,Committat,Callcategory,\r\n"
+//				+ "Received_Date,Owner,[Subset.Hni],Policyno,Applicationno,Closereason,Advisorname,Smname,Calldesc,Location1,Blackliststatus,\r\n"
+//				+ "Tatdate,Accmgr,Desc1,Groupname,Subgroup,Strfield2,Areacode,Nri,Agenttype,Srcappno,Srccntno,[Target application no1],\r\n"
+//				+ "[Target contract no1],[Amount for transfer1],[Target application no2],[Target contract no2],[Amount for transfer2],\r\n"
+//				+ "[Target application no3],[Target contract no3],[Amount for transfer3],[Amount for excess refund],Chqno,Amount,\r\n"
+//				+ "[Cheque defaced],Agentid,[Prod Desc],[Dbo Custmaster.Hni],Vipindicator,Firstname,Lastname,Status,[Source of Business],\r\n"
+//				+ "[Date of Death],[Assignee Tag],[Product 1],[Rainvest Tag],[Product 2],[S2S Propensity],[DNP Indi],BranchCode,\r\n"
+//				+ "Channel1,Channel10,Channel9,Channel13,Channel,[Target Channel 10],[Target Channel 10 Final],[Target Channel13],\r\n"
+//				+ " [Target Channel 13 Final],[Target Structure], [Target Product Category Final],[Sales Zone],[Sales State],Approver,\r\n"
+//				+ " [Approver 2],[Approver DNP Renewal],FV,SV  from [Ti Report Upload] where  Subtype like '%Reinvestment%' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+//		
+//		System.out.println(" "+query);
+
+
+		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
+				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
+				+ "from Tbl_TofMaster where   Subtype like '%Reinvestment%' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+		
+		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofModel>>() {
+			@Override
+			public List<TofModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofModel> studentList = new ArrayList<TofModel>();
+				while (rs.next()) {
+					TofModel student = new TofModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+//	@Override
+//	public List<TioReportModel> tofRenvExport(String startdate, String enddate) {
+//
+//		final String query = "select Callid,Dateassign,Assignedby,Assignee,Calltype,Subtype,Tracker,Callsource,Callsourceref,Committat,Callcategory,\r\n"
+//				+ "Received_Date,Owner,[Subset.Hni],Policyno,Applicationno,Closereason,Advisorname,Smname,Calldesc,Location1,Blackliststatus,\r\n"
+//				+ "Tatdate,Accmgr,Desc1,Groupname,Subgroup,Strfield2,Areacode,Nri,Agenttype,Srcappno,Srccntno,[Target application no1],\r\n"
+//				+ "[Target contract no1],[Amount for transfer1],[Target application no2],[Target contract no2],[Amount for transfer2],\r\n"
+//				+ "[Target application no3],[Target contract no3],[Amount for transfer3],[Amount for excess refund],Chqno,Amount,\r\n"
+//				+ "[Cheque defaced],Agentid,[Prod Desc],[Dbo Custmaster.Hni],Vipindicator,Firstname,Lastname,Status,[Source of Business],\r\n"
+//				+ "[Date of Death],[Assignee Tag],[Product 1],[Rainvest Tag],[Product 2],[S2S Propensity],[DNP Indi],BranchCode,\r\n"
+//				+ "Channel1,Channel10,Channel9,Channel13,Channel,[Target Channel 10],[Target Channel 10 Final],[Target Channel13],\r\n"
+//				+ " [Target Channel 13 Final],[Target Structure], [Target Product Category Final],[Sales Zone],[Sales State],Approver,\r\n"
+//				+ " [Approver 2],[Approver DNP Renewal],FV,SV  from [Ti Report Upload] where Subtype like '%Renewal%' and  upl_date  between '"+ startdate + "' and '" + enddate + "'";
+//		
+////		System.out.println(" "+query);
+//
+//		return jdbcTemplate.query(query, new ResultSetExtractor<List<TioReportModel>>() {
+//			@Override
+//			public List<TioReportModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+//				List<TioReportModel> studentList = new ArrayList<TioReportModel>();
+//				while (rs.next()) {
+//					TioReportModel student = new TioReportModel(rs.getString(1), rs.getString(2),
+//							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+//							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+//							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+//							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+//							rs.getString(23), rs.getString(24),rs.getString(25), rs.getString(26),
+//							rs.getString(27), rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31),
+//							rs.getString(32), rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36),
+//							rs.getString(37), rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41),
+//							rs.getString(42), rs.getString(43), rs.getString(44), rs.getString(45), rs.getString(46),
+//							rs.getString(47), rs.getString(48),rs.getString(49), rs.getString(50),
+//							rs.getString(51), rs.getString(52), rs.getString(53), rs.getString(54), rs.getString(55),
+//							rs.getString(56), rs.getString(57), rs.getString(58), rs.getString(59), rs.getString(60),
+//							rs.getString(61), rs.getString(62), rs.getString(63), rs.getString(64), rs.getString(65),
+//							rs.getString(66), rs.getString(67), rs.getString(68), rs.getString(69), rs.getString(70),
+//							rs.getString(71), rs.getString(72),rs.getString(73), rs.getString(74),
+//							rs.getString(75), rs.getString(76), rs.getString(77), rs.getString(78), rs.getString(79),
+//							rs.getString(80));
+//					studentList.add(student);
+//				}
+//				return studentList;
+//			}
+//		});
+//	}
+	
+	
+	@Override
+	public List<TofModel> tofRenvExport(String startdate, String enddate) {
+
+//		final String query = "select Callid,Dateassign,Assignedby,Assignee,Calltype,Subtype,Tracker,Callsource,Callsourceref,Committat,Callcategory,\r\n"
+//				+ "Received_Date,Owner,[Subset.Hni],Policyno,Applicationno,Closereason,Advisorname,Smname,Calldesc,Location1,Blackliststatus,\r\n"
+//				+ "Tatdate,Accmgr,Desc1,Groupname,Subgroup,Strfield2,Areacode,Nri,Agenttype,Srcappno,Srccntno,[Target application no1],\r\n"
+//				+ "[Target contract no1],[Amount for transfer1],[Target application no2],[Target contract no2],[Amount for transfer2],\r\n"
+//				+ "[Target application no3],[Target contract no3],[Amount for transfer3],[Amount for excess refund],Chqno,Amount,\r\n"
+//				+ "[Cheque defaced],Agentid,[Prod Desc],[Dbo Custmaster.Hni],Vipindicator,Firstname,Lastname,Status,[Source of Business],\r\n"
+//				+ "[Date of Death],[Assignee Tag],[Product 1],[Rainvest Tag],[Product 2],[S2S Propensity],[DNP Indi],BranchCode,\r\n"
+//				+ "Channel1,Channel10,Channel9,Channel13,Channel,[Target Channel 10],[Target Channel 10 Final],[Target Channel13],\r\n"
+//				+ " [Target Channel 13 Final],[Target Structure], [Target Product Category Final],[Sales Zone],[Sales State],Approver,\r\n"
+//				+ " [Approver 2],[Approver DNP Renewal],FV,SV  from [Ti Report Upload] where Subtype like '%Renewal%' and  upl_date  between '"+ startdate + "' and '" + enddate + "'";
+//		
+//		System.out.println(" "+query);
+
+		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
+				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
+				+ "from Tbl_TofMaster where   Subtype like '%Renewal%' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+		
+		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofModel>>() {
+			@Override
+			public List<TofModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofModel> studentList = new ArrayList<TofModel>();
+				while (rs.next()) {
+					TofModel student = new TofModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});	}
+
 
 }

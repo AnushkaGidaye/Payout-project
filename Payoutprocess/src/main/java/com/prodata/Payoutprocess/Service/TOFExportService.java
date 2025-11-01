@@ -63,6 +63,14 @@ public interface TOFExportService {
 	List<TofModel> tofMasterExport(String startdate, String enddate);
 	
 	List<TioReportModel> toftioExport(String startdate, String enddate);
+	
+	List<TofModel> tofDPTExport(String startdate, String enddate);
+
+
+	List<TofModel> tofFreshExport(String startdate, String enddate);
+	
+	List<TofModel> tofRenewalExport(String startdate, String enddate);
+
 
 
 
