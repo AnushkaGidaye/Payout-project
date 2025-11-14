@@ -96,8 +96,9 @@
 						<c:forEach var="filename" items="${filename }">
 							<option value="${filename}">${filename}</option>
 						</c:forEach>
-					</select><input type="submit" value="ReUpload" id="upl" class="upload"
-						formaction="../tofprocess/reupload" formmethod="post">
+					</select>
+<!-- 					<input type="submit" value="ReUpload" id="upl" class="upload" -->
+<!-- 						formaction="../tofprocess/reupload" formmethod="post"> -->
 					<table>
 						<tr>
 							<td><b><input type="file" name="file" class="file" /></b></td>
@@ -134,6 +135,8 @@
 							<option>MWPA</option>
 							<option>TOF Output</option>
 							<option>Master File Export</option>
+							<option>TOF Hold</option>
+							
 							
 
 						</select>

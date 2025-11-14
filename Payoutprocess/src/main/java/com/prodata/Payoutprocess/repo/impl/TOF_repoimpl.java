@@ -1212,7 +1212,47 @@ public class TOF_repoimpl implements TOFRepo {
 		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster] SET SuspenseAmt = REPLACE(SuspenseAmt, '-', '' ) WHERE SuspenseAmt LIKE '%-%'");
 
 		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster] SET Status='LPPS' WHERE SuspenseAmt  is not null");
+		
+		
 
+		
+//		jdbctemplate.update("insert into Tbl_TofMaster(HoldCallId,Hold_holddate,HoldTillDate,HoldAging,HoldContractNo,hold_source,HoldCalltype,\r\n"
+//				+ "HoldSubtype,Holdrecdby,HoldCalldesc,hold_Ownership,Holdepartment) select [call id],[hold date],[till date],Ageing,[contract no]\r\n"
+//				+ ",source,calltype,subtype,recvdby,calldesc,ownership,department from  [payout].[dbo].[holdfile]  WHERE NOT EXISTS "
+//				+ "(SELECT 1 FROM [payout].[dbo].[Tbl_TofMaster] m WHERE m.HoldCallId = t.Callid);");
+
+		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_TofHold] ");
+
+		
+		jdbctemplate.update("insert into [payout].[dbo].[Tbl_TofHold] (CONTRACT_NO,CALL_ID,Hold_Date,Till_Date,Ageing,SOURCE,CALLTYPE,SUBTYPE,RECVDBY,CALLDESC,\r\n"
+				+ "Ownership,Department,upldate,uplname) select [contract no],[call id],[hold date],[till date],Ageing,source,calltype,subtype,recvdby,calldesc,\r\n"
+				+ "ownership,department,upl_date,upl_name  from [payout].[dbo].[holdfile]");
+		
+		jdbctemplate.update("delete from [payout].[dbo].[Tbl_TofHold] where CALLTYPE='Transfer of Funds'");
+		
+		jdbctemplate.update("delete from [payout].[dbo].[Tbl_TofHold] where  SOURCE='SPL_RET'");
+		
+		jdbctemplate.update("delete from [payout].[dbo].[Tbl_TofHold] where department='Branch'");
+		
+		jdbctemplate.update("update a set a.TOF_Call_ID=b.Callid from [payout].[dbo].[Tbl_TofHold] a ,[payout].[dbo].[Ti Report Upload] b where  a.CONTRACT_NO=b.Policyno");
+		
+	
+		
+		jdbctemplate.update("");
+		
+		jdbctemplate.update("");
+		
+		jdbctemplate.update("");
+		
+		jdbctemplate.update("");
+		
+		jdbctemplate.update("");
+		
+		jdbctemplate.update("");
+		
+		jdbctemplate.update("");
+		
+		jdbctemplate.update("");
 		
 		return false;
 	}

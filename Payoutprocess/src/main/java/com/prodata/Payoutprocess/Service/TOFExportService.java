@@ -14,6 +14,7 @@ import com.prodata.Payoutprocess.model.Export_bulkassigcreation;
 import com.prodata.Payoutprocess.model.NameMatchReport;
 import com.prodata.Payoutprocess.model.NameMismatchReport;
 import com.prodata.Payoutprocess.model.TioReportModel;
+import com.prodata.Payoutprocess.model.TofHoldModel;
 import com.prodata.Payoutprocess.model.TofModel;
 import com.prodata.Payoutprocess.model.TofMwpaExport;
 import com.prodata.Payoutprocess.model.TofPaymentReversal;
@@ -70,6 +71,18 @@ public interface TOFExportService {
 	List<TofModel> tofFreshExport(String startdate, String enddate);
 	
 	List<TofModel> tofRenewalExport(String startdate, String enddate);
+	
+	List<TofHoldModel> tofHoldExport(String startdate, String enddate);
+	
+	List<TofHoldModel> tofHoldDORExport(String startdate, String enddate);
+
+	List<TofHoldModel> tofHoldHoldExport(String startdate, String enddate);
+
+	List<TofHoldModel> tofHoldPanUpExport(String startdate, String enddate);
+
+	List<TofHoldModel> tofHoldSurreExport(String startdate, String enddate);
+
+
 
 
 

@@ -132,12 +132,12 @@ public class TOFMasterExportCont implements Exportprocess {
 
 
 		XSSFFont font10 = workbook.createFont();
-		font10.setFontName("Calibri");
+		font10.setFontName("Mulish SemiBold");
 		font10.setFontHeightInPoints((short) 11);
-		font10.setBold(true);
+		font10.setBold(false);
 
 		XSSFFont font11 = workbook.createFont();
-		font11.setFontName("Calibri");
+		font11.setFontName("Mulish SemiBold");
 		font11.setColor(IndexedColors.WHITE.getIndex());
 		font11.setBold(true);
 		font11.setFontHeightInPoints((short) 11);
@@ -750,12 +750,12 @@ public class TOFMasterExportCont implements Exportprocess {
 
 
 		XSSFFont font30 = workbook.createFont();
-		font30.setFontName("Calibri");
+		font30.setFontName("Mulish SemiBold");
 		font30.setFontHeightInPoints((short) 11);
-		font30.setBold(true);
+		font30.setBold(false);
 
 		XSSFFont font31 = workbook.createFont();
-		font31.setFontName("Calibri");
+		font31.setFontName("Mulish SemiBold");
 		font31.setColor(IndexedColors.WHITE.getIndex());
 		font31.setBold(true);
 		font31.setFontHeightInPoints((short) 11);
@@ -1610,12 +1610,12 @@ public class TOFMasterExportCont implements Exportprocess {
 
 
 		XSSFFont font40 = workbook.createFont();
-		font40.setFontName("Calibri");
+		font40.setFontName("Mulish SemiBold");
 		font40.setFontHeightInPoints((short) 11);
-		font40.setBold(true);
+		font40.setBold(false);
 
 		XSSFFont font41 = workbook.createFont();
-		font41.setFontName("Calibri");
+		font41.setFontName("Mulish SemiBold");
 		font41.setColor(IndexedColors.WHITE.getIndex());
 		font41.setBold(true);
 		font41.setFontHeightInPoints((short) 11);
@@ -2390,12 +2390,12 @@ public class TOFMasterExportCont implements Exportprocess {
 
 
 		XSSFFont font20 = workbook.createFont();
-		font20.setFontName("Calibri");
+		font20.setFontName("Mulish SemiBold");
 		font20.setFontHeightInPoints((short) 11);
-		font20.setBold(true);
+		font20.setBold(false);
 
 		XSSFFont font21 = workbook.createFont();
-		font21.setFontName("Calibri");
+		font21.setFontName("Mulish SemiBold");
 		font21.setColor(IndexedColors.WHITE.getIndex());
 		font21.setBold(true);
 		font21.setFontHeightInPoints((short) 11);

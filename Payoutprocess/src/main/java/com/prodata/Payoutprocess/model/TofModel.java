@@ -243,7 +243,22 @@ public class TofModel {
 		// TODO Auto-generated constructor stub
 	}
 
-	
+	public TofModel(String callid, String policyNo, String source,String custId,String subType,String callId, String status, String remark) {
+		super();
+		this.callid = callid;
+		this.policyNo = policyNo;
+		this.source = source;
+		this.custId = custId;
+		this.subType = subType;
+		this.callId = callId;
+		this.status = status;
+		this.remark = remark;
+
+
+
+
+	}
+
 	
 	
 	

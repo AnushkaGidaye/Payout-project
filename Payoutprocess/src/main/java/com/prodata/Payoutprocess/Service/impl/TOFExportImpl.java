@@ -16,6 +16,7 @@ import com.prodata.Payoutprocess.model.Export_bulkassigcreation;
 import com.prodata.Payoutprocess.model.NameMatchReport;
 import com.prodata.Payoutprocess.model.NameMismatchReport;
 import com.prodata.Payoutprocess.model.TioReportModel;
+import com.prodata.Payoutprocess.model.TofHoldModel;
 import com.prodata.Payoutprocess.model.TofModel;
 import com.prodata.Payoutprocess.model.TofMwpaExport;
 import com.prodata.Payoutprocess.model.TofPaymentReversal;
@@ -157,6 +158,36 @@ public class TOFExportImpl implements TOFExportService {
 	public List<TofModel> tofRenewalExport(String startdate, String enddate) {
 		
 		return tofexportrepo.tofRenvExport(startdate, enddate);
+	}
+
+	@Override
+	public List<TofHoldModel> tofHoldExport(String startdate, String enddate) {
+		
+		return tofexportrepo.tofHoldDataExport(startdate, enddate);
+	}
+
+	@Override
+	public List<TofHoldModel> tofHoldDORExport(String startdate, String enddate) {
+		
+		return tofexportrepo.tofHoldDORExport(startdate, enddate);
+	}
+
+	@Override
+	public List<TofHoldModel> tofHoldHoldExport(String startdate, String enddate) {
+		
+		return tofexportrepo.tofHoldHoldExport(startdate, enddate);
+	}
+
+	@Override
+	public List<TofHoldModel> tofHoldPanUpExport(String startdate, String enddate) {
+		
+		return tofexportrepo.tofHoldPanUpdExport(startdate, enddate);
+	}
+
+	@Override
+	public List<TofHoldModel> tofHoldSurreExport(String startdate, String enddate) {
+		
+		return tofexportrepo.tofHoldsurrExport(startdate, enddate);
 	}
 
 }
