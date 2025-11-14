@@ -118,6 +118,9 @@ public class TOFExportController {
 			}else if ("Master File Export".equalsIgnoreCase(tofdropdown)) {
 
 				export = context.getBean(TOFMasterExportCont.class);
+			}else if ("TOF Hold".equalsIgnoreCase(tofdropdown)) {
+
+				export = context.getBean(TofHoldExportCont.class);
 			}
 
            else if ("TOF OUTPUT".equalsIgnoreCase(tofdropdown)) {

@@ -21,6 +21,7 @@ import com.prodata.Payoutprocess.model.Export_bulkassigcreation;
 import com.prodata.Payoutprocess.model.NameMatchReport;
 import com.prodata.Payoutprocess.model.NameMismatchReport;
 import com.prodata.Payoutprocess.model.TioReportModel;
+import com.prodata.Payoutprocess.model.TofHoldModel;
 import com.prodata.Payoutprocess.model.TofModel;
 import com.prodata.Payoutprocess.model.TofMwpaExport;
 import com.prodata.Payoutprocess.model.TofPaymentReversal;
@@ -589,7 +590,7 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 
 		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
 				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
-				+ "from Tbl_TofMaster where   Subtype like '%Reinvestment%' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+				+ "from Tbl_TofMaster where   Subtype like '%Rein%' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
 		
 		System.out.println(" "+query);
 
@@ -676,7 +677,7 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 
 		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
 				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
-				+ "from Tbl_TofMaster where   Subtype like '%Renewal%' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+				+ "from Tbl_TofMaster where SubType not in ('Direct Policy Transfer','Payout Chq Towards Reinvestment','Payout chq towards Lapse Reinstatement') and upl_date  between '"+ startdate + "' and '" + enddate + "'";
 		
 		System.out.println(" "+query);
 
@@ -691,6 +692,126 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
 							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
 							rs.getString(23), rs.getString(24));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});	}
+
+	@Override
+	public List<TofHoldModel> tofHoldDataExport(String startdate, String enddate) {
+
+
+
+		final String query = "select CONTRACT_NO,TOF_Call_ID,CALL_ID,Hold_Date,Till_Date,Ageing,SOURCE,CALLTYPE,SUBTYPE,RECVDBY,CALLDESC,Ownership,Department  from [payout].[dbo].[Tbl_TofHold] where TOF_Call_ID is not null and upldate  between '"+ startdate + "' and '" + enddate + "'";
+		
+//		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofHoldModel>>() {
+			@Override
+			public List<TofHoldModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofHoldModel> studentList = new ArrayList<TofHoldModel>();
+				while (rs.next()) {
+					TofHoldModel student = new TofHoldModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});	}
+
+	@Override
+	public List<TofHoldModel> tofHoldDORExport(String startdate, String enddate) {
+
+	
+		final String query = "select  TOF_Call_ID,CONTRACT_NO,SOURCE,Department,SUBTYPE,CALL_ID,'',''  from [payout].[dbo].[Tbl_TofHold] where TOF_Call_ID is not null and  SOURCE='DOR'  and upldate  between '"+ startdate + "' and '" + enddate + "'";
+		
+//		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofHoldModel>>() {
+			@Override
+			public List<TofHoldModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofHoldModel> studentList = new ArrayList<TofHoldModel>();
+				while (rs.next()) {
+					TofHoldModel student = new TofHoldModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});	}
+
+	@Override
+	public List<TofHoldModel> tofHoldHoldExport(String startdate, String enddate) {
+
+
+
+		final String query = "select TOF_Call_ID,CONTRACT_NO,SOURCE,Department,SUBTYPE,CALL_ID,'',''  "
+				+ "from [payout].[dbo].[Tbl_TofHold] where TOF_Call_ID is not null and  SOURCE!='DOR' and  Subtype not like '%PAN Updation%'  and  Subtype not like '%Surrender Reinstatement%' and upldate  between '"+ startdate + "' and '" + enddate + "'";
+		
+//		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofHoldModel>>() {
+			@Override
+			public List<TofHoldModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofHoldModel> studentList = new ArrayList<TofHoldModel>();
+				while (rs.next()) {
+					TofHoldModel student = new TofHoldModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});	
+	
+	}
+
+	@Override
+	public List<TofHoldModel> tofHoldPanUpdExport(String startdate, String enddate) {
+
+
+
+		final String query = "select  TOF_Call_ID,CONTRACT_NO,SOURCE,Department,SUBTYPE,CALL_ID,'','' "
+				+ "from [payout].[dbo].[Tbl_TofHold] where TOF_Call_ID is not null and   Subtype like '%PAN Updation%' and upldate  between '"+ startdate + "' and '" + enddate + "'";
+		
+//		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofHoldModel>>() {
+			@Override
+			public List<TofHoldModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofHoldModel> studentList = new ArrayList<TofHoldModel>();
+				while (rs.next()) {
+					TofHoldModel student = new TofHoldModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});	}
+
+	@Override
+	public List<TofHoldModel> tofHoldsurrExport(String startdate, String enddate) {
+
+
+
+		final String query = "select TOF_Call_ID,CONTRACT_NO,SOURCE,Department,SUBTYPE,CALL_ID,'','' "
+				+ "from [payout].[dbo].[Tbl_TofHold] where TOF_Call_ID is not null and   Subtype like '%Surrender Reinstatement%' and upldate  between '"+ startdate + "' and '" + enddate + "'";
+		
+//		System.out.println(" "+query);
+
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<TofHoldModel>>() {
+			@Override
+			public List<TofHoldModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<TofHoldModel> studentList = new ArrayList<TofHoldModel>();
+				while (rs.next()) {
+					TofHoldModel student = new TofHoldModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8));
 					studentList.add(student);
 				}
 				return studentList;

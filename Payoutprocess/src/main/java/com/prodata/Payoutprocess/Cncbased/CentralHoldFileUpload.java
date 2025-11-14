@@ -59,7 +59,7 @@ public class CentralHoldFileUpload implements FileProcessor {
 //						if (count > 0) {
 //							File fileRename = new File(directory, string.replace(today, "Uploaded"));
 //							file1.renameTo(fileRename);
-						str = "sucessHoldFile";
+						str= "sucessHoldFile";
 							jdbcTemplate.update("update [payout].[dbo].[holdfile] set upl_name = '" + userName + "'");
 							jdbcTemplate.update(
 									"update [payout].[dbo].[holdfile] set  upl_date  =(SELECT ( GETDATE() )) where upl_date is null");
