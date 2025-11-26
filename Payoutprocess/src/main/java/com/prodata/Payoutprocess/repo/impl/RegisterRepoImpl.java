@@ -172,7 +172,7 @@ public class RegisterRepoImpl implements RegisterRepo {
 		jdbctemplate.update("delete  from [payout].[dbo].[RegisterMasterConso] where  upl_date = '" + today + "'");
 		
 		jdbctemplate.update(
-				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime,upl_date)  select RLDGACCT,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME,upl_date from [payout].[dbo].[RegisterMailFile]");
+				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime,upl_date)  select policyNo,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME,upl_date from [payout].[dbo].[RegisterMailFile]");
 
 		
 //		jdbctemplate.update("INSERT INTO [payout].[dbo].[RegisterMasterConso] \r\n"
@@ -218,9 +218,9 @@ public class RegisterRepoImpl implements RegisterRepo {
 //				+ "WHERE sacsCurBal LIKE '%.%';");
 //		
 
-		jdbctemplate.update("delete from [payout].[dbo].[RegisterMasterConso] where LEN(policyNo) > 8");
+//		jdbctemplate.update("delete from [payout].[dbo].[RegisterMasterConso] where LEN(policyNo) > 8");
 		jdbctemplate.update(
-				"update a set a.ageingBucket = b.ageing   from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[registerAgeingList] b  where a.ageing = b.days");
+				"update a set a.ageingBucket = b.ageing   from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[tbl_RegisterAging] b  where a.ageing = b.days");
 		jdbctemplate.update(
 				"WITH CTE AS (\r\n"
 				+ "    SELECT *, ROW_NUMBER() OVER (PARTITION BY policyNo ORDER BY callId DESC) AS rn\r\n"

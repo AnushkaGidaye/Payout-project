@@ -77,6 +77,14 @@ public class RegisterUpload implements UploadProcessor {
 
 			registerUploadService.insertRegisterMail(paramList, s);
 			
+			jdbctemplate.update("UPDATE RegisterMailFile\r\n"
+					+ "SET policyNo =\r\n"
+					+ "    CASE\r\n"
+					+ "        WHEN LEN(RLDGACCT) = 8 THEN RLDGACCT\r\n"
+					+ "        WHEN LEN(RLDGACCT) > 8 THEN LEFT(RLDGACCT, 8)\r\n"
+					+ "    END");
+
+			
 			jdbctemplate.update("update [payout].[dbo].[RegisterFile] set flag='N' where [FileNames]='Register Mail'");
 
 		} catch (Exception e) {

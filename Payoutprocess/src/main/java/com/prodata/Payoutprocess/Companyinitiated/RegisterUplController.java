@@ -102,7 +102,11 @@ public class RegisterUplController {
 
 			fileProcessor = context.getBean(RegisterUpload.class);
 
-		} 
+		} else if ("Register Ageing".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(NewRegisterController.class);
+
+		}
 		 
 		else {
 
@@ -153,6 +157,10 @@ public class RegisterUplController {
 		else if (response.equals("sucessIPLFile")) {
 
 			model.addAttribute("validationMessage", "IPL File Sucessfully Uploaded ...!");
+
+		} else if (response.equals("Agingsucess")) {
+
+			model.addAttribute("validationMessage", "Register Ageing File Sucessfully Uploaded ...!");
 
 		} 
 
