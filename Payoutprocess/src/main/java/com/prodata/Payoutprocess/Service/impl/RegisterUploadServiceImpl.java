@@ -11,6 +11,8 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.RegisterUploadService;
@@ -25,6 +27,10 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 	
 	@Autowired
 	RegisterUploadRepo registerUploadRepo;
+	
+
+	@Autowired
+	NamedParameterJdbcTemplate namedJdbcTemplate;
 
 	
 
@@ -623,6 +629,30 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 		
 		return registerUploadRepo.insertRegisterMail(sql, paramList);
 	}
+
+		@Override
+		public void insertRegisterAging(String days, String ageing, List<MapSqlParameterSource> paramList) {
+			MapSqlParameterSource param = new MapSqlParameterSource();
+			param.addValue("days", days);
+			param.addValue("ageing", ageing);
+            paramList.add(param);
+		}
+
+		@Override
+		public String insertRegisterAging(List<MapSqlParameterSource> paramList, HttpSession s) {
+			UserModel user = (UserModel) s.getAttribute("user");
+			String username = user.getEmpid();
+
+			jdbctemplate.update("truncate table [payout].[dbo].[tbl_RegisterAging]");
+			String sql = "insert into [payout].[dbo].[tbl_RegisterAging] ( [Days],[Ageing],[upl_date],[upl_name]) "
+					+ "values(:days,:ageing, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+			int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+
+			return rowAff.toString();
+
+		}
 
 
 }

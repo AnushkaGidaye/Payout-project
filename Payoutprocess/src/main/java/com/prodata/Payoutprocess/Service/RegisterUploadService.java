@@ -100,4 +100,11 @@ public interface RegisterUploadService {
 	String insertRegisterMail(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	
+	public void insertRegisterAging(String days, String ageing, List<MapSqlParameterSource> paramList);
+
+	public String insertRegisterAging(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	
+	
+	
 }
