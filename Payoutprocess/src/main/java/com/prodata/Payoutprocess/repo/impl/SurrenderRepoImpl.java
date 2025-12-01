@@ -792,7 +792,6 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 						+ "    AND ISDATE(REPLACE(b.PayDate, '-', '')) = 1  \r\n"
 						+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.PayDate, '-',''), 106)");
 
-
 		jdbctemplate.update("UPDATE a\r\n" + "SET \r\n"
 				+ "    a.Current_Status = 'Reversed',  a.Mapp_Flag = 'Reverse_Y',   a.Remark = 'Reversed',  a.reversal_flag = 'Y' FROM \r\n"
 				+ "    tbl_surrender a JOIN  tbl_TotElectronic b ON a.PRN_NUMBER = b.PRN\r\n" + "WHERE  \r\n"
