@@ -127,7 +127,8 @@
 			<div class="panel-group">
 				<div class="panel panel-primary">
 					<div class="panel-heading" id="refont" align="center">
-						<b>Reassign Task (${ countapproval })</b>
+						<b>Reassign Task (${ countapproval })</b>  
+<!-- 						change count -->
 					</div>
 					<div class="panel-body">
 						<div class="row mainrow">
@@ -142,6 +143,7 @@
 										<th><b>Ageing</b></th>
 									</tr>
 								</thead>
+<!-- 								//change list Manger -->
 								<tbody id="print">
 									<c:forEach var="listofapproval" items="${listofapproval}">
 										<tr align="center" id="myUL">

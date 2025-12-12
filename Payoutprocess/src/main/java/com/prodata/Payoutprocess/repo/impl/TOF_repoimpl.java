@@ -46,7 +46,7 @@ public class TOF_repoimpl implements TOFRepo {
 	public List<Tof_model> tofcaselist() {
 
 		List<Tof_model> list = jdbctemplate.query(
-				"select policyno,callid,calltype,subtype,Recvddate,mainageing,[Name_Match_Status] from [payout].[dbo].[TI Report] where subtype in ('Direct Policy Transfer','Freelook Refund - Salvage','Payout chq towards IssuancePayout chq towards Lapse Reinstatement','Payout Chq towards Reinvestment','Payout chq towards Renewal','Payout chq towards Top-up','Refund Cheque Resubmitted') and Mapp_Flag = 'Mapped' and current_Status='NAME MISMATCH'and Name_Mismatch_Flag='Y' and TOFDoneUser is NULL order by subtype asc",
+				"select policyno,callid,calltype,subtype,Recvddate,mainageing,[Name_Match_Status] from [payout].[dbo].[TI Report] where subtype in ('Direct Policy Transfer','Freelook Refund - Salvage','Payout chq towards IssuancePayout chq towards Lapse Reinstatement','Payout Chq towards Reinvestment','Payout chq towards Renewal','Payout chq towards Top-up','Refund Cheque Resubmitted') and Mapp_Flag = 'Mapped' and current_Status='NAME MISMATCH' and Name_Mismatch_Flag='Y' and TOFDoneUser is NULL order by subtype asc",
 				new tofcaserowmapper());
 
 		return list;
@@ -121,7 +121,7 @@ public class TOF_repoimpl implements TOFRepo {
 	public List<Tof_model> display(String policyno, String callid, String nameRemark, String username) {
 
 		List<Tof_model> list = jdbctemplate.query(
-				"select top(1) Policyno, Callid,Calltype,Subtype,Assignee,ClientId,Target_Clientid,Location1,Calldesc,[Hold Flag],[HoldReason],[HoldCallid],[HoldOwnership],[HoldDepartmentName],Hold_Discription,[Name_Match_Status],Applicationno,LPPS_Amount,Policy_Status,Approver,[Approver 2],[Approver DNP Renewal],current_Status, Created_By,Created_Date,Approver1,Approver2,State_Head_Approver,DNP_Approver,GL_Code,[Source of Business],[Assignee Tag],[Targe_GL_Code],[Source_PolicyHolderName],[Target contract no1],[Target application no1],[Amount for transfer1],[Target_PolicyHolderName],[Target contract no2],[Target application no2],[Amount for transfer2],[Target contract no3],[Target application no3],[Amount for transfer3] from [payout].[dbo].[TI Report] where Policyno = ? and Callid = ? and [Name_Match_Status]=?",
+				"select top(1) Policyno, Callid,Calltype,Subtype,Assignee,ClientId,Target_Clientid,Location1,Calldesc,[Hold Flag],[HoldReason],[HoldCallid],[HoldOwnership],[HoldDepartmentName],Hold_Discription,[Name_Match_Status],Applicationno,LPPS_Amount,Policy_Status,Approver,[Approver 2],[Approver DNP Renewal],current_Status, Created_By,Created_Date,Approver1,Approver2,State_Head_Approver,DNP_Approver,GL_Code,[Source of Business],[Assignee Tag],[Targe_GL_Code],[Source_PolicyHolderName],[Target contract no1],[Target application no1],[Amount for transfer1],[Target_PolicyHolderName],[Target contract no2],[Target application no2],[Amount for transfer2],[Target contract no3],[Target application no3],[Amount for transfer3] from [payout].[dbo].[TI Report] where Policyno = ? and Callid = ? and ([Name_Match_Status]=?  oR Name_Match_Status is null)",
 				new tofdisplayrecord(), policyno, callid, nameRemark);
 
 		return list;
@@ -871,7 +871,7 @@ public class TOF_repoimpl implements TOFRepo {
 	public List<Tof_model> tofmanagerqueuelist() {
 
 		List<Tof_model> list = jdbctemplate.query(
-				"select policyno,callid,calltype,subtype,Recvddate,mainageing,[Name_Match_Status] from [payout].[dbo].[TI Report] where subtype in ('Direct Policy Transfer','Freelook Refund - Salvage','Payout chq towards IssuancePayout chq towards Lapse Reinstatement','Payout Chq towards Reinvestment','Payout chq towards Renewal','Payout chq towards Top-up','Refund Cheque Resubmitted') and Mapp_Flag = 'Mapped' and current_Status='MANAGER QUEUE'and managerqueueflag='Y' and TOFDoneUser is NULL order by subtype asc",
+				"select policyno,callid,calltype,subtype,Recvddate,mainageing,[Name_Match_Status] from [payout].[dbo].[TI Report] where subtype in ('Direct Policy Transfer','Freelook Refund - Salvage','Payout chq towards IssuancePayout chq towards Lapse Reinstatement','Payout Chq towards Reinvestment','Payout chq towards Renewal','Payout chq towards Top-up','Refund Cheque Resubmitted') and Mapp_Flag = 'Mapped' and current_Status='MANAGER QUEUE' and managerqueueflag='Y' and TOFDoneUser is NULL order by subtype asc",
 				new tofmanagerqueuecaserowmapper());
 
 		return list;
@@ -1198,33 +1198,154 @@ public class TOF_repoimpl implements TOFRepo {
 		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = Formatter.format(date);
 		
-		
+		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_TofMaster]");
 	
-		jdbctemplate.update("INSERT INTO [payout].[dbo].[Tbl_TofMaster] (Callid, DateAssign, SubType, CallSource, PolicyNo, AdvisorName,upl_date,upl_name)\r\n"
-				+ "SELECT Callid, DateAssign, SubType, CallSource, PolicyNo, AdvisorName,upl_date,upl_name\r\n"
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[Tbl_TofMaster] (Callid, DateAssign, SubType, CallSource, PolicyNo, AdvisorName,upl_date,upl_name,[Target application no1],[Target application no2],[Target application no3],[Amount for transfer1],[Amount for transfer2],[Amount for transfer3],[Target contract no1],[Target contract no2],[Target contract no3])\r\n"
+				+ "SELECT Callid, DateAssign, SubType, CallSource, PolicyNo, AdvisorName,upl_date,upl_name,[Target application no1],[Target application no2],[Target application no3],[Amount for transfer1],[Amount for transfer2],[Amount for transfer3],[Target contract no1],[Target contract no2],[Target contract no3]\r\n"
 				+ "FROM [payout].[dbo].[Ti Report Upload]  as t\r\n"
 				+ "WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[Tbl_TofMaster] m WHERE m.Callid = t.Callid);");
 		
-		jdbctemplate.update("update a set  a.CallId2=b.[call id],a.source=b.[source] from [payout].[dbo].[Tbl_TofMaster] a ,[payout].[dbo].[holdfile] b where a.Callid=b.[call id]");
+//		jdbctemplate.update("update a set  a.CallId2=b.[call id],a.source=b.[source] from [payout].[dbo].[Tbl_TofMaster] a ,[payout].[dbo].[holdfile] b where a.PolicyNo=b.[contract no] and  (b.calltype!='Transfer of Funds' or b.calltype is null) and (b.source!='SPL_RET' or  b.source is null) and b.department!='Branch'");
 		
-		jdbctemplate.update("update a set  a.SuspenseAmt=b.Sacscurbal  from [payout].[dbo].[Tbl_TofMaster] a ,[payout].[dbo].[tbl_TOFLPPS] b where a.PolicyNo=b.Contract_Number");
+		jdbctemplate.update("UPDATE Tbl_TofMaster\r\n"
+				+ "SET TargetNoDPTFresh =\r\n"
+				+ "    LTRIM(RTRIM(\r\n"
+				+ "        CONCAT(\r\n"
+				+ "            ISNULL([Target application no1], ''),\r\n"
+				+ "            CASE WHEN [Target application no2] IS NOT NULL AND [Target application no2] <> '' \r\n"
+				+ "                THEN '/' + [Target application no2] \r\n"
+				+ "                ELSE '' END,\r\n"
+				+ "            CASE WHEN [Target application no3] IS NOT NULL AND [Target application no3] <> '' \r\n"
+				+ "                THEN '/' + [Target application no3] \r\n"
+				+ "                ELSE '' END\r\n"
+				+ "        )\r\n"
+				+ "    ));\r\n"
+				+ "");
+
+		
+		jdbctemplate.update("UPDATE Tbl_TofMaster\r\n"
+				+ "SET MergeTargetPol =\r\n"
+				+ "    LTRIM(RTRIM(\r\n"
+				+ "        CONCAT(\r\n"
+				+ "            ISNULL([Target contract no1], ''),\r\n"
+				+ "            CASE WHEN [Target contract no2] IS NOT NULL AND [Target contract no2] <> '' \r\n"
+				+ "                THEN '/' + [Target contract no2] \r\n"
+				+ "                ELSE '' END,\r\n"
+				+ "            CASE WHEN [Target contract no3] IS NOT NULL AND [Target contract no3] <> '' \r\n"
+				+ "                THEN '/' + [Target contract no3] \r\n"
+				+ "                ELSE '' END\r\n"
+				+ "        )\r\n"
+				+ "    ));\r\n"
+				+ "");
+		
+//		jdbctemplate.update("UPDATE Tbl_TofMaster\r\n"
+//				+ "SET Amt =\r\n"
+//				+ "    LTRIM(RTRIM(\r\n"
+//				+ "        CONCAT(\r\n"
+//				+ "            CASE WHEN [Amount for transfer1] IS NOT NULL \r\n"
+//				+ "                  AND [Amount for transfer1] <> '' \r\n"
+//				+ "                  AND [Amount for transfer1] <> '0.0'\r\n"
+//				+ "                THEN [Amount for transfer1] \r\n"
+//				+ "                ELSE '' END,\r\n"
+//				+ "            CASE WHEN [Amount for transfer2] IS NOT NULL \r\n"
+//				+ "                  AND [Amount for transfer2] <> '' \r\n"
+//				+ "                  AND [Amount for transfer2] <> '0.0'\r\n"
+//				+ "                THEN \r\n"
+//				+ "                    CASE WHEN [Amount for transfer1] <> '' AND [Amount for transfer1] <> '0.0'\r\n"
+//				+ "                        THEN '/' + [Amount for transfer2]\r\n"
+//				+ "                        ELSE [Amount for transfer2]\r\n"
+//				+ "                    END\r\n"
+//				+ "                ELSE '' END,\r\n"
+//				+ "            CASE WHEN [Amount for transfer3] IS NOT NULL \r\n"
+//				+ "                  AND [Amount for transfer3] <> '' \r\n"
+//				+ "                  AND [Amount for transfer3] <> '0.0'\r\n"
+//				+ "                THEN \r\n"
+//				+ "                    CASE \r\n"
+//				+ "                        WHEN \r\n"
+//				+ "                            ([Amount for transfer1] <> '' AND [Amount for transfer1] <> '0.0')\r\n"
+//				+ "                            OR\r\n"
+//				+ "                            ([Amount for transfer2] <> '' AND [Amount for transfer2] <> '0.0')\r\n"
+//				+ "                        THEN '/' + [Amount for transfer3]\r\n"
+//				+ "                        ELSE [Amount for transfer3]\r\n"
+//				+ "                    END\r\n"
+//				+ "                ELSE '' END\r\n"
+//				+ "        )\r\n"
+//				+ "    ));\r\n"
+//				+ "");
+		
+		
+
+		jdbctemplate.update("UPDATE Tbl_TofMaster\r\n"
+				+ "SET  \r\n"
+				+ "    [Amount for transfer1] = CASE WHEN [Amount for transfer1] = '0.0' THEN NULL ELSE [Amount for transfer1] END,\r\n"
+				+ "    [Amount for transfer2] = CASE WHEN [Amount for transfer2] = '0.0' THEN NULL ELSE [Amount for transfer2] END,\r\n"
+				+ "    [Amount for transfer3] = CASE WHEN [Amount for transfer3] = '0.0' THEN NULL ELSE [Amount for transfer3] END\r\n"
+				+ "WHERE\r\n"
+				+ "    [Amount for transfer1] = '0.0'\r\n"
+				+ "    OR [Amount for transfer2] = '0.0'\r\n"
+				+ "    OR [Amount for transfer3] = '0.0';\r\n"
+				+ "");
+		
+		
+		
+//		jdbctemplate.update("UPDATE Tbl_TofMaster\r\n"
+//				+ "SET Amt = \r\n"
+//				+ "    LTRIM(RTRIM(\r\n"
+//				+ "        STUFF(\r\n"
+//				+ "            CONCAT(\r\n"
+//				+ "                CASE WHEN [Amount for transfer1] IS NOT NULL AND [Amount for transfer1] <> '0.0' AND [Amount for transfer1] <> '' \r\n"
+//				+ "                     THEN '/' + [Amount for transfer1] ELSE '' END,\r\n"
+//				+ "                CASE WHEN [Amount for transfer2] IS NOT NULL AND [Amount for transfer2] <> '0.0' AND [Amount for transfer2] <> '' \r\n"
+//				+ "                     THEN '/' + [Amount for transfer2] ELSE '' END,\r\n"
+//				+ "                CASE WHEN [Amount for transfer3] IS NOT NULL AND [Amount for transfer3] <> '0.0' AND [Amount for transfer3] <> '' \r\n"
+//				+ "                     THEN '/' + [Amount for transfer3] ELSE '' END\r\n"
+//				+ "            ), \r\n"
+//				+ "        1, 1, '' )  \r\n"
+//				+ "    ));\r\n"
+//				+ "");
+
+		
+		
+
+
+
+		
+//		jdbctemplate.update("UPDATE Tbl_TofMaster\r\n"
+//				+ "SET Amt =\r\n"
+//				+ "    LTRIM(RTRIM(\r\n"
+//				+ "        CONCAT(\r\n"
+//				+ "            ISNULL([Amount for transfer1], ''),\r\n"
+//				+ "            CASE WHEN [Amount for transfer2] IS NOT NULL AND [Amount for transfer2] <> '' \r\n"
+//				+ "                THEN '/' + [Amount for transfer2] \r\n"
+//				+ "                ELSE '' END,\r\n"
+//				+ "            CASE WHEN [Amount for transfer3] IS NOT NULL AND [Amount for transfer3] <> '' \r\n"
+//				+ "                THEN '/' + [Amount for transfer3] \r\n"
+//				+ "                ELSE '' END\r\n"
+//				+ "        )\r\n"
+//				+ "    ));\r\n"
+//				+ "");
+		
+		
+	    jdbctemplate.update("update [payout].[dbo].[Tbl_TofMaster] set [Amount for transfer2]='0'  where [Target contract no2] is not null and  [Target contract no2]!='' and  [Amount for transfer2] is null");
+		
+		jdbctemplate.update("update [payout].[dbo].[Tbl_TofMaster] set [Amount for transfer3]='0'  where [Target contract no3] is not null and  [Target contract no3]!='' and  [Amount for transfer3] is null");
+		
+		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster]\r\n"
+				+ "SET Amt = \r\n"
+				+ "    COALESCE(CAST([Amount for transfer1] AS VARCHAR(20)), '') \r\n"
+				+ "  + CASE WHEN [Amount for transfer2] IS NOT NULL THEN '+' + CAST([Amount for transfer2] AS VARCHAR(20)) ELSE '' END\r\n"
+				+ "  + CASE WHEN [Amount for transfer3] IS NOT NULL THEN '+' + CAST([Amount for transfer3] AS VARCHAR(20)) ELSE '' END");
+		
+		jdbctemplate.update("update a set a.SuspenseAmt=b.Sacscurbal from [payout].[dbo].[Tbl_TofMaster] a ,[payout].[dbo].[tbl_TOFLPPS] b where a.PolicyNo=b.Contract_Number");
 
 		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster] SET SuspenseAmt = REPLACE(SuspenseAmt, '-', '' ) WHERE SuspenseAmt LIKE '%-%'");
 
-		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster] SET Status='LPPS' WHERE SuspenseAmt  is not null");
+		jdbctemplate.update("UPDATE [payout].[dbo].[Tbl_TofMaster] SET AC='LPPS' WHERE SuspenseAmt  is not null");
+	
+       	jdbctemplate.update("truncate table [payout].[dbo].[Tbl_TofHold] ");
 		
 		
-
-		
-//		jdbctemplate.update("insert into Tbl_TofMaster(HoldCallId,Hold_holddate,HoldTillDate,HoldAging,HoldContractNo,hold_source,HoldCalltype,\r\n"
-//				+ "HoldSubtype,Holdrecdby,HoldCalldesc,hold_Ownership,Holdepartment) select [call id],[hold date],[till date],Ageing,[contract no]\r\n"
-//				+ ",source,calltype,subtype,recvdby,calldesc,ownership,department from  [payout].[dbo].[holdfile]  WHERE NOT EXISTS "
-//				+ "(SELECT 1 FROM [payout].[dbo].[Tbl_TofMaster] m WHERE m.HoldCallId = t.Callid);");
-
-		jdbctemplate.update("truncate table [payout].[dbo].[Tbl_TofHold] ");
-
-		
-		jdbctemplate.update("insert into [payout].[dbo].[Tbl_TofHold] (CONTRACT_NO,CALL_ID,Hold_Date,Till_Date,Ageing,SOURCE,CALLTYPE,SUBTYPE,RECVDBY,CALLDESC,\r\n"
+         jdbctemplate.update("insert into [payout].[dbo].[Tbl_TofHold] (CONTRACT_NO,CALL_ID,Hold_Date,Till_Date,Ageing,SOURCE,CALLTYPE,SUBTYPE,RECVDBY,CALLDESC,\r\n"
 				+ "Ownership,Department,upldate,uplname) select [contract no],[call id],[hold date],[till date],Ageing,source,calltype,subtype,recvdby,calldesc,\r\n"
 				+ "ownership,department,upl_date,upl_name  from [payout].[dbo].[holdfile]");
 		
@@ -1234,19 +1355,17 @@ public class TOF_repoimpl implements TOFRepo {
 		
 		jdbctemplate.update("delete from [payout].[dbo].[Tbl_TofHold] where department='Branch'");
 		
-		jdbctemplate.update("update a set a.TOF_Call_ID=b.Callid from [payout].[dbo].[Tbl_TofHold] a ,[payout].[dbo].[Ti Report Upload] b where  a.CONTRACT_NO=b.Policyno");
+//		jdbctemplate.update("update a set a.TOF_Call_ID=b.Callid from [payout].[dbo].[Tbl_TofHold] a ,[payout].[dbo].[Ti Report Upload] b where  a.CONTRACT_NO=b.Policyno");
 		
 	
 		
-		jdbctemplate.update("");
+		jdbctemplate.update("update  a set a.CallId2=b.CALL_ID,a.SOURCE=b.SOURCE from [payout].[dbo].[Tbl_TofMaster] a , [payout].[dbo].[Tbl_TofHold] b where a.PolicyNo=b.CONTRACT_NO");
+	
+		jdbctemplate.update("update a set a.CustId=b.custid from [payout].[dbo].[Tbl_TofMaster] a,cncfile b where a.Callid=b.callid");
 		
-		jdbctemplate.update("");
+		jdbctemplate.update("update a set a.SuspenseAmt=b.suspenseamt,a.Status=b.policystatus,a.ProdCode=b.productCode from [payout].[dbo].[Tbl_TofMaster] a,[payout].[dbo].[BoTof] b where a.PolicyNo=b.contractno and (a.Subtype like '%Rein%')");
 		
-		jdbctemplate.update("");
-		
-		jdbctemplate.update("");
-		
-		jdbctemplate.update("");
+		jdbctemplate.update("update a set a.Status=b.policystatus,a.ProdCode=b.productCode from [payout].[dbo].[Tbl_TofMaster] a,[payout].[dbo].[BoTof] b where a.PolicyNo=b.contractno");
 		
 		jdbctemplate.update("");
 		

@@ -14,6 +14,8 @@ public interface Tofupl_repo {
 	
 	public String targetBoOutput(String query, List<MapSqlParameterSource> params);
 	
+
+	
 	String insertFirstApprover(String query);
 	
 	public List<String> approver1List();
@@ -29,6 +31,9 @@ public interface Tofupl_repo {
 	public String insertrecieptno(String sql, List<MapSqlParameterSource> paramList);
 
 	public String insertprn(String sql, List<MapSqlParameterSource> paramList);
+	
+	public String insertCncfile(String sql, List<MapSqlParameterSource> paramList);
+
 
 
 

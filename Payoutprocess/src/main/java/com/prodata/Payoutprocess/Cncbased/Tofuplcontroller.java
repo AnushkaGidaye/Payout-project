@@ -83,6 +83,10 @@ public class Tofuplcontroller {
 
 			fileProcessor = context.getBean(TofPrnUpl.class);
 
+		} else if ("Same_Day_CNC_Report".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(TofSameDayCncCont.class);
+
 		}
 
 		else {
@@ -138,6 +142,10 @@ public class Tofuplcontroller {
 		}else if (response.equals("lppsSucess")) {
 
 			model.addAttribute("validationMessage", "Lpps New File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("cncSucess")) {
+
+			model.addAttribute("validationMessage", "Same_Day_CNC_Report File Sucessfully Uploaded ...!");
 
 		}
 

@@ -392,7 +392,58 @@ public class Tofupl_impl implements Tofupl_service {
         paramList.add(param);
 
 	}
+	
 
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
+	@Override
+	public String sameDayCnc(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		jdbctemplate.update("truncate table [payout].[dbo].[Same_Day_CNC_Report]");
+		String sql = "insert into [payout].[dbo].[Same_Day_CNC_Report]([CallID], [RecvdDateTime], [CurrentDate], [Days], [CallType], [ContactedBy], [SubType], [CallCategory], [PolicyNo], [Owner], [Source], [callDesc], [CustID], [ApplicationNo], [CallStatus], [TAT], [ExpectedClosureDateTime], [RecvdBy], [RecvdTime], [Reference], [ProdCode], [NRI], [AgentID], [AdvisorName], [PolicyStatus], [GreenChannelPartner], [upl_name], [upl_date]) values (:contractno,:assignedid,:assignedname,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath,:productCode,:statCode,'"
+				+ username + "',(SELECT CAST( GETDATE() AS Date )))";
+		return tofrepo.insertCncfile(sql, paramList);
+	}
+
+	@Override
+	public void sameDayCnc(String callId, String recvdDateTime, String currentDate, String days, String callType,
+			String contactedBy, String subType, String callCategory, String policyNo, String owner, String source,
+			String callDesc, String custId, String applicationNo, String callStatus, String tat,
+			String expectedClosureDateTime, String recvdBy, String recvdTime, String reference, String prodCode,
+			String nri, String agentId, String advisorName, String policyStatus, String greenChannelPartner,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callId", callId);
+		param.addValue("recvdDateTime", recvdDateTime);
+		param.addValue("currentDate", currentDate);
+		param.addValue("days", days);
+		param.addValue("callType", callType);
+		param.addValue("contactedBy", contactedBy);
+		param.addValue("subType", subType);
+		param.addValue("callCategory", callCategory);
+		param.addValue("policyNo", policyNo);
+		param.addValue("owner", owner);
+		param.addValue("source", source);
+		param.addValue("callDesc", callDesc);
+		param.addValue("custId", custId);
+		param.addValue("applicationNo", applicationNo);
+		param.addValue("callStatus", callStatus);
+		param.addValue("tat", tat);
+		param.addValue("expectedClosureDateTime", expectedClosureDateTime);
+		param.addValue("recvdBy", recvdBy);
+		param.addValue("recvdTime", recvdTime);
+		param.addValue("reference", reference);
+		param.addValue("prodCode", prodCode);
+		param.addValue("nri", nri);
+		param.addValue("agentId", agentId);
+		param.addValue("advisorName", advisorName);
+		param.addValue("policyStatus", policyStatus);
+		param.addValue("greenChannelPartner", greenChannelPartner);
+        paramList.add(param);
+		
+	}
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
 	@Override
@@ -406,7 +457,6 @@ public class Tofupl_impl implements Tofupl_service {
 
 		return jdbctemplate.queryForList("select [Name] from [payout].[dbo].[Approver1]", String.class);
 
-//		return jdbctemplate.queryForList("select [Name] from [payout].[dbo].select [Name] from [payout].[dbo].[Approver1]", String.class);
 
 	}
 
@@ -493,6 +543,7 @@ public class Tofupl_impl implements Tofupl_service {
 				+ username + "',(SELECT CAST( GETDATE() AS Date )))";
 		return tofrepo.insertprn(sql, paramList);
 	}
+
 
 	
 }

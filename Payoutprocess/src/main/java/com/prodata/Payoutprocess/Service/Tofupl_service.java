@@ -49,16 +49,26 @@ public interface Tofupl_service {
 	public String insertbofile(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertbofile(String contractno, String assignedid, String assignedname, String clientnumber,
-			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,String productCode,String statCode,
-			List<MapSqlParameterSource> list);
+			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,
+			String productCode, String statCode, List<MapSqlParameterSource> list);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
 	public String targetBoOutput(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void targetBoOutput(String contractno, String assignedid, String assignedname, String clientnumber,
-			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,String productCode,String statCode,
-			List<MapSqlParameterSource> list);
+			String policystatus, Double suspenseamt, String custfullname, String custindicator, Double dateofdeath,
+			String productCode, String statCode, List<MapSqlParameterSource> list);
+
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+	public String sameDayCnc(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void sameDayCnc(String callId, String recvdDateTime, String currentDate, String days, String callType,
+			String contactedBy, String subType, String callCategory, String policyNo, String owner, String source,
+			String callDesc, String custId, String applicationNo, String callStatus, String tat,
+			String expectedClosureDateTime, String recvdBy, String recvdTime, String reference, String prodCode,
+			String nri, String agentId, String advisorName, String policyStatus, String greenChannelPartner,
+      List<MapSqlParameterSource> paramList);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -83,8 +93,5 @@ public interface Tofupl_service {
 	public void prnupl(String callid, String contractno, String prn, List<MapSqlParameterSource> paramList);
 
 	public String prnupl(List<MapSqlParameterSource> paramList, HttpSession s);
-
-
-
 
 }

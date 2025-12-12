@@ -105,8 +105,24 @@
 							<td class="mytest"><b> <input type="submit" id="upload"
 									class="upload" formmethod="post" value="Upload File"></b></td>
 						</tr>
+						
+
 					</table>
+
+				<div class="col-md-6 mb-4">
+    <div class="form-outline">
+        <input type="submit"
+               id="reUpload"
+               class="mybutton2"
+               formaction="../tofprocess/reupload"
+                formmethod="post"
+               value="Reupload File">
+    </div>
+</div>
+
 				</form>
+
+				
 				<br> <br>
 			</div>
 

@@ -9,6 +9,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,6 +22,9 @@ public class TofLppsCon implements FileProcessor {
 
 	@Autowired
 	Cncbasedupl_service cncbaseduplservice;
+	
+	@Autowired
+	JdbcTemplate jdbcTemplate;
 	
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -75,6 +79,8 @@ public class TofLppsCon implements FileProcessor {
 				
 			}
 			cncbaseduplservice.lppsTofFileUplaod(paramList, s);
+			
+			jdbcTemplate.update("UPDATE a set a.LPPS_Amount=ABS(b.Sacscurbal)  from [TI Report] a, [payout].[dbo].[tbl_TOFLPPS] b where a.Policyno=b.Contract_Number");
 //			cncbaseduplservice.query();
 		
 		} catch (Exception e) {

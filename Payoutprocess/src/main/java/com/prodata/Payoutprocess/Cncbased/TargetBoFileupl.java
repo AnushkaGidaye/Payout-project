@@ -53,7 +53,7 @@ public class TargetBoFileupl implements FileProcessor {
 				Double dateofdeath = row.getCell(8) != null ? row.getCell(8).getNumericCellValue() : 0;
 				String productCode = row.getCell(6) != null ? row.getCell(9).getStringCellValue() : "";
 				String statCode = row.getCell(7) != null ? row.getCell(10).getStringCellValue() : "";
-				
+
 //				List<String> targetcontractno = tofuplservices.targetcontractno();
 
 //				if (targetcontractno.contains(contractno)) {
@@ -61,50 +61,48 @@ public class TargetBoFileupl implements FileProcessor {
 //					return "BoMatch";
 //					
 //				}
-				
-				
 
 				tofuplservices.targetBoOutput(contractno, assignedid, assignedname, clientnumber, policystatus,
-						suspenseamt, custfullname, custindicator, dateofdeath,productCode,statCode, paramList);
+						suspenseamt, custfullname, custindicator, dateofdeath, productCode, statCode, paramList);
 			}
-			
-		
-			
+
 			tofuplservices.targetBoOutput(paramList, s);
-			
+
 			List<String> sourcecontractno = tofuplservices.sourcecontractno();
 
 			List<String> targetcontractno = tofuplservices.targetcontractno();
 
-			
 			if (sourcecontractno.equals(targetcontractno)) {
-			
-				return "BoMatch";
-			}	
-				
-			
-			jdbctemplate.update("update a set a.flag='Y'  from  [payout].[dbo].[TargetBoTof] a, [payout].[dbo].[BoTof] b  where a.contractno=b.contractno");
 
-			
-			jdbctemplate.update("update a set a.Target_Clientid = b.clientno, a.[Target_PolicyHolderName]=b.custfullname  from  [payout].[dbo].[TI Report] a, [payout].[dbo].[TargetBoTof] b  where a.Policyno=b.contractno");
-			
-			//-----------------------------file upload summary-----------------------------------------
+				return "BoMatch";
+			}
+
+			jdbctemplate.update(
+					"update a set a.flag='Y'  from  [payout].[dbo].[TargetBoTof] a, [payout].[dbo].[BoTof] b  where a.contractno=b.contractno");
+
+			jdbctemplate.update(
+					"update a set a.Target_Clientid = b.clientno, a.[Target_PolicyHolderName]=b.custfullname from [payout].[dbo].[TI Report] a, [payout].[dbo].[TargetBoTof] b  where a.Policyno=b.contractno");
+
+			// -----------------------------file upload
+			// summary-----------------------------------------
 
 			jdbctemplate.update(
 					"update a set Mapp_Flag ='Mapped' from TargetBoTof a, [TI Report] b where a.contractno=b.Policyno");
-			
-			
+
 			Integer totalcount = jdbctemplate.queryForObject(
-					"select count(*) from TargetBoTof where upl_date = convert(varchar, getdate(), 23)",Integer.class);
+					"select count(*) from TargetBoTof where upl_date = convert(varchar, getdate(), 23)", Integer.class);
 
 			Integer matchcount = jdbctemplate.queryForObject(
-					"select count(*) from TargetBoTof where upl_date = convert(varchar, getdate(), 23) and Mapp_Flag ='Mapped'",Integer.class);
+					"select count(*) from TargetBoTof where upl_date = convert(varchar, getdate(), 23) and Mapp_Flag ='Mapped'",
+					Integer.class);
 
 			Integer umatchcount = jdbctemplate.queryForObject(
-					"select count(*) from TargetBoTof where upl_date = convert(varchar, getdate(), 23) and Mapp_Flag is NULL",Integer.class);
+					"select count(*) from TargetBoTof where upl_date = convert(varchar, getdate(), 23) and Mapp_Flag is NULL",
+					Integer.class);
 
 			jdbctemplate.update(
-					"update Tof_FileUpload_Summary set Total_Count=?, Matched_Count=? , Unmatched_Count=? where File_Name='Target Bo Output'",totalcount,matchcount,umatchcount);
+					"update Tof_FileUpload_Summary set Total_Count=?, Matched_Count=? , Unmatched_Count=? where File_Name='Target Bo Output'",
+					totalcount, matchcount, umatchcount);
 
 			jdbctemplate.update("update TOF_FileName set flag='N' where FileName = 'Target Bo Output'");
 
