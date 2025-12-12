@@ -145,33 +145,33 @@ public class ToiReportFileupl implements FileProcessor {
 				String salestate = row.getCell(74) != null ? row.getCell(74).getStringCellValue() : "";
 				String approver = row.getCell(75) != null ? row.getCell(75).getStringCellValue() : "";
 				String approver2 = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
-//				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
+				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
 //				String approvaldnprenewal = row.getCell(78).getStringCellValue().equals("null") ? "" : row.getCell(78).getStringCellValue();
 //				String approvaldnprenewal = row.getCell(79) == null ? "" : row.getCell(79).getStringCellValue();
 				
-				String approvaldnprenewal = "";
-				Cell cell = row.getCell(79);
-
-				if (cell != null) {
-				    switch (cell.getCellType()) {
-				        case 1:
-				            approvaldnprenewal = cell.getStringCellValue();
-				            break;
-				        case 2:
-				            // If the numeric value is actually an integer or double
-				            approvaldnprenewal = String.valueOf(cell.getNumericCellValue());
-				            break;
-				        case 3:
-				            approvaldnprenewal = String.valueOf(cell.getBooleanCellValue());
-				            break;
-				        case 4:
-				            // Evaluate the formula result properly
-				            approvaldnprenewal = cell.getCellFormula();
-				            break;
-				        default:
-				            approvaldnprenewal = "";
-				    }
-				}
+//				String approvaldnprenewal = "";
+//				Cell cell = row.getCell(78);
+//
+//				if (cell != null) {
+//				    switch (cell.getCellType()) {
+//				        case 1:
+//				            approvaldnprenewal = cell.getStringCellValue();
+//				            break;
+//				        case 2:
+//				            // If the numeric value is actually an integer or double
+//				            approvaldnprenewal = String.valueOf(cell.getNumericCellValue());
+//				            break;
+//				        case 3:
+//				            approvaldnprenewal = String.valueOf(cell.getBooleanCellValue());
+//				            break;
+//				        case 4:
+//				            // Evaluate the formula result properly
+//				            approvaldnprenewal = cell.getCellFormula();
+//				            break;
+//				        default:
+//				            approvaldnprenewal = "";
+//				    }
+//				}
 
 				
 //				String approvaldnprenewal = row.getCell(79) == null ? "" : row.getCell(79).getRawValue();
@@ -238,9 +238,9 @@ public class ToiReportFileupl implements FileProcessor {
 			
 			tofuplservices.insertToiReport(paramList, s);
 			
-		      jdbctemplate.update("delete from [Ti Report Upload] where Subtype='Freelook Refund - Salvage'");
+		    jdbctemplate.update("delete from [Ti Report Upload] where Subtype='Freelook Refund - Salvage'");
 				
-			jdbctemplate.update("delete from [Ti Report Upload] where Callsource in ('SRU','Central Misselling')");
+			jdbctemplate.update("delete from [Ti Report Upload] where Callsource in ('SRU','Central Misselling','Finops')");
 			tofuplservices.tioreportquery();
 
 		} catch (Exception e) {

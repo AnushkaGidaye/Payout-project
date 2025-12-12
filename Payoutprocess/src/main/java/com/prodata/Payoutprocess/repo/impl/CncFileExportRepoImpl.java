@@ -11,6 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.model.ExRefundModel;
 import com.prodata.Payoutprocess.model.ExportCncFile;
 import com.prodata.Payoutprocess.repo.CncFileExportRepo;
 
@@ -188,6 +189,29 @@ public class CncFileExportRepoImpl implements CncFileExportRepo {
 			}
 		});
 	}
+	
+	@Override
+	public List<ExRefundModel> exRefundfile(String startdate, String enddate) {
+
+		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CallLogDate,DisbursalDate,Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where convert(date,DisbursalDate,105)  between '"+ startdate + "' and '" + enddate + "'";
+		
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExRefundModel>>() {
+			@Override
+			public List<ExRefundModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExRefundModel> studentList = new ArrayList<ExRefundModel>();
+				while (rs.next()) {
+					ExRefundModel student = new ExRefundModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
 
 	@Override
 	public List<ExportCncFile> Legal() {
@@ -261,5 +285,6 @@ public class CncFileExportRepoImpl implements CncFileExportRepo {
 			}
 		});
 	}
+
 
 }

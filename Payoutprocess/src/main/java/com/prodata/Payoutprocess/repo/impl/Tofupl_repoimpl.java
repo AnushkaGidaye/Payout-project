@@ -93,6 +93,12 @@ public class Tofupl_repoimpl implements Tofupl_repo {
 		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
 		return rowAff.toString();
 	}
+
+	@Override
+	public String insertCncfile(String sql, List<MapSqlParameterSource> paramList) {
+		int[] rowAff = jdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+		return rowAff.toString();
+	}
 	
 	
 }

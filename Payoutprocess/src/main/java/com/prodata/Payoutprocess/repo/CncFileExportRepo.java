@@ -2,6 +2,8 @@ package com.prodata.Payoutprocess.repo;
 
 import java.util.List;
 
+import com.prodata.Payoutprocess.model.BankRejectionCasesConsoModel;
+import com.prodata.Payoutprocess.model.ExRefundModel;
 import com.prodata.Payoutprocess.model.ExportCncFile;
 
 public interface CncFileExportRepo {
@@ -19,10 +21,15 @@ public interface CncFileExportRepo {
 	List<ExportCncFile> GroupandI_Bank();
 
 	List<ExportCncFile> Ex_Refund();
+	
+	List<ExRefundModel> exRefundfile(String startdate, String enddate);
+
 
 	List<ExportCncFile> Legal();
 
 	List<ExportCncFile> Cheq_reprocessing_revalidation();
 
 	List<ExportCncFile> Other(String param);
+	
+	
 }

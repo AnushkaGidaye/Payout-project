@@ -1554,7 +1554,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ "    T30_KYCName, T30_namediscripancy, T30_onersaccno, T30_onersifsc, T30_ProcessDate, T30_Remarks,\r\n"
 					+ "    T30_sheet_BeneName, T30_SheetUplDate, detachment_status, detachment_done_flag,\r\n"
 					+ "    MakerCheckerStatus, checkername, Tagging, Contract_Status, productcode, statcode,\r\n"
-					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus\r\n" + ")\r\n" + "SELECT \r\n"
+					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus,calldesc30,recvd30\r\n" + ")\r\n" + "SELECT \r\n"
 					+ "    contractno, maturitydate,ifsccode30,type, appno, calldesc, recvd, epmac, truefasle, mandaterefno,\r\n"
 					+ "    reqntype, effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1,\r\n"
 					+ "    mode, nmcode, deathdate, srcebus, trusteeclientid, trusteename, assigneeid, assigneename,\r\n"
@@ -1579,7 +1579,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ "    T30_KYCName, T30_namediscripancy, T30_onersaccno, T30_onersifsc, T30_ProcessDate, T30_Remarks,\r\n"
 					+ "    T30_sheet_BeneName, T30_SheetUplDate, detachment_status, detachment_done_flag,\r\n"
 					+ "    MakerCheckerStatus, checkername, Tagging, Contract_Status, productcode, statcode,\r\n"
-					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus\r\n"
+					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus,calldesc30,recvd30\r\n"
 					+ "FROM [payout].[dbo].[tbl_payoutfileT30] c\r\n" + "WHERE NOT EXISTS (\r\n" + "SELECT 1 \r\n"
 					+ "FROM [payout].[dbo].[tbl_payoutfileT04] s \r\n" + "WHERE s.contractno = c.contractno \r\n"
 					+ "AND TRY_CONVERT(date,maturitydate,105) != '" + DateT01 + "'  ) \r\n" + "and\r\n"
@@ -2054,9 +2054,14 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks,T04_discripancyreason=T30_discripancyreason where T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 			
 			
+
 			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04] is not null and [calldesc04] is not  null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 	
-			
+			// changes query for 11-12-2025
+//			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks where [recvd04]=recvd30 and [calldesc04]=calldesc30  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+
+//			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04]=recvd30 and [calldesc04]=calldesc30 and T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='No Mandate',T04_Remarks='No Mandate' where T30_finalRemarks='Discrepancy' and recvd is null and calldesc is null and [T04_AccNo] is null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='No Mandate',T04_Remarks='No Mandate' where recvd is null and calldesc is null and [T04_AccNo] is null and  convert(date,maturitydate,105) = '" + DateT01 + "'");

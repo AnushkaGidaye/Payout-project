@@ -39,9 +39,12 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 
 	@Override
 	public List<ExportTOFPaymentAuthorization> paymentauthorization(String startdate, String enddate) {
-
+		
 		final String query = "select PRN_Number,Policyno,[Amount for transfer1] FROM [payout].[dbo].[TI Report] where current_Status='OK TO PROCESS' and TOFDoneDate between '"
 				+ startdate + "' and '" + enddate + "'";
+
+//		final String query = "select PRN_Number,Policyno,[Amount for transfer1] FROM [payout].[dbo].[TI Report] where current_Status='OK TO PROCESS' and TOFDoneDate between '"
+//				+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportTOFPaymentAuthorization>>() {
 			@Override
@@ -61,9 +64,15 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 	@Override
 	public List<ExportTOFPaymentCreation> paymentcreation(String startdate, String enddate) {
 
+//		jdbcTemplate.update(
+//				"update [TI Report] set Instructions='TOF PROCESS CASE CALL ID_'+Callid where current_Status = 'OK TO PROCESS' and Policy_Status in ('SU','PW') and TOFDoneDate between '"
+//						+ startdate + "' and '" + enddate + "'");
+//		
+		// strat tem to 29-11-2025
 		jdbcTemplate.update(
-				"update [TI Report] set Instructions='TOF PROCESS CASE CALL ID_'+Callid where current_Status = 'OK TO PROCESS' and Policy_Status in ('SU','PW') and TOFDoneDate between '"
+				"update [TI Report] set Instructions='TOF PROCESS CASE CALL ID_'+Callid where Policy_Status in ('SU','PW') and TOFDoneDate between '"
 						+ startdate + "' and '" + enddate + "'");
+		
 //		jdbcTemplate.update(
 //				"update [TI Report] set current_Status='PAYMENT CREATE FOR TDS CONFIRMATION' where current_Status = 'OK TO PROCESS' and Policy_Status in ('SU','PW') and TOFDoneDate between '"
 //						+ startdate + "' and '" + enddate + "'");
@@ -546,7 +555,7 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 //		
 //		
 
-		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
+		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNoDPTFresh,Amt,Remark,Reason,"
 				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
 				+ "from Tbl_TofMaster where   Subtype='Direct Policy Transfer' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
 		
@@ -588,7 +597,7 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 //		System.out.println(" "+query);
 
 
-		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
+		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNoDPTFresh,Amt,Remark,Reason,"
 				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
 				+ "from Tbl_TofMaster where   Subtype like '%Rein%' and upl_date  between '"+ startdate + "' and '" + enddate + "'";
 		
@@ -675,7 +684,7 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 //		
 //		System.out.println(" "+query);
 
-		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,TargetNo,Amt,Remark,Reason,"
+		final String query = "select Callid,DateAssign,SubType,CallSource,PolicyNo,AdvisorName,MergeTargetPol,Amt,Remark,Reason,"
 				+ "Approval,TOFForm,Name,SuspenseAmt,Status,AC,PRN,TDS,CallId2,Source,Remark2,ProdCode,ReceiptNo,CustId "
 				+ "from Tbl_TofMaster where SubType not in ('Direct Policy Transfer','Payout Chq Towards Reinvestment','Payout chq towards Lapse Reinstatement') and upl_date  between '"+ startdate + "' and '" + enddate + "'";
 		

@@ -12,6 +12,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +38,10 @@ public class TOFcontroller {
 	
 	@Autowired
 	TOFRepo tofrepo;
+	
+
+	@Autowired
+	JdbcTemplate jdbctemplate;
 
 	@GetMapping("/tofpage")
 	public String tofcases(HttpSession s) {
@@ -136,7 +141,7 @@ public class TOFcontroller {
 	@GetMapping("/managerqueuecases")
 	public String managerqueuecases(Model m) {
 
-		try {
+    		try {
 
 			int countmanagerqueue = tofservices.tofmanagerqueuecasecount();
 			List<Tof_model> listofmanagerqueue = tofservices.tofmanagerqueuelist();
@@ -345,8 +350,12 @@ public class TOFcontroller {
 //		}
 
 			tofservices.updateuser(policyno, callid, nameRemark, username);
+			
+			
 
 			List<Tof_model> list = tofservices.display(policyno, callid, nameRemark, username);
+			
+			
 			List<String> stateheadname = tofservices.stateheadname();
 			List<String> approverDBList1 = tofservices.approver1List();
 			List<String> approverDBList2 = tofservices.approver2List();
@@ -361,6 +370,8 @@ public class TOFcontroller {
 			m.addAttribute("dnpapproverDBList", dnpapproverDBList);
 			m.addAttribute("DiscRemark", DiscRemark);
 			m.addAttribute("glcode", glcode);
+			
+			System.out.println("this is list  "+list);
 			return "Tof_process1";
 		}
 
@@ -509,6 +520,20 @@ public class TOFcontroller {
 
 		return "Tofpage";
 	}
+	
+//	@GetMapping("/reUploadfile")
+//	public String reUpload(Model m) {
+//		
+//
+//		tofservices.reupload();
+//		List<String> filename = tofservices.toffilename();
+//		s.setAttribute("filename", filename);
+//
+//		
+//		return "Tofpage";
+//
+//	}
+//	
 	
 	
 	@GetMapping("/excuteQuery")
