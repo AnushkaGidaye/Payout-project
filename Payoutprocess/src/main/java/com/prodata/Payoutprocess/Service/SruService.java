@@ -9,7 +9,6 @@ import com.prodata.Payoutprocess.model.SruModel;
 import com.prodata.Payoutprocess.model.UserModel;
 
 public interface SruService {
-	
 
 	List<String> fetchdiscripancytag();
 
@@ -62,18 +61,18 @@ public interface SruService {
 	List<SruModel> searchNameChecking(HttpSession s, String policyno);
 
 	List<SruModel> searchOthers(HttpSession s, String policyno);
-	
-	//----------------------------------------------------------------------------------------------------------------
+
+	// ----------------------------------------------------------------------------------------------------------------
 	List<UserModel> userlist(UserModel user, HttpSession s);
-	
+
 	List<UserModel> loginusername(UserModel user, HttpSession s);
 
 	int SruWebEftResolveCount(HttpSession s);
-	
+
 	List<SruModel> sruWebEftResolveList(HttpSession s);
 
 	boolean insertSruDataSplit(SruModel assignment, String policyno, String callId, HttpSession s);
 
-
+	List<String> paymentmode();
 
 }

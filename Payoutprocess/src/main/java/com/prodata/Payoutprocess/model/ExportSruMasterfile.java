@@ -4,16 +4,21 @@ public class ExportSruMasterfile {
 
 	String mailrecdate, aging, productcode, subtype, callid, policyno, clientid, clientname, paymentreason, gltype,
 			finalamt, bankaccno, ifsc, nmcode, mode, onersstatus, remarks, assigneeRemark, prn, holdreason, hold_callId,
-			utrn, lotNumber;
+			utrn, lotNumber, assignmentDate, appno, rcvdby, name, disbursaldate, eftReqson, authorize;
 
-	public ExportSruMasterfile(String mailrecdate, String aging, String lotNumber, String productcode, String subtype,
-			String callid, String policyno, String clientid, String clientname, String paymentreason, String gltype,
-			String finalamt, String bankaccno, String ifsc, String nmcode, String mode, String onersstatus,
-			String remarks, String assigneeRemark, String prn, String holdreason, String hold_callId, String utrn) {
+	public ExportSruMasterfile(String mailrecdate, String assignmentDate, String aging, String appno, String lotNumber,
+			String rcvdby, String productcode, String subtype, String callid, String policyno, String clientid,
+			String clientname, String paymentreason, String gltype, String finalamt, String bankaccno, String ifsc,
+			String nmcode, String mode, String onersstatus, String remarks, String assigneeRemark, String prn,
+			String holdreason, String hold_callId, String name, String disbursaldate, String eftReqson,
+			String authorize) {
 		super();
 		this.mailrecdate = mailrecdate;
+		this.assignmentDate = assignmentDate;
 		this.aging = aging;
+		this.appno = appno;
 		this.lotNumber = lotNumber;
+		this.rcvdby = rcvdby;
 		this.productcode = productcode;
 		this.subtype = subtype;
 		this.callid = callid;
@@ -33,15 +38,11 @@ public class ExportSruMasterfile {
 		this.prn = prn;
 		this.holdreason = holdreason;
 		this.hold_callId = hold_callId;
-		this.utrn = utrn;
-	}
+		this.name = name;
+		this.disbursaldate = disbursaldate;
+		this.eftReqson = eftReqson;
+		this.authorize = authorize;
 
-	public String getLotNumber() {
-		return lotNumber;
-	}
-
-	public void setLotNumber(String lotNumber) {
-		this.lotNumber = lotNumber;
 	}
 
 	public String getMailrecdate() {
@@ -220,6 +221,70 @@ public class ExportSruMasterfile {
 		this.utrn = utrn;
 	}
 
+	public String getLotNumber() {
+		return lotNumber;
+	}
+
+	public void setLotNumber(String lotNumber) {
+		this.lotNumber = lotNumber;
+	}
+
+	public String getAssignmentDate() {
+		return assignmentDate;
+	}
+
+	public void setAssignmentDate(String assignmentDate) {
+		this.assignmentDate = assignmentDate;
+	}
+
+	public String getAppno() {
+		return appno;
+	}
+
+	public void setAppno(String appno) {
+		this.appno = appno;
+	}
+
+	public String getRcvdby() {
+		return rcvdby;
+	}
+
+	public void setRcvdby(String rcvdby) {
+		this.rcvdby = rcvdby;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getDisbursaldate() {
+		return disbursaldate;
+	}
+
+	public void setDisbursaldate(String disbursaldate) {
+		this.disbursaldate = disbursaldate;
+	}
+
+	public String getEftReqson() {
+		return eftReqson;
+	}
+
+	public void setEftReqson(String eftReqson) {
+		this.eftReqson = eftReqson;
+	}
+
+	public String getAuthorize() {
+		return authorize;
+	}
+
+	public void setAuthorize(String authorize) {
+		this.authorize = authorize;
+	}
+
 	@Override
 	public String toString() {
 		return "ExportSruMasterfile [mailrecdate=" + mailrecdate + ", aging=" + aging + ", productcode=" + productcode
@@ -228,7 +293,9 @@ public class ExportSruMasterfile {
 				+ ", finalamt=" + finalamt + ", bankaccno=" + bankaccno + ", ifsc=" + ifsc + ", nmcode=" + nmcode
 				+ ", mode=" + mode + ", onersstatus=" + onersstatus + ", remarks=" + remarks + ", assigneeRemark="
 				+ assigneeRemark + ", prn=" + prn + ", holdreason=" + holdreason + ", hold_callId=" + hold_callId
-				+ ", utrn=" + utrn + ", lotNumber=" + lotNumber + "]";
+				+ ", utrn=" + utrn + ", lotNumber=" + lotNumber + ", assignmentDate=" + assignmentDate + ", appno="
+				+ appno + ", rcvdby=" + rcvdby + ", name=" + name + ", disbursaldate=" + disbursaldate + ", eftReqson="
+				+ eftReqson + ", authorize=" + authorize + "]";
 	}
 
 }

@@ -34,6 +34,11 @@ public class SruRepoImpl implements SruRepo {
 	}
 
 	@Override
+	public List<String> paymentmode() {
+		return jdbctemplate.queryForList("select paymentreason from paymentreason_SRU", String.class);
+	}
+
+	@Override
 	public String insertSplitPayment(SruModel assignment, HttpSession s) {
 
 		try {
@@ -1082,7 +1087,7 @@ public class SruRepoImpl implements SruRepo {
 				"SELECT ID FROM [payout].[dbo].[sru_masterfile] where policyno=? and callid=? and bankaccno=?",
 				String.class, sru.getPolicyno(), sru.getCallid(), sru.getAccountnumber());
 
-		//System.out.println(count + "count");
+		// System.out.println(count + "count");
 		return count;
 
 	}

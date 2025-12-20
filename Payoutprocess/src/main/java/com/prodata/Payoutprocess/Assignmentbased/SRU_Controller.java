@@ -332,7 +332,7 @@ public class SRU_Controller {
 		return null;
 
 	}
-	
+
 	@PostMapping("/backSruhome")
 	public String backSruhome(@RequestParam("status") String status) {
 
@@ -397,10 +397,12 @@ public class SRU_Controller {
 
 			List<SruModel> policylist = assignmentservice.fetchSruPolicy(policyNo, s, callId, Id, split);
 			List<String> displaydata = assignmentservice.fetchdiscripancytag();
+			List<String> paymentmode = assignmentservice.paymentmode();
 
 			m.addAttribute("policylist", policylist);
 			m.addAttribute("displaydata", displaydata);
 			s.setAttribute("currentdate", currentdate);
+			s.setAttribute("paymentmode", paymentmode);
 
 			return "sru";
 
@@ -452,17 +454,18 @@ public class SRU_Controller {
 	@PostMapping("/savesplitpooja")
 	public String savesplitpooja(@ModelAttribute DiscrepancyModel discrepancy, @ModelAttribute SruModel assignment,
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callId,
-			@RequestParam("status") String status, Model m, HttpSession s, RedirectAttributes attributes) {try {
+			@RequestParam("status") String status, Model m, HttpSession s, RedirectAttributes attributes) {
+		try {
 
-				String sr = assignment.getId();
+			String sr = assignment.getId();
 
-				if (status.equals("dePool")) {
+			if (status.equals("dePool")) {
 
-					assignmentservice.insertSruDataSplit(assignment, policyno, callId, s);
+				assignmentservice.insertSruDataSplit(assignment, policyno, callId, s);
 
-					return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
+				return "redirect:/SruProcess/policyDetailsSru?policyno=" + policyno + "&callid=" + callId + "&Id=" + sr;
 
-				} 
+			}
 //				else if (status.equals("discrepancyPool")) {
 //
 //					assignmentservice.insertSruData(assignment, policyno);
@@ -477,14 +480,64 @@ public class SRU_Controller {
 //
 //				}
 
-			} catch (Exception e) {
+		} catch (Exception e) {
 
-				e.printStackTrace();
+			e.printStackTrace();
+		}
+
+		return null;
+
+	}
+
+	@GetMapping("/reassignSru")
+	public String reassignSru(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callId,
+			@RequestParam("Id") String Id, Model m, HttpSession s,
+			@RequestParam(name = "split", defaultValue = "NULL") String split) {
+
+		try {
+
+			if ("Split".equals(split)) {
+
+				String currentStatus = jdbctemplate
+						.queryForObject("select CurrentStatus from [payout].[dbo].[sru_masterfile] where policyno='"
+								+ policyNo + "' and splitpayment = 'Split'", String.class);
+
+				m.addAttribute("currentStatus", currentStatus);
+
+			} else {
+
+				String currentStatus = jdbctemplate
+						.queryForObject("select CurrentStatus from [payout].[dbo].[sru_masterfile] where policyno='"
+								+ policyNo + "' and callid='" + callId + "' and splitpayment is NULL", String.class);
+
+				m.addAttribute("currentStatus", currentStatus);
+
 			}
 
-			return null;
+			// cheque
+			String currentdate = jdbctemplate.queryForObject(
+					"declare @Existingdate datetime Set @Existingdate=GETDATE() Select CONVERT(varchar,@Existingdate,105) as [DD-MM-YY]",
+					String.class);
 
+			List<SruModel> policylist = assignmentservice.fetchSruPolicy(policyNo, s, callId, Id, split);
+			List<String> displaydata = assignmentservice.fetchdiscripancytag();
+			List<String> paymentmode = assignmentservice.paymentmode();
+
+			m.addAttribute("policylist", policylist);
+			m.addAttribute("displaydata", displaydata);
+			s.setAttribute("currentdate", currentdate);
+			s.setAttribute("paymentmode", paymentmode);
+
+			return "SRU-ReAssigncases";
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
 		}
+
+		return "SRU-ReAssigncases";
+
+	}
 
 	// ================================================================================================================================================================================================================
 

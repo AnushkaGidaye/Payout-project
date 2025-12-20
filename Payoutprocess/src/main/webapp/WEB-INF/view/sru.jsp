@@ -68,9 +68,6 @@
 									<input type="hidden" name="id" id="id" class="readonly"
 										readonly value="${policylist.getId() }">
 
-
-
-
 									<tr>
 										<td><b>Call Id </b></td>
 										<td style="padding-left: 10px;"><input type="text"
@@ -460,52 +457,20 @@
 
 									<tr>
 										<td><b>Payment Reason </b></td>
-										<td style="padding-left: 10px;">
-											<!-- 										<input type="text" --> <%-- 											value="${policylist.getPaymentreason() }" class="readonly" --%>
-											<!-- 											readonly name="paymentreason" id="paymentreason" tabindex=8 -->
-											<!-- 											autocomplete="off"><label id="radiobtnreason"><input -->
-											<!-- 												type="radio" id="yesPaymentReason" name="radioPaymentReason" -->
-											<!-- 												value="Yes" style="width: 30px">Yes <input -->
-											<!-- 												style="width: 30px" type="radio" id="noPaymentReason" -->
-											<!-- 												name="radioPaymentReason" value="No" checked>No</label> -->
+										<td style="padding-left: 10px;"><select
+											name="paymentreason" id="paymentreason" style="width: 185px">
+												<c:forEach var="mode" items="${paymentmode}">
+													<option value="${mode}">${mode}</option>
+												</c:forEach>
 
-											<select name="paymentreason" id="paymentreason"
-											style="width: 185px">
-												<option value="${policylist.getPaymentreason() }">----
-													Select ----</option>
-												<option value="CFI" id="cfi">CFI</option>
-												<option value="DeclinedS" id="declined">Declined</option>
-												<option value="FL" id="fl">FL</option>
-												<option value="ForeClosed" id="foreClosed">ForeClosed</option>
-												<option value="In force" id="inforce">In force</option>
-												<option value="Lapsed" id="lapsed">Lapsed</option>
-												<option value="Matured" id="matured">Matured</option>
-												<option value="NA" id="na">NA</option>
-												<option value="Paid up" id="paidup">Paid up</option>
-												<option value="Pol. Disc" id="poldisc">Pol. Disc</option>
-												<option value="postpone" id="postpone">postpone</option>
-												<option value="Proposal" id="proposal">Proposal</option>
-												<option value="SU" id="su">SU</option>
-												<option value="Vested" id="vested">Vested</option>
-												<option value="Withdrawn" id="withdrawn">Withdrawn</option>
 
-										</select>
-
-										</td>
+										</select></td>
 									</tr>
 
 									<tr>
 										<td><b>Payment Type </b></td>
-										<td style="padding-left: 10px;">
-											<!-- 										<input type="text" --> <%-- 											value="${policylist.getPaymenttype() }" tabindex=9 --%>
-											<!-- 											class="readonly" readonly name="paymenttype" id="paymenttype" -->
-											<!-- 											autocomplete="off"> --> <!-- 											 <label id="radiobtntype"> <input -->
-											<!-- 												type="radio" id="yesPaymentType" name="radioPaymentType" -->
-											<!-- 												value="Yes" style="width: 30px">Yes <input -->
-											<!-- 												style="width: 30px" type="radio" id="noPaymentType" -->
-											<!-- 												name="radioPaymentType" value="No" checked>No -->
-											<!-- 										</label> --> <select name="paymenttype"
-											id="paymenttype" style="width: 185px">
+										<td style="padding-left: 10px;"><select
+											name="paymenttype" id="paymenttype" style="width: 185px">
 												<option value="select">---- Select ----</option>
 												<option value="LP S" id="lps">LP S</option>
 												<option value="LP PS" id="lpps">LP PS</option>
@@ -515,10 +480,7 @@
 												<option value="LP FR" id="lpfr">LP FR</option>
 												<option value="LP PL" id="lppl">LP PL</option>
 
-										</select>
-
-
-										</td>
+										</select></td>
 									</tr>
 									<tr>
 										<td><b>Remark </b></td>
