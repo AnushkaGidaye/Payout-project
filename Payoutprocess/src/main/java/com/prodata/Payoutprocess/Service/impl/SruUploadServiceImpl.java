@@ -230,12 +230,34 @@ public class SruUploadServiceImpl implements SruUploadService {
 
 		jdbctemplate.update(
 				"update a set a.remarks='Assign to SRU' , a.flag='Y' , a.CurrentStatus='DE POOL' FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[sru_UploadFile] b where a.policyno=b.policyno and a.callid=b.callid and a.CurrentStatus='DISCREPANCY POOL'");
+
+//		jdbctemplate.update("");
+
 		jdbctemplate.update(
 				"update a set a.remarks='Assign to SRU' FROM [payout].[dbo].[sru_UploadFile] a,[payout].[dbo].sru_masterfile b where a.policyno=b.policyno and a.callid=b.callid and b.CurrentStatus='DISCREPANCY POOL'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[sru_UploadFile] set remarks = 'Fresh Case' , CurrentStatus='DE POOL' , flag='Y' where remarks is NULL");
-		jdbctemplate.update(
-				"insert into [payout].[dbo].[sru_masterfile] ([callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,productcode) select [callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,prodcode from [payout].[dbo].[sru_UploadFile] where remarks = 'Fresh Case'");
+
+		// jdbctemplate.update(
+//				"insert into [payout].[dbo].[sru_masterfile] ([callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,productcode) select [callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],[assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],[recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],[tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],[status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],[phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,prodcode from [payout].[dbo].[sru_UploadFile] where remarks = 'Fresh Case'");
+
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[sru_masterfile]\r\n" + "(\r\n"
+				+ "    [callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],\r\n"
+				+ "    [assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],\r\n"
+				+ "    [recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],\r\n"
+				+ "    [tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],\r\n"
+				+ "    [status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],\r\n"
+				+ "    [phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,productcode\r\n"
+				+ ")\r\n" + "SELECT \r\n"
+				+ "    [callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],\r\n"
+				+ "    [assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],\r\n"
+				+ "    [recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],\r\n"
+				+ "    [tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],\r\n"
+				+ "    [status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],\r\n"
+				+ "    [phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,prodcode\r\n"
+				+ "FROM [payout].[dbo].[sru_UploadFile] U\r\n" + "WHERE remarks = 'Fresh Case'\r\n"
+				+ "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n" + "    FROM [payout].[dbo].[sru_masterfile] M\r\n"
+				+ "    WHERE M.callid = U.callid\r\n" + ");\r\n" + "");
 
 //		String LotNumber = jdbctemplate.queryForObject("SELECT MAX(lotNumberNumeric) FROM sru_masterfile ",
 //				String.class);

@@ -61,28 +61,25 @@ public interface SruRepo {
 	List<SruModel> searchNameChecking(HttpSession s, String policyno);
 
 	List<SruModel> searchOthers(HttpSession s, String policyno);
-	
-	//-----------------------------------------------------------------------------------------------------------------
-	
+
+	// -----------------------------------------------------------------------------------------------------------------
+
 	List<UserModel> userlist(UserModel user, HttpSession s);
-	
+
 	List<UserModel> loginusername(UserModel user, HttpSession s);
-	
+
 	int sruWebEftResolveCount(HttpSession s);
-	
+
 	List<SruModel> sruWebEftResolveList(HttpSession s);
 
-	String updateSplitDiscrepancy(SruModel sru,HttpSession s);
+	String updateSplitDiscrepancy(SruModel sru, HttpSession s);
 
-	String updateSplitPayment(SruModel sru,HttpSession s);
-
+	String updateSplitPayment(SruModel sru, HttpSession s);
 
 	boolean insertSruDataSplit(SruModel assignment, String policyno, String callId, HttpSession s);
-	
+
+	List<String> paymentmode();
+
 //	/List<SruModel> sruWebEftResolveList(HttpSession s);
-
-
-
-
 
 }

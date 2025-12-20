@@ -15,7 +15,6 @@ import com.prodata.Payoutprocess.repo.SruRepo;
 
 @Service
 public class SruServiceImpl implements SruService {
-	
 
 	@Autowired
 	SruRepo assignmentbasedrepo;
@@ -26,14 +25,19 @@ public class SruServiceImpl implements SruService {
 	}
 
 	@Override
+	public List<String> paymentmode() {
+		return assignmentbasedrepo.paymentmode();
+	}
+
+	@Override
 	public boolean insertSruData(SruModel assignment, String policyno) {
 		return assignmentbasedrepo.insertSruData(assignment, policyno);
 	}
-	
+
 	@Override
 	public boolean insertSruDataSplit(SruModel assignment, String policyno, String callId, HttpSession s) {
-		return assignmentbasedrepo.insertSruDataSplit(assignment, policyno,callId,s);
-		}
+		return assignmentbasedrepo.insertSruDataSplit(assignment, policyno, callId, s);
+	}
 
 	@Override
 	public boolean insertNameChecking(SruModel assignment, String policyno) {
@@ -124,22 +128,20 @@ public class SruServiceImpl implements SruService {
 	public List<UserModel> userlist(UserModel user, HttpSession s) {
 		return assignmentbasedrepo.userlist(user, s);
 	}
-	
+
 	@Override
 	public List<UserModel> loginusername(UserModel user, HttpSession s) {
 		return assignmentbasedrepo.loginusername(user, s);
 	}
-	
+
 	@Override
 	public int SruWebEftResolveCount(HttpSession s) {
-		return assignmentbasedrepo.sruWebEftResolveCount(s);	
+		return assignmentbasedrepo.sruWebEftResolveCount(s);
 	}
 
 	@Override
 	public List<SruModel> sruWebEftResolveList(HttpSession s) {
 		return assignmentbasedrepo.sruWebEftResolveList(s);
 	}
-
-	
 
 }

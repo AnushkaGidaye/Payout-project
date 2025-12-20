@@ -99,10 +99,10 @@ public class ReOneAuthentication_Export implements ExportProcessor {
 		headerCell4.setCellValue("IFSC_CODE");
 		headerCell4.setCellStyle(style);
 
-		headerCell5.setCellValue("ADDITIONAL_REF_NO");
+		headerCell5.setCellValue("PAYMENT REASON");
 		headerCell5.setCellStyle(style);
 
-		headerCell6.setCellValue("PAYMENT REASON");
+		headerCell6.setCellValue("OVD_DOCUMENTS");
 		headerCell6.setCellStyle(style);
 
 		List<Export_Re1authentication> transactionList = assignmentbasedservice.re1exportfile();
