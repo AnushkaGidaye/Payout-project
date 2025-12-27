@@ -52,37 +52,37 @@ public class ExRefundController {
 
 	
 	
-	@PostMapping("/exportfile")
-	public ResponseEntity<InputStreamResource> Exportfile(
-			@RequestParam("dropdown") String dropdown, Model model,
-			@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate, HttpSession s)
-			throws IOException, IndexOutOfBoundsException {
-
-		ResponseEntity<InputStreamResource> response = null;
-		try {
-
-			
-			Exportprocess export = null;
-		
-			if (dropdown.equalsIgnoreCase(dropdown)) {   // done
-
-				export = context.getBean(ExRefundExportFile.class);
-
-//			} else if ("Stale Reversal".equalsIgnoreCase(chequeddropdown)) { // done (Check Query Condition)
+//	@PostMapping("/exportfile")
+//	public ResponseEntity<InputStreamResource> Exportfile(
+//			@RequestParam("dropdown") String dropdown, Model model,
+//			@RequestParam("startdate") String startdate, @RequestParam("enddate") String enddate, HttpSession s)
+//			throws IOException, IndexOutOfBoundsException {
 //
-//				export = context.getBean(ChequeStaleReversalExport.class);
-
-			}
-		
-			response = export.fileexport(startdate, enddate);
-
-		} catch (Exception e) {
-
-			e.printStackTrace();
-		}
-		return response;
-
-	}
+//		ResponseEntity<InputStreamResource> response = null;
+//		try {
+//
+//			
+//			Exportprocess export = null;
+//		
+//			if (dropdown.equalsIgnoreCase(dropdown)) {   // done
+//
+//				export = context.getBean(ExRefundExportFile.class);
+//
+////			} else if ("Stale Reversal".equalsIgnoreCase(chequeddropdown)) { // done (Check Query Condition)
+////
+////				export = context.getBean(ChequeStaleReversalExport.class);
+//
+//			}
+//		
+//			response = export.fileexport(startdate, enddate);
+//
+//		} catch (Exception e) {
+//
+//			e.printStackTrace();
+//		}
+//		return response;
+//
+//	}
 
 
 }

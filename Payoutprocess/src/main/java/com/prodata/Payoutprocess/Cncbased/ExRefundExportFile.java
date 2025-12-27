@@ -10,9 +10,12 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.DataFormat;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFCell;
@@ -31,9 +34,10 @@ import org.springframework.stereotype.Service;
 import com.prodata.Payoutprocess.Service.CncFileExportService;
 import com.prodata.Payoutprocess.Service.Exportprocess;
 import com.prodata.Payoutprocess.model.ExRefundModel;
+import com.prodata.Payoutprocess.repo.ExcepExport;
 
 @Service
-public class ExRefundExportFile implements Exportprocess {
+public class ExRefundExportFile implements ExcepExport {
 
 	@Autowired
 	public JdbcTemplate jdbctemplate;
@@ -42,26 +46,40 @@ public class ExRefundExportFile implements Exportprocess {
 	CncFileExportService cncexportservice;
 
 	@Override
-	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate) throws IOException {
+	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s,
+			String splname, String vendname) throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
 		
+//		
+//		int vol1 = jdbctemplate.queryForObject(
+//				"select COUNT(*) from  [payout].[dbo].[tbl_ExRefund] where Remarks='Spool Amount Match with Call Disc.' and convert(date,DisbursalDate,105) between '"
+//						+ startdate + "' and '" + enddate + "'",
+//				Integer.class);
+		
 		
 		int vol1 = jdbctemplate.queryForObject(
-				"select COUNT(*) from tbl_ExRefund where Remarks='Spool Amount Match with Call Disc' and convert(date,DisbursalDate,105) between '"
+				"select COUNT(*) from  [payout].[dbo].[tbl_ExRefund] where Remarks='Spool Amount Match with Call Disc.' and DownloadFlag is null and upl_date between '"
 						+ startdate + "' and '" + enddate + "'",
 				Integer.class);
 
+
 		
-		System.out.println(vol1);
+//		System.out.println(vol1);
 		
 		int vol2 = jdbctemplate.queryForObject(
-				"select COUNT(*) from tbl_ExRefund where Remarks='No Amount in Call Disc.' and convert(date,DisbursalDate,105) between '"
+				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='No Amount in Call Disc.' and DownloadFlag is null and upl_date between '"
 						+ startdate + "' and '" + enddate + "'",
 						Integer.class);
 
 		int vol3 = jdbctemplate.queryForObject(
-				"select COUNT(*) from tbl_ExRefund where Remarks='Spool Amount Not Match with Call Disc' and convert(date,DisbursalDate,105) between '"
+				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='Spool Amount Not Match with Call Disc' and DownloadFlag is null and upl_date between '"
+						+ startdate + "' and '" + enddate + "'",
+						Integer.class);
+
+		
+		int vol4 = jdbctemplate.queryForObject(
+				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='No Amt and No call log found in CNC' and DownloadFlag is null and upl_date between '"
 						+ startdate + "' and '" + enddate + "'",
 						Integer.class);
 
@@ -91,9 +109,14 @@ public class ExRefundExportFile implements Exportprocess {
 		XSSFCell headerCell07 = rowHeader04.createCell(1);
 		XSSFCell headerCell08 = rowHeader04.createCell(2);
 		
+		
 		XSSFRow rowHeader05 = sheet1.createRow(5);
 		XSSFCell headerCell09 = rowHeader05.createCell(1);
 		XSSFCell headerCell010 = rowHeader05.createCell(2);
+		
+		XSSFRow rowHeader06 = sheet1.createRow(6);
+		XSSFCell headerCell011 = rowHeader06.createCell(1);
+		XSSFCell headerCell012 = rowHeader06.createCell(2);
 		
 		XSSFFont font30 = workbook.createFont();
 		font30.setFontName("Mulish SemiBold");
@@ -166,6 +189,28 @@ public class ExRefundExportFile implements Exportprocess {
 		style31.setBorderBottom(BorderStyle.THIN);
 		style31.setBorderRight(BorderStyle.THIN);
 		style31.setBorderLeft(BorderStyle.THIN);
+		
+		
+		XSSFCellStyle styleRighAlign = workbook.createCellStyle();
+		styleRighAlign.setFont(font32);
+		styleRighAlign.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAlign.setDataFormat(fmt6.getFormat("@"));
+		styleRighAlign.setBorderTop(BorderStyle.THIN);
+		styleRighAlign.setBorderBottom(BorderStyle.THIN);
+		styleRighAlign.setBorderRight(BorderStyle.THIN);
+		styleRighAlign.setBorderLeft(BorderStyle.THIN);
+		
+		
+		XSSFCellStyle styleRighAligngt = workbook.createCellStyle();
+		styleRighAligngt.setFont(font31);
+		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+		styleRighAligngt.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+		styleRighAligngt.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		styleRighAligngt.setAlignment(HorizontalAlignment.RIGHT);
+		styleRighAligngt.setBorderTop(BorderStyle.THIN);
+		styleRighAligngt.setBorderBottom(BorderStyle.THIN);
+		styleRighAligngt.setBorderRight(BorderStyle.THIN);
+		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
 
 
 		
@@ -179,7 +224,7 @@ public class ExRefundExportFile implements Exportprocess {
 		headerCell03.setCellStyle(style32);
 
 		headerCell04.setCellValue(vol1);
-		headerCell04.setCellStyle(style32);
+		headerCell04.setCellStyle(styleRighAlign);
 
 //		System.out.println(vol1);
 
@@ -188,19 +233,27 @@ public class ExRefundExportFile implements Exportprocess {
 		headerCell05.setCellStyle(style32);
 
 		headerCell06.setCellValue(vol2);
-		headerCell06.setCellStyle(style32);
+		headerCell06.setCellStyle(styleRighAlign);
 		
 		headerCell07.setCellValue("Spool Amount Not Match with Call Disc");
 		headerCell07.setCellStyle(style33);
 
 		headerCell08.setCellValue(vol3);
-		headerCell08.setCellStyle(style33);
+		headerCell08.setCellStyle(styleRighAlign);
 
-		headerCell09.setCellValue("Grand Total");
-		headerCell09.setCellStyle(style30);
+		headerCell09.setCellValue("No Amt and No call log found in CNC");
+		headerCell09.setCellStyle(style32);
 		
-		headerCell010.setCellValue(vol1+vol2+vol3);
-		headerCell010.setCellStyle(style30);
+		headerCell010.setCellValue(vol4);
+		headerCell010.setCellStyle(styleRighAlign);
+		
+		
+		
+		headerCell011.setCellValue("Grand Total");
+		headerCell011.setCellStyle(style30);
+		
+		headerCell012.setCellValue(vol1+vol2+vol3+vol4);
+		headerCell012.setCellStyle(styleRighAligngt);
 		
 		
 		

@@ -64,15 +64,180 @@ import com.prodata.Payoutprocess.model.UploadSingleExceptionBulkModel;
 import com.prodata.Payoutprocess.model.VendorModel;
 import com.prodata.Payoutprocess.repo.ExceptionRepo;
 
+
 @Service
 public class ExceptionRepoImpl implements ExceptionRepo {
 
+	
+	
 	@Autowired
 	JdbcTemplate jdbctemplate;
 
 	@Autowired
 	private DataSource dataSource;
 
+	@Autowired
+	    private JdbcTemplate jdbcTemplate;
+
+//	@Override
+//	public List<Object[]> getFileWiseCount() {
+//		
+////	    System.out.println(">>> getFileWiseCount() CALLED <<<");
+//
+//
+//		String sql =
+//			    "SELECT f.filename AS filename, " +
+//			    "CASE " +
+//			    " WHEN f.filename = 'CNC' " +
+//			    "      THEN (SELECT COUNT(*) FROM cncfile " +
+//			    "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+//
+//			    " WHEN f.filename = 'DisbursalSpoolFile9AM' " +
+//			    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool9AM " +
+//			    "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+//
+//			    " WHEN f.filename = 'DisbursalSpoolFile4PM' " +
+//			    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool4PM " +
+//			    "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+//
+//			    " WHEN f.filename = 'DisbursalSpoolFile6PM' " +
+//			    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool6PM " +
+//			    "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+//
+//			    " WHEN f.filename = 'DisbursalSpoolFile8PM' " +
+//			    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool8PM " +
+//			    "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+//
+//			    " ELSE 0 " +
+//			    "END AS record_count " +
+//			    "FROM Tbl_filenameExcp f";
+//
+//		
+//		/* EXCEPTION COUNT (same table, condition change) */
+//	    "CASE " +
+//	    " WHEN f.filename = 'CNC' " +
+//	    "      THEN (SELECT COUNT(*) FROM cncfile " +
+//	    "            WHERE upl_date = CAST(GETDATE() AS DATE) " +
+//	    "            AND status = 'EXCEPTION') " +
+//
+//	    " WHEN f.filename = 'DisbursalSpoolFile9AM' " +
+//	    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool9AM " +
+//	    "            WHERE upl_date = CAST(GETDATE() AS DATE) " +
+//	    "            AND status = 'EXCEPTION') " +
+//
+//	    " WHEN f.filename = 'DisbursalSpoolFile4PM' " +
+//	    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool4PM " +
+//	    "            WHERE upl_date = CAST(GETDATE() AS DATE) " +
+//	    "            AND status = 'EXCEPTION') " +
+//
+//	    " WHEN f.filename = 'DisbursalSpoolFile6PM' " +
+//	    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool6PM " +
+//	    "            WHERE upl_date = CAST(GETDATE() AS DATE) " +
+//	    "            AND status = 'EXCEPTION') " +
+//
+//	    " WHEN f.filename = 'DisbursalSpoolFile8PM' " +
+//	    "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool8PM " +
+//	    "            WHERE upl_date = CAST(GETDATE() AS DATE) " +
+//	    "            AND status = 'EXCEPTION') " +
+//
+//	    " ELSE 0 END AS excount " +
+//
+//	    "FROM Tbl_filenameExcp f";
+//
+//	    List<Object[]> list = jdbcTemplate.query(
+//	        sql,
+//	        (rs, rowNum) -> new Object[]{
+//	            rs.getString("filename"),
+//	            rs.getInt("record_count"),
+//	            rs.getInt("excount")
+//	        }
+//	    );
+//	    
+////	    System.out.println(">>> ROW COUNT = " + list.size());
+//
+//
+//	    //  Debug print (temporary)
+////	    for (Object[] o : list) {
+////	        System.out.println("DB -> " + o[0] + " | " + o[1]);
+////	    }
+//
+//	    return list;
+//	}
+
+
+	
+	@Override
+	public List<Object[]> getFileWiseCount() {
+
+	    String sql =
+	        "SELECT f.filename AS filename, " +
+
+	        /* TOTAL COUNT */
+	        "CASE " +
+	        " WHEN f.filename = 'CNC' " +
+	        "      THEN (SELECT COUNT(*) FROM cncfile " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile9AM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool9AM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile4PM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool4PM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile6PM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool6PM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile8PM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool8PM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)) " +
+
+	        " ELSE 0 END AS record_count, " +
+
+	        /* EXCEPTION COUNT */
+	        "CASE " +
+	        " WHEN f.filename = 'CNC' " +
+	        "      THEN (SELECT COUNT(*) FROM cncfile " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE) " +
+	        "            AND subtype like '%Excess Refund%') " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile9AM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool9AM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE) AND PYMTSURC LIKE '%EX%') " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile4PM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool4PM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)  AND PYMTSURC LIKE '%EX%') " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile6PM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool6PM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)  AND PYMTSURC LIKE '%EX%') " +
+
+	        " WHEN f.filename = 'DisbursalSpoolFile8PM' " +
+	        "      THEN (SELECT COUNT(*) FROM tbl_disbursalspool8PM " +
+	        "            WHERE upl_date = CAST(GETDATE() AS DATE)  AND PYMTSURC LIKE '%EX%') " +
+
+	        " ELSE 0 END AS excount " +
+
+	        "FROM Tbl_filenameExcp f";
+
+	    List<Object[]> list = jdbcTemplate.query(
+	        sql,
+	        (rs, rowNum) -> new Object[] {
+	            rs.getString("filename"),
+	            rs.getInt("record_count"),
+	            rs.getInt("excount")
+	        }
+	    );
+
+	    return list;
+	}
+
+
+
+	
 	@Override
 	public Boolean excMwpaQuery() {
 		Date date = Calendar.getInstance().getTime();
@@ -408,6 +573,8 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 		return jdbctemplate.queryForList("select filename from [payout].[dbo].[Exception_Filename] where flag= 'Y'",
 				String.class);
 	}
+	
+	
 
 	@Override
 	public boolean uploadDisbursalSpool(String string) {
@@ -2963,6 +3130,10 @@ public class ExceptionRepoImpl implements ExceptionRepo {
 
 		return rowcountbulkfile;
 	}
+
+
+
+
 
 //	@Override
 //	public void exportfc24(String startdate, String enddate, String vendname, String splname) {

@@ -2058,7 +2058,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04] is not null and [calldesc04] is not  null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 	
 			// changes query for 11-12-2025
-//			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks where [recvd04]=recvd30 and [calldesc04]=calldesc30  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks where [recvd04]=recvd30 and [calldesc04]=calldesc30  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04]=recvd30 and [calldesc04]=calldesc30 and T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 

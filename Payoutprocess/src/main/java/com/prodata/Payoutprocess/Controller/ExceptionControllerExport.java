@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.prodata.Payoutprocess.Cncbased.ExRefundExportFile;
 import com.prodata.Payoutprocess.model.SpoolModel;
 import com.prodata.Payoutprocess.model.VendorModel;
 import com.prodata.Payoutprocess.repo.ExcepExport;
@@ -203,6 +204,11 @@ public class ExceptionControllerExport {
 
 				export = context.getBean(AssigneeMWPACasesMISExport.class);
 				response = export.fileexport(startdate, enddate,s,vendname, splname);
+			} else if ("Ex-RefundExport".equalsIgnoreCase(ExceptionElcDropdown)) {
+
+				export = (ExcepExport) context.getBean(ExRefundExportFile.class);
+				response = export.fileexport(startdate, enddate,s,vendname, splname);
+				jdbctemplate.update("update tbl_ExRefund set DownloadFlag='Y' where upl_date  between '"+ startdate + "' and '" + enddate + "'");
 			} 
 
 			

@@ -869,7 +869,40 @@ $("#selectchoice").change(function(){
 
 
 
-	
+
+//
+//    $.ajax({
+//        url: "<c:url value='/Exfileupload/fileDetailsJson'/>",
+//        type: "GET",
+//        dataType: "json",
+//
+//        success: function (response) {
+//
+//            var tbody = $("#fileTable tbody");
+//            tbody.empty();
+//
+//            if (response.length === 0) {
+//                tbody.append("<tr><td colspan='2'>No Data Found</td></tr>");
+//                return;
+//            }
+//
+//            $.each(response, function (index, obj) {
+//                tbody.append(
+//                    "<tr>" +
+//                    "<td>" + obj.fileName + "</td>" +
+//                    "<td>" + obj.recordCount + "</td>" +
+//                    "</tr>"
+//                );
+//            });
+//        },
+//
+//        error: function () {
+//            alert("Error while fetching file count data");
+//        }
+//    });
+
+
+
 
 
 	

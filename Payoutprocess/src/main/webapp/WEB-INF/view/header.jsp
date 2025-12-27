@@ -524,58 +524,59 @@
 															<!-- 																					</table> -->
 															<%-- 																				</form> --%>
 															<br> <br>
-<!-- 															<div class="mycenter"> -->
-<!-- 		
+															<!-- 															<div class="mycenter"> -->
+															<!-- 		
 																<!-- 																					<a href="../ExRefund/CncExRefund"> -->
-																<!-- 																						<button class="mybutton2">Download Report</button> -->
-																<!-- 																					</a> -->
+															<!-- 																						<button class="mybutton2">Download Report</button> -->
+															<!-- 																					</a> -->
 
-																<form action="../ExRefundP/exportfile" name="excel"
-																	enctype="multipart/form-data" method="get">
-							                   							<div class="row">
-																		<div class="col-md-6 mb-4">
-																			<div class="form-outline">
-																				<input type="date" name="startdate"
-																					id="form3Example1" class="form-control" /> <label
-																					class="form-label" for="form3Example1">Start
-																					Date</label>
-																			</div>
+															<form action="../ExRefundP/exportfile" name="excel"
+																enctype="multipart/form-data" method="get">
+																<div class="row">
+																	<div class="col-md-6 mb-4">
+																		<div class="form-outline">
+																			<input type="date" name="startdate"
+																				id="form3Example1" class="form-control" /> <label
+																				class="form-label" for="form3Example1">Start
+																				Date</label>
 																		</div>
-																		<div class="col-md-6 mb-4">
-																			<div class="form-outline">
-																				<input type="date" name="enddate"
-																					class="form-control" /> <label class="form-label"
-																					for="form3Example2">End Date </label>
-																			</div>
+																	</div>
+																	<div class="col-md-6 mb-4">
+																		<div class="form-outline">
+																			<input type="date" name="enddate"
+																				class="form-control" /> <label class="form-label"
+																				for="form3Example2">End Date </label>
+																		</div>
+																	</div>
+																</div>
+
+
+																<!--                  <input type="submit" class="mybutton2" -->
+																<!-- 						style="margin-left: 160px" formmethod="post" -->
+																<!-- 						value="Download Report"> -->
+
+																<div class="row">
+																	<div class="col-md-6 mb-4">
+																		<div class="form-outline">
+																			<input type="submit" class="mybutton2"
+																				style="background-color: dodgerblue; margin-left: 20px;"
+																				formaction="../ExRefundP/excuteQuery"
+																				formmethod="get" value="Execute Report">
+																		</div>
+																	</div>
+																	<div class="col-md-6 mb-4">
+																		<div class="form-outline">
+																			<input type="submit" class="mybutton2" style=""
+																				name="dropdown" formmethod="post"
+																				value="Download Report">
 																		</div>
 																	</div>
 
+																</div>
 
-																	<!--                  <input type="submit" class="mybutton2" -->
-																	<!-- 						style="margin-left: 160px" formmethod="post" -->
-																	<!-- 						value="Download Report"> -->
+															</form>
 
-																	<div class="row">
-																		<div class="col-md-6 mb-4">
-																			<div class="form-outline">
-																				<input type="submit" class="mybutton2"
-																					style="background-color: dodgerblue; margin-left: 20px;"
-																					formaction="../ExRefundP/excuteQuery" formmethod="get"
-																					value="Execute Report">
-																			</div>
-																		</div>
-																		<div class="col-md-6 mb-4">
-																			<div class="form-outline">
-																				<input type="submit" class="mybutton2" style="" name="dropdown"
-																					formmethod="post" value="Download Report">
-																			</div>
-																		</div>
-
-																	</div>
-
-																</form>
-
-<!-- 															</div> -->
+															<!-- 															</div> -->
 														</div>
 
 													</div>
@@ -794,22 +795,57 @@
 										<button id="totcheqbtn" name="cheqVal" class="upload"
 											value="cheqVal">Upload File</button>
 									</form>
-									<form action="../Upload/upldisSpoolFile" method="post">
-										<button id="disbtn" name="dis9Val" class="upload"
+									<form action="../Upload/upldisSpoolFile" method="post" id="disbtn">
+
+
+										<button  name="dis9Val" class="upload"
 											value="dis9Val">Upload File</button>
+											
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="9AM">9 AM</option>
+										</select>
+									  <input type="date" name="disbursalDate" id="disbursalDate" />
+
+
 									</form>
-									<form action="../Upload/upldisSpool4PmFile" method="post">
-										<button id="dis4btn" name="disVal" class="upload"
+									
+									<form action="../Upload/upldisSpool4PmFile" method="post" id="dis4btn">
+										<button  name="disVal" class="upload"
 											value="disVal">Upload File</button>
+											
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="4PM">4 PM</option>
+										</select>
+									  <input type="date" name="disbursalDate" id="disbursalDate" />
 									</form>
-									<form action="../Upload/upldisSpool6PmFile" method="post">
-										<button id="dis6btn" name="disVal" class="upload"
+									
+									<form action="../Upload/upldisSpool6PmFile" method="post" id="dis6btn">
+										<button  name="disVal" class="upload"
 											value="disVal">Upload File</button>
+											
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="6PM">6 PM</option>
+										</select>
+									  <input type="date" name="disbursalDate" id="disbursalDate" />
 									</form>
-									<form action="../Upload/upldisSpool8PmFile" method="post">
-										<button id="dis8btn" name="disVal" class="upload"
+									
+									
+									<form action="../Upload/upldisSpool8PmFile" method="post" id="dis8btn"  >
+										<button name="disVal" class="upload"
 											value="disVal">Upload File</button>
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="8PM">8 PM</option>
+											</select>
+                                  <input type="date" name="disbursalDate" id="disbursalDate" />
+											
 									</form>
+									
+									
+									
 									<form action="../Upload/upldisTotFile" method="post">
 										<button id="distotbtn" name="distotVal" class="upload"
 											value="distotVal">Upload File</button>
@@ -818,6 +854,7 @@
 										<button id="basebtn" name="recbaseVal" class="upload"
 											value="recbaseVal">Upload File</button>
 									</form>
+
 
 
 								</div>

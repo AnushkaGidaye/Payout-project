@@ -115,8 +115,7 @@ public class CentralFileUploadController {
 			fileProcessor = context.getBean(NewMergeIFSCController.class);
 
 		}
-		
-		 
+
 //			else if("Hold File".equalsIgnoreCase(dropdownfiles)) {
 //			fileProcessor = context.getBean(uploadholdfile.class);
 //			
@@ -241,8 +240,6 @@ public class CentralFileUploadController {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		
-		
 
 		if (cncVal.contains("cncVal")) {
 
@@ -263,7 +260,7 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
+
 	@PostMapping("/uplcncSPCFile")
 	public String uplcncSPCFile(Model m, @RequestParam("cncSPCVal") String cncVal, HttpSession s) {
 
@@ -280,11 +277,13 @@ public class CentralFileUploadController {
 			Jdbctemplate.update("update [payout].[dbo].[cnc_SPC_file] set upl_name = '" + userName + "'");
 
 			if (i == 1) {
-				
-				Jdbctemplate.update("update a set a.detachment_done_flag = 'No'  from  [payout].[dbo].[payoutfile] a , [payout].[dbo].[cnc_SPC_file] b where a.callid = b.callid");
-				
-				Jdbctemplate.update("update payoutfile set detachment_done_flag = 'Yes' ,detachment_status='Discrepancy-Detachment Done' where detachment_status='Discrepancy-Detachment Pending' and detachment_done_flag != 'No'");
-				
+
+				Jdbctemplate.update(
+						"update a set a.detachment_done_flag = 'No'  from  [payout].[dbo].[payoutfile] a , [payout].[dbo].[cnc_SPC_file] b where a.callid = b.callid");
+
+				Jdbctemplate.update(
+						"update payoutfile set detachment_done_flag = 'Yes' ,detachment_status='Discrepancy-Detachment Done' where detachment_status='Discrepancy-Detachment Pending' and detachment_done_flag != 'No'");
+
 				m.addAttribute("validationMessage", "CNC SPC File uploaded sucessfully");
 			} else {
 				m.addAttribute("validationMessage", "CNC SPC File not uploaded sucessfully");
@@ -294,7 +293,6 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
 
 	@PostMapping("/upltotElectrFile")
 	public String upltotElectrFile(Model m, @RequestParam("eleVal") String eleVal, HttpSession s) {
@@ -319,11 +317,12 @@ public class CentralFileUploadController {
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_TotElectronic] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_TotElectronic] set upl_name = '" + userName + "'");
-			
-			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_TotConso] (ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate,"
-					+ " upl_date, upl_Name) SELECT ContractNo, PRN, NetAmt, PaymentReason, AuthDate, upl_date, upl_name "
-					+ "FROM [payout].[dbo].[tbl_TotElectronic] e WHERE e.PaymentReason LIKE 'RP%' AND NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_TotConso]  c "
-					+ "WHERE c.PRNNo = e.PRN )");
+
+			Jdbctemplate.update(
+					"INSERT INTO [payout].[dbo].[tbl_TotConso] (ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate,"
+							+ " upl_date, upl_Name) SELECT ContractNo, PRN, NetAmt, PaymentReason, AuthDate, upl_date, upl_name "
+							+ "FROM [payout].[dbo].[tbl_TotElectronic] e WHERE e.PaymentReason LIKE 'RP%' AND NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_TotConso]  c "
+							+ "WHERE c.PRNNo = e.PRN )");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "TOT Electronic File uploaded sucessfully");
@@ -360,10 +359,11 @@ public class CentralFileUploadController {
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_totcheque] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_totcheque] set upl_name = '" + userName + "'");
-			
-			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_TotConso] (ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate, upl_date, "
-					+ "upl_Name) SELECT ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate, upl_date, upl_name FROM [payout].[dbo].[tbl_totcheque] t"
-					+ " WHERE t.PaymentReason LIKE 'RP%' AND NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_TotConso] c WHERE c.PRNNo = t.PRNNo );");
+
+			Jdbctemplate.update(
+					"INSERT INTO [payout].[dbo].[tbl_TotConso] (ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate, upl_date, "
+							+ "upl_Name) SELECT ContractNo, PRNNo, NetAmt, PaymentReason, AuthDate, upl_date, upl_name FROM [payout].[dbo].[tbl_totcheque] t"
+							+ " WHERE t.PaymentReason LIKE 'RP%' AND NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_TotConso] c WHERE c.PRNNo = t.PRNNo );");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Cheque ToT File uploaded sucessfully");
@@ -377,42 +377,55 @@ public class CentralFileUploadController {
 	}
 
 	@PostMapping("/upldisSpoolFile")
-	public String upldisSpoolFile(Model m, @RequestParam("dis9Val") String dis9Val, HttpSession s) {
+	public String upldisSpoolFile(Model m, @RequestParam("dis9Val") String dis9Val, @RequestParam("disbursalDate") String spoolDate, @RequestParam("spool") String spool,HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 		
-	
+		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
 
+			m.addAttribute("validationMessage", "Please select Date and Time before upload");
+			return "header";
+		}
+
+		String tableName = "tbl_disbursalspool9AM";
 
 		if (dis9Val.contains("dis9Val")) {
 
 			int i;
 			i = uplserviceimpl.uplDisSpool();
+			
+			uplserviceimpl.insertSpoolData(tableName, spoolDate, spool);
+
 
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_disbursalspool9AM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
-			
+
 			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool9AM] set upl_name = '" + userName + "'");
-			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
-					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
+			Jdbctemplate.update(
+					"INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
 //			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 //					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
 
 //			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
-			
+
 //
 //			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag9AM='Y'  where SpoolFlag9AM is null");
-			
+
 //			Jdbctemplate.update("DELETE FROM [tbl_ClientMergerdisbursalspool] WHERE   SpoolFlag9AM='Y'  and  CAST(upl_date AS DATE) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE)");
-		
+
 //			Jdbctemplate.update("delete from tbl_ClientMergerdisbursalspool where upl_date !=(select MAX (upl_date) from tbl_ClientMergerdisbursalspool where SpoolFlag9AM='Y')");
 
-			
+			if (i == 2) {
+			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile9AM and file format must be .xlsx");
+			    
+			    return "header";
+			}
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded sucessfully");
-			}else {
+			} else {
 				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded Unsucessfully");
 			}
 
@@ -420,37 +433,56 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
+
+
+
 	@PostMapping("/upldisSpool4PmFile")
-	public String upldisSpool4PmFile(Model m, @RequestParam("disVal") String disVal, HttpSession s) {
+	public String upldisSpool4PmFile(Model m, @RequestParam("disVal") String disVal,
+			@RequestParam("disbursalDate") String spoolDate, @RequestParam("spool") String spool, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 
+		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
+
+			m.addAttribute("validationMessage", "Please select Date and Time before upload");
+			return "header";
+		}
+
+		String tableName = "tbl_disbursalspool4PM";
+
 		if (disVal.contains("disVal")) {
 
 			int i;
+			
 			i = uplserviceimpl.uplDis4PMSpool();
+
+			uplserviceimpl.insertSpoolData(tableName, spoolDate, spool);
 
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_disbursalspool4PM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool4PM] set upl_name = '" + userName + "'");
-			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
-					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
+			Jdbctemplate.update(
+					"INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
 //			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 //					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
 
-			
 //			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
 
 //			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag4PM='Y'  where SpoolFlag4PM is null");
+			if (i == 2) {
+			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile4PM and file format must be .xlsx");
+			    
+			    return "header";
+			}
 			
 			if (i == 1) {
-		
+
 				m.addAttribute("validationMessage", "Disbursal Spool File 4PM uploaded sucessfully");
-			
-			}else {
+
+			} else {
 				m.addAttribute("validationMessage", "Disbursal Spool File 4pm uploaded Unsucessfully");
 			}
 
@@ -458,23 +490,35 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
+
 	@PostMapping("/upldisSpool6PmFile")
-	public String upldisSpool6PmFile(Model m, @RequestParam("disVal") String disVal, HttpSession s) {
+	public String upldisSpool6PmFile(Model m, @RequestParam("disVal") String disVal,
+			@RequestParam("disbursalDate") String spoolDate, @RequestParam("spool") String spool, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
+
+		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
+
+			m.addAttribute("validationMessage", "Please select Date and Time before upload");
+			return "header";
+		}
+
+		String tableName = "tbl_disbursalspool6PM";
 
 		if (disVal.contains("disVal")) {
 
 			int i;
 			i = uplserviceimpl.uplDis6PMSpool();
 
+			uplserviceimpl.insertSpoolData(tableName, spoolDate, spool);
+
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_disbursalspool6PM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool6PM] set upl_name = '" + userName + "'");
-			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
-					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
+			Jdbctemplate.update(
+					"INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
 //			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 //					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
@@ -482,12 +526,22 @@ public class CentralFileUploadController {
 //			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
 
 //			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag6PM='Y'  where SpoolFlag6PM is null");
-		
-			if (i == 1) {
-		
-				m.addAttribute("validationMessage", "Disbursal Spool File 6PM uploaded sucessfully");
+			if (i == 2) {
+			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile6PM and file format must be .xlsx");
+			    
+			    return "header";
+			}
 			
-			}else {
+			if (i == 2) {
+			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile6PM and file format must be .xlsx");
+			    
+			    return "header";
+			}
+			if (i == 1) {
+
+				m.addAttribute("validationMessage", "Disbursal Spool File 6PM uploaded sucessfully");
+
+			} else {
 				m.addAttribute("validationMessage", "Disbursal Spool File 6pm uploaded Unsucessfully");
 			}
 
@@ -495,37 +549,49 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
+
 	@PostMapping("/upldisSpool8PmFile")
-	public String upldisSpool8PmFile(Model m, @RequestParam("disVal") String disVal, HttpSession s) {
+	public String upldisSpool8PmFile(Model m, @RequestParam("disVal") String disVal,
+			@RequestParam("disbursalDate") String spoolDate, @RequestParam("spool") String spool, HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
+		
+		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
+
+			m.addAttribute("validationMessage", "Please select Date and Time before upload");
+			return "header";
+		}
+
+		String tableName = "tbl_disbursalspool8PM";
+		
+		
 
 		if (disVal.contains("disVal")) {
 
 			int i;
 			i = uplserviceimpl.uplDis8PMSpool();
 
+			uplserviceimpl.insertSpoolData(tableName, spoolDate, spool);
+
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_disbursalspool8PM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool8PM] set upl_name = '" + userName + "'");
-			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
-					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
+			Jdbctemplate.update(
+					"INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
-//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
-//					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
-//
-//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
+			if (i == 2) {
+			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile8PM and file format must be .xlsx");
+			    
+			    return "header";
+			}
 
-//			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag8PM='Y'  where SpoolFlag8PM is null");
-		
-			
 			if (i == 1) {
-		
+
 				m.addAttribute("validationMessage", "Disbursal Spool File 8PM uploaded sucessfully");
-			
-			}else {
+
+			} else {
 				m.addAttribute("validationMessage", "Disbursal Spool File 8pm uploaded Unsucessfully");
 			}
 
@@ -533,11 +599,7 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
-	
-	
 
-	
 	@PostMapping("/upldisTotFile")
 	public String upldisTotFile(Model m, @RequestParam("distotVal") String distotVal, HttpSession s) {
 
@@ -545,14 +607,14 @@ public class CentralFileUploadController {
 		String userName = user.getEmpid();
 
 		if (distotVal.contains("distotVal")) {
-		
-			Jdbctemplate.update("Truncate table  [payout].[dbo].[tbl_DisbursalTOTFile] ");
 
+			Jdbctemplate.update("Truncate table  [payout].[dbo].[tbl_DisbursalTOTFile] ");
 
 			int i;
 			i = uplserviceimpl.uplDisTotSpool();
 
-			Jdbctemplate.update("update [payout].[dbo].[tbl_DisbursalTOTFile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_DisbursalTOTFile] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
 			Jdbctemplate.update("update [payout].[dbo].[tbl_DisbursalTOTFile] set upl_name = '" + userName + "'");
 ////			Jdbctemplate.update(
 //					"with cte as(select * from [payout].[dbo].[tbl_DisbursalTOTFile] t1 where t1.[upl_date] = (select max([upl_date]) from [payout].[dbo].[tbl_DisbursalTOTFile] t2 where t2.[REQNNO] = t1.[REQNNO]) )update cte set PRNFlag='Y'");
@@ -567,8 +629,7 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
-	
-	
+
 	@PostMapping("/uplBaseFile")
 	public String uplBaseFile(Model m, @RequestParam("recbaseVal") String recbaseVal, HttpSession s) {
 
@@ -582,7 +643,6 @@ public class CentralFileUploadController {
 
 			Jdbctemplate.update("update [payout].[dbo].[tbl_ReconBaseFile] set upl_name = '" + userName + "'");
 
-
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Base File uploaded sucessfully");
 			} else {
@@ -590,11 +650,8 @@ public class CentralFileUploadController {
 			}
 
 		}
-		
-		
 
 		return "header";
 	}
-	
 
 }
