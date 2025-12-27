@@ -41,6 +41,9 @@ public interface ExceptionRepo {
 	
 	List<String> exceptionFileName();
 	
+//	List<List> getFileWiseCount();
+	
+	 List<Object[]> getFileWiseCount();
 
 	boolean uploadDisbursalSpool(String string);
 

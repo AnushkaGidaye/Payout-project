@@ -401,8 +401,8 @@ public class Tofupl_impl implements Tofupl_service {
 		
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
-		jdbctemplate.update("truncate table [payout].[dbo].[Same_Day_CNC_Report]");
-		String sql = "insert into [payout].[dbo].[Same_Day_CNC_Report]([CallID], [RecvdDateTime], [CurrentDate], [Days], [CallType], [ContactedBy], [SubType], [CallCategory], [PolicyNo], [Owner], [Source], [callDesc], [CustID], [ApplicationNo], [CallStatus], [TAT], [ExpectedClosureDateTime], [RecvdBy], [RecvdTime], [Reference], [ProdCode], [NRI], [AgentID], [AdvisorName], [PolicyStatus], [GreenChannelPartner], [upl_name], [upl_date]) values (:contractno,:assignedid,:assignedname,:clientnumber,:policystatus,:suspenseamt,:custfullname,:custindicator,:dateofdeath,:productCode,:statCode,'"
+//		jdbctemplate.update("truncate table [payout].[dbo].[tbl_tofSameDayCnc]");
+		String sql = "insert into [payout].[dbo].[tbl_tofSameDayCnc]([CallID], [RecvdDateTime], [CurrentDate], [Days], [CallType], [ContactedBy], [SubType], [CallCategory], [PolicyNo], [Owner], [Source], [callDesc], [CustID], [ApplicationNo], [CallStatus], [TAT], [ExpectedClosureDateTime], [RecvdBy], [RecvdTime], [Reference], [ProdCode], [NRI], [AgentID], [AdvisorName], [PolicyStatus], [GreenChannelPartner], [upl_name], [upl_date]) values (:callId,:recvdDateTime,:currentDate,:days,:callType,:contactedBy,:subType,:callCategory,:policyNo,:owner,:source,:callDesc,:custId,:applicationNo,:callStatus,:tat,:expectedClosureDateTime,:recvdBy,:recvdTime,:reference,:prodCode,:nri,:agentId,:advisorName,:policyStatus,:greenChannelPartner,'"
 				+ username + "',(SELECT CAST( GETDATE() AS Date )))";
 		return tofrepo.insertCncfile(sql, paramList);
 	}

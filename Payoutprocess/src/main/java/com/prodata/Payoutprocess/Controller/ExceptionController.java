@@ -1,6 +1,7 @@
 package com.prodata.Payoutprocess.Controller;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -13,8 +14,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.prodata.Payoutprocess.Service.CncFileExportService;
 import com.prodata.Payoutprocess.Service.impl.ExceptionServiceImpl;
+import com.prodata.Payoutprocess.model.FileDetails;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ExceptionAssigneeMWPARepo;
 import com.prodata.Payoutprocess.repo.ExceptionRepo;
@@ -36,9 +40,20 @@ public class ExceptionController {
 	@Autowired
 	ExceptionServiceImpl ExceptionService;
 
+	
+	@Autowired
+	CncFileExportService cncexportservice;
+	
 	@Autowired
 	ExceptionRepoImpl excption;
 
+	
+	
+	
+
+
+
+	
 	@GetMapping("/uplexcepfile")
 	public String uplexcepfile(Model m) {
 
@@ -46,8 +61,34 @@ public class ExceptionController {
 		m.addAttribute("FileNameList", FileNameList);
 
 		//System.out.println("list =" + FileNameList);
+		
 
-		return "Exception";
+//	    System.out.println(">>> uplexcepfile HIT <<<");
+
+	    List<Object[]> list = exceptionRepo.getFileWiseCount();
+	    List<FileDetails> fileList = new ArrayList<>();
+
+	    for (Object[] obj : list) {
+	    	
+	        int count = Integer.parseInt(obj[1].toString());
+	        int exCount = Integer.parseInt(obj[2].toString());
+
+	        if (count == 0) {
+	            continue;
+	        }
+
+	        FileDetails fd = new FileDetails();
+	        fd.setFileName(obj[0].toString());
+	        fd.setRecordCount(Integer.parseInt(obj[1].toString()));
+	        fd.setExCount(Integer.parseInt(obj[2].toString()));
+
+	        fileList.add(fd);
+	    }
+
+	    m.addAttribute("fileData", fileList);
+
+	    return "Exception"; 
+
 	}
 
 	@GetMapping("/exceuteQuery")
@@ -58,6 +99,15 @@ public class ExceptionController {
 		return "Exception";
 
 	}
+	
+	@GetMapping("/excuteQueryEx")
+	public String excuteQuery() {
+
+		cncexportservice.executquery();
+		return "Exception";
+	}
+
+	
 
 	@GetMapping("/exceuteMwpaQuery")
 	public String exceuteMwpaQuery() {
@@ -527,6 +577,8 @@ public class ExceptionController {
 	
 	
 }
+	
+
 }
 
 	

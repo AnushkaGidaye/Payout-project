@@ -1,6 +1,6 @@
 $(document).ready(function() {
 
-$("#mifscCode").blur(
+	$("#mifscCode").blur(
 		function() {
 			var ifccode = $("#mifscCode").val();
 			var Str = { "ifscCode": ifccode };   //name madhli value 
@@ -25,36 +25,36 @@ $("#mifscCode").blur(
 			});
 		});
 
-//$("#mifscCode1").blur(
-//		function() {
-//			var ifccode = $("#mifscCode1").val();
-//			var Str = { "ifscCode": ifccode };   //name madhli value 
-//			$.ajax({
-//				type: "GET",
-//				dataType: 'json',
-//				url: "/Payoutprocess/LoanDE/getIfscDetails",
-//			F	data: Str,
-//				cache: false,
-//				success: function(data) {
-//					$("#mergeifsc").val(data.mergeIfsc),
-//						$("#mnmCode").val(data.newNM),	
-//						$("#bankName").val(data.bankName)
-//
-//						
-//
-//
-//				},
-//				error: function(e) {
-//					$("#mergeifsc").val(''),
-//						$("#mnmCode").val(''),
-//						$("#bankName").val('')
-//
-//
-//					e
-//				}
-//
-//			});
-//		});
+	//$("#mifscCode1").blur(
+	//		function() {
+	//			var ifccode = $("#mifscCode1").val();
+	//			var Str = { "ifscCode": ifccode };   //name madhli value 
+	//			$.ajax({
+	//				type: "GET",
+	//				dataType: 'json',
+	//				url: "/Payoutprocess/LoanDE/getIfscDetails",
+	//			F	data: Str,
+	//				cache: false,
+	//				success: function(data) {
+	//					$("#mergeifsc").val(data.mergeIfsc),
+	//						$("#mnmCode").val(data.newNM),	
+	//						$("#bankName").val(data.bankName)
+	//
+	//						
+	//
+	//
+	//				},
+	//				error: function(e) {
+	//					$("#mergeifsc").val(''),
+	//						$("#mnmCode").val(''),
+	//						$("#bankName").val('')
+	//
+	//
+	//					e
+	//				}
+	//
+	//			});
+	//		});
 
 
 
@@ -62,18 +62,20 @@ $("#mifscCode").blur(
 
 	$("#holdbtn").hide();
 	$("#cncbtn").hide();
- 	$("#cncspcbtn").hide();
- 	$("#IBankcncbtn").hide();
+	$("#cncspcbtn").hide();
+	$("#IBankcncbtn").hide();
 	$("#totelcbtn").hide();
 	$("#totcheqbtn").hide();
 	$("#disbtn").hide();
 	$("#distotbtn").hide();
-    $("#basebtn").hide();
-     $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
+	$("#basebtn").hide();
+	$("#dis4btn").hide();
+	$("#dis6btn").hide();
+	$("#dis8btn").hide();
+	$("#disbursalDate").hide();
+	$("#disbursalTime").hide();
 
-    
+
 	$("#centralChoice").change(function() {
 
 		var selectedValue = $("#centralChoice").val();
@@ -86,16 +88,17 @@ $("#mifscCode").blur(
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
- 	        $("#cncspcbtn").hide();	
- 	        $("#basebtn").hide();
- 	         $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 
 
-			
 		}
- 
+
 		else if (selectedValue == 'CNC I Bank') {
 			$("#choose, #upload").hide();
 			$("#IBankcncbtn").show();
@@ -104,12 +107,13 @@ $("#mifscCode").blur(
 			$("#cncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-            $("#cncspcbtn").hide();
-            $("#basebtn").hide();
-             $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
-
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 		}
 
 		else if (selectedValue == 'Hold File') {
@@ -120,11 +124,13 @@ $("#mifscCode").blur(
 			$("#IBankcncbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-            $("#cncspcbtn").hide();
-            $("#basebtn").hide();
-             $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 
 		}
 		else if (selectedValue == 'TOT Electronic') {
@@ -136,11 +142,13 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#totcheqbtn").hide();
 			$("#distotbtn").hide();
-            $("#cncspcbtn").hide();
-            $("#basebtn").hide();
-             $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 
 		}
 		else if (selectedValue == 'TOT Cheque') {
@@ -154,11 +162,13 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
 			$("#cncspcbtn").hide();
 			$("#basebtn").hide();
-			 $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
-			
-		}else if (selectedValue == 'DisbursalSpoolFile9AM') {
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
+
+		} else if (selectedValue == 'DisbursalSpoolFile9AM') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
 			$("#cncbtn").hide();
@@ -167,45 +177,17 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").show();
 			$("#distotbtn").hide();
-            $("#cncspcbtn").hide();
-            $("#basebtn").hide();
-            $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
-
-
-			 	
-		}else if (selectedValue == 'DisbursalSpoolFile4PM') {
-			$("#choose, #upload").hide();
-			$("#holdbtn").hide();
-			$("#cncbtn").hide();
-			$("#totelcbtn").hide();
-			$("#IBankcncbtn").hide();
-			$("#totcheqbtn").hide();
-			$("#disbtn").hide();
-			$("#distotbtn").hide();
-            $("#cncspcbtn").hide();
-            $("#basebtn").hide();
-            $("#dis4btn").show();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
-			 	
-		}else if (selectedValue == 'DisbursalSpoolFile6PM') {
-			$("#choose, #upload").hide();
-			$("#holdbtn").hide();
-			$("#cncbtn").hide();
-			$("#totelcbtn").hide();
-			$("#IBankcncbtn").hide();
-			$("#totcheqbtn").hide();
-			$("#disbtn").hide();
-			$("#distotbtn").hide();
-            $("#cncspcbtn").hide();
-            $("#basebtn").hide();
-            $("#dis6btn").show();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
 			$("#dis4btn").hide();
-            $("#dis8btn").hide();
-           
-		}else if (selectedValue == 'DisbursalSpoolFile8PM') {
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").show();
+			$("#disbursalTime").show();
+
+
+
+		} else if (selectedValue == 'DisbursalSpoolFile4PM') {
 			$("#choose, #upload").hide();
 			$("#holdbtn").hide();
 			$("#cncbtn").hide();
@@ -214,12 +196,51 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-            $("#cncspcbtn").hide();
-            $("#basebtn").hide();
-            $("#dis8btn").show();
-             $("#dis4btn").hide();
-            $("#dis6btn").hide();
-			 	
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis4btn").show();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").show();
+			$("#disbursalTime").show();
+
+
+		} else if (selectedValue == 'DisbursalSpoolFile6PM') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").hide();
+			$("#disbtn").hide();
+			$("#distotbtn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis6btn").show();
+			$("#dis4btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").show();
+			$("#disbursalTime").show();
+
+
+		} else if (selectedValue == 'DisbursalSpoolFile8PM') {
+			$("#choose, #upload").hide();
+			$("#holdbtn").hide();
+			$("#cncbtn").hide();
+			$("#totelcbtn").hide();
+			$("#IBankcncbtn").hide();
+			$("#totcheqbtn").hide();
+			$("#disbtn").hide();
+			$("#distotbtn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis8btn").show();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#disbursalDate").show();
+			$("#disbursalTime").show();
+
+
 		}
 		else if (selectedValue == 'DisbursalTotFile') {
 			$("#choose, #upload").hide();
@@ -230,11 +251,13 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").show();
-		 	$("#cncspcbtn").hide();
-		 	$("#basebtn").hide();
-		 	 $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").hide();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 		}
 		else if (selectedValue == 'CNCSPC') {
 			$("#choose, #upload").hide();
@@ -246,11 +269,13 @@ $("#mifscCode").blur(
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
 			$("#basebtn").hide();
-		 	$("#cncspcbtn").show();
-		 	 $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
-		 	
+			$("#cncspcbtn").show();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 		}
 		else if (selectedValue == 'Base file') {
 			$("#choose, #upload").hide();
@@ -261,11 +286,13 @@ $("#mifscCode").blur(
 			$("#totcheqbtn").hide();
 			$("#disbtn").hide();
 			$("#distotbtn").hide();
-		 	$("#cncspcbtn").hide();
-		 	$("#basebtn").show();
-		 	 $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
+			$("#cncspcbtn").hide();
+			$("#basebtn").show();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 		}
 		else {
 			$("#choose, #upload").show();
@@ -277,9 +304,11 @@ $("#mifscCode").blur(
 			$("#distotbtn").hide();
 			$("#cncspcbtn").hide();
 			$("#basebtn").hide();
-			 $("#dis4btn").hide();
-            $("#dis6btn").hide();
-            $("#dis8btn").hide();
+			$("#dis4btn").hide();
+			$("#dis6btn").hide();
+			$("#dis8btn").hide();
+			$("#disbursalDate").hide();
+			$("#disbursalTime").hide();
 
 		}
 	});

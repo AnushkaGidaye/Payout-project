@@ -145,9 +145,9 @@ public class ToiReportFileupl implements FileProcessor {
 				String salestate = row.getCell(74) != null ? row.getCell(74).getStringCellValue() : "";
 				String approver = row.getCell(75) != null ? row.getCell(75).getStringCellValue() : "";
 				String approver2 = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
-				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
+//				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
 //				String approvaldnprenewal = row.getCell(78).getStringCellValue().equals("null") ? "" : row.getCell(78).getStringCellValue();
-//				String approvaldnprenewal = row.getCell(79) == null ? "" : row.getCell(79).getStringCellValue();
+				String approvaldnprenewal = row.getCell(79) == null ? "" : row.getCell(79).getStringCellValue();
 				
 //				String approvaldnprenewal = "";
 //				Cell cell = row.getCell(78);
@@ -241,6 +241,7 @@ public class ToiReportFileupl implements FileProcessor {
 		    jdbctemplate.update("delete from [Ti Report Upload] where Subtype='Freelook Refund - Salvage'");
 				
 			jdbctemplate.update("delete from [Ti Report Upload] where Callsource in ('SRU','Central Misselling','Finops')");
+			
 			tofuplservices.tioreportquery();
 
 		} catch (Exception e) {

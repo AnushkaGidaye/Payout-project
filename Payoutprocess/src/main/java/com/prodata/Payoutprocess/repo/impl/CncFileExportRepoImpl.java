@@ -193,7 +193,9 @@ public class CncFileExportRepoImpl implements CncFileExportRepo {
 	@Override
 	public List<ExRefundModel> exRefundfile(String startdate, String enddate) {
 
-		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CallLogDate,DisbursalDate,Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where convert(date,DisbursalDate,105)  between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CONVERT(VARCHAR(10), CallLogDate, 23),CONVERT(VARCHAR(10), DisbursalDate, 23),Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where DownloadFlag is null and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+		
+		System.out.println(" "+query);
 		
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExRefundModel>>() {
 			@Override
