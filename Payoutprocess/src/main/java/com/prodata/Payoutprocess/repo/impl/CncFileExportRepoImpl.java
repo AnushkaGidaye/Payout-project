@@ -193,7 +193,7 @@ public class CncFileExportRepoImpl implements CncFileExportRepo {
 	@Override
 	public List<ExRefundModel> exRefundfile(String startdate, String enddate) {
 
-		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CONVERT(VARCHAR(10), CallLogDate, 23),CONVERT(VARCHAR(10), DisbursalDate, 23),Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where DownloadFlag is null and upl_date  between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CONVERT(VARCHAR(10), CallLogDate, 23),CONVERT(VARCHAR(10), DisbursalDate, 23),Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where upl_date  between '"+ startdate + "' and '" + enddate + "'";
 		
 		System.out.println(" "+query);
 		
@@ -214,6 +214,103 @@ public class CncFileExportRepoImpl implements CncFileExportRepo {
 		});
 	}
 
+	
+	@Override
+	public List<ExRefundModel> exRefundfile() {
+
+		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CONVERT(VARCHAR(10), CallLogDate, 23),CONVERT(VARCHAR(10), DisbursalDate, 23),Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where SpoolFlag9AM='Y' and todayflag is null";
+		
+//		System.out.println(" "+query);
+		
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExRefundModel>>() {
+			@Override
+			public List<ExRefundModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExRefundModel> studentList = new ArrayList<ExRefundModel>();
+				while (rs.next()) {
+					ExRefundModel student = new ExRefundModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+	
+	
+	@Override
+	public List<ExRefundModel> exRefund4pmfile() {
+
+		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CONVERT(VARCHAR(10), CallLogDate, 23),CONVERT(VARCHAR(10), DisbursalDate, 23),Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where SpoolFlag4PM='Y' and todayflag is null";
+		
+//		System.out.println(" "+query);
+		
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExRefundModel>>() {
+			@Override
+			public List<ExRefundModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExRefundModel> studentList = new ArrayList<ExRefundModel>();
+				while (rs.next()) {
+					ExRefundModel student = new ExRefundModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<ExRefundModel> exRefund6pmfile() {
+
+		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CONVERT(VARCHAR(10), CallLogDate, 23),CONVERT(VARCHAR(10), DisbursalDate, 23),Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where SpoolFlag6PM='Y' and todayflag is null";
+		
+//		System.out.println(" "+query);
+		
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExRefundModel>>() {
+			@Override
+			public List<ExRefundModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExRefundModel> studentList = new ArrayList<ExRefundModel>();
+				while (rs.next()) {
+					ExRefundModel student = new ExRefundModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
+
+	@Override
+	public List<ExRefundModel> exRefund8pmfile() {
+
+		final String query = "select PRN,CustomerName,ContractNo,CallID,GrossAmount,NetAmt,TDSAmt,ClientID,ProductCode,ReqnType,PaymentReason,Type,Category,CONVERT(VARCHAR(10), CallLogDate, 23),CONVERT(VARCHAR(10), DisbursalDate, 23),Entity,ChannelDescription,CallDescription,Amt2,tag1,Flag,Remarks from [payout].[dbo].[tbl_ExRefund] where SpoolFlag8PM='Y' and todayflag is null";
+		
+		System.out.println(" "+query);
+		
+		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExRefundModel>>() {
+			@Override
+			public List<ExRefundModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ExRefundModel> studentList = new ArrayList<ExRefundModel>();
+				while (rs.next()) {
+					ExRefundModel student = new ExRefundModel(rs.getString(1), rs.getString(2), rs.getString(3),
+							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
+							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
+							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
+							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+	}
 
 	@Override
 	public List<ExportCncFile> Legal() {
@@ -287,6 +384,10 @@ public class CncFileExportRepoImpl implements CncFileExportRepo {
 			}
 		});
 	}
+
+	
+
+
 
 
 }

@@ -148,6 +148,8 @@
 					<li class="nav-item" style="padding-right: 10%;"><a
 						class="nav-link" href="../CoiClientMerger/monitoringPage">Application
 							Monitoring</a></li>
+							
+				
 
 					</ul>
 				</div>
@@ -181,6 +183,12 @@
 
 							</div>
 
+	                         <div class="col-sm-3 col-md-3">
+
+								<a class="custom" href="../IncidentProcess/incidentReport"
+									data-bs-auto-close="outside">IncidentReport</a>
+								
+							</div>
 
 
 						</div>

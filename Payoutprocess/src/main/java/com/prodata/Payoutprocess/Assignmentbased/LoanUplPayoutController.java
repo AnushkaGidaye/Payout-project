@@ -37,7 +37,6 @@ public class LoanUplPayoutController {
 	
 	@GetMapping("/LoanPage")
 		public String Home(Model m) {
-		
 		return "LoanPage";
 		
 	}

@@ -658,7 +658,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark,finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,deathdate,MWPA,assigneeid,assigneename,mandateName,Amount,Month,ReasonCodeNew,IPRUREMARK,Actionable,ICICI_NONICICI,FinalMandateStatus,MandateDetachedCallId,MandateDeatchCallDes,RecvdDateDateFormat,RepatStatus,RepatReason,MandateDeatchmentIPRUConfrimationMailBy,NameMismatchipruRemark,NameMismatchIPRUConfrimationMailBy FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "' order by maturitydate";
 
-		System.out.println("EXport Priti" + query);
+//		System.out.println("EXport Priti" + query);
 //		final String query = "SELECT contractno,appno,reqntype,bankaccno,ifsccode,nmcode,bankname,branchname,custfullname,clientnumber,setdiscrepancy,CASE\r\n"
 //				+ "    WHEN discripancyreason IS not NULL AND assignto IS not NULL THEN 'Discrepancy'  ELSE finalremark\r\n"
 //				+ "  END AS finalremark,discripancyreason, assignto + ' ' + MakerCheckerStatus AS assign,processdate,maturitydate,type FROM payoutfile WHERE CONVERT(date, maturitydate, 105) BETWEEN '"+ startdate +"' AND '" + enddate + "' ORDER BY maturitydate ASC";
