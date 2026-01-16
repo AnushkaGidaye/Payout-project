@@ -461,7 +461,9 @@ public class CentralFileUploadController {
 
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_disbursalspool4PM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+		
 			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool4PM] set upl_name = '" + userName + "'");
+			
 			Jdbctemplate.update(
 					"INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");

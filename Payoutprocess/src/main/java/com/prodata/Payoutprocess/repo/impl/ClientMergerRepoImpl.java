@@ -113,12 +113,21 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[ClientMergerConso] WHERE chdrNum IN (SELECT policynoGcb FROM [payout].[dbo].[BaseToConsolidateDataV2])");
 
+//		jdbctemplate.update(
+//				"update a set a.chqEleTot = 'ELE'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_TotElectronic] b where a.chdrNum=b.ContractNo and a.upl_date = '"
+//						+ today + "'");
+//
+//		jdbctemplate.update(
+//				"update a set a.chqEleTot = 'CHQ'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_totcheque] b where a.chdrNum=b.ContractNo and a.upl_date = '"
+//						+ today + "'");
+	
+		// change as per new requriment 
 		jdbctemplate.update(
-				"update a set a.chqEleTot = 'ELE'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_TotElectronic] b where a.chdrNum=b.ContractNo and a.upl_date = '"
+				"update a set a.chqEleTot = 'ELE'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_TotElectronic] b where a.chdrNum=b.ContractNo and b.PaymentReason in ('EO', 'SB', 'GCB', 'MU', 'FRULIP','IA') and a.upl_date = '"
 						+ today + "'");
 
 		jdbctemplate.update(
-				"update a set a.chqEleTot = 'CHQ'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_totcheque] b where a.chdrNum=b.ContractNo and a.upl_date = '"
+				"update a set a.chqEleTot = 'CHQ'  from [payout].[dbo].[ClientMergerConso] a,[payout].[dbo].[tbl_totcheque] b where a.chdrNum=b.ContractNo and b.PaymentReason in ('EO', 'SB', 'GCB', 'MU', 'FRULIP', 'IA') and a.upl_date = '"
 						+ today + "'");
 
 //		jdbctemplate.update("DELETE FROM [payout].[dbo].[ClientMergerConso]\r\n"

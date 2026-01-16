@@ -65,7 +65,33 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 		return cncexport.exRefundfile(startdate, enddate);
 	}
 
+	
+	@Override
+	public List<ExRefundModel> exRefund() {
+		return cncexport.exRefundfile();
+	}
 
+	
+	@Override
+	public List<ExRefundModel> exRefund4pm() {
+		return cncexport.exRefund4pmfile();
+	}
+
+
+	@Override
+	public List<ExRefundModel> exRefund6pm() {
+		return cncexport.exRefund6pmfile();
+
+	}
+
+	@Override
+	public List<ExRefundModel> exRefund8pm() {
+		return cncexport.exRefund8pmfile();
+	}
+
+	
+	
+	
 	@Override
 	public List<ExportCncFile> Legal() {
 		return cncexport.Legal();
@@ -80,6 +106,8 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 	public List<ExportCncFile> Other(String param) {
 		return cncexport.Other(param);
 	}
+	
+	
 
 	@Override
 	public boolean executquery() {
@@ -92,9 +120,9 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 //		
 		
 		jdbctemplate.update("INSERT INTO tbl_ExRefund\r\n"
-				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate)\r\n"
+				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate,SpoolFlag9AM)\r\n"
 				+ "SELECT\r\n"
-				+ "    d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate\r\n"
+				+ "    d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate,d.SpoolFlag9AM\r\n"
 				+ "FROM tbl_disbursalspool9AM d\r\n"
 				+ "WHERE d.PYMTSURC LIKE '%EX%'\r\n"
 				+ "AND NOT EXISTS (\r\n"
@@ -104,9 +132,9 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 				+ ")");
 		
 		jdbctemplate.update("INSERT INTO tbl_ExRefund\r\n"
-				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate)\r\n"
+				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate,SpoolFlag4PM)\r\n"
 				+ "SELECT\r\n"
-				+ "     d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate\r\n"
+				+ "     d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate,d.SpoolFlag4PM\r\n"
 				+ "FROM tbl_disbursalspool4PM d\r\n"
 				+ "WHERE d.PYMTSURC LIKE '%EX%'\r\n"
 				+ "AND NOT EXISTS (\r\n"
@@ -115,9 +143,9 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 				+ "    WHERE e.PRN = d.REQNNO)");
 		
 		jdbctemplate.update("INSERT INTO tbl_ExRefund\r\n"
-				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate)\r\n"
+				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate,SpoolFlag6PM)\r\n"
 				+ "SELECT\r\n"
-				+ "     d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate\r\n"
+				+ "     d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate,d.SpoolFlag6PM\r\n"
 				+ "FROM tbl_disbursalspool6PM d\r\n"
 				+ "WHERE d.PYMTSURC LIKE '%EX%'\r\n"
 				+ "AND NOT EXISTS (\r\n"
@@ -126,9 +154,9 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 				+ "    WHERE e.PRN = d.REQNNO\r\n"
 				+ ")");
 		jdbctemplate.update("INSERT INTO tbl_ExRefund\r\n"
-				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate)\r\n"
+				+ "(ContractNo,PRN,CustomerName,GrossAmount,NetAmt,TDSAmt,ClientID,ReqnType,PaymentReason,DisbursalDate,DESCRSpool,Spooldate,SpoolFlag8PM)\r\n"
 				+ "SELECT\r\n"
-				+ "    d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate\r\n"
+				+ "    d.CHDRNUM,d.REQNNO,d.Customer_Name,d.GROSS,d.NETAMT,d.TDSTOT,d.CLNTNUM,d.REQNTYPE,d.PYMTSURC,d.upl_date,d.DESCR,d.Spooldate,d.SpoolFlag8PM\r\n"
 				+ "FROM tbl_disbursalspool8PM d WHERE d.PYMTSURC LIKE '%EX%'\r\n"
 				+ "AND NOT EXISTS (SELECT 1 FROM tbl_ExRefund e WHERE e.PRN = d.REQNNO);");	
 		
@@ -340,11 +368,14 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 
 		
 		jdbctemplate.update("update tbl_ExRefund set Tag1='Contain Amount' where Amt2 is not null");
+		
+		jdbctemplate.update("update tbl_ExRefund set Tag1='Contain Amount' where Amt2 is  null");
+        
 		jdbctemplate.update("update tbl_ExRefund set Remarks='No Amount in Call Disc.' where Amt2 is null");
 		jdbctemplate.update("update tbl_ExRefund set Flag='True',Remarks='Spool Amount Match with Call Disc.'  where Amt2=GrossAmount");
 		jdbctemplate.update("update tbl_ExRefund  set Flag='False' ,Remarks='Spool Amount Not Match with Call Disc' where Amt2!=GrossAmount");
 		jdbctemplate.update("update tbl_ExRefund  set Remarks='No Amt and No call log found in CNC' where Flag is null and CallDescription is null");
-		jdbctemplate.update("");
+		jdbctemplate.update("UPDATE tbl_ExRefund SET todayflag = 'N' WHERE CAST(upl_date AS DATE) <> CAST(GETDATE() AS DATE)");
 		jdbctemplate.update("");
 		jdbctemplate.update("");
 		jdbctemplate.update("");	
@@ -352,5 +383,8 @@ public class CncFileExportServiceImpl implements CncFileExportService {
 
 		return false;
 	}
+
+	
+
 
 }

@@ -24,6 +24,14 @@ public interface CncFileExportRepo {
 	
 	List<ExRefundModel> exRefundfile(String startdate, String enddate);
 
+	List<ExRefundModel> exRefundfile();
+	
+	List<ExRefundModel> exRefund4pmfile();
+	
+	List<ExRefundModel> exRefund6pmfile();
+	
+	List<ExRefundModel> exRefund8pmfile();
+
 
 	List<ExportCncFile> Legal();
 

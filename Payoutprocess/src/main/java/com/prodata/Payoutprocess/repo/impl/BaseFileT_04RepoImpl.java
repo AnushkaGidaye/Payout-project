@@ -60,7 +60,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 								+ " order by T04_DueDate Asc)",
 						empId);
 
-				jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT04] set	appLockedDate=null,\r\n"
+				jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set	appLockedDate=null,\r\n"
 						+ " T04_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T04_flag='N' and T04_Remarks in ('DataEntryPool','EMP Call Log')");
 			}
 

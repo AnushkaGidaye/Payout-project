@@ -82,6 +82,15 @@ th, td {
 th {
 	background-color: #f2f2f2;
 }
+
+.vertical-btns {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px; /* space between buttons */
+    margin-top: 10px;
+}
+
 </style>
 </head>
 <body>
@@ -115,6 +124,32 @@ th {
 					<button formaction="../Exfileupload/excuteQueryEx" formmethod="get"
 						class="exebtn">Ex-Refund Amt validation</button>
 				</div>
+
+
+				<div class="vertical-btns">
+					<button formaction="../ExRefundP/exportfile" formmethod="post"
+					name="dropdown"	class="mybutton2"  value="Download Report">Ex-RefundExport 9AM</button>
+
+					<button formaction="../ExRefundP/exportfile4" formmethod="post" name="dropdown4"	
+						class="mybutton2" value="Download Report">Ex-RefundExport 4PM</button>
+
+					<button formaction="../Exfileupload/exportfile6" formmethod="post" name="dropdown6"	
+						class="mybutton2" value="Download Report">Ex-RefundExport 6PM</button>
+
+					<button formaction="../Exfileupload/exportfile8" formmethod="post" name="dropdown8"
+						class="mybutton2" value="Download Report">Ex-RefundExport 8PM</button>
+				</div>
+
+
+
+
+
+
+
+
+
+
+
 			</form>
 		</div>
 		<br> <br>
@@ -192,14 +227,14 @@ th {
 						<th>Filename</th>
 						<th>Count</th>
 						<th>ExCount</th>
-						
+
 					</tr>
 
 					<c:forEach var="file" items="${fileData}">
 						<tr>
 							<td>${file.fileName}</td>
 							<td>${file.recordCount}</td>
-                            <td>${file.exCount}</td>
+							<td>${file.exCount}</td>
 						</tr>
 					</c:forEach>
 				</table>

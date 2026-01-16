@@ -238,7 +238,7 @@ public class CoiClientMergerController {
 
 	        Map<String, Map<String, Integer>> countMap = trackingService.getTrackingCounts();
 	        List<Map<String, Object>> fileList = trackingService.getFileList();
-	        List<Map<String, Object>> fileStatus = trackingService.getFileStatus();
+//	        List<Map<String, Object>> fileStatus = trackingService.getFileStatus();
 
 	        try {
 	            checkClient = jdbctemplate.queryForObject(
