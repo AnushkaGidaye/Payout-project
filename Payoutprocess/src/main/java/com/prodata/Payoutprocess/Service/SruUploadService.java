@@ -72,8 +72,9 @@ public interface SruUploadService {
 
 	public String prnmanualExe(HttpSession s);
 
+
 	public String insertNMCodeData(List<MapSqlParameterSource> paramList, HttpSession s);
 
-	public void insertNMCodeData(String chqueType, String nmcode, List<MapSqlParameterSource> list, HttpSession s);
 
+	public void insertNMCodeData(String chqueType, String nmcode, List<MapSqlParameterSource> list, HttpSession s);
 }
