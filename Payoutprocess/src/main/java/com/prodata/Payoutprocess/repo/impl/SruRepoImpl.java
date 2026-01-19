@@ -661,6 +661,7 @@ public class SruRepoImpl implements SruRepo {
 				"select count(*) from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and assignto = '"
 						+ username + "'",
 				Integer.class);
+
 		return count;
 	}
 
@@ -670,10 +671,24 @@ public class SruRepoImpl implements SruRepo {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
 
-		List<SruModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID,remarks,splitpayment from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and assignto = '"
-						+ username + "'",
-				new srucaseRowMapper());
+//		List<SruModel> l = jdbctemplate.query(
+//				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID,remarks,splitpayment from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and assignto = '"
+//						+ username + "'",
+		// "select ROW_NUMBER() over(order by [upl_date] desc) as
+		// srno,policyno,callid,ID,remarks,splitpayment from
+		// [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL'
+		// and assignto is Null ",
+
+		String sql = "select ROW_NUMBER() over(order by [upl_date] desc) as srno, "
+				+ "policyno, callid, ID, remarks, splitpayment " + "from [payout].[dbo].[sru_masterfile] "
+				+ "where flag = 'Y' and CurrentStatus = 'DE POOL' " + "and (assignto is null or assignto = ?)";
+
+		// Execute query
+		List<SruModel> l = jdbctemplate.query(sql, new srucaseRowMapper(), // ya jo bhi RowMapper use karna hai
+				username);
+
+//				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID,remarks,splitpayment from [payout].[dbo].[sru_masterfile]  where flag = 'Y' and CurrentStatus='DE POOL' and (assignto is Null or assignto = ? )" , 
+//				new srucaseRowMapper());
 		return l;
 	}
 
@@ -699,9 +714,25 @@ public class SruRepoImpl implements SruRepo {
 		String username = user.getEmpid();
 
 		List<SruModel> l = jdbctemplate.query(
-				"select ROW_NUMBER() over(order by [upl_date] desc) as srno,policyno,callid,ID,remarks from [payout].[dbo].[sru_masterfile] where flag = 'Y' and CurrentStatus='DE POOL' and [policyno] = '"
-						+ policyno + "' and assignto = '" + username + "'",
-				new serachRowMapper());
+			    "select ROW_NUMBER() over(order by [upl_date] desc) as srno, " +
+			    "policyno, callid, ID, remarks " +
+			    "from [payout].[dbo].[sru_masterfile] " +
+			    "where flag = 'Y' and CurrentStatus = 'DE POOL' " +
+			    "and policyno = ? " +
+			    "and (assignto is null or assignto = ?)",
+			    new serachRowMapper(),
+			    policyno,
+			    username
+			);
+
+		
+//		List<SruModel> list = jdbctemplate.query(
+//		        
+//		        new srucaseRowMapper(),
+//		        policyno,   // searched policy number
+//		        username    // logged-in user
+//		);
+//		
 		return l;
 	}
 
@@ -795,7 +826,7 @@ public class SruRepoImpl implements SruRepo {
 		if ("Split".equals(split)) {
 
 			List<SruModel> l = jdbctemplate.query(
-					"select callid,policyno,mailrecdate,assignedby,clientid,clientname,applicationno,notesbyassignor,subtype,policystatus,suspenseamount,remarks,reason,bankaccno,ifsc,micrcode,mergeifsc,bankname,nmcode,branchname,finalamt,productcode,paymentreason,paymentype,prn,Hold_callId,Hold_contractNo,Hold_Source,Hold_Subtype,Hold_ownership,Hold_Department,ID from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and ID = ? and splitpayment = 'Split' and assignto = '"
+					"select callid,policyno,mailrecdate,assignedby,clientid,clientname,applicationno,notesbyassignor,subtype,policystatus,suspenseamount,remarks,reason,bankaccno,ifsc,micrcode,mergeifsc,bankname,nmcode,branchname,finalamt,productcode,paymentreason,paymentype,prn,Hold_callId,Hold_contractNo,Hold_Source,Hold_Subtype,Hold_ownership,Hold_Department,ID from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and ID = ? and splitpayment = 'Split' and assignto= '"
 							+ username + "'",
 					new ToDoListintenalRowMapper1(), policyNo, callId, Id);
 			return l;
@@ -803,9 +834,13 @@ public class SruRepoImpl implements SruRepo {
 		} else {
 
 			List<SruModel> l = jdbctemplate.query(
-					"select callid,policyno,mailrecdate,assignedby,clientid,clientname,applicationno,notesbyassignor,subtype,policystatus,suspenseamount,remarks,reason,bankaccno,ifsc,micrcode,mergeifsc,bankname,nmcode,branchname,finalamt,productcode,paymentreason,paymentype,prn,Hold_callId,Hold_contractNo,Hold_Source,Hold_Subtype,Hold_ownership,Hold_Department,ID from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and ID = ?  and splitpayment is NULL and assignto = '"
-							+ username + "'",
+					"select callid,policyno,mailrecdate,assignedby,clientid,clientname,applicationno,notesbyassignor,subtype,policystatus,suspenseamount,remarks,reason,bankaccno,ifsc,micrcode,mergeifsc,bankname,nmcode,branchname,finalamt,productcode,paymentreason,paymentype,prn,Hold_callId,Hold_contractNo,Hold_Source,Hold_Subtype,Hold_ownership,Hold_Department,ID from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and ID = ?  and splitpayment is NULL",
 					new ToDoListintenalRowMapper1(), policyNo, callId, Id);
+			String sql = "UPDATE [payout].[dbo].[sru_masterfile] " + "SET assignto = ? " + "WHERE policyno = ? "
+					+ "AND callid = ? " + "AND ID = ? " + "AND splitpayment IS NULL";
+
+			int rows = jdbctemplate.update(sql, username, policyNo, callId, Id);
+
 			return l;
 
 		}

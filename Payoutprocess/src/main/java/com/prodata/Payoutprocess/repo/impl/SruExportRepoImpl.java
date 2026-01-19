@@ -1,3 +1,4 @@
+
 package com.prodata.Payoutprocess.repo.impl;
 
 import java.sql.ResultSet;
@@ -43,7 +44,8 @@ public class SruExportRepoImpl implements SruExportRepo {
 			jdbcTemplate.update(
 					"update sru_masterfile set mailrecdate=upl_date where upl_date is not null and mailrecdate is null");
 
-			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, Gltype, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null";
+//			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, Gltype, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null";
+			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, paymentreason, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null";
 
 			return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
 				@Override
@@ -75,7 +77,9 @@ public class SruExportRepoImpl implements SruExportRepo {
 			jdbcTemplate.update(
 					"update sru_masterfile set mailrecdate=upl_date where upl_date is not null and mailrecdate is null");
 
-			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, Gltype, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null and convert(date,[mailrecdate],105) between '"
+//			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, Gltype, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null and convert(date,[mailrecdate],105) between '"
+//					+ startdate + "' and '" + enddate + "' ORDER BY CONVERT(date, mailrecdate, 105) ASC";
+			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, paymentreason, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null and convert(date,[mailrecdate],105) between '"
 					+ startdate + "' and '" + enddate + "' ORDER BY CONVERT(date, mailrecdate, 105) ASC";
 
 			return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {

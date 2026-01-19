@@ -89,12 +89,38 @@ public class SruUploadServiceImpl implements SruUploadService {
 
 			jdbctemplate.update("truncate table [payout].[dbo].[sru_UploadFile]");
 
-			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[custType],[recvddate],[recvdTime],[assigneddate],"
-					+ "[assignedtime],[assignedby],[callcategory],[masterCallType],[calltype],[subtype],[owner],[commitTat],"
-					+ "[escDate],[tracker],[CallSourceRef],[status],[aging],[agingHHMM],[hni],[prodcode],[nri],[applicationno],[policyno],[channelDiscreption],notesbyassignor,[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
-					+ " values (:callid,:custType,:recvddate,:recvdTime,:assigneddate,:assignedtime,:assignedby,"
-					+ ":callcategory,:masterCallType,:calltype,:subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef,:status,:aging,:agingHHMM,:hni,:prodcode,:nri,:applicationno,:policyno,:channelDiscreption,:notesByAssignor, 'Y',('"
-					+ username + "'),'" + today + "',('" + username + "'),'DE POOL')";
+			
+			
+
+			String sql
+			   = "insert into [payout].[dbo].[sru_UploadFile] (" +
+			        "[callid],[custType],[recvddate],[recvdTime],[assigneddate]," +
+			        "[assignedtime],[assignedby],[callcategory],[masterCallType],[calltype]," +
+			        "[subtype],[owner],[commitTat],[escDate],[tracker],[CallSourceRef]," +
+			        "[status],[aging],[agingHHMM],[hni],[prodcode],[nri],[applicationno]," +
+			        "[policyno],[channelDiscreption],notesbyassignor,[flag],[upl_name]," +
+			        "[upl_date],[assignto],[CurrentStatus]) " +
+
+			        "select " +
+			        ":callid,:custType,:recvddate,:recvdTime,:assigneddate," +
+			        ":assignedtime,:assignedby,:callcategory,:masterCallType,:calltype," +
+			        ":subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef," +
+			        ":status,:aging,:agingHHMM,:hni,:prodcode,:nri,:applicationno," +
+			        ":policyno,:channelDiscreption,:notesByAssignor,'Y'," +
+			        "'" + username + "', '" + today + "', '" + username + "', 'DE POOL' " +
+
+			        "where not exists ( " +
+			        "   select 1 from [payout].[dbo].[sru_UploadFile] " +
+			        "   where callid = :callid " +
+			        "     and policyno = :policyno" +
+			        ")";
+
+//			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[custType],[recvddate],[recvdTime],[assigneddate],"
+//					+ "[assignedtime],[assignedby],[callcategory],[masterCallType],[calltype],[subtype],[owner],[commitTat],"
+//					+ "[escDate],[tracker],[CallSourceRef],[status],[aging],[agingHHMM],[hni],[prodcode],[nri],[applicationno],[policyno],[channelDiscreption],notesbyassignor,[flag],[upl_name],[upl_date],[CurrentStatus])"
+//					+ " values (:callid,:custType,:recvddate,:recvdTime,:assigneddate,:assignedtime,:assignedby,"
+//					+ ":callcategory,:masterCallType,:calltype,:subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef,:status,:aging,:agingHHMM,:hni,:prodcode,:nri,:applicationno,:policyno,:channelDiscreption,:notesByAssignor,'Y',('"
+//					+ username + "'),'" + today + "','DE POOL')";
 
 //			jdbctemplate.update("delete from sru_UploadFile where owner !='SRU'");
 
@@ -126,35 +152,37 @@ public class SruUploadServiceImpl implements SruUploadService {
 			String applicationno, String policyno, String channelDiscreption, String notesByAssignor,
 			List<MapSqlParameterSource> paramList, HttpSession s) {
 
-		try {
+//		try {
 
-			MapSqlParameterSource param = new MapSqlParameterSource();
-			param.addValue("callid", callid);
-			param.addValue("custType", custType);
-			param.addValue("recvddate", recvddate);
-			param.addValue("recvdTime", recvdTime);
-			param.addValue("assigneddate", assigneddate);
-			param.addValue("assignedtime", assignedtime);
-			param.addValue("assignedby", assignedby);
-			param.addValue("callcategory", callcategory);
-			param.addValue("masterCallType", masterCallType);
-			param.addValue("calltype", calltype);
-			param.addValue("subtype", subtype);
-			param.addValue("owner", owner);
-			param.addValue("commitTat", commitTat);
-			param.addValue("escDate", escDate);
-			param.addValue("tracker", tracker);
-			param.addValue("CallSourceRef", CallSourceRef);
-			param.addValue("status", status);
-			param.addValue("aging", aging);
-			param.addValue("agingHHMM", agingHHMM);
-			param.addValue("hni", hni);
-			param.addValue("prodcode", prodcode);
-			param.addValue("nri", nri);
-			param.addValue("applicationno", applicationno);
-			param.addValue("policyno", policyno);
-			param.addValue("channelDiscreption", channelDiscreption);
-			param.addValue("notesByAssignor", notesByAssignor);
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		param.addValue("callid", callid);
+		param.addValue("custType", custType);
+		param.addValue("recvddate", recvddate);
+		param.addValue("recvdTime", recvdTime);
+		param.addValue("assigneddate", assigneddate);
+		param.addValue("assignedtime", assignedtime);
+		param.addValue("assignedby", assignedby);
+		param.addValue("callcategory", callcategory);
+		param.addValue("masterCallType", masterCallType);
+		param.addValue("calltype", calltype);
+		param.addValue("subtype", subtype);
+		param.addValue("owner", owner);
+		param.addValue("commitTat", commitTat);
+		param.addValue("escDate", escDate);
+		param.addValue("tracker", tracker);
+		param.addValue("CallSourceRef", CallSourceRef);
+		param.addValue("status", status);
+		param.addValue("aging", aging);
+		param.addValue("agingHHMM", agingHHMM);
+		param.addValue("hni", hni);
+		param.addValue("prodcode", prodcode);
+		param.addValue("nri", nri);
+		param.addValue("applicationno", applicationno);
+		param.addValue("policyno", policyno);
+		param.addValue("channelDiscreption", channelDiscreption);
+		param.addValue("notesByAssignor", notesByAssignor);
+//			// param.addValue("gltype",gltype);
 //			param.addValue("advisorname", advisorname);
 //			param.addValue("status", status);
 //			param.addValue("closuretype", closuretype);
@@ -166,13 +194,23 @@ public class SruUploadServiceImpl implements SruUploadService {
 //			param.addValue("phone2", phone2);
 //			param.addValue("location", location);
 
-			paramList.add(param);
+		paramList.add(param);
 
-		} catch (Exception e) {
+		String checkSql = "SELECT COUNT(*) FROM dbo.sru_UploadFile WHERE callid=? AND policyno=?";
 
-			e.printStackTrace();
+		Integer count = jdbctemplate.queryForObject(checkSql, new Object[] { callid, policyno }, Integer.class);
+
+		if (count == 0) {
+			paramList.add(param); // safe insert
+		} else {
+			System.out.println("Already exists, skipped: " + callid + "," + policyno);
 		}
-
+//
+//		} catch (Exception e) {
+//
+//			e.printStackTrace();
+//		}
+//
 	}
 
 	@Override
@@ -247,14 +285,14 @@ public class SruUploadServiceImpl implements SruUploadService {
 				+ "    [recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],\r\n"
 				+ "    [tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],\r\n"
 				+ "    [status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],\r\n"
-				+ "    [phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,productcode\r\n"
-				+ ")\r\n" + "SELECT \r\n"
+				+ "    [phone2],[location],flag,upl_name,upl_date,CurrentStatus,remarks,productcode\r\n" + ")\r\n"
+				+ "SELECT \r\n"
 				+ "    [callid],[policyno],[applicationno],[assigneddate],[assignedtime],[assignedby],\r\n"
 				+ "    [assigneegroup],[assigneesubgroup],[assignee],[notesbyassignor],[notesbyassignee],\r\n"
 				+ "    [recvddate],[calltype],[subtype],[tracker],[callstatus],[source],[reference],\r\n"
 				+ "    [tat],[callcategory],[owner],[hni],[productname],[prodcode],[agentid],[advisorname],\r\n"
 				+ "    [status],[closuretype],[firstname],[lastname],[emailid],[mobileno],[phone1],\r\n"
-				+ "    [phone2],[location],flag,upl_name,upl_date,assignto,CurrentStatus,remarks,prodcode\r\n"
+				+ "    [phone2],[location],flag,upl_name,upl_date,CurrentStatus,remarks,prodcode\r\n"
 				+ "FROM [payout].[dbo].[sru_UploadFile] U\r\n" + "WHERE remarks = 'Fresh Case'\r\n"
 				+ "AND NOT EXISTS (\r\n" + "    SELECT 1 \r\n" + "    FROM [payout].[dbo].[sru_masterfile] M\r\n"
 				+ "    WHERE M.callid = U.callid\r\n" + ");\r\n" + "");
@@ -315,6 +353,11 @@ public class SruUploadServiceImpl implements SruUploadService {
 
 		jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='N' where fileName='Assignment Report'");
 
+		jdbctemplate.update(
+				"update a set a.utrn= b.UTRNNoSequenceNumber from tbl_TotElectronic b, sru_masterfile a where a.prn = b.PRN ");
+
+//		jdbctemplate.update(
+//			"update a set a.utrn= b.UTRNNoSequenceNumber,a.PaymentReason = b.PaymentReason,a.PaymentStatus = b.FinalRemark,a.Disbursal_date = b.DisbursalDate from tbl_TotElectronic b, sru_masterfile a where a.prn = b.PRN and a.Policyno = b.ContractNo ");
 		jdbctemplate.update(
 				"update a set a.utrn= b.UTRNNoSequenceNumber from tbl_TotElectronic b, sru_masterfile a where a.prn = b.PRN ");
 
@@ -515,5 +558,6 @@ public class SruUploadServiceImpl implements SruUploadService {
 		return null;
 
 	}
+
 
 }
