@@ -1559,7 +1559,10 @@ function getIfscDetails(x) {
 		});
 
 	}
-}
+}   
+
+
+
 
 // function getIfscDetails(x) {
 // var ifsc = x.value;
@@ -1643,3 +1646,37 @@ function getsplitIfscCode(x) {
 
 	}
 }
+
+
+var amountPopupShown = false;
+
+function checkAmountMismatch() {
+
+    var suspenseAmt = $("#suspenseamt").val();
+    var finalAmt    = $("#finalamt").val();
+
+    if (!suspenseAmt || !finalAmt) return;
+
+    suspenseAmt = parseFloat(suspenseAmt);
+    finalAmt    = parseFloat(finalAmt);
+
+    if (isNaN(suspenseAmt) || isNaN(finalAmt)) return;
+
+    if (suspenseAmt !== finalAmt && !amountPopupShown) {
+
+        amountPopupShown = true;
+
+        $.confirm({
+            title: 'Error !',
+            content: 'Suspense Amount and Final Amount mismatch',
+            buttons: {
+                OK: function () {
+                    amountPopupShown = false;
+                }
+            }
+        });
+    }
+}
+$(document).ready(function () {
+    checkAmountMismatch();
+});

@@ -791,17 +791,24 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					" update a set a.mandaterefno = b.mandateref from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.mandaterefno is null");
 
+//			jdbctemplate.update(
+//					"update a set a.effectivedate30 = b.effdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.effectivedate is null");
+//
+//			jdbctemplate.update(
+//					"update a set a.bankacc = b.bankkey from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.bankacc is null");
+
+			//changes 10-01-2026
 			jdbctemplate.update(
-					"update a set a.effectivedate = b.effdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.effectivedate is null");
+					"update a set a.effectivedate30 = b.effdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.effectivedate30 is null");
 
 			jdbctemplate.update(
-					"update a set a.bankacc = b.bankkey from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.bankacc is null");
+					"update a set a.bankacc30 = b.bankkey from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.bankacc30 is null");
 
 			jdbctemplate.update(
 					"update a set a.T30_AccNo = b.modify_banckAccNo from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.T30_AccNo is null");
 
 			jdbctemplate.update(
-					"update a set a.mandatestatus = b.mandatestatus from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.mandatestatus is null");
+					"update a set a.mandatestatus30 = b.mandatestatus from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.mandatestatus30 is null");
 
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set T30_AccNo = replace(T30_AccNo,' ', '') where T30_AccNo is NOT NULL");
@@ -2058,7 +2065,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04] is not null and [calldesc04] is not  null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 	
 			// changes query for 11-12-2025
-//			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks where [recvd04]=recvd30 and [calldesc04]=calldesc30  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks where [recvd04]=recvd30 and [calldesc04]=calldesc30  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04]=recvd30 and [calldesc04]=calldesc30 and T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 

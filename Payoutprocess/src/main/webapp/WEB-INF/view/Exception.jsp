@@ -2,6 +2,8 @@
 	pageEncoding="ISO-8859-1"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -45,6 +47,7 @@
 
 <link href="../css/style.css" rel='stylesheet' type='text/css' />
 
+
 <style>
 .exebtn {
 	text-decoration: none;
@@ -64,6 +67,30 @@
 	transform: scale(0.98);
 	box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
 }
+
+table {
+	border-collapse: collapse;
+	width: 50%;
+}
+
+th, td {
+	border: 1px solid black;
+	padding: 8px;
+	text-align: center;
+}
+
+th {
+	background-color: #f2f2f2;
+}
+
+.vertical-btns {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px; /* space between buttons */
+    margin-top: 10px;
+}
+
 </style>
 </head>
 <body>
@@ -94,7 +121,35 @@
 						class="exebtn">Discrepancy</button>
 					<button formaction="../Exfileupload/MWPAAssignee" formmethod="get"
 						class="exebtn">MWPA & Assignee</button>
+					<button formaction="../Exfileupload/excuteQueryEx" formmethod="get"
+						class="exebtn">Ex-Refund Amt validation</button>
 				</div>
+
+
+				<div class="vertical-btns">
+					<button formaction="../ExRefundP/exportfile" formmethod="post"
+					name="dropdown"	class="mybutton2"  value="Download Report">Ex-RefundExport 9AM</button>
+
+					<button formaction="../ExRefundP/exportfile4" formmethod="post" name="dropdown4"	
+						class="mybutton2" value="Download Report">Ex-RefundExport 4PM</button>
+
+					<button formaction="../Exfileupload/exportfile6" formmethod="post" name="dropdown6"	
+						class="mybutton2" value="Download Report">Ex-RefundExport 6PM</button>
+
+					<button formaction="../Exfileupload/exportfile8" formmethod="post" name="dropdown8"
+						class="mybutton2" value="Download Report">Ex-RefundExport 8PM</button>
+				</div>
+
+
+
+
+
+
+
+
+
+
+
 			</form>
 		</div>
 		<br> <br>
@@ -113,7 +168,8 @@
 						<option>CPD DATA</option>
 						<option>EFT controls to be implemented at Exception Level</option>
 						<option>ELE DATA</option>
-						<option>Exception above ₹1.00 Lakhs checking _CLAIM CASE</option>
+						<option>Exception above ₹1.00 Lakhs checking _CLAIM
+							CASE</option>
 						<option>Exception above ₹1.00 Lakhs checking_PRODATA</option>
 						<option>Exception Cordys Report</option>
 						<option>Exception Discrepancy Report.PRODATA</option>
@@ -124,6 +180,7 @@
 						<option>Stamp duty not deducted</option>
 						<option>UploadSingleExceptionBulkFile</option>
 						<option>Process confirmation - NPS EXCEPTION</option>
+						<option>Ex-RefundExport</option>
 						<option>All</option>
 					</select>
 				</div>
@@ -161,6 +218,31 @@
 				</div>
 			</form>
 		</div>
+		<div>
+			<div align="center">
+
+
+				<table border="1">
+					<tr>
+						<th>Filename</th>
+						<th>Count</th>
+						<th>ExCount</th>
+
+					</tr>
+
+					<c:forEach var="file" items="${fileData}">
+						<tr>
+							<td>${file.fileName}</td>
+							<td>${file.recordCount}</td>
+							<td>${file.exCount}</td>
+						</tr>
+					</c:forEach>
+				</table>
+
+			</div>
+		</div>
+
+
 	</div>
 
 

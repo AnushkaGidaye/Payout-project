@@ -69,15 +69,27 @@ public class TOFExportRepoImpl implements TOFExportRepo {
 //						+ startdate + "' and '" + enddate + "'");
 //		
 		// strat tem to 29-11-2025
+//		jdbcTemplate.update(
+//				"update [TI Report] set Instructions='TOF PROCESS CASE CALL ID_'+Callid where Policy_Status in ('SU','PW') and TOFDoneDate between '"
+//						+ startdate + "' and '" + enddate + "'");
+		
 		jdbcTemplate.update(
-				"update [TI Report] set Instructions='TOF PROCESS CASE CALL ID_'+Callid where Policy_Status in ('SU','PW') and TOFDoneDate between '"
+				"update [TI Report] set Instructions='TOF PROCESS CASE CALL ID_'+Callid where [LPPS_Amount] is not null and currentdate between '"
 						+ startdate + "' and '" + enddate + "'");
 		
+		
+		jdbcTemplate.update("WITH p AS ( SELECT ROW_NUMBER() OVER (PARTITION BY Policyno ORDER BY Policyno)\r\n"
+				+ "AS seq,PolicyCount FROM [payout].[dbo].[TI Report] )\r\n"
+				+ "UPDATE p SET PolicyCount = seq");
 //		jdbcTemplate.update(
 //				"update [TI Report] set current_Status='PAYMENT CREATE FOR TDS CONFIRMATION' where current_Status = 'OK TO PROCESS' and Policy_Status in ('SU','PW') and TOFDoneDate between '"
 //						+ startdate + "' and '" + enddate + "'");
 
-		final String query = "select policyno,'1','01',Bank_BranchCode,IFSC_Code,Account_No,Account_Type,Name,[LPPS_Amount],status,'COURIER',Branch_Name,Instructions,Callid,'LP','PS',clientid,Old_PRN from [payout].[dbo].[TI Report] where current_Status = 'OK TO PROCESS' and Policy_Status in ('SU','PW') and TOFDoneDate between '"
+//		final String query = "select policyno,'1','01',Bank_BranchCode,IFSC_Code,Account_No,Account_Type,Name,[LPPS_Amount],status,'COURIER',Branch_Name,Instructions,Callid,'LP','PS',clientid,Old_PRN from [payout].[dbo].[TI Report] where current_Status = 'OK TO PROCESS' and Policy_Status in ('SU','PW') and TOFDoneDate between '"
+//				+ startdate + "' and '" + enddate + "'";
+//		
+		
+		final String query = "select policyno,'1','','','','','','',[LPPS_Amount],status,'COURIER','',Instructions,Callid,'LP','PS',clientid,'' from [payout].[dbo].[TI Report] where [LPPS_Amount] is not null and PolicyCount=1 and currentdate between '"
 				+ startdate + "' and '" + enddate + "'";
 
 		return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportTOFPaymentCreation>>() {

@@ -39,6 +39,14 @@
 
 <link rel="stylesheet" href="../css/dataentry.css">
 <link rel="stylesheet" href="../css/Element.css">
+<style>
+.amount-red {
+    border: 2px solid red !important;
+    background-color: #ffe6e6;
+}
+</style>
+
+
 </head>
 <jsp:include page="onlyheader.jsp"></jsp:include>
 <body>
@@ -144,11 +152,15 @@
 										<td><b>Suspens Amount<span class="starmark">*</span></b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											class="readonly" readonly name="suspenseamt" id="suspenseamt"
-											value="${policylist.getSuspenseamt() }"><label
+											value="${policylist.getSuspenseamt() }"
+																				><label
 											id="radiobtn"><input type="radio" id="yesSusAmt"
-												name="susAmt" value="Yes" style="width: 30px">Yes <input
+												name="susAmt" value="Yes" style="width: 30px"											
+												>Yes<input
 												style="width: 30px" type="radio" id="noSusAmt" name="susAmt"
-												value="No" checked>No</label></td>
+												value="No" checked												
+												">No
+                                                </label></td>
 									</tr>
 
 								</table>
@@ -292,7 +304,7 @@
 										<td><b>Payment Mode <span class="starmark">*</span></b></td>
 										<td style="padding-left: 10px;"><select
 											name="paymentmode" id="paymentmode" style="width: 185px"
-											tabindex=10>
+										>
 												<option value="select">---- Select ----</option>
 												<!-- 												<option value="NEFT" id="neft">NEFT</option> -->
 												<!-- 												<option value="Direct Credit" id="directcredit">Direct -->
@@ -308,7 +320,7 @@
 											onkeypress="return IsAlphaNumeric(event)"
 											name="Accountnumber"
 											value="${policylist.getAccountnumber() }" autocomplete="off"
-											tabindex=3 /> <label id="radiobtnacc"> <input
+											> <label id="radiobtnacc"> <input
 												type="radio" id="yesAcc" name="accNo" value="Yes"
 												style="width: 30px">Yes <input style="width: 30px"
 												type="radio" id="noAcc" name="accNo" value="No" checked />No
@@ -322,7 +334,7 @@
 											name="Vaccountnumber"
 											value="${policylist.getAccountnumber() }"
 											onkeypress="return IsAlphaNumeric(event)" autocomplete="off"
-											tabindex=4><label id="radiobtnVacc"><input
+										    ><label id="radiobtnVacc"><input
 												type="radio" id="yesVAcc" name="accVNo" value="Yes"
 												style="width: 30px">Yes <input style="width: 30px"
 												type="radio" id="noVAcc" name="accVNo" value="No" checked>No</label></td>
@@ -336,7 +348,7 @@
 											oninput="this.value=this.value.toUpperCase()"
 											onkeypress="getIfscDetails(this)"
 											value="${policylist.getIfsccode() }" autocomplete="off"
-											tabindex=5><label id="radiobtnifsc"><input
+											><label id="radiobtnifsc"><input
 												type="radio" id="yesifsc" name="ifsc" value="Yes"
 												style="width: 30px">Yes <input style="width: 30px"
 												type="radio" id="noifsc" name="ifsc" value="No" checked>No</label></td>
@@ -359,6 +371,7 @@
 											name="micrcode" id="mmicrCode" onblur="getMicrDetails(this)"
 											onkeypress="getMicrDetails(this)" readonly
 											value="${policylist.getMicrcode() }" autocomplete="off"
+											tabindex="7"
 											class="readonly"></td>
 									</tr>
 
@@ -367,20 +380,21 @@
 										<td style="padding-left: 10px;"><input type="text"
 											name="mergeifsc" id="mergeifsc"
 											value="${policylist.getMergeifsc() }" readonly
+										
 											autocomplete="off" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>Bank Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="bankname" id="bankname" readonly tabindex=-1
+											name="bankname"  id="bankname" readonly 
 											value="${policylist.getBankname() }" class="readonly"></td>
 									</tr>
 
 									<tr>
 										<td><b>NM Code </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="nmcode" id="nmcode" tabindex=-1
+											name="nmcode" id="nmcode" 
 											value="${policylist.getNmcode() }" class="readonly"><label
 											id="radiobtnnm"><input type="radio" id="yesNm"
 												name="nmCode" value="Yes" style="width: 30px">Yes <input
@@ -392,19 +406,19 @@
 										<td><b>Branch Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											name="branchname" style="width: 308px" id="branchname"
-											readonly tabindex=-1 value="${policylist.getBranchname() }"
+											readonly  value="${policylist.getBranchname() }"
 											class="readonly"></td>
 									</tr>
 
 								</table>
-							</div>
-							<div class="col-sm-6 col-md-6">
+							</div>                
+							<div class="col-sm-6 col-md-6"> 
 								<table class="fdetails">
 
 									<tr>
 										<td><b>Assignee Id </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											tabindex=10 name="assigneeId" id="assigneeId"
+											 name="assigneeId" id="assigneeId"
 											value="${policylist.getAssigneeId() }"></td>
 										<td id="tdnoc">NOC <input type="radio" id="nocyes"
 											name="noc" value="Yesnoc">&nbsp;Yes <br> NOC <input
@@ -425,7 +439,7 @@
 									<tr>
 										<td><b>Assignee Name </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											tabindex=10 style="width: 308px" name="assignname"
+											 style="width: 308px" name="assignname"
 											id="assignname" onblur="getAssigneeId(this)"
 											value="${policylist.getAssignname() }" autocomplete="off"></td>
 									</tr>
@@ -435,17 +449,21 @@
 										</b></td>
 										<td style="padding-left: 10px;"><input type="text"
 											value="${policylist.getFinalamt() }" name="finalamt"
-											class="readonly" readonly id="finalamt" tabindex=6
-											autocomplete="off"><label id="radiobtnamt"><input
+											class="readonly" readonly id="finalamt" 
+											autocomplete="off"
+											
+											onblur="checkAmountMismatch()"><label id="radiobtnamt"><input
 												type="radio" id="yesAmt" name="finalA" value="Yes"
-												style="width: 30px">Yes <input style="width: 30px"
-												type="radio" id="noAmt" name="finalA" value="No" checked>No</label></td>
+												style="width: 30px"												
+												">Yes<input style="width: 30px"
+												type="radio" id="noAmt" name="finalA" value="No" checked												
+												">No</label></td>
 									</tr>
 
 									<tr>
 										<td><b>Product Code </b></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="productcode" id="productcode" tabindex=7
+											name="productcode" id="productcode" 
 											class="readonly" readonly
 											value="${policylist.getProductcode() }" autocomplete="off">
 											<!-- 											<label --> <!-- 											id="radiobtncode"><input type="radio" -->
@@ -458,7 +476,7 @@
 									<tr>
 										<td><b>Payment Reason </b></td>
 										<td style="padding-left: 10px;"><select
-											name="paymentreason" id="paymentreason" style="width: 185px">
+											name="paymentreason"  id="paymentreason" style="width: 185px">
 												<c:forEach var="mode" items="${paymentmode}">
 													<option value="${mode}">${mode}</option>
 												</c:forEach>
@@ -484,7 +502,7 @@
 									</tr>
 									<tr>
 										<td><b>Remark </b></td>
-										<td style="padding-left: 10px;"><select tabindex=9
+										<td style="padding-left: 10px;"><select 
 											style="width: 185px" name="remarks" id="remarks"
 											onchange="onChangeDisc()">
 
@@ -534,7 +552,7 @@
 									<tr>
 										<td><b>Bank Proof <span class="starmark">*</span></b></td>
 										<td style="padding-left: 10px;"><select name="bankproof"
-											id="bankproof" style="width: 185px" tabindex=1>
+											id="bankproof" style="width: 185px" >
 												<option value="select">---- Select ----</option>
 												<option value="Cheque Copy" id="cheqcopy">Cheque
 													Copy</option>
@@ -1067,8 +1085,37 @@
 		</div>
 
 
-
 	</div>
+	<script>
+	function checkAmountMismatch() {
+
+	    var suspenseAmt = $("#suspenseamt").val();
+	    var finalAmt    = $("#finalamt").val();
+
+	    if (suspenseAmt === "" || finalAmt === "") {
+	        return;
+	    }
+
+	    suspenseAmt = parseFloat(suspenseAmt);
+	    finalAmt    = parseFloat(finalAmt);
+
+	    if (suspenseAmt !== finalAmt) {
+			
+			$("#suspenseamt").addClass("amount-red");
+			$("finalamt").addClass("amount-red");
+			
+			
+	        $.confirm({
+	            title: 'Error!',
+	            content: 'Suspense Amount and Final Amount mismatch',
+	            buttons: {
+	                OK: function () {}
+	            }
+	        });
+	    }
+	}
+	</script>
+
 
 </body>
 </html>

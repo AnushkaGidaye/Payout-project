@@ -58,24 +58,35 @@ public class OneRsSruFile_Upload implements UploadProcessor {
 				String paymentreason = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
 				String uploadedby = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
 				String uploadedon = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
-				String ibankuploadtime = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
-				String bankbenename = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
-				String bankstatus = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
-				String bankrefno = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
-				String bankremark = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
-				String namematchstatus = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
-				String finalstatus = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
-				String statusremarks = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
-				String finalstatusby = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";
-				String finalstatustime = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
+		//		String ibankuploadtime = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
+		//		String bankbenename = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
+		//		String bankstatus = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
+		//		String bankrefno = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
+		//		String bankremark = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
+		//		String namematchstatus = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
+		//		String finalstatus = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
+		//		String statusremarks = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
+		//		String finalstatusby = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";
+		//		String finalstatustime = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
+				String bankbenename = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
+				String bankstatus = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
+				String bankrefno = row.getCell(9) != null ? row.getCell(9).getStringCellValue() : "";
+				String statusremarks = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
+				String finalstatus = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
+				String bankprn = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
+				String namematchpercentage = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
+				String namematchstatus = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
+				
+				//uplfilesservice.insertonersdata(policyno, lifeasianame, accountno, ifsccode, paymentreason, uploadedby,
+				//		uploadedon, ibankuploadtime, bankbenename, bankstatus, bankrefno, bankremark, namematchstatus,
+				//		finalstatus, statusremarks, finalstatusby, finalstatustime, paramList);
 
-				uplfilesservice.insertonersdata(policyno, lifeasianame, accountno, ifsccode, paymentreason, uploadedby,
-						uploadedon, ibankuploadtime, bankbenename, bankstatus, bankrefno, bankremark, namematchstatus,
-						finalstatus, statusremarks, finalstatusby, finalstatustime, paramList);
-
+				uplfilesservice.insertsruonersdata(policyno, lifeasianame, accountno, ifsccode, paymentreason, uploadedby,
+							uploadedon,  bankbenename, bankstatus, bankrefno, statusremarks, finalstatus,bankprn,namematchpercentage,
+						namematchstatus,paramList);
 			}
 
-			uplfilesservice.insertonersdata(paramList, s);
+			uplfilesservice.insertsruonersdata(paramList, s);
 			companyinitiatedservice.onerscanso();
 			uplfilesservice.exeQuery();
 

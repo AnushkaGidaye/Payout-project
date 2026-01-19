@@ -1,5 +1,7 @@
 package com.prodata.Payoutprocess.Cncbased;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -21,8 +23,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.TOF_services;
+import com.prodata.Payoutprocess.model.FileDetails;
 import com.prodata.Payoutprocess.model.SourceTargetDetails;
 import com.prodata.Payoutprocess.model.Tof_model;
 
@@ -371,7 +375,7 @@ public class TOFcontroller {
 			m.addAttribute("DiscRemark", DiscRemark);
 			m.addAttribute("glcode", glcode);
 			
-			System.out.println("this is list  "+list);
+//			System.out.println("this is list  "+list);
 			return "Tof_process1";
 		}
 
@@ -543,4 +547,6 @@ public class TOFcontroller {
 		
 		return "Tofpage";
 	}
+	
+	
 }

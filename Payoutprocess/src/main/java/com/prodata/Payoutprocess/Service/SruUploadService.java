@@ -21,8 +21,9 @@ public interface SruUploadService {
 			String assignedtime, String assignedby, String callcategory, String masterCallType, String calltype,
 			String subtype, String owner, int commitTat, String escDate, String tracker, String CallSourceRef,
 			String status, String aging, String agingHHMM, String hni, String prodcode, String nri,
-			String applicationno, String policyno,String channelDiscreption, String notesByAssignor, List<MapSqlParameterSource> list, HttpSession s);
-	
+			String applicationno, String policyno, String channelDiscreption, String notesByAssignor,
+			List<MapSqlParameterSource> list, HttpSession s);
+
 	public String queryExe(HttpSession s);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
@@ -64,7 +65,6 @@ public interface SruUploadService {
 
 	public List<SruModel> sruFileCount();
 
-
 	public String insertpaymentData(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertpaymentData(String callid, String policyno, String prn, List<MapSqlParameterSource> paramList,
@@ -73,4 +73,8 @@ public interface SruUploadService {
 	public String prnmanualExe(HttpSession s);
 
 
+	public String insertNMCodeData(List<MapSqlParameterSource> paramList, HttpSession s);
+
+
+	public void insertNMCodeData(String chqueType, String nmcode, List<MapSqlParameterSource> list, HttpSession s);
 }

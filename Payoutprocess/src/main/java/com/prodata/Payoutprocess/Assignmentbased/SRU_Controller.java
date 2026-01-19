@@ -254,6 +254,7 @@ public class SRU_Controller {
 
 			List<SruModel> l = new ArrayList<SruModel>();
 			List<String> uploadList = sruUploadRepo.fetchFileName();
+
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 
 			l = sruUploadRepo.sruFileCount();
@@ -269,7 +270,7 @@ public class SRU_Controller {
 
 		return "SruPage";
 	}
-
+	
 	@GetMapping("/reUpload")
 	public String reUpload(Model m, HttpSession s) {
 
@@ -285,6 +286,7 @@ public class SRU_Controller {
 					"update [payout].[dbo].[sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
 
 			List<String> uploadList = sruUploadRepo.fetchFileName();
+
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			m.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
@@ -299,6 +301,7 @@ public class SRU_Controller {
 
 	}
 
+	
 	// ================================================================================================================================================================================================================
 
 	@PostMapping("/backSru")
@@ -350,6 +353,27 @@ public class SRU_Controller {
 
 	}
 
+	@PostMapping("/backSruSohel")
+	public String backSru2(  )  {
+
+
+
+		return "redirect:/SruProcess/SruPage";
+ 
+
+	}
+    
+	  
+//	@PostMapping("/backSruSohel2")
+//	public String backSru3(  )  {
+//
+//
+//
+//		return "redirect:/SruProcess/SruPage";
+// 
+//
+//	}
+//	
 	@PostMapping("/backSruhome")
 	public String backSruhome(@RequestParam("status") String status) {
 

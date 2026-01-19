@@ -169,7 +169,7 @@ public class RegisterRepoImpl implements RegisterRepo {
 //				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime)  select RLDGACCT,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME from [payout].[dbo].[RegisterMailFile]");
 //	
 	
-		jdbctemplate.update("delete  from [payout].[dbo].[RegisterMasterConso] where  upl_date = '" + today + "'");
+		jdbctemplate.update("delete from [payout].[dbo].[RegisterMasterConso] where  upl_date = '" + today + "'");
 		
 		jdbctemplate.update(
 				"insert into [payout].[dbo].[RegisterMasterConso] (policyNo,sacstyp,sacsCurBal,userProfile,datime,upl_date)  select policyNo,SACSTYP,SACSCURBAL,USER_PROFILE,DATIME,upl_date from [payout].[dbo].[RegisterMailFile]");
@@ -199,11 +199,16 @@ public class RegisterRepoImpl implements RegisterRepo {
 		jdbctemplate.update(
 				"UPDATE [payout].[dbo].[RegisterMasterConso]  SET todayDate = FORMAT(GETDATE(), 'dd-MM-yyyy') WHERE todayDate IS NULL OR ISDATE(LEFT(todayDate, 10)) = 1");
 
-		jdbctemplate.update(
-				"DELETE FROM [payout].[dbo].[RegisterMasterConso] WHERE TRY_CAST(datime AS DATE) IS NOT NULL AND TRY_CAST(datime AS DATE) < DATEFROMPARTS(YEAR(GETDATE()) - 1, 1, 1)");
+//		jdbctemplate.update(
+//				"DELETE FROM [payout].[dbo].[RegisterMasterConso] WHERE TRY_CAST(datime AS DATE) IS NOT NULL AND TRY_CAST(datime AS DATE) < DATEFROMPARTS(YEAR(GETDATE()) - 1, 1, 1)");
 
-		jdbctemplate.update(
-				"DELETE FROM [RegisterMasterConso] WHERE TRY_CAST(CONVERT(DATETIME, datime, 105) AS DATETIME) IS NOT NULL AND YEAR(TRY_CAST(CONVERT(DATETIME, datime, 105) AS DATETIME)) NOT IN (YEAR(GETDATE()), YEAR(GETDATE()) - 1)");
+//		jdbctemplate.update(
+//				"DELETE FROM [RegisterMasterConso] WHERE TRY_CAST(CONVERT(DATETIME, datime, 105) AS DATETIME) IS NOT NULL AND YEAR(TRY_CAST(CONVERT(DATETIME, datime, 105) AS DATETIME)) NOT IN (YEAR(GETDATE()), YEAR(GETDATE()) - 1)");
+
+		
+		jdbctemplate.update("DELETE FROM [payout].[dbo].[RegisterMasterConso] WHERE TRY_CAST(datime AS DATE) IS NOT NULL AND YEAR(TRY_CAST(datime AS DATE)) NOT IN (2024, 2025, 2026)");
+		
+		jdbctemplate.update("DELETE FROM [RegisterMasterConso] WHERE TRY_CAST(CONVERT(DATETIME, datime, 105) AS DATETIME) IS NOT NULL AND YEAR(TRY_CAST(CONVERT(DATETIME, datime, 105) AS DATETIME)) NOT IN (2024, 2025, 2026)");
 
 		jdbctemplate.update(
 				"UPDATE [RegisterMasterConso]  SET ageing = DATEDIFF(DAY,  TRY_CAST(SUBSTRING(LTRIM(RTRIM(datime)), 7, 4) + '-' +  SUBSTRING(LTRIM(RTRIM(datime)), 4, 2) + '-' +  SUBSTRING(LTRIM(RTRIM(datime)), 1, 2) AS DATETIME),  GETDATE())  WHERE   TRY_CAST(SUBSTRING(LTRIM(RTRIM(datime)), 7, 4) + '-' +  SUBSTRING(LTRIM(RTRIM(datime)), 4, 2) + '-' +  SUBSTRING(LTRIM(RTRIM(datime)), 1, 2) AS DATETIME) IS NOT NULL;");
@@ -211,6 +216,8 @@ public class RegisterRepoImpl implements RegisterRepo {
 		jdbctemplate.update(
 				"update a set a.prn = b.prn,a.payDate = b.payDate,a.authDate=b.authDate,a.remark=b.YesRemark,a.reason =b.reason,a.accNo=b.accNo,a.ifscCode=b.ifscCode,a.nmCode=b.nmCode,a.mode=b.YesMode,a.oneRsName =b.oneRsName,a.cordysRemark=b.cordysRemark from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[YesturdayRegisterMasterConsoBKP] b  where a.policyNo = b.policyNo");
 
+		
+		
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[RegisterMasterConso] WHERE sacsCurBal not like '-%'");
 		
 //		jdbctemplate.update("UPDATE [payout].[dbo].[RegisterMasterConso]  \r\n"
@@ -312,10 +319,10 @@ public class RegisterRepoImpl implements RegisterRepo {
 				"update a set  a.finalRemark=b.finalRemark from [payout].[dbo].[RegisterMasterConso] a, [payout].[dbo].[CoiMisReversalReprocess] b  where a.policyNo = b.chdrNum and a.finalRemark is null");
 		
 		jdbctemplate.update(
-				" update [payout].[dbo].[RegisterMasterConso] set baseNonBase = 'Base' where baseNonBase is not null");
+				"update [payout].[dbo].[RegisterMasterConso] set baseNonBase = 'Base' where baseNonBase is not null");
 
 		jdbctemplate.update(
-				" update [payout].[dbo].[RegisterMasterConso] set baseNonBase = 'Non base' where baseNonBase is null");
+				"update [payout].[dbo].[RegisterMasterConso] set baseNonBase = 'Non base' where baseNonBase is null");
 
 		return false;
 	}
