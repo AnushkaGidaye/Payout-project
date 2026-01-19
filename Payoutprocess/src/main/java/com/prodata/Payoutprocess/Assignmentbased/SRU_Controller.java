@@ -333,6 +333,27 @@ public class SRU_Controller {
 
 	}
 
+	@PostMapping("/backSruSohel")
+	public String backSru2(  )  {
+
+
+
+		return "redirect:/SruProcess/SruPage";
+ 
+
+	}
+    
+	  
+//	@PostMapping("/backSruSohel2")
+//	public String backSru3(  )  {
+//
+//
+//
+//		return "redirect:/SruProcess/SruPage";
+// 
+//
+//	}
+//	
 	@PostMapping("/backSruhome")
 	public String backSruhome(@RequestParam("status") String status) {
 

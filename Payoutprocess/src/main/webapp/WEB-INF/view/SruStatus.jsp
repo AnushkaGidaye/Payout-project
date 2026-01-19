@@ -140,9 +140,13 @@
 					<button type="submit" formaction="../SruProcess/searchStatusPolicy">
 						<i class="fa fa-search"></i>
 					</button>
+					<button type="submit" class="back backdata" id="back" name="back"
+					formmethod="post" formaction="../SruProcess/backSruSohel">Back</button>
+
 				</form>
-
-
+				
+			
+							
 				<br>
 				<table class="responsive-table" id="statusTable1">
 					<thead>
@@ -197,9 +201,12 @@
 						</c:forEach>
 					</tbody>
 				</table>
-
+				
+		
 			</div>
 		</div>
 	</div>
+	
+	
 </body>
 </html>
