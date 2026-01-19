@@ -1,3 +1,4 @@
+
 package com.prodata.Payoutprocess.repo.impl;
 
 import java.sql.ResultSet;
@@ -60,7 +61,7 @@ public class SruUploadRepoImpl implements SruUploadRepo {
 		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[sru_FileName] where flag='Y'",
 				String.class);
 	}
-
+	
 	@Override
 	public List<SruModel> sruFileCount() {
 
@@ -210,4 +211,24 @@ public class SruUploadRepoImpl implements SruUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+	
+	
+		@Override
+	public String insertNMCodeData(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+		
+		
+		@Override
+		public void updateUploadedFlag(String fileName) {
+		    String sql = "UPDATE [payout].[dbo].[sru_FileName] SET flag='N' WHERE fileName=:fileName";
+		    SqlParameterSource params = new MapSqlParameterSource()
+		            .addValue("fileName", fileName);
+		    jdbcTemplate.update(sql, params);
+		}
+
+		
+
+ 
 }

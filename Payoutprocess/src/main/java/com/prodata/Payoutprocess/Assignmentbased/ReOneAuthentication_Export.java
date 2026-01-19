@@ -90,13 +90,13 @@ public class ReOneAuthentication_Export implements ExportProcessor {
 		headerCell1.setCellValue("POLICY_NO");
 		headerCell1.setCellStyle(style);
 
-		headerCell2.setCellValue("BENEFICIARY_NAME");
+		headerCell2.setCellValue("BENE_NAME");
 		headerCell2.setCellStyle(style);
 
 		headerCell3.setCellValue("BENE_ACCOUNT_NO");
 		headerCell3.setCellStyle(style);
 
-		headerCell4.setCellValue("IFSC_CODE");
+		headerCell4.setCellValue("IFSC");
 		headerCell4.setCellStyle(style);
 
 		headerCell5.setCellValue("PAYMENT REASON");
@@ -138,8 +138,10 @@ public class ReOneAuthentication_Export implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 				"//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Re1Upload " + today + ".xlsx")) {
+//				"//DESKTOP-63AJJP3//C://Output/Re1Upload " + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Re1Upload " + today + ".xlsx";
+	    	String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Re1Upload " + today + ".xlsx";
+//			String fileName = "//C://Output/Re1Upload " + today + ".xlsx";
 			File file = new File(fileName);
 //			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

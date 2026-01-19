@@ -78,12 +78,14 @@
 		<div class="row ">
 			<div class="col-md-6 col-sm-6">
 				<h2 class="successmsg">${validationMessageass }</h2>
-				<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
+    			<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
 				<form action="../UploadSruFiles/uploadFiles" name="excel"
 					enctype="multipart/form-data">
+
 					<b>Select File:</b> <select name="dropdownfiles"
 						style="width: 200px; height: 30px">
-						<option>--------select--------</option>
+						                                                                       <option > -----select-----</option>				
+																								
 						<c:forEach var="uploadList" items="${uploadList }">
 							<option value="${uploadList}">${uploadList}</option>
 						</c:forEach>
@@ -97,6 +99,7 @@
 						</tr>
 					</table>
 				</form>
+
 				<br> <br>
 				<table class="table niya">
 					<thead>

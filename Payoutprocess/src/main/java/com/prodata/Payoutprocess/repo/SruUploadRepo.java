@@ -47,4 +47,10 @@ public interface SruUploadRepo {
 
 	public String insertpaymentData(String sql, List<MapSqlParameterSource> paramList);
 
+	
+	public String insertNMCodeData(String sql, List<MapSqlParameterSource> paramList);
+	
+	void updateUploadedFlag(String fileName);
+
+
 }

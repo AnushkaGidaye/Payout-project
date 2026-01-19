@@ -67,10 +67,12 @@ public class Oners_Upload implements UploadProcessor {
 				String statusremarks = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
 				String finalstatusby = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";
 				String finalstatustime = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
+			
 
-				uplfilesservice.insertonersdata(policyno, lifeasianame, accountno, ifsccode, paymentreason, uploadedby,
-						uploadedon, ibankuploadtime, bankbenename, bankstatus, bankrefno, bankremark, namematchstatus,
-						finalstatus, statusremarks, finalstatusby, finalstatustime, paramList);
+				uplfilesservice.insertonersdata( policyno,  lifeasianame, accountno, ifsccode,
+						 paymentreason, uploadedby, uploadedon,  ibankuploadtime,  bankbenename,
+						 bankstatus,  bankrefno, bankremark,namematchstatus,finalstatus,
+						statusremarks,finalstatusby,finalstatustime,paramList);
 
 			}
 
