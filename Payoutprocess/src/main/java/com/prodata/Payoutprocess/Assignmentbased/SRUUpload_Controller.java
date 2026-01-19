@@ -36,7 +36,6 @@ public class SRUUpload_Controller {
 
 		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
 			model.addAttribute("notvalidationMessage", "Please Select File...!");
-
 		}
 
 		UploadProcessor fileProcessor = null;
@@ -44,7 +43,7 @@ public class SRUUpload_Controller {
 		if ("Assignment Report".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(SRUMaterFile_Upload.class);
-//			//System.out.println("file name "  + dropdownfiles );
+			// System.out.println("file name " + dropdownfiles );
 
 		} else if ("Re1RepositoryMIS".equalsIgnoreCase(dropdownfiles)) {
 
@@ -61,18 +60,18 @@ public class SRUUpload_Controller {
 		} else if ("Mail Case Report".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(EmailCase_Upload.class);
-		}
 
-		else if ("PRN Upload".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("PRN Upload".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(PRN_Upload_SRU.class);
 
-		}
+		} else if ("NM code File".equalsIgnoreCase(dropdownfiles)) {
 
-		else {
+			fileProcessor = context.getBean(NMCodeFile_Upload_SRU.class);
+
+		} else {
 
 			model.addAttribute("notvalidationMessageass", "Please Check File Name");
-
 		}
 
 		String response = fileProcessor.processFile(file, s);
@@ -84,15 +83,23 @@ public class SRUUpload_Controller {
 
 			model.addAttribute("notvalidationMessageass", "Please Select Correct File ...!");
 
-		} else if (response.equals("Sru sucess")) {
+		}
+
+		// ------------------- Added -------------------
+		String response1 = fileProcessor.processFile(file, s);
+
+		// If success => update uploaded flag so dropdown hides this file
+		if (!response1.equals("failed") && !response1.equals("column")) {
+			sruUploadRepo.updateUploadedFlag(dropdownfiles);
+		}
+		// --------------------------------------------------------------
+
+		if (response.equals("Sru sucess")) {
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
-			List<SruModel> l = new ArrayList<SruModel>();
-
-			l = sruUploadRepo.sruFileCount();
-
+			List<SruModel> l = sruUploadRepo.sruFileCount();
 			model.addAttribute("listOfCount", l);
 
 			model.addAttribute("validationMessageass", "Assignment Report File Sucessfully Uploaded ...!");
@@ -102,22 +109,24 @@ public class SRUUpload_Controller {
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
-			List<SruModel> l = new ArrayList<SruModel>();
-
-			l = sruUploadRepo.sruFileCount();
-
+			List<SruModel> l = sruUploadRepo.sruFileCount();
 			model.addAttribute("listOfCount", l);
 
 			model.addAttribute("validationMessageass", "File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("payoutcollection sucess")) {
+		}
+		// ----- changes -----
+
+		else if (response.equals("payoutcollection sucess")) {
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
-			List<SruModel> l = new ArrayList<SruModel>();
+//		List<SruModel> l = new ArrayList<SruModel>();
+//
+//		l = sruUploadRepo.sruFileCount();
 
-			l = sruUploadRepo.sruFileCount();
+			List<SruModel> l = sruUploadRepo.sruFileCount();
 
 			model.addAttribute("listOfCount", l);
 
@@ -128,9 +137,11 @@ public class SRUUpload_Controller {
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
-			List<SruModel> l = new ArrayList<SruModel>();
+//		List<SruModel> l = new ArrayList<SruModel>();
+//        
+//		l = sruUploadRepo.sruFileCount();
 
-			l = sruUploadRepo.sruFileCount();
+			List<SruModel> l = sruUploadRepo.sruFileCount();
 
 			model.addAttribute("listOfCount", l);
 
@@ -141,9 +152,11 @@ public class SRUUpload_Controller {
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
-			List<SruModel> l = new ArrayList<SruModel>();
+//		List<SruModel> l = new ArrayList<SruModel>();
+//
+//		l = sruUploadRepo.sruFileCount();
 
-			l = sruUploadRepo.sruFileCount();
+			List<SruModel> l = sruUploadRepo.sruFileCount();
 
 			model.addAttribute("listOfCount", l);
 
@@ -154,9 +167,11 @@ public class SRUUpload_Controller {
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
-			List<SruModel> l = new ArrayList<SruModel>();
+//		List<SruModel> l = new ArrayList<SruModel>();
+//
+//		l = sruUploadRepo.sruFileCount();
 
-			l = sruUploadRepo.sruFileCount();
+			List<SruModel> l = sruUploadRepo.sruFileCount();
 
 			model.addAttribute("listOfCount", l);
 
@@ -168,25 +183,33 @@ public class SRUUpload_Controller {
 
 			model.addAttribute("validationMessageass", "PRN File Sucessfully Uploaded ...!");
 
+		} else if (response.equals("NMCodeFilesucess")) {
+
+			model.addAttribute("validationMessageass", "NM code File Sucessfully Uploaded ...!");
+
 		}
+		// --------------------------------------------------------------------------------------------------------
 
 		else if (response.equals("column")) {
 
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			model.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
-			List<SruModel> l = new ArrayList<SruModel>();
+//        List<SruModel> l = new ArrayList<SruModel>();
+//
+//		l = sruUploadRepo.sruFileCount(); 
 
-			l = sruUploadRepo.sruFileCount();
-
+			List<SruModel> l = sruUploadRepo.sruFileCount();
 			model.addAttribute("listOfCount", l);
 
 			model.addAttribute("notvalidationMessageass", "Please Check File and Column");
 
 		}
+
+		// fetch updated dropdown list
 		List<String> uploadList = sruUploadRepo.fetchFileName();
 		model.addAttribute("uploadList", uploadList);
+
 		return "SruPage";
 	}
-
 }

@@ -11,6 +11,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruUploadService;
@@ -515,5 +516,60 @@ public class SruUploadServiceImpl implements SruUploadService {
 		return null;
 
 	}
+
+	
+
+		
+	
+	@Override
+	public String insertNMCodeData (List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		try {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+
+		jdbctemplate.update("truncate table [NMCodeMaster]");
+
+	//	String sql = "insert into NMCodeMaster(chqueType, nmcode ,upl_date, upl_name) values (:chqueType, :nmcode, (SELECT CAST( GETDATE() AS Date )),('"
+		//		+ username + "'))";
+
+		 String sql = "INSERT INTO [NMCodeMaster]"
+	                + " (chqueType, nmcode, upl_user, upl_date)"
+	                + " VALUES (:chqueType, :nmcode, '" + username + "', '" + today + "')";
+
+
+    return assignmentbasedrepo.insertNMCodeData(sql, paramList);
+
+	} catch (Exception e) {
+
+		e.printStackTrace();
+	}
+	return null;
+
+}
+	
+	
+@Override
+	public void insertNMCodeData(String chqueType, String nmcode, List<MapSqlParameterSource> paramList,HttpSession s) {
+
+		try {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("chqueType", chqueType);
+		param.addValue("nmcode", nmcode);
+		
+		paramList.add(param);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+}
+
 
 }
