@@ -359,7 +359,7 @@
 
 										<td>Cheque Type :<span class="starmark"></span></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="chequetype" value="" id="chequeType"
+											name="chqueType" value="" id="chequeType"
 											onblur="getchequeDetails(this)"
 											onkeypress="getchequeDetails(this)" onDrag="return false"
 											onDrop="return false" autocomplete="off"></td>
@@ -371,7 +371,7 @@
 											name="micrcode" id="mmicrCode" onblur="getMicrDetails(this)"
 											onkeypress="getMicrDetails(this)" readonly
 											value="${policylist.getMicrcode() }" autocomplete="off"
-											tabindex="7"
+											
 											class="readonly"></td>
 									</tr>
 

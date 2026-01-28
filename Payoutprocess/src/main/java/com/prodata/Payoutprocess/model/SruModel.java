@@ -996,11 +996,11 @@ public class SruModel {
 		this.splitotherRemarks = splitotherRemarks;
 	}
 
-	public String getChqueType() {
+	public String getchqueType() {
 		return chqueType;
 	}
 
-	public void setChqueType(String chqueType) {
+	public void setchqueType(String chqueType) {
 		this.chqueType = chqueType;
 	}
 
@@ -1049,7 +1049,7 @@ public class SruModel {
 				+ ", splitadddiscr=" + splitadddiscr + ", splitlocation=" + splitlocation + ", splitgroupname="
 				+ splitgroupname + ", splitassignee=" + splitassignee + ", splitsubgroup=" + splitsubgroup
 				+ ", otherRemarks=" + otherRemarks + ", splitTransactionNo=" + splitTransactionNo + ", splitPrnNO="
-				+ splitPrnNO + ", splitotherRemarks=" + splitotherRemarks + ", chqueType=" + chqueType
+				+ splitPrnNO + ", splitotherRemarks=" + splitotherRemarks + ", ChequeType=" + chqueType
 				+ ", notesbyAssignee=" + notesbyAssignee + "]";
 	}
 
