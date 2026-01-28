@@ -53,11 +53,11 @@ public class NMCodeFile_Upload_SRU implements UploadProcessor {
 					break;
 				
 				
-				String chqueType = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
+				String ChequeType = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
 				String nmcode = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
 
 				// Add into parameter list
-				assignmentbasedservice.insertNMCodeData(chqueType, nmcode, paramList, s);
+				assignmentbasedservice.insertNMCodeData(ChequeType, nmcode, paramList, s);
 			}
 
 			assignmentbasedservice.insertNMCodeData(paramList, s);
