@@ -608,9 +608,11 @@ public class SruUploadServiceImpl implements SruUploadService {
 	//	String sql = "insert into NMCodeMaster(ChequeType, nmcode ,upl_date, upl_name) values (:chqueType, :nmcode, (SELECT CAST( GETDATE() AS Date )),('"
 		//		+ username + "'))";
 
+
 		 String sql = "INSERT INTO [NMCodeMaster]"
 	                + " (ChequeType, nmcode, upl_user, upl_date)"
 	                + " VALUES (:ChequeType, :nmcode, '" + username + "', '" + today + "')";
+
 
 
     return assignmentbasedrepo.insertNMCodeData(sql, paramList);
