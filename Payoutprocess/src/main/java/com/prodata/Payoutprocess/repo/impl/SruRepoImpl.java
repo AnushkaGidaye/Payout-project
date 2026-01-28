@@ -826,8 +826,10 @@ public class SruRepoImpl implements SruRepo {
 		if ("Split".equals(split)) {
 
 			List<SruModel> l = jdbctemplate.query(
-					"select callid,policyno,mailrecdate,assignedby,clientid,clientname,applicationno,notesbyassignor,subtype,policystatus,suspenseamount,remarks,reason,bankaccno,ifsc,micrcode,mergeifsc,bankname,nmcode,branchname,finalamt,productcode,paymentreason,paymentype,prn,Hold_callId,Hold_contractNo,Hold_Source,Hold_Subtype,Hold_ownership,Hold_Department,ID from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and ID = ? and splitpayment = 'Split' and assignto= '"
-							+ username + "'",
+//					"select callid,policyno,mailrecdate,assignedby,clientid,clientname,applicationno,notesbyassignor,subtype,policystatus,suspenseamount,remarks,reason,bankaccno,ifsc,micrcode,mergeifsc,bankname,nmcode,branchname,finalamt,productcode,paymentreason,paymentype,prn,Hold_callId,Hold_contractNo,Hold_Source,Hold_Subtype,Hold_ownership,Hold_Department,ID from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and ID = ? and splitpayment = 'Split' and assignto= '"
+//							+ username + "'",
+					"select callid,policyno,mailrecdate,assignedby,clientid,clientname,applicationno,notesbyassignor,subtype,policystatus,suspenseamount,remarks,reason,bankaccno,ifsc,micrcode,mergeifsc,bankname,nmcode,branchname,finalamt,productcode,paymentreason,paymentype,paymentmode,prn,Hold_callId,Hold_contractNo,Hold_Source,Hold_Subtype,Hold_ownership,Hold_Department,ID from [payout].[dbo].[sru_masterfile] where policyno = ? and callid = ? and ID = ? and splitpayment = 'Split' and assignto= '"					
+					+ username + "'",
 					new ToDoListintenalRowMapper1(), policyNo, callId, Id);
 			return l;
 
