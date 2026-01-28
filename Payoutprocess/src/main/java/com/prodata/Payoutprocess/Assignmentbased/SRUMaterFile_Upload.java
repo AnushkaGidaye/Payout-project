@@ -83,6 +83,8 @@ public class SRUMaterFile_Upload implements UploadProcessor {
 				String policyno = row.getCell(23) != null ? row.getCell(23).getStringCellValue() : "";
 				String channelDiscreption = row.getCell(24) != null ? row.getCell(24).getStringCellValue() : "";
 				String notesByAssignor = row.getCell(25) != null ? row.getCell(25).getStringCellValue() : "";
+				String chequeType = row.getCell(26) != null ? row.getCell(26).getStringCellValue() : "";
+
 
 //				String advisorname = row.getCell(25) != null ? row.getCell(25).getStringCellValue() : "";
 //				String status = row.getCell(26) != null ? row.getCell(26).getStringCellValue() : "";
@@ -98,7 +100,7 @@ public class SRUMaterFile_Upload implements UploadProcessor {
 				assignmentbasedservice.insertsrufile(callid, custType, recvddate, recvdTime, assigneddate, assignedtime,
 						assignedby, callcategory, masterCallType, calltype, subtype, owner, commitTat, escDate, tracker,
 						CallSourceRef, status, aging, agingHHMM, hni, prodcode, nri, applicationno, policyno,
-						channelDiscreption,notesByAssignor, paramList, s);
+						channelDiscreption,notesByAssignor,chequeType, paramList, s);
 
 //				if (assignee.equalsIgnoreCase("Finops - Payouts")
 //						|| assignee.equalsIgnoreCase("Finops-Payouts Escalation")) {

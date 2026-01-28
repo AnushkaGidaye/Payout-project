@@ -27,7 +27,7 @@ public class Export_srufile {
 		this.paymenttype = paymenttype;
 		this.finalamount = finalamount;
 		this.bankaccountno = bankaccountno;
-		this.ifsc = ifsc;
+		this.ifsc = ifsc; 
 		this.nmcode = nmcode;
 		this.paymentmode = paymentmode;
 		this.onersstatus = onersstatus;

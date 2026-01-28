@@ -133,8 +133,8 @@
 							<option>Payment Authorization</option>
 							<option>Bulk Assignment Closure</option>
 							<option>Bulk Assignment Creation</option>
-							<option>Stop Payment</option>
-							<option>Unclaim File</option>
+<!--							<option>Stop Payment</option>-->
+<!--							<option>Unclaim File</option>-->
 							<option>Sru Master File</option>
 						</select>
 					</div>

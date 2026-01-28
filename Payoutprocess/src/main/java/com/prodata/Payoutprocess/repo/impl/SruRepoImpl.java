@@ -207,7 +207,7 @@ public class SruRepoImpl implements SruRepo {
 				// Update the sru_masterfile with discrepancy details
 				jdbctemplate.update("UPDATE [payout].[dbo].[sru_masterfile] SET "
 						+ "[mailrecdate] = ?, [policystatus] = ?, suspenseamount = ?, [nro_nre] = ?, "
-						+ "[paymentmode] = ?, [bankaccno] = ?, [ifsc] = ?, [micrcode] = ?, [mergeifsc] = ?, "
+						+ "[paymentmode] = ?, [bankaccno] = ?, [ifsc] = ?,[ChequeType] = ?,  [micrcode] = ?, [mergeifsc] = ?, "
 						+ "[bankname] = ?, [nmcode] = ?, [branchname] = ?, [assigneid] = ?, [assignename] = ?, "
 						+ "[finalamt] = ?, [productcode] = ?, [paymentreason] = ?, [paymentype] = ?, [prn] = ?, "
 						+ "[instructions] = ?, [bankproof] = ?, [reason] = ?, location1 = ?, assignegroup = ?, "
@@ -215,7 +215,7 @@ public class SruRepoImpl implements SruRepo {
 						+ "flag = ?, status = ?, clientid = ?, clientname = ? "
 						+ "WHERE policyno = ? AND callid = ? AND ID = ?", assignment.getMailredate(),
 						assignment.getPolicystatus(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
+						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),assignment.getchqueType(),  
 						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
 						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
 						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
@@ -246,14 +246,14 @@ public class SruRepoImpl implements SruRepo {
 			} else if (assignment.getDiscripancytag() != "") {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ?, [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? , "
+						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ?, [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,[ChequeType]= ?, "
 								+ "[micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ? , [reason] = ? , location1 = ? ,"
 								+ " assignegroup = ? , assigne = ? , subgroup = ? ,remarks = ? , [assignto] = ? ,  [processdate] = ? , CurrentStatus= ?, flag = ? , status = ?, clientid = ?, clientname = ?"
 								+ " where policyno = ? and callid = ? and ID = ?",
 						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
 						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
-						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getIfsccode(),assignment.getchqueType(),  assignment.getMicrcode(), assignment.getMergeifsc(),
 						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
 						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
 						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
@@ -282,13 +282,13 @@ public class SruRepoImpl implements SruRepo {
 			else if (assignment.getPaymentmode().equals("A")) {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ?, [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,"
+						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ?, [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,[ChequeType] = ?,"
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
 								+ " [processdate] = ? ,remarks = ? ,onersstatus = 'Web Payment',CurrentStatus='OK TO PROCESS',  flag = 'D' , status = ?, clientid = ?, clientname = ?  where policyno = ? and callid = ? and ID = ?",
 						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
 						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
-						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),assignment.getchqueType(),
 						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
 						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
 						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
@@ -315,13 +315,13 @@ public class SruRepoImpl implements SruRepo {
 			else if (assignment.getRemarks().equals("otherRemarks")) {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,"
+						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,[ChequeType] = ?,"
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
 								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne Pending', onersstatus = 'Re1 Pending' , flag = 'N' , status = ?,clientid = ?, clientname = ?   where policyno = ? and callid = ? and ID = ?",
 						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
 						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
-						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),assignment.getchqueType(),
 						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
 						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
 						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
@@ -348,13 +348,13 @@ public class SruRepoImpl implements SruRepo {
 			else {
 
 				jdbctemplate.update(
-						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,"
+						"Update [payout].[dbo].[sru_masterfile] set [mailrecdate] = ? , [policystatus] = ? , suspenseamount = ? , [nro_nre] = ? , [paymentmode] = ? , [bankaccno] = ? , [ifsc] = ? ,[ChequeType] = ?,"
 								+ " [micrcode] = ? , [mergeifsc] = ? , [bankname] = ? , [nmcode] = ? , [branchname] = ?  , [assigneid] = ? , [assignename] = ?   ,[finalamt] = ? , "
 								+ " [productcode] = ? , [paymentreason] = ? , [paymentype] = ? ,  [prn] = ? ,  [instructions] = ? ,  [bankproof] = ?, [assignto] = ? , "
 								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne Pending',onersstatus = 'Re1 Pending' ,  flag = 'N' , status = ?,clientid = ?, clientname = ?  where policyno = ? and callid = ? ",
 						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
 						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
-						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getIfsccode(),assignment.getchqueType(), assignment.getMicrcode(), assignment.getMergeifsc(),
 						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
 						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
 						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
@@ -707,23 +707,38 @@ public class SruRepoImpl implements SruRepo {
 		}
 	}
 
+//	@Override
+//	public List<SruModel> searchSruCase(HttpSession s, String policyno) {
+//
+//		UserModel user = (UserModel) s.getAttribute("user");
+//		String username = user.getEmpid();
+//
+//		List<SruModel> l = jdbctemplate.query(
+//			    "select ROW_NUMBER() over(order by [upl_date] desc) as srno, " +
+//			    "policyno, callid, ID, remarks " +
+//			    "from [payout].[dbo].[sru_masterfile] " +
+//			    "where flag = 'Y' and CurrentStatus = 'DE POOL' " +
+//			    "and policyno = ? " +
+//			    "and (assignto is null or assignto = ?)",
+//			    new serachRowMapper(),
+//			    policyno,
+//			    username
+	
 	@Override
 	public List<SruModel> searchSruCase(HttpSession s, String policyno) {
 
-		UserModel user = (UserModel) s.getAttribute("user");
-		String username = user.getEmpid();
-
-		List<SruModel> l = jdbctemplate.query(
-			    "select ROW_NUMBER() over(order by [upl_date] desc) as srno, " +
-			    "policyno, callid, ID, remarks " +
-			    "from [payout].[dbo].[sru_masterfile] " +
-			    "where flag = 'Y' and CurrentStatus = 'DE POOL' " +
-			    "and policyno = ? " +
-			    "and (assignto is null or assignto = ?)",
-			    new serachRowMapper(),
-			    policyno,
-			    username
-			);
+	    List<SruModel> l = jdbctemplate.query(
+	        "select ROW_NUMBER() over(order by [upl_date] desc) as srno, " +
+	        "policyno, callid, ID, remarks " +
+	        "from [payout].[dbo].[sru_masterfile] " +
+	        "where flag = 'Y' " +
+	        "and CurrentStatus = 'DE POOL' " +
+	        "and policyno = ? " +
+	        "and (assignto is null or assignto = '')",
+	        new serachRowMapper(),
+	        policyno
+	    );
+			
 
 		
 //		List<SruModel> list = jdbctemplate.query(

@@ -1149,7 +1149,7 @@ $(document)
 					$("#save")
 							.click(
 									function() {
-										if ($("#yesAcc").is(":checked")) {
+//										if ($("#yesAcc").is(":checked")) {
 
 											if ($("#statusCase").val() == 'Process'
 													&& $('#nrenroind').val() == 'select') {
@@ -1185,11 +1185,28 @@ $(document)
 											}
 
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
-
 											var accno = $("#accountnumber")
-													.val();
-											var vaccno = $("#Vaccountnumber")
-													.val();
+																							.val();
+																					var vaccno = $("#Vaccountnumber")
+																							.val();
+											if ($("#statusCase").val() == 'Process'
+																								&& $('#accountnumber')
+																										.val() == '') {
+
+																							$
+																									.confirm({
+																										title : 'Error !',
+																										content : 'Account Number Should Not Be Empty',
+																										buttons : {
+																											OK : function() {
+																												return true;
+																											}
+																										}
+																									});
+																							return false;
+
+																						}
+										
 											if (accno != vaccno) {
 												$
 														.confirm({
@@ -1213,29 +1230,13 @@ $(document)
 
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
-											if ($("#statusCase").val() == 'Process'
-													&& $('#accountnumber')
-															.val() == '') {
-
-												$
-														.confirm({
-															title : 'Error !',
-															content : 'Account Number Should Not Be Empty',
-															buttons : {
-																OK : function() {
-																	return true;
-																}
-															}
-														});
-												return false;
-
-											}
+											
 
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 											if ($('#paymentmode').val() == '5'
 													|| $('#paymentmode').val() == 'F') {
-												if ($("#Accountnumber").val().length != 12
+												if ($("#accountnumber").val().length != 12
 														&& $("#statusCase")
 																.val() == 'Process') {
 													$
@@ -1245,7 +1246,7 @@ $(document)
 																buttons : {
 																	OK : function() {
 																		$(
-																				"#Accountnumber")
+																				"#accountnumber")
 																				.val(
 																						'');
 																		$(
@@ -1278,45 +1279,116 @@ $(document)
 												}
 											}
 
-											var ifscCode = $("#mifscCode")
+											var ifscCode = $("#ifscCode")
 													.val();
 
 											// Check if the fifth character is
 											// not
 											// '0'
-											if (ifscCode.charAt(4) !== '0'
-													&& $("#selectchoice").val() == "no") {
-												$
-														.confirm({
-															title : 'Error!',
-															content : 'IFSC Fifth letter should be ZERO !!',
-															buttons : {
-																OK : function() {
-																	return true;
-																}
-															}
-														});
+											if ($("#statusCase").val() == 'Process'
+																								&& $("#ifscCode").val() == '') {
+																							$
+																									.confirm({
+																										title : 'Error !',
+																										content : 'IFSC Code Should Not Be Empty',
+																										buttons : {
+																											OK : function() {
+																												return true;
+																											}
+																										}
+																									});
+																							return false;
+																						}
+											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+											                                 if (ifscCode.charAt(4) !== '0'
+																								&& $("#selectchoice").val() == "no") {
+																							$
+																									.confirm({
+																										title : 'Error!',
+																										content : 'IFSC Fifth letter should be ZERO !!',
+																										buttons : {
+																											OK : function() {
+																												return true;
+																											}
+																										}
+																									});
 
-												return false;
-											}
+																							return false;
+																						}
+
+											
+											                                   else if (!$("#ifscCode").val()
+																								&& $("#ifscCode").val() != '00000000000'
+																								&& $("#ifscCode").val() == "no") {
+																							$
+																									.confirm({
+																										title : 'Error!',
+																										content : 'Invalid IFSC Code!',
+																										buttons : {
+																											OK : function() {
+																												return true;
+																											}
+																										}
+																									});
+
+																							return false;
+																						}
+
+
+																						if ($('#paymentmode').val() == '9') {
+																							if ($("#mmicrCode").val() == '') {
+																								$
+																										.confirm({
+																											title : 'Error !',
+																											content : 'MICR Code Should Not Be Empty.',
+																											buttons : {
+																												OK : function() {
+																													return true;
+																												}
+																											}
+																										});
+																								return false;
+																							}
+																							if ($("#mmicrCode").val().length != 9) {
+																								$
+																										.confirm({
+																											title : 'Error !',
+																											content : 'MICR Code Should be 9 Digit.',
+																											buttons : {
+																												OK : function() {
+																													$(
+																															"#ifscCode")
+																															.val(
+																																	'');
+																													$(
+																															"#mmicrCode")
+																															.val(
+																																	'');
+																													$(
+																															"#bankname")
+																															.val(
+																																	'');
+																													$(
+																															"#nmcode")
+																															.val(
+																																	'');
+																												}
+																											}
+																										});
+																								return false;
+																							} 
+																							else if ($("#mmicrCode")
+																									.val().length == 11
+																									&& $("#bankname").val() == '') {
+																								$("#mmicrCode").next()
+																										.focus();
+																								return false;
+																							}
+																							return true;
+																						}	
 
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
-
-											if ($("#statusCase").val() == 'Process'
-													&& $("#ifscCode").val() == '') {
-												$
-														.confirm({
-															title : 'Error !',
-															content : 'IFSC Code Should Not Be Empty',
-															buttons : {
-																OK : function() {
-																	return true;
-																}
-															}
-														});
-												return false;
-											}
-
+													
 											if ($("#statusCase").val() == 'Process'
 													&& $("#finalamt").val() == '') {
 												$
@@ -1348,95 +1420,42 @@ $(document)
 												return false;
 											}
 
+//											else if (!$("#mergeifsc").val()
+//													&& $("#mergeifsc").val() != '00000000000'
+//													&& $("#selectchoice").val() == "no") {
+//												$
+//														.confirm({
+//															title : 'Error!',
+//															content : 'Invalid Merge IFSC Code!',
+//															buttons : {
+//																OK : function() {
+//																	return true;
+//																}
+//															}
+//														});
+//
+//												return false;
+//											}
+
+//											else if ($("#mergeifsc").val().length != 11
+//													&& $("#selectchoice").val() == "no") {
+//
+//												$
+//														.confirm({
+//															title : 'Error!',
+//															content : 'Please enter valid Merge IFSC code it should be 11 digit!!!',
+//															buttons : {
+//																OK : function() {
+//																	return true;
+//																}
+//															}
+//														});
+//
+//												return false;
+//											}
 											// ------------------------------------------------------------------------------------------------------------------------------------------------------
 
-											if ($('#paymentmode').val() == '9') {
-												if ($("#mmicrCode").val() == '') {
-													$
-															.confirm({
-																title : 'Error !',
-																content : 'MICR Code Should Not Be Empty.',
-																buttons : {
-																	OK : function() {
-																		return true;
-																	}
-																}
-															});
-													return false;
-												}
-												if ($("#mmicrCode").val().length != 9) {
-													$
-															.confirm({
-																title : 'Error !',
-																content : 'MICR Code Should be 9 Digit.',
-																buttons : {
-																	OK : function() {
-																		$(
-																				"#ifscCode")
-																				.val(
-																						'');
-																		$(
-																				"#mmicrCode")
-																				.val(
-																						'');
-																		$(
-																				"#bankname")
-																				.val(
-																						'');
-																		$(
-																				"#nmcode")
-																				.val(
-																						'');
-																	}
-																}
-															});
-													return false;
-												} else if ($("#mmicrCode")
-														.val().length == 11
-														&& $("#bankname").val() == '') {
-													$("#mmicrCode").next()
-															.focus();
-													return false;
-												}
-												return true;
-											}
-
-											else if (!$("#mifscCode").val()
-													&& $("#mifscCode").val() != '00000000000'
-													&& $("#selectchoice").val() == "no") {
-												$
-														.confirm({
-															title : 'Error!',
-															content : 'Invalid IFSC Code!',
-															buttons : {
-																OK : function() {
-																	return true;
-																}
-															}
-														});
-
-												return false;
-											}
-
-											else if ($("#mifscCode").val().length != 11
-													&& $("#selectchoice").val() == "no") {
-
-												$
-														.confirm({
-															title : 'Error!',
-															content : 'Please enter valid IFSC code it should be 11 digit!!!',
-															buttons : {
-																OK : function() {
-																	return true;
-																}
-															}
-														});
-
-												return false;
-											}
-											// ------------------------------------------------------------------------------------------------------------------------------------------------------
-
-										}
+//										}
 									});
 
 					$("#chequeType")

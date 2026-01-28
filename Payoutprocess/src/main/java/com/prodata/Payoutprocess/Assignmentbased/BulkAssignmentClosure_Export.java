@@ -125,13 +125,13 @@ public class BulkAssignmentClosure_Export implements ExportProcessor {
 				 "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/BulkAssignmentClosure " + today + ".xlsx")) {
 				workbook.write(outputStream);
 				
-			//	"C:\\Output\\BulkAssignmentClosure_" + today + ".xlsx")) {
-			workbook.write(outputStream);
+//				"C:\\Output\\BulkAssignmentClosure_" + today + ".xlsx")) {
+//			workbook.write(outputStream);
 			
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/BulkAssignmentClosure " + today
 					+ ".xlsx";
 			
-		//	String fileName = "C:\\Output\\BulkAssignmentClosure_" + today + ".xlsx";
+//			String fileName = "C:\\Output\\BulkAssignmentClosure_" + today + ".xlsx";
 			File file = new File(fileName);
 //			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
