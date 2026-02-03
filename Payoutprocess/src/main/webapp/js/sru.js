@@ -112,6 +112,62 @@ function IsAlphaNumeric(e) {
 
 // -------------------------------------------------------------- Account Number
 // Validation -------------------------------------------------------------
+var paymentReasonMap = {
+
+    // -------- LP S --------
+    "EX": "LP S",
+    "FLCFI": "LP S",
+    "RP_FLCFI": "LP S",
+    "RP_EX": "LP S",
+    "CN": "LP S",
+//	"CR": "LP S",
+    "RP_CN": "LP S",
+    "DECLNE": "LP S",
+    "RP_DECLI": "LP S",
+    "POSTPN": "LP S",
+
+    // -------- LP PS --------
+    "SU": "LP PS",
+    "PW": "LP PS",
+    "RP_SU": "LP PS",
+    "RP_PW": "LP PS",
+	"ISFC": "LP PS",
+	"RP_ISFC": "LP PS",
+
+    // -------- LP EO --------
+   	"EO": "LP EO",
+    "RP_EO": "LP EO",
+	"SB":"LP EO",
+	"RP_SB":"LP EO",
+	"GCB":"LP EO",
+	"RP_GCB":"LP EO",
+	
+	
+	//----------------------LP_MU-----
+	"MU":"LP MU",
+	"RP_MU":"LP MU",
+	
+	//------------------LP_FR---
+	
+	"FRULIP":"LP FR",
+	"RP_FRU":"LP FR",
+	
+	//--------------LP PL--------
+	
+	"LP":"LP PL",
+	"RP_PL":"LP PL",
+	
+	
+	//-------------------LE BR---------
+	
+	"AN":"LE BR",
+	"RP_AN":"LE BR"
+	
+	
+	
+	
+	
+};
 
 $(document)
 		.ready(
@@ -146,6 +202,19 @@ $(document)
 						}
 
 					});
+					
+					$("#paymentreason").change(function () {
+
+					        var reason = $(this).val();
+					        var type = paymentReasonMap[reason];
+
+					        if (type) {
+					            $("#paymenttype").val(type);
+					        } else {
+					            $("#paymenttype").val("");
+					        }
+					    });
+
 
 					$("#vsavebtn")
 							.click(
@@ -1285,54 +1354,54 @@ $(document)
 											// Check if the fifth character is
 											// not
 											// '0'
-											if ($("#statusCase").val() == 'Process'
-																								&& $("#ifscCode").val() == '') {
-																							$
-																									.confirm({
-																										title : 'Error !',
-																										content : 'IFSC Code Should Not Be Empty',
-																										buttons : {
-																											OK : function() {
-																												return true;
-																											}
-																										}
-																									});
-																							return false;
-																						}
-											// ------------------------------------------------------------------------------------------------------------------------------------------------------
-											                                 if (ifscCode.charAt(4) !== '0'
-																								&& $("#selectchoice").val() == "no") {
-																							$
-																									.confirm({
-																										title : 'Error!',
-																										content : 'IFSC Fifth letter should be ZERO !!',
-																										buttons : {
-																											OK : function() {
-																												return true;
-																											}
-																										}
-																									});
-
-																							return false;
-																						}
-
-											
-											                                   else if (!$("#ifscCode").val()
-																								&& $("#ifscCode").val() != '00000000000'
-																								&& $("#ifscCode").val() == "no") {
-																							$
-																									.confirm({
-																										title : 'Error!',
-																										content : 'Invalid IFSC Code!',
-																										buttons : {
-																											OK : function() {
-																												return true;
-																											}
-																										}
-																									});
-
-																							return false;
-																						}
+//											if ($("#statusCase").val() == 'Process'
+//																								&& $("#ifscCode").val() == '') {
+//																							$
+//																									.confirm({
+//																										title : 'Error !',
+//																										content : 'IFSC Code Should Not Be Empty',
+//																										buttons : {
+//																											OK : function() {
+//																												return true;
+//																											}
+//																										}
+//																									});
+//																							return false;
+//																						}
+//											// ------------------------------------------------------------------------------------------------------------------------------------------------------
+//											                                 if (ifscCode.charAt(4) !== '0'
+//																								&& $("#selectchoice").val() == "no") {
+//																							$
+//																									.confirm({
+//																										title : 'Error!',
+//																										content : 'IFSC Fifth letter should be ZERO !!',
+//																										buttons : {
+//																											OK : function() {
+//																												return true;
+//																											}
+//																										}
+//																									});
+//
+//																							return false;
+//																						}
+//
+//											
+//											                                   else if (!$("#ifscCode").val()
+//																								&& $("#ifscCode").val() != '00000000000'
+//																								&& $("#ifscCode").val() == "no") {
+//																							$
+//																									.confirm({
+//																										title : 'Error!',
+//																										content : 'Invalid IFSC Code!',
+//																										buttons : {
+//																											OK : function() {
+//																												return true;
+//																											}
+//																										}
+//																									});
+//
+//																							return false;
+//																						}
 
 
 																						if ($('#paymentmode').val() == '9') {
@@ -1411,6 +1480,21 @@ $(document)
 														.confirm({
 															title : 'Error !',
 															content : 'Please Enter Payment Reason',
+															buttons : {
+																OK : function() {
+																	return true;
+																}
+															}
+														});
+												return false;
+											}
+											if ($("#statusCase").val() == 'Process'
+													&& $("#PaymentType")
+															.val() == '') {
+												$
+														.confirm({
+															title : 'Error !',
+															content : 'Please Enter PaymentType',
 															buttons : {
 																OK : function() {
 																	return true;
