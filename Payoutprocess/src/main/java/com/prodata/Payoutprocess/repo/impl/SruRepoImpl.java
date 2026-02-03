@@ -1,3 +1,4 @@
+
 package com.prodata.Payoutprocess.repo.impl;
 
 import java.sql.ResultSet;
@@ -215,8 +216,8 @@ public class SruRepoImpl implements SruRepo {
 						+ "flag = ?, status = ?, clientid = ?, clientname = ? "
 						+ "WHERE policyno = ? AND callid = ? AND ID = ?", assignment.getMailredate(),
 						assignment.getPolicystatus(), assignment.getSuspenseamt(), assignment.getNrenroind(),
-						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),assignment.getchqueType(),  
-						assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
+						assignment.getPaymentmode(), assignment.getAccountnumber(), assignment.getIfsccode(),
+						assignment.getchqueType(),  assignment.getMicrcode(), assignment.getMergeifsc(), assignment.getBankname(),
 						assignment.getNmcode(), assignment.getBranchname(), assignment.getAssigneeId(),
 						assignment.getAssignname(), assignment.getFinalamt(), assignment.getProductcode(),
 						assignment.getPaymentreason(), assignment.getPaymenttype(), assignment.getPrnno(),
@@ -288,7 +289,7 @@ public class SruRepoImpl implements SruRepo {
 								+ " [processdate] = ? ,remarks = ? ,onersstatus = 'Web Payment',CurrentStatus='OK TO PROCESS',  flag = 'D' , status = ?, clientid = ?, clientname = ?  where policyno = ? and callid = ? and ID = ?",
 						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
 						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
-						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),assignment.getchqueType(),
+						assignment.getIfsccode(),assignment.getchqueType(),assignment.getMicrcode(), assignment.getMergeifsc(),
 						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
 						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
 						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
@@ -321,7 +322,7 @@ public class SruRepoImpl implements SruRepo {
 								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne Pending', onersstatus = 'Re1 Pending' , flag = 'N' , status = ?,clientid = ?, clientname = ?   where policyno = ? and callid = ? and ID = ?",
 						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
 						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
-						assignment.getIfsccode(), assignment.getMicrcode(), assignment.getMergeifsc(),assignment.getchqueType(),
+						assignment.getIfsccode(),assignment.getchqueType(), assignment.getMicrcode(), assignment.getMergeifsc(),
 						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
 						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
 						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
@@ -354,7 +355,7 @@ public class SruRepoImpl implements SruRepo {
 								+ " [processdate] = ? ,remarks = ? ,CurrentStatus='ReOne Pending',onersstatus = 'Re1 Pending' ,  flag = 'N' , status = ?,clientid = ?, clientname = ?  where policyno = ? and callid = ? ",
 						assignment.getMailredate(), assignment.getPolicystatus(), assignment.getSuspenseamt(),
 						assignment.getNrenroind(), assignment.getPaymentmode(), assignment.getAccountnumber(),
-						assignment.getIfsccode(),assignment.getchqueType(), assignment.getMicrcode(), assignment.getMergeifsc(),
+						assignment.getIfsccode(),assignment.getMergeifsc(),assignment.getchqueType(), assignment.getMicrcode(), 
 						assignment.getBankname(), assignment.getNmcode(), assignment.getBranchname(),
 						assignment.getAssigneeId(), assignment.getAssignname(), assignment.getFinalamt(),
 						assignment.getProductcode(), assignment.getPaymentreason(), assignment.getPaymenttype(),
@@ -395,7 +396,7 @@ public class SruRepoImpl implements SruRepo {
 
 				}
 
-			}
+			}	
 
 		} catch (Exception e) {
 

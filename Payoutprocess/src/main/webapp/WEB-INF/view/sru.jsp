@@ -53,7 +53,10 @@
 	<div class="mainborder"
 		style="margin-left: 2%; margin-right: 2%; margin-top: -2%;">
 
-		<form action="/Payoutprocess/SruProcess/saveSruCase" method="post">
+<!--		<form action="/Payoutprocess/SruProcess/saveSruCase" method="post">-->
+	
+	<form id="policyForm" action="/Payoutprocess/SruProcess/saveSruCase" method="post">
+
 			<input type="hidden" name="status" id="status" value="${ status }">
 			<c:forEach var="policylist" items="${ policylist }">
 				<div class="panel panel-primary">
@@ -460,30 +463,59 @@
 												">No</label></td>
 									</tr>
 
-									<tr>
-										<td><b>Product Code </b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="productcode" id="productcode" 
-											class="readonly" readonly
-											value="${policylist.getProductcode() }" autocomplete="off">
-											<!-- 											<label --> <!-- 											id="radiobtncode"><input type="radio" -->
-											<!-- 												id="yesproductCode" name="radioProductCode" value="Yes" -->
-											<!-- 												style="width: 30px">Yes <input style="width: 30px" -->
-											<!-- 												type="radio" id="noproductCode" name="radioProductCode" -->
-											<!-- 												value="No" checked>No</label> --></td>
-									</tr>
+<!--									<tr>-->
+<!--										<td><b>Product Code </b></td>-->
+<!--										<td style="padding-left: 10px;"><input type="text"-->
+<!--											name="productcode" id="productcode" -->
+<!--											class="readonly" readonly-->
+<!--											value="${policylist.getProductcode() }" autocomplete="off">-->
+<!--											 											<label   											id="radiobtncode"><input type="radio" -->
+<!--											 												id="yesproductCode" name="radioProductCode" value="Yes" -->
+<!--											 												style="width: 30px">Yes <input style="width: 30px" -->
+<!--											 												type="radio" id="noproductCode" name="radioProductCode" -->
+<!--											 												value="No" checked>No</label> </td>-->
+<!--									</tr>-->
 
-									<tr>
-										<td><b>Payment Reason </b></td>
-										<td style="padding-left: 10px;"><select
-											name="paymentreason"  id="paymentreason" style="width: 185px">
-												<c:forEach var="mode" items="${paymentmode}">
-													<option value="${mode}">${mode}</option>
-												</c:forEach>
+<tr>
+    <td><b>Product Code </b></td>
+    <td style="padding-left: 10px;">
+        <input type="text"
+               name="productcode"
+               id="productcode"
+               value="${policylist.getProductcode()}"
+               autocomplete="off">
+    </td>
+</tr>
 
 
-										</select></td>
-									</tr>
+
+<!--									<tr>-->
+<!--										<td><b>Payment Reason </b></td>-->
+<!--										<td style="padding-left: 10px;"><select-->
+<!--											name="paymentreason"  id="paymentreason" style="width: 185px">-->
+<!--												<c:forEach var="mode" items="${paymentmode}">-->
+<!--													<option value="${mode}">${mode}</option>-->
+<!--												</c:forEach>-->
+
+
+<!--										</select></td>-->
+<!--									</tr>-->
+
+<tr>
+    <td><b>Payment Reason </b></td>
+    <td style="padding-left: 10px;">
+        <select name="paymentreason" id="paymentreason" style="width: 185px">
+            <option value="">Select</option>
+
+            <c:forEach var="mode" items="${paymentmode}">
+                <option value="${mode}">${mode}</option>
+            </c:forEach>
+        </select>
+    </td>
+</tr>
+
+
+
 
 									<tr>
 										<td><b>Payment Type </b></td>
@@ -492,11 +524,11 @@
 												<option value="select">---- Select ----</option>
 												<option value="LP S" id="lps">LP S</option>
 												<option value="LP PS" id="lpps">LP PS</option>
-												<option value="LP FR" id="lpfr">LP FR</option>
+												<option value="LP EO" id="lpfr">LP EO</option>
 												<option value="LP MU" id="lpmu">LP MU</option>
-												<option value="LC CW" id="lccw">LC CW</option>
-												<option value="LP FR" id="lpfr">LP FR</option>
-												<option value="LP PL" id="lppl">LP PL</option>
+												<option value="LC FR" id="lccw">LC FR</option>
+												<option value="LE PL" id="lpfr">LE PL</option>
+												<option value="LP BR" id="lppl">LP BR</option>
 
 										</select></td>
 									</tr>
@@ -1114,6 +1146,72 @@
 	        });
 	    }
 	}
+	$("#policyForm").submit(function () {
+
+	    var productCode = $("#productcode").val().trim();
+
+	    if (productCode === "") {
+	        $.confirm({
+	            title: 'Error!',
+	            content: 'Please fill Product Code',
+	            buttons: {
+	                OK: function () {
+	                    $("#productcode").focus();
+	                }
+	            }
+	        });
+	        return false; // ❌ form submit ruk jaayega
+	    }
+
+	   
+	
+	var paymentReason = $("#paymentreason").val();
+
+	if (paymentReason === "") {
+	    $.confirm({
+	        title: 'Error!',
+	        content: 'Please select Payment Reason',
+	        buttons: {
+	            OK: function () {
+	                $("#paymentreason").focus();
+	            }
+	        }
+	    });
+	    return false;
+	}
+	
+	if ($("#remarks").val() === "Assigne To SRU") {
+	       $.confirm({
+	           title: 'Error!',
+	           content: 'Please select Remark',
+	           buttons: {
+	               OK: function () {
+	                   $("#remarks").focus();
+	               }
+	           }
+	       });
+	       return false;
+	   }
+	   
+	   // 🔥 Bank Proof validation
+	   if ($("#bankproof").val() === "select") {
+	       $.confirm({
+	           title: 'Error!',
+	           content: 'Please select Bank Proof',
+	           buttons: {
+	               OK: function () {
+	                   $("#bankproof").focus();
+	               }
+	           }
+	       });
+	       return false;
+	   }
+
+	   return true; // ✅ sab sahi hai to form submit
+	   });
+
+	
+	
 	</script>
 
 
