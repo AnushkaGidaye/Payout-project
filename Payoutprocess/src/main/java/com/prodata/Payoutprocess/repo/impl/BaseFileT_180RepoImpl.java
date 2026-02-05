@@ -116,8 +116,8 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 				"insert into [payout].[dbo].[onersconso] (policyno,beneficiaryName,accountno,ifsccode,paymentReason,uploadedBy,uploadedOn,ibankuploadtime,bankbenname,bankstatus,bankrefno,bankremarks,namematchstatus,finalstatus,statusremark,finalStatusBy,upldate,uplName) select policyno,lifeasianame,accountno,ifsccode,paymentreason,uploadedby,uploadedon,ibankuploadtime,bankbenename,bankstatus,bankrefno,bankremark,namematchstatus,finalstatus,statusremarks,finalstatusby,upl_date,upl_name  from [payout].[dbo].[onersdata] where finalstatus != 'FILE_GENERATED' and finalstatus != 'DATA_UPLOADED'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[onersconso] set [ibankupldate] = ibankuploadtime where [ibankupldate] is NULL");
-		jdbctemplate.update(
-				"update [payout].[dbo].[onersconso] set [ibankupldate] = FORMAT(cast([ibankupldate] as date),'dd/MM/yyyy') where count is NULL");
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[onersconso] set [ibankupldate] = FORMAT(cast([ibankupldate] as date),'dd/MM/yyyy') where count is NULL");
 		jdbctemplate.update(
 				"with cte as(select * from [payout].[dbo].[onersconso] t1 where t1.[ibankupldate] = (select max([ibankupldate]) from [payout].[dbo].[onersconso] t2 where t2.bankrefno = t1.bankrefno))update cte set flag='Y'");
 		

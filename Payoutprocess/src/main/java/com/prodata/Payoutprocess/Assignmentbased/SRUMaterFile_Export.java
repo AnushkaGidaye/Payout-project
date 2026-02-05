@@ -1,3 +1,5 @@
+
+
 package com.prodata.Payoutprocess.Assignmentbased;
 
 import java.io.File;
@@ -519,11 +521,14 @@ public class SRUMaterFile_Export implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 				"//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Sru_Master " + today + ".xlsx")) {
-//				"C:\\Upload/SRU/Sru_Master " + today + ".xlsx")) {
-
+			//	"C:\\Upload/SRU/SRUMaterFile_Export_ " + today + ".xlsx")) {
+			//"C:\\Output\\SRUMasterFile_" + today + ".xlsx")) {
+				
+				
 			workbook.write(outputStream);
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Sru_Master " + today + ".xlsx";
-//			String fileName = "C:\\Upload/SRU/Sru_Master " + today + ".xlsx";
+		//	String fileName = "C:\\Upload/SRU/SRUMaterFile_Export_ " + today + ".xlsx";
+			//String fileName = "C:\\Output\\SRUMasterFile_" + today + ".xlsx";
 
 			File file = new File(fileName);
 //			//System.out.println("file name is............. " + file);

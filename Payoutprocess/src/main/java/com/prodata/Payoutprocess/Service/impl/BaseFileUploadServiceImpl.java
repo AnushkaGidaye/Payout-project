@@ -259,7 +259,11 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[onersdata](policyno,lifeasianame,accountno,ifsccode,paymentreason,uploadedby,uploadedon,ibankuploadtime,bankbenename,bankstatus,bankrefno,bankremark,namematchstatus,finalstatus,statusremarks,finalstatusby,finalstatustime,upl_date,upl_name) values(:policyno,:lifeasianame,:accountno,:ifsccode,:paymentreason,:uploadedby,:uploadedon,:ibankuploadtime,:bankbenename,:bankstatus,:bankrefno,:bankremark,:namematchstatus,:finalstatus,:statusremarks,:finalstatusby,:finalstatustime,'"
 				+ today + "',('" + username + "'))";
 		return companyinitiateduplrepo.insertonersdata(sql, paramList);
+		
+
 	}
+	
+	
 
 	@Override
 	public void insertonersdata(String policyno, String lifeasianame, String accountno, String ifsccode,
@@ -286,6 +290,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("finalstatustime", finalstatustime);
 		paramList.add(param);
 	}
+
 
 	@Override
 	public String exeQuery() {
@@ -322,9 +327,8 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 		return null;
 	}
-
-	// -------------------------------------------------------------------------------------------------------------------------------------------
-
+    // -------------------------------------------------------------------------------------------------------------------------------------------
+	
 	@Override
 	public String insertpayout_file(List<MapSqlParameterSource> paramList, HttpSession s) {
 
@@ -2147,11 +2151,76 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertemail_file(sql, paramList);
 	}
 
+
 	
 	
 
 
 
+
+	@Override
 	
+	public String insertsruonersdata(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		jdbctemplate.update("truncate table [payout].[dbo].[sruonersdata]");
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		//Timestamp uploadedOn = new Timestamp(System.currentTimeMillis());
+      DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		//DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String today = Formatter.format(date);
+
+	//	String sql = "insert into [payout].[dbo].[onersdata](policyno,lifeasianame,accountno,ifsccode,paymentreason,uploadedby,uploadedon,ibankuploadtime
+		//,bankbenename,bankstatus,bankrefno,bankremark,namematchstatus,finalstatus,statusremarks,finalstatusby,finalstatustime,upl_date,upl_name) 
+		//values(:policyno,:lifeasianame,:accountno,:ifsccode,:paymentreason,:uploadedby,:uploadedon,:ibankuploadtime,:bankbenename,:bankstatus,:bankrefno,:bankremark,:namematchstatus,:finalstatus,:statusremarks,:finalstatusby,:finalstatustime,'"
+			//	+ today + "',('" + username + "'))";
+		
+		String sql =
+				"INSERT INTO payout.dbo.sruonersdata " +
+				"(policyno, lifeasianame, accountno, ifsccode, paymentreason, " +
+				" uploadedby, uploadedon, bankbenename, bankstatus, bankrefno, " +
+				" statusremarks, finalstatus, bankprn, namematchpercentage, namematchstatus) " +
+				"VALUES " +
+				"(:policyno, :lifeasianame, :accountno, :ifsccode, :paymentreason, " +
+				" '" + username + "', '" + today + "', :bankbenename, :bankstatus, :bankrefno, " +
+				" :statusremarks, :finalstatus, :bankprn, :namematchpercentage, :namematchstatus)";
+
+	
+		
+		//String sql = "insert into [payout].[dbo].[sruonersdata](policyno,lifeasianame,accountno,ifsccode,paymentreason,uploadedby,uploadedon,bankbenename,bankstatus,bankrefno,statusremarks,finalstatus,bankprn,namematchpercentage,namematchstatus) values(:policyno,:lifeasianame,:accountno,:ifsccode,:paymentreason," + username +" ,"+ today + ",:bankbenename,:bankstatus,:bankrefno,:statusremarks,:finalstatus,:bankprn,:namematchpercentage,:namematchstatus)";  
+		
+	
+		return companyinitiateduplrepo.insertsruonersdata(sql, paramList);
+	}
+	
+	public void insertsruonersdata(String policyno, String lifeasianame, String accountno, String ifsccode,
+			String paymentreason, String uploadedby, String uploadedon, String bankbenename, String bankstatus,
+			String bankrefno, String statusremarks, String finalstatus, String bankprn, String namematchpercentage,
+			String namematchstatus, List<MapSqlParameterSource>  paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("policyno", policyno);
+		param.addValue("lifeasianame", lifeasianame);
+		param.addValue("accountno", accountno);
+		param.addValue("ifsccode", ifsccode);
+		param.addValue("paymentreason", paymentreason);
+	//	param.addValue("uploadedby", username);
+	//	param.addValue("uploadedon", new Timestamp(System.currentTimeMillis()));
+	//	param.addValue("uploadedby", uploadedby);
+	//	param.addValue("uploadedon", uploadedon);
+        param.addValue("bankbenename", bankbenename);
+		param.addValue("bankstatus", bankstatus);
+		param.addValue("bankrefno", bankrefno);
+		param.addValue("statusremarks", statusremarks);
+		param.addValue("finalstatus", finalstatus);
+		param.addValue("bankprn", bankprn);
+		param.addValue("namematchpercentage", namematchpercentage);
+		param.addValue("namematchstatus", namematchstatus);
+		paramList.add(param);
+	}
+
 
 }
+	

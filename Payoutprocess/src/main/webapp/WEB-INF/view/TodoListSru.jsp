@@ -64,7 +64,10 @@
 					<button type="submit" formaction="../SruProcess/toDoListSru"
 						name="reset" style="margin-right: 20px;" formmethod="get"
 						class="reset resetData">Reset</button>
-
+						
+						
+						<button type="submit" class="back backdata" id="back" name="back"
+						  formmethod="post" formaction="../SruProcess/backSruSohel">Back</button>
 				</div>
 			</form>
 
@@ -105,5 +108,12 @@
 			</div>
 		</div>
 	</div>
+	<script>
+	function goBackToSru() {
+	    window.location.href = 
+	        "<c:url value='/SruProcess/SruPage'/>";
+	}
+	</script>
+
 </body>
 </html>

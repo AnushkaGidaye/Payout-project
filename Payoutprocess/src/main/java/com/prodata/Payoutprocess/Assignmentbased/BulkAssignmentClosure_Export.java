@@ -31,7 +31,6 @@ import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.Service.SruExportService;
 import com.prodata.Payoutprocess.model.Export_BulkAssignClosure;
 
-
 @Service
 public class BulkAssignmentClosure_Export implements ExportProcessor {
 
@@ -123,10 +122,16 @@ public class BulkAssignmentClosure_Export implements ExportProcessor {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/payout/Assignmentbased Export/SRU/BulkAssignmentClosure " + today + ".xlsx")) {
-			workbook.write(outputStream);
+				 "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/BulkAssignmentClosure " + today + ".xlsx")) {
+				workbook.write(outputStream);
+				
+//				"C:\\Output\\BulkAssignmentClosure_" + today + ".xlsx")) {
+//			workbook.write(outputStream);
+			
 			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/BulkAssignmentClosure " + today
 					+ ".xlsx";
+			
+//			String fileName = "C:\\Output\\BulkAssignmentClosure_" + today + ".xlsx";
 			File file = new File(fileName);
 //			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

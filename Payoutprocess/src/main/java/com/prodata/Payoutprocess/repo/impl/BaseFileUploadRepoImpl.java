@@ -90,6 +90,12 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+	
+	@Override
+	public String insertsruonersdata(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
 
 	@Override
 	public String insertpayout_file(String query, List<MapSqlParameterSource> params) {

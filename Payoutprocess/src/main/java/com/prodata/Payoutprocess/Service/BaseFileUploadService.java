@@ -35,7 +35,6 @@ public interface BaseFileUploadService {
 			Date recvdate, List<MapSqlParameterSource> list);
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
-
 	public String insertonersdata(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertonersdata(String policyno, String lifeasianame, String accountno, String ifsccode,
@@ -43,7 +42,20 @@ public interface BaseFileUploadService {
 			String bankstatus, String bankrefno, String bankremark, String namematchstatus, String finalstatus,
 			String statusremarks, String finalstatusby, String finalstatustime, List<MapSqlParameterSource> list);
 
+	
 	public String exeQuery();
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+	
+	public String insertsruonersdata(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	public void  insertsruonersdata(String policyno, String lifeasianame, String accountno, String ifsccode,
+			String paymentreason, String uploadedby, String uploadedon, String bankbenename,
+			String bankstatus, String bankrefno, String statusremarks, String finalstatus, String bankprn , 
+			String namematchpercentage, String namematchstatus, List<MapSqlParameterSource> list);
+		
+	//  ------------------------------------------------------------------------------------------------------------------------------------------
+
+	
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 

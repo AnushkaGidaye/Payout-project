@@ -1,3 +1,4 @@
+
 package com.prodata.Payoutprocess.Service.impl;
 
 import java.text.DateFormat;
@@ -11,6 +12,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SruUploadService;
@@ -89,12 +91,20 @@ public class SruUploadServiceImpl implements SruUploadService {
 
 			jdbctemplate.update("truncate table [payout].[dbo].[sru_UploadFile]");
 
-			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[custType],[recvddate],[recvdTime],[assigneddate],"
-					+ "[assignedtime],[assignedby],[callcategory],[masterCallType],[calltype],[subtype],[owner],[commitTat],"
-					+ "[escDate],[tracker],[CallSourceRef],[status],[aging],[agingHHMM],[hni],[prodcode],[nri],[applicationno],[policyno],[channelDiscreption],notesbyassignor,[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
-					+ " values (:callid,:custType,:recvddate,:recvdTime,:assigneddate,:assignedtime,:assignedby,"
-					+ ":callcategory,:masterCallType,:calltype,:subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef,:status,:aging,:agingHHMM,:hni,:prodcode,:nri,:applicationno,:policyno,:channelDiscreption,:notesByAssignor, 'Y',('"
-					+ username + "'),'" + today + "',('" + username + "'),'DE POOL')";
+//			String sql = "insert into [payout].[dbo].[sru_UploadFile]([callid],[custType],[recvddate],[recvdTime],[assigneddate],"
+//					+ "[assignedtime],[assignedby],[callcategory],[masterCallType],[calltype],[subtype],[owner],[commitTat],"
+//					+ "[escDate],[tracker],[CallSourceRef],[status],[aging],[agingHHMM],[hni],[prodcode],[nri],[applicationno],[policyno],[channelDiscreption],notesbyassignor,[flag],[upl_name],[upl_date],[assignto],[CurrentStatus])"
+//					+ " values (:callid,:custType,:recvddate,:recvdTime,:assigneddate,:assignedtime,:assignedby,"
+//					+ ":callcategory,:masterCallType,:calltype,:subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef,:status,:aging,:agingHHMM,:hni,:prodcode,:nri,:applicationno,:policyno,:channelDiscreption,:notesByAssignor, 'Y',('"
+//					+ username + "'),'" + today + "',('" + username + "'),'DE POOL')"
+//					+ "where not exist( "
+//					+ "select 1 from [payout].[dbo].[sru_UploadFile]"
+//					+ "where callid   = :callid"
+//					+ " and policyno = :policyno"
+//					+ ")";
+					
+			
+
 
 //			jdbctemplate.update("delete from sru_UploadFile where owner !='SRU'");
 
@@ -107,6 +117,62 @@ public class SruUploadServiceImpl implements SruUploadService {
 //					+ ":tat,:callcategory,:owner,:hni,:productname,:prodcode,:agentid,:advisorname,:status,:closuretype,:firstname,:lastname,:emailid,:mobileno,"
 //					+ ":phone1,:phone2,:location,'Y',('" + username + "'),'" + today + "',('" + username
 //					+ "'),'DE POOL')";
+			
+//			String sql =
+//				    "IF NOT EXISTS ( " +
+//				    "   SELECT 1 FROM [payout].[dbo].[sru_UploadFile] " +
+//				    "   WHERE callid = :callid " +
+//				    "     AND policyno = :policyno " +
+//				    ") " +
+//				    "BEGIN " +
+//				    " INSERT INTO [payout].[dbo].[sru_UploadFile] ( " +
+//				    "  [callid],[custType],[recvddate],[recvdTime],[assigneddate], " +
+//				    "  [assignedtime],[assignedby],[callcategory],[masterCallType],[calltype], " +
+//				    "  [subtype],[owner],[commitTat],[escDate],[tracker],[CallSourceRef], " +
+//				    "  [status],[aging],[agingHHMM],[hni],[prodcode],[nri], " +
+//				    "  [applicationno],[policyno],[channelDiscreption],notesbyassignor, " +
+//				    "  [flag],[upl_name],[upl_date],[CurrentStatus] ) " +
+//
+//				    " VALUES ( " +
+//				    "  :callid,:custType,:recvddate,:recvdTime,:assigneddate, " +
+//				    "  :assignedtime,:assignedby,:callcategory,:masterCallType,:calltype, " +
+//				    "  :subtype,:owner,:commitTat,:escDate,:tracker,:CallSourceRef, " +
+//				    "  :status,:aging,:agingHHMM,:hni,:prodcode,:nri, " +
+//				    "  :applicationno,:policyno,:channelDiscreption,:notesByAssignor, " +
+//				    "  'Y','" + username + "','" + today + "','DE POOL' " +
+//				    " ) " +
+//				    "END";
+			
+			String sql =
+				    "IF NOT EXISTS ( " +
+				    "   SELECT 1 FROM [payout].[dbo].[sru_UploadFile] " +
+				    "   WHERE callid = :callid " +
+				    "     AND policyno = :policyno " +
+				    ") " +
+				    "BEGIN " +
+				    " INSERT INTO [payout].[dbo].[sru_UploadFile] ( " +
+				    "  [callid], [custType], [recvddate], [recvdTime], [assigneddate], " +
+				    "  [assignedtime], [assignedby], [callcategory], [masterCallType], [calltype], " +
+				    "  [subtype], [owner], [commitTat], [escDate], [tracker], [CallSourceRef], " +
+				    "  [status], [aging], [agingHHMM], [hni], [prodcode], [nri], " +
+				    "  [applicationno], [policyno], [channelDiscreption], [notesbyassignor], " +
+				    "  [ChequeType], " +  // <--- Added columns
+				    "  [flag], [upl_name], [upl_date], [CurrentStatus] " +
+				    " ) " +
+				    " VALUES ( " +
+				    "  :callid, :custType, :recvddate, :recvdTime, :assigneddate, " +
+				    "  :assignedtime, :assignedby, :callcategory, :masterCallType, :calltype, " +
+				    "  :subtype, :owner, :commitTat, :escDate, :tracker, :CallSourceRef, " +
+				    "  :status, :aging, :agingHHMM, :hni, :prodcode, :nri, " +
+				    "  :applicationno, :policyno, :channelDiscreption, :notesByAssignor, " +
+				    "  :chequeType, " +  // <--- Bind your Java variables here
+				    "  'Y', '" + username + "', '" + today + "', 'DE POOL' " +
+				    " ) " +
+				    "END";
+
+  
+
+
 
 			return assignmentbasedrepo.insertSruFile(sql, paramList);
 
@@ -123,7 +189,7 @@ public class SruUploadServiceImpl implements SruUploadService {
 			String assignedtime, String assignedby, String callcategory, String masterCallType, String calltype,
 			String subtype, String owner, int commitTat, String escDate, String tracker, String CallSourceRef,
 			String status, String aging, String agingHHMM, String hni, String prodcode, String nri,
-			String applicationno, String policyno, String channelDiscreption, String notesByAssignor,
+			String applicationno, String policyno, String channelDiscreption, String notesByAssignor,String chequeType,
 			List<MapSqlParameterSource> paramList, HttpSession s) {
 
 		try {
@@ -155,6 +221,8 @@ public class SruUploadServiceImpl implements SruUploadService {
 			param.addValue("policyno", policyno);
 			param.addValue("channelDiscreption", channelDiscreption);
 			param.addValue("notesByAssignor", notesByAssignor);
+//			params.addValue("paymentmode", paymentmode);
+		    param.addValue("chequeType", chequeType);
 //			param.addValue("advisorname", advisorname);
 //			param.addValue("status", status);
 //			param.addValue("closuretype", closuretype);
@@ -165,6 +233,8 @@ public class SruUploadServiceImpl implements SruUploadService {
 //			param.addValue("phone1", phone1);
 //			param.addValue("phone2", phone2);
 //			param.addValue("location", location);
+//			param.addValue("username", username);
+//			param.addValue("today", today);
 
 			paramList.add(param);
 
@@ -516,4 +586,62 @@ public class SruUploadServiceImpl implements SruUploadService {
 
 	}
 
+	
+
+		
+	
+	@Override
+	public String insertNMCodeData (List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		try {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+
+		jdbctemplate.update("truncate table [NMCodeMaster]");
+
+	//	String sql = "insert into NMCodeMaster(ChequeType, nmcode ,upl_date, upl_name) values (:chqueType, :nmcode, (SELECT CAST( GETDATE() AS Date )),('"
+		//		+ username + "'))";
+
+
+		 String sql = "INSERT INTO [NMCodeMaster]"
+	                + " (ChequeType, nmcode, upl_user, upl_date)"
+	                + " VALUES (:ChequeType, :nmcode, '" + username + "', '" + today + "')";
+
+
+
+    return assignmentbasedrepo.insertNMCodeData(sql, paramList);
+
+	} catch (Exception e) {
+
+		e.printStackTrace();
+	}
+	return null;
+
 }
+	
+	
+@Override
+	public void insertNMCodeData(String ChequeType, String nmcode, List<MapSqlParameterSource> paramList,HttpSession s) {
+
+		try {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("ChequeType", ChequeType);
+		param.addValue("nmcode", nmcode);
+		
+		paramList.add(param);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+}
+
+
+}
+

@@ -1,4 +1,4 @@
-package com.prodata.Payoutprocess.Assignmentbased;
+ package com.prodata.Payoutprocess.Assignmentbased;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -254,6 +254,7 @@ public class SRU_Controller {
 
 			List<SruModel> l = new ArrayList<SruModel>();
 			List<String> uploadList = sruUploadRepo.fetchFileName();
+
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 
 			l = sruUploadRepo.sruFileCount();
@@ -269,7 +270,7 @@ public class SRU_Controller {
 
 		return "SruPage";
 	}
-
+	
 	@GetMapping("/reUpload")
 	public String reUpload(Model m, HttpSession s) {
 
@@ -285,6 +286,7 @@ public class SRU_Controller {
 					"update [payout].[dbo].[sru_FileName] set freshCase=NUll,reAssignCase=NULL,total=NULL,emp_id=NULL");
 
 			List<String> uploadList = sruUploadRepo.fetchFileName();
+
 			List<SruModel> countOfCurrentStatus = sruUploadRepo.countOfCurrentStatus();
 			m.addAttribute("countOfCurrentStatus", countOfCurrentStatus);
 
@@ -299,17 +301,35 @@ public class SRU_Controller {
 
 	}
 
+	
 	// ================================================================================================================================================================================================================
 
 	@PostMapping("/backSru")
-	public String backSru(@RequestParam("status") String status) {
+	public String backSru(@RequestParam("status") String status, @RequestParam("policyno") String policyno, 
+            HttpSession session) {
+		
+		UserModel user = (UserModel) session.getAttribute("user");
+	    String username = user.getEmpid();
 
 		try {
 
+//			if (status.equals("dePool")) {
+//				
+//				
+//
+//				return "redirect:/SruProcess/toDoListSru?status=" + status;
 			if (status.equals("dePool")) {
 
-				return "redirect:/SruProcess/toDoListSru?status=" + status;
+			    // 🔓 Release policy from current user
+			    String updateSql =
+			        "UPDATE [payout].[dbo].[sru_masterfile] " +
+			        "SET assignto = NULL " +
+			        "WHERE policyno = ? AND assignto = ? AND CurrentStatus = 'DE POOL'";
 
+			    jdbctemplate.update(updateSql, policyno, username);
+
+			    return "redirect:/SruProcess/toDoListSru?status=" + status;
+			
 			} else if (status.equals("discrepancyPool")) {
 
 				return "redirect:/SruProcess/toDoListDiscrepancy?status=" + status;
@@ -333,6 +353,27 @@ public class SRU_Controller {
 
 	}
 
+	@PostMapping("/backSruSohel")
+	public String backSru2(  )  {
+
+
+
+		return "redirect:/SruProcess/SruPage";
+ 
+
+	}
+    
+	  
+//	@PostMapping("/backSruSohel2")
+//	public String backSru3(  )  {
+//
+//
+//
+//		return "redirect:/SruProcess/SruPage";
+// 
+//
+//	}
+//	
 	@PostMapping("/backSruhome")
 	public String backSruhome(@RequestParam("status") String status) {
 

@@ -21,7 +21,9 @@ public interface BaseFileUploadRepo {
 
 	public String insertemp_file(String query, List<MapSqlParameterSource> params);
 
-	public String insertonersdata(String query, List<MapSqlParameterSource> params);
+    public String insertonersdata(String query, List<MapSqlParameterSource> params);
+    
+    public String insertsruonersdata(String query, List<MapSqlParameterSource> params);
 
 	public String insertpayout_file(String query, List<MapSqlParameterSource> params);
 

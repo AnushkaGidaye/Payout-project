@@ -121,9 +121,13 @@ public class BulkAssignmentCreation_Export implements ExportProcessor {
 		try (FileOutputStream outputStream = new FileOutputStream(
 				"//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Bulk_Asgnmnt_Creation_format " + today
 						+ ".xlsx")) {
+	//			"C:\\\\Output\\\\Bulk_Asgnmnt_Creation" + today + ".xlsx")) {
+			
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Bulk_Asgnmnt_Creation_format "
+		    String fileName = "//192.168.6.211//upload/payout/Assignmentbased Export/SRU/Bulk_Asgnmnt_Creation_format "
 					+ today + ".xlsx";
+		    
+	//		String fileName = "C:\\\\Output\\\\Bulk_Asgnmnt_Creation" + today + ".xlsx";
 			File file = new File(fileName);
 //			//System.out.println("file name is............. " + file);
 			String filename = file.toString();

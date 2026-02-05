@@ -38,6 +38,7 @@ public class ExportSruMasterfile {
 		this.prn = prn;
 		this.holdreason = holdreason;
 		this.hold_callId = hold_callId;
+//		this.utrn = utrn;
 		this.name = name;
 		this.disbursaldate = disbursaldate;
 		this.eftReqson = eftReqson;
