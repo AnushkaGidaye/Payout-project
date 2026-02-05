@@ -27,6 +27,8 @@ public interface BaseFileUploadRepo {
 
 	public String insertpayout_file(String query, List<MapSqlParameterSource> params);
 
+	public String insertpayout30_file(String query, List<MapSqlParameterSource> params);
+
 	public String insertpayinpayout_fileR1(String query, List<MapSqlParameterSource> params);
 
 	public String insertpayinpayout_fileR2(String query, List<MapSqlParameterSource> params);
@@ -94,6 +96,7 @@ public interface BaseFileUploadRepo {
 
 	public String insertglquery_fileR1T30(String sql, List<MapSqlParameterSource> paramList);
 
+	
 	public String insertglquery_fileR2T30(String sql, List<MapSqlParameterSource> paramList1);
 
 	public String insertglquery_fileR3T30(String sql, List<MapSqlParameterSource> paramList2);
@@ -101,10 +104,26 @@ public interface BaseFileUploadRepo {
 	public String insertglquery_fileR4T30(String sql, List<MapSqlParameterSource> paramList3);
 
 	public String insertglquery_fileR5T30(String sql, List<MapSqlParameterSource> paramList4);
+	
+	public String insertglquery_fileR1T01(String sql, List<MapSqlParameterSource> paramList);
+
+	
+	public String insertglquery_fileR2T01(String sql, List<MapSqlParameterSource> paramList1);
+
+	public String insertglquery_fileR3T01(String sql, List<MapSqlParameterSource> paramList2);
+
+	public String insertglquery_fileR4T01(String sql, List<MapSqlParameterSource> paramList3);
+
+	public String insertglquery_fileR5T01(String sql, List<MapSqlParameterSource> paramList4);
+
 
 	public String insertpayinpayout_fileR1T30(String sql, List<MapSqlParameterSource> paramList);
 
 	public String insertpayinpayout_fileR2T30(String sql, List<MapSqlParameterSource> paramList1);
+
+	public String insertpayinpayout_fileR1T01(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertpayinpayout_fileR2T01(String sql, List<MapSqlParameterSource> paramList1);
 
  
 	public List<String> fetchFileNameT180();

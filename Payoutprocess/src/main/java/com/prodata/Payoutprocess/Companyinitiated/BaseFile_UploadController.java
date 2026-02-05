@@ -48,10 +48,11 @@ public class BaseFile_UploadController {
 		return "BaseFile";
 
 	}
+	
 
 	@PostMapping("/uploadFile")
 	public String uploadFile(@RequestParam("file") MultipartFile file,
-			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
+			@RequestParam("dropdownfiles") String dropdownfiles,@RequestParam(value = "boSheet", required = false) String boSheet, Model model, HttpSession s)
 			throws IOException, IndexOutOfBoundsException {
 
 		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
@@ -90,6 +91,10 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(MainBaseFile_Upload.class);
 
+		} else if ("Payout FileT30".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(MainBaseFile30Upload.class);
+
 		} else if ("OneRs Cordys File".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(Oners_Upload.class);
@@ -106,7 +111,7 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(NMCodeFile_Upload.class);
 
-		} else if ("Basic D T-1".equalsIgnoreCase(dropdownfiles)) {
+		} else if ("Basic D T01".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(basicDuploadT1.class);
 
@@ -130,13 +135,27 @@ public class BaseFile_UploadController {
 
 			fileProcessor = context.getBean(GlQuery_UploadT04.class);
 
+		}else if ("Gl Query T01".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(GlQuery_UploadT01.class);
+
 		} else if ("Payin Payout File T30".equalsIgnoreCase(dropdownfiles)) {
+			
+//			 if (!"Y".equalsIgnoreCase(boSheet)) {
+//				 
+//				 model.addAttribute("notvalidationMessageass",
+//			                "Please select YES for Paste BO 2nd Sheet");
+//			 }
 
 			fileProcessor = context.getBean(PayinPayout_UploadT30.class);
 
 		} else if ("Payin Payout File T04".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(PayinPayout_UploadT04.class);
+
+		} else if ("Payin Payout File T01".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(PayinPayout_UploadT01.class);
 
 		} else if ("Epm File-90".equalsIgnoreCase(dropdownfiles)) {
 
@@ -252,9 +271,13 @@ public class BaseFile_UploadController {
 
 			model.addAttribute("validationMessageass", "Gl Query T30 File Sucessfully Uploaded");
 
-		}else if (response.equals("glquery T04 sucess")) {
+		}else if (response.equals("glquery T30 sucess")) {
 
-			model.addAttribute("validationMessageass", "Gl Query T04 File Sucessfully Uploaded");
+			model.addAttribute("validationMessageass", "Gl Query T30 File Sucessfully Uploaded");
+
+		}else if (response.equals("glquery T01 sucess")) {
+
+			model.addAttribute("validationMessageass", "Gl Query T01 File Sucessfully Uploaded");
 
 		} else if (response.equals("glquery T90 sucess")) {
 
@@ -263,6 +286,10 @@ public class BaseFile_UploadController {
 		} else if (response.equals("payoutpayin sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout_Payin File Sucessfully Uploaded");
+
+		} else if (response.equals("payoutpayin T01 sucess")) {
+
+			model.addAttribute("validationMessageass", "Payout_Payin T01 File Sucessfully Uploaded");
 
 		}
 
@@ -283,6 +310,10 @@ public class BaseFile_UploadController {
 		} else if (response.equals("payout sucess")) {
 
 			model.addAttribute("validationMessageass", "Payout File Sucessfully Uploaded");
+
+		} else if (response.equals("payout30 sucess")) {
+
+			model.addAttribute("validationMessageass", "PayoutT30 File Sucessfully Uploaded");
 
 		} else if (response.equals("onersfile sucess")) {
 

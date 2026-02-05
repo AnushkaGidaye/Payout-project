@@ -25,8 +25,12 @@ public interface BaseFileT_180Service {
 	
 	public boolean exepayoutfileT30();
 
+	public boolean exepayoutfileT01();
+	
 	public boolean exepayinfileT30();
 
+	public boolean exepayinfileT01();
+	
 	public boolean exepayoutfileT04();
 
 	public boolean exepayinfileT04();

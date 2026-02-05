@@ -19,21 +19,34 @@ public interface BaseFileT_180Repo {
 	public boolean onerscanso();
 
 	public boolean exequerypayout();
+	
+
+	public boolean exepayinfile();
+
 
 	public boolean exepayoutfile();
 	
-	public boolean exepayoutfileT30();
+	public boolean exepayinfileT30();
+
+   public boolean exepayoutfileT30();
+	
+
+	
+	public boolean exepayinfileT04();
 
 	
 	public boolean exepayoutfileT04();
 
-	public boolean exepayinfile();
 
-	public boolean exepayinfileT30();
+	public boolean exepayinfileT01();
+
+    public boolean exepayoutfileT01();
+	
+
+
 
 	
 
-	public boolean exepayinfileT04();
 	
 	List<String> discripancytag();
 
