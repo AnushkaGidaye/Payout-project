@@ -4468,19 +4468,19 @@ public class FinopsMisControllerExport implements ExportProcessor {
 //   										 //System.out.println("Ageing value: " + RegPenRemIcDaCount.get(indx).getCount());
 //   										 //System.out.println("Ageing value: " + RegPenRemIcDaCount.get(indx).getAgeing());
 
-				if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
-					drprOthDa15 += RegPenRemIcDaCount.get(indx).getCount();
+				if (RegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
+					drprOthDa15 += RegPenRemOthDaCount.get(indx).getCount();
 //				} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("11-15 Days")) {
 //					drprOthDa11 += RegPenRemIcDaCount.get(indx).getCount();
 //				} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("8-10 Days")) {
 //
 //					drprOthDa7 += RegPenRemIcDaCount.get(indx).getCount();
-				} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
-					drprOthDa5 += RegPenRemIcDaCount.get(indx).getCount();
-				} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
-					drprOthDa2 += RegPenRemIcDaCount.get(indx).getCount();
-				} else if (RegPenRemIcDaCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
-					drprOthDa += RegPenRemIcDaCount.get(indx).getCount();
+				} else if (RegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("5-7 Days")) {
+					drprOthDa5 += RegPenRemOthDaCount.get(indx).getCount();
+				} else if (RegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("2-4 Days")) {
+					drprOthDa2 += RegPenRemOthDaCount.get(indx).getCount();
+				} else if (RegPenRemOthDaCount.get(indx).getAgeing().equalsIgnoreCase("0-1 Days")) {
+					drprOthDa += RegPenRemOthDaCount.get(indx).getCount();
 				}
 
 				headerCellRegPenICda.setCellValue(nonRegPenRemICDa);
@@ -4501,9 +4501,9 @@ public class FinopsMisControllerExport implements ExportProcessor {
 				headerCellRegPenICda5.setCellValue(drprOthDa2 == 0 ? "" : formatter.format(drprOthDa2));
 				headerCellRegPenICda5.setCellStyle(styleRighAlignICOTH);
 
-				headerCellRegPenICda6.setCellValue(drprOthDa == 0 ? "" : formatter.format(drprICDa));
+				headerCellRegPenICda6.setCellValue(drprOthDa == 0 ? "" : formatter.format(drprOthDa));
 				headerCellRegPenICda6.setCellStyle(styleRighAlignICOTH);
-
+				
 				headerCellRegPenICda7.setCellValue(
 						formatter.format(drprOthDa15 + drprOthDa11 + drprOthDa7 + drprOthDa5 + drprOthDa2 + drprOthDa));
 				headerCellRegPenICda7.setCellStyle(styleRighAlignICOTH);
@@ -8355,8 +8355,8 @@ public class FinopsMisControllerExport implements ExportProcessor {
 					drprcc = RegPenRemIcCACHCount.get(indx).getCount();
 				}
 
-               System.out.println("Ageing value: " + RegPenRemIcCACHCount.get(indx).getCount());
-               System.out.println("Ageing value: " + RegPenRemIcCACHCount.get(indx).getAgeing());
+//               System.out.println("Ageing value: " + RegPenRemIcCACHCount.get(indx).getCount());
+//               System.out.println("Ageing value: " + RegPenRemIcCACHCount.get(indx).getAgeing());
 
 				headerCellRegPenResCMCh.setCellValue(regPenRemCMCh);
 				headerCellRegPenResCMCh.setCellStyle(style32);
@@ -8380,11 +8380,11 @@ public class FinopsMisControllerExport implements ExportProcessor {
 				headerCellRegPenResCMCh6.setCellStyle(styleRighAlignICOTH);
 				
 				
-				System.out.println(drprcc15);
-				System.out.println(drprcc11);
-				System.out.println(drprcc5);
-				System.out.println(drprcc2);
-				System.out.println(drprcc);
+//				System.out.println(drprcc15);
+//				System.out.println(drprcc11);
+//				System.out.println(drprcc5);
+//				System.out.println(drprcc2);
+//				System.out.println(drprcc);
 
 
 				headerCellRegPenResCMCh7

@@ -113,9 +113,13 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	@Override
 	public String insertbasicdepmfile(List<MapSqlParameterSource> paramList, HttpSession s) {
 
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
 		jdbctemplate.update("truncate table [payout].[dbo].[tbl_BasicDepm]");
 
-		String sql = "insert into [payout].[dbo].[tbl_BasicDepm](contractNo,CustomerClientNo,CustFullName,policyStatus,applicationNo) values (:contractno,:customerclientno,:custfullname,:policystatus,:applicationno)";
+		String sql = "insert into [payout].[dbo].[tbl_BasicDepm](contractNo,CustomerClientNo,CustFullName,policyStatus,applicationNo,upl_date,upl_name) values (:contractno,:customerclientno,:custfullname,:policystatus,:applicationno,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		return companyinitiateduplrepo.insertbasicdepmfile(sql, paramList);
 	}
 
@@ -209,14 +213,18 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	}
 
 	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
 
 	
 	@Override
 	public String insertemp_file(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[emp]");
 
-		String sql = "insert into [payout].[dbo].[emp](policyno,callid,calltype,subtype,calldesc,recvdate) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate)";
+		String sql = "insert into [payout].[dbo].[emp](policyno,callid,calltype,subtype,calldesc,recvdate,upl_date,upl_name) values(:policyno,:callid,:calltype,:subtype,:calldesc,:recvdate,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
 		return companyinitiateduplrepo.insertemp_file(sql, paramList);
 	}
 
@@ -232,6 +240,7 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("recvdate", recvdate);
 		paramList.add(param);
 	}
+
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -333,6 +342,36 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 	@Override
 	public void insertpayout_file(String contractno, Date maturitydate, String type,String amount,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("maturitydate", maturitydate);
+		param.addValue("type", type);
+		param.addValue("deuDate", maturitydate);
+        param.addValue("amount", amount);
+		paramList.add(param);
+	}
+
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
+	@Override
+	public String insertpayout30_file(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		String sql = "insert into [payout].[dbo].[tbl_payoutfileT30](contractno,maturitydate,type,Amount,T30_DueDate,upl_date,upl_name,T30_Flag,T30_flag2) values(:contractno,:maturitydate,:type,:amount,:maturitydate,'"
+				+ today + "',('" + username + "'),'Y','Y')";
+		return companyinitiateduplrepo.insertpayout30_file(sql, paramList);
+	}
+
+	@Override
+	public void insertpayout30_file(String contractno, Date maturitydate, String type, String amount,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractno", contractno);
@@ -1036,6 +1075,36 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	}
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
+	
+	@Override
+	public void insertglquery_fileR1T01(String contractno, String productcode, String statcode, String custindicato,
+			String deathdate, String srcebus, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("productcode", productcode);
+		param.addValue("statcode", statcode);
+		param.addValue("custindicato", custindicato);
+		param.addValue("deathdate", deathdate);
+		param.addValue("srcebus", srcebus);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertglquery_fileR1T01(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+
+		jdbctemplate.update("truncate table [payout].[dbo].[glregqueryR1T01]");
+
+		String sql = "insert into [payout].[dbo].[glregqueryR1T01](contractno,productcode,statcode,custindicato,deathdate,srcebus,upl_date,upl_name) values(:contractno,:productcode,:statcode,:custindicato,:deathdate,:srcebus,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+		return companyinitiateduplrepo.insertglquery_fileR1T01(sql, paramList);
+	}
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
+
 	@Override
 	public void insertglquery_fileR1T04(String contractno, String productcode, String statcode, String custindicato,
 			String deathdate, String srcebus, List<MapSqlParameterSource> paramList) {
@@ -1088,9 +1157,30 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	}
 	
 	// -------------------------------------------------------------------------------------------------------------------------------------------
+	@Override
+	public void insertglquery_fileR2T01(String contractno, String clntnum, String rolediscription,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("clntnum", clntnum);
+		param.addValue("rolediscription", rolediscription);
+		paramList.add(param);
+	}
 
+	@Override
+	public String insertglquery_fileR2T01(List<MapSqlParameterSource> paramList1, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
 
-	
+		jdbctemplate.update("truncate table [payout].[dbo].[glregqueryR2T01]");
+
+		String sql = "insert into [payout].[dbo].[glregqueryR2T01](contractno,clntnum,rolediscription,upl_date,upl_name) values(:contractno,:clntnum,:rolediscription,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		return companyinitiateduplrepo.insertglquery_fileR2T01(sql, paramList1);
+	}
+
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
 	@Override
 	public void insertglquery_fileR2T04(String contractno, String clntnum, String rolediscription,
 			List<MapSqlParameterSource> paramList) {
@@ -1138,6 +1228,30 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
+
+	@Override
+	public void insertglquery_fileR3T01(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList2) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("clientnumber", clientnumber);
+		param.addValue("custfullname", custfullname);
+		paramList2.add(param);
+	}
+
+	@Override
+	public String insertglquery_fileR3T01(List<MapSqlParameterSource> paramList2, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+		jdbctemplate.update("truncate table [payout].[dbo].[glregqueryR3T01]");
+
+		String sql = "insert into [payout].[dbo].[glregqueryR3T01](clientnumber,custfullname,upl_date,upl_name) values(:clientnumber,:custfullname,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		return companyinitiateduplrepo.insertglquery_fileR3T01(sql, paramList2);
+	}
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
 	@Override
 	public void insertglquery_fileR3T04(String clientnumber, String custfullname,
 			List<MapSqlParameterSource> paramList2) {
@@ -1182,6 +1296,31 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 	// -------------------------------------------------------------------------------------------------------------------------------------------
 
 	@Override
+	public void insertglquery_fileR4T01(String chdrnum, String role, String clntnum,
+			List<MapSqlParameterSource> paramList3) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("role", role);
+		param.addValue("clntnum", clntnum);
+		paramList3.add(param);
+	}
+
+	@Override
+	public String insertglquery_fileR4T01(List<MapSqlParameterSource> paramList3, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+
+		jdbctemplate.update("truncate table [payout].[dbo].[glregqueryR4T01]");
+
+		String sql = "insert into [payout].[dbo].[glregqueryR4T01](chdrnum,role,clntnum,upl_date,upl_name) values(:chdrnum,:role,:clntnum,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		return companyinitiateduplrepo.insertglquery_fileR4T01(sql, paramList3);
+	}
+
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
+	@Override
 	public void insertglquery_fileR4T04(String chdrnum, String role, String clntnum,
 			List<MapSqlParameterSource> paramList3) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -1221,6 +1360,32 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		jdbctemplate.update("truncate table [payout].[dbo].[glregqueryR5T30]");
 
 		String sql = "insert into [payout].[dbo].[glregqueryR5T30](clientnumber,custfullname) values(:clientnumber,:custfullname)";
+		return companyinitiateduplrepo.insertglquery_fileR5T30(sql, paramList4);
+	}
+	
+	
+	
+	// -------------------------------------------------------------------------------------------------------------------------------------------
+
+	@Override
+	public void insertglquery_fileR5T01(String clientnumber, String custfullname,
+			List<MapSqlParameterSource> paramList4) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("clientnumber", clientnumber);
+		param.addValue("custfullname", custfullname);
+		paramList4.add(param);
+	}
+
+	@Override
+	public String insertglquery_fileR5T01(List<MapSqlParameterSource> paramList4, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+		
+		
+		jdbctemplate.update("truncate table [payout].[dbo].[glregqueryR5T01]");
+
+		String sql = "insert into [payout].[dbo].[glregqueryR5T01](clientnumber,custfullname,upl_date,upl_name) values(:clientnumber,:custfullname,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
 		return companyinitiateduplrepo.insertglquery_fileR5T30(sql, paramList4);
 	}
 	
@@ -1298,6 +1463,66 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR2T30](chdrnum,bankacckey,bankkey,effdate,mandatestatus,mandateref,facthous,ifsc,modify_banckAccNo) values(:chdrnum,:bankacckey,:bankkey,:effdate,:mandatestatus,:mandateref,:facthous,:ifsc,:modify_banckAccNo)";
 		return companyinitiateduplrepo.insertpayinpayout_fileR2T30(sql, paramList1);
 	}
+	
+	
+
+	@Override
+	public void insertpayinpayout_fileR1T01(String contractno, String mandateref, String reqntype, String effdate,
+			String bankacc, String bankaccno, String mandatestatus, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("mandateref", mandateref);
+		param.addValue("reqntype", reqntype);
+		param.addValue("effdate", effdate);
+		param.addValue("bankacc", bankacc);
+		param.addValue("bankaccno", bankaccno);
+		param.addValue("mandatestatus", mandatestatus);
+		param.addValue("modify_banckAccNo", bankaccno.replace("�", "").replace(".", "").replace(",", "").trim());
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertpayinpayout_fileR1T01(List<MapSqlParameterSource> paramList, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[payinpayoutdetailsR1T01]");
+
+		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR1T01](contractno,mandateref,reqntype,effdate,bankacc,bankaccno,mandatestatus,modify_banckAccNo,upl_date,upl_name) values(:contractno,:mandateref,:reqntype,:effdate,:bankacc,:bankaccno,:mandatestatus,:modify_banckAccNo,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		return companyinitiateduplrepo.insertpayinpayout_fileR1T01(sql, paramList);
+	}
+
+	@Override
+	public void insertpayinpayout_fileR2T01(String chdrnum, String bankacckey, String bankkey, String effdate,
+			String mandatestatus, String mandateref, String facthous, String ifsc,
+			List<MapSqlParameterSource> paramList1) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("bankacckey", bankacckey);
+		param.addValue("bankkey", bankkey);
+		param.addValue("effdate", effdate);
+		param.addValue("mandatestatus", mandatestatus);
+		param.addValue("mandateref", mandateref);
+		param.addValue("facthous", facthous);
+		param.addValue("ifsc", ifsc);
+		param.addValue("modify_banckAccNo", bankacckey.replace("�", "").replace(".", "").replace(",", "").trim());
+		paramList1.add(param);
+	}
+
+	@Override
+	public String insertpayinpayout_fileR2T01(List<MapSqlParameterSource> paramList1, HttpSession s) {
+		
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+
+		jdbctemplate.update("truncate table [payout].[dbo].[payinpayoutdetailsR2T01]");
+
+		String sql = "insert into [payout].[dbo].[payinpayoutdetailsR2T01](chdrnum,bankacckey,bankkey,effdate,mandatestatus,mandateref,facthous,ifsc,modify_banckAccNo,upl_date,upl_name) values(:chdrnum,:bankacckey,:bankkey,:effdate,:mandatestatus,:mandateref,:facthous,:ifsc,:modify_banckAccNo,(SELECT CAST( GETDATE() AS Date )),('"+ username + "'))";
+		return companyinitiateduplrepo.insertpayinpayout_fileR2T01(sql, paramList1);
+	}
+
 
 	@Override
 	public void insertnameMisMarchIpru(String contractno, String applicationno, String payoutdate, String accountno,
@@ -1922,5 +2147,11 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		return companyinitiateduplrepo.insertemail_file(sql, paramList);
 	}
 
+	
+	
+
+
+
+	
 
 }

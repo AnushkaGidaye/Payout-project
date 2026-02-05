@@ -62,7 +62,7 @@ public class basicDuploadT1 implements UploadProcessor {
 			}
 
 			uplfilesservice.insertbasicdepmfile(paramList, s);
-			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Basic D T-1'");
+			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Basic D T01'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

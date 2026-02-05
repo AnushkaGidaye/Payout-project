@@ -98,7 +98,13 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	}
 	
 	
-
+	@Override
+	public String insertpayout30_file(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+	
 	
 
 	@Override
@@ -518,6 +524,37 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+	
+	@Override
+	public String insertglquery_fileR1T01(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR2T01(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR3T01(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR4T01(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertglquery_fileR5T01(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
 
 	@Override
 	public String insertpayinpayout_fileR1T30(String query, List<MapSqlParameterSource> params) {
@@ -527,6 +564,18 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 
 	@Override
 	public String insertpayinpayout_fileR2T30(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayinpayout_fileR1T01(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+
+	@Override
+	public String insertpayinpayout_fileR2T01(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
@@ -542,7 +591,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public List<String> fetchFileNameT30() {
 
-		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30') and flag = 'Y'",
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30','Payout FileT30') and flag = 'Y'",
 				String.class);
 
 	}
@@ -558,7 +607,7 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 	@Override
 	public List<String> fetchFileNameT01() {
 
-		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-01') and flag = 'Y'",
+		return jdbctemplate.queryForList("select [fileName] from [payout].[dbo].[COI_FileName] where fileName in ('Gl Query T01','Basic D T01','Payin Payout File T01','Epm File-01') and flag = 'Y'",
 				String.class);
 
 	}
@@ -1491,6 +1540,8 @@ public class BaseFileUploadRepoImpl implements BaseFileUploadRepo {
 		return rowAff.toString();
 	}
 
+	
+	
 
 	
 	

@@ -65,12 +65,11 @@
 }
 
 .navigation {
-    position: relative;
-    left: 0px;
-    top: 0px;
-    z-index: -1;
-    z-index: 1;
-
+	position: relative;
+	left: 0px;
+	top: 0px;
+	z-index: -1;
+	z-index: 1;
 }
 </style>
 </head>
@@ -94,8 +93,8 @@
 	<%-- 			</c:forEach> --%>
 	<!-- 		</marquee> -->
 
- 
-<%-- 
+
+	<%-- 
 <div class="timeline">
     <div class="marquee">
         <c:forEach var="allcount" items="${allcount}">
@@ -120,7 +119,8 @@
 					<li><a
 						href="../basefileprocess/discrepancyCase?status=discrepancyCase">Discrepancy
 							Pool</a></li>
-					<li><a href="../basefileprocess/UploadFIleT180">Upload FIle</a></li>
+					<li><a href="../basefileprocess/UploadFIleT180">Upload
+							FIle</a></li>
 
 				</ul>
 			</li>
@@ -206,7 +206,7 @@
 				</ul>
 			</li>
 
- 			<li>Base File
+			<li>Base File
 				<ul class="sub-menu">
 
 					<li><a href="../basefileprocess/baseFileSummeryStatus">Summary</a></li>
@@ -219,7 +219,7 @@
 		</ul>
 	</nav>
 
-	<section >
+	<section>
 		<div class="container h-80">
 			<div
 				class="row d-flex justify-content-center align-items-center h-80">
@@ -246,15 +246,22 @@
 										<div class="row">
 											<div class="col-md-6 mb-4">
 												<div class="form-outline">
-													<select name="dropdownfiles" id="dropdownfilesupl"
+													<select name="dropdownfiles" id="dropdownfilesupl" onchange="handleDropdown(this.value)"
 														class="selectpicker show-menu-arrow form-control form-control-md ">
 
-     												<option value="Upload">-----Upload-----</option>  
- 
+														<option value="Upload">-----Upload-----</option>
+
 														<c:forEach var="uploadList" items="${uploadList}">
 															<option value="${uploadList}">${uploadList}</option>
 														</c:forEach>
 													</select>
+<!-- 													<div id="boSheetMsg" -->
+<!-- 														style="display: none; margin-top: 10px;"> -->
+<!-- 														<label style="font-weight: bold; color: red;"> -->
+<!-- 															Paste BO 2nd Sheet? </label><br> <input type="radio" -->
+<!-- 															name="boSheet" value="Y"> Yes <input type="radio" -->
+<!-- 															name="boSheet" value="N" checked> No -->
+<!-- 													</div> -->
 												</div>
 											</div>
 											<div class="col-md-6 mb-4">
@@ -314,7 +321,7 @@
 										<h5 class="successmsg">${validationMessageass }</h5>
 										<h5 class="notsuccessmsg">${notvalidationMessageass }</h5>
 
- 									</form>
+									</form>
 
 								</div>
 
@@ -333,67 +340,68 @@
 
 										<h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Download
 											Your Excel</h5>
-											
-											<div class="form-outline" style="margin-bottom: 20px;">
-  											  <select name="coinitiateddropdown" id="dropdownfiles" 
-    											class="selectpicker show-menu-arrow form-control form-control-md ">
-    												<option value="Download">-----Download-----</option>  
-<!--         									
+
+										<div class="form-outline" style="margin-bottom: 20px;">
+											<select name="coinitiateddropdown" id="dropdownfiles"
+												class="selectpicker show-menu-arrow form-control form-control-md ">
+												<option value="Download">-----Download-----</option>
+												<!--         									
 <!--         										<option value="MandateVerificationFile">Mandate Verification File</option> -->
-<!--         										<option value="PaymentCreationFile">Payment Creation File</option> -->
-<!--         										<option value="Re1AuthenticationFile">Re1 Authentication File</option> -->
-<!--         										<option value="IBankManualFile">IBank Manual File</option> -->
-<!--         										<option value="HoldBifurcationFile">Hold Bifurcation File</option> -->
-<!--        											<option value="BulkCallCreationFile">Bulk Call Creation File</option> -->
-<!--         										<option value="BaseFileReport">Base File Report</option> -->
-<!--         										<option value="DiscrepancyCheckingStatus">Discrepancy Checking Status</option> -->
-        									<!-- 	<option >180 Summary File</option>
+												<!--         										<option value="PaymentCreationFile">Payment Creation File</option> -->
+												<!--         										<option value="Re1AuthenticationFile">Re1 Authentication File</option> -->
+												<!--         										<option value="IBankManualFile">IBank Manual File</option> -->
+												<!--         										<option value="HoldBifurcationFile">Hold Bifurcation File</option> -->
+												<!--        											<option value="BulkCallCreationFile">Bulk Call Creation File</option> -->
+												<!--         										<option value="BaseFileReport">Base File Report</option> -->
+												<!--         										<option value="DiscrepancyCheckingStatus">Discrepancy Checking Status</option> -->
+												<!-- 	<option >180 Summary File</option>
         										<option >180 Daily Status</option> -->
-        										<option>180 Conso Report</option>
+												<option>180 Conso Report</option>
 
 												<option>T30 Co-initiated Payoutfile</option>
-<!-- 												<option>T90 Co-initiated Payoutfile</option> -->
-        										<option>T04 Co-initiated Payoutfile</option>
-        										<option>T01 Co-initiated Epm Payoutfile</option>
+												<!-- 												<option>T90 Co-initiated Payoutfile</option> -->
+												<option>T04 Co-initiated Payoutfile</option>
+												<option>T01 Co-initiated Epm Payoutfile</option>
 												<!-- <option>T180 Mis Report</option> -->
 												<option value="MandateAttach">Mandate Attach</option>
-<!--         										<option value="MandateAttachT180Cases">Mandate Attach T180 Cases</option> -->
-        										<option value="MandateDetach">Mandate Detach</option>
-        										<option value="Mandate Detach T90">Mandate Detach T90</option>
+												<!--         										<option value="MandateAttachT180Cases">Mandate Attach T180 Cases</option> -->
+												<option value="MandateDetach">Mandate Detach</option>
+												<option value="Mandate Detach T90">Mandate Detach
+													T90</option>
 												<option>Mandate Attach T90 Cases</option>
 												<option>Repat Team ReportT180</option>
-												
-<!--         										<option value="BulkCallCreationFormat">Bulk Call Creation Format</option> -->
-<!--         										<option value="CoinitiatedMisSummery">Coinitiated Mis Summery</option> -->
-    </select>
-</div>
 
-<!-- 										<div class="form-outline" style="margin-bottom: 20px;"> -->
+												<!--         										<option value="BulkCallCreationFormat">Bulk Call Creation Format</option> -->
+												<!--         										<option value="CoinitiatedMisSummery">Coinitiated Mis Summery</option> -->
+											</select>
+										</div>
 
-<!-- 											<select name="coinitiateddropdown" id="dropdownfiles" -->
-<!-- 												class="selectpicker show-menu-arrow form-control form-control-md "> -->
+										<!-- 										<div class="form-outline" style="margin-bottom: 20px;"> -->
 
-<!-- 												<option>Mandate Verification File</option> -->
-<!-- 												<option>Payment Creation File</option> -->
-<!-- 												<option>Re1 Authentication File</option> -->
-<!-- 												<option>I Bank Manual File</option> -->
-<!-- 												<option>Hold Bifurcation File</option> -->
-<!-- 												<option>Bulk call Creation File</option> -->
-<!-- 												<option>180 Summary File</option> -->
-<!-- 												<option>Base File Report</option> -->
-<!-- 												<option>180 Daily Status</option> -->
-<!-- 												<option>180 Conso Report</option> -->
-<!-- 												<option>Discrepancy Checking Status</option> -->
-<!-- 												<option>Co-initiated Payoutfile</option> -->
-<!-- 												<option>Co-initiated Epm Payoutfile</option> -->
-<!-- 												<option>Mandate Attach</option> -->
-<!-- 												<option>Mandate Attach T180 Cases</option> -->
-<!-- 												<option>Mandate Detach</option> -->
-<!-- 												<option>Bulk Call Creation Format</option> -->
-<!-- 												<option>Coinitiated Mis Summery</option> -->
-<!-- 											</select> -->
-<!-- 										</div> -->
- 
+										<!-- 											<select name="coinitiateddropdown" id="dropdownfiles" -->
+										<!-- 												class="selectpicker show-menu-arrow form-control form-control-md "> -->
+
+										<!-- 												<option>Mandate Verification File</option> -->
+										<!-- 												<option>Payment Creation File</option> -->
+										<!-- 												<option>Re1 Authentication File</option> -->
+										<!-- 												<option>I Bank Manual File</option> -->
+										<!-- 												<option>Hold Bifurcation File</option> -->
+										<!-- 												<option>Bulk call Creation File</option> -->
+										<!-- 												<option>180 Summary File</option> -->
+										<!-- 												<option>Base File Report</option> -->
+										<!-- 												<option>180 Daily Status</option> -->
+										<!-- 												<option>180 Conso Report</option> -->
+										<!-- 												<option>Discrepancy Checking Status</option> -->
+										<!-- 												<option>Co-initiated Payoutfile</option> -->
+										<!-- 												<option>Co-initiated Epm Payoutfile</option> -->
+										<!-- 												<option>Mandate Attach</option> -->
+										<!-- 												<option>Mandate Attach T180 Cases</option> -->
+										<!-- 												<option>Mandate Detach</option> -->
+										<!-- 												<option>Bulk Call Creation Format</option> -->
+										<!-- 												<option>Coinitiated Mis Summery</option> -->
+										<!-- 											</select> -->
+										<!-- 										</div> -->
+
 										<div class="row">
 											<div class="col-md-6 mb-4">
 												<div class="form-outline">
@@ -411,7 +419,7 @@
 											</div>
 										</div>
 
- 										<div class="row">
+										<div class="row">
 
 											<div class="col-md-6 mb-4">
 												<div class="form-outline">
@@ -506,6 +514,9 @@
 	<!-- 				</form> -->
 	<!-- 			</div> -->
 	<!-- 		</div> -->
+	
+
+	
 
 </body>
 </html>

@@ -1018,7 +1018,7 @@ public class BaseFile_T180Controller {
 
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30')");
+					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Epm File-30','Basic D T30','Gl Query T30','Payin Payout File T30','Payout FileT30')");
 
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT30();
 			m.addAttribute("uploadList", uploadList);
@@ -1076,7 +1076,7 @@ public class BaseFile_T180Controller {
 
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='G'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query','Basic D','Payin Payout File','Epm File-01') ");
+					"update [payout].[dbo].[COI_FileName] set flag='Y' where fileName in ('Gl Query T01','Basic D T01','Payin Payout File T01','Epm File-01') ");
 
 			List<String> uploadList = baseFileUploadRepo.fetchFileNameT01();
 			m.addAttribute("uploadList", uploadList);

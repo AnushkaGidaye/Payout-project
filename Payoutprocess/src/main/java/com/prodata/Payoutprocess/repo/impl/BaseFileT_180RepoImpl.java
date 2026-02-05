@@ -272,7 +272,41 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		return false;
 	}
 
+	
+	@Override
+	public boolean exepayinfileT01() {
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR2T01] set bankacckey = RTRIM(bankacckey)");
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR2T01] set bankacckey = LTRIM(bankacckey)");
 
+		return false;
+	}
+
+	
+
+	@Override
+	public boolean exepayoutfileT01() {
+
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1T01] set bankaccno = RTRIM(bankaccno)");
+		jdbctemplate.update("update [payout].[dbo].[payinpayoutdetailsR1T01] set bankaccno = LTRIM(bankaccno)");
+	
+		
+		jdbctemplate.update("WITH ranked AS (\r\n"
+        		+ "    SELECT *, \r\n"
+        		+ "           ROW_NUMBER() OVER (\r\n"
+        		+ "               PARTITION BY contractno \r\n"
+        		+ "               ORDER BY CONVERT(DATE, effdate, 103) DESC\r\n"
+        		+ "           ) AS rn\r\n"
+        		+ "    FROM [payout].[dbo].[payinpayoutdetailsR1T01]\r\n"
+        		+ ")\r\n"
+        		+ "UPDATE ranked\r\n"
+        		+ "SET flag = 'Y'\r\n"
+        		+ "WHERE rn = 1");
+		
+		return false;
+	}
+
+	
+	
 	
 	@Override
 	public boolean exepayoutfileT04() {
@@ -1122,6 +1156,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		return false;
 	}
 
+	
 	
 
 
