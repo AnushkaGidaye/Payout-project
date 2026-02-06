@@ -362,7 +362,7 @@
 
 										<td>Cheque Type :<span class="starmark"></span></td>
 										<td style="padding-left: 10px;"><input type="text"
-											name="chqueType" value="" id="chequeType"
+											name="chequeType" value="" id="chequeType"
 											onblur="getchequeDetails(this)"
 											onkeypress="getchequeDetails(this)" onDrag="return false"
 											onDrop="return false" autocomplete="off"></td>
@@ -817,7 +817,7 @@
 												<td><b>Payment Mode <span class="starmark">*</span></b></td>
 												<td style="padding-left: 10px;"><select
 													name="splitPaymentMode" id="splitPaymentMode"
-													style="width: 200px; height: 35px" tabindex=10>
+													style="width: 200px; height: 35px">
 														<option value="select">---- Select ----</option>
 												</select></td>
 											</tr>
@@ -826,7 +826,7 @@
 												<td><b>Account No<span class="starmark">*</span></b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													id="splitAccNo" name="accountnumber" onDrag="return false"
-													onDrop="return false" autocomplete="off" tabindex=3>
+													onDrop="return false" autocomplete="off">
 													<label id="radiobtnacc"> <input type="radio"
 														id="yesAccSplit" name="accNo" value="Yes"
 														style="width: 30px">Yes <input style="width: 30px"
@@ -841,7 +841,7 @@
 													id="splitVAccNo" name="splitVAccNo"
 													onkeypress="return IsAlphaNumeric(event)"
 													onDrag="return false" onDrop="return false"
-													autocomplete="off" tabindex=4></td>
+													autocomplete="off"></td>
 											</tr>
 
 											<tr>
@@ -850,18 +850,46 @@
 													name="splitIfscCode" id="splitIfscCode"
 													onblur="getsplitIfscCode(this)"
 													onkeypress="getIfscDetails(this)" onDrag="return false"
-													onDrop="return false" autocomplete="off" tabindex=5></td>
+													onDrop="return false" autocomplete="off"></td>
 											</tr>
 
 											<tr>
 
 
-												<td>Cheque Type :<span class="starmark"></span></td>
-												<td><input type="text" name="chequetype" value=""
-													id="chequeType" onblur="getchequeDetails(this)"
-													onkeypress="getchequeDetails(this)" onDrag="return false"
-													onDrop="return false" autocomplete="off"></td>
-											</tr>
+<!--												<td>Cheque Type :<span class="starmark"></span></td>-->
+<!--												<td><input type="text" name="chequetype" value=""-->
+<!--													id="chequeType" onblur="getchequeDetails(this)"-->
+<!--													onkeypress="getchequeDetails(this)" onDrag="return false"-->
+<!--													onDrop="return false" autocomplete="off"></td>-->
+<!--											</tr>-->
+<td>Cheque Type :<span class="starmark"></span></td>
+<td>
+<!--    <input type="text"-->
+<!--           name="chequetype"-->
+<!--		   id="splitChequeType"-->
+<!--           autocomplete="off"-->
+<!--           onblur="getNmCodeByChequeType(this.value);"-->
+<!--           onkeypress="getchequeDetails(this)"-->
+<!--           onDrag="return false"-->
+<!--           onDrop="return false">-->
+<!--<input type="text"-->
+<!--       id="chequeType"-->
+<!--       onblur="getNmCode(this.value)">-->
+
+<input type="text"
+       id="splitChequeType"
+       name="chequeType"
+       autocomplete="off"
+       onkeyup="getNmCode(this.value)"
+       onDrag="return false"
+       onDrop="return false">
+
+
+
+</td>
+
+
+												
 
 
 
@@ -876,7 +904,7 @@
 											<tr>
 												<td><b>NM Code </b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="splitNmCode" id="splitNmCode" readonly tabindex=-1
+													name="splitNmCode" id="splitNmCode" readonly 
 													onDrag="return false" onDrop="return false"
 													class="readonly"></td>
 											</tr>
@@ -909,7 +937,7 @@
 												<td><b>Bank Name </b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="splitBankName" id="splitBankName" readonly
-													tabindex=-1 onDrag="return false" onDrop="return false"
+													 onDrag="return false" onDrop="return false"
 													class="readonly"></td>
 											</tr>
 
@@ -917,7 +945,7 @@
 												<td><b>Branch Name </b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="splitBranchName" style="width: 308px"
-													id="splitBranchName" readonly tabindex=-1
+													id="splitBranchName" readonly 
 													onDrag="return false" onDrop="return false"
 													class="readonly"></td>
 											</tr>
@@ -926,7 +954,7 @@
 												<td><b>Final Amount<span class="starmark">*</span>
 												</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="splitFinalAmt" id="splitFinalAmt" tabindex=6
+													name="splitFinalAmt" id="splitFinalAmt" 
 													onDrag="return false" onDrop="return false"
 													autocomplete="off"></td>
 											</tr>
@@ -936,7 +964,7 @@
 												</b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													value="${policylist.getProductcode() }"
-													name="splitProductCode" id="splitProductCode" tabindex=6
+													name="splitProductCode" id="splitProductCode"
 													onDrag="return false" onDrop="return false"
 													autocomplete="off"></td>
 											</tr>
@@ -946,7 +974,7 @@
 												</b></td>
 												<td style="padding-left: 10px;"><input type="text"
 													name="splitPaymentReason" id="splitPaymentReason"
-													tabindex=6 onDrag="return false" onDrop="return false"
+													 onDrag="return false" onDrop="return false"
 													autocomplete="off"></td>
 											</tr>
 
@@ -954,14 +982,14 @@
 												<td><b>Payment Type<span class="starmark">*</span>
 												</b></td>
 												<td style="padding-left: 10px;"><input type="text"
-													name="splitPaymentType" id="splitPaymentType" tabindex=6
+													name="splitPaymentType" id="splitPaymentType" 
 													onDrag="return false" onDrop="return false"
 													autocomplete="off"></td>
 											</tr>
 
 											<tr>
 												<td><b>Remark </b></td>
-												<td style="padding-left: 10px;"><select tabindex=9
+												<td style="padding-left: 10px;"><select
 													style="width: 200px; height: 35px" name="splitRemarks"
 													id="splitRemarks" onchange="onChangeSplitDisc()">
 														<option value="Assigne To SRU">---- Select ----</option>
@@ -1006,7 +1034,7 @@
 												<td><b>Bank Proof </b></td>
 												<td style="padding-left: 10px;"><select
 													name="splitBankProof" id="splitBankProof"
-													style="width: 200px; height: 35px" tabindex=1>
+													style="width: 200px; height: 35px">
 														<option value="select">---- Select ----</option>
 														<option value="Cheque Copy" id="cheqcopy">Cheque
 															Copy</option>
@@ -1119,6 +1147,16 @@
 
 	</div>
 	<script>
+		
+		$(document).ready(function () {
+
+		    // 🔒 Split popup account no hide
+		    $("#splitAccNo").attr("type", "password");
+<!--		    $("#splitVAccNo").attr("type", "password");-->
+
+		});
+		
+		
 	function checkAmountMismatch() {
 
 	    var suspenseAmt = $("#suspenseamt").val();
@@ -1210,9 +1248,24 @@
 	   return true; // ✅ sab sahi hai to form submit
 	   });
 
-	
-	
-	</script>
+function getNmCode(chequeType) {
+
+    if (chequeType == "") return;
+
+    $.ajax({
+        url: "getNmCodeByChequeType",
+        type: "GET",
+        data: { chequeType: chequeType },
+        success: function (res) {
+            $("#splitNmCode").val(res);
+        },
+        error: function () {
+            alert("NM Code nahi mila");
+        }
+    });
+}
+
+</script>
 
 
 </body>

@@ -49,18 +49,23 @@ public class SruExportRepoImpl implements SruExportRepo {
 //			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, paymentype, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null";
 
 //			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, paymentype, finalamt,bankaccno,ChequeType,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null";
+			
+			
 			final String query =
-				    "SELECT mailrecdate, assigneddate, aging, applicationno, LotNumber, assignedby, " +
-				    "productcode, subtype, callid, policyno, clientid, clientname, policystatus, " +
-				    "paymentype, finalamt, bankaccno, " +
-				    "CASE " +
-				    "   WHEN remarks = 'EFT' THEN ChequeType " +
-				    "   ELSE ifsc " +
-				    "END AS ifsc, " +
-				    "nmcode, paymentmode, onersstatus, remarks, reason, prn, Holdreason, Hold_callId, " +
-				    "advisorname, Disbursal_date, EFT_Reasons, onersstatus " +
-				    "FROM sru_masterfile " +
-				    "WHERE callclose_flag IS NULL";
+			        "SELECT mailrecdate, assigneddate, aging, applicationno, LotNumber, assignedby, " +
+			        "productcode, subtype, callid, policyno, clientid, clientname, policystatus, " +
+			        "paymentype, finalamt, bankaccno, " +
+			        "CASE " +
+			        "   WHEN ChequeType IS NOT NULL AND ChequeType <> '' THEN ChequeType " +
+			        "   ELSE ifsc " +
+			        "END AS ifsc, " +
+			        "nmcode, paymentmode, onersstatus, remarks, reason, prn, " +
+			        "Holdreason, Hold_callId, advisorname, Disbursal_date, EFT_Reasons, onersstatus " +
+			        "FROM sru_masterfile " +
+			        "ORDER BY " +
+			        "policyno, " +
+			        "CASE WHEN callclose_flag IS NULL THEN 0 ELSE 1 END, " +
+			        "mailrecdate";
 
 
 			return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
@@ -100,20 +105,25 @@ public class SruExportRepoImpl implements SruExportRepo {
 //					+ startdate + "' and '" + enddate + "' ORDER BY CONVERT(date, mailrecdate, 105) ASC";
 //			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, paymentreason, finalamt,bankaccno,ChequeType,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is null and convert(date,[mailrecdate],105) between '"
 //					+ startdate + "' and '" + enddate + "' ORDER BY CONVERT(date, mailrecdate, 105) ASC";
+			
+			
+			
 			final String query =
 				    "SELECT mailrecdate, assigneddate, aging, applicationno, LotNumber, assignedby, " +
 				    "productcode, subtype, callid, policyno, clientid, clientname, policystatus, " +
 				    "paymentreason, finalamt, bankaccno, " +
 				    "CASE " +
-				    "   WHEN remarks = 'EFT' THEN ChequeType " +
+				    "   WHEN ChequeType IS NOT NULL AND ChequeType <> '' THEN ChequeType " +
 				    "   ELSE ifsc " +
 				    "END AS ifsc, " +
 				    "nmcode, paymentmode, onersstatus, remarks, reason, prn, Holdreason, Hold_callId, " +
 				    "advisorname, Disbursal_date, EFT_Reasons, onersstatus " +
 				    "FROM sru_masterfile " +
-				    "WHERE callclose_flag IS NULL " +
-				    "AND CONVERT(date, [mailrecdate], 105) BETWEEN '" + startdate + "' AND '" + enddate + "' " +
-				    "ORDER BY CONVERT(date, mailrecdate, 105) ASC";
+				    "WHERE CONVERT(date, [mailrecdate], 105) BETWEEN '" + startdate + "' AND '" + enddate + "' " +
+				    "ORDER BY " +
+				    "policyno, " +
+				    "CASE WHEN callclose_flag IS NULL THEN 0 ELSE 1 END, " +
+				    "CONVERT(date, mailrecdate, 105) ASC";
 
 
 			return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
@@ -145,19 +155,26 @@ public class SruExportRepoImpl implements SruExportRepo {
 
 //			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, Gltype, finalamt,bankaccno,ifsc,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is not null ";
 //			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, assignedby, productcode,subtype,callid,policyno,clientid,clientname,policystatus, paymentype, finalamt,bankaccno,ChequeType,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is not null ";
+			
+
+			
+			
 			final String query =
 				    "SELECT mailrecdate, assigneddate, aging, applicationno, LotNumber, assignedby, " +
 				    "productcode, subtype, callid, policyno, clientid, clientname, policystatus, " +
 				    "paymentype, finalamt, bankaccno, " +
 				    "CASE " +
-				    "   WHEN remarks = 'EFT' THEN ChequeType " +
+				    "   WHEN ChequeType IS NOT NULL AND ChequeType <> '' THEN ChequeType " +
 				    "   ELSE ifsc " +
 				    "END AS ifsc, " +
 				    "nmcode, paymentmode, onersstatus, remarks, reason, prn, Holdreason, Hold_callId, " +
 				    "advisorname, Disbursal_date, EFT_Reasons, onersstatus " +
 				    "FROM sru_masterfile " +
-				    "WHERE callclose_flag IS NOT NULL";
-
+				    "WHERE callclose_flag IS NOT NULL " +
+				    "ORDER BY " +
+				    "policyno, " +
+				    "CASE WHEN callclose_flag IS NULL THEN 0 ELSE 1 END, " +
+				    "CONVERT(date, mailrecdate, 105) ASC";
 			return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
 				@Override
 				public List<ExportSruMasterfile> extractData(ResultSet rs) throws SQLException, DataAccessException {
@@ -183,20 +200,19 @@ public class SruExportRepoImpl implements SruExportRepo {
 //					+ startdate + "' and '" + enddate + "' ORDER BY upl_date ASC ";
 //			final String query = "select mailrecdate,assigneddate, aging, applicationno, LotNumber, recvddate, productcode,subtype,callid,policyno,clientid,clientname,policystatus, paymentype, finalamt,bankaccno,ChequeType,nmcode,paymentmode,onersstatus,remarks,reason,prn,Holdreason,Hold_callId,advisorname,Disbursal_date,EFT_Reasons,onersstatus from sru_masterfile where callclose_flag is not null and convert(date,[upl_date],105) between '"
 //					+ startdate + "' and '" + enddate + "' ORDER BY upl_date ASC ";
+			
+			
 			final String query =
 				    "SELECT mailrecdate, assigneddate, aging, applicationno, LotNumber, recvddate, " +
 				    "productcode, subtype, callid, policyno, clientid, clientname, policystatus, " +
 				    "paymentype, finalamt, bankaccno, " +
-				    "CASE " +
-				    "   WHEN remarks = 'EFT' THEN ChequeType " +
-				    "   ELSE ifsc " +
-				    "END AS ifsc, " +
+				    "CASE WHEN remarks = 'EFT' THEN ChequeType ELSE ifsc END AS ifsc, " +
 				    "nmcode, paymentmode, onersstatus, remarks, reason, prn, Holdreason, Hold_callId, " +
 				    "advisorname, Disbursal_date, EFT_Reasons, onersstatus " +
 				    "FROM sru_masterfile " +
 				    "WHERE callclose_flag IS NOT NULL " +
-				    "AND CONVERT(date, [upl_date], 105) BETWEEN '" + startdate + "' AND '" + enddate + "' " +
-				    "ORDER BY upl_date ASC";
+				    "AND CONVERT(date, upl_date, 105) BETWEEN '" + startdate + "' AND '" + enddate + "' " +
+				    "ORDER BY policyno, callclose_flag, CONVERT(date, upl_date, 105) ASC";
 
 
 			return jdbcTemplate.query(query, new ResultSetExtractor<List<ExportSruMasterfile>>() {
