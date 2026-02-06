@@ -529,6 +529,21 @@ public class SRU_Controller {
 		return null;
 
 	}
+	
+	@GetMapping("/getNmCodeByChequeType")
+	@ResponseBody
+	public String getNmCodeByChequeType(@RequestParam String chequeType) {
+
+	    System.out.println("ChequeType received = " + chequeType);
+
+	    return jdbctemplate.queryForObject(
+	        "select NMCode from tbl_EftNmCode where ChequeType = ?",
+	        String.class,
+	        chequeType
+	    );
+	}
+
+
 
 	@GetMapping("/reassignSru")
 	public String reassignSru(@RequestParam("policyno") String policyNo, @RequestParam("callid") String callId,

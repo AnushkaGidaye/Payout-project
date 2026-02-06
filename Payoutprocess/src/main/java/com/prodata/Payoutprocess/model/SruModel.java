@@ -15,7 +15,7 @@ public class SruModel {
 			needToBeCheck, stopPayment, unclaim, paymentCreationPool, splitProductCode, splitPaymentReason,
 			splitPaymentType, splitRemarks, splitBankProof, splitdiscripancytag, splitadddiscr, splitlocation,
 			splitgroupname, splitassignee, splitsubgroup, otherRemarks, splitTransactionNo, splitPrnNO,
-			splitotherRemarks,chqueType, notesbyAssignee ;
+			splitotherRemarks,chequeType, notesbyAssignee ;
 	public SruModel() {
 
 	}
@@ -38,7 +38,7 @@ public class SruModel {
 			String splitBranchName, String splitPolicyNO, String splitCallId, String splitPayment, String dePool,
 			String reOnePool, String discrepancyPool, String okToProcess, String partialOK, String needToBeCheck,
 			String stopPayment, String unclaim, String paymentCreationPool, String splitProductCode,
-			String splitPaymentReason, String splitPaymentType, String splitRemarks, String splitBankProof,String chqueType) {
+			String splitPaymentReason, String splitPaymentType, String splitRemarks, String splitBankProof,String chequeType) {
 		super();
 		this.policyno = policyno;
 		this.callid = callid;
@@ -137,7 +137,8 @@ public class SruModel {
 		this.splitPaymentType = splitPaymentType;
 		this.splitRemarks = splitRemarks;
 		this.splitBankProof = splitBankProof;
-		this.chqueType = chqueType;
+		this.chequeType = chequeType;
+		
 	}
 
 	public String getPolicyno() {
@@ -420,13 +421,13 @@ public class SruModel {
 		this.assignee = assignee;
 	}
 
-	public String getCheque() {
-		return Cheque;
-	}
-
-	public void setCheque(String cheque) {
-		Cheque = cheque;
-	}
+//	public String getCheque() {
+//		return Cheque;
+//	}
+//
+//	public void setCheque(String cheque) {
+//		Cheque = cheque;
+//	}
 
 	public String getPassbook() {
 		return Passbook;
@@ -996,13 +997,15 @@ public class SruModel {
 		this.splitotherRemarks = splitotherRemarks;
 	}
 
-	public String getchqueType() {
-		return chqueType;
+	public String getChequeType() {
+		return chequeType;
 	}
 
-	public void setchqueType(String chqueType) {
-		this.chqueType = chqueType;
+	public void setChequeType(String chequeType) {
+		this.chequeType = chequeType;
 	}
+	
+	
 
 	public String getNotesbyAssignee() {
 		return notesbyAssignee;
@@ -1049,7 +1052,7 @@ public class SruModel {
 				+ ", splitadddiscr=" + splitadddiscr + ", splitlocation=" + splitlocation + ", splitgroupname="
 				+ splitgroupname + ", splitassignee=" + splitassignee + ", splitsubgroup=" + splitsubgroup
 				+ ", otherRemarks=" + otherRemarks + ", splitTransactionNo=" + splitTransactionNo + ", splitPrnNO="
-				+ splitPrnNO + ", splitotherRemarks=" + splitotherRemarks + ", ChequeType=" + chqueType
+				+ splitPrnNO + ", splitotherRemarks=" + splitotherRemarks + ", ChequeType=" + chequeType  
 				+ ", notesbyAssignee=" + notesbyAssignee + "]";
 	}
 
