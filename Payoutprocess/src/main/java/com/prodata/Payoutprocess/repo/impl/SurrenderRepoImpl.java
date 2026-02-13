@@ -39,7 +39,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 	@Override
 	public List<String> fetchFileName() { // upload file
 		return jdbctemplate.queryForList(
-				"select [FileName] from [payout].[dbo].[Surrender_FileName] where flag = 'Y' and FileName in ('Cordys Case Status Report','Cordys Case Status Report PRN','Payout_Contract_Level_Prompt')",
+				"select [FileName] from [payout].[dbo].[Surrender_FileName] where flag = 'Y' and FileName in ('Case Status Report','Case Status Details', 'Case Status Details New', 'Payout_Contract_Level_Prompt', 'Payout_Collection_Prompt New')",
 				String.class);
 	}
 
@@ -682,6 +682,14 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 						+ "and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and (SPAARCREMARKS is not null and  SPAARCREMARKS !='') \r\n"
 						+ "and Mapp_Flag='Cordys_PRN_Y'  and InwardDate is null and Vendor !='CAMS'");
 
+		//////////////////// new cordys details
+
+		jdbctemplate.update(
+				"UPDATE a SET a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.vendorId, a.[MODIFIED_BY]=b.modifiedBy, a.[Mapp_Flag]='Cordys_PRNNew_Y' FROM [payout].[dbo].[tbl_surrender] a INNER JOIN [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New] b ON a.callid=b.callId WHERE a.Current_Status='Allocation Pending' AND a.Mapp_Flag='Pending'");
+
+		jdbctemplate.update(
+				"UPDATE a SET a.PRN_NUMBER = b.prnNo FROM [payout].[dbo].[tbl_surrender] a INNER JOIN [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New] b ON a.callid = b.callId WHERE b.status = 'PAYMENT AUTHORIZATION DONE'");
+
 		////////////////////////////////////////////////// COrdys
 		////////////////////////////////////////////////// Mapp///////////////////////////////////
 
@@ -739,6 +747,9 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		jdbctemplate.update(
 				"update a set a.[assign id]=b.assigneeid, a.[assign name]=b.assigneename from tbl_surrender a, [dbo].[payout contract level BO_Surrender] b where a.policyno=b.contractno");
+
+		jdbctemplate.update(
+				"update a set a.ChequeType=b.ChequeType from tbl_surrender a, [dbo].[payout collection level BO_Surrender] b where a.policyno=b.contractno");
 
 		////////////////////////////////////////////////////////// Policy Status From
 		////////////////////////////////////////////////////////// BO/////////////////////
@@ -885,6 +896,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
+		jdbctemplate.update("delete FROM tbl_surrender WHERE LEN(policyno) = 15;");
 
 		// System.out.println("Execute Done" + today);
 		return false;
@@ -1731,7 +1744,9 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 //		jdbctemplate.update(
 //				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender";
+//		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender";
+
+		final String query = "select InwardDate, recvddatedateformat, recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Final_remark, PRN_NUMBER,paymentDate,paymentreason, assignmetRemark , Assignement_date, emailOutDate ,Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype_old, Hold_till_date, holdsubtype, holdcallid, channel,Call_closed_reason, '', '', ChequeType, '','', '', '', AssignToMeUpload, AssigntoMEDate from tbl_surrender";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1747,7 +1762,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -1765,7 +1781,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='DiscrepancyY'";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where Mapp_Flag='DiscrepancyY'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1781,7 +1797,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -1799,7 +1816,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Current_Status ='Assigned to Branch'";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where Current_Status ='Assigned to Branch'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1815,7 +1832,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -1833,7 +1851,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Current_Status ='Assigned to SPC'";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where Current_Status ='Assigned to SPC'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1849,7 +1867,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -1867,7 +1886,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Current_Status ='Assigned to CSU'";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where Current_Status ='Assigned to CSU'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1883,7 +1902,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -1901,7 +1921,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='AssigneeToMe';";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where Mapp_Flag='AssigneeToMe';";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1917,7 +1937,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -1935,7 +1956,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='de_flag_Y'";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where Mapp_Flag='de_flag_Y'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1951,7 +1972,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -1969,7 +1991,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where mwpA_flag='Y'";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where mwpA_flag='Y'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -1985,7 +2007,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}
@@ -2003,7 +2026,7 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 		jdbctemplate.update(
 				"update tbl_surrender set SPAARCREMARKS = Reversal_reason where SPAARCREMARKS is null OR SPAARCREMARKS =''");
 
-		final String query = "select InwardDate, recvddatedateformat, subtype, callcategory, callid, policyno, Policy_status,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, owner, Current_Status,Final_remark,SPAARCREMARKS, PRN_NUMBER,paymentDate,paymentreason, Reversal_reason, assignmetRemark , assignMentDate, emailOutDate,ldr_date,TOF_Cases, tofPRN, OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype,Hold_till_date, holdcallid,holdsubtype_old, channel,clientChanges, nameCofirmation,Call_closed_reason from tbl_surrender where Mapp_Flag='Reverse_Y'";
+		final String query = "select '', '', recvddatedateformat, subtype, callcategory, callid, policyno,  callsource, location1,state, applicationno, days, ageing, prodcode, lpps_amount, Vendor, '', Final_remark, PRN_NUMBER,paymentDate,paymentreason, '' , '', '',Issueauth,TOF_Cases, tofPRN, [assign name],  OneRsRemarkFinal, RepatStatus, mwpa, holdsubtype, Hold_till_date, Hold_Status, holdcallid, channel,'', '', '', '', '','', '', AssignToMeUpload,'' from tbl_surrender where Mapp_Flag='Reverse_Y'";
 
 		// System.out.println(" " + query);
 		return jdbctemplate.query(query, new ResultSetExtractor<List<SurrenderModel>>() {
@@ -2019,7 +2042,8 @@ public class SurrenderRepoImpl implements SurrenderRepo {
 							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
 							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
 							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41));
+							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
+							rs.getString(44), rs.getString(45));
 
 					studentList.add(student);
 				}

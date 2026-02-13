@@ -28,6 +28,7 @@ $(document)
 					$("#clientbtn").hide();
 					$("#holdbtn").hide();
 					$("#cncIbanktn").hide();
+					$("#assigntome").hide();
 
 					$("#dropdownfilesRe")
 							.change(
@@ -44,6 +45,7 @@ $(document)
 											$("#spoolbtn").show();
 											$("#holdbtn").hide();
 											$("#cncIbanktn").hide();
+											$("#assigntome").hide();
 
 										}
 
@@ -55,6 +57,8 @@ $(document)
 											$("#clientbtn").show();
 											$("#holdbtn").hide();
 											$("#cncIbanktn").hide();
+											$("#assigntome").hide();
+
 										}
 
 										else if (selectedValue == 'Hold File') {
@@ -65,6 +69,8 @@ $(document)
 											$("#clientbtn").hide();
 											$("#holdbtn").show();
 											$("#cncIbanktn").hide();
+											$("#assigntome").hide();
+
 										}
 
 										else if (selectedValue == 'CNC I BANK') {
@@ -75,6 +81,18 @@ $(document)
 											$("#clientbtn").hide();
 											$("#holdbtn").hide();
 											$("#cncIbanktn").show();
+											$("#assigntome").hide();
+
+										} else if (selectedValue == 'Assign to me') {
+											$("#uploadRE").hide();
+											$("#choose").hide();
+											$("#hide").hide();
+											$("#spoolbtn").hide();
+											$("#clientbtn").hide();
+											$("#holdbtn").hide();
+											$("#cncIbanktn").hide();
+											$("#assigntome").show();
+
 										}
 
 										else if (selectedValue !== 'Client Level Changes data'
@@ -88,6 +106,8 @@ $(document)
 											$("#clientbtn").hide();
 											$("#holdbtn").hide();
 											$("#cncIbanktn").hide();
+											$("#assigntome").hide();
+
 										}
 
 									});

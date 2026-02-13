@@ -280,6 +280,39 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		param.addValue("statCode", statCode);
 		paramList.add(param);
 	}
+
+	@Override
+	public void insert_Ckyc(String contractno, String clientNumber, String clientRole, String issueauth,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("clientNumber", clientNumber);
+		param.addValue("clientRole", clientRole);
+		param.addValue("issueauth", issueauth);
+
+		paramList.add(param);
+	}
+
+	@Override
+	public String insert_Ckyc(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[CkycBO_Surrender]");
+
+		String sql = "insert into [payout].[dbo].[CkycBO_Surrender] ([contractno],[clientNumber],[clientRole],[issueauth], upl_date, upl_user) "
+				+ "values (:contractno,:clientNumber,:clientRole,:issueauth,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"update a set a. Issueauth = b.issueauth from tbl_surrender a , CkycBO_Surrender b where a.policyno = b.contractno and b.clientRole ='OW'");
+
+		return rowAff.toString();
+	}
+
 	// ================================================================================================================================================================================================
 
 	@Override
@@ -361,8 +394,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender]");
 
-		String sql = "insert into [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
-				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "insert into [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE], [processedDate], [ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
+				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate, :processedId, :allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
@@ -376,8 +409,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	@Override
 	public void insertcordysreportprn(String contractNo, String callId, String callType, String subType, String status,
 			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
-			String leerror, String receivedDate, String processedDate, String allocationDate, String modifiedBy,
-			String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo, List<MapSqlParameterSource> paramList) {
+			String leerror, String receivedDate, String processedDate, String processedId, String allocationDate,
+			String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
+			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
 		param.addValue("contractNo", contractNo);
@@ -393,6 +427,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		param.addValue("leerror", leerror);
 		param.addValue("receivedDate", receivedDate);
 		param.addValue("processedDate", processedDate);
+		param.addValue("processedId", processedId);
 		param.addValue("allocationDate", allocationDate);
 		param.addValue("modifiedBy", modifiedBy);
 		param.addValue("cntrlMStatus", cntrlMStatus);
@@ -411,8 +446,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender]");
 
-		String sql = "insert into [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE],[ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
-				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate,:allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "insert into [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender] ([CONTRACT_NO],[CALL_ID],[CALL_TYPE],[SUB_TYPE],[STATUS],[VENDOR],[MANDATE_NUMBER],[PRN_NUMBER],[SPAARC_STATUS],[SPAARC_REMARKS],[LE_ERROR],[RECVDDATE],[PROCESSED_DATE], processedDate, [ALLOCATION_DATE],[MODIFIED_BY],[CNTRL_M_STATUS],[CNTRL_M_PRN_NO],[CNTRL_M_MANDATE_NO],[upl_date],[upl_name]) values"
+				+ " (:contractNo,:callId,:callType,:subType,:status,:vendor,:mandateNumber,:prnNumber,:spaarcStatus,:spaarcRemarks,:leerror,:receivedDate,:processedDate, :processedId, :allocationDate,:modifiedBy,:cntrlMStatus,:cntrlMPrnNo,:cntrlMMandateNo,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
@@ -463,8 +498,8 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	@Override
 	public void insertcordysreportprnRE(String contractNo, String callId, String callType, String subType,
 			String status, String vendor, String mandateNumber, String prnNumber, String spaarcStatus,
-			String spaarcRemarks, String leerror, String receivedDate, String processedDate, String allocationDate,
-			String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
+			String spaarcRemarks, String leerror, String receivedDate, String processedDate, String processedId,
+			String allocationDate, String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 
@@ -481,6 +516,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		param.addValue("leerror", leerror);
 		param.addValue("receivedDate", receivedDate);
 		param.addValue("processedDate", processedDate);
+		param.addValue("processedId", processedId);
 		param.addValue("allocationDate", allocationDate);
 		param.addValue("modifiedBy", modifiedBy);
 		param.addValue("cntrlMStatus", cntrlMStatus);
@@ -489,6 +525,142 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		paramList.add(param);
 
+	}
+
+	@Override
+	public void insertcordysreportprnNewRE(String nameOfbankActholder, String bankName, String bankAccountNo,
+			String typeOfAccount, String micrCode, String ifscCode, String callId, String payoutAmount, String prnNo,
+			String status, String policyNo, String source, String assigneeFlag, String stpFlag, String sacsType,
+			String sacsCode, String penny, String payoutType, String payType, String panauthwsFlag, String pan,
+			String modifiedOn, String modifiedBy, String kyc, String dataentry, String createdOn, String createdBy,
+			String clientId, String branchName, String vendorId, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		param.addValue("nameOfbankActholder", nameOfbankActholder);
+		param.addValue("bankName", bankName);
+		param.addValue("bankAccountNo", bankAccountNo);
+		param.addValue("typeOfAccount", typeOfAccount);
+		param.addValue("micrCode", micrCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("callId", callId);
+		param.addValue("payoutAmount", payoutAmount);
+		param.addValue("prnNo", prnNo);
+		param.addValue("status", status);
+		param.addValue("policyNo", policyNo);
+		param.addValue("source", source);
+		param.addValue("assigneeFlag", assigneeFlag);
+		param.addValue("stpFlag", stpFlag);
+		param.addValue("sacsType", sacsType);
+		param.addValue("sacsCode", sacsCode);
+		param.addValue("penny", penny);
+		param.addValue("payoutType", payoutType);
+		param.addValue("payType", payType);
+		param.addValue("panauthwsFlag", panauthwsFlag);
+		param.addValue("pan", pan);
+		param.addValue("modifiedOn", modifiedOn);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("kyc", kyc);
+		param.addValue("dataentry", dataentry);
+		param.addValue("createdOn", createdOn);
+		param.addValue("createdBy", createdBy);
+		param.addValue("clientId", clientId);
+		param.addValue("branchName", branchName);
+		param.addValue("vendorId", vendorId);
+
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertcordysreportprnNewRE(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New]");
+
+		String sql = "INSERT INTO [dbo].[Cordys_Status_Allocation_PRN_Surrender_New] ([nameOfbankActholder],[bankName],[bankAccountNo],[typeOfAccount],[micrCode],[ifscCode],[callId],[payoutAmount],[prnNo],[status],[policyNo],[source],[assigneeFlag],[stpFlag],[sacsType],[sacsCode],[penny],[payoutType],[payType],[panauthwsFlag],[pan],[modifiedOn],[modifiedBy],[kyc],[dataentry],[createdOn],[createdBy],[clientId],[branchName],[vendorId], [upl_date],[upl_name]) values"
+				+ " (:nameOfbankActholder,:bankName,:bankAccountNo,:typeOfAccount,:micrCode,:ifscCode,:callId,:payoutAmount,:prnNo,:status,"
+				+ ":policyNo,:source,:assigneeFlag, :stpFlag, :sacsType,:sacsCode,:penny,:payoutType,"
+				+ ":payType,:panauthwsFlag, :pan, :modifiedOn, :modifiedBy,:kyc, :dataentry, :createdOn, :createdBy, :clientId, :branchName,:vendorId, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				"UPDATE a SET a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.vendorId, a.[MODIFIED_BY]=b.modifiedBy, a.[Mapp_Flag]='Cordys_PRNNew_Y' FROM [payout].[dbo].[tbl_surrender] a INNER JOIN [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New] b ON a.callid=b.callId WHERE a.Current_Status='Allocation Pending' AND a.Mapp_Flag='Pending'");
+
+		jdbctemplate.update(
+				"UPDATE a SET a.PRN_NUMBER = b.prnNo FROM [payout].[dbo].[tbl_surrender] a INNER JOIN [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New] b ON a.callid = b.callId WHERE b.status = 'PAYMENT AUTHORIZATION DONE'");
+
+//		jdbctemplate
+//				.update("update Cordys_Status_Allocation_PRN_Surrender set ctm_flag='Y' where status like '%Failed%'");
+
+		return rowAff.toString();
+	}
+
+	@Override
+	public void insertcordysreportprnNew(String nameOfbankActholder, String bankName, String bankAccountNo,
+			String typeOfAccount, String micrCode, String ifscCode, String callId, String payoutAmount, String prnNo,
+			String status, String policyNo, String source, String assigneeFlag, String stpFlag, String sacsType,
+			String sacsCode, String penny, String payoutType, String payType, String panauthwsFlag, String pan,
+			String modifiedOn, String modifiedBy, String kyc, String dataentry, String createdOn, String createdBy,
+			String clientId, String branchName, String vendorId, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		param.addValue("nameOfbankActholder", nameOfbankActholder);
+		param.addValue("bankName", bankName);
+		param.addValue("bankAccountNo", bankAccountNo);
+		param.addValue("typeOfAccount", typeOfAccount);
+		param.addValue("micrCode", micrCode);
+		param.addValue("ifscCode", ifscCode);
+		param.addValue("callId", callId);
+		param.addValue("payoutAmount", payoutAmount);
+		param.addValue("prnNo", prnNo);
+		param.addValue("status", status);
+		param.addValue("policyNo", policyNo);
+		param.addValue("source", source);
+		param.addValue("assigneeFlag", assigneeFlag);
+		param.addValue("stpFlag", stpFlag);
+		param.addValue("sacsType", sacsType);
+		param.addValue("sacsCode", sacsCode);
+		param.addValue("penny", penny);
+		param.addValue("payoutType", payoutType);
+		param.addValue("payType", payType);
+		param.addValue("panauthwsFlag", panauthwsFlag);
+		param.addValue("pan", pan);
+		param.addValue("modifiedOn", modifiedOn);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("kyc", kyc);
+		param.addValue("dataentry", dataentry);
+		param.addValue("createdOn", createdOn);
+		param.addValue("createdBy", createdBy);
+		param.addValue("clientId", clientId);
+		param.addValue("branchName", branchName);
+		param.addValue("vendorId", vendorId);
+
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertcordysreportprnNew(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New]");
+
+		String sql = "INSERT INTO [dbo].[Cordys_Status_Allocation_PRN_Surrender_New] ([nameOfbankActholder],[bankName],[bankAccountNo],[typeOfAccount],[micrCode],[ifscCode],[callId],[payoutAmount],[prnNo],[status],[policyNo],[source],[assigneeFlag],[stpFlag],[sacsType],[sacsCode],[penny],[payoutType],[payType],[panauthwsFlag],[pan],[modifiedOn],[modifiedBy],[kyc],[dataentry],[createdOn],[createdBy],[clientId],[branchName],[vendorId], [upl_date],[upl_name]) values"
+				+ " (:nameOfbankActholder,:bankName,:bankAccountNo,:typeOfAccount,:micrCode,:ifscCode,:callId,:payoutAmount,:prnNo,:status,"
+				+ ":policyNo,:source,:assigneeFlag, :stpFlag, :sacsType,:sacsCode,:penny,:payoutType,"
+				+ ":payType,:panauthwsFlag, :pan, :modifiedOn, :modifiedBy,:kyc, :dataentry, :createdOn, :createdBy, :clientId, :branchName,:vendorId , (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+//		jdbctemplate
+//				.update("update Cordys_Status_Allocation_PRN_Surrender set ctm_flag='Y' where status like '%Failed%'");
+
+		return rowAff.toString();
 	}
 
 	@Override
@@ -907,6 +1079,48 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	}
 
 	@Override
+	public void insert_payoutCollectLevel(String contractno, String receiptNumber, String custFullName, String payType,
+			String receiptDate, Double origAmount, String chequeNumber, String chequeDate, String chequeType,
+			String bankCode, String moneyRealizationDate, String reverseRept, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		param.addValue("receiptNumber", receiptNumber);
+		param.addValue("custFullName", custFullName);
+		param.addValue("payType", payType);
+		param.addValue("receiptDate", receiptDate);
+		param.addValue("origAmount", origAmount);
+		param.addValue("chequeNumber", chequeNumber);
+		param.addValue("chequeDate", chequeDate);
+		param.addValue("chequeType", chequeType);
+		param.addValue("bankCode", bankCode);
+		param.addValue("moneyRealizationDate", moneyRealizationDate);
+		param.addValue("reverseRept", reverseRept);
+
+		paramList.add(param);
+	}
+
+	@Override
+	public String insert_payoutCollectLevel(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+
+		jdbctemplate.update("truncate table [payout].[dbo].[payout collection level BO_Surrender]");
+
+		String sql = "INSERT INTO [dbo].[payout collection level BO_Surrender]([ContractNo] ,[ReceiptNumber] ,[CustFullName] ,[PayType] ,[ReceiptDate] ,[OrigAmount] ,[ChequeNumber] ,[ChequeDate] ,[ChequeType]  ,[BankCode]  ,[MoneyRealizationDate] ,[ReverseRept], upl_date, upl_user) values "
+				+ "(:contractno,:receiptNumber,:custFullName,:payType,:receiptDate,:origAmount,:chequeNumber,:chequeDate,:chequeType, :bankCode, :moneyRealizationDate, :reverseRept, '"
+				+ today + "',('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		return rowAff.toString();
+	}
+
+	@Override
 	public void insertReservedpool(String callID, String policyNo, String Reservedpool,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
@@ -1150,6 +1364,26 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 	}
 
+	public boolean uplAssigntomeSU(String string) {
+
+		try {
+			// System.out.println(string + "input of sp");
+			Connection con = datasource.getConnection();
+			CallableStatement cs = con.prepareCall("{ call [dbo].[uplAssignToMeurrender](?) }");
+			cs.setString(1, string);
+			cs.execute();
+			cs.close();
+
+			con.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+		return true;
+
+	}
+
 	@Override
 	public void insertassigntofinops(String callid, String custtype, String recvddate, String recvdtime, String recvdby,
 			String dateassign, String timeassign, String groupname, String assignee, String subgroup, String assignedby,
@@ -1295,7 +1529,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 	@Override
 	public void lppsfileuplaodSU(String contractnumber, String clientnumber, String sacscode, String sacstyp,
 			Double sacscurbal, Double trandate, String productcode, String productname, String jobname,
-			String userprofile, String currentdata, Double day, String channeldescription,
+			String userprofile, String currentdata, Double day, String channeldescription, String Srcebus,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractnumber", contractnumber);
@@ -1311,6 +1545,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		param.addValue("currentdata", currentdata);
 		param.addValue("day", day);
 		param.addValue("channeldescription", channeldescription);
+		param.addValue("Srcebus", Srcebus);
 
 		paramList.add(param);
 	}
@@ -1328,9 +1563,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 //				+ username + "'))";
 
 		String sql = "INSERT INTO [payout].[dbo].[lpps_queryfile_SU_New] (ContractNumber,  ClientNumber,  Sacscode,  Sacstyp,  Sacscurbal,  TranDate,  ProductCode,   ProductName,  "
-				+ " JobName,   UserProfile,   [CurrentData],   Day,   ChannelDescription,[upl_date],[upl_name])"
+				+ " JobName,   UserProfile,   [CurrentData],   Day,   ChannelDescription,Srcebus,[upl_date],[upl_name])"
 				+ "values(:contractnumber,:clientnumber,:sacscode,:sacstyp,:sacscurbal,:trandate,:productcode,:productname,"
-				+ ":jobname,:userprofile,:currentdata,:day,:channeldescription,(SELECT CAST( GETDATE() AS Date )),('"
+				+ ":jobname,:userprofile,:currentdata,:day,:channeldescription, :Srcebus,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
@@ -1339,6 +1574,73 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU_New b where a.policyno = b.ContractNumber");
+
+		jdbctemplate.update(
+				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Allocation Pending' , Mapp_Flag='Pending', Remark='Allocation Pending'  where Current_Status ='Transaction not triggered' and lpps_amount is not null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Fresh Allocate' , Mapp_Flag='de_flag_Y', Remark='Fresh Allocate', de_flag='Y'  where Current_Status ='Allocation Pending' and lpps_amount is not null and Vendor is not null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Allocation Done - Transaction Not Triggered' , Mapp_Flag='Transaction Not Triggered', Remark='Allocation Done - Transaction Not Triggered'  where Current_Status ='Fresh Allocate' and lpps_amount is null and Vendor is not null  and (TOF_Cases !='Transfer of Funds' or TOF_Cases is null)");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Fresh Allocate' , Mapp_Flag='de_flag_Y', Remark='Fresh Allocate', de_flag='Y' where Current_Status='100% TOF Done' and lpps_amount is not null and Vendor is not null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Allocation Pending' , Mapp_Flag='Pending', Remark='Allocation Pending' where Current_Status ='100% TOF Done' and lpps_amount is not null and Vendor is null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set InwardDate =FORMAT(GETDATE(), 'yyyy-MM-dd') where InwardDate  is null and Current_Status not in ('Allocation Pending','Transaction Not Triggered') ");
+
+		return rowAff.toString();
+	}
+
+	@Override
+	public void lppsfileuplaodSU2(String rldgacct, Double sacscurbal, String userprofile, String jobname, String datime,
+			String day, String policyStatus, String productCode, String channel,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("rldgacct", rldgacct);
+		param.addValue("sacscurbal", String.valueOf(sacscurbal).replace("-", ""));
+		param.addValue("userprofile", userprofile);
+		param.addValue("jobname", jobname);
+		param.addValue("datime", datime);
+		param.addValue("day", day);
+		param.addValue("policyStatus", policyStatus);
+		param.addValue("productCode", productCode);
+		param.addValue("channel", channel);
+
+		paramList.add(param);
+	}
+
+	@Override
+	public String lppsfileuplaodSU2(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[lpps_queryfile_SU]");
+
+		String sql = "insert into [payout].[dbo].[lpps_queryfile_SU] (rldgacct],[sacscurbal],[user_profile],[job_name],[datime],[Day],[policyStatus],[productcode],[Channel], [upl_date],[upl_name]) "
+				+ "values(:rldgacct,:sacscurbal,:userprofile,:jobname,:datime,:day,:policyStatus,:productCode,:channel,(SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update("update tbl_surrender set lpps_amount =null");
+
+		jdbctemplate.update(
+				"update a set a.lpps_amount=b.sacscurbal from  tbl_surrender a, lpps_queryfile_SU b where a.policyno = b.rldgacct");
 
 		jdbctemplate.update(
 				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
@@ -1652,8 +1954,11 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 		int[] rowAff = namedJdbcTemplate.batchUpdate(sql,
 				paramList2.toArray(new SqlParameterSource[paramList2.size()]));
 
+//		jdbctemplate.update(
+//				"update a set a.mwpa='MWPA', a.mwpA_flag='Y' from tbl_surrender a,  [dbo].[tbl_MwpaQuery2_Surrender] b where a.policyno=b.[Contract] and b.[Srcebus]='MW' and a.Current_Status not in ('Payment Process done-Disbursal Pending','100% TOF Done','Payment Disbursed','Payment Process Done - Policy on Hold','Belong to CAMS')");
+
 		jdbctemplate.update(
-				"update a set a.mwpa='MWPA', a.mwpA_flag='Y' from tbl_surrender a,  [dbo].[tbl_MwpaQuery2_Surrender] b where a.policyno=b.[Contract] and b.[Srcebus]='MW' 	and a.Current_Status not in ('Payment Process done-Disbursal Pending','100% TOF Done','Payment Disbursed','Payment Process Done - Policy on Hold','Belong to CAMS')");
+				"update a set a.mwpa='MWPA', a.mwpA_flag='Y' from tbl_surrender a,  [dbo].[tbl_MwpaQuery2_Surrender] b where a.policyno=b.[Contract] and b.[Srcebus]='MW' ");
 
 		return rowAff.toString();
 	}

@@ -5,6 +5,8 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -36,7 +38,7 @@ public class LppsfileuplSurrender implements UploadProcessor {
 			XSSFSheet sheet = workbook.getSheetAt(0);
 			List<String> excelColums = new ArrayList<String>();
 			XSSFRow headerRow = sheet.getRow(0);
-			for (int colIndx = 1; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
+			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
 				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 			}
 
@@ -45,59 +47,74 @@ public class LppsfileuplSurrender implements UploadProcessor {
 //			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
-			for (int rowIndx = 4; rowIndx < sheet.getPhysicalNumberOfRows() - 2; rowIndx++) {
+			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				XSSFRow row = sheet.getRow(rowIndx);
 
-				String contractnumber = row.getCell(1).getStringCellValue().equals("null") ? ""
+				String contractnumber = row.getCell(0).getStringCellValue().equals("null") ? ""
+						: row.getCell(0).getStringCellValue();
+
+				String clientnumber = row.getCell(1).getStringCellValue().equals("null") ? ""
 						: row.getCell(1).getStringCellValue();
 
-				String clientnumber = row.getCell(2).getStringCellValue().equals("null") ? ""
+				String sacscode = row.getCell(2).getStringCellValue().equals("null") ? ""
 						: row.getCell(2).getStringCellValue();
 
-				String sacscode = row.getCell(3).getStringCellValue().equals("null") ? ""
+				String sacstyp = row.getCell(3).getStringCellValue().equals("null") ? ""
 						: row.getCell(3).getStringCellValue();
-
-				String sacstyp = row.getCell(4).getStringCellValue().equals("null") ? ""
-						: row.getCell(4).getStringCellValue();
 
 //				String sacscurbal = row.getCell(5).getNumericCellValue().equals("null") ? ""
 //						: row.getCell(5).getNumericCellValue();
 
-				Double sacscurbal = row.getCell(5).getNumericCellValue();
-				Double trandate = row.getCell(6).getNumericCellValue();
+				Double sacscurbal = row.getCell(4).getNumericCellValue();
+				Double trandate = row.getCell(5).getNumericCellValue();
 
 //				String trandate = row.getCell(6).getStringCellValue().equals("null") ? ""
 //						: row.getCell(6).getStringCellValue();
 
 //				Double productcode = row.getCell(7).getNumericCellValue();
 
-				String productcode = row.getCell(7).getStringCellValue().equals("null") ? ""
+				String productcode = row.getCell(6).getStringCellValue().equals("null") ? ""
+						: row.getCell(6).getStringCellValue();
+
+				String productname = row.getCell(7).getStringCellValue().equals("null") ? ""
 						: row.getCell(7).getStringCellValue();
 
-				String productname = row.getCell(8).getStringCellValue().equals("null") ? ""
+				String jobname = row.getCell(8).getStringCellValue().equals("null") ? ""
 						: row.getCell(8).getStringCellValue();
 
-				String jobname = row.getCell(9).getStringCellValue().equals("null") ? ""
-						: row.getCell(9).getStringCellValue();
-
-				String userprofile = row.getCell(10).getStringCellValue();
+				String userprofile = row.getCell(9).getStringCellValue();
 
 //				String currentdata = row.getCell(11).getStringCellValue().equals("null") ? ""
 //						: row.getCell(11).getStringCellValue();
 
-				String currentdata = row.getCell(11).getRawValue();
+				String currentdata = row.getCell(10).getRawValue();
 
-				Double day = row.getCell(12).getNumericCellValue();
+//				Double day = row.getCell(11).getNumericCellValue();
+
+				DataFormatter formatter = new DataFormatter();
+				Cell cell = row.getCell(11);
+
+				Double day = null;
+				if (cell != null) {
+					String value = formatter.formatCellValue(cell);
+
+					if (!value.equalsIgnoreCase("#ERROR") && !value.isEmpty()) {
+						day = Double.parseDouble(value);
+					}
+				}
 
 //				String day = row.getCell(12).getStringCellValue().equals("null") ? ""
 //						: row.getCell(12).getStringCellValue();
 
-				String channeldescription = row.getCell(13).getStringCellValue().equals("null") ? ""
+				String channeldescription = row.getCell(12).getStringCellValue().equals("null") ? ""
+						: row.getCell(12).getStringCellValue();
+
+				String Srcebus = row.getCell(13).getStringCellValue().equals("null") ? ""
 						: row.getCell(13).getStringCellValue();
 
 				surrenderUploadService.lppsfileuplaodSU(contractnumber, clientnumber, sacscode, sacstyp, sacscurbal,
 						trandate, productcode, productname, jobname, userprofile, currentdata, day, channeldescription,
-						paramList);
+						Srcebus, paramList);
 
 //				String rldgcoy = row.getCell(0).getStringCellValue().equals("null") ? ""
 //						: row.getCell(0).getStringCellValue();
@@ -123,7 +140,8 @@ public class LppsfileuplSurrender implements UploadProcessor {
 			}
 			surrenderUploadService.lppsfileuplaodSU(paramList, s);
 
-			jdbctemplate.update("update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='LPPS File'");
+			jdbctemplate
+					.update("update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='LPPS BO admin'");
 
 //			cncbaseduplservice.query();
 

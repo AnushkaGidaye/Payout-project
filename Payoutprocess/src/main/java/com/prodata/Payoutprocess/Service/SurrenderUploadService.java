@@ -49,8 +49,9 @@ public interface SurrenderUploadService {
 
 	public void insertcordysreportprn(String contractNo, String callId, String callType, String subType, String status,
 			String vendor, String mandateNumber, String prnNumber, String spaarcStatus, String spaarcRemarks,
-			String leerror, String receivedDate, String processedDate, String allocationDate, String modifiedBy,
-			String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo, List<MapSqlParameterSource> paramList);
+			String leerror, String receivedDate, String processedDate, String processedId, String allocationDate,
+			String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
+			List<MapSqlParameterSource> paramList);
 
 	public String insertcordysreportprn(List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -142,8 +143,8 @@ public interface SurrenderUploadService {
 
 	public void insertcordysreportprnRE(String contractNo, String callId, String callType, String subType,
 			String status, String vendor, String mandateNumber, String prnNumber, String spaarcStatus,
-			String spaarcRemarks, String leerror, String receivedDate, String processedDate, String allocationDate,
-			String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
+			String spaarcRemarks, String leerror, String receivedDate, String processedDate, String processedId,
+			String allocationDate, String modifiedBy, String cntrlMStatus, String cntrlMPrnNo, String cntrlMMandateNo,
 			List<MapSqlParameterSource> paramList);
 
 	public String insertcordysreportprnRE(List<MapSqlParameterSource> paramList, HttpSession s);
@@ -164,8 +165,6 @@ public interface SurrenderUploadService {
 			String policyno, List<MapSqlParameterSource> paramList);
 
 	public String insertassigntome(List<MapSqlParameterSource> paramList, HttpSession s);
-
-	
 
 	public String lppsfileuplaodSU(List<MapSqlParameterSource> paramList, HttpSession s);
 
@@ -226,7 +225,42 @@ public interface SurrenderUploadService {
 
 	public void lppsfileuplaodSU(String contractnumber, String clientnumber, String sacscode, String sacstyp,
 			Double sacscurbal, Double trandate, String productcode, String productname, String jobname,
-			String userprofile, String currentdata, Double day, String channeldescription,
+			String userprofile, String currentdata, Double day, String channeldescription, String Srcebus,
 			List<MapSqlParameterSource> paramList);
 
+	public void insertcordysreportprnNew(String nameOfbankActholder, String bankName, String bankAccountNo,
+			String typeOfAccount, String micrCode, String ifscCode, String callId, String payoutAmount, String prnNo,
+			String status, String policyNo, String source, String assigneeFlag, String stpFlag, String sacsType,
+			String sacsCode, String penny, String payoutType, String payType, String panauthwsFlag, String pan,
+			String modifiedOn, String modifiedBy, String kyc, String dataentry, String createdOn, String createdBy,
+			String clientId, String branchName, String vendorId, List<MapSqlParameterSource> paramList);
+
+	public String insertcordysreportprnNew(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void lppsfileuplaodSU2(String rldgacct, Double sacscurbal, String userprofile, String jobname, String datime,
+			String day, String policyStatus, String productCode, String channel, List<MapSqlParameterSource> paramList);
+
+	public String lppsfileuplaodSU2(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insert_payoutCollectLevel(String contractno, String receiptNumber, String custFullName, String payType,
+			String receiptDate, Double origAmount, String chequeNumber, String chequeDate, String chequeType,
+			String bankCode, String moneyRealizationDate, String reverseRept, List<MapSqlParameterSource> paramList);
+
+	public String insert_payoutCollectLevel(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insert_Ckyc(String contractno, String clientNumber, String clientRole, String issueauth,
+			List<MapSqlParameterSource> paramList);
+
+	public String insert_Ckyc(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertcordysreportprnNewRE(String nameOfbankActholder, String bankName, String bankAccountNo,
+			String typeOfAccount, String micrCode, String ifscCode, String callId, String payoutAmount, String prnNo,
+			String status, String policyNo, String source, String assigneeFlag, String stpFlag, String sacsType,
+			String sacsCode, String penny, String payoutType, String payType, String panauthwsFlag, String pan,
+			String modifiedOn, String modifiedBy, String kyc, String dataentry, String createdOn, String createdBy,
+			String clientId, String branchName, String vendorId, List<MapSqlParameterSource> paramList);
+
+	public String insertcordysreportprnNewRE(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	
 }

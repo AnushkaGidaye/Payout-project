@@ -708,7 +708,7 @@ public class SurrenderController {
 		m.addAttribute("downloadlist", downloadlist);
 		return "Surrender_HoldPool";
 	}
-	
+
 	@PostMapping("/searchHold")
 	public String searchHold(@RequestParam("surrenderdropdown") String surrenderdropdown, HttpSession s, Model m,
 			UserModel user) {

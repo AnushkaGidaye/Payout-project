@@ -16,10 +16,67 @@ public class SurrenderModel {
 			ownership, prn, patmentDate, paymentReason, assignmentremark, assignmentdate, emailoutdate, tofprn,
 			onersstatus, repatstatus, mwpa, channel, clientchanges, nameconfirmation, reversalReason, mwpaName,
 			mwpaclientID, tofCase, policyStatus, reason, holdsubtypeold, ldrDate, callClosedreason, holdTilldate,
-			currentStatus, finalRemark, OneRemark, onersName;
+			currentStatus, finalRemark, OneRemark, onersName, paytype, approveby, callassignby, assigntome,
+			assigntomeDate, callLog, issueauth;
 	int count;
 
 	Double lpps_amount;
+
+	public String getIssueauth() {
+		return issueauth;
+	}
+
+	public void setIssueauth(String issueauth) {
+		this.issueauth = issueauth;
+	}
+
+	public String getCallLog() {
+		return callLog;
+	}
+
+	public void setCallLog(String callLog) {
+		this.callLog = callLog;
+	}
+
+	public String getPaytype() {
+		return paytype;
+	}
+
+	public void setPaytype(String paytype) {
+		this.paytype = paytype;
+	}
+
+	public String getApproveby() {
+		return approveby;
+	}
+
+	public void setApproveby(String approveby) {
+		this.approveby = approveby;
+	}
+
+	public String getCallassignby() {
+		return callassignby;
+	}
+
+	public void setCallassignby(String callassignby) {
+		this.callassignby = callassignby;
+	}
+
+	public String getAssigntome() {
+		return assigntome;
+	}
+
+	public void setAssigntome(String assigntome) {
+		this.assigntome = assigntome;
+	}
+
+	public String getAssigntomeDate() {
+		return assigntomeDate;
+	}
+
+	public void setAssigntomeDate(String assigntomeDate) {
+		this.assigntomeDate = assigntomeDate;
+	}
 
 	public String getOneRemark() {
 		return OneRemark;
@@ -1142,57 +1199,62 @@ public class SurrenderModel {
 		Vaccount = vaccount;
 	}
 
-	public SurrenderModel(String todaydate, String recvddatedateformat, String subtype, String callcategory,
-			String callid, String policyno, String policyStatus, String callsource, String location1, String state,
+	public SurrenderModel(String todaydate, String recvddatedateformat, String calllog, String subtype,
+			String callcategory, String callid, String policyno, String callsource, String location1, String state,
 			String applicationno, String days, String ageing, String prodcode, Double lpps_amount, String vendor,
-			String owner, String remark, String finalRemark, String reason, String prn, String patmentDate,
-			String paymentReason, String reversalReason, String assignmentremark, String assignmentdate,
-			String emailoutdate, String ldrDate, String tofCase, String tofprn, String onersstatus, String repatstatus,
-			String mwpa, String holdsubtype, String holdTilldate, String holdcallid, String holdsubtypeold,
-			String channel, String clientchanges, String nameconfirmation, String callClosedreason) {
+			String owner, String finalRemark, String prn, String patmentDate, String paymentReason,
+			String assignmentremark, String assignmentdate, String emailoutdate, String issueauth, String tofCase,
+			String tofprn, String assignee, String onersstatus, String repatstatus, String mwpa, String holdsubtypeold,
+			String holdTilldate, String holdsubtype, String holdcallid, String channel, String callClosedreason,
+			String instructions, String defectReason, String paytype, String approveby, String callassignby,
+			String assignmentdate1, String assigntome, String assigntomeDate) {
 
 		super();
-		this.callid = callid;
+		this.todaydate = todaydate;
 		this.recvddatedateformat = recvddatedateformat;
+		this.callLog = calllog;
 		this.subtype = subtype;
 		this.callcategory = callcategory;
+		this.callid = callid;
 		this.policyno = policyno;
-		this.policyStatus = policyStatus;
 		this.callsource = callsource;
 		this.location1 = location1;
+		this.state = state;
 		this.applicationno = applicationno;
-		this.todaydate = todaydate;
 		this.days = days;
 		this.ageing = ageing;
 		this.prodcode = prodcode;
-		this.holdcallid = holdcallid;
-		this.holdsubtype = holdsubtype;
-		this.holdsubtypeold = holdsubtypeold;
-		this.remark = remark;
-
-		this.finalRemark = finalRemark;
-		this.reason = reason;
 		this.lpps_amount = lpps_amount;
 		this.vendor = vendor;
 		this.owner = owner;
+		this.finalRemark = finalRemark;
 		this.prn = prn;
 		this.patmentDate = patmentDate;
 		this.paymentReason = paymentReason;
-		this.reversalReason = reversalReason;
 		this.assignmentremark = assignmentremark;
 		this.assignmentdate = assignmentdate;
 		this.emailoutdate = emailoutdate;
+		this.issueauth = issueauth;
 		this.tofCase = tofCase;
 		this.tofprn = tofprn;
+		this.Assignee = assignee;
 		this.onersstatus = onersstatus;
 		this.repatstatus = repatstatus;
 		this.mwpa = mwpa;
-		this.channel = channel;
-		this.clientchanges = clientchanges;
-		this.state = state;
-		this.ldrDate = ldrDate;
+		this.holdsubtypeold = holdsubtypeold;
 		this.holdTilldate = holdTilldate;
+		this.holdsubtype = holdsubtype;
+		this.holdcallid = holdcallid;
+		this.channel = channel;
 		this.callClosedreason = callClosedreason;
+		this.instructions = instructions;
+		this.defectReason = defectReason;
+		this.paytype = paytype;
+		this.approveby = approveby;
+		this.callassignby = callassignby;
+		this.assignmentdate = assignmentdate;
+		this.assigntome = assigntome;
+		this.assigntomeDate = assigntomeDate;
 
 	}
 

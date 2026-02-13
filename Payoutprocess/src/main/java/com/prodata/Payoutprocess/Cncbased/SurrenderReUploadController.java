@@ -61,15 +61,21 @@ public class SurrenderReUploadController {
 
 		UploadProcessor fileProcessor = null;
 
-		if ("Cordys Case Status Report".equalsIgnoreCase(dropdownfiles)) {
+		if ("Case Status Report".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(CordysReportSurrenderReUpload.class);
 
 		}
 
-		else if ("Cordys Case Status Report PRN".equalsIgnoreCase(dropdownfiles)) {
+		else if ("Case Status Details".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AllocationFileReSurrender.class);
+
+		}
+
+		else if ("Case Status Details New".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AllocationFileReSurrenderNew.class);
 
 		}
 
@@ -94,7 +100,7 @@ public class SurrenderReUploadController {
 
 		}
 
-		else if ("Assign to Finops".equalsIgnoreCase(dropdownfiles)) {
+		else if ("Assigned_By_Finops".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AssignToFinopsUploadSurrender.class);
 
@@ -106,9 +112,14 @@ public class SurrenderReUploadController {
 
 		}
 
-		else if ("LPPS File".equalsIgnoreCase(dropdownfiles)) {
+		else if ("LPPS BO admin".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(LppsfileuplSurrender.class);
+		}
+
+		else if ("LPPS Mail Nilesh".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(LppsfileuplSurrender2.class);
 		}
 
 		else if ("Repat File".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -150,7 +161,7 @@ public class SurrenderReUploadController {
 
 		}
 
-		else if ("MWPA Query".equalsIgnoreCase(dropdownfiles.trim())) {
+		else if ("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(MWPAQueryUploadSurrender.class);
 
@@ -174,6 +185,11 @@ public class SurrenderReUploadController {
 
 		}
 
+		else if ("CKYC NO".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(CkycNoSurrender.class);
+		}
+
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Check FileName Or Column..!");
@@ -192,7 +208,19 @@ public class SurrenderReUploadController {
 
 		else if (response.equals("cordysreportsucessprn")) {
 
-			model.addAttribute("validationMessage", "Cordys Case Status Report PRN Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Cordys Case Status Details Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("cordysreportsucessprnnew")) {
+
+			model.addAttribute("validationMessage", "Cordys Case Status Details New Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("payoutckyctsucess")) {
+
+			model.addAttribute("validationMessage", "CYKC Bo Sucessfully Uploaded ...!");
 
 		}
 
@@ -356,7 +384,7 @@ public class SurrenderReUploadController {
 			jdbctemplate.update("update SurrenderDisbursalSpool set upl_name = ? where upl_name is null", userName);
 
 			jdbctemplate.update(
-					" update SurrenderDisbursalSpool set AUTHDATE=FORMAT(CONVERT(date,AUTHDATE, 105), 'dd-MMM-yyyy')");
+					"update SurrenderDisbursalSpool set AUTHDATE=FORMAT(CONVERT(date,AUTHDATE, 105), 'dd-MMM-yyyy')");
 
 			jdbctemplate.update(
 					"with cte as( select * from SurrenderDisbursalSpool  t1 where t1.REQNNO = (select max(REQNNO) from SurrenderDisbursalSpool t2\r\n"
@@ -488,67 +516,68 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update("update [payout].[dbo].[holdfileSurrender] set upl_name = '" + userName + "'");
 
-//			jdbctemplate.update(
-//					"update tbl_surrender set holdsubtype_old = null where (holdsubtype_old LIKE '% TOF Hold'  OR holdsubtype_old LIKE '%TOF Hold%' OR holdsubtype_old LIKE 'TOF Hold%')");
-
 			jdbctemplate.update("update tbl_surrender set holdsubtype_old = holdsubtype where holdsubtype is not null");
 
 			jdbctemplate.update("update tbl_surrender set Hold_Status = null");
 
-			jdbctemplate.update("truncate table [holdfileSurrender_TOF]");
-
-//			jdbctemplate.update("truncate table [holdfileSurrender]");
+			jdbctemplate.update("update tbl_surrender set holdsubtype = null, holdcallid = null, holdReason = null ");
 
 			jdbctemplate.update(
-					"insert into [holdfileSurrender_TOF] select * from holdfileSurrender where department like '%Payout%' and calltype ='Transfer of Funds'");
+					"update a set a.holdcallid = b.[call id], a.holdReason = b.subtype, a.holdsubtype = b.department, a.Hold_till_date = b.[till date]  from tbl_surrender a, holdfile b where a.policyno=b.[contract no]");
 
-			/////////////////////////// Normal
-			/////////////////////////// Hold//////////////////////////////////////////
-
-			jdbctemplate.update(
-					"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null, a.Hold_calltype=null, \r\n"
-							+ "Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release', holdflag=null,a.Hold_Status='Hold Release' from tbl_surrender a , [holdfileSurrender] b \r\n"
-							+ "where a.policyno not in (select [contract no] from holdfileSurrender) and a.holdsubtype is not null \r\n"
-							+ "and a.Current_Status in ('Policy on hold')");
-
-			jdbctemplate.update(
-					"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null, a.Hold_calltype=null,a.Hold_Status='Hold Release', \r\n"
-							+ "	holdflag=null from tbl_surrender a , [holdfileSurrender] b \r\n"
-							+ "	where a.policyno not in (select [contract no] from holdfileSurrender) and a.holdflag='Y' and a.holdsubtype is not null");
-
-			jdbctemplate.update(
-					"delete from [holdfileSurrender] where department like '%Payout%' and calltype ='Transfer of Funds'");
-
-			jdbctemplate.update(
-					"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date],\r\n"
-							+ "	a.Hold_till_date=b.[till date], a.holdflag= 'Y', \r\n"
-							+ "	a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender] b where a.policyno = b.[contract no] \r\n"
-							+ "	and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
-
-			/////////////////////////// TOF
-			/////////////////////////// Hold//////////////////////////////////////////
-
-			jdbctemplate.update("\r\n"
-					+ "update a set a.holdcallid=a.[holdcallid]  + ' / ' + b.[call id], a.holdsubtype= a.holdsubtype + ' / ' + 'Transfer of Funds',\r\n"
-					+ "a.holdReason=a.subtype + ' / ' + b.subtype , a.holdDate = b.[hold date], \r\n"
-					+ "a.Hold_calltype=a.calltype + ' / ' + b.calltype  , a.holdflag='Y', a.Hold_till_date=b.[till date], \r\n"
-					+ "a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender_TOF] b where a.policyno = b.[contract no] \r\n"
-					+ "and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and a.holdsubtype is not null and\r\n"
-					+ "b.calltype='Transfer of Funds' and b.department like '%Payout%' and holdsubtype !='TOF Hold'");
-
-			jdbctemplate.update(
-					"update a set a.holdcallid=b.[call id], a.holdsubtype= 'Transfer of Funds', a.holdReason=b.subtype, a.holdDate=b.[hold date], \r\n"
-							+ "a.Hold_calltype=b.calltype , a.holdflag='Y', a.Hold_till_date=b.[till date],\r\n"
-							+ "a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender_TOF] b where a.policyno = b.[contract no] \r\n"
-							+ "and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and (a.holdsubtype is null OR holdsubtype='TOF Hold' ) and\r\n"
-							+ "b.calltype='Transfer of Funds' and b.department like '%Payout%'");
-
-			jdbctemplate.update(
-					"update tbl_surrender set holdsubtype='Unclaimed Risk Decline' where holdsubtype like '%Payout%' and holdReason='Unclaimed Risk Decline'");
-
-			jdbctemplate.update(
-					"update tbl_surrender set holdsubtype=holdReason where holdsubtype like '%Payout%' and holdReason like '%Hold refund/cancellation of proposal%'");
-
+//			jdbctemplate.update("truncate table [holdfileSurrender_TOF]");
+//
+//
+//			jdbctemplate.update(
+//					"insert into [holdfileSurrender_TOF] select * from holdfileSurrender where department like '%Payout%' and calltype ='Transfer of Funds'");
+//
+//			/////////////////////////// Normal
+//			/////////////////////////// Hold//////////////////////////////////////////
+//
+//			jdbctemplate.update(
+//					"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null, a.Hold_calltype=null, \r\n"
+//							+ "Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release', holdflag=null,a.Hold_Status='Hold Release' from tbl_surrender a , [holdfileSurrender] b \r\n"
+//							+ "where a.policyno not in (select [contract no] from holdfileSurrender) and a.holdsubtype is not null \r\n"
+//							+ "and a.Current_Status in ('Policy on hold')");
+//
+//			jdbctemplate.update(
+//					"update a  set a.holdcallid=null , a.holdsubtype=null, a.holdowner= null, a.holdReason =null, a.Hold_calltype=null,a.Hold_Status='Hold Release', \r\n"
+//							+ "	holdflag=null from tbl_surrender a , [holdfileSurrender] b \r\n"
+//							+ "	where a.policyno not in (select [contract no] from holdfileSurrender) and a.holdflag='Y' and a.holdsubtype is not null");
+//
+//			jdbctemplate.update(
+//					"delete from [holdfileSurrender] where department like '%Payout%' and calltype ='Transfer of Funds'");
+//
+//			jdbctemplate.update(
+//					"update a set a.holdcallid=b.[call id], a.holdsubtype=b.department, a.holdReason=b.subtype, a.holdDate=b.[hold date],\r\n"
+//							+ "	a.Hold_till_date=b.[till date], a.holdflag= 'Y', \r\n"
+//							+ "	a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender] b where a.policyno = b.[contract no] \r\n"
+//							+ "	and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
+//
+//			/////////////////////////// TOF
+//			/////////////////////////// Hold//////////////////////////////////////////
+//
+//			jdbctemplate.update("\r\n"
+//					+ "update a set a.holdcallid=a.[holdcallid]  + ' / ' + b.[call id], a.holdsubtype= a.holdsubtype + ' / ' + 'Transfer of Funds',\r\n"
+//					+ "a.holdReason=a.subtype + ' / ' + b.subtype , a.holdDate = b.[hold date], \r\n"
+//					+ "a.Hold_calltype=a.calltype + ' / ' + b.calltype  , a.holdflag='Y', a.Hold_till_date=b.[till date], \r\n"
+//					+ "a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender_TOF] b where a.policyno = b.[contract no] \r\n"
+//					+ "and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and a.holdsubtype is not null and\r\n"
+//					+ "b.calltype='Transfer of Funds' and b.department like '%Payout%' and holdsubtype !='TOF Hold'");
+//
+//			jdbctemplate.update(
+//					"update a set a.holdcallid=b.[call id], a.holdsubtype= 'Transfer of Funds', a.holdReason=b.subtype, a.holdDate=b.[hold date], \r\n"
+//							+ "a.Hold_calltype=b.calltype , a.holdflag='Y', a.Hold_till_date=b.[till date],\r\n"
+//							+ "a.holdowner=b.ownership  from  tbl_surrender a, [holdfileSurrender_TOF] b where a.policyno = b.[contract no] \r\n"
+//							+ "and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS') and (a.holdsubtype is null OR holdsubtype='TOF Hold' ) and\r\n"
+//							+ "b.calltype='Transfer of Funds' and b.department like '%Payout%'");
+//
+//			jdbctemplate.update(
+//					"update tbl_surrender set holdsubtype='Unclaimed Risk Decline' where holdsubtype like '%Payout%' and holdReason='Unclaimed Risk Decline'");
+//
+//			jdbctemplate.update(
+//					"update tbl_surrender set holdsubtype=holdReason where holdsubtype like '%Payout%' and holdReason like '%Hold refund/cancellation of proposal%'");
+//
 			jdbctemplate.update("UPDATE tbl_surrender SET holdsubtype =   CASE \r\n"
 					+ "   WHEN holdsubtype = 'Bank Recon' THEN 'DOR Hold'\r\n"
 					+ "   WHEN holdsubtype = 'SPC' THEN 'SPC Hold'\r\n"
@@ -590,43 +619,46 @@ public class SurrenderReUploadController {
 					+ "						END;\r\n" + "");
 
 			jdbctemplate.update(
-					"update tbl_surrender set holdsubtype=holdReason where holdflag ='Y' and holdsubtype is null and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
-
-			jdbctemplate.update(
-					"update a set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , [holdfileSurrender] b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
-
-			jdbctemplate.update("update tbl_surrender set Hold_Status='Policy on Hold' where holdflag ='Y' ");
-
-			///////////////////////// TOF Cases
-
-			jdbctemplate.update("UPDATE tbl_surrender\r\n"
-					+ "SET Current_Status = '100% TOF Done', Remark='100% TOF Done', Mapp_Flag='TOF Done', Call_closed_reason='100% TOF Done'\r\n"
-					+ "WHERE \r\n" + "   lpps_amount IS NULL AND Vendor IS NOT NULL\r\n"
-					+ "  AND (holdsubtype NOT LIKE '%TOF Hold%' )\r\n"
-					+ "  AND (holdsubtype_old LIKE '% TOF Hold'  OR holdsubtype_old LIKE '%TOF Hold%' OR holdsubtype_old LIKE 'TOF Hold%');");
-
-			jdbctemplate.update("UPDATE tbl_surrender\r\n"
-					+ "  SET Current_Status = '100% TOF Done', Remark='100% TOF Done', Mapp_Flag='TOF Done' , Call_closed_reason='100% TOF Done'\r\n"
-					+ "  WHERE \r\n" + "  lpps_amount IS NULL\r\n" + "  AND Vendor IS NOT NULL\r\n"
-					+ "  AND holdsubtype is null\r\n"
-					+ "  AND (holdsubtype_old LIKE '% TOF Hold'  OR holdsubtype_old LIKE '%TOF Hold%' OR holdsubtype_old LIKE 'TOF Hold%');");
-
-			jdbctemplate.update(
-					"update  [payout].[dbo].[tbl_surrender] set   Remark='Policy on Hold', Mapp_Flag='Hold_Y' , Current_Status='Policy on Hold' \r\n"
-							+ "where OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')\r\n"
-							+ "and Current_Status = 'Payment Creation pending' and CordysStatus is not null and Vendor !='CAMS' and holdflag='Y'");
-
-			jdbctemplate.update(
-					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
-
-			jdbctemplate.update(
-					"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
-
-			jdbctemplate.update(
-					"update tbl_surrender set Hold_Status =null where Current_Status in ('Belong to CAMS','Belong to DATAMATICS') and Hold_Status is not null");
-
-			jdbctemplate.update(
-					"update tbl_surrender set Current_Status='Reversed', Remark='Reversed' where holdflag is null and Current_Status='Reversed - Policy on hold'");
+					"update a set  a.holdsubtype = b.department from tbl_surrender a, holdfile b where a.policyno=b.[contract no] and a.holdcallid is not null and  a.holdsubtype is null");
+//
+//			jdbctemplate.update(
+//					"update tbl_surrender set holdsubtype=holdReason where holdflag ='Y' and holdsubtype is null and Current_Status not in ('Belong to CAMS','Belong to DATAMATICS')");
+//
+//			jdbctemplate.update(
+//					"update a set Current_Status='Hold Release', Remark='Hold Release', Mapp_Flag='Hold Release' from tbl_surrender a , [holdfileSurrender] b where a.policyno=b.[contract no] and a.holdsubtype ='Retention Hold' and a.Current_Status='Policy on Hold' and a.days not in ('0','1') and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh')");
+//
+//			jdbctemplate.update("update tbl_surrender set Hold_Status='Policy on Hold' where holdflag ='Y' ");
+//
+//			///////////////////////// TOF Cases
+//
+//			jdbctemplate.update("UPDATE tbl_surrender\r\n"
+//					+ "SET Current_Status = '100% TOF Done', Remark='100% TOF Done', Mapp_Flag='TOF Done', Call_closed_reason='100% TOF Done'\r\n"
+//					+ "WHERE \r\n" + "   lpps_amount IS NULL AND Vendor IS NOT NULL\r\n"
+//					+ "  AND (holdsubtype NOT LIKE '%TOF Hold%' )\r\n"
+//					+ "  AND (holdsubtype_old LIKE '% TOF Hold'  OR holdsubtype_old LIKE '%TOF Hold%' OR holdsubtype_old LIKE 'TOF Hold%');");
+//
+//			jdbctemplate.update("UPDATE tbl_surrender\r\n"
+//					+ "  SET Current_Status = '100% TOF Done', Remark='100% TOF Done', Mapp_Flag='TOF Done' , Call_closed_reason='100% TOF Done'\r\n"
+//					+ "  WHERE \r\n" + "  lpps_amount IS NULL\r\n" + "  AND Vendor IS NOT NULL\r\n"
+//					+ "  AND holdsubtype is null\r\n"
+//					+ "  AND (holdsubtype_old LIKE '% TOF Hold'  OR holdsubtype_old LIKE '%TOF Hold%' OR holdsubtype_old LIKE 'TOF Hold%');");
+//
+//			jdbctemplate.update(
+//					"update  [payout].[dbo].[tbl_surrender] set   Remark='Policy on Hold', Mapp_Flag='Hold_Y' , Current_Status='Policy on Hold' \r\n"
+//							+ "where OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh', 'OK by IPRU')\r\n"
+//							+ "and Current_Status = 'Payment Creation pending' and CordysStatus is not null and Vendor !='CAMS' and holdflag='Y'");
+//
+//			jdbctemplate.update(
+//					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+//
+//			jdbctemplate.update(
+//					"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+//
+//			jdbctemplate.update(
+//					"update tbl_surrender set Hold_Status =null where Current_Status in ('Belong to CAMS','Belong to DATAMATICS') and Hold_Status is not null");
+//
+//			jdbctemplate.update(
+//					"update tbl_surrender set Current_Status='Reversed', Remark='Reversed' where holdflag is null and Current_Status='Reversed - Policy on hold'");
 
 			if (i == 1) {
 				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
@@ -664,6 +696,44 @@ public class SurrenderReUploadController {
 				m.addAttribute("validationMessage", "CNC I Bank File uploaded sucessfully");
 			} else {
 				m.addAttribute("validationMessage", "CNC I Bank File  uploaded unsucessfully");
+			}
+
+		}
+
+		return "Surrender";
+	}
+
+	@PostMapping("/uplIAssignTomeFile")
+	public String uplIAssignTomeFile(Model m, @RequestParam("assigntome") String cncIbanktn, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+
+		if (cncIbanktn.contains("assigntome")) {
+
+			int i;
+			i = clientLevelDataFile.uplAssigntomeSU();
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[assignebyme_Surrender] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+
+			jdbctemplate.update("update [payout].[dbo].[assignebyme_Surrender] set upl_name = '" + userName + "'");
+
+			jdbctemplate.update(
+					"update a set a.AssignToMeUpload=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved', AssigntoMEDate = (SELECT CAST( GETDATE() AS Date)),  Remark='Assignement Resolved'  \r\n"
+							+ "	from  tbl_surrender a, [assignebyme_Surrender] b where a.policyno = b.policyno and a.callid=b.callid and \r\n"
+							+ "	Current_Status in ('Discrepancy Pool', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC', 'Re-assigned by CSU without resolution')");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Assign to Me File uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Assign to Me File  uploaded unsucessfully");
 			}
 
 		}
