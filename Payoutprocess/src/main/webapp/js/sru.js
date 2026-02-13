@@ -214,6 +214,19 @@ $(document)
 					            $("#paymenttype").val("");
 					        }
 					    });
+						
+						
+						$("#splitPaymentReason").change(function () {
+
+						    var reason = $(this).val();
+						    var type = paymentReasonMap[reason];
+
+						    if (type) {
+						        $("#splitPaymentType").val(type);
+						    } else {
+						        $("#splitPaymentType").val("");
+						    }
+						});
 
 
 					$("#vsavebtn")
