@@ -111,7 +111,7 @@ public class SruExportRepoImpl implements SruExportRepo {
 			final String query =
 				    "SELECT mailrecdate, assigneddate, aging, applicationno, LotNumber, assignedby, " +
 				    "productcode, subtype, callid, policyno, clientid, clientname, policystatus, " +
-				    "paymentreason, finalamt, bankaccno, " +
+				    "paymentype, finalamt, bankaccno, " +
 				    "CASE " +
 				    "   WHEN ChequeType IS NOT NULL AND ChequeType <> '' THEN ChequeType " +
 				    "   ELSE ifsc " +

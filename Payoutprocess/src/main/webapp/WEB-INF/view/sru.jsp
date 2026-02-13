@@ -641,34 +641,34 @@
 
 
 							</div>
-							<div class="col-sm-4 col-md-4">
-								<table class="fdetails">
-									<tr id="trlocation">
-										<td><b>Location</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="location" style="width: 308px" id="location"
-											tabindex=-1 onblur="fetchlocation()" autocomplete="off"></td>
-									</tr>
-									<tr id="trgrpname">
-										<td><b>Assignee Group</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="groupname" style="width: 308px" id="groupname" readonly
-											tabindex=-1 class="readonly"></td>
-									</tr>
-									<tr id="trassignee">
-										<td><b>Assignee</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="assignee" style="width: 308px" id="assigne" readonly
-											tabindex=-1 class="readonly"></td>
-									</tr>
-									<tr id="trsubgrp">
-										<td><b>Sub Group</b></td>
-										<td style="padding-left: 10px;"><input type="text"
-											name="subgroup" style="width: 308px" id="subgroup" readonly
-											tabindex=-1 class="readonly"></td>
-									</tr>
-								</table>
-							</div>
+<!--							<div class="col-sm-4 col-md-4">-->
+<!--								<table class="fdetails">-->
+<!--									<tr id="trlocation">-->
+<!--										<td><b>Location</b></td>-->
+<!--										<td style="padding-left: 10px;"><input type="text"-->
+<!--											name="location" style="width: 308px" id="location"-->
+<!--											tabindex=-1 onblur="fetchlocation()" autocomplete="off"></td>-->
+<!--									</tr>-->
+<!--									<tr id="trgrpname">-->
+<!--										<td><b>Assignee Group</b></td>-->
+<!--										<td style="padding-left: 10px;"><input type="text"-->
+<!--											name="groupname" style="width: 308px" id="groupname" readonly-->
+<!--											tabindex=-1 class="readonly"></td>-->
+<!--									</tr>-->
+<!--									<tr id="trassignee">-->
+<!--										<td><b>Assignee</b></td>-->
+<!--										<td style="padding-left: 10px;"><input type="text"-->
+<!--											name="assignee" style="width: 308px" id="assigne" readonly-->
+<!--											tabindex=-1 class="readonly"></td>-->
+<!--									</tr>-->
+<!--									<tr id="trsubgrp">-->
+<!--										<td><b>Sub Group</b></td>-->
+<!--										<td style="padding-left: 10px;"><input type="text"-->
+<!--											name="subgroup" style="width: 308px" id="subgroup" readonly-->
+<!--											tabindex=-1 class="readonly"></td>-->
+<!--									</tr>-->
+<!--								</table>-->
+<!--							</div>-->
 						</div>
 					</div>
 				</div>
@@ -969,23 +969,63 @@
 													autocomplete="off"></td>
 											</tr>
 
-											<tr>
-												<td><b>Payment Reason<span class="starmark">*</span>
-												</b></td>
-												<td style="padding-left: 10px;"><input type="text"
-													name="splitPaymentReason" id="splitPaymentReason"
-													 onDrag="return false" onDrop="return false"
-													autocomplete="off"></td>
-											</tr>
+<!--											<tr>-->
+<!--												<td><b>Payment Reason<span class="starmark">*</span>-->
+<!--												</b></td>-->
+<!--												<td style="padding-left: 10px;"><input type="text"-->
+<!--													name="splitPaymentReason" id="splitPaymentReason"-->
+<!--													 onDrag="return false" onDrop="return false"-->
+<!--													autocomplete="off"></td>-->
+<!--											</tr>-->
 
-											<tr>
-												<td><b>Payment Type<span class="starmark">*</span>
-												</b></td>
-												<td style="padding-left: 10px;"><input type="text"
-													name="splitPaymentType" id="splitPaymentType" 
-													onDrag="return false" onDrop="return false"
-													autocomplete="off"></td>
-											</tr>
+<tr>
+    <td>
+        <b>Payment Reason <span class="starmark">*</span></b>
+    </td>
+
+    <td style="padding-left: 10px;">
+        <select name="splitPaymentReason"
+                id="splitPaymentReason"
+                style="width:320px; height:40px; font-size:16px; padding:5px;">
+
+            <option value="">Select</option>
+
+            <c:forEach var="mode" items="${paymentmode}">
+                <option value="${mode}">${mode}</option>
+            </c:forEach>
+
+        </select>
+    </td>
+</tr>
+
+<!--											<tr>-->
+<!--												<td><b>Payment Type<span class="starmark">*</span>-->
+<!--												</b></td>-->
+<!--												<td style="padding-left: 10px;"><input type="text"-->
+<!--													name="splitPaymentType" id="splitPaymentType" -->
+<!--													onDrag="return false" onDrop="return false"-->
+<!--													autocomplete="off"></td>-->
+<!--											</tr>-->
+
+<tr>
+    <td>
+        <b>Payment Type <span class="starmark">*</span></b>
+    </td>
+
+    <td style="padding-left: 10px;">
+        <select name="splitPaymentType" id="splitPaymentType"
+                style="width:250px; height:30px; font-size:14px;">
+            <option value="select">---- Select ----</option>
+            <option value="LP S">LP S</option>
+            <option value="LP PS">LP PS</option>
+            <option value="LP EO">LP EO</option>
+            <option value="LP MU">LP MU</option>
+            <option value="LC FR">LC FR</option>
+            <option value="LE PL">LE PL</option>
+            <option value="LP BR">LP BR</option>
+        </select>
+    </td>
+</tr>
 
 											<tr>
 												<td><b>Remark </b></td>
