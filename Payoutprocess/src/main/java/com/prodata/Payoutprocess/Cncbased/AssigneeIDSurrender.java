@@ -63,7 +63,7 @@ public class AssigneeIDSurrender implements UploadProcessor {
 			surrenderUploadService.insert_payoutContractLevel(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Assignee ID File'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Payout_Contract_Level_Prompt'");
 
 		}
 

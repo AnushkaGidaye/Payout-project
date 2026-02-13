@@ -52,9 +52,6 @@
 <spring:url value="../js/surrender.js" var="dejs" />
 <script src="${ dejs }"></script>
 
-
-
-
 </head>
 
 <body>
@@ -361,6 +358,10 @@
 														formmethod="post" value="cncIbanktn"
 														style="text-align: center;">Upload File</button>
 
+													<button id="assigntome" name="assigntome" class="upload"
+														formaction="../ReUploadsurrenderFile/uplIAssignTomeFile"
+														formmethod="post" value="assigntome"
+														style="text-align: center;">Upload File</button>
 
 												</form>
 

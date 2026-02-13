@@ -17,7 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.prodata.Payoutprocess.Service.SurrenderUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
-
 @Service
 public class AllocationFileSurrender implements UploadProcessor {
 
@@ -63,21 +62,22 @@ public class AllocationFileSurrender implements UploadProcessor {
 				String leerror = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String receivedDate = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
 				String processedDate = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
-				String allocationDate = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
-				String modifiedBy = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
-				String cntrlMStatus = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
-				String cntrlMPrnNo = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
-				String cntrlMMandateNo = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
+				String processedId = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
+				String allocationDate = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
+				String modifiedBy = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
+				String cntrlMStatus = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
+				String cntrlMPrnNo = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
+				String cntrlMMandateNo = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 
 				surrenderUploadService.insertcordysreportprn(contractNo, callId, callType, subType, status, vendor,
 						mandateNumber, prnNumber, spaarcStatus, spaarcRemarks, leerror, receivedDate, processedDate,
-						allocationDate, modifiedBy, cntrlMStatus, cntrlMPrnNo, cntrlMMandateNo, paramList);
+						processedId, allocationDate, modifiedBy, cntrlMStatus, cntrlMPrnNo, cntrlMMandateNo, paramList);
 			}
 
 			surrenderUploadService.insertcordysreportprn(paramList, s);
 
 			jdbctemplate.update(
-					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Cordys Case Status Report PRN'");
+					"update [payout].[dbo].[Surrender_FileName] set flag='N' where [FileName]='Case Status Details'");
 
 		} catch (Exception e) {
 			e.printStackTrace();

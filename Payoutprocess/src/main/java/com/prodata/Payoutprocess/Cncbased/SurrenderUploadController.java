@@ -50,15 +50,20 @@ public class SurrenderUploadController {
 
 		UploadProcessor fileProcessor = null;
 
-		if ("Cordys Case Status Report".equalsIgnoreCase(dropdownfiles)) {
+		if ("Case Status Report".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(CordysReportSurrenderUpload.class);
 
 		}
 
-		else if ("Cordys Case Status Report PRN".equalsIgnoreCase(dropdownfiles)) {
+		else if ("Case Status Details".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(AllocationFileSurrender.class);
+		}
+
+		else if ("Case Status Details New".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(AllocationFileSurrenderNew.class);
 
 		}
 
@@ -83,9 +88,25 @@ public class SurrenderUploadController {
 			fileProcessor = context.getBean(RepatUploadSurrender.class);
 		}
 
+//		Date of death sholud be text
 		else if ("Payout_Contract_Level_Prompt".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(AssigneeIDSurrender.class);
+		}
+
+		else if ("Payout_Collection_Prompt New".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(AssigneeIDSurrender2.class);
+		}
+
+		else if ("CKYC NO".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(CkycNoSurrender.class);
+		}
+
+		else if ("GL regster Query".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(GLregsterQuerySurrender.class);
 		}
 
 		else if ("Reserved Pool".equalsIgnoreCase(dropdownfiles.trim())) {
@@ -147,7 +168,19 @@ public class SurrenderUploadController {
 
 		if (response.equals("cordysreportsucessprn")) {
 
-			model.addAttribute("validationMessage", "Cordys Case Status Report PRN Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Cordys Case Status Details Sucessfully Uploaded ...!");
+
+		}
+
+		if (response.equals("cordysreportsucessprnnew")) {
+
+			model.addAttribute("validationMessage", "Cordys Case Status Details New Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("payoutckyctsucess")) {
+
+			model.addAttribute("validationMessage", "CYKC Bo Sucessfully Uploaded ...!");
 
 		}
 
@@ -163,7 +196,12 @@ public class SurrenderUploadController {
 
 		else if (response.equals("payoutcontractsucess")) {
 
-			model.addAttribute("validationMessage", "BO File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Payout_Contract_Level_Prompt Sucessfully Uploaded ...!");
+		}
+
+		else if (response.equals("payoutcollectionsucess")) {
+
+			model.addAttribute("validationMessage", "Payout_Collection_Prompt Sucessfully Uploaded ...!");
 		}
 
 		else if (response.equals("ChqNameChekicngStatusControllerSurrenderSucess")) {
@@ -205,12 +243,11 @@ public class SurrenderUploadController {
 
 		}
 
-
 		int decount, disccount, re1count;
-		
+
 		List<String> uploadList1 = surrenderRepo.fetchFileName();
 		model.addAttribute("uploadList1", uploadList1);
-		
+
 		decount = surrenderRepo.getDeCount();
 		disccount = surrenderRepo.getDiscCount();
 		re1count = surrenderRepo.getRe1Count();

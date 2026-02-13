@@ -29,7 +29,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 
 	@Autowired
 	SurrenderUploadService surrenderUploadService;
-	
+
 	@Autowired
 	SurrenderUploadServiceImpl surrenderUploadServiceImpl;
 
@@ -120,14 +120,13 @@ public class ClientLevelDataFile implements UploadProcessor {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
-		//System.out.println("userName" + userName);
+		// System.out.println("userName" + userName);
 
 		Date date = Calendar.getInstance().getTime();
 		DateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 		String today = formatter.format(date);
 
 		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
-
 
 		String[] n = directory.list();
 		File file1 = null;
@@ -142,9 +141,8 @@ public class ClientLevelDataFile implements UploadProcessor {
 					try {
 
 						surrenderUploadService.uplclientfile(string);
-				
-						str = "ClientLevelDataFileSucess";
 
+						str = "ClientLevelDataFileSucess";
 
 					} catch (Exception e) {
 						e.printStackTrace();
@@ -156,7 +154,6 @@ public class ClientLevelDataFile implements UploadProcessor {
 		}
 		return str;
 
-
 	}
 
 	public int uplclientLevel() {
@@ -166,7 +163,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
-    File file = null;
+		File file = null;
 		for (String string : n) {
 			if (string.contains("Client Level Changes data")) {
 				file = new File(directory, string);
@@ -200,7 +197,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
-    File file = null;
+		File file = null;
 		for (String string : n) {
 			if (string.contains("Disbursal Spool")) {
 				file = new File(directory, string);
@@ -234,7 +231,7 @@ public class ClientLevelDataFile implements UploadProcessor {
 		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
-    File file = null;
+		File file = null;
 		for (String string : n) {
 			if (string.contains("Hold File")) {
 				file = new File(directory, string);
@@ -268,13 +265,47 @@ public class ClientLevelDataFile implements UploadProcessor {
 		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
 		String[] n = directory.list();
 
-    File file = null;
+		File file = null;
 		for (String string : n) {
 			if (string.contains("CNC I BANK")) {
 				file = new File(directory, string);
 				if (file.exists()) {
 					try {
 						boolean f = surrenderUploadServiceImpl.uplIBankSU(string);
+
+						if (f == true) {
+
+							flag = 1;
+
+						}
+
+					}
+
+					catch (Exception e) {
+						flag = 0;
+						e.printStackTrace();
+
+					}
+				}
+			}
+		}
+		return flag;
+	}
+
+	public int uplAssigntomeSU() {
+
+		int flag = 0;
+//		File directory = new File("C:\\ChequeAutomation\\");
+		File directory = new File("\\\\192.168.6.211\\upload\\Payout Upload\\Surrender Upload File\\");
+		String[] n = directory.list();
+
+		File file = null;
+		for (String string : n) {
+			if (string.contains("Assign to me")) {
+				file = new File(directory, string);
+				if (file.exists()) {
+					try {
+						boolean f = surrenderUploadServiceImpl.uplAssigntomeSU(string);
 
 						if (f == true) {
 
