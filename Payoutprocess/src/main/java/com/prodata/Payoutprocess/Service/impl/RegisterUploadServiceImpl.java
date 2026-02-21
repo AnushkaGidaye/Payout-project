@@ -100,7 +100,8 @@ public class RegisterUploadServiceImpl implements RegisterUploadService {
 	}
 
 	@Override
-	public String insertChqRpsMIS(List<MapSqlParameterSource> paramList, HttpSession s) {	UserModel user = (UserModel) s.getAttribute("user");
+	public String insertChqRpsMIS(List<MapSqlParameterSource> paramList, HttpSession s) {	
+	UserModel user = (UserModel) s.getAttribute("user");
 	String username = user.getEmpid();
 
 		jdbctemplate.update("truncate table [payout].[dbo].[RegisterChequeReprocessingMis]");

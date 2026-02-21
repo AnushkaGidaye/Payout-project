@@ -74,11 +74,39 @@ public class EpmFile_30_Upload implements UploadProcessor {
 			}
 
 			uplfilesservice.insertemp_fileT03(paramList, s);
+			
 			companyinitiatedservice.exeQueryEmpT_3();
 			
-			jdbctemplate.update("UPDATE [payout].[dbo].[EPMT30] SET flag = 'N' WHERE TRY_CONVERT(DATE, recvdate, 103) < DATEADD(MONTH, -6, CAST(GETDATE() AS DATE))");
+//			jdbctemplate.update("UPDATE [payout].[dbo].[EPMT30] SET flag = 'N' WHERE TRY_CONVERT(DATE, recvdate, 103) < DATEADD(MONTH, -6, CAST(GETDATE() AS DATE))");
 
 			
+			jdbctemplate.update("WITH cte AS\r\n"
+					+ "(\r\n"
+					+ "    SELECT \r\n"
+					+ "        policyno,\r\n"
+					+ "        recvdate,\r\n"
+					+ "        TRY_CONVERT(DATE, recvdate, 103) AS rdate,\r\n"
+					+ "        ROW_NUMBER() OVER\r\n"
+					+ "        (\r\n"
+					+ "            PARTITION BY policyno\r\n"
+					+ "            ORDER BY TRY_CONVERT(DATE, recvdate, 103) DESC\r\n"
+					+ "        ) AS rn\r\n"
+					+ "    FROM [payout].[dbo].[EPMT30]\r\n"
+					+ ")\r\n"
+					+ "\r\n"
+					+ "UPDATE t\r\n"
+					+ "SET flag =\r\n"
+					+ "    CASE \r\n"
+					+ "        WHEN cte.rn = 1\r\n"
+					+ "             AND cte.rdate >= DATEADD(MONTH, -6, CAST(GETDATE() AS DATE))\r\n"
+					+ "        THEN 'Y'\r\n"
+					+ "        ELSE 'N'\r\n"
+					+ "    END\r\n"
+					+ "FROM [payout].[dbo].[EPMT30] t\r\n"
+					+ "JOIN cte \r\n"
+					+ "    ON t.policyno = cte.policyno\r\n"
+					+ "   AND t.recvdate = cte.recvdate;\r\n"
+					+ "");
 			jdbctemplate.update("update [payout].[dbo].[COI_FileName] set flag='N' where fileName='Epm File-30'");
 
 		} catch (Exception e) {

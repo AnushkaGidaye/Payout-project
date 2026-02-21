@@ -38,12 +38,12 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 		try {
 			int count = jdbctemplate.queryForObject(
-					"select count(*) from [payout].[dbo].[tbl_payoutfileT04] where T04_flag='N' and T04_Remarks in ('DataEntryPool','EMP Call Log')",
+					"select count(*) from [payout].[dbo].[tbl_payoutfileT04] where T04_flag='N' and T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 					Integer.class);
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT04] set appLockedDate=null,T04_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) \r\n"
 							+ "and T04_flag='Y' and  T04_Remarks = 'DataEntryPool' select count(*) \r\n"
-							+ "from [payout].[dbo].[tbl_payoutfileT04] where T04_flag='N' and T04_Remarks in ('DataEntryPool','EMP Call Log')");
+							+ "from [payout].[dbo].[tbl_payoutfileT04] where T04_flag='N' and T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')");
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
@@ -51,17 +51,17 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 								+ " ,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,\r\n"
 								+ " assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid\r\n"
 								+ " ,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] \r\n"
-								+ " where T04_Remarks in ('DataEntryPool','EMP Call Log')  and T04_Flag = 'N'  order by T04_DueDate Asc",
+								+ " where T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')  and T04_Flag = 'N'  order by T04_DueDate Asc",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						" update [payout].[dbo].[tbl_payoutfileT04] set T04_assignto=?,appLockedDate=GETDATE() \r\n"
 								+ " where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[tbl_payoutfileT04] \r\n"
-								+ " where (T04_assignto is null or T04_assignto = '') and T04_flag = 'N' and  T04_Remarks in ('DataEntryPool','EMP Call Log') \r\n"
+								+ " where (T04_assignto is null or T04_assignto = '') and T04_flag = 'N' and  T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU') \r\n"
 								+ " order by T04_DueDate Asc)",
 						empId);
 
 				jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set	appLockedDate=null,\r\n"
-						+ " T04_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T04_flag='N' and T04_Remarks in ('DataEntryPool','EMP Call Log')");
+						+ " T04_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T04_flag='N' and T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')");
 			}
 
 		} catch (Exception e) {
@@ -317,7 +317,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks in ('DataEntryPool','EMP Call Log') and [contractno] =  ?",
+				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T04_AccNo,ifsccode,T04_onersaccno,T04_sheet_BeneName,T04_onersifsc,T04_bank_status,T04_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,trusteeclientid,trusteename,T04_Remarks,T04_discripancyreason from [payout].[dbo].[tbl_payoutfileT04] where T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU') and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
