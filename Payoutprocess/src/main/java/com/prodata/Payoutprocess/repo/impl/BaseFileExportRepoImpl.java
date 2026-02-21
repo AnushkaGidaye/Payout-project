@@ -627,9 +627,20 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 		jdbcTemplate.update("");
 		jdbcTemplate.update("");
 		jdbcTemplate.update("");
+		 
         jdbcTemplate.update(
 				"update  [payout].[dbo].[payoutfile] set  ICICI_NONICICI='No Mandate',IPRUREMARK='No Mandate',Actionable='No Mandate',FinalMandateStatus='No Mandate' where finalRemark in ('Other than COI','No Mandate')");
 
+      
+        jdbcTemplate.update("update [payout].[dbo].[payoutfile]\r\n"
+				+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incomplete Account Number',flag='D',remark='Discrepancy',finalRemark='Discrepancy' \r\n"
+				+ " WHERE LEN(bankaccno) < 8 and finalRemark not in ('No Mandate','Other than COI')");
+     
+        
+        jdbcTemplate.update("update [payout].[dbo].[payoutfile]\r\n"
+				+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incorrect Account Number',flag='D',remark='Discrepancy',finalRemark='Discrepancy' \r\n"
+				+ " WHERE bankaccno LIKE '%[A-Za-z]%' and finalRemark not in ('No Mandate','Other than COI')");
+		
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to Repat Team' where discripancyreason = 'NRE BANK ACCOUNT HOLDER'");
 //		jdbcTemplate.update("update [payout].[dbo].[payoutfile]   set  finalRemark = 'Refer to IPRU' where discripancyreason = 'ACC HOLDER NAME MISMATCH'");
 
@@ -654,7 +665,7 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 
 //		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark, CASE WHEN discripancyreason = 'ACC HOLDER NAME MISMATCH' THEN 'Refer to IPRU' WHEN discripancyreason  = 'NRE BANK ACCOUNT HOLDER' THEN 'Refer to Repat Team' ELSE finalRemark END AS finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,detachment_status,bank_details_remark_Mandate,jobDate,attachDetachStatus,MWPA,assigneeid,assigneename,mandatestatus,Amount,'','','',Actionable,ICICI_NONICICI,'','','','','','','','','','' FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
 //				+ startdate + "' and '" + enddate + "' order by maturitydate";
-
+         
 		final String query = "SELECT contractno, appno, reqntype, bankaccno, ifsccode, bankacc, bankname, branchname, custname, sheet_BeneName, bank_status, bank_remark, clientnumber, remark,finalRemark, discripancyreason, assignto, MakerCheckerStatus, checkername, processdate, maturitydate, type,Tagging,Contract_Status,productcode,statcode,deathdate,MWPA,assigneeid,assigneename,mandateName,Amount,Month,ReasonCodeNew,IPRUREMARK,Actionable,ICICI_NONICICI,FinalMandateStatus,MandateDetachedCallId,MandateDeatchCallDes,RecvdDateDateFormat,RepatStatus,RepatReason,MandateDeatchmentIPRUConfrimationMailBy,NameMismatchipruRemark,NameMismatchIPRUConfrimationMailBy FROM [payout].[dbo].[payoutfile] WHERE CONVERT(DATE, maturitydate, 105) BETWEEN '"
 				+ startdate + "' and '" + enddate + "' order by maturitydate";
 

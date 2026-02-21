@@ -419,12 +419,15 @@ public class TOFcontroller {
 			@RequestParam("policyno") String policyno, @RequestParam("callid") String callid,
 			@RequestParam("status") String status, HttpSession s) {
 
-		//System.out.println("tofmodel - " + tofmodel);
+		System.out.println("tofmodel - " + tofmodel);
 
-		//System.out.println("tofmodel getSourceamount - " + tofmodel.getSourceamount());
+		System.out.println("status - " + status);
+
+		System.out.println("tofmodel getSourceamount - " + tofmodel.getSourceamount());
 
 		tofservices.insertTofData(tofmodel, sourcedetails, policyno, callid, status, s);
 
+		System.out.println("after status " + status);
 		String status1 = null;
 		if (status.equals("NAME MISMATCH")) {
 			status1 = "tofcases";

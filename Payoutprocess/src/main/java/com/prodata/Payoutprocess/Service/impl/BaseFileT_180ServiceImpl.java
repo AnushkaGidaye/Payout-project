@@ -110,7 +110,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set [accno remark] = 'Epm Acc' where truefasle = 'True'");
 			jdbctemplate.update(
-					"update [payout].[dbo].[payoutfile] set [accno remark]='No Mandate',remark='No Mandate' where bankaccno is null");
+					"update [payout].[dbo].[payoutfile] set [accno remark]='No Mandate',remark='No Mandate' where (bankaccno is null or bankaccno='')");
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set [accno remark] = 'Mandate Acc' where [accno remark] is null");
 
@@ -162,7 +162,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update a set a.ifsccode = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[payoutfile] a,[payout].[dbo].[BankCredentials] b where a.bankacc=b.[Nm Code] and a.[accno remark] != 'No Mandate'");
 
-			jdbctemplate.update(" UPDATE a\r\n" + "SET \r\n" + "    a.ifsccode = b.[Ifsc Code],\r\n"
+			jdbctemplate.update("UPDATE a\r\n" + "SET \r\n" + "    a.ifsccode = b.[Ifsc Code],\r\n"
 					+ "    a.bankname = b.[Bank Name],\r\n" + "    a.branchname = b.[branch name],\r\n"
 					+ "    a.micrcode = b.[Micr Code],\r\n" + "    a.Tagging = \r\n" + "        CASE\r\n"
 					+ "            WHEN a.ifsccode <> b.[Ifsc Code] \r\n"
@@ -179,7 +179,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ "                 ', New MICR Code = ' + b.[Micr Code]\r\n" + "            ELSE a.Tagging\r\n"
 					+ "        END\r\n" + "FROM \r\n" + "    [payout].[dbo].[payoutfile] a\r\n" + "JOIN \r\n"
 					+ "    [payout].[dbo].[BankCredentials] b\r\n" + "ON \r\n" + "    a.bankacc = b.[Nm Code]\r\n"
-					+ "WHERE \r\n" + "    a.[accno remark] != 'No Mandate';\r\n" + "");
+					+ "WHERE \r\n" + "    a.[accno remark] != 'No Mandate'\r\n" + "");
 
 			///// ================================Bank Credential List file End
 			///// ========================================
@@ -676,6 +676,18 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update [payout].[dbo].[payoutfile]\r\n"
 					+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incorrect Account Number',flag='D',remark='Discrepancy',finalRemark=null \r\n"
 					+ " where ifsccode like 'ICIC%' and len_AccNo not in ('12','15') and  [accno remark] != 'No Mandate'");
+			
+			//new Query 
+			jdbctemplate.update("update [payout].[dbo].[payoutfile]\r\n"
+					+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incomplete Account Number',flag='D',remark='Discrepancy',finalRemark='Discrepancy' \r\n"
+					+ " WHERE LEN(bankaccno) < 8 and finalRemark not in ('No Mandate','Other than COI')");
+			
+			
+			jdbctemplate.update("update [payout].[dbo].[payoutfile]\r\n"
+					+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incorrect Account Number',flag='D',remark='Discrepancy',finalRemark='Discrepancy' \r\n"
+					+ " WHERE bankaccno LIKE '%[A-Za-z]%' and finalRemark not in ('No Mandate','Other than COI')");
+			
+			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DATA ENTRY POOL',  flag='Y',discripancyreason='IFSC Code Not Found',remark='DataEntryPool',finalRemark = 'DataEntryPool' WHERE  ifsccode is null and finalRemark not in ('No Mandate','Other than COI')");
 
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set finalRemark = 'Discrepancy' where remark='Discrepancy'");
@@ -689,6 +701,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update payoutfile set current_Status = 'DATA ENTRY POOL',  flag='Y', remark='DataEntryPool',finalRemark=null where Contract_Status in ('MWPA Case' , 'Death Case')  and remark not in('No Action','No Mandate')");
 
+		
 			// ==================New Data entry spool query added on 22-10-2024
 			// END======================================
 
