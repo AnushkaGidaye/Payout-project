@@ -10270,8 +10270,8 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 				}
 
-// 				   				   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getCount());
-// 				   				   										 //System.out.println("Ageing value: " + RegPenRemIcCAChList.get(indx).getAgeing());
+             System.out.println("Ageing value: " + RegPenResOthDaList.get(indx).getCount());
+             System.out.println("Ageing value: " + RegPenResOthDaList.get(indx).getAgeing());
 
 				if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
 					dRegpenOthdas15 += RegPenResOthDaList.get(indx).getCount();
@@ -10331,10 +10331,12 @@ public class FinopsMisControllerExport implements ExportProcessor {
 				headerCellRegPenOthda4
 						.setCellValue(dRegpenOthdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
 				headerCellRegPenOthda4.setCellStyle(styleRighAlign);
+				
 
 				headerCellRegPenOthda5
 						.setCellValue(dRegpenOthdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 				headerCellRegPenOthda5.setCellStyle(styleRighAlign);
+				
 
 				headerCellRegPenOthda6
 						.setCellValue(dRegpenOthdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));

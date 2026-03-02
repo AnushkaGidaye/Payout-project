@@ -316,6 +316,11 @@ public class ChequeMisExport implements ExportProcessor {
 		XSSFCell headerCell42 = rowHeader.createCell(41);
 		XSSFCell headerCell43 = rowHeader.createCell(42);
 		XSSFCell headerCell44 = rowHeader.createCell(43);
+		XSSFCell headerCell45 = rowHeader.createCell(44);
+		XSSFCell headerCell46 = rowHeader.createCell(45);
+		XSSFCell headerCell47 = rowHeader.createCell(46);
+
+
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -409,7 +414,7 @@ public class ChequeMisExport implements ExportProcessor {
 		headerCell20.setCellValue("Reason");
 		headerCell20.setCellStyle(style);
 
-		headerCell21.setCellValue("Base PRN");
+		headerCell21.setCellValue("New PRN");
 		headerCell21.setCellStyle(style);
 
 		headerCell22.setCellValue("Account No");
@@ -425,12 +430,6 @@ public class ChequeMisExport implements ExportProcessor {
 		headerCell25.setCellStyle(style);
 
 		
-		headerCell24.setCellValue("NM Code");
-		headerCell24.setCellStyle(style);
-
-		headerCell25.setCellValue("Mode");
-		headerCell25.setCellStyle(style);
-
 		headerCell26.setCellValue("Client No");
 		headerCell26.setCellStyle(style);
 
@@ -461,32 +460,46 @@ public class ChequeMisExport implements ExportProcessor {
 		headerCell35.setCellValue("Pymnt Reason");
 		headerCell35.setCellStyle(style);
 
-		headerCell36.setCellValue("Repat alert");
+		
+		headerCell36.setCellValue("Hold Realease Date");
 		headerCell36.setCellStyle(style);
 
-		headerCell37.setCellValue("Rs.1 Credit Remarks");
+		
+		headerCell37.setCellValue("Hold Disc");
 		headerCell37.setCellStyle(style);
 
-		headerCell38.setCellValue("Rs.1 checking name");
+		headerCell38.setCellValue("Repat alert");
 		headerCell38.setCellStyle(style);
 
-		headerCell39.setCellValue("Indicator");
+		headerCell39.setCellValue("Rs.1 Credit Remarks");
 		headerCell39.setCellStyle(style);
 
-		headerCell40.setCellValue("hold");
+		headerCell40.setCellValue("Rs.1 checking name");
 		headerCell40.setCellStyle(style);
-
-		headerCell41.setCellValue("Hold Call id");
+		
+		headerCell41.setCellValue("OVD Document");
 		headerCell41.setCellStyle(style);
 
-		headerCell42.setCellValue("CALL_ID");
+		headerCell42.setCellValue("Indicator");
 		headerCell42.setCellStyle(style);
-
-		headerCell43.setCellValue("CALLDESC");
+		
+		headerCell43.setCellValue("Authdate");
 		headerCell43.setCellStyle(style);
 
-		headerCell44.setCellValue("Department");
+		headerCell44.setCellValue("hold");
 		headerCell44.setCellStyle(style);
+
+		headerCell45.setCellValue("Hold Call id");
+		headerCell45.setCellStyle(style);
+
+//		headerCell42.setCellValue("CALL_ID");
+//		headerCell42.setCellStyle(style);
+
+		headerCell46.setCellValue("CALLDESC");
+		headerCell46.setCellStyle(style);
+
+		headerCell47.setCellValue("Department");
+		headerCell47.setCellStyle(style);
 		
 //		List<ChequeReprocessingModel> transactionList = chequeRepo.chequeMisfile(startdate, enddate);
 		List<ChequeReprocessingModel> transactionList = chequeRepo.chequeMisfile();
@@ -529,15 +542,20 @@ public class ChequeMisExport implements ExportProcessor {
 			XSSFCell amount = empDataRow.createCell(32);
 			XSSFCell status2 = empDataRow.createCell(33);
 			XSSFCell paymentReason = empDataRow.createCell(34);
-			XSSFCell repatAlert = empDataRow.createCell(35);
-			XSSFCell OneRsCreditRemarks = empDataRow.createCell(36);
-			XSSFCell OneRsCheckingName = empDataRow.createCell(37);
-			XSSFCell indicator = empDataRow.createCell(38);
-			XSSFCell holdReason = empDataRow.createCell(39);
-			XSSFCell holdCallid = empDataRow.createCell(40);
-			XSSFCell CallID = empDataRow.createCell(41);
-			XSSFCell callDescHold = empDataRow.createCell(42);
-			XSSFCell department = empDataRow.createCell(43);
+			XSSFCell holdRealeaseDate = empDataRow.createCell(35);
+			XSSFCell holdDisc = empDataRow.createCell(36);
+			XSSFCell repatAlert = empDataRow.createCell(37);
+			XSSFCell OneRsCreditRemarks = empDataRow.createCell(38);
+			XSSFCell OneRsCheckingName = empDataRow.createCell(39);
+			XSSFCell ovdDocument = empDataRow.createCell(40);
+            XSSFCell indicator = empDataRow.createCell(41);
+			XSSFCell authdate = empDataRow.createCell(42);
+            XSSFCell holdReason = empDataRow.createCell(43);
+            XSSFCell holdCallid = empDataRow.createCell(44);
+//			XSSFCell CallID = empDataRow.createCell(44);
+			XSSFCell callDescHold = empDataRow.createCell(45);
+			XSSFCell department = empDataRow.createCell(46);
+			
 
 
 
@@ -561,7 +579,9 @@ public class ChequeMisExport implements ExportProcessor {
 			owner.setCellValue(transactionList.get(row - 1).getOwnershhip());
 			status.setCellValue(transactionList.get(row - 1).getStatus());
 			reason.setCellValue(transactionList.get(row - 1).getDiscrepancyTag());
-			basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
+			holdRealeaseDate.setCellValue(transactionList.get(row - 1).getHoldRealeaseDate());
+            holdDisc.setCellValue(transactionList.get(row - 1).getHoldDisc());
+            basePrn.setCellValue(transactionList.get(row - 1).getBasePrn());
 			accountNo.setCellValue(transactionList.get(row - 1).getAccountNo());
 			ifscCode.setCellValue(transactionList.get(row - 1).getIfscCode());
 			nMCode.setCellValue(transactionList.get(row - 1).getnMCode());
@@ -579,10 +599,12 @@ public class ChequeMisExport implements ExportProcessor {
 			repatAlert.setCellValue(transactionList.get(row - 1).getRepatalert());
 			OneRsCreditRemarks.setCellValue(transactionList.get(row - 1).getOneRsCreditRemarks());
 			OneRsCheckingName.setCellValue(transactionList.get(row - 1).getOneRsCheckingName());
-			indicator.setCellValue(transactionList.get(row - 1).getIndicator());
-			holdReason.setCellValue(transactionList.get(row - 1).getHoldReason());
+			ovdDocument.setCellValue(transactionList.get(row - 1).getOvdDocument());
+            indicator.setCellValue(transactionList.get(row - 1).getIndicator());
+			authdate.setCellValue(transactionList.get(row - 1).getAuthDate());
+            holdReason.setCellValue(transactionList.get(row - 1).getHoldReason());
 			holdCallid.setCellValue(transactionList.get(row - 1).getHoldCallid());
-			CallID.setCellValue(transactionList.get(row - 1).getAdsc07());
+//			CallID.setCellValue(transactionList.get(row - 1).getAdsc07());
 			callDescHold.setCellValue(transactionList.get(row - 1).getCallDescHold());
 			department.setCellValue(transactionList.get(row - 1).getDepartment());
 
@@ -606,6 +628,8 @@ public class ChequeMisExport implements ExportProcessor {
 			owner.setCellStyle(style1);
 			status.setCellStyle(style1);
 			reason.setCellStyle(style1);
+			holdRealeaseDate.setCellStyle(style1);
+			holdDisc.setCellStyle(style1);
 			basePrn.setCellStyle(style1);
 			accountNo.setCellStyle(style1);
 			ifscCode.setCellStyle(style1);
@@ -624,10 +648,12 @@ public class ChequeMisExport implements ExportProcessor {
 			repatAlert.setCellStyle(style1);
 			OneRsCreditRemarks.setCellStyle(style1);
 			OneRsCheckingName.setCellStyle(style1);
-			indicator.setCellStyle(style1);
-			holdReason.setCellStyle(style1);
+			ovdDocument.setCellStyle(style1);
+            indicator.setCellStyle(style1);
+			authdate.setCellStyle(style1);
+            holdReason.setCellStyle(style1);
 			holdCallid.setCellStyle(style1);
-			CallID.setCellStyle(style1);
+//			CallID.setCellStyle(style1);
 			callDescHold.setCellStyle(style1);
 			department.setCellStyle(style1);
 

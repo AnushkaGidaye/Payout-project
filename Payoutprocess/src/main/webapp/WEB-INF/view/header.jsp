@@ -736,16 +736,16 @@
 											<!-- 																<option>Vendor Bifurcation</option> -->
 											<!-- 																<option>LPPS File</option> -->
 											<!-- 																<option>Assign By me</option> -->
-											<option>Hold File</option>
+<!-- 											<option>Hold File</option> -->
 											<!-- 																<option>Assign to Finops</option> -->
-											<option>TOT Cheque</option>
-											<option>TOT Electronic</option>
+<!-- 											<option>TOT Cheque</option> -->
+<!-- 											<option>TOT Electronic</option> -->
 											<option>NewBankMergeList</option>
-											<option>DisbursalSpoolFile9AM</option>
-											<option>DisbursalSpoolFile4PM</option>
-											<option>DisbursalSpoolFile6PM</option>
-											<option>DisbursalSpoolFile8PM</option>
-											<option>DisbursalTotFile</option>
+<!-- 											<option>DisbursalSpoolFile9AM</option> -->
+<!-- 											<option>DisbursalSpoolFile4PM</option> -->
+<!-- 											<option>DisbursalSpoolFile6PM</option> -->
+<!-- 											<option>DisbursalSpoolFile8PM</option> -->
+<!-- 											<option>DisbursalTotFile</option> -->
 											<option>Aging</option>
 											<option>CNCSPC</option>
 											<option>Base file</option>
@@ -775,10 +775,10 @@
 											</tr>
 										</table>
 									</form>
-									<form action="../Upload/uplHdlFile" method="post">
-										<button id="holdbtn" name="btnVal" class="upload"
-											value="btnVal">Upload File</button>
-									</form>
+<%-- 									<form action="../Upload/uplHdlFile" method="post"> --%>
+<!-- 										<button id="holdbtn" name="btnVal" class="upload" -->
+<!-- 											value="btnVal">Upload File</button> -->
+<%-- 									</form> --%>
 
 									<form action="../Upload/uplcncFile" method="post">
 										<button id="cncbtn" name="cncVal" class="upload"
@@ -794,70 +794,70 @@
 											value="IBankcncVal">Upload File</button>
 									</form>
 
-									<form action="../Upload/upltotElectrFile" method="post">
-										<button id="totelcbtn" name="eleVal" class="upload"
-											value="eleVal">Upload File</button>
-									</form>
+<%-- 									<form action="../Upload/upltotElectrFile" method="post"> --%>
+<!-- 										<button id="totelcbtn" name="eleVal" class="upload" -->
+<!-- 											value="eleVal">Upload File</button> -->
+<%-- 									</form> --%>
 
-									<form action="../Upload/upltotChequeFile" method="post">
-										<button id="totcheqbtn" name="cheqVal" class="upload"
-											value="cheqVal">Upload File</button>
-									</form>
-									<form action="../Upload/upldisSpoolFile" method="post" id="disbtn">
+<%-- 									<form action="../Upload/upltotChequeFile" method="post"> --%>
+<!-- 										<button id="totcheqbtn" name="cheqVal" class="upload" -->
+<!-- 											value="cheqVal">Upload File</button> -->
+<%-- 									</form> --%>
+<%-- 									<form action="../Upload/upldisSpoolFile" method="post" id="disbtn"> --%>
 
 
-										<button  name="dis9Val" class="upload"
-											value="dis9Val">Upload File</button>
+<!-- 										<button  name="dis9Val" class="upload" -->
+<!-- 											value="dis9Val">Upload File</button> -->
 											
-											<select id="disbursalTime" name="spool">
-											<option value="">--Select--</option>
-											<option value="9AM">9 AM</option>
-										</select>
-									  <input type="date" name="disbursalDate" id="disbursalDate" />
+<!-- 											<select id="disbursalTime" name="spool"> -->
+<!-- 											<option value="">--Select--</option> -->
+<!-- 											<option value="9AM">9 AM</option> -->
+<!-- 										</select> -->
+<!-- 									  <input type="date" name="disbursalDate" id="disbursalDate" /> -->
 
 
-									</form>
+<%-- 									</form> --%>
 									
-									<form action="../Upload/upldisSpool4PmFile" method="post" id="dis4btn">
-										<button  name="disVal" class="upload"
-											value="disVal">Upload File</button>
+<%-- 									<form action="../Upload/upldisSpool4PmFile" method="post" id="dis4btn"> --%>
+<!-- 										<button  name="disVal" class="upload" -->
+<!-- 											value="disVal">Upload File</button> -->
 											
-											<select id="disbursalTime" name="spool">
-											<option value="">--Select--</option>
-											<option value="4PM">4 PM</option>
-										</select>
-									  <input type="date" name="disbursalDate" id="disbursalDate" />
-									</form>
+<!-- 											<select id="disbursalTime" name="spool"> -->
+<!-- 											<option value="">--Select--</option> -->
+<!-- 											<option value="4PM">4 PM</option> -->
+<!-- 										</select> -->
+<!-- 									  <input type="date" name="disbursalDate" id="disbursalDate" /> -->
+<%-- 									</form> --%>
 									
-									<form action="../Upload/upldisSpool6PmFile" method="post" id="dis6btn">
-										<button  name="disVal" class="upload"
-											value="disVal">Upload File</button>
+<%-- 									<form action="../Upload/upldisSpool6PmFile" method="post" id="dis6btn"> --%>
+<!-- 										<button  name="disVal" class="upload" -->
+<!-- 											value="disVal">Upload File</button> -->
 											
-											<select id="disbursalTime" name="spool">
-											<option value="">--Select--</option>
-											<option value="6PM">6 PM</option>
-										</select>
-									  <input type="date" name="disbursalDate" id="disbursalDate" />
-									</form>
+<!-- 											<select id="disbursalTime" name="spool"> -->
+<!-- 											<option value="">--Select--</option> -->
+<!-- 											<option value="6PM">6 PM</option> -->
+<!-- 										</select> -->
+<!-- 									  <input type="date" name="disbursalDate" id="disbursalDate" /> -->
+<%-- 									</form> --%>
 									
 									
-									<form action="../Upload/upldisSpool8PmFile" method="post" id="dis8btn"  >
-										<button name="disVal" class="upload"
-											value="disVal">Upload File</button>
-											<select id="disbursalTime" name="spool">
-											<option value="">--Select--</option>
-											<option value="8PM">8 PM</option>
-											</select>
-                                  <input type="date" name="disbursalDate" id="disbursalDate" />
+<%-- 									<form action="../Upload/upldisSpool8PmFile" method="post" id="dis8btn"  > --%>
+<!-- 										<button name="disVal" class="upload" -->
+<!-- 											value="disVal">Upload File</button> -->
+<!-- 											<select id="disbursalTime" name="spool"> -->
+<!-- 											<option value="">--Select--</option> -->
+<!-- 											<option value="8PM">8 PM</option> -->
+<!-- 											</select> -->
+<!--                                   <input type="date" name="disbursalDate" id="disbursalDate" /> -->
 											
-									</form>
+<%-- 									</form> --%>
 									
 									
 									
-									<form action="../Upload/upldisTotFile" method="post">
-										<button id="distotbtn" name="distotVal" class="upload"
-											value="distotVal">Upload File</button>
-									</form>
+<%-- 									<form action="../Upload/upldisTotFile" method="post"> --%>
+<!-- 										<button id="distotbtn" name="distotVal" class="upload" -->
+<!-- 											value="distotVal">Upload File</button> -->
+<%-- 									</form> --%>
 									<form action="../Upload/uplBaseFile" method="post">
 										<button id="basebtn" name="recbaseVal" class="upload"
 											value="recbaseVal">Upload File</button>
@@ -985,11 +985,132 @@
 									Refund</a>
 
 							</div>
+							
+							
+														<br> <br>
+							<div align="center">
+
+								<h2 class="successmsg">${validationMessage }</h2>
+								<h2 class="notsuccessmsg">${notvalidationMessage }</h2>
+
+								<div align="center">
+									<form action="../Upload/uploadfilecncbased" name="excel"
+										enctype="multipart/form-data">
+										Select File: <select name="dropdownfiles" id="disChoice">
+											<option>select</option>
+                                            <option>Hold File</option>
+											<option>TOT Cheque</option>
+											<option>TOT Electronic</option>
+											<option>DisbursalSpoolFile9AM</option>
+											<option>DisbursalSpoolFile4PM</option>
+											<option>DisbursalSpoolFile6PM</option>
+											<option>DisbursalSpoolFile8PM</option>
+											<option>DisbursalTotFile</option>
+
+
+
+
+
+
+
+										</select>
+
+
+
+										<table>
+											<tr>
+												<td><b><input type="file" name="file" class="file"
+														id="choose" /></b></td>
+
+												<td><b> <!-- <input type="submit"  name="file" 
+        																class="file" /> -->
+												</b></td>
+												<td class="mytest"><b> <input type="submit"
+														id="upload" class="upload" formmethod="post"
+														value="Upload File"></b></td>
+											</tr>
+										</table>
+									</form>
+									
+									<form action="../Upload/uplHdlFile" method="post">
+										<button id="holdbtn" name="btnVal" class="upload"
+											value="btnVal">Upload File</button>
+									</form>
+
+									<form action="../Upload/upltotElectrFile" method="post">
+										<button id="totelcbtn" name="eleVal" class="upload"
+											value="eleVal">Upload File</button>
+									</form>
+
+									<form action="../Upload/upltotChequeFile" method="post">
+										<button id="totcheqbtn" name="cheqVal" class="upload"
+											value="cheqVal">Upload File</button>
+									</form>
+									
+									<form action="../Upload/upldisSpoolFile" method="post" id="disbtn">
+                                            <button  name="dis9Val" class="upload"
+											value="dis9Val">Upload File</button>
+											
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="9AM">9 AM</option>
+										</select>
+									  <input type="date" name="disbursalDate" id="disbursalDate" />
+                                    </form>
+                                    
+									
+									<form action="../Upload/upldisSpool4PmFile" method="post" id="dis4btn">
+										<button  name="disVal" class="upload"
+											value="disVal">Upload File</button>
+											
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="4PM">4 PM</option>
+										</select>
+									  <input type="date" name="disbursalDate" id="disbursalDate" />
+									</form>
+									
+									
+									<form action="../Upload/upldisSpool6PmFile" method="post" id="dis6btn">
+										<button  name="disVal" class="upload"
+											value="disVal">Upload File</button>
+											
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="6PM">6 PM</option>
+										</select>
+									  <input type="date" name="disbursalDate" id="disbursalDate" />
+									</form>
+									
+									
+									<form action="../Upload/upldisSpool8PmFile" method="post" id="dis8btn"  >
+										<button name="disVal" class="upload"
+											value="disVal">Upload File</button>
+											<select id="disbursalTime" name="spool">
+											<option value="">--Select--</option>
+											<option value="8PM">8 PM</option>
+											</select>
+                                  <input type="date" name="disbursalDate" id="disbursalDate" />
+								   </form>
+									
+									
+									
+									<form action="../Upload/upldisTotFile" method="post">
+										<button id="distotbtn" name="distotVal" class="upload"
+											value="distotVal">Upload File</button>
+									</form>
+						
+
+
+								</div>
+
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div></li>
+		
 	<li class="nav-item dropdown dropdown-mega position-static"><a
 		class="nav-link1 dropdown-toggle" href="#" data-bs-toggle="dropdown"
 		data-bs-auto-close="outside">&#128183; <b>Reversal Reprocess </b>

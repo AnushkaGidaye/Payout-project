@@ -84,13 +84,30 @@ th {
 }
 
 .vertical-btns {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px; /* space between buttons */
-    margin-top: 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px; /* space between buttons */
+	margin-top: 10px;
 }
 
+.main-container {
+	display: flex;
+	justify-content: space-between; /* left-center-right spacing */
+	align-items: center; /* vertically center */
+	padding: 20px;
+}
+
+/* .vertical-btns { */
+/*     display: flex; */
+/*     flex-direction: column; /* buttons vertical */
+* /
+	/*     gap: 10px; */
+	/* } */ 
+
+.center-btn {
+	text-align: center;
+}
 </style>
 </head>
 <body>
@@ -121,30 +138,65 @@ th {
 						class="exebtn">Discrepancy</button>
 					<button formaction="../Exfileupload/MWPAAssignee" formmethod="get"
 						class="exebtn">MWPA & Assignee</button>
-					<button formaction="../Exfileupload/excuteQueryEx" formmethod="get"
-						class="exebtn">Ex-Refund Amt validation</button>
+					<!-- 					<button formaction="../Exfileupload/excuteQueryEx" formmethod="get" -->
+					<!-- 						class="exebtn">Ex-Refund Amt validation</button> -->
 				</div>
 
+				<div class="main-container">
 
-				<div class="vertical-btns">
-					<button formaction="../ExRefundP/exportfile" formmethod="post"
-					name="dropdown"	class="mybutton2"  value="Download Report">Ex-RefundExport 9AM</button>
 
-					<button formaction="../ExRefundP/exportfile4" formmethod="post" name="dropdown4"	
-						class="mybutton2" value="Download Report">Ex-RefundExport 4PM</button>
+					<!-- Left Side -->
+					<div class="vertical-btns">
+						<button formaction="../Exfileupload/upldisSpoolFile" formmethod="post"
+							name="dis9Val" class="upload" value="disVal">Disbursalspool9AM</button>
 
-					<button formaction="../Exfileupload/exportfile6" formmethod="post" name="dropdown6"	
-						class="mybutton2" value="Download Report">Ex-RefundExport 6PM</button>
+						<select id="disbursalTime" name="spool">
+							<option value="">--Select--</option>
+							<option value="9AM">9 AM</option>
+						</select> <input type="date" name="disbursalDate" id="disbursalDate" />
 
-					<button formaction="../Exfileupload/exportfile8" formmethod="post" name="dropdown8"
-						class="mybutton2" value="Download Report">Ex-RefundExport 8PM</button>
+
+						<button formaction="../Upload/upldisSpool4PmFile"
+							formmethod="post" name="disVal" class="upload" value="disVal">Disbursalspool4PM</button>
+
+						<button formaction="../Upload/upldisSpool6PmFile"
+							formmethod="post" name="disVal" class="upload" value="disVal">Disbursalspool6PM</button>
+
+						<button formaction="../Upload/upldisSpool8PmFile"
+							formmethod="post" name="disVal" class="upload" value="disVal">Disbursalspool8PM</button>
+					</div>
+
+
+					<div align="center-btn">
+						<button formaction="../Exfileupload/excuteQueryEx"
+							formmethod="get" class="exebtn">Ex-Refund Amt validation</button>
+
+					</div>
+
+
+
+
+
+					<div class="vertical-btns">
+						<button formaction="../ExRefundP/exportfile" formmethod="post"
+							name="dropdown" class="mybutton2" value="Download Report">Ex-RefundExport
+							9AM</button>
+
+						<button formaction="../ExRefundP/exportfile4" formmethod="post"
+							name="dropdown4" class="mybutton2" value="Download Report">Ex-RefundExport
+							4PM</button>
+
+						<button formaction="../Exfileupload/exportfile6" formmethod="post"
+							name="dropdown6" class="mybutton2" value="Download Report">Ex-RefundExport
+							6PM</button>
+
+						<button formaction="../Exfileupload/exportfile8" formmethod="post"
+							name="dropdown8" class="mybutton2" value="Download Report">Ex-RefundExport
+							8PM</button>
+					</div>
+
+
 				</div>
-
-
-
-
-
-
 
 
 

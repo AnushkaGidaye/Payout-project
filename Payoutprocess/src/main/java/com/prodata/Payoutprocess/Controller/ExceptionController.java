@@ -12,12 +12,14 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.prodata.Payoutprocess.Service.CncFileExportService;
 import com.prodata.Payoutprocess.Service.impl.ExceptionServiceImpl;
+import com.prodata.Payoutprocess.UploadSP.UplServiceImpl;
 import com.prodata.Payoutprocess.model.FileDetails;
 import com.prodata.Payoutprocess.model.UserModel;
 import com.prodata.Payoutprocess.repo.ExceptionAssigneeMWPARepo;
@@ -46,6 +48,13 @@ public class ExceptionController {
 	
 	@Autowired
 	ExceptionRepoImpl excption;
+	
+	@Autowired
+	JdbcTemplate Jdbctemplate;
+
+	@Autowired
+	UplServiceImpl uplserviceimpl;
+
 
 	
 	
@@ -577,6 +586,66 @@ public class ExceptionController {
 	
 	
 }
+	
+	
+	@PostMapping("/upldisSpoolFile")
+	public String upldisSpoolFile(Model m, @RequestParam("dis9Val") String dis9Val, @RequestParam("disbursalDate") String spoolDate, @RequestParam("spool") String spool,HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String userName = user.getEmpid();
+		
+		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
+
+			m.addAttribute("validationMessage", "Please select Date and Time before upload");
+			return "Exception";
+		}
+
+		String tableName = "tbl_disbursalspool9AM";
+
+		if (dis9Val.contains("dis9Val")) {
+
+			int i;
+			i = uplserviceimpl.uplDisSpool();
+			
+			uplserviceimpl.insertSpoolData(tableName, spoolDate, spool);
+
+
+			Jdbctemplate.update(
+					"update [payout].[dbo].[tbl_disbursalspool9AM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+
+			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool9AM] set upl_name = '" + userName + "'");
+			Jdbctemplate.update(
+					"INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
+
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
+//					+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_ClientMergerdisbursalspool] c WHERE c.REQNNO = d.REQNNO )");
+
+//			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
+
+//
+//			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag9AM='Y'  where SpoolFlag9AM is null");
+
+//			Jdbctemplate.update("DELETE FROM [tbl_ClientMergerdisbursalspool] WHERE   SpoolFlag9AM='Y'  and  CAST(upl_date AS DATE) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE)");
+
+//			Jdbctemplate.update("delete from tbl_ClientMergerdisbursalspool where upl_date !=(select MAX (upl_date) from tbl_ClientMergerdisbursalspool where SpoolFlag9AM='Y')");
+
+			if (i == 2) {
+			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile9AM and file format must be .xlsx");
+			    
+			    return "Exception";
+			}
+			if (i == 1) {
+				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded sucessfully");
+			} else {
+				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded Unsucessfully");
+			}
+
+		}
+
+		return "Exception";
+	}
+
 	
 
 }
