@@ -520,10 +520,11 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update("update tbl_surrender set Hold_Status = null");
 
-			jdbctemplate.update("update tbl_surrender set holdsubtype = null, holdcallid = null, holdReason = null ");
+			jdbctemplate.update(
+					"update tbl_surrender set holdsubtype = null, holdcallid = null, holdReason = null, holdflag= null ");
 
 			jdbctemplate.update(
-					"update a set a.holdcallid = b.[call id], a.holdReason = b.subtype, a.holdsubtype = b.department, a.Hold_till_date = b.[till date]  from tbl_surrender a, holdfile b where a.policyno=b.[contract no]");
+					"update a set a.holdcallid = b.[call id], a.holdReason = b.subtype, a.holdsubtype = b.department, a.Hold_till_date = b.[till date] , a.holdflag='Y' from tbl_surrender a, holdfile b where a.policyno=b.[contract no]");
 
 //			jdbctemplate.update("truncate table [holdfileSurrender_TOF]");
 //
