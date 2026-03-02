@@ -46,7 +46,7 @@ public class ChequeUploadServiceImpl implements ChequeUploadService {
 
 	@Override
 	public void insert_payoutContractLevel(String contractno, String assigneId, String assigneName, String clientNumber,
-			String policyStatus, Double suspensAmt, String custFullName, String custIndicator, BigInteger dateOfDeath,
+			String policyStatus, Double suspensAmt, String custFullName, String custIndicator, String dateOfDeath,
 			List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("contractno", contractno);

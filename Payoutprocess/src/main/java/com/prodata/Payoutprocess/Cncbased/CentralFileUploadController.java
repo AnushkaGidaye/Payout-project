@@ -304,6 +304,23 @@ public class CentralFileUploadController {
 
 			int i;
 			i = uplserviceimpl.upltotElec();
+			
+			
+			String invalidDateQuery =
+			        "SELECT COUNT(*) FROM [payout].[dbo].[tbl_TotElectronic] " +
+			        "WHERE " +
+			        "TRY_CONVERT(date, AuthDate, 105) IS NULL OR " +
+			        "TRY_CONVERT(date, [Date], 105) IS NULL OR " +
+			        "TRY_CONVERT(date, DisbursalDate, 105) IS NULL OR " +
+			        "TRY_CONVERT(date, PayDate, 105) IS NULL";
+
+			Integer invalidCount = Jdbctemplate.queryForObject(invalidDateQuery, Integer.class);
+
+			if (invalidCount != null && invalidCount > 0) {
+			    m.addAttribute("validationMessage",
+			            "Date format please check. Required format is DD-MM-YYYY (e.g. 09-02-2026)");
+			    return "header";
+			}
 
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_TotElectronic] set DisbursalDate='Hold' where FinalRemark in ('HOLD FOR SAMPLING/EXCEPTION','HOLD FOR EXCEPTION','HOLD FOR SAMPLING','HOLD IN CORDYS','SAMPLING OK BUT TDS PENDING')");
@@ -334,6 +351,9 @@ public class CentralFileUploadController {
 
 		return "header";
 	}
+	
+	
+	
 
 	@PostMapping("/upltotChequeFile")
 	public String upltotChequeFile(Model m, @RequestParam("cheqVal") String cheqVal, HttpSession s) {
@@ -345,6 +365,21 @@ public class CentralFileUploadController {
 
 			int i;
 			i = uplserviceimpl.upltotcheq();
+			
+			String invalidDateQuery =
+			        "SELECT COUNT(*) FROM [payout].[dbo].[tbl_totcheque] " +
+			        "WHERE " +
+			        "TRY_CONVERT(date, PAYDATE, 105) IS NULL OR " +
+			        "TRY_CONVERT(date, [AuthDate], 105) IS NULL"; 
+			       
+
+			Integer invalidCount = Jdbctemplate.queryForObject(invalidDateQuery, Integer.class);
+
+			if (invalidCount != null && invalidCount > 0) {
+			    m.addAttribute("validationMessage",
+			            "Date format please check. Required format is DD-MM-YYYY (e.g. 09-02-2026)");
+			    return "header";
+			}
 
 //			Jdbctemplate.update("UPDATE [payout].[dbo].[tbl_totcheque] SET PrintingDate = FORMAT(CONVERT(datetime, PrintingDate,120),'dd-MM-yyyy') where PrintingDate !='Reverse'");
 //			Jdbctemplate.update("UPDATE [payout].[dbo].[tbl_totcheque] SET DispatchDate = FORMAT(CONVERT(datetime, DispatchDate), 'dd-MM-yyyy') where DispatchDate !='Reversed'");

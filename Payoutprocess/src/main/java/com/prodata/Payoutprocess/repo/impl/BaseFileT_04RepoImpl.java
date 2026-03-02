@@ -440,7 +440,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
-						+ "[T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? ,  T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log')",
+						+ "[T04_KYCName] = ? , [T04_bankProof_Name] = ? , [T04_namediscripancy] = ? , [T04_discripancyreason] = ? , [T04_assignto] = ? , [T04_ProcessDate] = ? ,  T04_Flag = 'Y' , status = ? ,  T04_finalRemarks='Discrepancy' , T04_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 						coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
 						coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
@@ -466,7 +466,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
-						+ "T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log')",
+						+ "T04_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T04_finalRemarks = 'OK TO PROCESS ONE RS',  T04_Flag = 'Y' , [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 						coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
 						coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 						coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
@@ -477,7 +477,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T04_finalRemarks = 'Partial OK',  T04_Flag = 'Y',"
 						+ "T04_AccNo=? ,T04_sheet_BeneName=?,  T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,"
-								+ " [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log')",
+								+ " [T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 						coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
 						coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
@@ -488,7 +488,7 @@ public class BaseFileT_04RepoImpl implements BaseFileT_04Repo {
 
 				jdbctemplate.update(
 						" Update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks ='Need To Be Check' , [current_Status] = 'REONE PENDING' , T04_finalRemarks = 'Need To Be Check',  T04_Flag = 'Y' ,T04_AccNo = ? , T04_sheet_BeneName=?, "
-								+ " T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,[T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log')",
+								+ " T04_bank_remark=?,T04_bank_status=?,T04_onersaccno=?,T04_onersifsc=?,[T04_assignto] = ? , [T04_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T04_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 								coinitiated.getT04_AccNo(), coinitiated.getT04_sheet_BeneName(), coinitiated.getBankRemarks(),
 								coinitiated.getBankStatus(), coinitiated.getT04_onersaccno(), coinitiated.getT04_onersifsc(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
