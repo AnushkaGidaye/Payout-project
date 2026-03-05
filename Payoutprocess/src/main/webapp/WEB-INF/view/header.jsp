@@ -981,7 +981,7 @@
 
 							<div class="col-sm-2 col-md-2">
 
-								<a class="custom" href="#" data-bs-auto-close="outside">Web
+								<a class="custom" href="../Webreversal/getwebreversalPage" data-bs-auto-close="outside">Web
 									Refund</a>
 
 							</div>
