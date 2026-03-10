@@ -94,6 +94,12 @@ public class ChequeUploadController {
 //				e.printStackTrace();
 //			}
 
+		} else if ("FCPD BO".equalsIgnoreCase(dropdownfiles)) {   
+
+
+			fileProcessor = context.getBean(FCPDBoUplContro.class);
+
+
 		} else if ("MWPA Query".equalsIgnoreCase(dropdownfiles)) { 
 
 			fileProcessor = context.getBean(MWPAQueryUpload.class);
@@ -167,6 +173,9 @@ public class ChequeUploadController {
 		}else if ("SENT TO DATA ENTRY".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(ChqAssignmentResolveCon.class);
+		}else if ("Assignment Checking Resolved".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqAssignmentResolveCon.class);
 		}
 		
 		
@@ -188,6 +197,10 @@ public class ChequeUploadController {
 		} else if (response.equals("prnrequire sucess")) {
 
 			model.addAttribute("validationMessage", "PRN req File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("Fcpdsucess")) {
+
+			model.addAttribute("validationMessage", "FCPD BO File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("cheque tot sucess")) {
 
@@ -275,6 +288,10 @@ public class ChequeUploadController {
 		} else if (response.equals("AssignmetResolveSucess")) {
 
 			model.addAttribute("validationMessage", "SENT DATA ENTRY  File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("AssignmetSucess")) {
+
+			model.addAttribute("validationMessage", "Assignment Checking Resolved  File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("column")) {
 
