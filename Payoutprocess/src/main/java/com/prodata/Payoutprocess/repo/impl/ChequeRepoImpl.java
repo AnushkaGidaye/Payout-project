@@ -1685,6 +1685,43 @@ public class ChequeRepoImpl implements ChequeRepo {
 		});
 
 	}
+	
+	@Override
+	public List<ChequeReprocessingModel> assignmentCheckingResolved(String startdate, String enddate) {
+
+		
+		
+		
+		final String query = "select currentdate,recvddatedateformat,subtype,callcategory,callid,policyno,callsource,policystatusBO,location1,state,calldesc,days,ageing,tatstatus,\r\n"
+				+ "recvdby,callsourceref,prodcode,Ownershhip,status,DiscrepancyTag,BasePrn,AccountNo,IFSCCode,NMCode,Mode,clientNumber,[customer fullname],[assign name],\r\n"
+				+ "[assign id],prn,chequeNo,paymentdate,origamount,procind,paymentreason,HoldRealeaseDate,HoldDisc,RepatAlert,OneRsCreditRemark,OneRsCheckingName,OvdDocument,Indicator,AuthDate,holdReason,\r\n"
+				+ "HoldCallId,HoldCallDesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]";
+
+		System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
+							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
+							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
+							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32),
+							rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37),
+							rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42),
+							rs.getString(43),rs.getString(44),rs.getString(45),rs.getString(46),rs.getString(47));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
 
 	@Override
 	public List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate) {
@@ -1765,7 +1802,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		
 		jdbctemplate.update("delete from [payout].[dbo].[cheque_reprocessing_revalidation] where callcategory='InternalTrackin' and callsource='Finops' and recvdby like '%IPRU%'");
 
-		jdbctemplate.update("UPDATE [cheque_reprocessing_revalidation] SET recvddatedateformat =FORMAT( CONVERT(datetime, recvddatedateformat, 100),'dd-MM-yyyy')");
+		jdbctemplate.update("UPDATE [cheque_reprocessing_revalidation] SET recvddatedateformat =FORMAT( CONVERT(datetime, recvddatedateformat, 100),'dd-MM-yyyy') WHERE TRY_CONVERT(datetime, recvddatedateformat, 100) IS NOT NULL");
 
 
 		jdbctemplate.update(
@@ -1836,6 +1873,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 //		jdbctemplate.update(
 //				"update a set a.prn=b.prn,a.origamount=b.origamount,a.procind=b.procind,a.paymentreason=b.paymentreason, a.paymentdate=b.paymentdate from  [payout].[dbo].[cheque_reprocessing_revalidation]  a ,[payout].[dbo].[prn_reqiure] b  \r\n"
 //						+ "where a.policyno=b.contractnumber and  b.procind='PR' and b.paytype='1'");
+		
 		jdbctemplate.update("UPDATE [payout].[dbo].[cheque_reprocessing_revalidation]\r\n" + "SET\r\n"
 				+ "    prn = tot.prn,\r\n" + "    origamount = tot.origamount,\r\n" + "    procind = tot.procind,\r\n"
 				+ "    paymentreason = tot.paymentreason,\r\n" + "    paymentdate = tot.paymentdate\r\n" + "FROM\r\n"
@@ -1849,9 +1887,15 @@ public class ChequeRepoImpl implements ChequeRepo {
 				+ "            paymentreason,\r\n" + "            paymentdate\r\n" + "    ) tot\r\n" + "WHERE\r\n"
 				+ "    [payout].[dbo].[cheque_reprocessing_revalidation].policyno = tot.contractnumber;");
 
+//		jdbctemplate.update(
+//				"update a set a.prn=b.prn,a.origamount=b.origamount,a.procind=b.procind,a.paymentreason=b.paymentreason, a.paymentdate=b.paymentdate,a.SAScode=b.sacscode,a.SAStype=b.sacstype from  [payout].[dbo].[cheque_reprocessing_revalidation]  a ,[payout].[dbo].[prn_reqiure] b  \r\n"
+//						+ "where a.policyno=b.contractnumber and a.procind is null and  b.procind='RC'");
+		
 		jdbctemplate.update(
 				"update a set a.prn=b.prn,a.origamount=b.origamount,a.procind=b.procind,a.paymentreason=b.paymentreason, a.paymentdate=b.paymentdate,a.SAScode=b.sacscode,a.SAStype=b.sacstype from  [payout].[dbo].[cheque_reprocessing_revalidation]  a ,[payout].[dbo].[prn_reqiure] b  \r\n"
-						+ "where a.policyno=b.contractnumber and a.procind is null and  b.procind='RC'");
+						+ "where a.policyno=b.contractnumber");
+		
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set procind='Recon' where  procind='PR'");
 		jdbctemplate.update(
@@ -2369,7 +2413,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	}
 
-
+	
 	
 	
 //	@Override

@@ -4516,7 +4516,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 					dRegpenOthdas = 0;
 			String remarkRegPenOthdaSub = "";
 
-			List<FinOppsModel> remRegRemIcdaLi = new ArrayList<>();
+			List<FinOppsModel> remRegRemOthdaLi = new ArrayList<>();
 
 			for (int indx = 0; indx < RegPenOthDaList.size(); indx++) {
 
@@ -4529,7 +4529,7 @@ public class FinopsMisControllerExport implements ExportProcessor {
 								String.valueOf(dRegpenOthdas2), String.valueOf(dRegpenOthdas),
 								String.valueOf(dRegpenOthdas15 + dRegpenOthdas11 + dRegpenOthdas7 + dRegpenOthdas5
 										+ dRegpenOthdas2 + dRegpenOthdas));
-						remRegRemIcdaLi.add(regModelPenda);
+						remRegRemOthdaLi.add(regModelPenda);
 
 					}
 
@@ -4567,16 +4567,16 @@ public class FinopsMisControllerExport implements ExportProcessor {
 					String.valueOf(dRegpenOthdas11), String.valueOf(dRegpenOthdas7), String.valueOf(dRegpenOthdas5),
 					String.valueOf(dRegpenOthdas2), String.valueOf(dRegpenOthdas), String.valueOf(dRegpenOthdas15
 							+ dRegpenOthdas11 + dRegpenOthdas7 + dRegpenOthdas5 + dRegpenOthdas2 + dRegpenOthdas));
-			remRegRemIcdaLi.add(regModelPenda);
+			remRegRemOthdaLi.add(regModelPenda);
 
-			Collections.sort(remRegRemIcdaLi, new Comparator<FinOppsModel>() {
+			Collections.sort(remRegRemOthdaLi, new Comparator<FinOppsModel>() {
 				@Override
 				public int compare(FinOppsModel a1, FinOppsModel a2) {
 					return Integer.parseInt(a2.getgTotal()) - Integer.parseInt(a1.getgTotal());
 				}
 			});
 
-			for (FinOppsModel model : remRegRemIcdaLi) {
+			for (FinOppsModel model : remRegRemOthdaLi) {
 
 				XSSFRow rowHeadernros = sheet1.createRow(++prorow);
 				XSSFCell headerCellRegPenOthda = rowHeadernros.createCell(0);
@@ -4592,27 +4592,27 @@ public class FinopsMisControllerExport implements ExportProcessor {
 				headerCellRegPenOthda.setCellStyle(style31);
 
 				headerCellRegPenOthda1
-						.setCellValue(dRegpenOthdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+						.setCellValue(model.getD15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD15())));
 				headerCellRegPenOthda1.setCellStyle(styleRighAlign);
 
 //				headerCellRegPenOthda2.setCellValue(
-//						dRegpenOthdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+//						model.getD11_15().equals("0") ? ""  : formatter.format(Integer.parseInt(model.getD11_15())));
 //				headerCellRegPenOthda2.setCellStyle(styleRighAlign);
 //
 //				headerCellRegPenOthda3
-//						.setCellValue(dRegpenOthdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+//						.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 //				headerCellRegPenOthda3.setCellStyle(styleRighAlign);
 
 				headerCellRegPenOthda4
-						.setCellValue(dRegpenOthdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+						.setCellValue(model.getD5_6().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
 				headerCellRegPenOthda4.setCellStyle(styleRighAlign);
 
 				headerCellRegPenOthda5
-						.setCellValue(dRegpenOthdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+						.setCellValue(model.getD2_4().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
 				headerCellRegPenOthda5.setCellStyle(styleRighAlign);
 
 				headerCellRegPenOthda6
-						.setCellValue(dRegpenOthdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+						.setCellValue(model.getD0_1().equals("0") ? ""  : formatter.format(Integer.parseInt(model.getD0_1())));
 				headerCellRegPenOthda6.setCellStyle(styleRighAlign);
 
 				headerCellRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
@@ -10270,8 +10270,8 @@ public class FinopsMisControllerExport implements ExportProcessor {
 
 				}
 
-             System.out.println("Ageing value: " + RegPenResOthDaList.get(indx).getCount());
-             System.out.println("Ageing value: " + RegPenResOthDaList.get(indx).getAgeing());
+//             System.out.println("Ageing value: " + RegPenResOthDaList.get(indx).getCount());
+//             System.out.println("Ageing value: " + RegPenResOthDaList.get(indx).getAgeing());
 
 				if (RegPenResOthDaList.get(indx).getAgeing().equalsIgnoreCase("> 7 Days")) {
 					dRegpenOthdas15 += RegPenResOthDaList.get(indx).getCount();
@@ -10317,29 +10317,29 @@ public class FinopsMisControllerExport implements ExportProcessor {
 				headerCellRegPenOthda.setCellStyle(style31);
 
 				headerCellRegPenOthda1
-						.setCellValue(dRegpenOthdas15 == 0 ? "" : formatter.format(Integer.parseInt(model.getD15())));
+						.setCellValue(model.getD15().equals("0") ? ""  : formatter.format(Integer.parseInt(model.getD15())));
 				headerCellRegPenOthda1.setCellStyle(styleRighAlign);
 
 //				headerCellRegPenOthda2.setCellValue(
-//						dRegpenOthdas11 == 0 ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
+//						model.getD11_15().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD11_15())));
 //				headerCellRegPenOthda2.setCellStyle(styleRighAlign);
 //
 //				headerCellRegPenOthda3
-//						.setCellValue(dRegpenOthdas7 == 0 ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
+//						.setCellValue(model.getD7_10().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD7_10())));
 //				headerCellRegPenOthda3.setCellStyle(styleRighAlign);
 
 				headerCellRegPenOthda4
-						.setCellValue(dRegpenOthdas5 == 0 ? "" : formatter.format(Integer.parseInt(model.getD5_6())));
+						.setCellValue(model.getD5_6().equals("0") ? ""  : formatter.format(Integer.parseInt(model.getD5_6())));
 				headerCellRegPenOthda4.setCellStyle(styleRighAlign);
 				
 
 				headerCellRegPenOthda5
-						.setCellValue(dRegpenOthdas2 == 0 ? "" : formatter.format(Integer.parseInt(model.getD2_4())));
+						.setCellValue(model.getD2_4().equals("0") ? ""  : formatter.format(Integer.parseInt(model.getD2_4())));
 				headerCellRegPenOthda5.setCellStyle(styleRighAlign);
 				
 
 				headerCellRegPenOthda6
-						.setCellValue(dRegpenOthdas == 0 ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
+						.setCellValue(model.getD0_1().equals("0") ? "" : formatter.format(Integer.parseInt(model.getD0_1())));
 				headerCellRegPenOthda6.setCellStyle(styleRighAlign);
 
 				headerCellRegPenOthda7.setCellValue(formatter.format(Integer.parseInt(model.getgTotal())));
