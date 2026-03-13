@@ -5,6 +5,7 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -37,13 +38,20 @@ public class WebreversalUploadController implements UploadProcessor {
 			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
-			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows()-1; rowIndx++) {
+			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
+				if (row == null) {
+				    continue;
+				}
 				
-				String date = row.getCell(0) != null ? row.getCell(0).toString() : "";
+				DataFormatter formatter = new DataFormatter();
+
+//				String date = row.getCell(0) != null ? row.getCell(0).toString() : "";
+				String date = row.getCell(0) != null ? formatter.formatCellValue(row.getCell(0)) : "";
 				String benfcname = row.getCell(1) != null ? row.getCell(1).toString() : "";
-				String prn = row.getCell(2) != null ? row.getCell(2).toString() : "";
+//				String prn = row.getCell(2) != null ? row.getCell(2).toString() : "";
+				String prn = row.getCell(2) != null ? formatter.formatCellValue(row.getCell(2)) : "";
 				String riNriTds = row.getCell(3) != null ? row.getCell(3).toString() : "";
 				String eligible = row.getCell(4) != null ? row.getCell(4).toString() : "";
 				String col32 = row.getCell(5) != null ? row.getCell(5).toString() : "";
@@ -54,7 +62,8 @@ public class WebreversalUploadController implements UploadProcessor {
 				String paymentType = row.getCell(10) != null ? row.getCell(10).toString() : "";
 				String micr = row.getCell(11) != null ? row.getCell(11).toString() : "";
 				String bankAccKey = row.getCell(12) != null ? row.getCell(12).toString() : "";
-				String authCode1 = row.getCell(13) != null ? row.getCell(13).toString() : "";
+//				String authCode1 = row.getCell(13) != null ? row.getCell(13).toString() : "";
+				String authCode1 = row.getCell(13) != null ? formatter.formatCellValue(row.getCell(13)) : "";
 				String refundAmt = row.getCell(14) != null ? row.getCell(14).toString() : "";
 				String gateway = row.getCell(15) != null ? row.getCell(15).toString() : "";
 				String mode = row.getCell(16) != null ? row.getCell(16).toString() : "";
@@ -66,7 +75,8 @@ public class WebreversalUploadController implements UploadProcessor {
 				String xx1 = row.getCell(22) != null ? row.getCell(22).toString() : "";
 				String date2 = row.getCell(23) != null ? row.getCell(23).toString() : "";
 				String pbItemId = row.getCell(24) != null ? row.getCell(24).toString() : "";
-				String authCode2 = row.getCell(25) != null ? row.getCell(25).toString() : "";
+//				String authCode2 = row.getCell(25) != null ? row.getCell(25).toString() : "";
+				String authCode2 = row.getCell(25) != null ? formatter.formatCellValue(row.getCell(25)) : "";
 				String tf1 = row.getCell(26) != null ? row.getCell(26).toString() : "";
 				String amt = row.getCell(27) != null ? row.getCell(27).toString() : "";
 				String tf2 = row.getCell(28) != null ? row.getCell(28).toString() : "";
