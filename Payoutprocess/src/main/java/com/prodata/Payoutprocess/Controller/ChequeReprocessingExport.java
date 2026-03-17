@@ -155,7 +155,7 @@ public class ChequeReprocessingExport {
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);
-			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
+			}else if ("Assignment Checking".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(AssignmentCheckingExportCon.class);
 			}

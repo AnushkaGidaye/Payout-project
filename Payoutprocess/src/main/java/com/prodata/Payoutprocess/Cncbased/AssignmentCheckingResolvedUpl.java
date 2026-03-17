@@ -77,8 +77,15 @@ public class AssignmentCheckingResolvedUpl implements UploadProcessor {
 	
 
 			
-//			jdbctemplate.update("update a set a.DataEntryFlag=null,Discflag=null,a.assignTo='15051018',a.status='Resolve Cases',a.current_status='Pending Data' from  [payout].[dbo].[cheque_reprocessing_revalidation] a, [payout].[dbo].[tbl_CHQAssignmenResolve] b  where a.callid=b.Callid");
+			jdbctemplate.update("update a set a.OneRsCheckingName=b.ChekarName ,a.AccountNo=b.AccountNo,a.IFSCCode=b.IFSCCode,a.NMCode=b.NMCode,a.Mode=b.Mode,a.clientNumber=b.ClientNo,a.[customer fullname]=b.Name,a.OvdDocument=b.Remark,a.Discflag='N',a.OneRupeeFlag='Y' , a.OneRsCreditRemark='OK',a.DiscrepancyTag='' from [cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_chequeAssignCheckResol] b  where a.policyno=b.PolicyNo\r\n"
+					+ " and b.Remark like '%ok to proc%'");
 			
+			jdbctemplate.update("update [cheque_reprocessing_revalidation]   set Discflag='N',OneRupeeFlag='Y' , OneRsCreditRemark='OK',DiscrepancyTag='' where OvdDocument like '%ok to proc%'");
+			
+			
+			jdbctemplate.update("update a set a.DiscrepancyTag=b.Reason from [cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_chequeAssignCheckResol] b  where a.policyno=b.PolicyNo\r\n"
+					+ " and b.Remark not  like '%ok to proc%'");
+
 
 		} catch (Exception e) {
 			e.printStackTrace();
