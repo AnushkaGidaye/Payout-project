@@ -1470,7 +1470,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 				return studentList;
 			}
 		});
-	}
+	}	
 
 	@Override
 	public List<ChequeReprocessingModel> bulkAssignmentClosure(String startdate, String enddate) {
@@ -1692,10 +1692,8 @@ public class ChequeRepoImpl implements ChequeRepo {
 		
 		
 		
-		final String query = "select currentdate,recvddatedateformat,subtype,callcategory,callid,policyno,callsource,policystatusBO,location1,state,calldesc,days,ageing,tatstatus,\r\n"
-				+ "recvdby,callsourceref,prodcode,Ownershhip,status,DiscrepancyTag,BasePrn,AccountNo,IFSCCode,NMCode,Mode,clientNumber,[customer fullname],[assign name],\r\n"
-				+ "[assign id],prn,chequeNo,paymentdate,origamount,procind,paymentreason,HoldRealeaseDate,HoldDisc,RepatAlert,OneRsCreditRemark,OneRsCheckingName,OvdDocument,Indicator,AuthDate,holdReason,\r\n"
-				+ "HoldCallId,HoldCallDesc,department from [payout].[dbo].[cheque_reprocessing_revalidation]";
+		final String query = "select callid,policyno,callsource,location1,state,calldesc,days,AccountNo,IFSCCode,NMCode,Mode,clientNumber ,\r\n"
+				+ "[customer fullname],[assign name],[assign id],Indicator,OneRsRemark from [payout].[dbo].[cheque_reprocessing_revalidation] where OneRsRemark not like '%OK%' and convert(date,currentdate,105) between '"+ startdate + "' and '" + enddate + "'";
 
 		System.out.println(" " + query);
 
@@ -1707,13 +1705,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
 							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
 							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
-							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),
-							rs.getString(18), rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22),
-							rs.getString(23), rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27),
-							rs.getString(28), rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32),
-							rs.getString(33), rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37),
-							rs.getString(38), rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42),
-							rs.getString(43),rs.getString(44),rs.getString(45),rs.getString(46),rs.getString(47));
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17));
 					studentList.add(student);
 				}
 				return studentList;
@@ -1974,10 +1966,26 @@ public class ChequeRepoImpl implements ChequeRepo {
 //				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set status= CONCAT('To be send Stop Payment_',currentdate) where Status2='Open' and holdflag='N' and OneRupeeFlag='Y'");
 		jdbctemplate.update(
 				"update a set  a.OneRsRemark=b.Remark2 from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_ChequeOneRs]  b where a.AccountNo=b.BANKACCKEY");
+
+		//new query added 
+		
+		//		jdbctemplate.update(
+//				"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting For payment Creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS','OK TO PROCESS BANK PROOF AND KYC','OK TO PROCESS BANK PROOF AND KYC')");
+//		jdbctemplate.update(
+//				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Discflag='Y' where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
+//		
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting For payment Creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting For payment Creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark  like '%OK TO PROCESS%'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Discflag='Y' where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
+				"update [payout].[dbo].[cheque_reprocessing_revalidation] set Discflag='Y' where OneRsRemark Not like '%OK TO PROCESS%'");
+		
+		
+		
+		jdbctemplate.update("update [cheque_reprocessing_revalidation]   set Discflag='N',OneRupeeFlag='Y' , OneRsCreditRemark='OK',DiscrepancyTag=''  where OvdDocument like '%ok to proc%'");
+
+		jdbctemplate.update("update a set a.DiscrepancyTag=b.Reason from [cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_chequeAssignCheckResol] b  where a.policyno=b.PolicyNo\r\n"
+				+ " and b.Remark not  like '%ok to proc%'");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation]  set status= CONCAT('To be send Stop Payment_',currentdate) , Ownershhip='PRODATA' where Status2='Open' and holdflag='N' and OneRupeeFlag='Y'");
 
@@ -2054,8 +2062,11 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update("update a set a.status= CONCAT('Payment Process Done_',currentdate),a.BasePrn=b.prn from  [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[chequePRNUpload] b where a.policyno=b.policyno");
 
 		
-		jdbctemplate.update("update  [payout].[dbo].[cheque_reprocessing_revalidation] set DiscrepancyTag=OneRsRemark where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS') and discflag='Y'");
+		jdbctemplate.update("update  [payout].[dbo].[cheque_reprocessing_revalidation] set DiscrepancyTag=OneRsRemark where OneRsRemark Not like '%Ok To Process%' and discflag='Y'");
 
+		jdbctemplate.update("update a set a.DiscrepancyTag=b.Reason from [cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_chequeAssignCheckResol] b  where a.policyno=b.PolicyNo\r\n"
+				+ " and b.Remark not  like '%ok to proc%'");
+		
 		jdbctemplate.update(
 				"update [payout].[dbo].[cheque_reprocessing_revalidation] set CallCloseDesc=CONCAT('Payment processed with PRN -',baseprn,'through',paymentMode,'mode and same has been successfully processed',currentdate),CallClosuretype='Query Processed' where status='Call Closed'");
 		jdbctemplate.update(

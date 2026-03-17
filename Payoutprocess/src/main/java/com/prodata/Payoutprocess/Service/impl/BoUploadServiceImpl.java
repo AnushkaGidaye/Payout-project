@@ -1239,7 +1239,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 		jdbctemplate.update("Truncate table [payout].[dbo].[tbl_chequeAssignCheckResol]");
 
 		String sql = "INSERT INTO [payout].[dbo].[tbl_chequeAssignCheckResol] ([CallId] ,[PolicyNo] ,[CallSource] ,[Location1] ,[State] ,[Calldesc] ,[Days] ,[AccountNo] ,[IFSCCode] ,[NMCode],[Mode] ,[ClientNo] ,[Name] ,[AssigneeName] ,[AssigneeId] ,[Indicator] ,[ChekarName] ,[Remark],[Reason] ,[upl_date] ,[upl_name]) "
-				+ "VALUES (:callid, :policyno,:callsource,:location1,:state,:calldesc,:days,:accountno,:ifsccode,:nmcode,: mode,"
+				+ "VALUES (:callid, :policyno,:callsource,:location1,:state,:calldesc,:days,:accountno,:ifsccode,:nmcode,:mode,"
 				+ ":clientno,:name,:assigneename,:assigneeid,:indicator,:chekarname,:remark,:reason, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 

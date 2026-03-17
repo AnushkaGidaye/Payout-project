@@ -175,7 +175,7 @@ public class ChequeUploadController {
 			fileProcessor = context.getBean(ChqAssignmentResolveCon.class);
 		}else if ("Assignment Checking Resolved".equalsIgnoreCase(dropdownfiles.trim())) {
 
-			fileProcessor = context.getBean(ChqAssignmentResolveCon.class);
+			fileProcessor = context.getBean(AssignmentCheckingResolvedUpl.class);
 		}
 		
 		

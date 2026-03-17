@@ -191,7 +191,7 @@ public class AssignmentCheckingExportCon implements ExportProcessor {
 			assigneeName.setCellValue(transactionList.get(row - 1).getAssigneeName());
 			assigneeId.setCellValue(transactionList.get(row - 1).getAssigneeId());
 			indicator.setCellValue(transactionList.get(row - 1).getIndicator());
-			reason.setCellValue(transactionList.get(row - 1).getReason());
+			reason.setCellValue(transactionList.get(row - 1).getOneRsCreditRemarks());
 		
 			
 			callId.setCellStyle(style1);
@@ -221,9 +221,9 @@ public class AssignmentCheckingExportCon implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/ChequeReprocessingAutomation/AssignmentCheckingResolved" + today + ".xlsx")) {
+				"//192.168.6.211//upload/ChequeReprocessingAutomation/Output/AssignmentCheckingResolved" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/ChequeReprocessingAutomation/AssignmentCheckingResolved" + today
+			String fileName = "//192.168.6.211//upload/ChequeReprocessingAutomation/Output/AssignmentCheckingResolved" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
