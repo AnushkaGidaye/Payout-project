@@ -12,6 +12,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.Font;
@@ -205,7 +206,8 @@ public class WebReversalExport {
 			
 		    int countdata;
 			countdata=webrepoimpl.count();
-			XSSFWorkbook workbook = new XSSFWorkbook();
+//			XSSFWorkbook workbook = new XSSFWorkbook();
+			HSSFWorkbook workbook = new HSSFWorkbook();
 			Sheet sheet = workbook.createSheet("CC WEBREVERSAL");
 			Font headerFont = workbook.createFont();
 			headerFont.setFontHeightInPoints((short) 14);
@@ -218,7 +220,7 @@ public class WebReversalExport {
 				cell.setCellStyle(headerCellStyle);
 			}
 		
-			String fileName1 = "//192.168.6.211/upload/disbursal/WebReversal/Output/CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xlsx";
+			String fileName1 = "//192.168.6.211/upload/disbursal/WebReversal/Output/CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xls";
 			File file1 = new File(fileName1);
 			file1.delete();
 	
@@ -226,7 +228,7 @@ public class WebReversalExport {
 				workbook.write(outputStream);
 				outputStream.flush();
 				outputStream.close();
-				String fileName = "CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xlsx";
+				String fileName = "CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xls";
 				File file = new File(fileName);
 				String filename = file.toString();
 				
@@ -300,7 +302,7 @@ public class WebReversalExport {
 				cell.setCellStyle(headerCellStyle);
 			}
 		
-			String fileName1 = "//192.168.6.211/upload/disbursal/WebReversal/Output/CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xlsx";
+			String fileName1 = "//192.168.6.211/upload/disbursal/WebReversal/Output/CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xls";
 			File file1 = new File(fileName1);
 			file1.delete();
 	
@@ -308,7 +310,7 @@ public class WebReversalExport {
 				workbook.write(outputStream);
 				outputStream.flush();
 				outputStream.close();
-				String fileName = "CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xlsx";
+				String fileName = "CCandWebReversalSampleFile_"+ today +"_"+ countdata +"_"+ fileCounter +".xls";
 				File file = new File(fileName);
 				String filename = file.toString();
 				
