@@ -19,6 +19,13 @@ public class FreelookModel {
 			prnCreatedDate,prnauthDate,disbursalDT,ReprocessPrn,reprocessPrnCreationDate,authDate,disbursalDate,
 			assignmentRemark,finalRemarkDate,CallCloseDate,cordyHoldCase,assignmentDate,disbursalStatus,channel,callLogDate,
 			dayAgeing,status,Discrepancy_Remark,Current_Status,statusDecision,splitFlag,refund;
+	private String getReversalReason;
+	private String getEftNonEft;
+	private String getHoldDepartment;
+	private String pbCases;
+	private String delayReason;
+	private String ownership;
+//	private String paymentMode;
  
  
 	  
@@ -1113,6 +1120,52 @@ public class FreelookModel {
 	public void setAffinitynonaffinity(String affinitynonaffinity) {
 		this.affinitynonaffinity = affinitynonaffinity;
 	}
+	
+	public String getEftNonEft() {
+	    return getEftNonEft;
+	}
+
+	public void setEftNonEft(String eftNonEft) {
+	    this.getEftNonEft = eftNonEft;
+	}
+	
+	public String getHoldDepartment() {
+		return getHoldDepartment;
+	}
+
+	public void setHoldDepartment(String getHoldDepartment) {
+		this.getHoldDepartment = getHoldDepartment;
+	}
+	
+	public String getPbCases() {
+	    return pbCases;
+	}
+
+	public void setPbCases(String pbCases) {
+	    this.pbCases = pbCases;
+	}
+
+	public String getDelayReason() {
+	    return delayReason;
+	}
+
+	public void setDelayReason(String delayReason) {
+	    this.delayReason = delayReason;
+	}
+
+	public String getOwnership() {
+	    return ownership;
+	}
+
+	public void setOwnership(String ownership) {
+	    this.ownership = ownership;
+	}
+
+	public void setReversalReason(String getReversalReason) {
+		this.getReversalReason = getReversalReason;
+	}
+	
+	
  
 		@Override
 		public String toString() {
@@ -1479,6 +1532,21 @@ public class FreelookModel {
  
 	 
 
+//	public FreelookModel(String recvddatedateformat, String callLogDate ,String calltype,  String subtype, 
+//			String callcategory, String callid, String policyno, String owner, String callsource,
+//			String location1, String state, String custid, String applicationno,
+//			String expectedclosuredatetime, String days, String dayAgeing,String ageing, String escage, 
+//			String tatstatus, String recvdby, String callsourceref, String prodcode, String nri,
+//			String customerFullName, String CollectionCheque_Type, String ContractPolicy_status,
+//			String sumAssured, String holdReason, String holdDate, String contractSuspence_amount, 
+//			String stampDuty, String medicalCharges, String CollectionOrig_Amount, String prn, 
+//			String prnCreatedDate, String prnauthDate, String disbursalDT, String reprocessPrn,
+//			String reprocessPrnCreationDate, String authDate, String disbursalDate, 
+//			String assignmentRemark,String remark, String callCloseDate,
+//			String cordyHoldCase,String assignmentDate,String holdcallid,
+//			String holdowner, String disbursalStatus, String channel,String current_Status, String getReversalReason,String getEftNonEft,
+//			String getHoldDepartment, String getPbCases, String getDelayReason,String getOwnership)
+	
 	public FreelookModel(String recvddatedateformat, String callLogDate ,String calltype,  String subtype, 
 			String callcategory, String callid, String policyno, String owner, String callsource,
 			String location1, String state, String custid, String applicationno,
@@ -1491,7 +1559,9 @@ public class FreelookModel {
 			String reprocessPrnCreationDate, String authDate, String disbursalDate, 
 			String assignmentRemark,String remark, String callCloseDate,
 			String cordyHoldCase,String assignmentDate,String holdcallid,
-			String holdowner, String disbursalStatus, String channel,String current_Status) {
+			String holdowner, String disbursalStatus, String channel,String current_Status,
+			String getReversalReason,String getEftNonEft,
+			String getHoldDepartment, String getPbCases, String getDelayReason,String getOwnership){
 		this.recvddatedateformat = recvddatedateformat;
 		this.callLogDate = callLogDate;
 		this.calltype = calltype;
@@ -1543,6 +1613,10 @@ public class FreelookModel {
 		this.disbursalStatus = disbursalStatus;
 		this.channel = channel;
 		Current_Status = current_Status;
+		this.getReversalReason = getReversalReason;
+		this.getEftNonEft = getEftNonEft;
+		this.getHoldDepartment = getHoldDepartment;
+		
 	}
 
  

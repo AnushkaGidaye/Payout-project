@@ -1276,10 +1276,20 @@ public class FreelookRepoImpl implements FreelookRepo {
 						+ "  from [payout].[dbo].[tbl_freelook] a, [payout].[dbo].[Assignment_Master_File_freelook] b  \r\n"
 						+ " where a.location1=b.[LOCATION] and  a.Mapp_Flag!='IBankCases'");
 
-		jdbctemplate.update("update [payout].[dbo].[tbl_freelook]\r\n"
-				+ "  set CollectionReceipt_Date = CONCAT(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'dd'),\r\n"
-				+ "  UPPER(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'MMM')), \r\n"
-				+ "  FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'yyyy'))");
+//		jdbctemplate.update("update [payout].[dbo].[tbl_freelook]\r\n"
+//				+ "  set CollectionReceipt_Date = CONCAT(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'dd'),\r\n"
+//				+ "  UPPER(FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'MMM')), \r\n"
+//				+ "  FORMAT(CONVERT(DATE, CollectionReceipt_Date, 23), 'yyyy'))");
+		
+		jdbctemplate.update(
+				"UPDATE [payout].[dbo].[tbl_freelook] " +
+				"SET CollectionReceipt_Date = CONCAT(" +
+				"FORMAT(DATEADD(DAY, CAST(CollectionReceipt_Date AS INT) - 2, '1900-01-01'), 'dd'), " +
+				"UPPER(FORMAT(DATEADD(DAY, CAST(CollectionReceipt_Date AS INT) - 2, '1900-01-01'), 'MMM')), " +
+				"FORMAT(DATEADD(DAY, CAST(CollectionReceipt_Date AS INT) - 2, '1900-01-01'), 'yyyy')" +
+				") " +
+				"WHERE ISNUMERIC(CollectionReceipt_Date) = 1"
+				);
 
 		jdbctemplate.update(
 				" update a set a.[callid]=b.CallID,a.spaarc_Cust_Type=b.CustType, a.spaarc_RecvdDate=b.RecvdDate, a.recvdtime=b.RecvdTime, a.DateAssign=b.DateAssign  \r\n"
@@ -1302,7 +1312,126 @@ public class FreelookRepoImpl implements FreelookRepo {
 
 		jdbctemplate.update(
 				" UPDATE [payout].[dbo].[tbl_freelook] SET callLogDate = CONVERT(VARCHAR(11), recvddatedateformat, 105) where callLogDate is null");
+		jdbctemplate.update(
+			    " UPDATE a SET a.ChannelDescription = ISNULL(b.[Channel description_9],'') " +
+			    " FROM [payout].[dbo].[tbl_freelook] a " +
+			    " LEFT JOIN [payout].[dbo].[IBankCNC] b " +
+			    " ON a.callid = b.callid " +
+			    " WHERE a.ChannelDescription IS NULL"
+			);
+			
+//		jdbctemplate.update(
+//				" UPDATE a SET a.PRN_Cre_Date = b.PROCESSED_DATE " +
+//				" FROM [payout].[dbo].[tbl_freelook] a " +
+//				" JOIN [payout].[dbo].[Cordys_Case_Status_Report_freelook] b " +
+//				" ON a.policyno = b.CONTRACT_NO " +
+//				" WHERE a.PRN_Cre_Date IS NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE a SET a.Hold_Release_Date = b.[release date] " +
+//				" FROM [payout].[dbo].[tbl_freelook] a " +
+//				" JOIN [payout].[dbo].[holdfile] b " +
+//				" ON a.policyno = b.[contract no] " +
+//				" WHERE a.Hold_Release_Date IS NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE a SET a.Hold_Date = b.[hold date] " +
+//				" FROM [payout].[dbo].[tbl_freelook] a " +
+//				" JOIN [payout].[dbo].[holdfile] b " +
+//				" ON a.policyno = b.[contract no] " +
+//				" WHERE a.Hold_Date IS NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE a SET a.Assignment_Remarks = b.Remarks " +
+//				" FROM [payout].[dbo].[tbl_freelook] a " +
+//				" JOIN [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] b " +
+//				" ON a.callid = b.CallID " +
+//				" WHERE a.Assignment_Remarks IS NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE [payout].[dbo].[tbl_freelook] " +
+//				" SET Final_Remarks = Remark " +
+//				" WHERE Final_Remarks IS NULL AND Remark IS NOT NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE [payout].[dbo].[tbl_freelook] " +
+//				" SET Delay_Reason = CASE " +
+//				" WHEN Mapp_Flag = 'DiscrepancyY' THEN 'Discrepancy' " +
+//				" WHEN Mapp_Flag = 'RE1_PENDING' THEN '1rs Pending' " +
+//				" WHEN Mapp_Flag = 'DataEntryY' THEN 'Data Entry Pending' " +
+//				" WHEN Mapp_Flag = 'Payment_Y' THEN 'Payment Pending' " +
+//				" ELSE Delay_Reason END " +
+//				" WHERE Delay_Reason IS NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE [payout].[dbo].[tbl_freelook] " +
+//				" SET Ownership = CASE " +
+//				" WHEN Mapp_Flag = 'IBankCases' THEN 'I Bank' " +
+//				" WHEN Mapp_Flag = 'TPP' THEN 'TPP' " +
+//				" ELSE 'Operations' END " +
+//				" WHERE Ownership IS NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE [payout].[dbo].[tbl_freelook] " +
+//				" SET EFT_NonEFT = CASE " +
+//				" WHEN PAY_TYPE IN ('3','7','6','B','C') THEN 'EFT' " +
+//				" ELSE 'Non-EFT' END " +
+//				" WHERE EFT_NonEFT IS NULL");
+//		
+//		jdbctemplate.update(
+//				" UPDATE a SET a.Assignment_Date = b.DateAssign " +
+//				" FROM [payout].[dbo].[tbl_freelook] a " +
+//				" JOIN [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] b " +
+//				" ON a.callid = b.CallID " +
+//				" WHERE a.Assignment_Date IS NULL");
 
+		
+		jdbctemplate.update(
+				" UPDATE a SET a.PROCESSEDDATE = b.PROCESSED_DATE " +
+				" FROM [payout].[dbo].[tbl_freelook] a " +
+				" JOIN [payout].[dbo].[Cordys_Case_Status_Report_freelook] b " +
+				" ON a.policyno = b.CONTRACT_NO " +
+				" WHERE a.PROCESSEDDATE IS NULL");
+
+				jdbctemplate.update(
+				" UPDATE a SET a.holdDate = b.[hold date] " +
+				" FROM [payout].[dbo].[tbl_freelook] a " +
+				" JOIN [payout].[dbo].[holdfile] b " +
+				" ON a.policyno = b.[contract no] " +
+				" WHERE a.holdDate IS NULL");
+
+				jdbctemplate.update(
+					    " UPDATE a SET a.holdReason = b.source " +
+					    " FROM [payout].[dbo].[tbl_freelook] a " +
+					    " JOIN [payout].[dbo].[holdfile] b " +
+					    " ON a.policyno = b.[contract no] " +
+					    " WHERE a.holdReason IS NULL");
+
+//				jdbctemplate.update(
+//				" UPDATE a SET a.Remark = b.Remarks " +
+//				" FROM [payout].[dbo].[tbl_freelook] a " +
+//				" JOIN [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] b " +
+//				" ON a.callid = b.CallID " +
+//				" WHERE a.Remark IS NULL");
+
+				jdbctemplate.update(
+				" UPDATE [payout].[dbo].[tbl_freelook] " +
+				" SET Delay_Reason = CASE " +
+				" WHEN Mapp_Flag = 'DiscrepancyY' THEN 'Discrepancy' " +
+				" WHEN Mapp_Flag = 'RE1_PENDING' THEN '1rs Pending' " +
+				" WHEN Mapp_Flag = 'DataEntryY' THEN 'Data Entry Pending' " +
+				" WHEN Mapp_Flag = 'Payment_Y' THEN 'Payment Pending' " +
+				" ELSE Delay_Reason END " +
+				" WHERE Delay_Reason IS NULL");
+
+				jdbctemplate.update(
+				" UPDATE a SET a.Assignement_date = b.DateAssign " +
+				" FROM [payout].[dbo].[tbl_freelook] a " +
+				" JOIN [payout].[dbo].[Spaarc_Assignment_Report_Daily_freelook] b " +
+				" ON a.callid = b.CallID " +
+				" WHERE a.Assignement_date IS NULL");
+		
+		
 		return false;
 	}
 
@@ -1538,17 +1667,20 @@ public class FreelookRepoImpl implements FreelookRepo {
 			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
 				List<FreelookModel> studentList = new ArrayList<FreelookModel>();
 				while (rs.next()) {
-					FreelookModel student = new FreelookModel(rs.getString(1), rs.getString(2), rs.getString(3),
-							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
-							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
-							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
-							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
-							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
-							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
-							rs.getString(44), rs.getString(45), rs.getString(46), rs.getString(47), rs.getString(48),
-							rs.getString(49), rs.getString(50), rs.getString(51));
+					FreelookModel student = new FreelookModel(
+							rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+							rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9), rs.getString(10),
+							rs.getString(11), rs.getString(12), rs.getString(13), rs.getString(14), rs.getString(15),
+							rs.getString(16), rs.getString(17), rs.getString(18), rs.getString(19), rs.getString(20),
+							rs.getString(21), rs.getString(22), rs.getString(23), rs.getString(24), rs.getString(25),
+							rs.getString(26), rs.getString(27), rs.getString(28), rs.getString(29), rs.getString(30),
+							rs.getString(31), rs.getString(32), rs.getString(33), rs.getString(34), rs.getString(35),
+							rs.getString(36), rs.getString(37), rs.getString(38), rs.getString(39), rs.getString(40),
+							rs.getString(41), rs.getString(42), rs.getString(43), rs.getString(44), rs.getString(45),
+							rs.getString(46), rs.getString(47), rs.getString(48), rs.getString(49), rs.getString(50),
+							rs.getString(51), rs.getString(52), rs.getString(53), rs.getString(54),
+							rs.getString(55), rs.getString(56), rs.getString(57)
+							);
 
 					studentList.add(student);
 				}
@@ -1560,34 +1692,160 @@ public class FreelookRepoImpl implements FreelookRepo {
 	@Override
 	public List<FreelookModel> MISExport(String startdate, String enddate) {
 
-		final String query = "select upl_date as recvddatedateformat ,callLogDate,calltype,subtype,callcategory,callid,policyno, owner,callsource,location1,state,custid,applicationno,expectedclosuredatetime, days,'>15 Days',ageing,escage,tatstatus,recvdby,callsourceref,prodcode,nri,[customer fullname], CollectionCheque_Type,ContractPolicy_status,SumAssured,holdReason,holdDate,ContractSuspence_amount,StampDuty, MEDICAL,PAYOUTAMOUNT,PRN_NUMBER,tot_Ele_PayDate,authDate,tot_Ele_DisbursalDate,'','',authDate,tot_Ele_DisbursalDate,Current_Status,Remark,'','','', holdcallid,holdowner,tot_Ele_DisbursalStatus,'',Mapp_Flag from tbl_freelook where Mapp_Flag not in ('IBankCases')  and  upl_date  between '"
-				+ startdate + "' and '" + enddate + "' ";
+//	    final String query = "SELECT upl_date as recvddatedateformat, callLogDate, calltype, subtype, callcategory, callid, policyno, owner, callsource, "
+//	            + "location1, state, custid, applicationno, expectedclosuredatetime, days, ageing, recvdby, callsourceref, prodcode, nri, "
+//	            + "[customer fullname], CollectionCheque_Type, ContractPolicy_status, SumAssured, holdReason, holdDate, ContractSuspence_amount, "
+//	            + "StampDuty, MEDICAL, PAYOUTAMOUNT, PRN_NUMBER, tot_Ele_PayDate, authDate, Remark, Current_Status, tot_Ele_DisbursalDate, "
+//	            + "Assignement_date, holdcallid, holdowner, tot_Ele_DisbursalStatus, ChannelDescription "
+//	            + "FROM tbl_freelook "
+//	            + "WHERE Mapp_Flag NOT IN ('IBankCases') "
+//	            + "AND upl_date BETWEEN ? AND ?";
 
-		// System.out.println(" " + query);
-		return jdbctemplate.query(query, new ResultSetExtractor<List<FreelookModel>>() {
-			@Override
-			public List<FreelookModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
-				List<FreelookModel> studentList = new ArrayList<FreelookModel>();
-				while (rs.next()) {
-					FreelookModel student = new FreelookModel(rs.getString(1), rs.getString(2), rs.getString(3),
-							rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8),
-							rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13),
-							rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18),
-							rs.getString(19), rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23),
-							rs.getString(24), rs.getString(25), rs.getString(26), rs.getString(27), rs.getString(28),
-							rs.getString(29), rs.getString(30), rs.getString(31), rs.getString(32), rs.getString(33),
-							rs.getString(34), rs.getString(35), rs.getString(36), rs.getString(37), rs.getString(38),
-							rs.getString(39), rs.getString(40), rs.getString(41), rs.getString(42), rs.getString(43),
-							rs.getString(44), rs.getString(45), rs.getString(46), rs.getString(47), rs.getString(48),
-							rs.getString(49), rs.getString(50), rs.getString(51));
+		String query =
+			    "SELECT " +
+			    "upl_date AS [Received date], " +
+			    "callLogDate AS [Call log date], " +
+			    "calltype AS [Call type], " +
+			    "subtype AS [Sub type], " +
+			    "callcategory AS [Call category], " +
+			    "callid AS [Call ID], " +
+			    "policyno AS [Policy no], " +
+			    "owner AS [Owner], " +
+			    "callsource AS [Call source], " +
+			    "location1 AS [Location1], " +
+			    "state AS [State], " +
+			    "custid AS [Cust id], " +
+			    "applicationno AS [Application no], " +
+			    "expectedclosuredatetime AS [Expected Closer Date], " +
+			    "days AS [Day], " +
+			    "ageing AS [Day Ageing], " +
+			    "recvdby AS [Recvdby], " +
+			    "callsourceref AS [Callsourceref], " +
+			    "prodcode AS [Prodcode], " +
+			    "nri AS [Nri], " +
+			    "[customer fullname] AS [Owner Name], " +
+			    "CollectionCheque_Type AS [Cheque Type], " +
+			    "ContractPolicy_status AS [Policy Status], " +
+			    "SumAssured AS [sum assured], " +
+			    "holdReason AS [Hold Reason], " +
+			    "holdDate AS [Hold Date], " +
+			    "ContractSuspence_amount AS [LPS], " +
+			    "StampDuty AS [Stamp duty], " +
+			    "MEDICAL AS [Medical], " +
+			    "PAYOUTAMOUNT AS [Final Amount], " +
+			    "PRN_NUMBER AS [PRN], " +
+			    "tot_Ele_PayDate AS [PRN cre.date], " +
+			    "Remark AS [Assignment Remarks], " +
+			    "Current_Status AS [Final Remarks], " +
+			    "totRemark AS [Remark], " +
+			    "authDate AS [Call closed date], " +
+			    "tot_Ele_DisbursalStatus AS [EFT/Non EFT], " +
+			    "Assignement_date AS [Assignment date], " +
+			    "holdcallid AS [Hold Call id 1], " +
+			    "holdowner AS [Hold Department], " +
+			    "recvdby AS [Call Received by], " +
+			    "PB_Cases AS [PB cases], " +
+			    "collection_Reverse_Rept AS [Reversal Reason], " +
+			    "ChannelDescription AS [Channel], " +
+			    "Delay_Reason AS [Delay Reason], " +
+			    "Ownership AS [Ownership] " +
+			    "FROM [payout].[dbo].[tbl_freelook] " +
+			    "WHERE upl_date BETWEEN ? AND ?";  // ✅ FIXED
+			return jdbctemplate.query(
+			    query,
+			    new Object[]{startdate, enddate},
+			    new ResultSetExtractor<List<FreelookModel>>() {
 
-					studentList.add(student);
-				}
-				return studentList;
-			}
-		});
+			    	@Override
+			    	public List<FreelookModel> extractData(ResultSet rs) throws SQLException {
 
-//
+			    	    List<FreelookModel> list = new ArrayList<>();
+
+			    	    while (rs.next()) {
+
+			    	        FreelookModel student = new FreelookModel();
+
+			    	        // ✅ Basic कॉलम
+			    	        student.setRecvddatedateformat(rs.getString("Received date"));
+			    	        student.setCallLogDate(rs.getString("Call log date"));
+			    	        student.setCalltype(rs.getString("Call type"));
+			    	        student.setSubtype(rs.getString("Sub type"));
+			    	        student.setCallcategory(rs.getString("Call category"));
+			    	        student.setCallid(rs.getString("Call ID"));
+			    	        student.setPolicyno(rs.getString("Policy no"));
+			    	        student.setOwner(rs.getString("Owner"));
+			    	        student.setCallsource(rs.getString("Call source"));
+			    	        student.setLocation1(rs.getString("Location1"));
+			    	        student.setState(rs.getString("State"));
+			    	        student.setCustid(rs.getString("Cust id"));
+			    	        student.setApplicationno(rs.getString("Application no"));
+
+			    	        // ✅ Dates & ageing
+			    	        student.setExpectedclosuredatetime(rs.getString("Expected Closer Date"));
+			    	        student.setDays(rs.getString("Day"));
+			    	        student.setDayAgeing(rs.getString("Day Ageing"));   // 🔥 correct field
+			    	        student.setAgeing(rs.getString("Day Ageing"));      // अगर दोनों चाहिए
+
+			    	        // ✅ Call info
+			    	        student.setRecvdby(rs.getString("Recvdby"));
+			    	        student.setCallsourceref(rs.getString("Callsourceref"));
+			    	        student.setProdcode(rs.getString("Prodcode"));
+			    	        student.setNri(rs.getString("Nri"));
+
+			    	        // ✅ Customer & policy
+			    	        student.setCustomerFullName(rs.getString("Owner Name"));
+			    	        student.setCollectionCheque_Type(rs.getString("Cheque Type"));
+			    	        student.setContractPolicy_status(rs.getString("Policy Status"));
+			    	        student.setSumAssured(rs.getString("sum assured"));
+
+			    	        // ✅ Hold details
+			    	        student.setHoldReason(rs.getString("Hold Reason"));
+			    	        student.setHoldDate(rs.getString("Hold Date"));
+			    	        student.setContractSuspence_amount(rs.getString("LPS"));
+
+			    	        // ✅ Charges
+			    	        student.setStampDuty(rs.getString("Stamp duty"));
+			    	        student.setMedicalCharges(rs.getString("Medical"));
+			    	        student.setCollectionOrig_Amount(rs.getString("Final Amount"));
+
+			    	        // ✅ PRN
+			    	        student.setPrn(rs.getString("PRN"));
+			    	        student.setPrnCreatedDate(rs.getString("PRN cre.date"));
+
+			    	        // ✅ Remarks
+			    	        student.setAssignmentRemark(rs.getString("Assignment Remarks"));
+			    	        student.setCurrent_Status(rs.getString("Final Remarks"));
+			    	        student.setRemark(rs.getString("Remark"));
+
+			    	        // ✅ Closure
+			    	        student.setAuthDate(rs.getString("Call closed date"));
+			    	        student.setDisbursalStatus(rs.getString("EFT/Non EFT"));
+
+			    	        // ✅ Assignment
+			    	        student.setAssignmentDate(rs.getString("Assignment date"));
+			    	        student.setHoldcallid(rs.getString("Hold Call id 1"));
+			    	        student.setHoldowner(rs.getString("Hold Department"));
+
+			    	        // ✅ Extra fields (private वाले)
+			    	        student.setPbCases(rs.getString("PB cases"));
+			    	        student.setReversalReason(rs.getString("Reversal Reason"));
+			    	        student.setEftNonEft(rs.getString("EFT/Non EFT"));
+			    	        student.setHoldDepartment(rs.getString("Hold Department"));
+			    	        student.setDelayReason(rs.getString("Delay Reason"));
+			    	        student.setOwnership(rs.getString("Ownership"));
+
+			    	        // ✅ Channel
+			    	        student.setChannel(rs.getString("Channel"));
+
+			    	        list.add(student);
+			    	    }
+			    	    return list;
+			    	}
+
+			            
+			    }
+			);
+	}
 //		final String query = "select * from tbl_freelook where Mapp_Flag is not null and Mapp_Flag not in ('CordysY','Cordys_PRN_Y')";
 //
 //		//System.out.println(" " + query);
@@ -1641,7 +1899,7 @@ public class FreelookRepoImpl implements FreelookRepo {
 //			}
 //		});
 //	
-	}
+	
 
 	@Override
 	public boolean PRNExport(String file) {

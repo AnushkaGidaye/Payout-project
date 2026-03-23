@@ -539,8 +539,8 @@
  --%>			</form>
 	</div>
 <%-- 			<c:if test="${status == 'internal' }"> --%>
-<!-- 				<button type="submit" class="back backdata" id="allocate" -->
-<!-- 					name="allocate" value="internal">Back</button> -->
+ 				<button type="submit" class="back backdata" id="allocate" 
+ 					name="allocate" value="internal">Back</button> 
 <%-- 			</c:if> --%>
 		
 

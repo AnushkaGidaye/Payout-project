@@ -27,7 +27,7 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
-
+	
 	@Override
 	public String insertsparrcAssignment(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
@@ -110,7 +110,7 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 	public String insertFreelookOneRs(String sql, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(sql, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
-	}
+	} 
 
 	@Override
 	public String insertHoldRelease(String query, List<MapSqlParameterSource> params) {
@@ -130,5 +130,8 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 	public String insertElePaymentData(String query, List<MapSqlParameterSource> params) {
    		return "";
 	}
+	
+	
+	
 
 }
