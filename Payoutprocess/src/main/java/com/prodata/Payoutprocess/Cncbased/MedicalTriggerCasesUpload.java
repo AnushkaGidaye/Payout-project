@@ -1,7 +1,6 @@
 package com.prodata.Payoutprocess.Cncbased;
 
 import java.math.BigInteger;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -22,103 +21,178 @@ import com.prodata.Payoutprocess.Service.FreelookUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 
 @Service
-public class MedicalTriggerCasesUpload  implements UploadProcessor{
-	
-	@Autowired
-	FreelookUploadService freelookUploadService;
-	
-	@Autowired
-	JdbcTemplate jdbctemplate;
+public class MedicalTriggerCasesUpload implements UploadProcessor {
 
-	@Override
-	public String processFile(MultipartFile file, HttpSession s) {
-		try {
-			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-            XSSFSheet report1Sheet = workbook.getSheet("Sum Assured"); // Replace "Report 1" with the actual name of your
- 			
- 			//System.out.println("Sum Assured");
-			if (report1Sheet != null) {
-				List<String> excelColumns1 = new ArrayList<String>();
-				XSSFRow headerRow1 = report1Sheet.getRow(0);
+    @Autowired
+    FreelookUploadService freelookUploadService;
 
-				for (int colIndex = 0; colIndex < headerRow1.getPhysicalNumberOfCells(); colIndex++) {
-					excelColumns1.add(headerRow1.getCell(colIndex).getStringCellValue());
-				}
+    @Autowired
+    JdbcTemplate jdbctemplate;
 
-				List<MapSqlParameterSource> paramList1 = new ArrayList<MapSqlParameterSource>();
+    @Override
+    public String processFile(MultipartFile file, HttpSession s) {
 
-				for (int rowIndx = 1; rowIndx < report1Sheet.getPhysicalNumberOfRows(); rowIndx++) {
-					XSSFRow row = report1Sheet.getRow(rowIndx);
+        try {
 
- 					String contractNumber = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
- 					if(contractNumber.toLowerCase().contains("sum")) break;
-	 				//String contractNumber = "".equals(cnn) || cnn==null? null :  new String(cnn);
-     				String tsi = row.getCell(1) == null ? "" : row.getCell(1).getRawValue();
-					BigInteger totalSumInsured = "".equals(tsi) ||tsi==null? null : new BigInteger(tsi);
-  					freelookUploadService.insertSumAssured(contractNumber, totalSumInsured, paramList1);
-				}
+            XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
 
-				freelookUploadService.insertSumAssured(paramList1, s);
-			}
+            /* -------------------- SUM ASSURED SHEET -------------------- */
 
-			XSSFSheet report2Sheet = workbook.getSheet("Medical Trigger Cases"); // Replace "Report 2" with the actual name of your
-																	// sheet
+            XSSFSheet report1Sheet = workbook.getSheet("Sum Assured");
 
-			if (report2Sheet != null) {
-				List<String> excelColumns2 = new ArrayList<String>();
-				XSSFRow headerRow2 = report2Sheet.getRow(0);
+            if (report1Sheet != null) {
 
-				for (int colIndex = 0; colIndex < headerRow2.getPhysicalNumberOfCells(); colIndex++) {
-					excelColumns2.add(headerRow2.getCell(colIndex).getStringCellValue());
-				}
+                List<MapSqlParameterSource> paramList1 = new ArrayList<>();
 
-				List<MapSqlParameterSource> paramList2 = new ArrayList<MapSqlParameterSource>();
+                for (int rowIndx = 1; rowIndx < report1Sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
-				String contractNumber = "";
-				DateFormat Formatter = new SimpleDateFormat("MM/dd/yyyy");
-				for (int rowIndex = 1; rowIndex < report2Sheet.getPhysicalNumberOfRows(); rowIndex++) {
-					XSSFRow row = report2Sheet.getRow(rowIndex);
-					
-					try {
-						contractNumber = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
-					}catch(IllegalStateException e) {
-						if(e.getMessage().contains("Cannot get a text value from a numeric cell")) break;
-						
-					}
-	 				//String contractNumber = "".equals(cnn) || cnn==null? null :  new String(cnn);
-	 			   
-					String transactionCode = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-	 				//String transactionCode = "".equals(tc) || tc==null? null :  new String(tc);
+                    XSSFRow row = report1Sheet.getRow(rowIndx);
 
-					Date date = row.getCell(2).getDateCellValue();
-					String medRecdBranch = date == null ? "" : Formatter.format(date);
+                    if (row == null)
+                        continue;
 
-				//	String medRecdBranch = date == null ? "" : date.toString();
- 
-					String zdoctorCode = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
- 					 
- 					String tsi = row.getCell(4) == null ? "" : row.getCell(4).getRawValue();
- 					BigInteger totalSumInsured = "".equals(tsi) ||tsi==null? null : new BigInteger(tsi);
+                    String contractNumber = "";
 
-					String callID = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
-  					  
-					freelookUploadService.insertMedicalTrigger(contractNumber, transactionCode, medRecdBranch, zdoctorCode, totalSumInsured, callID, paramList2);
-							
-				}
+                    try {
+                        contractNumber = row.getCell(0) == null ? "" : row.getCell(0).toString().trim();
+                    } catch (Exception e) {
+                        contractNumber = "";
+                    }
 
-				freelookUploadService.insertMedicalTrigger(paramList2, s);
-				
-				jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Medical Trigger Cases'");
-			}
+                    if (contractNumber.toLowerCase().contains("sum"))
+                        break;
 
-			
-		} catch (Exception e) {
-			e.printStackTrace();
-			return "column";
-		}
+                    String tsi = row.getCell(1) == null ? "" : row.getCell(1).toString().trim();
 
-		return "medicalsuccess";
+                    BigInteger totalSumInsured = null;
 
-	}
+                    if (!tsi.equals("")) {
+                        totalSumInsured = new BigInteger(tsi.split("\\.")[0]);
+                    }
+
+                    freelookUploadService.insertSumAssured(contractNumber, totalSumInsured, paramList1);
+
+                }
+
+                freelookUploadService.insertSumAssured(paramList1, s);
+            }
+
+            /* -------------------- MEDICAL TRIGGER CASES SHEET -------------------- */
+
+            XSSFSheet report2Sheet = workbook.getSheet("Medical Trigger Cases");
+
+            if (report2Sheet != null) {
+
+                List<MapSqlParameterSource> paramList2 = new ArrayList<>();
+
+                SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+
+                for (int rowIndex = 1; rowIndex < report2Sheet.getPhysicalNumberOfRows(); rowIndex++) {
+
+                    XSSFRow row = report2Sheet.getRow(rowIndex);
+
+                    if (row == null)
+                        continue;
+
+                    String contractNumber = "";
+                    String transactionCode = "";
+                    String medRecdBranch = "";
+                    String zdoctorCode = "";
+                    BigInteger totalSumInsured = null;
+                    String callID = "";
+
+                    /* Contract Number */
+
+                    try {
+                        contractNumber = row.getCell(0) == null ? "" : row.getCell(0).toString().trim();
+                    } catch (Exception e) {
+                        contractNumber = "";
+                    }
+
+                    /* Transaction Code */
+
+                    try {
+                        transactionCode = row.getCell(1) == null ? "" : row.getCell(1).toString().trim();
+                    } catch (Exception e) {
+                        transactionCode = "";
+                    }
+
+                    /* Date Format */
+
+                    try {
+
+                        if (row.getCell(2) != null) {
+
+                            Date date = row.getCell(2).getDateCellValue();
+
+                            if (date != null) {
+                                medRecdBranch = formatter.format(date);
+                            }
+                        }
+
+                    } catch (Exception e) {
+
+                        medRecdBranch = row.getCell(2) == null ? "" : row.getCell(2).toString();
+                    }
+
+                    /* Doctor Code */
+
+                    try {
+                        zdoctorCode = row.getCell(3) == null ? "" : row.getCell(3).toString().trim();
+                    } catch (Exception e) {
+                        zdoctorCode = "";
+                    }
+
+                    /* Total Sum Insured */
+
+                    try {
+
+                        String tsi = row.getCell(4) == null ? "" : row.getCell(4).toString().trim();
+
+                        if (!tsi.equals("")) {
+
+                            tsi = tsi.split("\\.")[0];
+
+                            totalSumInsured = new BigInteger(tsi);
+                        }
+
+                    } catch (Exception e) {
+
+                        totalSumInsured = null;
+                    }
+
+                    /* Call ID */
+
+                    try {
+                        callID = row.getCell(5) == null ? "" : row.getCell(5).toString().trim();
+                    } catch (Exception e) {
+                        callID = "";
+                    }
+
+                    freelookUploadService.insertMedicalTrigger(
+                            contractNumber,
+                            transactionCode,
+                            medRecdBranch,
+                            zdoctorCode,
+                            totalSumInsured,
+                            callID,
+                            paramList2);
+
+                }
+
+                freelookUploadService.insertMedicalTrigger(paramList2, s);
+
+                jdbctemplate.update(
+                        "update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='Medical Trigger Cases'");
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+            return "column";
+        }
+
+        return "medicalsuccess";
+    }
 
 }

@@ -296,6 +296,8 @@
 												<option value="NRO" id="nro">NRO</option>
 												<option value="webReversal" id="webReversal">Web
 													Reversal</option>
+												<<option value="without Account" id="withoutAccount">without Account</option>
+
 										</select></td>
 										<c:if test="${ currentStatus == 'DE POOL' }">
 											<td><button type="button" id="splitPyament"
@@ -303,17 +305,33 @@
 										</c:if>
 									</tr>
 
-									<tr>
-										<td><b>Payment Mode <span class="starmark">*</span></b></td>
-										<td style="padding-left: 10px;"><select
-											name="paymentmode" id="paymentmode" style="width: 185px"
-										>
-												<option value="select">---- Select ----</option>
-												<!-- 												<option value="NEFT" id="neft">NEFT</option> -->
-												<!-- 												<option value="Direct Credit" id="directcredit">Direct -->
-												<!-- 													Credit</option> -->
-										</select></td>
-									</tr>
+<!--									<tr>-->
+<!--										<td><b>Payment Mode <span class="starmark">*</span></b></td>-->
+<!--										<td style="padding-left: 10px;"><select-->
+<!--											name="paymentmode" id="paymentmode" style="width: 185px"-->
+<!--										>-->
+<!--												<option value="select">---- Select ----</option>-->
+<!--												 												<option value="NEFT" id="neft">NEFT</option> -->
+<!--												 												<option value="Direct Credit" id="directcredit">Direct -->
+<!--												 													Credit</option> -->
+<!--										</select></td>-->
+<!--									</tr>-->
+
+<tr>
+    <td><b>Payment Mode <span class="starmark">*</span></b></td>
+    <td style="padding-left: 10px;">
+        <select name="paymentmode" id="paymentmode"
+                onchange="handlePaymentMode()"
+                style="width: 185px">
+
+            <option value="select">---- Select ----</option>
+<!--            <option value="EFT">EFT</option>-->
+<!--            <option value="NEFT">NEFT</option>-->
+<!--            <option value="Direct Credit">Direct Credit</option>-->
+
+        </select>
+    </td>
+</tr>
 
 									<tr>
 										<td><b>Account No<span class="starmark">*</span></b></td>
@@ -501,38 +519,198 @@
 <!--										</select></td>-->
 <!--									</tr>-->
 
+<!--<tr>-->
+<!--    <td><b>Payment Reason </b></td>-->
+<!--    <td style="padding-left: 10px;">-->
+<!--        <select name="paymentreason" id="paymentreason" style="width: 185px">-->
+<!--            <option value="">Select</option>-->
+
+<!--            <c:forEach var="mode" items="${paymentmode}">-->
+<!--                <option value="${mode}">${mode}</option>-->
+<!--            </c:forEach>-->
+<!--        </select>-->
+<!--    </td>-->
+<!--</tr>-->
+<!--<tr>-->
+<!--    <td><b>Payment Reason </b></td>-->
+<!--    <td style="padding-left: 10px;">-->
+
+<!--        <select name="paymentreason"-->
+<!--                id="paymentreason"-->
+<!--                style="width:185px"-->
+<!--                onchange="setPaymentReasonValue()">-->
+
+<!--            <option value="">Select</option>-->
+
+<!--            <c:forEach var="mode" items="${paymentmode}">-->
+<!--                <option value="${mode}">${mode}</option>-->
+<!--            </c:forEach>-->
+
+<!--            <option value="CUSTOM">Type Manually</option>-->
+
+<!--        </select>-->
+
+<!--        <input type="text"-->
+<!--               id="paymentreason_input"-->
+<!--               name="paymentreason_input"-->
+<!--               placeholder="Enter Payment Reason"-->
+<!--               style="width:185px; display:none; margin-top:5px;">-->
+
+<!--    </td>-->
+<!--</tr>-->
+
+<tr>
+    <td><b>Payment Type </b></td>
+    <td style="padding-left: 10px;">
+        <select name="paymenttype"
+                id="paymenttype"
+                style="width:185px"
+                onchange="handleCustom(this)">
+
+            <option value="select">---- Select ----</option>
+            <option value="LP S">LP S</option>
+            <option value="LP PS">LP PS</option>
+            <option value="LP EO">LP EO</option>
+            <option value="LP MU">LP MU</option>
+            <option value="LC FR">LC FR</option>
+            <option value="LE PL">LE PL</option>
+            <option value="LP BR">LP BR</option>
+            <option value="CUSTOM">Type Manually</option>
+        </select>
+    </td>
+</tr>
+
 <tr>
     <td><b>Payment Reason </b></td>
     <td style="padding-left: 10px;">
-        <select name="paymentreason" id="paymentreason" style="width: 185px">
+        <select name="paymentreason"
+                id="paymentreason"
+                style="width:185px"
+                onchange="handleCustom(this)">
+
             <option value="">Select</option>
 
             <c:forEach var="mode" items="${paymentmode}">
                 <option value="${mode}">${mode}</option>
             </c:forEach>
+
+            <option value="CUSTOM">Type Manually</option>
         </select>
     </td>
 </tr>
 
+<script>
+function handleCustom(selectElement) {
+    if(selectElement.value === "CUSTOM") {
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = "";
+        input.style.width = selectElement.style.width;
+        input.placeholder = "Type here...";
+
+        // IMPORTANT
+        input.name = selectElement.name;
+
+        selectElement.parentNode.replaceChild(input, selectElement);
+        input.focus();
+    }
+}
+</script>
 
 
 
-									<tr>
-										<td><b>Payment Type </b></td>
-										<td style="padding-left: 10px;"><select
-											name="paymenttype" id="paymenttype" style="width: 185px">
-												<option value="select">---- Select ----</option>
-												<option value="LP S" id="lps">LP S</option>
-												<option value="LP PS" id="lpps">LP PS</option>
-												<option value="LP EO" id="lpfr">LP EO</option>
-												<option value="LP MU" id="lpmu">LP MU</option>
-												<option value="LC FR" id="lccw">LC FR</option>
-												<option value="LE PL" id="lpfr">LE PL</option>
-												<option value="LP BR" id="lppl">LP BR</option>
+<!--									<tr>-->
+<!--										<td><b>Payment Type </b></td>-->
+<!--										<td style="padding-left: 10px;"><select-->
+<!--											name="paymenttype" id="paymenttype" style="width: 185px">-->
+<!--												<option value="select">---- Select ----</option>-->
+<!--												<option value="LP S" id="lps">LP S</option>-->
+<!--												<option value="LP PS" id="lpps">LP PS</option>-->
+<!--												<option value="LP EO" id="lpfr">LP EO</option>-->
+<!--												<option value="LP MU" id="lpmu">LP MU</option>-->
+<!--												<option value="LC FR" id="lccw">LC FR</option>-->
+<!--												<option value="LE PL" id="lpfr">LE PL</option>-->
+<!--												<option value="LP BR" id="lppl">LP BR</option>-->
 
-										</select></td>
-									</tr>
-									<tr>
+<!--										</select></td>-->
+<!--									</tr>-->
+<!--									<tr>-->
+	
+<!--	<tr>-->
+<!--	    <td><b>Payment Type </b></td>-->
+<!--	    <td style="padding-left: 10px;">-->
+
+<!--	        <select name="paymenttype"-->
+<!--	                id="paymenttype"-->
+<!--	                style="width:185px"-->
+<!--	                onchange="setPaymentTypeValue()">-->
+
+<!--	            <option value="select">---- Select ----</option>-->
+<!--	            <option value="LP S">LP S</option>-->
+<!--	            <option value="LP PS">LP PS</option>-->
+<!--	            <option value="LP EO">LP EO</option>-->
+<!--	            <option value="LP MU">LP MU</option>-->
+<!--	            <option value="LC FR">LC FR</option>-->
+<!--	            <option value="LE PL">LE PL</option>-->
+<!--	            <option value="LP BR">LP BR</option>-->
+
+<!--	             👇 editable option -->
+<!--	            <option value="CUSTOM">Type Manually</option>-->
+
+<!--	        </select>-->
+
+<!--	         👇 hidden textbox -->
+<!--	        <input type="text"-->
+<!--	               id="paymenttype_input"-->
+<!--	               name="paymenttype_input"-->
+<!--	               placeholder="Enter Payment Type"-->
+<!--	               style="width:185px; display:none; margin-top:5px;">-->
+
+<!--	    </td>-->
+<!--	</tr>-->
+
+<!--<tr>-->
+<!--    <td><b>Payment Type </b></td>-->
+<!--    <td style="padding-left: 10px;">-->
+<!--        <select name="paymenttype"-->
+<!--                id="paymenttype"-->
+<!--                style="width:185px"-->
+<!--                onchange="setPaymentTypeValue()">-->
+
+<!--            <option value="select">---- Select ----</option>-->
+<!--            <option value="LP S">LP S</option>-->
+<!--            <option value="LP PS">LP PS</option>-->
+<!--            <option value="LP EO">LP EO</option>-->
+<!--            <option value="LP MU">LP MU</option>-->
+<!--            <option value="LC FR">LC FR</option>-->
+<!--            <option value="LE PL">LE PL</option>-->
+<!--            <option value="LP BR">LP BR</option>-->
+<!--            <option value="CUSTOM">Type Manually</option>-->
+<!--        </select>-->
+
+<!--         hidden textbox -->
+<!--        <input type="text"-->
+<!--               id="paymenttype_input"-->
+<!--               name="paymenttype_input"-->
+<!--               placeholder="Enter Payment Type"-->
+<!--               style="width:185px; display:none; margin-top:5px;">-->
+<!--    </td>-->
+<!--</tr>-->
+
+<!--<script>-->
+<!--function setPaymentTypeValue() {-->
+<!--    const select = document.getElementById("paymenttype");-->
+<!--    const input = document.getElementById("paymenttype_input");-->
+
+<!--    if(select.value === "CUSTOM") {-->
+<!--        input.style.display = "block";  // textbox show ho jaye-->
+<!--        input.focus();                   // cursor textbox me aa jaye-->
+<!--    } else {-->
+<!--        input.style.display = "none";   // baki options me hide ho jaye-->
+<!--    }-->
+<!--}-->
+<!--</script>-->
 										<td><b>Remark </b></td>
 										<td style="padding-left: 10px;"><select 
 											style="width: 185px" name="remarks" id="remarks"
@@ -810,6 +988,8 @@
 														<option value="NRO" id="nro">NRO</option>
 														<option value="webReversal" id="webReversal">Web
 															Reversal</option>
+														<option value="without Account" id="without Account">without Account</option>
+	
 												</select></td>
 											</tr>
 
@@ -1212,8 +1392,7 @@
 	    if (suspenseAmt !== finalAmt) {
 			
 			$("#suspenseamt").addClass("amount-red");
-			$("finalamt").addClass("amount-red");
-			
+			$("#finalamt").addClass("amount-red");			
 			
 	        $.confirm({
 	            title: 'Error!',
@@ -1224,22 +1403,7 @@
 	        });
 	    }
 	}
-	$("#policyForm").submit(function () {
-
-	    var productCode = $("#productcode").val().trim();
-
-	    if (productCode === "") {
-	        $.confirm({
-	            title: 'Error!',
-	            content: 'Please fill Product Code',
-	            buttons: {
-	                OK: function () {
-	                    $("#productcode").focus();
-	                }
-	            }
-	        });
-	        return false; // ❌ form submit ruk jaayega
-	    }
+	
 
 	   
 	
@@ -1272,22 +1436,21 @@
 	   }
 	   
 	   // 🔥 Bank Proof validation
-	   if ($("#bankproof").val() === "select") {
+<!--	   	   // ✅ Bank Proof validation (EFT ke liye skip)
+	   if ($("#statusCase").val() == 'Process' &&
+	       $("#paymentmode").val() !== "A" &&   // A = EFT (tumhare code me)
+	       $("#bankproof").val() == "select") {
+
 	       $.confirm({
-	           title: 'Error!',
-	           content: 'Please select Bank Proof',
+	           title: 'Error !',
+	           content: 'Please Select Bank Proof',
 	           buttons: {
-	               OK: function () {
-	                   $("#bankproof").focus();
-	               }
+	               OK: function () { return true; }
 	           }
-	       });
+	       });  
+
 	       return false;
 	   }
-
-	   return true; // ✅ sab sahi hai to form submit
-	   });
-
 function getNmCode(chequeType) {
 
     if (chequeType == "") return;
@@ -1305,7 +1468,181 @@ function getNmCode(chequeType) {
     });
 }
 
+
+
 </script>
+<script>
+function setPaymentReasonValue() {
+
+    var dropdown = document.getElementById("paymentreason");
+    var input = document.getElementById("paymentreason_input");
+
+    if (dropdown.value === "CUSTOM") {
+        dropdown.style.display = "none";
+        input.style.display = "block";
+        input.focus();
+    }
+}
+</script>
+
+<script>
+function setPaymentTypeValue() {
+
+    var dropdown = document.getElementById("paymenttype");
+    var input = document.getElementById("paymenttype_input");
+
+    if (dropdown.value === "CUSTOM") {
+        dropdown.style.display = "none";
+        input.style.display = "block";
+        input.focus();
+    }
+}
+
+
+<!--function nrenroind() {-->
+
+<!--    // normal dropdown value-->
+<!--    var mainVal = $("#nrenroind").val();-->
+
+<!--    // split dropdown value (agar page me hai to hi)-->
+<!--    var splitVal = $("#splitNreNro").val();-->
+
+<!--    // agar kisi me bhi "without Account"-->
+<!--    if (mainVal === "without Account" || splitVal === "without Account") {-->
+
+<!--        // MAIN form fields-->
+<!--        $("#accountnumber").val("").prop("readonly", true);-->
+<!--        $("#Vaccountnumber").val("").prop("readonly", true);-->
+<!--        $("#ifscCode").val("").prop("readonly", true);-->
+
+<!--        // SPLIT form fields (agar exist kare)-->
+<!--        $("#splitAccNo").val("").prop("readonly", true);-->
+<!--        $("#splitVAccNo").val("").prop("readonly", true);-->
+<!--        $("#splitIfscCode").val("").prop("readonly", true);-->
+
+<!--        // radio auto NO-->
+<!--        $("#noAcc").prop("checked", true);-->
+<!--        $("#noVAcc").prop("checked", true);-->
+<!--        $("#noifsc").prop("checked", true);-->
+<!--        $("#noAccSplit").prop("checked", true);-->
+
+<!--        // validation skip flag-->
+<!--        $("#accountnumber").attr("data-skip", "true");-->
+
+<!--    } -->
+<!--    else {-->
+
+<!--        // enable again-->
+<!--        $("#accountnumber").prop("readonly", false);-->
+<!--        $("#Vaccountnumber").prop("readonly", false);-->
+<!--        $("#ifscCode").prop("readonly", false);-->
+
+<!--        $("#splitAccNo").prop("readonly", false);-->
+<!--        $("#splitVAccNo").prop("readonly", false);-->
+<!--        $("#splitIfscCode").prop("readonly", false);-->
+
+<!--        // remove skip flag-->
+<!--        $("#accountnumber").removeAttr("data-skip");-->
+<!--    }-->
+<!--}-->
+
+
+
+
+// NRE / NRO change function
+function nrenroind() {
+
+    var val = $("#nrenroind").val();
+
+    if (val === "without Account") {
+
+        // sab fields disable
+        $("#policyForm").find("input, select, textarea").prop("disabled", true);
+
+        // NRE dropdown enable rehna chahiye
+        $("#nrenroind").prop("disabled", false);
+
+    } else {
+
+        // sab wapas enable
+        $("#policyForm").find("input, select, textarea").prop("disabled", false);
+    }
+}
+$("#policyForm").submit(function () {
+
+    var nrenro = $("#nrenroind").val();
+
+    // 🔴 Agar WITHOUT ACCOUNT select hai to koi validation nahi
+    if (nrenro === "without Account") {
+        return true;
+    }
+
+    // Product Code validation
+    var productCode = $("#productcode").val().trim();
+
+    if (productCode === "") {
+        $.confirm({
+            title: 'Error!',
+            content: 'Please fill Product Code',
+            buttons: {
+                OK: function () {
+                    $("#productcode").focus();
+                }
+            }
+        });
+        return false;
+    }
+
+    // Payment Reason validation
+    var paymentReason = $("#paymentreason").val();
+
+    if (paymentReason === "") {
+        $.confirm({
+            title: 'Error!',
+            content: 'Please select Payment Reason',
+            buttons: {
+                OK: function () {
+                    $("#paymentreason").focus();
+                }
+            }
+        });
+        return false;
+    }
+
+    // Remark validation
+    if ($("#remarks").val() === "Assigne To SRU") {
+        $.confirm({
+            title: 'Error!',
+            content: 'Please select Remark',
+            buttons: {
+                OK: function () {
+                    $("#remarks").focus();
+                }
+            }
+        });
+        return false;
+    }
+
+    // Bank Proof validation
+    if ($("#statusCase").val() == 'Process' &&
+        $("#paymentmode").val() !== "A" &&
+        $("#bankproof").val() == "select") {
+
+        $.confirm({
+            title: 'Error!',
+            content: 'Please Select Bank Proof'
+        });
+
+        return false;
+    }
+
+});
+
+</script>
+</script>
+
+</body>
+</html>
 
 
 </body>

@@ -5,6 +5,8 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -20,59 +22,91 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 @Service
 public class NewMedicalChargesUpload implements UploadProcessor {
 
-	@Autowired
-	FreelookUploadService freelookUploadService;
-	
-	@Autowired
-	JdbcTemplate jdbctemplate;
+    @Autowired
+    FreelookUploadService freelookUploadService;
 
-	@Override
-	public String processFile(MultipartFile file, HttpSession s) {
-		try {
+    @Autowired
+    JdbcTemplate jdbctemplate;
 
-			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(0);
-			List<String> excelColums = new ArrayList<String>();
-			XSSFRow headerRow = sheet.getRow(0);
-			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
-				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
-			}
+    @Override
+    public String processFile(MultipartFile file, HttpSession s) {
 
-//			if (!validateHeader(excelColums)) {
-//				return "failed";
-//			}
+        try {
 
-			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
-			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
+            XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
+            XSSFSheet sheet = workbook.getSheetAt(0);
 
-				XSSFRow row = sheet.getRow(rowIndx);
-//				if (row.getCell(0) == null)
-//					break;
+            DataFormatter formatter = new DataFormatter();
 
-				String medicalDescrepanciescode = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
-				String MedicalCodeDescription = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String UHC = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
-				String HA = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-				String HI = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
-				String Gowelnext = row.getCell(5) == null ? "" : row.getCell(5).getStringCellValue();
-				String CML = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String visitHealth = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-				String dummyCode = row.getCell(8) == null ? "" : row.getCell(8).getStringCellValue();
+            List<String> excelColums = new ArrayList<>();
 
-				freelookUploadService.insertNewMedicalCharges(medicalDescrepanciescode, MedicalCodeDescription, UHC, HA,
-						HI, Gowelnext, CML, visitHealth, dummyCode, paramList);
+            XSSFRow headerRow = sheet.getRow(0);
 
-			}
+            for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
 
-			freelookUploadService.insertNewMedicalCharges(paramList, s);
-			
-			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='New Medical Charges updatedV2'");
+                excelColums.add(getCellValue(headerRow.getCell(colIndx), formatter));
+            }
 
-		} catch (Exception e) {
-			e.printStackTrace();
-			return "column";
-		}
-		return "NewMedicalsucess";
-	}
+            List<MapSqlParameterSource> paramList = new ArrayList<>();
 
+            for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
+
+                XSSFRow row = sheet.getRow(rowIndx);
+
+                if (row == null)
+                    continue;
+
+                String medicalDescrepanciescode = getCellValue(row.getCell(0), formatter);
+                String MedicalCodeDescription = getCellValue(row.getCell(1), formatter);
+                String UHC = getCellValue(row.getCell(2), formatter);
+                String HA = getCellValue(row.getCell(3), formatter);
+                String HI = getCellValue(row.getCell(4), formatter);
+                String Gowelnext = getCellValue(row.getCell(5), formatter);
+                String CML = getCellValue(row.getCell(6), formatter);
+                String visitHealth = getCellValue(row.getCell(7), formatter);
+                String dummyCode = getCellValue(row.getCell(8), formatter);
+
+                freelookUploadService.insertNewMedicalCharges(
+                        medicalDescrepanciescode,
+                        MedicalCodeDescription,
+                        UHC,
+                        HA,
+                        HI,
+                        Gowelnext,
+                        CML,
+                        visitHealth,
+                        dummyCode,
+                        paramList);
+            }
+
+            freelookUploadService.insertNewMedicalCharges(paramList, s);
+
+            jdbctemplate.update(
+                    "update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='New Medical Charges updatedV2'");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+            return "column";
+        }
+
+        return "NewMedicalsucess";
+    }
+
+    /* -------- SAFE CELL VALUE METHOD -------- */
+
+    private String getCellValue(Cell cell, DataFormatter formatter) {
+
+        try {
+
+            if (cell == null)
+                return "";
+
+            return formatter.formatCellValue(cell);
+
+        } catch (Exception e) {
+
+            return "";
+        }
+    }
 }

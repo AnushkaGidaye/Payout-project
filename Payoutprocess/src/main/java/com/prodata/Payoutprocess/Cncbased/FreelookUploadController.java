@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.prodata.Payoutprocess.Controller.EFTSample;
+import com.prodata.Payoutprocess.Controller.StampDutyMedicalCharge;
 import com.prodata.Payoutprocess.Service.FreelookService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
@@ -50,6 +52,8 @@ public class FreelookUploadController {
 	public String freelookrefundupload(@RequestParam("file") MultipartFile file,
 			@RequestParam("dropdownfiles") String dropdownfiles, Model model, HttpSession s)
 			throws IOException, IndexOutOfBoundsException {
+		
+		System.out.println("Dropdown value: " + dropdownfiles);
 
 		if (ObjectUtils.isEmpty(file.getOriginalFilename())) {
 			model.addAttribute("notvalidationMessage", "Please Select File...!");
@@ -68,6 +72,26 @@ public class FreelookUploadController {
 		} else if ("Third Party Payment Data".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(ThirdPartyPaymentDataUpload.class);
+			
+		} else if ("Hold Release".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(HoldReleaseUpload.class);
+			
+		} else if ("ATS BO Status".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(ATSBOUpload.class);
+			
+		} else if ("IBankCNC_freelook".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(IBankCNCUpload.class);
+			
+		} else if ("StampDutyMedicalCharge".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(StampDutyMedicalCharge.class);
+			
+		} else if ("EFTSample".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(EFTSample.class);
 
 		} else if ("Medical Trigger Cases".equalsIgnoreCase(dropdownfiles)) {
 
@@ -113,25 +137,20 @@ public class FreelookUploadController {
 
 			fileProcessor = context.getBean(AssignmentMasterChecklistCheque.class);
 		}
-
 		else if ("Cordys Case Status Report PRN".equalsIgnoreCase(dropdownfiles.trim())) {
-
+			
 			fileProcessor = context.getBean(CordysCasePRN.class);
 		}
 		else if ("PRN Upload".equalsIgnoreCase(dropdownfiles.trim())) {
-
+			
 			fileProcessor = context.getBean(PRNreport.class);
 		}
-		
 		else if ("NAME CHEKICNG Sampling Status".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(NameCheckingFreelook.class);
 		}
-		 
-		
-
 		else {
-
+			
 			model.addAttribute("notvalidationMessage", "Please Select Dropdown...!");
 
 			return "Freelook";
@@ -147,6 +166,26 @@ public class FreelookUploadController {
 		} else if (response.equals("thirdpartysucess")) {
 
 			model.addAttribute("validationMessage", "Third Party Payment File Sucessfully Uploaded ...!");
+			
+		} else if (response.equals("ATSBOSucess")) {
+
+			model.addAttribute("validationMessage", "ATSBO File Sucessfully Uploaded ...!");
+			
+		} else if (response.equals("HoldReleaseSuccess")) {
+
+			model.addAttribute("validationMessage", "HoldReleaseSuccess File Sucessfully Uploaded ...!");
+			
+		} else if (response.equals("IBankCNCSuccess")) {
+
+			model.addAttribute("validationMessage", "I-BankCNC  File Sucessfully Uploaded ...!");
+			
+		} else if (response.equals("StampDutyMedicalCharge")) {
+
+			model.addAttribute("validationMessage", "StampDutyMedicalCharge  File Sucessfully Uploaded ...!");
+			
+		} else if (response.equals("EFTSample")) {
+
+			model.addAttribute("validationMessage", "EFTSample  File Sucessfully Uploaded ...!");
 
 		} else if (response.equals("medicalsuccess")) {
 
@@ -226,6 +265,7 @@ public class FreelookUploadController {
 
 		return "Freelook";
 	}
+		
 	
 	
 	@PostMapping("/reuploadFile")
@@ -351,6 +391,7 @@ public class FreelookUploadController {
 		model.addAttribute("uploadList", uploadList);
 
 		return "Freelook";
-	}
 	
-}
+	
+	}
+	}

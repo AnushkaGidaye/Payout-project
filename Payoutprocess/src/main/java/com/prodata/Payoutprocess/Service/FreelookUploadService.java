@@ -28,13 +28,97 @@ public interface FreelookUploadService {
 			String genders, String birthdate, String nation, String addressLine1, String addressLine2,
 			String addressLine3, String pinCode, String cityName, String state, String resCountry, String pep,
 			String receiptNumber, String panCard, String ckycNumber, String dateTime, List<MapSqlParameterSource> list);
-//
-//	void insertthirdpartypayment(String applicationNumber, String contractNumber, String thirdPartyName, String genders,
-//			String birthdate, String nation, String addressLine1, String addressLine2, String addressLine3,
-//			String pinCode, String cityName, String state, String resCountry, String pep, String receiptNumber,
-//			String panCard, String ckycNumber, String dateTime, String upl_date, String uname,
-//			List<MapSqlParameterSource> paramList);
+	
+	public String insertATSBOUpload(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public void insertATSBOUpload(
+	        String applicationNumber,
+	        String contractNumber,
+	        String customerClientNumber,
+	        String customerFirstName,
+	        String customerLastName,
+	        String loanAccountNumber,
+	        String baseSumAssurance,
+	        List<MapSqlParameterSource> list);
+	
+	public String insertHoldReleaseUpload(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertHoldReleaseUpload(
+	        String policy,
+	        List<MapSqlParameterSource> list);
+	
+	public String insertIBankCNCUpload(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertIBankCNCUpload(
+	        String recvDate,
+	        String callType,
+	        String subType,
+	        String callCategory,
+	        String callId,
+	        String policyNo,
+	        String ownerNew,
+	        String callSource,
+	        String location1,
+	        String state,
+	        String callDesc,
+	        String custId,
+	        String applicationNo,
+	        String callStatus,
+	        String expectedCloserDate,
+	        String todaysDate,
+	        String commitTat,
+	        String days,
+	        String aging,
+	        String escAge,
+	        String tatStatus,
+	        String recvdBy,
+	        String callSourceRef,
+	        String prodCode,
+	        String nri,
+	        String recvdTime,
+	        String callAlerts,
+	        String modeOfDispatch,
+	        String policyStatus,
+	        String expressPayout,
+	        String zmastrcd,
+	        String longDesc,
+	        String lan,
+	        String channelDescription,
+	        String greenChannelTagging,
+	        List<MapSqlParameterSource> list);
+	
+	
+	public String insertPolicyCharges(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertPolicyCharges(
+	        String policyNo,
+	        String stampDuty,
+	        String medical,
+	        List<MapSqlParameterSource> list);
+	
+	
+	
+	public String insertEFT(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertEFT(
+	        String subtype,
+	        String callId,
+	        String policyNo,
+	        String custId,
+	        String applicationNo,
+	        String ownerName,
+	        String lps,
+	        String stampDuty,
+	        String medical,
+	        String finalAmount,
+	        String collAmt,
+	        String x,
+	        String authCode,
+	        String chequeType,
+	        String nmCode,
+	        String remark,
+	        String prn,
+	        List<MapSqlParameterSource> list);
 	
 	// ========================================================================================================================
 	public String insertsparrcassignment(List<MapSqlParameterSource> paramList, HttpSession s);
@@ -215,7 +299,8 @@ public interface FreelookUploadService {
 			String zMastrCd, List<MapSqlParameterSource> paramList);
 
 	public String insertElePaymentData(List<MapSqlParameterSource> paramList, HttpSession s);
- 
+
+	
 	
 }
 	

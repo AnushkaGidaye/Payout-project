@@ -57,10 +57,10 @@
 
 	<div class="navigationn" id="left">
 		<ul>
-			<li><a href="../freelook/FreelookCases"> <span class="icon"><i
-						class="fa-solid fa-desktop"></i></span> <span class="title" id="lef">Data
-						Entry</span>
-			</a></li>
+<!--			<li><a href="../freelook/FreelookCases"> <span class="icon"><i-->
+<!--						class="fa-solid fa-desktop"></i></span> <span class="title" id="lef">Data-->
+<!--						Entry</span>-->
+<!--			</a></li>-->
 			
 			<li><a href="../freelook/DataEntryReserve"> <span class="icon"><i
 						class="fa fa-get-pocket"></i></span> <span class="title" id="lef">Data

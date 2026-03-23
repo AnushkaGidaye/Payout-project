@@ -22,7 +22,7 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 public class ThirdPartyPaymentDataUpload implements UploadProcessor {
 
 	@Autowired
-	FreelookUploadService freelookUploadService;
+	FreelookUploadService freelookUploadService;     
 	
 	@Autowired
 	JdbcTemplate jdbctemplate;
