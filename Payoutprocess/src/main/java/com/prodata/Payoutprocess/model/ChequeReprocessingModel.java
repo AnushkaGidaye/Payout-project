@@ -3072,29 +3072,31 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String recordId, String chequeNo, String accountNo, String amt, String paytRefno,
-			String prn) { // 6 stop payment file
+			String prn, String remarks,String callId) { // 6 stop payment file
 		super();
 		this.recordId = recordId;
 		this.chequeNo = chequeNo;
 		this.accountNo = accountNo;
 		this.amt = amt;
 		this.paytRefno = paytRefno;
-		this.prn = prn;
-	}
-
-	public ChequeReprocessingModel(String recordId, String chequeNo, String accountNo, String amt, String paytRefno,
-			String prn, String clarification, String callId) { // 8 stop payment file jcr
-		super();
-		this.recordId = recordId;
-		this.chequeNo = chequeNo;
-		this.accountNo = accountNo;
-		this.amt = amt;
-		this.paytRefno = paytRefno;
-		this.prn = prn;
-		this.clarification = clarification;
+		this.prn = prn;	
+		this.remarks = remarks;
 		this.callId = callId;
-
 	}
+
+//	public ChequeReprocessingModel(String recordId, String chequeNo, String accountNo, String amt, String paytRefno,
+//			String prn, String clarification, String callId) { // 8 stop payment file jcr
+//		super();
+//		this.recordId = recordId;
+//		this.chequeNo = chequeNo;
+//		this.accountNo = accountNo;
+//		this.amt = amt;
+//		this.paytRefno = paytRefno;
+//		this.prn = prn;
+//		this.clarification = clarification;
+//		this.callId = callId;
+//
+//	}
 
 	public ChequeReprocessingModel(String policyNo, String mode, String factoryHouse, String nMCode, String ifscCode,
 			String accountNo, String accountType, String custFullName, String amount, String type, String dispatchBy,

@@ -53,6 +53,8 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 		XSSFCell headerCell4 = rowHeader.createCell(3);
 		XSSFCell headerCell5 = rowHeader.createCell(4);
 		XSSFCell headerCell6 = rowHeader.createCell(5);
+		XSSFCell headerCell7 = rowHeader.createCell(6);
+
 		
 
 		
@@ -109,6 +111,9 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 
 		headerCell6.setCellValue("PRN No");
 		headerCell6.setCellStyle(style);
+		
+		headerCell7.setCellValue("Remarks");
+		headerCell7.setCellStyle(style);
 	
 		List<ChequeReprocessingModel> transactionList = chequeRepo.stopPayment01072023file(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
@@ -120,6 +125,8 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 			XSSFCell amt = empDataRow.createCell(3);
 			XSSFCell paytRefNo = empDataRow.createCell(4);
 			XSSFCell prnNo = empDataRow.createCell(5);
+			XSSFCell remarks = empDataRow.createCell(6);
+
 		
 			recordId.setCellValue(transactionList.get(row - 1).getRecordId());
 			instruNo.setCellValue(transactionList.get(row - 1).getChequeNo());   
@@ -127,6 +134,8 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 			amt.setCellValue(transactionList.get(row - 1).getAmt());
 			paytRefNo.setCellValue(transactionList.get(row - 1).getPaytRefno());
 			prnNo.setCellValue(transactionList.get(row - 1).getPrn());
+			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
+
 
 			
 			recordId.setCellStyle(style1);
@@ -135,6 +144,8 @@ public class ChequeStoppayment01072023Export implements ExportProcessor {
 			amt.setCellStyle(style1);
 			paytRefNo.setCellStyle(style1);
 			prnNo.setCellStyle(style1);
+			remarks.setCellStyle(style1);
+
 			
 		
 			
