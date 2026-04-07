@@ -262,5 +262,9 @@ public interface SurrenderUploadService {
 
 	public String insertcordysreportprnNewRE(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	public String insertSpecialRet(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertSpecialRet(String contractno, List<MapSqlParameterSource> paramList);
+
 	
 }

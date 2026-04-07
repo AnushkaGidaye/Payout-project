@@ -89,22 +89,21 @@ public class SurrenderServiceImpl implements SurrenderService {
 	public List<SurrenderModel> surrenderAssigmentResolveCaseList(HttpSession s) {
 		return surrenderRepo.surrenderAssigmentResolveCaseList(s);
 	}
-	
+
 	@Override
 	public int SurrenderHoldCount(HttpSession s) {
 		return surrenderRepo.SurrenderHoldCount(s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> SurrenderHoldList(HttpSession s) {
 		return surrenderRepo.SurrenderHoldList(s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> searchHoldCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchHoldCase(s, policyno);
-		}
-
+	}
 
 	@Override
 	public int surrenderOneRupeeCount(HttpSession s) {
@@ -126,21 +125,21 @@ public class SurrenderServiceImpl implements SurrenderService {
 		return surrenderRepo.searchDiscCase(s, policyno);
 	}
 
-	
 	@Override
 	public List<SurrenderModel> searchDiscRemark(HttpSession s, String surrenderdropdown) {
 		return surrenderRepo.searchDiscRemark(s, surrenderdropdown);
 	}
+
 	@Override
 	public List<SurrenderModel> searchAssignCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchAssignCase(s, policyno);
 	}
-	
+
 	@Override
 	public List<SurrenderModel> searchDCCase(HttpSession s, String policyno) {
 		return surrenderRepo.searchDCCase(s, policyno);
 	}
-	
+
 	@Override
 	public List<SurrenderModel> searchMWPACase(HttpSession s, String policyno) {
 		return surrenderRepo.searchMWPACase(s, policyno);
@@ -194,22 +193,37 @@ public class SurrenderServiceImpl implements SurrenderService {
 	@Override
 	public List<SurrenderModel> fetchSurrenderMWPAPolicy(String policyNo, HttpSession s, String callID) {
 		return surrenderRepo.fetchSurrenderMWPAPolicy(policyNo, s, callID);
-		}
+	}
 
 	@Override
 	public SurrenderModel getIFSC(String ifscCode) {
 		return surrenderRepo.getIFSC(ifscCode);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> fetchSurrenderMWPAPolicySearch(String policyno, HttpSession s) {
 		return surrenderRepo.fetchSurrenderMWPAPolicy(policyno, s);
-		}
+	}
 
 	@Override
 	public List<SurrenderModel> searchHoldRemark(HttpSession s, String surrenderdropdown) {
 		return surrenderRepo.searchHoldRemark(s, surrenderdropdown);
-		}
+	}
 
-	
+	@Override
+	public String getAutomationRemark(String policyNo, String callId) {
+
+		String sql = "SELECT Remark FROM tbl_surrender WHERE policyno = ? and callid = ?";
+
+		System.out.println(sql);
+
+		return jdbcTemplate.queryForObject(sql, new Object[] { policyNo, callId }, String.class);
+	}
+
+	@Override
+	public List<SurrenderModel> submitManualRemark(HttpSession s, String policyNo, String callId, String remarkManual) {
+
+		return surrenderRepo.submitManualRemark(s, policyNo, callId, remarkManual);
+	}
+
 }
