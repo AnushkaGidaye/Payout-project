@@ -599,7 +599,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"UPDATE a SET a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.vendorId, a.[Vendor]=b.vendorId, a.[MODIFIED_BY]=b.modifiedBy FROM [payout].[dbo].[tbl_surrender] a INNER JOIN [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New] b ON a.callid=b.callId WHERE a.Current_Status='Allocation Pending' AND a.Mapp_Flag='Pending'");
 
 		jdbctemplate.update(
-				"UPDATE a SET a.[CordysStatus]=b.[STATUS], a.[Vendor]=b.vendorId, a.[MODIFIED_BY]=b.modifiedBy FROM [payout].[dbo].[tbl_surrender] a INNER JOIN [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New] b ON a.callid=b.callId");
+				"UPDATE a SET a.[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.vendorId, a.[Vendor]=b.vendorId, a.[MODIFIED_BY]=b.modifiedBy FROM [payout].[dbo].[tbl_surrender] a INNER JOIN [payout].[dbo].[Cordys_Status_Allocation_PRN_Surrender_New] b ON a.callid=b.callId");
 
 		jdbctemplate.update("update a set a.[callid]=b.callId,  \r\n"
 				+ "						[CordysStatus]=b.[STATUS], a.[CordysVendor]=b.vendorId, a.[Vendor]=b.vendorId,  a.[PRN_NUMBER]=b.prnNo, \r\n"
@@ -608,7 +608,7 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				+ "						[PayoutType]=b.payoutType,	a.[PAYOUTAMOUNT]=b.payoutAmount, a.[clientID]=b.clientId,\r\n"
 				+ "						[customer fullname]=b.nameOfbankActholder, a.[PAY_TYPE]=b.payType,  \r\n"
 				+ "						[MODIFIED_BY]=b.modifiedBy,  \r\n"
-				+ "						 a.Vendor=b.vendorId,a.[upl_date]=b.[upl_date], \r\n"
+				+ "						a.[upl_date]=b.[upl_date], \r\n"
 				+ "						[upl_name]=b.[upl_name],a.Mapp_Flag='Cordys_PRNNew_Y' , a.Current_Status='Fresh Allocate' \r\n"
 				+ "						from [payout].[dbo].[tbl_surrender] a, [payout].[dbo].Cordys_Status_Allocation_PRN_Surrender_New b\r\n"
 				+ "						where a.callid=b.callId and a.Mapp_Flag in  ('de_flag_Y' , 'Pending')");
@@ -1554,8 +1554,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
+
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='STP Case' , Current_Status='STP Case', Mapp_Flag='STP Case' where Vendor ='DIGI'");
 
 		return rowAff.toString();
 	}
@@ -1610,6 +1614,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update a set a.AssignToMeUpload=b.subtype, Mapp_Flag='AssigneeToMe', Current_Status='Assignement Resolved', Remark='Assignement Resolved'  \r\n"
 						+ "	from  tbl_surrender a, [assignebyme_Surrender] b where a.policyno = b.policyno and a.callid=b.callid and \r\n"
 						+ "	Current_Status in ('Discrepancy Pool', 'Assigned to Branch', 'Assigned to CSU', 'Assigned to SPC', 'Re-assigned by CSU without resolution')");
+
+		jdbctemplate.update(
+				"update a set a.Remark='Assignment closed by CSU without resolution', a.Current_Status ='Assignment closed by CSU without resolution' from tbl_surrender a, assignebyme_Surrender b where a.callid =b.callid and b.Notes_By_Assignor like ('%emailoutdone%')");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
@@ -1673,6 +1680,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
 
 		jdbctemplate.update(
+				"update tbl_surrender set Remark='Transaction not Triggered' , Current_Status='Transaction not Triggered', Mapp_Flag='Transaction not Triggered' where lpps_amount is null and Remark in ('Allocation Pending')");
+
+		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Allocation Pending' , Mapp_Flag='Pending', Remark='Allocation Pending'  where Current_Status ='Transaction not triggered' and lpps_amount is not null");
 
 		jdbctemplate.update(
@@ -1680,6 +1690,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Allocation Done - Transaction Not Triggered' , Mapp_Flag='Transaction Not Triggered', Remark='Allocation Done - Transaction Not Triggered'  where Current_Status ='Fresh Allocate' and lpps_amount is null and Vendor is not null  and (TOF_Cases !='Transfer of Funds' or TOF_Cases is null)");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Fresh Allocate' , Mapp_Flag='de_flag_Y', Remark='Fresh Allocate', de_flag='Y'  where Current_Status='Allocation Done - Transaction Not Triggered' and lpps_amount is not null and Vendor is not null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Follow-up with IPRU – Annuity case' , Current_Status='Follow-up with IPRU – Annuity case', Mapp_Flag='Annuitycase' where prodcode in ('U94','U97','U96') and (Vendor not in ('CAMS','DATAMATICS','DIGI') or Vendor is null) and lpps_amount is null");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
@@ -1740,6 +1756,9 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 				"update tbl_surrender set PAYOUTAMOUNT = lpps_amount where PAYOUTAMOUNT is null or PAYOUTAMOUNT ='' or PAYOUTAMOUNT='0'");
 
 		jdbctemplate.update(
+				"update tbl_surrender set Remark='Transaction not Triggered' , Current_Status='Transaction not Triggered', Mapp_Flag='Transaction not Triggered' where lpps_amount is null and Remark in ('Allocation Pending')");
+
+		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Allocation Pending' , Mapp_Flag='Pending', Remark='Allocation Pending'  where Current_Status ='Transaction not triggered' and lpps_amount is not null");
 
 		jdbctemplate.update(
@@ -1747,6 +1766,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update tbl_surrender set Current_Status='Allocation Done - Transaction Not Triggered' , Mapp_Flag='Transaction Not Triggered', Remark='Allocation Done - Transaction Not Triggered'  where Current_Status ='Fresh Allocate' and lpps_amount is null and Vendor is not null  and (TOF_Cases !='Transfer of Funds' or TOF_Cases is null)");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Current_Status='Fresh Allocate' , Mapp_Flag='de_flag_Y', Remark='Fresh Allocate', de_flag='Y'  where Current_Status='Allocation Done - Transaction Not Triggered' and lpps_amount is not null and Vendor is not null");
+
+		jdbctemplate.update(
+				"update tbl_surrender set Remark='Follow-up with IPRU – Annuity case' , Current_Status='Follow-up with IPRU – Annuity case', Mapp_Flag='Annuitycase' where prodcode in ('U94','U97','U96') and (Vendor not in ('CAMS','DATAMATICS','DIGI') or Vendor is null) and lpps_amount is null");
 
 		jdbctemplate.update(
 				"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
@@ -1851,6 +1876,12 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.tofPRN=b.PRNNo from TOF_PRN_SURRENDER b, tbl_surrender a where a.policyno=b.PolicyNo");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='100% Tof Done', a.Remark='100% Tof Done', Mapp_Flag='100% Tof Done' from tbl_surrender a where a.PRN_NUMBER =a.tofPRN and a.lpps_amount is null and a.PRN_NUMBER not in ('-')  and a.tofPRN not in ('-')");
+
+		jdbctemplate.update(
+				"update a set a.Current_Status='100% Tof Done', a.Remark='100% Tof Done', Mapp_Flag='100% Tof Done' from tbl_surrender a where a.tofPRN is not null  and a.lpps_amount is null and a.tofPRN not in ('-')");
 
 //		jdbctemplate.update(
 //				"update a set a.Current_Status='100% Tof Done' from tbl_surrender a where a.PRN_NUMBER =a.tofPRN and a.OneRsRemarkFinal in ('Ok To Process OneRS','OK TO PROCESS', 'OK by Durgesh', 'OK by Prathamesh') and a.oneRs_flag='Y'  and a.lpps_amount is null");
@@ -2172,6 +2203,32 @@ public class SurrenderUploadServiceImpl implements SurrenderUploadService {
 
 		jdbctemplate.update(
 				"update a set a.Current_Status='Call Closed', a.Remark='Call Closed', a.Mapp_Flag='Call Closed', Call_closed_reason='Surrender Reinstatement Triggered' from [dbo].[tbl_surrender] a, [dbo].[SurrenderReinstaApproval_SU] b where a.policyno=b.Policyno and b.Remark='Call Closed' and b.SubRemark='Surrender Reinstatement Triggered'");
+
+		return rowAff.toString();
+	}
+
+	@Override
+	public void insertSpecialRet(String contractno, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractno", contractno);
+		paramList.add(param);
+	}
+
+	@Override
+	public String insertSpecialRet(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].SpecialRetentionRelSurrender");
+
+		String sql = "insert into [payout].[dbo].SpecialRetentionRelSurrender (PolicyNo,UploadDate, UploadUser) "
+				+ "values (:contractno,(SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+		jdbctemplate.update(
+				" update a set a.holdsubtype=null, holdDate = null   from tbl_surrender a, SpecialRetentionRelSurrender b  where a.policyno = b.PolicyNo and a.holdReason = 'Retention Hold'");
 
 		return rowAff.toString();
 	}

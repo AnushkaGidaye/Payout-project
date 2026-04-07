@@ -83,5 +83,8 @@ public interface SurrenderService {
 
 	List<SurrenderModel> searchHoldRemark(HttpSession s, String surrenderdropdown);
 
+	String getAutomationRemark(String policyNo, String callId);
+
+	List<SurrenderModel> submitManualRemark(HttpSession s, String policyNo, String callId, String remarkManual);
 
 }

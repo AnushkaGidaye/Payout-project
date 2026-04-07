@@ -230,6 +230,8 @@ public interface SurrenderRepo {
 
 	List<SurrenderModel> searchHoldRemark(HttpSession s, String surrenderdropdown);
 
+	List<SurrenderModel> submitManualRemark(HttpSession s, String policyNo, String callId, String remarkManual);
+
 
 
 }
