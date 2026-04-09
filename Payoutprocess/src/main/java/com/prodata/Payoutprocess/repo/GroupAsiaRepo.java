@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 
+import com.prodata.Payoutprocess.Disbursal.GAModel;
 import com.prodata.Payoutprocess.model.GroupAsiaModel;
 
 public interface GroupAsiaRepo {
@@ -39,13 +40,21 @@ public interface GroupAsiaRepo {
 	public String insertFinalRem(String query, List<MapSqlParameterSource> params);
 	
 	public String insertMasterRequiredFile(String query, List<MapSqlParameterSource> params);
+	
+	public String insertDisStatusFile(String query, List<MapSqlParameterSource> params);
+	
+	public String insertMasterFileConsoFile(String query, List<MapSqlParameterSource> params);
+
+	
+
+
 
 //======================================================================================================================
   
 	boolean executequery();
 	
 	
-	List<GroupAsiaModel> PivotStatus();
+	List<GroupAsiaModel> PivotStatus(String startdate, String enddate);
 	
 //======================================================================================================================
 	
@@ -56,6 +65,12 @@ public interface GroupAsiaRepo {
 	List<GroupAsiaModel> groupAsiaMasterfileConso(String startdate, String enddate);
 
     List<GroupAsiaModel> groupAsiaMasterRequiredFile(String startdate,String enddate);
+    
+    
+    List<GAModel> groupAsiaTot(String startdate,String enddate);
+
+    
+
 
  //======================================================================================================================
 

@@ -137,6 +137,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 			int count = jdbctemplate.queryForObject(
 					"select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_Flag='N' and T30_Remarks = 'Need To Be Check'",
 					Integer.class);
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='Y'select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_flag='N' and T30_Remarks = 'Need To Be Check'");
 
