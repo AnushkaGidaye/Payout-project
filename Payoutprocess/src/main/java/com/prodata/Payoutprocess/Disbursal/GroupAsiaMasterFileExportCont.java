@@ -102,30 +102,15 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 		XSSFCell headerCell55 = rowHeader.createCell(54);
 		XSSFCell headerCell56 = rowHeader.createCell(55);
 		XSSFCell headerCell57 = rowHeader.createCell(56);
-		XSSFCell headerCell58 = rowHeader.createCell(57);
-		XSSFCell headerCell59 = rowHeader.createCell(58);
-		XSSFCell headerCell60 = rowHeader.createCell(59);
-		XSSFCell headerCell61 = rowHeader.createCell(60);
-		XSSFCell headerCell62 = rowHeader.createCell(61);
-		XSSFCell headerCell63 = rowHeader.createCell(62);
-		XSSFCell headerCell64 = rowHeader.createCell(63);
-		XSSFCell headerCell65 = rowHeader.createCell(64);
-		XSSFCell headerCell66 = rowHeader.createCell(65);
-		XSSFCell headerCell67 = rowHeader.createCell(66);
-		XSSFCell headerCell68 = rowHeader.createCell(67);
-		XSSFCell headerCell69 = rowHeader.createCell(68);
-		XSSFCell headerCell70 = rowHeader.createCell(69);
-		XSSFCell headerCell71 = rowHeader.createCell(70);
-		XSSFCell headerCell72 = rowHeader.createCell(71);
-
+		
 
 		XSSFFont font = workbook.createFont();
-		font.setFontName("Calibri");
+		font.setFontName("Mulish SemiBold");
 		font.setFontHeightInPoints((short) 11);
-		font.setBold(true);
+		font.setBold(false);
 
 		XSSFFont font1 = workbook.createFont();
-		font1.setFontName("Calibri");
+		font1.setFontName("Mulish SemiBold");
 		font1.setColor(IndexedColors.WHITE.getIndex());
 		font1.setFontHeightInPoints((short) 11);
 		font1.setBold(true);
@@ -154,6 +139,8 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 
 		headerCell1.setCellValue("Date");
 		headerCell1.setCellStyle(style);
+		
+	
 
 		headerCell2.setCellValue("Master/1rs_a/c");
 		headerCell2.setCellStyle(style);
@@ -174,202 +161,162 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 		headerCell7.setCellStyle(style);
 		
 
-		headerCell8.setCellValue("User File Name");
+		headerCell8.setCellValue("BANK_STATUS");
 		headerCell8.setCellStyle(style);
 
-		headerCell9.setCellValue("UPLOADED_ON");
+		headerCell9.setCellValue("IBANK_UPLOAD_TIME");
 		headerCell9.setCellStyle(style);
 
-		headerCell10.setCellValue("BANK_STATUS");
+		headerCell10.setCellValue("Final status");
 		headerCell10.setCellStyle(style);
 
-		headerCell11.setCellValue("STATUS_REMARK");
+		headerCell11.setCellValue("Confirmation Received");
 		headerCell11.setCellStyle(style);
 
-		headerCell12.setCellValue("STATUS");
+		headerCell12.setCellValue("Cordys");
 		headerCell12.setCellStyle(style);
 
-		headerCell13.setCellValue("NAME_MATCH_PERCENTAGE");
+		headerCell13.setCellValue("Cordys Disbursal date_21");
 		headerCell13.setCellStyle(style);
-
-		headerCell14.setCellValue("NAME_MATCHED");
+		
+		headerCell14.setCellValue("Cordys Reversal_27");
 		headerCell14.setCellStyle(style);
-
-		headerCell15.setCellValue("Reason");
+		
+		headerCell15.setCellValue("Cordys status_32");
 		headerCell15.setCellStyle(style);
 
-		headerCell16.setCellValue("Final status");
+		
+		
+		
+		
+		headerCell16.setCellValue("REJECTION_REASON_34");
 		headerCell16.setCellStyle(style);
 
-		headerCell17.setCellValue("Confirmation Received");
+		headerCell17.setCellValue("Disbursal Date");
 		headerCell17.setCellStyle(style);
 
-		headerCell18.setCellValue("Cordys Disbursal date_20");
+	
+
+	
+
+		headerCell18.setCellValue("Status/Decision");
 		headerCell18.setCellStyle(style);
 
-		headerCell19.setCellValue("Cordys Reversal_26");
+		headerCell19.setCellValue("Remarks");
 		headerCell19.setCellStyle(style);
 
-		headerCell20.setCellValue("Cordys status_31");
+		headerCell20.setCellValue("Status");
 		headerCell20.setCellStyle(style);
 
-		headerCell21.setCellValue("REJECTION_REASON_33");
+		headerCell21.setCellValue("UTRN");
 		headerCell21.setCellStyle(style);
 
-		headerCell22.setCellValue("Disbursal Date");
+		headerCell22.setCellValue("countif");
 		headerCell22.setCellStyle(style);
 
-		headerCell23.setCellValue("Status/Decision");
+		headerCell23.setCellValue("Customer Name");
 		headerCell23.setCellStyle(style);
 
-		headerCell24.setCellValue("Remarks");
+		headerCell24.setCellValue("PAYDATE");
 		headerCell24.setCellStyle(style);
 
-		headerCell25.setCellValue("Status");
+		headerCell25.setCellValue("AUTHDATE");
 		headerCell25.setCellStyle(style);
 
-		headerCell26.setCellValue("PAYDATE");
+		headerCell26.setCellValue("CLNTNUM");
 		headerCell26.setCellStyle(style);
 
-		headerCell27.setCellValue("AUTHDATE");
+		headerCell27.setCellValue("REQNNO");
 		headerCell27.setCellStyle(style);
 
-		headerCell28.setCellValue("CLNTNUM");
+		headerCell28.setCellValue("CHEQNO");
 		headerCell28.setCellStyle(style);
 
-		headerCell29.setCellValue("REQNNO");
+		headerCell29.setCellValue("PAYAMT");
 		headerCell29.setCellStyle(style);
 
-		headerCell30.setCellValue("PAYAMT");
+		headerCell30.setCellValue("REQNTYPE");
 		headerCell30.setCellStyle(style);
 
-		headerCell31.setCellValue("REQNTYPE");
+		headerCell31.setCellValue("CHDRNUM");
 		headerCell31.setCellStyle(style);
 
-		headerCell32.setCellValue("CHDRNUM");
+		headerCell32.setCellValue("TTMPRCNO");
 		headerCell32.setCellStyle(style);
 
-		headerCell33.setCellValue("TTMPRCNO");
+		headerCell33.setCellValue("SALUTL");
 		headerCell33.setCellStyle(style);
 
-		headerCell34.setCellValue("Customer Name");
+		headerCell34.setCellValue("LGIVNAME");
 		headerCell34.setCellStyle(style);
 
-		headerCell35.setCellValue("SALUTL");
+		headerCell35.setCellValue("LSURNAME");
 		headerCell35.setCellStyle(style);
 
-		headerCell36.setCellValue("LGIVNAME");
+		headerCell36.setCellValue("CNTTYPE");
 		headerCell36.setCellStyle(style);
 
-		headerCell37.setCellValue("LSURNAME");
+		headerCell37.setCellValue("CTYPEDES");
 		headerCell37.setCellStyle(style);
 
-		headerCell38.setCellValue("CLTADDR01");
+		headerCell38.setCellValue("AGNTNUM");
 		headerCell38.setCellStyle(style);
 
-		headerCell39.setCellValue("CLTADDR02");
+		headerCell39.setCellValue("LANNO");
 		headerCell39.setCellStyle(style);
 
-		headerCell40.setCellValue("CLTADDR03");
+		headerCell40.setCellValue("PYMTSURC");
 		headerCell40.setCellStyle(style);
 
-		headerCell41.setCellValue("CLTADDR04");
+		headerCell41.setCellValue("NETAMT");
 		headerCell41.setCellStyle(style);
 
-		headerCell42.setCellValue("CLTADDR05");
+		headerCell42.setCellValue("BANKACCKEY");
 		headerCell42.setCellStyle(style);
 
-		headerCell43.setCellValue("LANDMARK");
+		headerCell43.setCellValue("BANKDESC");
 		headerCell43.setCellStyle(style);
 
-		headerCell44.setCellValue("CLTPCODE");
+		headerCell44.setCellValue("BANKKEY");
 		headerCell44.setCellStyle(style);
 
-		headerCell45.setCellValue("CNTTYPE");
+		headerCell45.setCellValue("IFSC");
 		headerCell45.setCellStyle(style);
 
-		headerCell46.setCellValue("CTYPEDES");
+		headerCell46.setCellValue("DESCR");
 		headerCell46.setCellStyle(style);
 
-		headerCell47.setCellValue("AGNTNUM");
+		headerCell47.setCellValue("COWNNUM");
 		headerCell47.setCellStyle(style);
 
-		headerCell48.setCellValue("AGGIVNAME");
+		headerCell48.setCellValue("TDSTOT");
 		headerCell48.setCellStyle(style);
 
-		headerCell49.setCellValue("LANNO");
+		headerCell49.setCellValue("GROSS");
 		headerCell49.setCellStyle(style);
 
-		headerCell50.setCellValue("PYMTSURC");
+		headerCell50.setCellValue("REQNBCDE");
 		headerCell50.setCellStyle(style);
 
-		headerCell51.setCellValue("BANKACCKEY");
+		headerCell51.setCellValue("DEPENDENT_NO");
 		headerCell51.setCellStyle(style);
 
-		headerCell52.setCellValue("BANKDESC");
+		headerCell52.setCellValue("MEMBER_NO");
 		headerCell52.setCellStyle(style);
 
-		headerCell53.setCellValue("BANKKEY");
+		headerCell53.setCellValue("Policy number");
 		headerCell53.setCellStyle(style);
 
-		headerCell54.setCellValue("IFSC");
+		headerCell54.setCellValue("Master code");
 		headerCell54.setCellStyle(style);
 
-		headerCell55.setCellValue("BRANCHDESC");
+		headerCell55.setCellValue("SUBSNUM");
 		headerCell55.setCellStyle(style);
 
-		headerCell56.setCellValue("BANKACCDSC");
+		headerCell56.setCellValue("spool");
 		headerCell56.setCellStyle(style);
 
-		headerCell57.setCellValue("REMITTYPE");
-		headerCell57.setCellStyle(style);
-
-		headerCell58.setCellValue("DESCR");
-		headerCell58.setCellStyle(style);
-
-		headerCell59.setCellValue("AREACDEMV");
-		headerCell59.setCellStyle(style);
-
-		headerCell60.setCellValue("STATCODE");
-		headerCell60.setCellStyle(style);
-
-		headerCell61.setCellValue("CREATED_ON");
-		headerCell61.setCellStyle(style);
-
-		headerCell62.setCellValue("TDSTOT");
-		headerCell62.setCellStyle(style);
-
-		headerCell63.setCellValue("GROSS");
-		headerCell63.setCellStyle(style);
-
-		headerCell64.setCellValue("REQNBCDE");
-		headerCell64.setCellStyle(style);
-
-		headerCell65.setCellValue("DEPENDENT_NO");
-		headerCell65.setCellStyle(style);
-
-		headerCell66.setCellValue("MEMBER_NO");
-		headerCell66.setCellStyle(style);
-
-		headerCell67.setCellValue("POLICY_ADMIN_SYSTEM");
-		headerCell67.setCellStyle(style);
-
-		headerCell68.setCellValue("Policy number");
-		headerCell68.setCellStyle(style);
-
-		headerCell69.setCellValue("Master code");
-		headerCell69.setCellStyle(style);
-
-		headerCell70.setCellValue("SUBSNUM");
-		headerCell70.setCellStyle(style);
-
-		headerCell71.setCellValue("spool");
-		headerCell71.setCellStyle(style);
-		
-		headerCell72.setCellValue("UTR No");
-		headerCell72.setCellStyle(style);
-
-
+	
 		List<GroupAsiaModel> transactionList = groupAsiaRepo.groupAsiaMasterfileConso(startdate, enddate);
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
@@ -381,71 +328,55 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 			XSSFCell ifscTf = empDataRow.createCell(4);
 			XSSFCell master1rsName = empDataRow.createCell(5);
 			XSSFCell oneRsNametf = empDataRow.createCell(6);
-	        XSSFCell userFileName = empDataRow.createCell(7);
-			XSSFCell uploadedOn = empDataRow.createCell(8);
-			XSSFCell bankStatus = empDataRow.createCell(9);
-			XSSFCell statusRemark = empDataRow.createCell(10);
-			XSSFCell status = empDataRow.createCell(11);
-			XSSFCell nameMatchPercentage = empDataRow.createCell(12);
-			XSSFCell nameMatched = empDataRow.createCell(13);
-			XSSFCell reason = empDataRow.createCell(14);
-			XSSFCell finalStatus = empDataRow.createCell(15);
-			XSSFCell confirmationReceived = empDataRow.createCell(16);
-			XSSFCell cordysDisbursalDate = empDataRow.createCell(17);
-			XSSFCell cordysReversal = empDataRow.createCell(18);
-			XSSFCell cordysStatus = empDataRow.createCell(19);
-			XSSFCell rejectionReason = empDataRow.createCell(20);
-			XSSFCell disbursalDate = empDataRow.createCell(21);
-			XSSFCell statusDecision = empDataRow.createCell(22);
-			XSSFCell remarks = empDataRow.createCell(23);
-			XSSFCell statusAgain = empDataRow.createCell(24);
-			XSSFCell payDate = empDataRow.createCell(25);
-			XSSFCell authDate = empDataRow.createCell(26);
-			XSSFCell clntNum = empDataRow.createCell(27);
-			XSSFCell reqnNo = empDataRow.createCell(28);
-			XSSFCell payAmt = empDataRow.createCell(29);
-			XSSFCell reqnType = empDataRow.createCell(30);
-			XSSFCell chdrNum = empDataRow.createCell(31);
-			XSSFCell ttmprcNo = empDataRow.createCell(32);
-			XSSFCell customerName = empDataRow.createCell(33);
-			XSSFCell salutl = empDataRow.createCell(34);
-			XSSFCell lgiVName = empDataRow.createCell(35);
-			XSSFCell lSurname = empDataRow.createCell(36);
-			XSSFCell cltAddr01 = empDataRow.createCell(37);
-			XSSFCell cltAddr02 = empDataRow.createCell(38);
-			XSSFCell cltAddr03 = empDataRow.createCell(39);
-			XSSFCell cltAddr04 = empDataRow.createCell(40);
-			XSSFCell cltAddr05 = empDataRow.createCell(41);
-			XSSFCell landmark = empDataRow.createCell(42);
-			XSSFCell cltPCode = empDataRow.createCell(43);
-			XSSFCell cntType = empDataRow.createCell(44);
-			XSSFCell cTypeDes = empDataRow.createCell(45);
-			XSSFCell agntNum = empDataRow.createCell(46);
-			XSSFCell aggiVName = empDataRow.createCell(47);
-			XSSFCell lanNo = empDataRow.createCell(48);
-			XSSFCell pymtSurc = empDataRow.createCell(49);
-			XSSFCell bankAccKey = empDataRow.createCell(50);
-			XSSFCell bankDesc = empDataRow.createCell(51);
-			XSSFCell bankKey = empDataRow.createCell(52);
-			XSSFCell ifsc = empDataRow.createCell(53);
-			XSSFCell branchDesc = empDataRow.createCell(54);
-			XSSFCell bankAccDsc = empDataRow.createCell(55);
-			XSSFCell remitType = empDataRow.createCell(56);
-			XSSFCell descr = empDataRow.createCell(57);
-			XSSFCell areaCdeMv = empDataRow.createCell(58);
-			XSSFCell statCode = empDataRow.createCell(59);
-			XSSFCell createdOn = empDataRow.createCell(60);
-			XSSFCell tdsTot = empDataRow.createCell(61);
-			XSSFCell gross = empDataRow.createCell(62);
-			XSSFCell reqnBcde = empDataRow.createCell(63);
-			XSSFCell dependentNo = empDataRow.createCell(64);
-			XSSFCell memberNo = empDataRow.createCell(65);
-			XSSFCell policyAdminSystem = empDataRow.createCell(66);
-			XSSFCell policyNumber = empDataRow.createCell(67);
-			XSSFCell masterCode = empDataRow.createCell(68);
-			XSSFCell subsNum = empDataRow.createCell(69);
-			XSSFCell spool = empDataRow.createCell(70);
-			XSSFCell utrNo = empDataRow.createCell(71);
+            XSSFCell bankStatus = empDataRow.createCell(7);
+			XSSFCell ibankUploadTime = empDataRow.createCell(8);
+			XSSFCell finalStatus = empDataRow.createCell(9);
+			XSSFCell confirmationReceived = empDataRow.createCell(10);
+			XSSFCell cordys = empDataRow.createCell(11);
+			XSSFCell cordysDisbursalDate21 = empDataRow.createCell(12);
+			XSSFCell cordysReversal27 = empDataRow.createCell(13);
+			XSSFCell cordysStatus32 = empDataRow.createCell(14);
+			XSSFCell rejectionReason34 = empDataRow.createCell(15);
+			XSSFCell disbursalDate = empDataRow.createCell(16);
+			XSSFCell statusDecision = empDataRow.createCell(17);
+			XSSFCell remarks = empDataRow.createCell(18);
+			XSSFCell status = empDataRow.createCell(19);
+			XSSFCell utrn = empDataRow.createCell(20);
+			XSSFCell countif = empDataRow.createCell(21);
+			XSSFCell customerName = empDataRow.createCell(22);
+			XSSFCell paydate = empDataRow.createCell(23);
+			XSSFCell authdate = empDataRow.createCell(24);
+			XSSFCell clntNum = empDataRow.createCell(25);
+			XSSFCell reqnno = empDataRow.createCell(26);
+			XSSFCell cheqno = empDataRow.createCell(27);
+			XSSFCell payamt = empDataRow.createCell(28);
+			XSSFCell reqntype = empDataRow.createCell(29);
+			XSSFCell chdrnum = empDataRow.createCell(30);
+			XSSFCell ttmprcno = empDataRow.createCell(31);
+			XSSFCell salutl = empDataRow.createCell(32);
+			XSSFCell lgiVName = empDataRow.createCell(33);
+			XSSFCell lSurname = empDataRow.createCell(34);
+			XSSFCell cnttype = empDataRow.createCell(35);
+			XSSFCell ctypedes = empDataRow.createCell(36);
+			XSSFCell agntnum = empDataRow.createCell(37);
+			XSSFCell lanno = empDataRow.createCell(38);
+			XSSFCell pymtsurc = empDataRow.createCell(39);
+			XSSFCell netamt = empDataRow.createCell(40);
+			XSSFCell bankacckey = empDataRow.createCell(41);
+			XSSFCell bankdesc = empDataRow.createCell(42);
+			XSSFCell bankkey = empDataRow.createCell(43);
+			XSSFCell ifsc = empDataRow.createCell(44);
+			XSSFCell descr = empDataRow.createCell(45);
+			XSSFCell cownnum = empDataRow.createCell(46);
+			XSSFCell tdstot = empDataRow.createCell(47);
+			XSSFCell gross = empDataRow.createCell(48);
+			XSSFCell reqnbcde = empDataRow.createCell(49);
+			XSSFCell dependentNo = empDataRow.createCell(50);
+			XSSFCell memberNo = empDataRow.createCell(51);
+			XSSFCell policyNumber = empDataRow.createCell(52);
+			XSSFCell masterCode = empDataRow.createCell(53);
+			XSSFCell subsnum = empDataRow.createCell(54);
+			XSSFCell spool = empDataRow.createCell(55);
 
 
 
@@ -456,72 +387,55 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 			ifscTf.setCellValue(transactionList.get(row - 1).getIfscTf());
 			master1rsName.setCellValue(transactionList.get(row - 1).getMaster1rsName());
 			oneRsNametf.setCellValue(transactionList.get(row - 1).getOneRsNametf());
-			userFileName.setCellValue(transactionList.get(row - 1).getUserFileName());
-			uploadedOn.setCellValue(transactionList.get(row - 1).getUploadedOn());
 			bankStatus.setCellValue(transactionList.get(row - 1).getBankStatus());
-			statusRemark.setCellValue(transactionList.get(row - 1).getStatusRemark());
-			status.setCellValue(transactionList.get(row - 1).getStatus());
-			nameMatchPercentage.setCellValue(transactionList.get(row - 1).getNameMatchPercentage());
-			nameMatched.setCellValue(transactionList.get(row - 1).getNameMatched());
-			reason.setCellValue(transactionList.get(row - 1).getReason());
+			ibankUploadTime.setCellValue(transactionList.get(row - 1).getIbankUploadTime());
 			finalStatus.setCellValue(transactionList.get(row - 1).getFinalStatus());
 			confirmationReceived.setCellValue(transactionList.get(row - 1).getConfirmationReceived());
-			cordysDisbursalDate.setCellValue(transactionList.get(row - 1).getCordysDisbursaldate20());
-			cordysReversal.setCellValue(transactionList.get(row - 1).getCordysReversal26());
-			cordysStatus.setCellValue(transactionList.get(row - 1).getCordysStatus31());
-			rejectionReason.setCellValue(transactionList.get(row - 1).getRejectionReason33());
+			cordys.setCellValue(transactionList.get(row - 1).getCordys());
+			cordysDisbursalDate21.setCellValue(transactionList.get(row - 1).getCordysDisbursaldate20());
+			cordysReversal27.setCellValue(transactionList.get(row - 1).getCordysReversal26());
+			cordysStatus32.setCellValue(transactionList.get(row - 1).getCordysStatus31());
+			rejectionReason34.setCellValue(transactionList.get(row - 1).getRejectionReason33());
 			disbursalDate.setCellValue(transactionList.get(row - 1).getDisbursalDate());
 			statusDecision.setCellValue(transactionList.get(row - 1).getStatusDecision());
 			remarks.setCellValue(transactionList.get(row - 1).getRemarks());
-			statusAgain.setCellValue(transactionList.get(row - 1).getDisStatus());
-			payDate.setCellValue(transactionList.get(row - 1).getPayDate());
-			authDate.setCellValue(transactionList.get(row - 1).getAuthDate());
-			clntNum.setCellValue(transactionList.get(row - 1).getClntnum());
-			reqnNo.setCellValue(transactionList.get(row - 1).getReqnno());
-			payAmt.setCellValue(transactionList.get(row - 1).getPayamt());
-			reqnType.setCellValue(transactionList.get(row - 1).getReqntype());
-			chdrNum.setCellValue(transactionList.get(row - 1).getChdrnum());
-			ttmprcNo.setCellValue(transactionList.get(row - 1).getTtmprcno());
+			status.setCellValue(transactionList.get(row - 1).getStatus());
+			utrn.setCellValue(transactionList.get(row - 1).getUtrn());
+			countif.setCellValue(transactionList.get(row - 1).getCount());
 			customerName.setCellValue(transactionList.get(row - 1).getCustomerName());
+			paydate.setCellValue(transactionList.get(row - 1).getPayDate());
+			authdate.setCellValue(transactionList.get(row - 1).getAuthDate());
+			clntNum.setCellValue(transactionList.get(row - 1).getClntnum());
+			reqnno.setCellValue(transactionList.get(row - 1).getReqnno());
+			cheqno.setCellValue(transactionList.get(row - 1).getCheqno());
+			payamt.setCellValue(transactionList.get(row - 1).getPayamt());
+			reqntype.setCellValue(transactionList.get(row - 1).getReqntype());
+			chdrnum.setCellValue(transactionList.get(row - 1).getChdrnum());
+			ttmprcno.setCellValue(transactionList.get(row - 1).getTtmprcno());
 			salutl.setCellValue(transactionList.get(row - 1).getSalutl());
 			lgiVName.setCellValue(transactionList.get(row - 1).getLgivname());
 			lSurname.setCellValue(transactionList.get(row - 1).getLsurname());
-			cltAddr01.setCellValue(transactionList.get(row - 1).getCltaddr01());
-			cltAddr02.setCellValue(transactionList.get(row - 1).getCltaddr02());
-			cltAddr03.setCellValue(transactionList.get(row - 1).getCltaddr03());
-			cltAddr04.setCellValue(transactionList.get(row - 1).getCltaddr04());
-			cltAddr05.setCellValue(transactionList.get(row - 1).getCltaddr05());
-			landmark.setCellValue(transactionList.get(row - 1).getLandmark());
-			cltPCode.setCellValue(transactionList.get(row - 1).getCltpcode());
-			cntType.setCellValue(transactionList.get(row - 1).getCnttype());
-			cTypeDes.setCellValue(transactionList.get(row - 1).getCtypedes());
-			agntNum.setCellValue(transactionList.get(row - 1).getAgntnum());
-			aggiVName.setCellValue(transactionList.get(row - 1).getAggivname());
-			lanNo.setCellValue(transactionList.get(row - 1).getLanno());
-			pymtSurc.setCellValue(transactionList.get(row - 1).getPymtsurc());
-			bankAccKey.setCellValue(transactionList.get(row - 1).getBankacckey());
-			bankDesc.setCellValue(transactionList.get(row - 1).getBankdesc());
-			bankKey.setCellValue(transactionList.get(row - 1).getBankkey());
+			cnttype.setCellValue(transactionList.get(row - 1).getCnttype());
+			ctypedes.setCellValue(transactionList.get(row - 1).getCtypedes());
+			agntnum.setCellValue(transactionList.get(row - 1).getAgntnum());
+			lanno.setCellValue(transactionList.get(row - 1).getLanno());
+			pymtsurc.setCellValue(transactionList.get(row - 1).getPymtsurc());
+			netamt.setCellValue(transactionList.get(row - 1).getNetamt());
+			bankacckey.setCellValue(transactionList.get(row - 1).getBankacckey());
+			bankdesc.setCellValue(transactionList.get(row - 1).getBankdesc());
+			bankkey.setCellValue(transactionList.get(row - 1).getBankkey());
 			ifsc.setCellValue(transactionList.get(row - 1).getIfsc());
-			branchDesc.setCellValue(transactionList.get(row - 1).getBranchdesc());
-			bankAccDsc.setCellValue(transactionList.get(row - 1).getBankaccdsc());
-			remitType.setCellValue(transactionList.get(row - 1).getRemittype());
 			descr.setCellValue(transactionList.get(row - 1).getDescr());
-			areaCdeMv.setCellValue(transactionList.get(row - 1).getAreacdemv());
-			statCode.setCellValue(transactionList.get(row - 1).getStatcode());
-			createdOn.setCellValue(transactionList.get(row - 1).getCreatedon());
-			tdsTot.setCellValue(transactionList.get(row - 1).getTdstot());
+			cownnum.setCellValue(transactionList.get(row - 1).getCownnum());
+			tdstot.setCellValue(transactionList.get(row - 1).getTdstot());
 			gross.setCellValue(transactionList.get(row - 1).getGross());
-			reqnBcde.setCellValue(transactionList.get(row - 1).getReqnbcde());
+			reqnbcde.setCellValue(transactionList.get(row - 1).getReqnbcde());
 			dependentNo.setCellValue(transactionList.get(row - 1).getDependentNo());
 			memberNo.setCellValue(transactionList.get(row - 1).getMemberNo());
-			policyAdminSystem.setCellValue(transactionList.get(row - 1).getPolicyAdminSystem());
 			policyNumber.setCellValue(transactionList.get(row - 1).getPolicyNumber());
 			masterCode.setCellValue(transactionList.get(row - 1).getMasterCode());
-			subsNum.setCellValue(transactionList.get(row - 1).getSubsnum());
+			subsnum.setCellValue(transactionList.get(row - 1).getSubsnum());
 			spool.setCellValue(transactionList.get(row - 1).getSpoolName());
-			utrNo.setCellValue(transactionList.get(row - 1).getUtrNo());
-
 			
 			
 			spoolDate.setCellStyle(style1);
@@ -531,72 +445,55 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 			ifscTf.setCellStyle(style1);
 			master1rsName.setCellStyle(style1);
 			oneRsNametf.setCellStyle(style1);
-			userFileName.setCellStyle(style1);
-			uploadedOn.setCellStyle(style1);
 			bankStatus.setCellStyle(style1);
-			statusRemark.setCellStyle(style1);
-			status.setCellStyle(style1);
-			nameMatchPercentage.setCellStyle(style1);
-			nameMatched.setCellStyle(style1);
-			reason.setCellStyle(style1);
+			ibankUploadTime.setCellStyle(style1);
 			finalStatus.setCellStyle(style1);
 			confirmationReceived.setCellStyle(style1);
-			cordysDisbursalDate.setCellStyle(style1);
-			cordysReversal.setCellStyle(style1);
-			cordysStatus.setCellStyle(style1);
-			rejectionReason.setCellStyle(style1);
+			cordys.setCellStyle(style1);
+			cordysDisbursalDate21.setCellStyle(style1);
+			cordysReversal27.setCellStyle(style1);
+			cordysStatus32.setCellStyle(style1);
+			rejectionReason34.setCellStyle(style1);
 			disbursalDate.setCellStyle(style1);
 			statusDecision.setCellStyle(style1);
 			remarks.setCellStyle(style1);
-			statusAgain.setCellStyle(style1);
-			payDate.setCellStyle(style1);
-			authDate.setCellStyle(style1);
-			clntNum.setCellStyle(style1);
-			reqnNo.setCellStyle(style1);
-			payAmt.setCellStyle(style1);
-			reqnType.setCellStyle(style1);
-			chdrNum.setCellStyle(style1);
-			ttmprcNo.setCellStyle(style1);
+			status.setCellStyle(style1);
+			utrn.setCellStyle(style1);
+			countif.setCellStyle(style1);
 			customerName.setCellStyle(style1);
+			paydate.setCellStyle(style1);
+			authdate.setCellStyle(style1);
+			clntNum.setCellStyle(style1);
+			reqnno.setCellStyle(style1);
+			cheqno.setCellStyle(style1);
+			payamt.setCellStyle(style1);
+			reqntype.setCellStyle(style1);
+			chdrnum.setCellStyle(style1);
+			ttmprcno.setCellStyle(style1);
 			salutl.setCellStyle(style1);
 			lgiVName.setCellStyle(style1);
 			lSurname.setCellStyle(style1);
-			cltAddr01.setCellStyle(style1);
-			cltAddr02.setCellStyle(style1);
-			cltAddr03.setCellStyle(style1);
-			cltAddr04.setCellStyle(style1);
-			cltAddr05.setCellStyle(style1);
-			landmark.setCellStyle(style1);
-			cltPCode.setCellStyle(style1);
-			cntType.setCellStyle(style1);
-			cTypeDes.setCellStyle(style1);
-			agntNum.setCellStyle(style1);
-			aggiVName.setCellStyle(style1);
-			lanNo.setCellStyle(style1);
-			pymtSurc.setCellStyle(style1);
-			bankAccKey.setCellStyle(style1);
-			bankDesc.setCellStyle(style1);
-			bankKey.setCellStyle(style1);
+			cnttype.setCellStyle(style1);
+			ctypedes.setCellStyle(style1);
+			agntnum.setCellStyle(style1);
+			lanno.setCellStyle(style1);
+			pymtsurc.setCellStyle(style1);
+			netamt.setCellStyle(style1);
+			bankacckey.setCellStyle(style1);
+			bankdesc.setCellStyle(style1);
+			bankkey.setCellStyle(style1);
 			ifsc.setCellStyle(style1);
-			branchDesc.setCellStyle(style1);
-			bankAccDsc.setCellStyle(style1);
-			remitType.setCellStyle(style1);
 			descr.setCellStyle(style1);
-			areaCdeMv.setCellStyle(style1);
-			statCode.setCellStyle(style1);
-			createdOn.setCellStyle(style1);
-			tdsTot.setCellStyle(style1);
+			cownnum.setCellStyle(style1);
+			tdstot.setCellStyle(style1);
 			gross.setCellStyle(style1);
-			reqnBcde.setCellStyle(style1);
+			reqnbcde.setCellStyle(style1);
 			dependentNo.setCellStyle(style1);
 			memberNo.setCellStyle(style1);
-			policyAdminSystem.setCellStyle(style1);
 			policyNumber.setCellStyle(style1);
 			masterCode.setCellStyle(style1);
-			subsNum.setCellStyle(style1);
+			subsnum.setCellStyle(style1);
 			spool.setCellStyle(style1);
-			utrNo.setCellStyle(style1);
-
 			
 		}
 
@@ -606,9 +503,9 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File Conso" + today + ".xlsx")) {
+				"//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File Conso" + today
+			String fileName = "//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
