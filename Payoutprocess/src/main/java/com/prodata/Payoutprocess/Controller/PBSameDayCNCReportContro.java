@@ -75,7 +75,9 @@ public class PBSameDayCNCReportContro implements UploadProcessor{
 
 	           
 
-				pbService.insertLiveCncRepor(callid, recvdDateTime, currentDate, days, callType, contactedBy, subType, callCategory, policyNo, owner, source, callDesc, custID, applicationNo, callStatus, tat, expectedClosureDateTime, recvdBy, recvdTime, reference, prodCode, nri, agentID, advisorName, policyStatus, paramList);
+				pbService.insertLiveCncRepor(callid, recvdDateTime, currentDate, days, callType, contactedBy, subType, callCategory,
+						policyNo, owner, source, callDesc, custID, applicationNo, callStatus, tat, expectedClosureDateTime, 
+						recvdBy, recvdTime, reference, prodCode, nri, agentID, advisorName, policyStatus, paramList);
 				
 
 			}

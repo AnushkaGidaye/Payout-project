@@ -1,13 +1,11 @@
 package com.prodata.Payoutprocess.Cncbased;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import javax.servlet.http.HttpSession;
 
-import org.apache.poi.xssf.usermodel.XSSFRow;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.xssf.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -20,64 +18,69 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 @Service
 public class NbrPayoutContractLevelPrompt implements UploadProcessor {
 
-	@Autowired
-	NbrUploadService nbrUploadService;
+    @Autowired
+    NbrUploadService nbrUploadService;
 
-	@Autowired
-	JdbcTemplate jdbctemplate;
+    @Autowired
+    JdbcTemplate jdbctemplate;
 
-	@Override
-	public String processFile(MultipartFile file, HttpSession s) {
-		try {
+    @Override
+    public String processFile(MultipartFile file, HttpSession s) {
 
-			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(0);
-			List<String> excelColums = new ArrayList<String>();
-			XSSFRow headerRow = sheet.getRow(0);
-			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
-				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
-			}
-//			if (!validateHeader(excelColums)) {
-//				return "failed";
-//			}
+        try {
 
-			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
-			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
-				XSSFRow row = sheet.getRow(rowIndx);
-//				if (row.getCell(0) == null)
-//					break;
+            XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
+            XSSFSheet sheet = workbook.getSheetAt(0);
 
-				String contractNo = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
-				String assigneeId = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String assigneeName = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
-				String clientNumber = row.getCell(3) == null ? "" : row.getCell(3).getStringCellValue();
-				String policyStatus = row.getCell(4) == null ? "" : row.getCell(4).getStringCellValue();
+            DataFormatter formatter = new DataFormatter(); // 🔥 IMPORTANT
 
-				Double suspenseAmount = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
- 				String custFullName = row.getCell(6) == null ? "" : row.getCell(6).getStringCellValue();
-				String custIndicator = row.getCell(7) == null ? "" : row.getCell(7).getStringCellValue();
-    			
-				String dod = row.getCell(8) == null ? "" : row.getCell(8).getRawValue();
- 				String dateOfDeath = "".equals(dod) || dod==null? null :  new String(dod);
- 
- 				String productCode = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
-				String statCode = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
+            List<MapSqlParameterSource> paramList = new ArrayList<>();
 
-				nbrUploadService.insertpayoutcontract(contractNo, assigneeId, assigneeName, clientNumber, policyStatus,
-						suspenseAmount, custFullName, custIndicator, dateOfDeath, productCode, statCode, paramList);
+            for (int rowIndx = 1; rowIndx <= sheet.getLastRowNum(); rowIndx++) {
 
-			}
+                XSSFRow row = sheet.getRow(rowIndx);
+                if (row == null) continue;
 
-			nbrUploadService.insertpayoutcontract(paramList, s);
+                // ✅ SAFE DATA FETCH (NO NPE EVER)
+                String contractNo = formatter.formatCellValue(row.getCell(0));
+                String assigneeId = formatter.formatCellValue(row.getCell(1));
+                String assigneeName = formatter.formatCellValue(row.getCell(2));
+                String clientNumber = formatter.formatCellValue(row.getCell(3));
+                String policyStatus = formatter.formatCellValue(row.getCell(4));
 
-			jdbctemplate.update(
-					"update [payout].[dbo].[Nbr_FileName] set flag='N' where [FileName]='Payout_Contract_Level_Prompt'");
+                String suspenseStr = formatter.formatCellValue(row.getCell(5));
+                Double suspenseAmount = (suspenseStr == null || suspenseStr.isEmpty()) ? 0.0 : Double.parseDouble(suspenseStr);
 
-		} catch (Exception e) {
-			e.printStackTrace();
-			return "column";
-		}
-		return "payoutcontractsucess";
-	}
+                String custFullName = formatter.formatCellValue(row.getCell(6));
+                String custIndicator = formatter.formatCellValue(row.getCell(7));
 
+                String dateOfDeath = formatter.formatCellValue(row.getCell(8));
+                if (dateOfDeath != null && dateOfDeath.trim().isEmpty()) {
+                    dateOfDeath = null;
+                }
+
+                String productCode = formatter.formatCellValue(row.getCell(9));
+                String statCode = formatter.formatCellValue(row.getCell(10));
+
+                // 🔥 SERVICE CALL (NO NULL CRASH)
+                nbrUploadService.insertpayoutcontract(
+                        contractNo, assigneeId, assigneeName, clientNumber, policyStatus,
+                        suspenseAmount, custFullName, custIndicator, dateOfDeath,
+                        productCode, statCode, paramList
+                );
+            }
+
+            nbrUploadService.insertpayoutcontract(paramList, s);
+
+            jdbctemplate.update(
+                    "UPDATE [payout].[dbo].[Nbr_FileName] SET flag='N' WHERE FileName='Payout_Contract_Level_Prompt'"
+            );
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "column";
+        }
+
+        return "payoutcontractsucess";
+    }
 }

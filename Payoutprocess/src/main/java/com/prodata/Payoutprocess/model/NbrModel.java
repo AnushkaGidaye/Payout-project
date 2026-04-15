@@ -7,12 +7,16 @@ public class NbrModel {
 			masterIFSC, masterNmCode, clientId, mICRCode, collectionReceipt_Number, collectionReceipt_Date, pAY_TYPE,
 			collectionOrig_Amount, collection_cheque_date, collection_cheque_number, collectionCheque_Type, assignid,
 			assigneeName, statusDecision, current_Status, holdDate, remark, reserve, accountNumber, ifsc, bankname,
-			paymentMode, nmcode, BranchName, instruction, DiscrepancyTag, remarkDate, checkerId, callLogDate, calltype,
+			paymentMode, nmcode, BranchName, instruction, DiscrepancyTag, remarkDate, checkerId, calllogDate, calltype,
 			callcategory, owner, state, expectedclosuredatetime, days, dayAgeing, escage, tatstatus, recvdby,
-			callsourceref, prodcode, nri, ContractPolicy_status, prn, prnCreatedDate, prnauthDate, disbursalDT,
+			callsourceref, prodcode, nri,CallAlerts, ContractPolicy_status, prn, prnCreatedDate, prnauthDate, disbursalDT,
 			ReprocessPrn, reprocessPrnCreationDate, authDate, disbursalDate, assignmentRemark, finalRemarkDate,
 			CallCloseDate, assignmentDate, channel ,blank,assigneeGroup,subGroup,Assignee,decision,cops,finops1,
-			finops2,pdr,closeDesc,closureType,defectReason;
+			finops2,pdr,closeDesc,closureType,defectReason,ClientIndicator,ContractPolicy,Amount,MedicalCharges,
+			MedicalFlag,FinalAmount,Medical,MedicalMailReceived,Remarks,FinalRemark,ThirdPartyCase,StandardRemarks,
+			DelayReason,CallClosedAgeing,DisbursalStatus,Ipru,Holdcallid1,Holdowner1,HoldDate1,CallReceivedBy1,Holdcallid2,
+			Holdowner2,HoldDate2,CallReceivedBy2,Holdcallid3,Holdowner3,Stp,Mode2,AgentCode,PbCases,AccountNo,IfscCode,
+			NmCode,Mode,Re1Checking,Ownership,FirstRemark,LastRemark,Ageing_HHMM,Tot_Ele_DisbursalStatus,PaymentReason,Agentid;
 
 	/**
 	 * 
@@ -198,12 +202,12 @@ public class NbrModel {
 		this.channel = channel;
 	}
 
-	public String getCallLogDate() {
-		return callLogDate;
+	public String getCalllogDate() {
+		return calllogDate;
 	}
 
-	public void setCallLogDate(String callLogDate) {
-		this.callLogDate = callLogDate;
+	public void setCalllogDate(String calllogDate) {
+		this.calllogDate = calllogDate;
 	}
 
 	public String getCalltype() {
@@ -309,7 +313,13 @@ public class NbrModel {
 	public void setNri(String nri) {
 		this.nri = nri;
 	}
+	public String getCallAlerts() {       //
+		return CallAlerts;
+	}
 
+	public void setCallAlerts(String CallAlerts) {
+		this.CallAlerts = CallAlerts;
+	}
 	public String getContractPolicy_status() {
 		return ContractPolicy_status;
 	}
@@ -750,7 +760,347 @@ public class NbrModel {
 	public void setBlank(String blank) {
 		this.blank = blank;
 	}
+	
+	public String getClientIndicator() {
+		return ClientIndicator;
+	}
 
+	public void setClientIndicator(String blank) {
+		this.ClientIndicator = blank;
+	}
+
+	public String getContractPolicy() {
+		return ContractPolicy;
+	}
+
+	public void setContractPolicy(String ContractPolicy) {       
+		this.ContractPolicy = ContractPolicy;
+	}
+	
+	public String getAmount() {
+		return Amount;
+	}
+
+	public void setAmount(String Amount) {
+		this.Amount = Amount;
+	}
+	
+	//added
+
+	public String getMedicalCharges() {
+		return MedicalCharges;
+	}
+
+	public void setMedicalCharges(String MedicalCharges) {
+		this.MedicalCharges = MedicalCharges;
+	}
+
+	public String getMedicalFlag() {
+		return MedicalFlag;
+	}
+
+	public void setMedicalFlag(String MedicalFlag) {
+		this.MedicalFlag = MedicalFlag;
+	}
+
+	public String getFinalAmount() {
+		return FinalAmount;
+	}
+
+	public void setFinalAmount(String FinalAmount) {
+		this.FinalAmount = FinalAmount;
+	}
+
+	public String getMedical() {
+		return Medical;
+	}
+
+	public void setMedical(String Medical) {
+		this.Medical = Medical;
+	}
+
+	public String getMedicalMailReceived() {
+		return MedicalMailReceived;
+	}
+
+	public void setMedicalMailReceived(String MedicalMailReceived) {
+		this.MedicalMailReceived = MedicalMailReceived;
+	}
+
+	public String getRemarks() {
+		return Remarks;
+	}
+
+	public void setRemarks(String Remarks) {
+		this.Remarks = Remarks;
+	}
+
+	public String getFinalRemark() {
+		return FinalRemark;
+	}
+
+	public void setFinalRemark(String FinalRemark) {
+		this.FinalRemark = FinalRemark;
+	}
+
+	public String getThirdPartyCase() {
+		return ThirdPartyCase;
+	}
+
+	public void setThirdPartyCase(String ThirdPartyCase) {
+		this.ThirdPartyCase = ThirdPartyCase;
+	}
+
+	public String getStandardRemarks() {
+		return StandardRemarks;
+	}
+
+	public void setStandardRemarks(String StandardRemarks) {
+		this.StandardRemarks = StandardRemarks;
+	}
+
+	public String getDelayReason() {
+		return DelayReason;
+	}
+
+	public void setDelayReason(String DelayReason) {
+		this.DelayReason = DelayReason;
+	}
+
+	public String getCallClosedAgeing() {
+		return CallClosedAgeing;
+	}
+
+	public void setCallClosedAgeing(String CallClosedAgeing) {
+		this.CallClosedAgeing = CallClosedAgeing;
+	}
+
+	public String getDisbursalStatus() {
+		return DisbursalStatus;
+	}
+
+	public void setDisbursalStatus(String DisbursalStatus) {
+		this.DisbursalStatus = DisbursalStatus;
+	}
+
+	public String getIpru() {
+		return Ipru;
+	}
+
+	public void setIpru(String Ipru) {
+		this.Ipru = Ipru;
+	}
+
+	public String getHoldcallid1() {
+		return Holdcallid1;
+	}
+
+	public void setHoldcallid1(String Holdcallid1) {
+		this.Holdcallid1 = Holdcallid1;
+	}
+
+	public String getHoldowner1() {
+		return Holdowner1;
+	}
+
+	public void setHoldowner1(String Holdowner1) {
+		this.Holdowner1 = Holdowner1;
+	}
+
+	public String getHoldDate1() {
+		return HoldDate1;
+	}
+
+	public void setHoldDate1(String HoldDate1) {
+		this.HoldDate1 = HoldDate1;
+	}
+
+	public String getCallReceivedBy1() {
+		return CallReceivedBy1;
+	}
+
+	public void setCallReceivedBy1(String CallReceivedBy1) {
+		this.CallReceivedBy1 = CallReceivedBy1;
+	}
+
+	public String getHoldcallid2() {
+		return Holdcallid2;
+	}
+
+	public void setHoldcallid2(String Holdcallid2) {
+		this.Holdcallid2 = Holdcallid2;
+	}
+
+	public String getHoldowner2() {
+		return Holdowner2;
+	}
+
+	public void setHoldowner2(String Holdowner2) {
+		this.Holdowner2 = Holdowner2;
+	}
+
+	public String getHoldDate2() {
+		return HoldDate2;
+	}
+
+	public void setHoldDate2(String HoldDate2) {
+		this.HoldDate2 = HoldDate2;
+	}
+
+	public String getCallReceivedBy2() {
+		return CallReceivedBy2;
+	}
+
+	public void setCallReceivedBy2(String CallReceivedBy2) {
+		this.CallReceivedBy2 = CallReceivedBy2;
+	}
+
+	public String getHoldcallid3() {
+		return Holdcallid3;
+	}
+
+	public void setHoldcallid3(String Holdcallid3) {
+		this.Holdcallid3 = Holdcallid3;
+	}
+
+	public String getHoldowner3() {
+		return Holdowner3;
+	}
+
+	public void setHoldowner3(String Holdowner3) {
+		this.Holdowner3 = Holdowner3;
+	}
+
+	public String getStp() {
+		return Stp;
+	}
+
+	public void setStp(String Stp) {
+		this.Stp = Stp;
+	}
+
+	public String getMode2() {
+		return Mode2;
+	}
+
+	public void setMode2(String Mode2) {
+		this.Mode2 = Mode2;
+	}
+
+	public String getAgentCode() {
+		return AgentCode;
+	}
+
+	public void setAgentCode(String AgentCode) {
+		this.AgentCode = AgentCode;
+	}
+	public String getPbCases() {
+		return PbCases;
+	}
+
+	public void setPbCases(String PbCases) {
+		this.PbCases = PbCases;
+	}
+
+	public String getAccountNo() {
+		return AccountNo;
+	}
+
+	public void setAccountNo(String AccountNo) {
+		this.AccountNo = AccountNo;
+	}
+
+	public String getIfscCode() {
+		return IfscCode;
+	}
+
+	public void setIfscCode(String IfscCode) {
+		this.IfscCode = IfscCode;
+	}
+
+	public String getNmCode() {
+		return NmCode;
+	}
+
+	public void setNmCode(String NmCode) {
+		this.NmCode = NmCode;
+	}
+
+	public String getMode() {
+		return Mode;
+	}
+
+	public void setMode(String Mode) {
+		this.Mode = Mode;
+	}
+
+	public String getRe1Checking() {
+		return Re1Checking;
+	}
+
+	public void setRe1Checking(String Re1Checking) {
+		this.Re1Checking = Re1Checking;
+	}
+
+	public String getOwnership() {
+		return Ownership;
+	}
+
+	public void setOwnership(String Ownership) {
+		this.Ownership = Ownership;
+	}
+
+	public String getFirstRemark() {
+		return FirstRemark;
+	}
+
+	public void setFirstRemark(String FirstRemark) {
+		this.FirstRemark = FirstRemark;
+	}
+
+	public String getLastRemark() {
+		return LastRemark;
+	}
+
+	public void setLastRemark(String LastRemark) {
+		this.LastRemark = LastRemark;
+		
+	}
+
+	public String getAgeing_HHMM() {
+		return Ageing_HHMM;
+		
+	}
+    
+	public void setAgeing_HHMM(String ageing_HHMM) {
+		this.Ageing_HHMM = Ageing_HHMM;
+		
+		
+	}
+	public String getTot_Ele_DisbursalStatus() {
+		return Tot_Ele_DisbursalStatus;
+	}
+
+	public void setTot_Ele_DisbursalStatus(String tot_Ele_DisbursalStatus) {
+		this.Tot_Ele_DisbursalStatus = Tot_Ele_DisbursalStatus;//getAgentid()
+		
+	}
+	public String getPaymentReason() {
+		return PaymentReason;
+	}
+
+	public void setPaymentReason(String paymentReason) {
+		this.PaymentReason = PaymentReason;
+		
+	}
+	public String getAgentid() {
+		return Agentid;
+	}
+
+	public void setAgentid(String agentid) {
+		this.Agentid = Agentid;
+		
+	}
 	@Override
 	public String toString() {
 		return "NbrModel [srno=" + srno + ", callid=" + callid + ", policyno=" + policyno + ", subtype=" + subtype
@@ -769,11 +1119,11 @@ public class NbrModel {
 				+ reserve + ", accountNumber=" + accountNumber + ", ifsc=" + ifsc + ", bankname=" + bankname
 				+ ", paymentMode=" + paymentMode + ", nmcode=" + nmcode + ", BranchName=" + BranchName
 				+ ", instruction=" + instruction + ", DiscrepancyTag=" + DiscrepancyTag + ", remarkDate=" + remarkDate
-				+ ", checkerId=" + checkerId + ", callLogDate=" + callLogDate + ", calltype=" + calltype
+				+ ", checkerId=" + checkerId + ", calllogDate=" + calllogDate + ", calltype=" + calltype
 				+ ", callcategory=" + callcategory + ", owner=" + owner + ", state=" + state
 				+ ", expectedclosuredatetime=" + expectedclosuredatetime + ", days=" + days + ", dayAgeing=" + dayAgeing
 				+ ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby=" + recvdby + ", callsourceref="
-				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", ContractPolicy_status="
+				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", CallAlerts="+ CallAlerts +", ContractPolicy_status="
 				+ ContractPolicy_status + ", prn=" + prn + ", prnCreatedDate=" + prnCreatedDate + ", prnauthDate="
 				+ prnauthDate + ", disbursalDT=" + disbursalDT + ", ReprocessPrn=" + ReprocessPrn
 				+ ", reprocessPrnCreationDate=" + reprocessPrnCreationDate + ", authDate=" + authDate
@@ -782,7 +1132,25 @@ public class NbrModel {
 				+ ", channel=" + channel + ", blank=" + blank + ", assigneeGroup=" + assigneeGroup + ", subGroup="
 				+ subGroup + ", Assignee=" + Assignee + ", decision=" + decision + ", cops=" + cops + ", finops1="
 				+ finops1 + ", finops2=" + finops2 + ", pdr=" + pdr + ", closeDesc=" + closeDesc + ", closureType="
-				+ closureType + ", defectReason=" + defectReason + "]";
+				+ closureType + ", defectReason=" + defectReason + ", ClientIndicator="+ ClientIndicator +","
+				+ ", ContractPolicy=" + ContractPolicy + ", Amount=" + Amount
+                + " MedicalCharges=" + MedicalCharges + ", MedicalFlag=" + MedicalFlag
+                + ", FinalAmount=" + FinalAmount + ", Medical=" + Medical
+                + ", MedicalMailReceived=" + MedicalMailReceived + ", Remarks=" + Remarks
+                + ", FinalRemark=" + FinalRemark + ", ThirdPartyCase=" + ThirdPartyCase
+                + ", StandardRemarks=" + StandardRemarks + ", DelayReason=" + DelayReason
+                + ", CallClosedAgeing=" + CallClosedAgeing + ", DisbursalStatus=" + DisbursalStatus
+                + ", Ipru=" + Ipru + ", Holdcallid1=" + Holdcallid1
+                + ", Holdowner1=" + Holdowner1 + ", HoldDate1=" + HoldDate1
+                + ", CallReceivedBy1=" + CallReceivedBy1 + ", Holdcallid2=" + Holdcallid2
+                + ", Holdowner2=" + Holdowner2 + ", HoldDate2=" + HoldDate2
+                + ", CallReceivedBy2=" + CallReceivedBy2 + ", Holdcallid3=" + Holdcallid3
+                + ", Holdowner3=" + Holdowner3 + ", Stp=" + Stp
+                + ", Mode2=" + Mode2 + ", AgentCode=" + AgentCode
+                + ",PbCases=" + PbCases +", AccountNo=" + AccountNo + ", IfscCode=" + IfscCode
+                + ", NmCode=" + NmCode + ", Mode=" + Mode
+                + ", Re1Checking=" + Re1Checking + ", Ownership=" + Ownership
+                + ", FirstRemark=" + FirstRemark + ", LastRemark=" + LastRemark + ", Ageing_HHMM=" + ", Tot_Ele_DisbursalStatus=" + ", PaymentReason=" + ", Agentid=" + "]";
 	}
 
 	/**
@@ -843,7 +1211,7 @@ public class NbrModel {
 			String reprocessPrnCreationDate, String authDate, String disbursalDate, String assignmentRemark,
 			String callCloseDate, String assignmentDate, String channel,String current_Status) {
 		this.recvddatedateformat = recvddatedateformat;
-		this.callLogDate = callLogDate;
+		this.calllogDate = calllogDate;
 		this.calltype = calltype;
 		this.subtype = subtype;
 		this.callcategory = callcategory;

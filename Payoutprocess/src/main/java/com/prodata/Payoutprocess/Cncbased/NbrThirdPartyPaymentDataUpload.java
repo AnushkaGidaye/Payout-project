@@ -34,8 +34,8 @@ public class NbrThirdPartyPaymentDataUpload implements UploadProcessor {
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
 			XSSFSheet sheet = workbook.getSheetAt(0);
 			List<String> excelColums = new ArrayList<String>();
-			XSSFRow headerRow = sheet.getRow(0);
-			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
+			XSSFRow headerRow = sheet.getRow(3);
+			for (int colIndx = 1; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
 				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
 			}
 //			if (!validateHeader(excelColums)) {

@@ -100,10 +100,7 @@ public class NbrMISExport implements ExportProcessor {
 		XSSFCell headerCell53 = rowHeader.createCell(52);
 		XSSFCell headerCell54 = rowHeader.createCell(53);
 		XSSFCell headerCell55 = rowHeader.createCell(54);
- 
 		
-		//		XSSFCell headerCell19 = rowHeader.createCell(18);
-
 
 		XSSFFont font = workbook.createFont();
 		font.setFontName("Calibri");
@@ -217,7 +214,9 @@ public class NbrMISExport implements ExportProcessor {
 		headerCell26.setCellValue("Policy Status");
 		headerCell26.setCellStyle(style);
 		 
-   
+//		headerCell27.setCellValue("Amount");
+//		headerCell27.setCellStyle(style);
+		
 		headerCell27.setCellValue("**");
 		headerCell27.setCellStyle(style);
 
@@ -231,7 +230,7 @@ public class NbrMISExport implements ExportProcessor {
 		headerCell30.setCellValue("PRN");
 		headerCell30.setCellStyle(style);
 		
-		headerCell31.setCellValue("PRN cre.date");
+        headerCell31.setCellValue("PRN cre.date");
 		headerCell31.setCellStyle(style);
    
 		headerCell32.setCellValue("AUTH DATE");
@@ -304,7 +303,7 @@ public class NbrMISExport implements ExportProcessor {
 		headerCell53.setCellStyle(style);
 				
 
- 		headerCell54.setCellValue("Chennal");
+ 		headerCell54.setCellValue("Channel");
 		headerCell54.setCellStyle(style);
 				
  		headerCell55.setCellValue("Current Status");
@@ -341,11 +340,11 @@ public class NbrMISExport implements ExportProcessor {
 			XSSFCell ownername = empDataRow.createCell(23);
 			XSSFCell chqtype = empDataRow.createCell(24);
 			XSSFCell policystatus = empDataRow.createCell(25);
- 			XSSFCell blank = empDataRow.createCell(25);
+ 			XSSFCell blank = empDataRow.createCell(26);            //25
 			XSSFCell holdreason = empDataRow.createCell(27);
 			XSSFCell holdreleasedate = empDataRow.createCell(28);
   			XSSFCell prn = empDataRow.createCell(29);
-			XSSFCell prncre= empDataRow.createCell(30);
+  			XSSFCell prncre= empDataRow.createCell(30);
 			XSSFCell prnauth = empDataRow.createCell(31);
 			XSSFCell disbursal = empDataRow.createCell(32);
 			XSSFCell status = empDataRow.createCell(33);
@@ -362,57 +361,76 @@ public class NbrMISExport implements ExportProcessor {
 			XSSFCell holdowner = empDataRow.createCell(44);
  			XSSFCell chennal = empDataRow.createCell(45);
  			XSSFCell currentStatus = empDataRow.createCell(46);
-			
-			
-				
-			recvdate.setCellValue(transactionList.get(row - 1).getRecvddatedateformat());
-			Calllogdate.setCellValue(transactionList.get(row - 1).getCallLogDate() );
-			Calltype.setCellValue(transactionList.get(row - 1).getCalltype());
-			Subtype.setCellValue(transactionList.get(row - 1).getSubtype());
-			Callcategory.setCellValue(transactionList.get(row - 1).getCallcategory());
-			callid.setCellValue(transactionList.get(row - 1).getCallid());
-			policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
-			owner.setCellValue(transactionList.get(row - 1).getOwner());
-			Callsource.setCellValue(transactionList.get(row - 1).getCallsource());
-			location.setCellValue(transactionList.get(row - 1).getLocation1());
-			state.setCellValue(transactionList.get(row - 1).getState());
-			custid.setCellValue(transactionList.get(row - 1).getCustid());
-			application.setCellValue(transactionList.get(row - 1).getApplicationno());
-			exclosuredate.setCellValue(transactionList.get(row - 1).getExpectedclosuredatetime());
-			day.setCellValue(transactionList.get(row - 1).getDays());
-			dayageing.setCellValue(transactionList.get(row - 1).getDayAgeing());
-			ageing.setCellValue(transactionList.get(row - 1).getAgeing());
-			escage.setCellValue(transactionList.get(row - 1).getEscage());
-			tatstatus.setCellValue(transactionList.get(row - 1).getTatstatus());
-			recvby.setCellValue(transactionList.get(row - 1).getRecvdby());
-			callsourceref.setCellValue(transactionList.get(row - 1).getCallsourceref());
-			prodcode.setCellValue(transactionList.get(row - 1).getProdcode());
-			nri.setCellValue(transactionList.get(row - 1).getNri());
-			ownername.setCellValue(transactionList.get(row - 1).getOwner());
-			chqtype.setCellValue(transactionList.get(row - 1).getCollectionCheque_Type());
-			policystatus.setCellValue(transactionList.get(row - 1).getContractPolicy_status());
- 			blank.setCellValue("**");
-			holdreason.setCellValue(transactionList.get(row - 1).getHoldReason());
-			holdreleasedate.setCellValue(transactionList.get(row - 1).getHoldDate());
- 			prn.setCellValue(transactionList.get(row - 1).getPrn());
-			prncre.setCellValue(transactionList.get(row - 1).getPrnCreatedDate());
-			prnauth.setCellValue(transactionList.get(row - 1).getPrnauthDate());
-			disbursal.setCellValue(transactionList.get(row - 1).getDisbursalDT());
- 			status.setCellValue(transactionList.get(row - 1).getContractPolicy_status());
-			reprocessprn.setCellValue(transactionList.get(row - 1).getReprocessPrn());
-			reprndate.setCellValue(transactionList.get(row - 1).getReprocessPrnCreationDate());
-			authdate.setCellValue(transactionList.get(row - 1).getAuthDate());
-			disbursaldate.setCellValue(transactionList.get(row - 1).getDisbursalDate());
-			assignmentremark.setCellValue(transactionList.get(row - 1).getAssignmentRemark());
-			finalremark.setCellValue(transactionList.get(row - 1).getFinalRemarkDate());
- 			callclosedate.setCellValue(transactionList.get(row - 1).getCallCloseDate());
- 			assignmentdate.setCellValue(transactionList.get(row - 1).getAssignmentDate());
-			Hholdcall.setCellValue(transactionList.get(row - 1).getHoldcallid());
-			holdowner.setCellValue(transactionList.get(row - 1).getHoldowner());
- 			chennal.setCellValue(transactionList.get(row - 1).getChannel());
- 			currentStatus.setCellValue(transactionList.get(row - 1).getCurrent_Status());
+ 			XSSFCell beyond5days = empDataRow.createCell(47); // added
+ 			XSSFCell above15days = empDataRow.createCell(48); // added
+ 			XSSFCell callClosedAgeing = empDataRow.createCell(49); // added
+ 			XSSFCell disbursalStatus = empDataRow.createCell(50); // added
+ 			XSSFCell reversalReason = empDataRow.createCell(51); // added
+ 			XSSFCell assignmentDate2 = empDataRow.createCell(52); // added
+ 			XSSFCell assignmentRemarks2 = empDataRow.createCell(53); // added
+ 			XSSFCell agentCode = empDataRow.createCell(54); // added
 
 			
+ 			recvdate.setCellValue(transactionList.get(row - 1).getRecvddatedateformat());
+ 			Calllogdate.setCellValue(transactionList.get(row - 1).getCalllogDate());
+ 			Calltype.setCellValue(transactionList.get(row - 1).getCalltype());
+ 			Subtype.setCellValue(transactionList.get(row - 1).getSubtype());
+ 			Callcategory.setCellValue(transactionList.get(row - 1).getCallcategory());
+ 			callid.setCellValue(transactionList.get(row - 1).getCallid());
+ 			policyno.setCellValue(transactionList.get(row - 1).getPolicyno());
+ 			owner.setCellValue(transactionList.get(row - 1).getOwner());
+ 			Callsource.setCellValue(transactionList.get(row - 1).getCallsource());
+ 			location.setCellValue(transactionList.get(row - 1).getLocation1());
+ 			state.setCellValue(transactionList.get(row - 1).getState());
+ 			custid.setCellValue(transactionList.get(row - 1).getCustid());
+ 			application.setCellValue(transactionList.get(row - 1).getApplicationno());
+ 			exclosuredate.setCellValue(transactionList.get(row - 1).getExpectedclosuredatetime());
+ 			day.setCellValue(transactionList.get(row - 1).getDays());
+ 			dayageing.setCellValue(transactionList.get(row - 1).getDayAgeing());
+ 			ageing.setCellValue(transactionList.get(row - 1).getAgeing());
+ 			escage.setCellValue(transactionList.get(row - 1).getEscage());
+ 			tatstatus.setCellValue(transactionList.get(row - 1).getTatstatus());
+ 			recvby.setCellValue(transactionList.get(row - 1).getRecvdby());
+ 			callsourceref.setCellValue(transactionList.get(row - 1).getCallsourceref());
+ 			prodcode.setCellValue(transactionList.get(row - 1).getProdcode());
+ 			nri.setCellValue(transactionList.get(row - 1).getNri());
+ 			ownername.setCellValue(transactionList.get(row - 1).getOwner());
+ 			chqtype.setCellValue(transactionList.get(row - 1).getCollectionCheque_Type());
+ 			policystatus.setCellValue(transactionList.get(row - 1).getContractPolicy_status());
+ 			blank.setCellValue("**");
+ 			holdreason.setCellValue(transactionList.get(row - 1).getHoldReason());
+ 			holdreleasedate.setCellValue(transactionList.get(row - 1).getHoldDate());
+ 			prn.setCellValue(transactionList.get(row - 1).getPrn());
+ 			prncre.setCellValue(transactionList.get(row - 1).getPrnCreatedDate());
+ 			prnauth.setCellValue(transactionList.get(row - 1).getPrnauthDate());
+ 			disbursal.setCellValue(transactionList.get(row - 1).getDisbursalDT());
+ 			status.setCellValue(transactionList.get(row - 1).getContractPolicy_status());
+ 			reprocessprn.setCellValue(transactionList.get(row - 1).getReprocessPrn());
+ 			reprndate.setCellValue(transactionList.get(row - 1).getReprocessPrnCreationDate());
+ 			authdate.setCellValue(transactionList.get(row - 1).getAuthDate());
+ 			disbursaldate.setCellValue(transactionList.get(row - 1).getDisbursalDate());
+ 			assignmentremark.setCellValue(transactionList.get(row - 1).getAssignmentRemark());
+ 			finalremark.setCellValue(transactionList.get(row - 1).getFinalRemark());
+ 			callclosedate.setCellValue(transactionList.get(row - 1).getCallCloseDate());
+ 			assignmentdate.setCellValue(transactionList.get(row - 1).getAssignmentDate());
+
+ 			beyond5days.setCellValue(""); // added
+ 			above15days.setCellValue(""); // added
+ 			callClosedAgeing.setCellValue(transactionList.get(row - 1).getAgeing_HHMM()); // added
+ 			disbursalStatus.setCellValue(transactionList.get(row - 1).getTot_Ele_DisbursalStatus()); // added
+ 			reversalReason.setCellValue(transactionList.get(row - 1).getPaymentReason()); // added
+
+ 			assignmentDate2.setCellValue(transactionList.get(row - 1).getAssignmentDate()); // added
+ 			assignmentRemarks2.setCellValue(transactionList.get(row - 1).getRemark()); // added
+
+ 			Hholdcall.setCellValue(transactionList.get(row - 1).getHoldcallid());
+ 			holdowner.setCellValue(transactionList.get(row - 1).getHoldowner());
+ 			//holddate.setCellValue(transactionList.get(row - 1).getHoldDate()); // added
+
+ 			agentCode.setCellValue(transactionList.get(row - 1).getAgentid()); // added
+ 			chennal.setCellValue(transactionList.get(row - 1).getChannel());
+ 			currentStatus.setCellValue(transactionList.get(row - 1).getCurrent_Status());
+ 			
 		
 			recvdate.setCellStyle(style1);
 			Calllogdate.setCellStyle(style1);
@@ -461,8 +479,14 @@ public class NbrMISExport implements ExportProcessor {
 			holdowner.setCellStyle(style1);
  			chennal.setCellStyle(style1);
  			currentStatus.setCellStyle(style1);
-
-		  
+ 			beyond5days.setCellStyle(style1); // added
+ 			above15days.setCellStyle(style1); // added
+ 			callClosedAgeing.setCellStyle(style1); // added
+ 			disbursalStatus.setCellStyle(style1); // added
+ 			reversalReason.setCellStyle(style1); // added
+ 			assignmentDate2.setCellStyle(style1); // added
+ 			assignmentRemarks2.setCellStyle(style1); // added
+ 			agentCode.setCellStyle(style1); // added
 		  	}
 		
 
@@ -474,11 +498,13 @@ public class NbrMISExport implements ExportProcessor {
 				 
 //				"//C://Users/DELL/Desktop/branch/MISNBR" + today + ".xlsx")) {
 
-				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
-		
+			//	"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
+			
+			"C:\\Output\\NbrMISExport_" + today + ".xlsx")) {
 			workbook.write(outputStream);
 			
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
+			String fileName ="C:\\\\Output\\\\NbrMISExport_" + today 
+	//	//	String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
 					+ ".xlsx";
 			
 //			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR " + today

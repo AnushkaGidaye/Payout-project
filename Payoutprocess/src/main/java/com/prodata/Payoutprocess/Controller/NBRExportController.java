@@ -50,6 +50,7 @@ import com.prodata.Payoutprocess.Cncbased.NbrBulkAssignmentClosureExport;
 import com.prodata.Payoutprocess.Cncbased.NbrBulkAssignmentCreationExport;
 import com.prodata.Payoutprocess.Cncbased.NbrBulkCallCloseExport;
 import com.prodata.Payoutprocess.Cncbased.NbrMISExport;
+import com.prodata.Payoutprocess.Cncbased.NBR_MIS;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 import com.prodata.Payoutprocess.repo.NbrRepo;
@@ -89,6 +90,10 @@ public class NBRExportController {
 			}else if ("Bulk Call Closure".equalsIgnoreCase(freelookdropdown)) {
 				
 				export=context.getBean(NbrBulkCallCloseExport.class);
+            
+			}else if ("NBR MIS File".equalsIgnoreCase(freelookdropdown)) {                  //added
+				
+				export=context.getBean(NBR_MIS.class);
 
 			}
 
