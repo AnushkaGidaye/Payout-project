@@ -213,6 +213,7 @@ $(document)
 					        } else {
 					            $("#paymenttype").val("");
 					        }
+							$("#paymenttype").prop("readonly", false);
 					    });
 						
 						
@@ -1232,6 +1233,10 @@ $(document)
 							.click(
 									function() {
 //										if ($("#yesAcc").is(":checked")) {
+	
+										if ($("#nrenroind").val() === "without Account") {
+	        									return true;
+	    										}
 
 											if ($("#statusCase").val() == 'Process'
 													&& $('#nrenroind').val() == 'select') {
@@ -1271,23 +1276,20 @@ $(document)
 																							.val();
 																					var vaccno = $("#Vaccountnumber")
 																							.val();
-											if ($("#statusCase").val() == 'Process'
-																								&& $('#accountnumber')
-																										.val() == '') {
+																							if ($("#statusCase").val() == 'Process'
+																							    && $("#nrenroind").val() !== "without Account"
+																							    && $('#accountnumber').val() == '') {
 
-																							$
-																									.confirm({
-																										title : 'Error !',
-																										content : 'Account Number Should Not Be Empty',
-																										buttons : {
-																											OK : function() {
-																												return true;
-																											}
-																										}
-																									});
-																							return false;
+																							    $.confirm({
+																							        title: 'Error !',
+																							        content: 'Account Number Should Not Be Empty',
+																							        buttons: {
+																							            OK: function () { return true; }
+																							        }
+																							    });
 
-																						}
+																							    return false;
+																							}
 										
 											if (accno != vaccno) {
 												$
@@ -1318,9 +1320,9 @@ $(document)
 
 											if ($('#paymentmode').val() == '5'
 													|| $('#paymentmode').val() == 'F') {
-												if ($("#accountnumber").val().length != 12
-														&& $("#statusCase")
-																.val() == 'Process') {
+														if ($("#accountnumber").val().length != 12
+														    && $("#statusCase").val() == 'Process'
+														    && $("#nrenroind").val() !== "without Account") {
 													$
 															.confirm({
 																title : 'Error !',

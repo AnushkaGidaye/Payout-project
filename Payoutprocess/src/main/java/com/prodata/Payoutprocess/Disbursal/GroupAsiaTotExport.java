@@ -56,201 +56,201 @@ public class GroupAsiaTotExport implements ExportProcessor {
 
 	int prorow=0;
 	
-	private void gaSummary(XSSFWorkbook workbook,XSSFSheet sheet1 ) {
-		
-		int prorow=0;
-		
-		List<GroupAsiaModel> gaList= asiaRepoImpl.PivotStatus();
-		
-		XSSFRow rowHeader01 = sheet1.createRow(++prorow);
-		XSSFCell headerCell01 = rowHeader01.createCell(0);
-		XSSFCell headerCell02 = rowHeader01.createCell(1);
-		XSSFCell headerCell03 = rowHeader01.createCell(2);
-		XSSFCell headerCell04 = rowHeader01.createCell(3);
-		
-		XSSFFont font30 = workbook.createFont();
-		font30.setFontName("Mulish SemiBold");
-		font30.setFontHeightInPoints((short) 11);
-		font30.setBold(false);
-
-		XSSFFont font31 = workbook.createFont();
-		font31.setFontName("Mulish SemiBold");
-		font31.setColor(IndexedColors.WHITE.getIndex());
-		font31.setBold(true);
-		font31.setFontHeightInPoints((short) 11);
-
-		DataFormat fmt6 = workbook.createDataFormat();
-		CellStyle cellStyle31 = workbook.createCellStyle();
-		cellStyle31.setDataFormat(fmt6.getFormat("@"));
-
-		XSSFCellStyle style30 = workbook.createCellStyle();
-		style30.setFont(font31);
-		style30.setDataFormat(fmt6.getFormat("@"));
-		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
-		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
-		style30.setBorderTop(BorderStyle.THIN);
-		style30.setBorderBottom(BorderStyle.THIN);
-		style30.setBorderRight(BorderStyle.THIN);
-		style30.setBorderLeft(BorderStyle.THIN);
-//		sheet1.addMergedRegion(CellRangeAddress.valueOf("A2:G2"));
-
-		XSSFCellStyle style31 = workbook.createCellStyle();
-		style31.setFont(font30);
-		style31.setDataFormat(fmt6.getFormat("@"));
-		style31.setBorderTop(BorderStyle.THIN);
-		style31.setBorderBottom(BorderStyle.THIN);
-		style31.setBorderRight(BorderStyle.THIN);
-		style31.setBorderLeft(BorderStyle.THIN);
-//		sheet1.addMergedRegion(CellRangeAddress.valueOf("A4:A6"));
-		
-		
-		
-		XSSFCellStyle styleRighAlign = workbook.createCellStyle();
-		styleRighAlign.setFont(font30);
-		styleRighAlign.setAlignment(HorizontalAlignment.RIGHT);
-		styleRighAlign.setDataFormat(fmt6.getFormat("@"));
-		styleRighAlign.setBorderTop(BorderStyle.THIN);
-		styleRighAlign.setBorderBottom(BorderStyle.THIN);
-		styleRighAlign.setBorderRight(BorderStyle.THIN);
-		styleRighAlign.setBorderLeft(BorderStyle.THIN);
-		
-		XSSFCellStyle styleRighAligngt = workbook.createCellStyle();
-		styleRighAligngt.setFont(font31);
-		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
-		styleRighAligngt.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
-		styleRighAligngt.setFillPattern(CellStyle.SOLID_FOREGROUND);
-		styleRighAligngt.setAlignment(HorizontalAlignment.RIGHT);
-		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
-		styleRighAligngt.setBorderTop(BorderStyle.THIN);
-		styleRighAligngt.setBorderBottom(BorderStyle.THIN);
-		styleRighAligngt.setBorderRight(BorderStyle.THIN);
-		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
-
-		
-		
-
-		headerCell01.setCellValue("Final Remark");
-		headerCell01.setCellStyle(style30);
-
-		headerCell02.setCellValue("Disbursal Date");
-		headerCell02.setCellStyle(style30);
-
-		headerCell03.setCellValue("Count of PRN");
-		headerCell03.setCellStyle(style30);
-
-		headerCell04.setCellValue("Sum of Net Amount");
-		headerCell04.setCellStyle(style30);
-	
-				
-		int gaCount = 0, gaNetAmount = 0;
-		String finalRem = "";
-		String disbursalDate = "";
-
-		List<GAPivotModel> gaSumList = new ArrayList<>();
-
-		for (int index = 0; index < gaList.size(); index++) {
-		    if (!finalRem.equalsIgnoreCase(gaList.get(index).getFinalRemark())) {
-		        if (!finalRem.isEmpty()) {
-		            GAPivotModel gaModelph = new GAPivotModel(
-		                finalRem,
-		                String.valueOf(gaCount),
-		                String.format("%.2f", (double)gaNetAmount)
-		           );
-		            gaSumList.add(gaModelph);
-		        }
-
-		        finalRem = gaList.get(index).getFinalRemark();
-		        disbursalDate = gaList.get(index).getDisbursalDate(); // Update disbursalDate if applicable
-		        gaCount = 0;
-		        gaNetAmount = 0;
-		    }
-
-
-		    gaCount += gaList.get(index).getCount();
-            gaNetAmount += gaList.get(index).getGrossAmountSummary(); // Example: Adjust based on actual method
-		}
-
-		// Add the last record if not added
-		if (!finalRem.isEmpty()) {
-		    GAPivotModel gaModelph = new GAPivotModel(
-		        finalRem,
-		        String.valueOf(gaCount),
-                String.format("%.2f", (double)gaNetAmount)
-		    );
-		    gaSumList.add(gaModelph);
-		}
-
-		
-		for (GAPivotModel model : gaSumList) {
-		    XSSFRow rowHeadernri = sheet1.createRow(++prorow);
-		    XSSFCell headerCellnris = rowHeadernri.createCell(0);
-		    XSSFCell headerCellnris0 = rowHeadernri.createCell(1);
-		    XSSFCell headerCellnris1 = rowHeadernri.createCell(2);
-		    XSSFCell headerCellnris2 = rowHeadernri.createCell(3);
-
-		    headerCellnris.setCellValue(model.getFinalRem());
-		    headerCellnris.setCellStyle(style31);
-
-		    
-		    
-		    String customDisbursalDate = disbursalDate;
-		    switch (model.getFinalRem()) {
-		        case "Cordys REVERSAL":
-		            customDisbursalDate = "PRN Reversed";
-		            break;
-		        case "DISBURSAL_ELIGIBLE":
-		            customDisbursalDate = "Pending";
-		            break;
-		        case "Hold For Cordys":
-		            customDisbursalDate = " ";
-		            break;
-		        default:
-		            // Keep the original disbursal date
-		            break;
-		    }
-		    
-		    headerCellnris0.setCellValue(customDisbursalDate);
-		    headerCellnris0.setCellStyle(style31);
-
-		    headerCellnris1.setCellValue(
-		        Integer.parseInt(model.getCount()) == 0 ? "" : formatter.format(Integer.parseInt(model.getCount()))
-		    );
-		    headerCellnris1.setCellStyle(styleRighAlign);
-
-		    headerCellnris2.setCellValue(
-		            Double.parseDouble(model.getNetAmt()) == 0.0 ? "" :formatter.format(Double.parseDouble(model.getNetAmt()))
-		    );
-		    headerCellnris2.setCellStyle(styleRighAlign);
-		}
-			
-		++prorow;		
-		
-		int countPrn=jdbcTemplate.queryForObject("select COUNT(*) from tbl_GrpAsiaMasterFile ", Integer.class);
-		
-		int sumNet=jdbcTemplate.queryForObject("select  SUM(CAST(GROSS AS FLOAT)) AS total_gross  from tbl_GrpAsiaMasterFile", Integer.class);
-			
-		XSSFRow TotalBRow = sheet1.createRow(prorow);
-		XSSFCell totalBCell = TotalBRow.createCell(0);
-		XSSFCell totalBCell2 = TotalBRow.createCell(1);
-        XSSFCell totalBCell3 = TotalBRow.createCell(2);
-		XSSFCell totalBCell4 = TotalBRow.createCell(3);
-
-	
-		totalBCell.setCellValue("Grand Total");
-		totalBCell.setCellStyle(style30);
-
-
-		totalBCell2.setCellValue("");
-		totalBCell2.setCellStyle(styleRighAligngt);
-
-		totalBCell3.setCellValue(countPrn);
-		totalBCell3.setCellStyle(styleRighAligngt);
-		
-		totalBCell4.setCellValue(sumNet);
-		totalBCell4.setCellStyle(styleRighAligngt);
-
-	}
-	
+//	private void gaSummary(XSSFWorkbook workbook,XSSFSheet sheet1 ) {
+//		
+//		int prorow=0;
+//		
+//		List<GroupAsiaModel> gaList= asiaRepoImpl.PivotStatus();
+//		
+//		XSSFRow rowHeader01 = sheet1.createRow(++prorow);
+//		XSSFCell headerCell01 = rowHeader01.createCell(0);
+//		XSSFCell headerCell02 = rowHeader01.createCell(1);
+//		XSSFCell headerCell03 = rowHeader01.createCell(2);
+//		XSSFCell headerCell04 = rowHeader01.createCell(3);
+//		
+//		XSSFFont font30 = workbook.createFont();
+//		font30.setFontName("Mulish SemiBold");
+//		font30.setFontHeightInPoints((short) 11);
+//		font30.setBold(false);
+//
+//		XSSFFont font31 = workbook.createFont();
+//		font31.setFontName("Mulish SemiBold");
+//		font31.setColor(IndexedColors.WHITE.getIndex());
+//		font31.setBold(true);
+//		font31.setFontHeightInPoints((short) 11);
+//
+//		DataFormat fmt6 = workbook.createDataFormat();
+//		CellStyle cellStyle31 = workbook.createCellStyle();
+//		cellStyle31.setDataFormat(fmt6.getFormat("@"));
+//
+//		XSSFCellStyle style30 = workbook.createCellStyle();
+//		style30.setFont(font31);
+//		style30.setDataFormat(fmt6.getFormat("@"));
+//		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+//		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
+//		style30.setBorderTop(BorderStyle.THIN);
+//		style30.setBorderBottom(BorderStyle.THIN);
+//		style30.setBorderRight(BorderStyle.THIN);
+//		style30.setBorderLeft(BorderStyle.THIN);
+////		sheet1.addMergedRegion(CellRangeAddress.valueOf("A2:G2"));
+//
+//		XSSFCellStyle style31 = workbook.createCellStyle();
+//		style31.setFont(font30);
+//		style31.setDataFormat(fmt6.getFormat("@"));
+//		style31.setBorderTop(BorderStyle.THIN);
+//		style31.setBorderBottom(BorderStyle.THIN);
+//		style31.setBorderRight(BorderStyle.THIN);
+//		style31.setBorderLeft(BorderStyle.THIN);
+////		sheet1.addMergedRegion(CellRangeAddress.valueOf("A4:A6"));
+//		
+//		
+//		
+//		XSSFCellStyle styleRighAlign = workbook.createCellStyle();
+//		styleRighAlign.setFont(font30);
+//		styleRighAlign.setAlignment(HorizontalAlignment.RIGHT);
+//		styleRighAlign.setDataFormat(fmt6.getFormat("@"));
+//		styleRighAlign.setBorderTop(BorderStyle.THIN);
+//		styleRighAlign.setBorderBottom(BorderStyle.THIN);
+//		styleRighAlign.setBorderRight(BorderStyle.THIN);
+//		styleRighAlign.setBorderLeft(BorderStyle.THIN);
+//		
+//		XSSFCellStyle styleRighAligngt = workbook.createCellStyle();
+//		styleRighAligngt.setFont(font31);
+//		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+//		styleRighAligngt.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+//		styleRighAligngt.setFillPattern(CellStyle.SOLID_FOREGROUND);
+//		styleRighAligngt.setAlignment(HorizontalAlignment.RIGHT);
+//		styleRighAligngt.setDataFormat(fmt6.getFormat("@"));
+//		styleRighAligngt.setBorderTop(BorderStyle.THIN);
+//		styleRighAligngt.setBorderBottom(BorderStyle.THIN);
+//		styleRighAligngt.setBorderRight(BorderStyle.THIN);
+//		styleRighAligngt.setBorderLeft(BorderStyle.THIN);
+//
+//		
+//		
+//
+//		headerCell01.setCellValue("Final Remark");
+//		headerCell01.setCellStyle(style30);
+//
+//		headerCell02.setCellValue("Disbursal Date");
+//		headerCell02.setCellStyle(style30);
+//
+//		headerCell03.setCellValue("Count of PRN");
+//		headerCell03.setCellStyle(style30);
+//
+//		headerCell04.setCellValue("Sum of Net Amount");
+//		headerCell04.setCellStyle(style30);
+//	
+//				
+//		int gaCount = 0, gaNetAmount = 0;
+//		String finalRem = "";
+//		String disbursalDate = "";
+//
+//		List<GAPivotModel> gaSumList = new ArrayList<>();
+//
+//		for (int index = 0; index < gaList.size(); index++) {
+//		    if (!finalRem.equalsIgnoreCase(gaList.get(index).getFinalRemark())) {
+//		        if (!finalRem.isEmpty()) {
+//		            GAPivotModel gaModelph = new GAPivotModel(
+//		                finalRem,
+//		                String.valueOf(gaCount),
+//		                String.format("%.2f", (double)gaNetAmount)
+//		           );
+//		            gaSumList.add(gaModelph);
+//		        }
+//
+//		        finalRem = gaList.get(index).getFinalRemark();
+//		        disbursalDate = gaList.get(index).getDisbursalDate(); // Update disbursalDate if applicable
+//		        gaCount = 0;
+//		        gaNetAmount = 0;
+//		    }
+//
+//
+//		    gaCount += gaList.get(index).getCount();
+//            gaNetAmount += gaList.get(index).getGrossAmountSummary(); // Example: Adjust based on actual method
+//		}
+//
+//		// Add the last record if not added
+//		if (!finalRem.isEmpty()) {
+//		    GAPivotModel gaModelph = new GAPivotModel(
+//		        finalRem,
+//		        String.valueOf(gaCount),
+//                String.format("%.2f", (double)gaNetAmount)
+//		    );
+//		    gaSumList.add(gaModelph);
+//		}
+//
+//		
+//		for (GAPivotModel model : gaSumList) {
+//		    XSSFRow rowHeadernri = sheet1.createRow(++prorow);
+//		    XSSFCell headerCellnris = rowHeadernri.createCell(0);
+//		    XSSFCell headerCellnris0 = rowHeadernri.createCell(1);
+//		    XSSFCell headerCellnris1 = rowHeadernri.createCell(2);
+//		    XSSFCell headerCellnris2 = rowHeadernri.createCell(3);
+//
+//		    headerCellnris.setCellValue(model.getFinalRem());
+//		    headerCellnris.setCellStyle(style31);
+//
+//		    
+//		    
+//		    String customDisbursalDate = disbursalDate;
+//		    switch (model.getFinalRem()) {
+//		        case "Cordys REVERSAL":
+//		            customDisbursalDate = "PRN Reversed";
+//		            break;
+//		        case "DISBURSAL_ELIGIBLE":
+//		            customDisbursalDate = "Pending";
+//		            break;
+//		        case "Hold For Cordys":
+//		            customDisbursalDate = " ";
+//		            break;
+//		        default:
+//		            // Keep the original disbursal date
+//		            break;
+//		    }
+//		    
+//		    headerCellnris0.setCellValue(customDisbursalDate);
+//		    headerCellnris0.setCellStyle(style31);
+//
+//		    headerCellnris1.setCellValue(
+//		        Integer.parseInt(model.getCount()) == 0 ? "" : formatter.format(Integer.parseInt(model.getCount()))
+//		    );
+//		    headerCellnris1.setCellStyle(styleRighAlign);
+//
+//		    headerCellnris2.setCellValue(
+//		            Double.parseDouble(model.getNetAmt()) == 0.0 ? "" :formatter.format(Double.parseDouble(model.getNetAmt()))
+//		    );
+//		    headerCellnris2.setCellStyle(styleRighAlign);
+//		}
+//			
+//		++prorow;		
+//		
+//		int countPrn=jdbcTemplate.queryForObject("select COUNT(*) from tbl_GrpAsiaMasterFile ", Integer.class);
+//		
+//		int sumNet=jdbcTemplate.queryForObject("select  SUM(CAST(GROSS AS FLOAT)) AS total_gross  from tbl_GrpAsiaMasterFile", Integer.class);
+//			
+//		XSSFRow TotalBRow = sheet1.createRow(prorow);
+//		XSSFCell totalBCell = TotalBRow.createCell(0);
+//		XSSFCell totalBCell2 = TotalBRow.createCell(1);
+//        XSSFCell totalBCell3 = TotalBRow.createCell(2);
+//		XSSFCell totalBCell4 = TotalBRow.createCell(3);
+//
+//	
+//		totalBCell.setCellValue("Grand Total");
+//		totalBCell.setCellStyle(style30);
+//
+//
+//		totalBCell2.setCellValue("");
+//		totalBCell2.setCellStyle(styleRighAligngt);
+//
+//		totalBCell3.setCellValue(countPrn);
+//		totalBCell3.setCellStyle(styleRighAligngt);
+//		
+//		totalBCell4.setCellValue(sumNet);
+//		totalBCell4.setCellStyle(styleRighAligngt);
+//
+//	}
+//	
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
@@ -259,7 +259,7 @@ public class GroupAsiaTotExport implements ExportProcessor {
 		XSSFWorkbook workbook = new XSSFWorkbook();
         XSSFSheet sheet1=workbook.createSheet("Summary");
 		
-        gaSummary(workbook,sheet1);
+//        gaSummary(workbook,sheet1);
 		
 		
 

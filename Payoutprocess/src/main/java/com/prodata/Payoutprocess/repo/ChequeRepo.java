@@ -210,6 +210,9 @@ public interface ChequeRepo {
 	List<ChequeReprocessingModel> bulkAssignmentCreation(String startdate, String enddate);
 
 	List<ChequeReprocessingModel> bulkAssignmentCallClosure(String startdate, String enddate);
+	
+	List<ChequeReprocessingModel> assignmentCheckingResolved(String startdate, String enddate);
+
 
 	boolean exportUserCount(String fileName);
 

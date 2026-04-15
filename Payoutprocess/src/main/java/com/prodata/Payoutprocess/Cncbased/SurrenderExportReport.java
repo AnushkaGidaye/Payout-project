@@ -204,7 +204,16 @@ public class SurrenderExportReport implements ExportProcessor {
 		jdbcTemplate.update(
 				"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
 
-		jdbcTemplate.update("	update tbl_surrender set Remark=Current_Status");
+		jdbcTemplate.update(
+				"update tbl_surrender set Remark='Follow-up with IPRU – NPS case' , Current_Status='Follow-up with IPRU – NPS case', Mapp_Flag='NPSCase' where ChequeType='NPS cases' and Vendor not in ('CAMS','DATAMATICS','DIGI')");
+
+		jdbcTemplate.update(
+				"update tbl_surrender set Remark='Policy Matured' , Current_Status='Policy Matured', Mapp_Flag='Matured' where Policy_status='MA' and Vendor not in ('CAMS','DATAMATICS','DIGI')");
+
+		jdbcTemplate.update(
+				"update tbl_surrender set Remark='Follow-up with IPRU – Annuity case' , Current_Status='Follow-up with IPRU – Annuity case', Mapp_Flag='Annuitycase' where prodcode in ('U94','U97','U96') and Vendor not in ('CAMS','DATAMATICS','DIGI') and lpps_amount is null");
+
+		jdbcTemplate.update("update tbl_surrender set Remark=Current_Status");
 
 		jdbcTemplate.update("UPDATE \r\n" + "    tbl_surrender\r\n" + "SET \r\n" + "    Final_remark = CASE \r\n"
 				+ "        WHEN Current_Status = 'Payment Process Done - Policy on Hold' THEN 'Policy on Hold'\r\n"

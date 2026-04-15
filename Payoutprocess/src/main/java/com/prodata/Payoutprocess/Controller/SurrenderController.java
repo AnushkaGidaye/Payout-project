@@ -680,6 +680,44 @@ public class SurrenderController {
 
 	}
 
+	@GetMapping("/ManualRemark") // Discrpancy count
+	public String ManualRemark(Model m, HttpSession s, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+
+		return "ManualRemarkChange";
+
+	}
+
+	@GetMapping("/getAutomationRemark")
+	@ResponseBody
+	public String getAutomationRemark(@RequestParam String policyNo, String callId) {
+
+		String remark = surrenderService.getAutomationRemark(policyNo, callId);
+
+		return remark;
+	}
+
+	@PostMapping("/submitManualRemark")
+	public String submitManualRemark(@RequestParam String policyNo, String callId, String remarkManual, HttpSession s,
+			Model m, UserModel user) {
+
+		List<UserModel> userlist = surrenderService.userlist(user, s);
+		List<UserModel> loginuser = surrenderService.loginusername(user, s);
+		List<SurrenderModel> list = surrenderService.submitManualRemark(s, policyNo, callId, remarkManual);
+
+		m.addAttribute("userlist", userlist);
+		m.addAttribute("loginuser", loginuser);
+		m.addAttribute("list", list);
+
+		return "ManualRemarkChange";
+
+	}
+
 	@PostMapping("/searchHoldCase")
 	public String searchHoldCase(@RequestParam("policyno") String policyno, HttpSession s, Model m, UserModel user) {
 

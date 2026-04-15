@@ -81,11 +81,13 @@ public class GropAsiaController {
 			fileProcessor = context.getBean(BoMasterCodeGroupAsiaCont.class);
 
 		} 
-		else if ("GPAYPF Spool".equalsIgnoreCase(dropdownfiles)) { 
+		
+		else if ("GADisbursalSpoolCases".equalsIgnoreCase(dropdownfiles)) { 
 			
 			fileProcessor = context.getBean(GroupAsiaGPAYPFSpoolController.class);
 
 		}
+		
 		else if ("Group Asia discrepancy".equalsIgnoreCase(dropdownfiles)) {
 			
 			fileProcessor = context.getBean(GroupAsiaDiscrpancyController.class);
@@ -95,7 +97,7 @@ public class GropAsiaController {
 			fileProcessor = context.getBean(GroupAsiaIPLController.class);
 
 		} 
-		else if ("Master Checklist".equalsIgnoreCase(dropdownfiles.trim())) { 
+		else if ("MPH Details".equalsIgnoreCase(dropdownfiles.trim())) { 
 
 			fileProcessor = context.getBean(GroupAsiaMasterChecklist.class);
 
@@ -109,7 +111,7 @@ public class GropAsiaController {
 //			fileProcessor = context.getBean(GroupAsiaNeedCheckMasterCode.class);
 //
 //		} 
-		else if ("Re1RepositoryMIS".equalsIgnoreCase(dropdownfiles.trim())) {  // work pending try to upload on front ne 
+		else if ("Re1RepositoryMISResponse".equalsIgnoreCase(dropdownfiles.trim())) {  // work pending try to upload on front ne 
 
 			fileProcessor = context.getBean(ReOneRepoMisGroupAsiaCont.class);
 
@@ -117,6 +119,10 @@ public class GropAsiaController {
 		else if ("Final Remark status".equalsIgnoreCase(dropdownfiles.trim())) {  
 
 			fileProcessor = context.getBean(GAFinalRemarkCont.class);
+
+		}else if ("DisbursalSpoolStatus".equalsIgnoreCase(dropdownfiles.trim())) {  
+
+			fileProcessor = context.getBean(GADisbursalStatusUplCon.class);
 
 		}
 //		else if ("TDS".equalsIgnoreCase(dropdownfiles.trim())) {  
@@ -129,6 +135,14 @@ public class GropAsiaController {
 		else if ("Master required file".equalsIgnoreCase(dropdownfiles.trim())) {  
 
 			fileProcessor = context.getBean(MasterFileRequiredCont.class);
+
+		}else if ("Master required file".equalsIgnoreCase(dropdownfiles.trim())) {  
+
+			fileProcessor = context.getBean(MasterFileRequiredCont.class);
+
+		}else if ("Group Asia Master File Conso".equalsIgnoreCase(dropdownfiles.trim())) {  
+
+			fileProcessor = context.getBean(GroupAsiaMasterFileConsoContro.class);
 
 		}
 
@@ -147,7 +161,7 @@ public class GropAsiaController {
 
 			model.addAttribute("validationMessage", "Bo_Master code File Sucessfully Uploaded ...!");
 
-		} else if (response.equals("sucessspool")) {
+		}else if (response.equals("sucessspool")) {
 
 			model.addAttribute("validationMessage", "GPAYPF Spool File Sucessfully Uploaded ...!");
 
@@ -173,9 +187,9 @@ public class GropAsiaController {
 			model.addAttribute("validationMessage", "Final Remark status File Sucessfully Uploaded ...!");
 
 		}
-		else if (response.equals("SucessMaster")) {
+		else if (response.equals("masterConso")) {
 
-			model.addAttribute("validationMessage", "Master Checklist File Sucessfully Uploaded ...!");
+			model.addAttribute("validationMessage", "Group Asia Master File Conso File Sucessfully Uploaded ...!");
 
 		}
 		else if (response.equals("SucessMasterClaims")) {
@@ -189,6 +203,10 @@ public class GropAsiaController {
 		}else if (response.equals("masterRequired")) {
 
 			model.addAttribute("validationMessage", "Master required  File Sucessfully Uploaded ...!");
+
+		}else if (response.equals("sucessspoolStatus")) {
+
+			model.addAttribute("validationMessage", "DisbursalSpoolStatus  File Sucessfully Uploaded ...!");
 
 		}else if (response.equals("column")) {
 	

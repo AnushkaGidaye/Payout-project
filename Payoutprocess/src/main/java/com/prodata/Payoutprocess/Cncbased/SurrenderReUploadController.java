@@ -190,6 +190,11 @@ public class SurrenderReUploadController {
 			fileProcessor = context.getBean(CkycNoSurrender.class);
 		}
 
+		else if ("SPL_RET release".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(SpecialRetentionRelSurrender.class);
+		}
+
 		else {
 
 			model.addAttribute("notvalidationMessage", "Please Check FileName Or Column..!");
@@ -221,6 +226,12 @@ public class SurrenderReUploadController {
 		else if (response.equals("payoutckyctsucess")) {
 
 			model.addAttribute("validationMessage", "CYKC Bo Sucessfully Uploaded ...!");
+
+		}
+
+		else if (response.equals("payoutsplsucess")) {
+
+			model.addAttribute("validationMessage", "Special Retention Release Sucessfully Uploaded ...!");
 
 		}
 
@@ -357,7 +368,7 @@ public class SurrenderReUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Client Level Changes data uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Client Level Changes data not uploaded sucessfully");
+				m.addAttribute("notvalidationMessage", "Client Level Changes data not uploaded sucessfully");
 			}
 
 		}
@@ -400,7 +411,7 @@ public class SurrenderReUploadController {
 							+ "AND CONVERT(date, REPLACE(a.recvddatedateformat, '-',''), 106) <= CONVERT(date, REPLACE(b.AUTHDATE, '-',''), 106)");
 
 			jdbctemplate.update(
-					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC \r\n"
+					"update a set a.paymentDate=b.AUTHDATE, a.Final_decision=b.DISBURSAL_FINAL_STATUS, a.paymentreason=b.PYMTSURC, a.utrn = b.PAYMENT_REF_NO  \r\n"
 							+ "from tbl_surrender a, SurrenderDisbursalSpool b \r\n"
 							+ "where a.PRN_NUMBER=b.REQNNO and a.Current_Status not in ('Belong to DATAMATICS','Belong to CAMS','Transaction not triggered', 'Allocation Pending') \r\n"
 							+ "and b.flag='Y'"
@@ -465,10 +476,16 @@ public class SurrenderReUploadController {
 							+ "where a.PRN_NUMBER=b.REQNNO and Current_Status='Reversed'");
 
 			jdbctemplate.update(
+					"update tbl_surrender set Remark='Assigned to CSU - Call Closure' where (utrn is not null and utrn != '0') and Vendor not in ('CAMS', 'DATAMATICS','DIGI') and lpps_amount is null");
+
+			jdbctemplate.update(
 					"update tbl_surrender set Remark='Belong to CAMS' , Current_Status='Belong to CAMS', Mapp_Flag='Belong to CAMS' where Vendor ='CAMS'");
 
 			jdbctemplate.update(
 					"update tbl_surrender set Remark='Belong to DATAMATICS' , Current_Status='Belong to DATAMATICS', Mapp_Flag='Belong to DATAMATICS' where Vendor ='DATAMATICS'");
+
+			jdbctemplate.update(
+					"update tbl_surrender set Remark='STP Case' , Current_Status='STP Case', Mapp_Flag='STP Case' where Vendor ='DIGI'");
 
 			jdbctemplate.update(
 					"update a set a.Current_Status='Reversed' , a.Mapp_Flag='Reverse_Y'  , a.Remark='Reversed' \r\n"
@@ -492,7 +509,7 @@ public class SurrenderReUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Disbursal Spool uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Disbursal Spool not uploaded sucessfully");
+				m.addAttribute("notvalidationMessage", "Disbursal Spool not uploaded sucessfully");
 			}
 
 		}
@@ -520,10 +537,11 @@ public class SurrenderReUploadController {
 
 			jdbctemplate.update("update tbl_surrender set Hold_Status = null");
 
-			jdbctemplate.update("update tbl_surrender set holdsubtype = null, holdcallid = null, holdReason = null ");
+			jdbctemplate.update(
+					"update tbl_surrender set holdsubtype = null, holdcallid = null, holdReason = null, holdflag= null ");
 
 			jdbctemplate.update(
-					"update a set a.holdcallid = b.[call id], a.holdReason = b.subtype, a.holdsubtype = b.department, a.Hold_till_date = b.[till date]  from tbl_surrender a, holdfile b where a.policyno=b.[contract no]");
+					"update a set a.holdcallid = b.[call id], a.holdReason = b.subtype, a.holdsubtype = b.department, a.Hold_till_date = b.[till date] , a.holdflag='Y' from tbl_surrender a, holdfile b where a.policyno=b.[contract no]");
 
 //			jdbctemplate.update("truncate table [holdfileSurrender_TOF]");
 //
@@ -663,7 +681,7 @@ public class SurrenderReUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "HOld File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "HOld File not uploaded sucessfully");
+				m.addAttribute("notvalidationMessage", "HOld File not uploaded sucessfully");
 			}
 
 		}
@@ -695,7 +713,7 @@ public class SurrenderReUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "CNC I Bank File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "CNC I Bank File  uploaded unsucessfully");
+				m.addAttribute("notvalidationMessage", "CNC I Bank File  uploaded unsucessfully");
 			}
 
 		}
@@ -733,7 +751,7 @@ public class SurrenderReUploadController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Assign to Me File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Assign to Me File  uploaded unsucessfully");
+				m.addAttribute("notvalidationMessage", "Assign to Me File  uploaded unsucessfully");
 			}
 
 		}

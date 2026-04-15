@@ -61,12 +61,12 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 
 		try {
 			int count = jdbctemplate.queryForObject(
-					"select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_Flag='N' and T30_Remarks in ('DataEntryPool','EMP Call Log')",
+					"select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_Flag='N' and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 					Integer.class);
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate())\r\n"
 					+ "and T30_Flag='Y' and  T30_Remarks = 'DataEntryPool' select count(*) \r\n"
-					+ "from [payout].[dbo].[tbl_payoutfileT30] where T30_Flag='N' and T30_Remarks in ('DataEntryPool','EMP Call Log')");
+					+ "from [payout].[dbo].[tbl_payoutfileT30] where T30_Flag='N' and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')");
 
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
@@ -74,18 +74,18 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 						+ ",T30_onersifsc,T30_bank_status,T30_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,\r\n"
 						+ "assigneeid,assigneename,srcebus,deathdate,calldesc30,recvd30,epmac,trusteeclientid\r\n"
 						+ ",trusteename,T30_Remarks,T30_discripancyreason from [payout].[dbo].[tbl_payoutfileT30] \r\n"
-						+ "where T30_Remarks in ('DataEntryPool','EMP Call Log')  and T30_Flag = 'N'  order by T30_DueDate Asc\r\n"
+						+ "where T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')  and T30_Flag = 'N'  order by T30_DueDate Asc\r\n"
 						+ "",
 						new BaseFileRowMapper());
 				jdbctemplate.update(
 						"update [payout].[dbo].[tbl_payoutfileT30] set T30_assignto=?,appLockedDate=GETDATE() \r\n"
 						+ " where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[tbl_payoutfileT30] \r\n"
-						+ " where (T30_assignto is null or T30_assignto = '') and T30_Flag = 'N' and T30_Remarks in ('DataEntryPool','EMP Call Log') \r\n"
+						+ " where (T30_assignto is null or T30_assignto = '') and T30_Flag = 'N' and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU') \r\n"
 						+ " order by T30_DueDate Asc)",
 						empId);
 
 				jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set	appLockedDate=null, \r\n"
-						+ "T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='N' and T30_Remarks in ('DataEntryPool','EMP Call Log')");
+						+ "T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='N' and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')");
 			}
 
 		} catch (Exception e) {
@@ -137,6 +137,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 			int count = jdbctemplate.queryForObject(
 					"select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_Flag='N' and T30_Remarks = 'Need To Be Check'",
 					Integer.class);
+			
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='Y'select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_flag='N' and T30_Remarks = 'Need To Be Check'");
 
@@ -275,7 +276,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 		BaseFileT30 getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T30_AccNo,ifsccode,T30_onersaccno,T30_sheet_BeneName,T30_onersifsc,T30_bank_status,T30_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc30,recvd30,epmac,trusteeclientid,trusteename,T30_Remarks,T30_discripancyreason from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks in ('DataEntryPool','EMP Call Log') and [contractno] =  ?",
+				"select top(1)reqntype,remark,contractno,clientnumber,custfullname,appno,T30_AccNo,ifsccode,T30_onersaccno,T30_sheet_BeneName,T30_onersifsc,T30_bank_status,T30_bank_remark,micrcode,mergeifsc,bankname,bankacc,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc30,recvd30,epmac,trusteeclientid,trusteename,T30_Remarks,T30_discripancyreason from [payout].[dbo].[tbl_payoutfileT30] where T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU') and [contractno] =  ?",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;
@@ -476,7 +477,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT30] set T30_AccNo=? ,T30_sheet_BeneName=?,  T30_bank_remark=?,T30_bank_status=?,T30_onersaccno=?,T30_onersifsc=?,"
-						+ "[T30_KYCName] = ? , [T30_bankProof_Name] = ? , [T30_namediscripancy] = ? , [T30_discripancyreason] = ? , [T30_assignto] = ? , [T30_ProcessDate] = ? ,  T30_Flag = 'Y' , status = ? ,  T30_finalRemarks='Discrepancy' , T30_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log')",
+						+ "[T30_KYCName] = ? , [T30_bankProof_Name] = ? , [T30_namediscripancy] = ? , [T30_discripancyreason] = ? , [T30_assignto] = ? , [T30_ProcessDate] = ? ,  T30_Flag = 'Y' , status = ? ,  T30_finalRemarks='Discrepancy' , T30_Remarks = 'Discrepancy' ,[current_Status] = 'REONE DONE',Bank_Proof = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 						coinitiated.getT30_AccNo(), coinitiated.getT30_sheet_BeneName(), coinitiated.getBankRemarks(),
 						coinitiated.getBankStatus(), coinitiated.getT30_onersaccno(), coinitiated.getT30_onersifsc(),
 						coinitiated.getKycName(), coinitiated.getBankProofName(), coinitiated.getReason(),
@@ -502,7 +503,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT30] set T30_AccNo=? ,T30_sheet_BeneName=?,  T30_bank_remark=?,T30_bank_status=?,T30_onersaccno=?,T30_onersifsc=?,"
-						+ "T30_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T30_finalRemarks = 'OK TO PROCESS ONE RS',  T30_Flag = 'Y' , [T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log')",
+						+ "T30_Remarks = 'Ok To Process',[current_Status] = 'REONE DONE',T30_finalRemarks = 'OK TO PROCESS ONE RS',  T30_Flag = 'Y' , [T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 						coinitiated.getT30_AccNo(), coinitiated.getT30_sheet_BeneName(), coinitiated.getBankRemarks(),
 						coinitiated.getBankStatus(), coinitiated.getT30_onersaccno(), coinitiated.getT30_onersifsc(),coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
 						coinitiated.getBankname(), coinitiated.getBranchname(), coinitiated.getNmcode(),
@@ -513,7 +514,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 				jdbctemplate.update(
 						"Update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T30_finalRemarks = 'Partial OK',  T30_Flag = 'Y',"
 						+ "T30_AccNo=? ,T30_sheet_BeneName=?,  T30_bank_remark=?,T30_bank_status=?,T30_onersaccno=?,T30_onersifsc=?,"
-								+ " [T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log')",
+								+ " [T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 						coinitiated.getT30_AccNo(), coinitiated.getT30_sheet_BeneName(), coinitiated.getBankRemarks(),
 						coinitiated.getBankStatus(), coinitiated.getT30_onersaccno(), coinitiated.getT30_onersifsc(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),
@@ -524,7 +525,7 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 
 				jdbctemplate.update(
 						" Update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks ='Need To Be Check' , [current_Status] = 'REONE PENDING' , T30_finalRemarks = 'Need To Be Check',  T30_Flag = 'Y' ,T30_AccNo = ? , T30_sheet_BeneName=?, "
-								+ " T30_bank_remark=?,T30_bank_status=?,T30_onersaccno=?,T30_onersifsc=?,[T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log')",
+								+ " T30_bank_remark=?,T30_bank_status=?,T30_onersaccno=?,T30_onersifsc=?,[T30_assignto] = ? , [T30_ProcessDate] = ? , ifsccode = ? , bankname= ? , branchname=?, nmcode=?,reqntype=?,nrenro = ? where contractno = ? and T30_Remarks in ('DataEntryPool','EMP Call Log','Refer To IPRU')",
 								coinitiated.getT30_AccNo(), coinitiated.getT30_sheet_BeneName(), coinitiated.getBankRemarks(),
 								coinitiated.getBankStatus(), coinitiated.getT30_onersaccno(), coinitiated.getT30_onersifsc(),
 						coinitiated.getUsername(), coinitiated.getRemarkdate(), coinitiated.getIfsccode(),

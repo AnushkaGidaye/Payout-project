@@ -48,7 +48,10 @@ public class PrnRequireUpload implements UploadProcessor {
 				XSSFRow row = sheet.getRow(rowIndx);
 //				if (row.getCell(0) == null)
 //					break;
-				String contractnumber = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
+				
+				String contractnumber = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+
+//				String contractnumber = row.getCell(1).getStringCellValue().equals("null") ? "" : row.getCell(1).getStringCellValue();
 				if("".equals(contractnumber))
 					break;
 				String sacscode = row.getCell(2).getStringCellValue().equals("null") ? "" : row.getCell(2).getStringCellValue();

@@ -194,13 +194,26 @@ public class ChqNameChekicngStatusController implements UploadProcessor {
 			Bouploadservice.insertChequeOneRs(paramList, s);
 			
 			jdbctemplate.update(
-					"update a set  a.OneRsRemark=b.Remark2 from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_ChequeOneRs]  b where a.AccountNo=b.BANKACCKEY");
+					"update a set  a.OneRsRemark=b.Remark2,a.OvdDocument=b.Remark2 from [payout].[dbo].[cheque_reprocessing_revalidation] a,[payout].[dbo].[tbl_ChequeOneRs]  b where a.AccountNo=b.BANKACCKEY");
 			
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting for payment creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
+//			
+
 			jdbctemplate.update(
 					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting for payment creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh' where OneRsRemark in ('OK TO PROCESS','Ok To Process OneRS')");
-			jdbctemplate.update(
-					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Discrpacny Pull', Discflag='Y' where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
 			
+			
+			jdbctemplate.update(
+					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Waiting for payment creation', OneRupeeFlag='Y' ,  OneRsCreditRemark='OK' ,OneRsCheckingName='As per docs_Sarvesh',Discflag='N',DiscrepancyTag='' where OneRsRemark like '%OK TO PROCESS%'");
+			
+			
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Discrpacny Pull', Discflag='Y',status=OneRsRemark where OneRsRemark Not in ('Ok To Process OneRS','OK TO PROCESS')");
+			
+			jdbctemplate.update(
+					"update [payout].[dbo].[cheque_reprocessing_revalidation] set current_status='Discrpacny Pull', Discflag='Y',OvdDocument='' where OneRsRemark  not like '%OK TO PROCESS%'");
+		
 		} catch (Exception e) {
 			e.printStackTrace();
 			return "column";

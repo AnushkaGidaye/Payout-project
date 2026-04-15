@@ -97,7 +97,7 @@ public class ChequeReprocessingExport {
 
 			} else if ("Stop_payment_01072023JCR_New ac".equalsIgnoreCase(chequeddropdown)) { // done
 
-				export = context.getBean(ChequeStopPayment01072023JCR.class);
+				export = context.getBean(ChequeStopPayment01072023JCR.class);  //temprorary close
 
 			}else if ("Payment Authourization".equalsIgnoreCase(chequeddropdown)) { // remaining const and query and repoimpl
 
@@ -155,6 +155,9 @@ public class ChequeReprocessingExport {
 			}else if ("MIS".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(ChequeMisExport.class);
+			}else if ("Assignment Checking".equalsIgnoreCase(chequeddropdown)) { 
+
+				export = context.getBean(AssignmentCheckingExportCon.class);
 			}
 
 		

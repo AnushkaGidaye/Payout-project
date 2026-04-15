@@ -745,8 +745,6 @@ public class BoUploadServiceImpl implements BoUploadService {
 
 	// ================================================================================================================================================================================================
 
-	
-	
 	@Override
 	public String insertprnUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
@@ -763,8 +761,8 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("policyNo", policyNo);
 		param.addValue("callId", callId);
 		param.addValue("prn", prn);
-        paramList.add(param);
-		
+		paramList.add(param);
+
 	}
 	// ================================================================================================================================================================================================
 
@@ -835,8 +833,8 @@ public class BoUploadServiceImpl implements BoUploadService {
 
 	@Override
 	public void insertReconTeamReply(Date date, String callId, String paymentRequestNo, String chequeDate,
-			String chequeNo, String chequeDateF, String customerName, BigInteger clientID, Double amt, String reconStatus,
-			List<MapSqlParameterSource> paramList) {
+			String chequeNo, String chequeDateF, String customerName, BigInteger clientID, Double amt,
+			String reconStatus, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("date", date);
 		param.addValue("callId", callId);
@@ -1156,7 +1154,7 @@ public class BoUploadServiceImpl implements BoUploadService {
 			String callsource, String remark, String reason, String hold, String holdcallid, String callid1,
 			String calldescno, String department, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-        param.addValue("inwarddate", inwarddate);
+		param.addValue("inwarddate", inwarddate);
 		param.addValue("recvddate", recvddate);
 		param.addValue("callid", callid);
 		param.addValue("policyno", policyno);
@@ -1168,8 +1166,8 @@ public class BoUploadServiceImpl implements BoUploadService {
 		param.addValue("callid1", callid1);
 		param.addValue("calldescno", calldescno);
 		param.addValue("department", department);
-	    paramList.add(param);
-		
+		paramList.add(param);
+
 	}
 
 	// ================================================================================================================================================================================================
@@ -1178,10 +1176,10 @@ public class BoUploadServiceImpl implements BoUploadService {
 	public String insertAssignmentResolveChq(List<MapSqlParameterSource> paramList, HttpSession s) {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String username = user.getEmpid();
-		
+
 		jdbctemplate.update("Truncate table [payout].[dbo].[tbl_CHQAssignmenResolve]");
 
-        String sql = "INSERT INTO [payout].[dbo].[tbl_CHQAssignmenResolve] ([Callid],[PolicyNo],[ClientNo],[Name],[FINALREMARK],[REMARK],[upl_date],[upl_name])VALUES (:callid, :policyno,:clientno,:name,:finalremark,:remark, (SELECT CAST( GETDATE() AS Date )),('"
+		String sql = "INSERT INTO [payout].[dbo].[tbl_CHQAssignmenResolve] ([Callid],[PolicyNo],[ClientNo],[Name],[FINALREMARK],[REMARK],[upl_date],[upl_name])VALUES (:callid, :policyno,:clientno,:name,:finalremark,:remark, (SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 
 		return Bouplrepo.insertAssignmentResolveChq(sql, paramList);
@@ -1192,16 +1190,92 @@ public class BoUploadServiceImpl implements BoUploadService {
 	public void insertAssignmentResolveChq(String callid, String policyno, String clientno, String name,
 			String finalremark, String remark, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
-        param.addValue("callid", callid);
+		param.addValue("callid", callid);
 		param.addValue("policyno", policyno);
 		param.addValue("clientno", clientno);
 		param.addValue("name", name);
 		param.addValue("finalremark", finalremark);
 		param.addValue("remark", remark);
-		 paramList.add(param);
-		
+		paramList.add(param);
+
 	}
 
-	
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertFCPDBo(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("Truncate table [payout].[dbo].[cheque_FCPDBO]");
+
+		String sql = "INSERT INTO [payout].[dbo].[cheque_FCPDBO] ([Contract],[Code],[EffecDate],[TranNo],[Statcode],[upl_date],[upl_name])VALUES (:contractnumber, :code,:effecdate,:tranno,:statcode, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertFCPDBo(sql, paramList);
+
+	}
+
+	@Override
+	public void insertFCPDBo(String contractnumber, String code, Double effecdate, Double tranno, String statcode,
+			List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("contractnumber", contractnumber);
+		param.addValue("code", code);
+		param.addValue("effecdate", effecdate);
+		param.addValue("tranno", tranno);
+		param.addValue("statcode", statcode);
+		paramList.add(param);
+
+	}
+
+	// ================================================================================================================================================================================================
+
+	@Override
+	public String insertcheqAssiCheckingResolBo(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("Truncate table [payout].[dbo].[tbl_chequeAssignCheckResol]");
+
+		String sql = "INSERT INTO [payout].[dbo].[tbl_chequeAssignCheckResol] ([CallId] ,[PolicyNo] ,[CallSource] ,[Location1] ,[State] ,[Calldesc] ,[Days] ,[AccountNo] ,[IFSCCode] ,[NMCode],[Mode] ,[ClientNo] ,[Name] ,[AssigneeName] ,[AssigneeId] ,[Indicator] ,[ChekarName] ,[Remark],[Reason] ,[upl_date] ,[upl_name]) "
+				+ "VALUES (:callid, :policyno,:callsource,:location1,:state,:calldesc,:days,:accountno,:ifsccode,:nmcode,:mode,"
+				+ ":clientno,:name,:assigneename,:assigneeid,:indicator,:chekarname,:remark,:reason, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertcheqAssignResolve(sql, paramList);
+
+	}
+
+	@Override
+	public void insertcheqAssiCheckingResolBo(String callid, String policyno, String callsource, String location1,
+			String state, String calldesc, String days, String accountno, String ifsccode, String nmcode, String mode,
+			String clientno, String name, String assigneename, String assigneeid, String indicator, String chekarname,
+			String remark, String reason, List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callid", callid);
+		param.addValue("policyno", policyno);
+		param.addValue("callsource", callsource);
+		param.addValue("location1", location1);
+		param.addValue("state", state);
+		param.addValue("calldesc", calldesc);
+		param.addValue("days", days);
+		param.addValue("accountno", accountno);
+		param.addValue("ifsccode", ifsccode);
+		param.addValue("nmcode", nmcode);
+		param.addValue("mode", mode);
+		param.addValue("clientno", clientno);
+		param.addValue("name", name);
+		param.addValue("assigneename", assigneename);
+		param.addValue("assigneeid", assigneeid);
+		param.addValue("indicator", indicator);
+		param.addValue("chekarname", chekarname);
+		param.addValue("remark", remark);
+		param.addValue("reason", reason);
+		paramList.add(param);
+	}
+
+	// ================================================================================================================================================================================================
 
 }

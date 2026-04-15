@@ -116,6 +116,11 @@
 								class="title" id="lef">Hold Pool</span>
 						</a></li>
 
+						<li><a href="../surrender/ManualRemark"> <span
+								class="icon"><i class="fa-solid fa-handshake-o"></i></span> <span
+								class="title" id="lef">Manual Remark Update</span>
+						</a></li>
+
 					</ul>
 				</div>
 

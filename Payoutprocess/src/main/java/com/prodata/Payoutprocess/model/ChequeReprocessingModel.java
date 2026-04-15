@@ -12,30 +12,26 @@ public class ChequeReprocessingModel {
 			holdReason, holdCallid, department, callDescHold, custid, amt1, amt2, amt3, amt4, amt5, trnNo1, trnNo2,
 			trnNo3, trnNo4, trnNo5, oldPrnRecon, remarksBy, remarkDate, MWPAName, clntnumMWPA, masterBankAccount,
 			masterIFSC, masterNmCode, sparcPrn, bankName, paymentMode, vaccount, dERemark, discrepancyTag, branchname,
-			nreNroIndication, discrepancyRaised, chequeCopy, passbook, bankStatement,
-
-			payDate, authDate, clntNum, reqnNo, cheqNo, payAmt, reqnType, chdrNum, ttmprcNo, salutl, lgivName, lsurName,
-			cltAddr01, cltAddr02, cltAddr03, cltAddr04, cltAddr05, landmark, cltpCode, rmblPhone, stdHome01, stdHome02,
-			homePh01, homePh02, description, cntType, ctypeDes, agntNum, aggivName, agsurName, agntAd01, agntAd02,
-			agntAd03, agntAd04, agntAd05, lndmark, pcode, grossPrem, pmiscChg, sduty, asgnInd, cpDate, sinstAmt, ptDate,
-			splIndic, mbnkRef, rstaFlag, rinternet, emailOff, agstdHome01, agstdHome02, aghomePh01, aghomePh02,
-			agemailOff, pymtSurc, adsc01, adsc02, adsc03, adsc04, adsc05, adsc06, adsc07, adsc08, adsc09, adsc10,
-			forAttOf, netAmt, bankAccKey, ifsc, bankKey, bankDesc, branchDesc, bankAccDsc, remitType, recDate, authCode,
-			collAmt, statCode, cownNum, asgnNum, bnyClt, prmDetails, mlResInd, chdrStcdE, noteLine01, noteLine02,
-			noteLine03, noteLine04, noteLine05, zisolName, descr, tdstot, gross, agclntNum, zmastrcd,
-			
-			 mWPARemarkBy,mWPARemarkDate,prnRemarksBy,prnRemarksDate,reconsiledRemarkBy,reconsiledRemarkDate,discrpancyRemarkby,
-			 discrpancyRemarkDate,recordId,paytRefno,clarification,noc,lanno,nocDate,mergeIfsc,
-			    
-			 repatSusAmount,repatNREAmount,repatNROAmount,vPolicyNo,
-	
-	nroDeVpolicy,dENroNreNroIndication,dENropaymentMode,dENroAccountNo,dENroVaccount,dENroIFSCCode,deNroCustomerName,
-	dENroMergeIfsc,dENroBankName,dENroNMCode,dENroBranchName,dENroDiscrepancyRaised,dENroChequeCopy,dENroPassbook,
-	dENroBankStatement,dENroDiscrepancyTag,deNroRemarks,dENroNOc,dENroLanNO,dENroNocDate,
-	
-	factoryHouse,accountType,type,dispatchBy,instructions,gmid,sasCode,sasType,ownerId,groupname,subgroup,assignee,decision,
-	assigneeResolveRemarkBy,assigneeResolveRemarkdate,multiTransRemarkBy,multiTransRemarkDate,reservedPool,otherReason,discrepancyRemark,currentStatus
-	,holdFlag,unclaimRemarkBy,unclaimRemarkDate,oneRupeeFlag;
+			nreNroIndication, discrepancyRaised, chequeCopy, passbook, bankStatement, payDate, authDate, clntNum,
+			reqnNo, cheqNo, payAmt, reqnType, chdrNum, ttmprcNo, salutl, lgivName, lsurName, cltAddr01, cltAddr02,
+			cltAddr03, cltAddr04, cltAddr05, landmark, cltpCode, rmblPhone, stdHome01, stdHome02, homePh01, homePh02,
+			description, cntType, ctypeDes, agntNum, aggivName, agsurName, agntAd01, agntAd02, agntAd03, agntAd04,
+			agntAd05, lndmark, pcode, grossPrem, pmiscChg, sduty, asgnInd, cpDate, sinstAmt, ptDate, splIndic, mbnkRef,
+			rstaFlag, rinternet, emailOff, agstdHome01, agstdHome02, aghomePh01, aghomePh02, agemailOff, pymtSurc,
+			adsc01, adsc02, adsc03, adsc04, adsc05, adsc06, adsc07, adsc08, adsc09, adsc10, forAttOf, netAmt,
+			bankAccKey, ifsc, bankKey, bankDesc, branchDesc, bankAccDsc, remitType, recDate, authCode, collAmt,
+			statCode, cownNum, asgnNum, bnyClt, prmDetails, mlResInd, chdrStcdE, noteLine01, noteLine02, noteLine03,
+			noteLine04, noteLine05, zisolName, descr, tdstot, gross, agclntNum, zmastrcd, mWPARemarkBy, mWPARemarkDate,
+			prnRemarksBy, prnRemarksDate, reconsiledRemarkBy, reconsiledRemarkDate, discrpancyRemarkby,
+			discrpancyRemarkDate, recordId, paytRefno, clarification, noc, lanno, nocDate, mergeIfsc, repatSusAmount,
+			repatNREAmount, repatNROAmount, vPolicyNo, nroDeVpolicy, dENroNreNroIndication, dENropaymentMode,
+			dENroAccountNo, dENroVaccount, dENroIFSCCode, deNroCustomerName, dENroMergeIfsc, dENroBankName, dENroNMCode,
+			dENroBranchName, dENroDiscrepancyRaised, dENroChequeCopy, dENroPassbook, dENroBankStatement,
+			dENroDiscrepancyTag, deNroRemarks, dENroNOc, dENroLanNO, dENroNocDate, factoryHouse, accountType, type,
+			dispatchBy, instructions, gmid, sasCode, sasType, ownerId, groupname, subgroup, assignee, decision,
+			assigneeResolveRemarkBy, assigneeResolveRemarkdate, multiTransRemarkBy, multiTransRemarkDate, reservedPool,
+			otherReason, discrepancyRemark, currentStatus, holdFlag, unclaimRemarkBy, unclaimRemarkDate, oneRupeeFlag,
+			holdRealeaseDate, holdDisc, ovdDocument;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -125,955 +121,541 @@ public class ChequeReprocessingModel {
 		this.oldPrnRecon = oldPrnRecon;
 	}
 
-	
-	
-	
-	
+	public String getOvdDocument() {
+		return ovdDocument;
+	}
 
+	public void setOvdDocument(String ovdDocument) {
+		this.ovdDocument = ovdDocument;
+	}
+
+	public String getHoldRealeaseDate() {
+		return holdRealeaseDate;
+	}
+
+	public void setHoldRealeaseDate(String holdRealeaseDate) {
+		this.holdRealeaseDate = holdRealeaseDate;
+	}
+
+	public String getHoldDisc() {
+		return holdDisc;
+	}
+
+	public void setHoldDisc(String holdDisc) {
+		this.holdDisc = holdDisc;
+	}
 
 	public String getOneRupeeFlag() {
 		return oneRupeeFlag;
 	}
 
-
-
-
-
-
-
 	public void setOneRupeeFlag(String oneRupeeFlag) {
 		this.oneRupeeFlag = oneRupeeFlag;
 	}
-
-
-
-
-
-
 
 	public String getHoldFlag() {
 		return holdFlag;
 	}
 
-
-
-
-
-
-
 	public void setHoldFlag(String holdFlag) {
 		this.holdFlag = holdFlag;
 	}
-
-
-
-
-
-
 
 	public String getUnclaimRemarkBy() {
 		return unclaimRemarkBy;
 	}
 
-
-
-
-
-
-
 	public void setUnclaimRemarkBy(String unclaimRemarkBy) {
 		this.unclaimRemarkBy = unclaimRemarkBy;
 	}
-
-
-
-
-
-
 
 	public String getUnclaimRemarkDate() {
 		return unclaimRemarkDate;
 	}
 
-
-
-
-
-
-
 	public void setUnclaimRemarkDate(String unclaimRemarkDate) {
 		this.unclaimRemarkDate = unclaimRemarkDate;
 	}
-
-
-
-
-
-
 
 	public String getCurrentStatus() {
 		return currentStatus;
 	}
 
-
-
-
-
-
-
 	public void setCurrentStatus(String currentStatus) {
 		this.currentStatus = currentStatus;
 	}
-
-
-
-
-
-
 
 	public String getDiscrepancyRemark() {
 		return discrepancyRemark;
 	}
 
-
-
-
-
-
-
 	public void setDiscrepancyRemark(String discrepancyRemark) {
 		this.discrepancyRemark = discrepancyRemark;
 	}
-
-
-
-
-
-
 
 	public String getOtherReason() {
 		return otherReason;
 	}
 
-
-
-
-
-
-
 	public void setOtherReason(String otherReason) {
 		this.otherReason = otherReason;
 	}
-
-
-
-
-
-
 
 	public String getReservedPool() {
 		return reservedPool;
 	}
 
-
-
-
-
-
-
 	public void setReservedPool(String reservedPool) {
 		this.reservedPool = reservedPool;
 	}
-
-
-
-
-
-
 
 	public String getMultiTransRemarkBy() {
 		return multiTransRemarkBy;
 	}
 
-
-
-
 	public void setMultiTransRemarkBy(String multiTransRemarkBy) {
 		this.multiTransRemarkBy = multiTransRemarkBy;
 	}
-
-
-
 
 	public String getMultiTransRemarkDate() {
 		return multiTransRemarkDate;
 	}
 
-
-
-
 	public void setMultiTransRemarkDate(String multiTransRemarkDate) {
 		this.multiTransRemarkDate = multiTransRemarkDate;
 	}
-
-
-
 
 	public String getAssigneeResolveRemarkBy() {
 		return assigneeResolveRemarkBy;
 	}
 
-
-
-
 	public void setAssigneeResolveRemarkBy(String assigneeResolveRemarkBy) {
 		this.assigneeResolveRemarkBy = assigneeResolveRemarkBy;
 	}
-
-
-
 
 	public String getAssigneeResolveRemarkdate() {
 		return assigneeResolveRemarkdate;
 	}
 
-
-
-
 	public void setAssigneeResolveRemarkdate(String assigneeResolveRemarkdate) {
 		this.assigneeResolveRemarkdate = assigneeResolveRemarkdate;
 	}
-
-
-
 
 	public String getDecision() {
 		return decision;
 	}
 
-
-
-
 	public void setDecision(String decision) {
 		this.decision = decision;
 	}
-
-
-
 
 	public String getGroupname() {
 		return groupname;
 	}
 
-
-
-
 	public void setGroupname(String groupname) {
 		this.groupname = groupname;
 	}
-
-
-
 
 	public String getSubgroup() {
 		return subgroup;
 	}
 
-
-
-
 	public void setSubgroup(String subgroup) {
 		this.subgroup = subgroup;
 	}
-
-
-
 
 	public String getAssignee() {
 		return assignee;
 	}
 
-
-
-
 	public void setAssignee(String assignee) {
 		this.assignee = assignee;
 	}
-
-
-
 
 	public String getFactoryHouse() {
 		return factoryHouse;
 	}
 
-
-
-
 	public void setFactoryHouse(String factoryHouse) {
 		this.factoryHouse = factoryHouse;
 	}
-
-
-
 
 	public String getAccountType() {
 		return accountType;
 	}
 
-
-
-
 	public void setAccountType(String accountType) {
 		this.accountType = accountType;
 	}
-
-
-
 
 	public String getType() {
 		return type;
 	}
 
-
-
-
 	public void setType(String type) {
 		this.type = type;
 	}
-
-
-
 
 	public String getDispatchBy() {
 		return dispatchBy;
 	}
 
-
-
-
 	public void setDispatchBy(String dispatchBy) {
 		this.dispatchBy = dispatchBy;
 	}
-
-
-
 
 	public String getInstructions() {
 		return instructions;
 	}
 
-
-
-
 	public void setInstructions(String instructions) {
 		this.instructions = instructions;
 	}
-
-
-
 
 	public String getGmid() {
 		return gmid;
 	}
 
-
-
-
 	public void setGmid(String gmid) {
 		this.gmid = gmid;
 	}
-
-
-
 
 	public String getSasCode() {
 		return sasCode;
 	}
 
-
-
-
 	public void setSasCode(String sasCode) {
 		this.sasCode = sasCode;
 	}
-
-
-
 
 	public String getSasType() {
 		return sasType;
 	}
 
-
-
-
 	public void setSasType(String sasType) {
 		this.sasType = sasType;
 	}
-
-
-
 
 	public String getOwnerId() {
 		return ownerId;
 	}
 
-
-
-
 	public void setOwnerId(String ownerId) {
 		this.ownerId = ownerId;
 	}
-
-
-
 
 	public String getdENroNOc() {
 		return dENroNOc;
 	}
 
-
-
-
 	public void setdENroNOc(String dENroNOc) {
 		this.dENroNOc = dENroNOc;
 	}
-
-
-
 
 	public String getdENroLanNO() {
 		return dENroLanNO;
 	}
 
-
-
-
 	public void setdENroLanNO(String dENroLanNO) {
 		this.dENroLanNO = dENroLanNO;
 	}
-
-
-
 
 	public String getdENroNocDate() {
 		return dENroNocDate;
 	}
 
-
-
-
 	public void setdENroNocDate(String dENroNocDate) {
 		this.dENroNocDate = dENroNocDate;
 	}
-
-
-
 
 	public String getNroDeVpolicy() {
 		return nroDeVpolicy;
 	}
 
-
-
-
 	public void setNroDeVpolicy(String nroDeVpolicy) {
 		this.nroDeVpolicy = nroDeVpolicy;
 	}
-
-
-
 
 	public String getdENroNreNroIndication() {
 		return dENroNreNroIndication;
 	}
 
-
-
-
 	public void setdENroNreNroIndication(String dENroNreNroIndication) {
 		this.dENroNreNroIndication = dENroNreNroIndication;
 	}
-
-
-
 
 	public String getdENropaymentMode() {
 		return dENropaymentMode;
 	}
 
-
-
-
 	public void setdENropaymentMode(String dENropaymentMode) {
 		this.dENropaymentMode = dENropaymentMode;
 	}
-
-
-
 
 	public String getdENroAccountNo() {
 		return dENroAccountNo;
 	}
 
-
-
-
 	public void setdENroAccountNo(String dENroAccountNo) {
 		this.dENroAccountNo = dENroAccountNo;
 	}
-
-
-
 
 	public String getdENroVaccount() {
 		return dENroVaccount;
 	}
 
-
-
-
 	public void setdENroVaccount(String dENroVaccount) {
 		this.dENroVaccount = dENroVaccount;
 	}
-
-
-
 
 	public String getdENroIFSCCode() {
 		return dENroIFSCCode;
 	}
 
-
-
-
 	public void setdENroIFSCCode(String dENroIFSCCode) {
 		this.dENroIFSCCode = dENroIFSCCode;
 	}
-
-
-
 
 	public String getDeNroCustomerName() {
 		return deNroCustomerName;
 	}
 
-
-
-
 	public void setDeNroCustomerName(String deNroCustomerName) {
 		this.deNroCustomerName = deNroCustomerName;
 	}
-
-
-
 
 	public String getdENroMergeIfsc() {
 		return dENroMergeIfsc;
 	}
 
-
-
-
 	public void setdENroMergeIfsc(String dENroMergeIfsc) {
 		this.dENroMergeIfsc = dENroMergeIfsc;
 	}
-
-
-
 
 	public String getdENroBankName() {
 		return dENroBankName;
 	}
 
-
-
-
 	public void setdENroBankName(String dENroBankName) {
 		this.dENroBankName = dENroBankName;
 	}
-
-
-
 
 	public String getdENroNMCode() {
 		return dENroNMCode;
 	}
 
-
-
-
 	public void setdENroNMCode(String dENroNMCode) {
 		this.dENroNMCode = dENroNMCode;
 	}
-
-
-
 
 	public String getdENroBranchName() {
 		return dENroBranchName;
 	}
 
-
-
-
 	public void setdENroBranchName(String dENroBranchName) {
 		this.dENroBranchName = dENroBranchName;
 	}
-
-
-
 
 	public String getdENroDiscrepancyRaised() {
 		return dENroDiscrepancyRaised;
 	}
 
-
-
-
 	public void setdENroDiscrepancyRaised(String dENroDiscrepancyRaised) {
 		this.dENroDiscrepancyRaised = dENroDiscrepancyRaised;
 	}
-
-
-
 
 	public String getdENroChequeCopy() {
 		return dENroChequeCopy;
 	}
 
-
-
-
 	public void setdENroChequeCopy(String dENroChequeCopy) {
 		this.dENroChequeCopy = dENroChequeCopy;
 	}
-
-
-
 
 	public String getdENroPassbook() {
 		return dENroPassbook;
 	}
 
-
-
-
 	public void setdENroPassbook(String dENroPassbook) {
 		this.dENroPassbook = dENroPassbook;
 	}
-
-
-
 
 	public String getdENroBankStatement() {
 		return dENroBankStatement;
 	}
 
-
-
-
 	public void setdENroBankStatement(String dENroBankStatement) {
 		this.dENroBankStatement = dENroBankStatement;
 	}
-
-
-
 
 	public String getdENroDiscrepancyTag() {
 		return dENroDiscrepancyTag;
 	}
 
-
-
-
 	public void setdENroDiscrepancyTag(String dENroDiscrepancyTag) {
 		this.dENroDiscrepancyTag = dENroDiscrepancyTag;
 	}
-
-
-
 
 	public String getDeNroRemarks() {
 		return deNroRemarks;
 	}
 
-
-
-
 	public void setDeNroRemarks(String deNroRemarks) {
 		this.deNroRemarks = deNroRemarks;
 	}
-
-
-
 
 	public String getRepatSusAmount() {
 		return repatSusAmount;
 	}
 
-
-
-
 	public void setRepatSusAmount(String repatSusAmount) {
 		this.repatSusAmount = repatSusAmount;
 	}
-
-
-
 
 	public String getRepatNREAmount() {
 		return repatNREAmount;
 	}
 
-
-
-
 	public void setRepatNREAmount(String repatNREAmount) {
 		this.repatNREAmount = repatNREAmount;
 	}
-
-
-
 
 	public String getRepatNROAmount() {
 		return repatNROAmount;
 	}
 
-
-
-
 	public void setRepatNROAmount(String repatNROAmount) {
 		this.repatNROAmount = repatNROAmount;
 	}
-
-
-
 
 	public String getvPolicyNo() {
 		return vPolicyNo;
 	}
 
-
-
-
 	public void setvPolicyNo(String vPolicyNo) {
 		this.vPolicyNo = vPolicyNo;
 	}
-
-
-
 
 	public String getNoc() {
 		return noc;
 	}
 
-
-
-
 	public String getMergeIfsc() {
 		return mergeIfsc;
 	}
-
-
-
 
 	public void setMergeIfsc(String mergeIfsc) {
 		this.mergeIfsc = mergeIfsc;
 	}
 
-
-
-
 	public void setNoc(String noc) {
 		this.noc = noc;
 	}
-
-
-
 
 	public String getLanno() {
 		return lanno;
 	}
 
-
-
-
 	public void setLanno(String lanno) {
 		this.lanno = lanno;
 	}
-
-
-
 
 	public String getNocDate() {
 		return nocDate;
 	}
 
-
-
-
 	public void setNocDate(String nocDate) {
 		this.nocDate = nocDate;
 	}
-
-
-
 
 	public String getClarification() {
 		return clarification;
 	}
 
-
-
-
 	public void setClarification(String clarification) {
 		this.clarification = clarification;
 	}
-
-
-
 
 	public String getRecordId() {
 		return recordId;
 	}
 
-
-
-
 	public void setRecordId(String recordId) {
 		this.recordId = recordId;
 	}
-
-
-
 
 	public String getPaytRefno() {
 		return paytRefno;
 	}
 
-
-
-
 	public void setPaytRefno(String paytRefno) {
 		this.paytRefno = paytRefno;
 	}
-
-
-
 
 	public String getDiscrpancyRemarkby() {
 		return discrpancyRemarkby;
 	}
 
-
-
-
 	public void setDiscrpancyRemarkby(String discrpancyRemarkby) {
 		this.discrpancyRemarkby = discrpancyRemarkby;
 	}
-
-
-
 
 	public String getDiscrpancyRemarkDate() {
 		return discrpancyRemarkDate;
 	}
 
-
-
-
 	public void setDiscrpancyRemarkDate(String discrpancyRemarkDate) {
 		this.discrpancyRemarkDate = discrpancyRemarkDate;
 	}
-
-
-
 
 	public String getmWPARemarkBy() {
 		return mWPARemarkBy;
 	}
 
-
-
-
 	public void setmWPARemarkBy(String mWPARemarkBy) {
 		this.mWPARemarkBy = mWPARemarkBy;
 	}
-
-
-
 
 	public String getmWPARemarkDate() {
 		return mWPARemarkDate;
 	}
 
-
-
-
 	public void setmWPARemarkDate(String mWPARemarkDate) {
 		this.mWPARemarkDate = mWPARemarkDate;
 	}
-
-
-
 
 	public String getPrnRemarksBy() {
 		return prnRemarksBy;
 	}
 
-
-
-
 	public void setPrnRemarksBy(String prnRemarksBy) {
 		this.prnRemarksBy = prnRemarksBy;
 	}
-
-
-
 
 	public String getPrnRemarksDate() {
 		return prnRemarksDate;
 	}
 
-
-
-
 	public void setPrnRemarksDate(String prnRemarksDate) {
 		this.prnRemarksDate = prnRemarksDate;
 	}
-
-
-
 
 	public String getReconsiledRemarkBy() {
 		return reconsiledRemarkBy;
 	}
 
-
-
-
 	public void setReconsiledRemarkBy(String reconsiledRemarkBy) {
 		this.reconsiledRemarkBy = reconsiledRemarkBy;
 	}
-
-
-
 
 	public String getReconsiledRemarkDate() {
 		return reconsiledRemarkDate;
 	}
 
-
-
-
 	public void setReconsiledRemarkDate(String reconsiledRemarkDate) {
 		this.reconsiledRemarkDate = reconsiledRemarkDate;
 	}
-
-
-
 
 	public String getPayDate() {
 		return payDate;
@@ -2563,20 +2145,6 @@ public class ChequeReprocessingModel {
 		this.masterNmCode = masterNmCode;
 	}
 
-		
-	
-	
-
-
-
-
-
-
-
-
-
-
-
 	@Override
 	public String toString() {
 		return "ChequeReprocessingModel [callId=" + callId + ", policyNo=" + policyNo + ", callSource=" + callSource
@@ -2658,21 +2226,12 @@ public class ChequeReprocessingModel {
 				+ ", unclaimRemarkBy=" + unclaimRemarkBy + ", unclaimRemarkDate=" + unclaimRemarkDate + "]";
 	}
 
-
-
-
-
-
-
-	public ChequeReprocessingModel( String policyNo,String callId) { //2
-		super(); //screen capture data file
+	public ChequeReprocessingModel(String policyNo, String callId) { // 2
+		super(); // screen capture data file
 		this.policyNo = policyNo;
 		this.callId = callId;
-		
+
 	}
-
-
-
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -2834,7 +2393,7 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String policyNo, String clientNumber, String custFullName, String dateDeath) {
-		super();  //4
+		super(); // 4
 		this.policyNo = policyNo;
 		this.clientNumber = clientNumber;
 		this.custFullName = custFullName;
@@ -2842,15 +2401,14 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String policyNo, String assigneeId, String assigneeName) {
-		super();    //3
+		super(); // 3
 		this.policyNo = policyNo;
 		this.assigneeId = assigneeId;
 		this.assigneeName = assigneeName;
 	}
 
-
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String days, String basePrn,
-			String status, String ageing, String reason, String ownershhip) { //9
+			String status, String ageing, String reason, String ownershhip) { // 9
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -2864,7 +2422,7 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
-			String days,String ownershhip) { // scwf 5k  7
+			String days, String ownershhip) { // scwf 5k 7
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -2912,9 +2470,9 @@ public class ChequeReprocessingModel {
 	}
 
 	public ChequeReprocessingModel(String recvdDate, String currentDate, String callId, String policyNo, String trnNo1,
-			String amt1, String trnNo2,String amt2 ,String trnNo3,String amt3,String trnNo4,String amt4 ,String trnNo5,String amt5,
-	String remarksBy, String basAmount, String incAmount, String basePrn, String incPrn,
-			String remarks) { // unclaim renistment 20
+			String amt1, String trnNo2, String amt2, String trnNo3, String amt3, String trnNo4, String amt4,
+			String trnNo5, String amt5, String remarksBy, String basAmount, String incAmount, String basePrn,
+			String incPrn, String remarks) { // unclaim renistment 20
 		super();
 		this.recvdDate = recvdDate;
 		this.currentDate = currentDate;
@@ -2938,64 +2496,6 @@ public class ChequeReprocessingModel {
 		this.remarks = remarks;
 
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-	
-
-
-
-	
-
-
-
-
-
-	
-
-
-
-
-
-
-	
-
-
-	
-	
-	
-
-
-
-
-
-	
-
-
-
-	
-
-
-
-
-
-
-	
-
-
-
-
-
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -3043,7 +2543,7 @@ public class ChequeReprocessingModel {
 			String groupname, String subgroup, String assignee, String decision, String assigneeResolveRemarkBy,
 			String assigneeResolveRemarkdate, String multiTransRemarkBy, String multiTransRemarkDate,
 			String reservedPool, String otherReason, String discrepancyRemark, String currentStatus, String holdFlag,
-			String unclaimRemarkBy, String unclaimRemarkDate) {  // all value 
+			String unclaimRemarkBy, String unclaimRemarkDate) { // all value
 		super();
 		this.callId = callId;
 		this.policyNo = policyNo;
@@ -3296,31 +2796,89 @@ public class ChequeReprocessingModel {
 		this.unclaimRemarkDate = unclaimRemarkDate;
 	}
 
-
-
-
-
-
-
 	public ChequeReprocessingModel(String currentStatus) {
 		super();
 		this.currentStatus = currentStatus;
 	}
+//
+//	public ChequeReprocessingModel(String currentDate, String recvdDate, String subType, String callCategory,
+//			String callId, String policyNo, String callSource, String policyStatus, String location1, String state,
+//			String callDesc, String days, String ageing, String tATStatus, String recvdBy, String callSourceRef,
+//			String productCode, String ownershhip, String status, String discrepancyTag, String basePrn,
+//			String accountNo, String ifscCode, String nMCode, String reqnType, String clientNumber, String custFullName,
+//			String assigneeName, String assigneeId, String oldPrnRecon, String chequeNo, String chequeDate,
+//			String amount, String status2, String paymentReason,String holdRealeaseDate,String holdDisc, String repatalert, String oneRsCreditRemarks,
+//			String oneRsCheckingName,String ovdDocument, String indicator,String authDate, String holdReason, String reason,String zmastrcd,
+//			String department) { // MIS 47
+//		super();
+//		this.currentDate = currentDate;
+//		this.recvdDate = recvdDate;
+//		this.subType = subType;
+//		this.callCategory = callCategory;
+//		this.callId = callId;
+//		this.policyNo = policyNo;
+//		this.callSource = callSource;
+//		this.policyStatus = policyStatus;
+//		this.location1 = location1;
+//		this.state = state;
+//		this.callDesc = callDesc;
+//		this.days = days;
+//		this.ageing = ageing;
+//		this.tATStatus = tATStatus;
+//		this.recvdBy = recvdBy;
+//		this.callSourceRef = callSourceRef;
+//		this.productCode = productCode;
+//		this.ownershhip = ownershhip;
+//		this.status = status;
+//		this.discrepancyTag = discrepancyTag;
+//		this.basePrn = basePrn;
+//		this.accountNo = accountNo;
+//		this.ifscCode = ifscCode;
+//		this.nMCode = nMCode;
+//		this.reqnType = reqnType;
+//		this.clientNumber = clientNumber;
+//		this.custFullName = custFullName;
+//		this.assigneeName = assigneeName;
+//		this.assigneeId = assigneeId;
+//		this.oldPrnRecon = oldPrnRecon;
+//		this.chequeNo = chequeNo;
+//		this.chequeDate = chequeDate;
+//		this.amount = amount;
+//		this.status2 = status2;
+//		this.paymentReason = paymentReason;
+//		this.holdRealeaseDate = holdRealeaseDate;
+//        this.holdDisc = holdDisc;
+//		this.repatalert = repatalert;
+//		OneRsCreditRemarks = oneRsCreditRemarks;
+//		OneRsCheckingName = oneRsCheckingName;
+//		this.ovdDocument = ovdDocument;
+//        this.indicator = indicator;
+//		this.holdReason = holdReason; //auth date
+////		this.holdCallid = holdCallid;
+//		this.reason = reason;
+//		this.department = department;
+//		OneRsCreditRemarks = oneRsCreditRemarks;
+//		OneRsCheckingName = oneRsCheckingName;
+//		this.indicator = indicator;
+//		this.authDate = authDate;
+//        this.holdReason = holdReason;
+//		this.reason = reason;
+//		this.zmastrcd = zmastrcd;
+//        this.department = department;
+//
+//
+//	}
 
-
-
-
-
-
-
-	public ChequeReprocessingModel(String currentDate,String recvdDate,String subType, String callCategory,String callId,
-			String policyNo, String callSource,String policyStatus, String location1, String state, String callDesc,String days,
-			String ageing,String tATStatus,String recvdBy,String callSourceRef,String productCode,String ownershhip, String status,
-			String discrepancyTag, String basePrn, String accountNo, String ifscCode, String nMCode,String reqnType, String clientNumber, 
-			String custFullName, String assigneeName,String assigneeId,String oldPrnRecon, String chequeNo,  String chequeDate,
-			String amount,String status2,String paymentReason,String repatalert,String oneRsCreditRemarks, String oneRsCheckingName, 
-			String indicator,String holdReason,String holdCallid,String reason,String department
-            ) { // MIS  44
+	public ChequeReprocessingModel(String currentDate, String recvdDate, String subType, String callCategory,
+			String callId, String policyNo, String callSource, String policyStatus, String location1, String state,
+			String callDesc, String days, String ageing, String tATStatus, String recvdBy, String callSourceRef,
+			String productCode, String ownershhip, String status, String discrepancyTag, String basePrn,
+			String accountNo, String ifscCode, String nMCode, String reqnType, String clientNumber, String custFullName,
+			String assigneeName, String assigneeId, String oldPrnRecon, String chequeNo, String chequeDate,
+			String amount, String status2, String paymentReason, String holdRealeaseDate, String holdDisc,
+			String repatalert, String oneRsCreditRemarks, String oneRsCheckingName, String ovdDocument,
+			String indicator, String authDate, String holdReason, String holdCallid, String callDescHold,
+			String department) { // new Mis
 		super();
 		this.currentDate = currentDate;
 		this.recvdDate = recvdDate;
@@ -3350,30 +2908,53 @@ public class ChequeReprocessingModel {
 		this.clientNumber = clientNumber;
 		this.custFullName = custFullName;
 		this.assigneeName = assigneeName;
-        this.assigneeId = assigneeId;
-        this.oldPrnRecon = oldPrnRecon;
-    	this.chequeNo = chequeNo;
+		this.assigneeId = assigneeId;
+		this.oldPrnRecon = oldPrnRecon;
+		this.chequeNo = chequeNo;
 		this.chequeDate = chequeDate;
 		this.amount = amount;
 		this.status2 = status2;
 		this.paymentReason = paymentReason;
-        this.repatalert = repatalert;
-    	OneRsCreditRemarks = oneRsCreditRemarks;
-		OneRsCheckingName = oneRsCheckingName;
-        this.indicator = indicator;
-        this.holdReason = holdReason;
-        this.holdCallid = holdCallid;
-        this.reason = reason;
-        this.department = department;
+		this.holdRealeaseDate = holdRealeaseDate;
+		this.holdDisc = holdDisc;
+		this.repatalert = repatalert;
 		OneRsCreditRemarks = oneRsCreditRemarks;
 		OneRsCheckingName = oneRsCheckingName;
+		this.ovdDocument = ovdDocument;
 		this.indicator = indicator;
+		this.authDate = authDate;
 		this.holdReason = holdReason;
 		this.holdCallid = holdCallid;
+		this.callDescHold = callDescHold;
+		this.department = department;
 	}
 
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
+			String callDesc, String days, String accountNo, String ifscCode, String nMCode, String reqnType,
+			String clientNumber, String custFullName, String assigneeName, String assigneeId, String indicator,
+			String oneRsCreditRemarks) { // assignment checking
+		super();
+
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.callSource = callSource;
+		this.location1 = location1;
+		this.state = state;
+		this.callDesc = callDesc;
+		this.days = days;
+		this.accountNo = accountNo;
+		this.ifscCode = ifscCode;
+		this.nMCode = nMCode;
+		this.reqnType = reqnType;
+		this.clientNumber = clientNumber;
+		this.custFullName = custFullName;
+		this.assigneeName = assigneeName;
+		this.assigneeId = assigneeId;
+		this.indicator = indicator;
+		OneRsCreditRemarks = oneRsCreditRemarks;
 
 
+	}
 
 	public ChequeReprocessingModel(String currentDate, String recvdDate, String clientNumber, String reqnNo,
 			String cheqNo, String payAmt, String reqnType, String policyNo, String ttmprcNo, String salutl,
@@ -3397,14 +2978,14 @@ public class ChequeReprocessingModel {
 		this.recvdDate = recvdDate;
 		this.clientNumber = clientNumber;
 		this.reqnNo = reqnNo;
-        this.cheqNo = cheqNo;
-        this.payAmt = payAmt;
+		this.cheqNo = cheqNo;
+		this.payAmt = payAmt;
 		this.reqnType = reqnType;
-        this.policyNo = policyNo;
-        this.ttmprcNo = ttmprcNo;
+		this.policyNo = policyNo;
+		this.ttmprcNo = ttmprcNo;
 		this.salutl = salutl;
 		this.custFullName = custFullName;
-        this.lsurName = lsurName;
+		this.lsurName = lsurName;
 		this.cltAddr01 = cltAddr01;
 		this.cltAddr02 = cltAddr02;
 		this.cltAddr03 = cltAddr03;
@@ -3490,96 +3071,80 @@ public class ChequeReprocessingModel {
 		this.zmastrcd = zmastrcd;
 	}
 
-
-
-
-	public ChequeReprocessingModel(String recordId,String chequeNo,String accountNo, String amt, String paytRefno,String prn
-			) {   //6 stop payment file 
+	public ChequeReprocessingModel(String recordId, String chequeNo, String accountNo, String amt, String paytRefno,
+			String prn, String remarks,String callId) { // 6 stop payment file
 		super();
 		this.recordId = recordId;
 		this.chequeNo = chequeNo;
 		this.accountNo = accountNo;
 		this.amt = amt;
 		this.paytRefno = paytRefno;
-		this.prn = prn;
+		this.prn = prn;	
+		this.remarks = remarks;
+		this.callId = callId;
 	}
 
+//	public ChequeReprocessingModel(String recordId, String chequeNo, String accountNo, String amt, String paytRefno,
+//			String prn, String clarification, String callId) { // 8 stop payment file jcr
+//		super();
+//		this.recordId = recordId;
+//		this.chequeNo = chequeNo;
+//		this.accountNo = accountNo;
+//		this.amt = amt;
+//		this.paytRefno = paytRefno;
+//		this.prn = prn;
+//		this.clarification = clarification;
+//		this.callId = callId;
+//
+//	}
 
-
-	public ChequeReprocessingModel(String recordId,String chequeNo,String accountNo, String amt, String paytRefno,String prn,
-			String clarification,String callId
-			) {   //8 stop payment file jcr
-		super();
-		this.recordId = recordId;
-		this.chequeNo = chequeNo;
-		this.accountNo = accountNo;
-		this.amt = amt;
-		this.paytRefno = paytRefno;
-		this.prn = prn;
-		this.clarification = clarification;
-		this.callId =callId;
-
-		
-	}
-
-
-
-
-	public ChequeReprocessingModel(String policyNo,  String mode, String factoryHouse,String nMCode,String ifscCode,String accountNo,
-			String accountType,String custFullName,String amount, String type, String dispatchBy, String branchname ,String instructions, String gmid, String sasCode,
-			String sasType, String ownerId,String prn ) {  // 18 Payment creation 
+	public ChequeReprocessingModel(String policyNo, String mode, String factoryHouse, String nMCode, String ifscCode,
+			String accountNo, String accountType, String custFullName, String amount, String type, String dispatchBy,
+			String branchname, String instructions, String gmid, String sasCode, String sasType, String ownerId,
+			String prn) { // 18 Payment creation
 		super();
 		this.policyNo = policyNo;
 		this.mode = mode;
 		this.factoryHouse = factoryHouse;
 		this.nMCode = nMCode;
-        this.ifscCode = ifscCode;
-        this.accountNo = accountNo;
-        this.accountType = accountType;
+		this.ifscCode = ifscCode;
+		this.accountNo = accountNo;
+		this.accountType = accountType;
 		this.custFullName = custFullName;
 		this.amount = amount;
 		this.type = type;
-	    this.dispatchBy = dispatchBy;
+		this.dispatchBy = dispatchBy;
 		this.branchname = branchname;
-        this.instructions = instructions;
-        this.gmid = gmid;
-  		this.sasCode = sasCode;
-  		this.sasType = sasType;
-  		this.ownerId = ownerId;
-  		this.prn = prn;
-}
+		this.instructions = instructions;
+		this.gmid = gmid;
+		this.sasCode = sasCode;
+		this.sasType = sasType;
+		this.ownerId = ownerId;
+		this.prn = prn;
+	}
 
-
-
-
-	public ChequeReprocessingModel(String callId,String groupname,String subgroup,
-			 String assignee,String discrepancyTag,String decision,String ownerId,
-			 String sasType,String prn,String mode,String factoryHouse) {
-		super();   //assignment branch 11
+	public ChequeReprocessingModel(String callId, String groupname, String subgroup, String assignee,
+			String discrepancyTag, String decision, String ownerId, String sasType, String prn, String mode,
+			String factoryHouse) {
+		super(); // assignment branch 11
 		this.callId = callId;
 		this.groupname = groupname;
 		this.subgroup = subgroup;
 		this.assignee = assignee;
 		this.discrepancyTag = discrepancyTag;
-        this.decision = decision;
-    	this.ownerId = ownerId;
-    	this.sasType = sasType;
-  		this.prn = prn;
+		this.decision = decision;
+		this.ownerId = ownerId;
+		this.sasType = sasType;
+		this.prn = prn;
 		this.mode = mode;
 		this.factoryHouse = factoryHouse;
 
-
-
-	
 	}
 
-
-
-
-	public ChequeReprocessingModel(String policyNo,String callId,String ownershhip ,String status,String reason,String status2,
-			String days,String sasType, String ownerId, String groupname, String subgroup, String assignee
-			) {   //12 hold release file 
-		super(); 
+	public ChequeReprocessingModel(String policyNo, String callId, String ownershhip, String status, String reason,
+			String status2, String days, String sasType, String ownerId, String groupname, String subgroup,
+			String assignee) { // 12 hold release file
+		super();
 		this.policyNo = policyNo;
 		this.callId = callId;
 		this.ownershhip = ownershhip;
@@ -3587,19 +3152,16 @@ public class ChequeReprocessingModel {
 		this.reason = reason;
 		this.status2 = status2;
 		this.days = days;
-	    this.sasType = sasType;
+		this.sasType = sasType;
 		this.ownerId = ownerId;
 		this.groupname = groupname;
 		this.subgroup = subgroup;
 		this.assignee = assignee;
-		
+
 	}
 
-
-
-
 	public ChequeReprocessingModel(String callId, String policyNo, String transactionNo, String trnNo1, String trnNo2) {
-		super();     //5 Stale reversal
+		super(); // 5 Stale reversal
 		this.callId = callId;
 		this.policyNo = policyNo;
 		this.transactionNo = transactionNo;
@@ -3607,15 +3169,10 @@ public class ChequeReprocessingModel {
 		this.trnNo2 = trnNo2;
 	}
 
-
-
-
-
-
-
 	public ChequeReprocessingModel(String policyNo, String custFullName, String accountNo, String ifscCode,
-			String clientNo,String currentStatus,String callId,String transactionNo,String trnNo1, String trnNo2,
-			String paymentDate,String factoryHouse,String subgroup,String groupname,String assignee) {  //Re one upload 15
+			String clientNo, String currentStatus, String callId, String transactionNo, String trnNo1, String trnNo2,
+			String paymentDate, String factoryHouse, String subgroup, String groupname, String assignee) { // Re one
+																											// upload 15
 		super();
 		this.policyNo = policyNo;
 		this.custFullName = custFullName;
@@ -3632,22 +3189,14 @@ public class ChequeReprocessingModel {
 		this.groupname = groupname;
 		this.assignee = assignee;
 
-
-
-
 	}
 
-
-
-
-
-
-
-	public ChequeReprocessingModel(String policyNo,  String mode,String factoryHouse,String nMCode,String ifscCode, 
-			String accountNo, String accountType,  String custFullName, String amount,String type,	String dispatchBy,String instructions,
-			 String gmid, String sasCode,	String sasType,String clientNo,String basePrn,String currentDate,String discrepancyTag, 
-	 String remarks,  String assignee ,String subType,String remarksBy,String vPolicyNo, 	String callSourceRef, 
-		String bankName,String ownerId,String zisolName, String chequeCopy,String passbook,String bankStatement,String branchname
+	public ChequeReprocessingModel(String policyNo, String mode, String factoryHouse, String nMCode, String ifscCode,
+			String accountNo, String accountType, String custFullName, String amount, String type, String dispatchBy,
+			String instructions, String gmid, String sasCode, String sasType, String clientNo, String basePrn,
+			String currentDate, String discrepancyTag, String remarks, String assignee, String subType,
+			String remarksBy, String vPolicyNo, String callSourceRef, String bankName, String ownerId, String zisolName,
+			String chequeCopy, String passbook, String bankStatement, String branchname
 
 	) {
 		super();
@@ -3683,16 +3232,10 @@ public class ChequeReprocessingModel {
 		this.passbook = passbook;
 		this.bankStatement = bankStatement;
 		this.branchname = branchname;
-}
+	}
 
-
-
-
-
-
-
-	public ChequeReprocessingModel(String callId, String policyNo, String callSource,String days, String ageing, 
-			String ownershhip,String status,String reason,String prn,String discrepancyRemark, String currentStatus,
+	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String days, String ageing,
+			String ownershhip, String status, String reason, String prn, String discrepancyRemark, String currentStatus,
 			String holdFlag, String unclaimRemarkBy, String unclaimRemarkDate) {
 		super();
 		this.callId = callId;
@@ -3704,45 +3247,32 @@ public class ChequeReprocessingModel {
 		this.status = status;
 		this.reason = reason;
 		this.prn = prn;
-	    this.discrepancyRemark = discrepancyRemark;
+		this.discrepancyRemark = discrepancyRemark;
 		this.currentStatus = currentStatus;
 		this.holdFlag = holdFlag;
 		this.unclaimRemarkBy = unclaimRemarkBy;
 		this.unclaimRemarkDate = unclaimRemarkDate;
-	
 
 	}
 
-
-
-
-
-
-
-	public ChequeReprocessingModel( String currentDate,String recvdDate, String callId, String policyNo, String callSource,
-			String holdReason, String holdCallid,  String callDescHold,String department,
+	public ChequeReprocessingModel(String currentDate, String recvdDate, String callId, String policyNo,
+			String callSource, String holdReason, String holdCallid, String callDescHold, String department,
 			String reservedPool, String otherReason, String discrepancyRemark, String currentStatus) {
- 		this.currentDate = currentDate;
+		this.currentDate = currentDate;
 		this.recvdDate = recvdDate;
-        this.callId = callId;
+		this.callId = callId;
 		this.policyNo = policyNo;
 		this.callSource = callSource;
-        this.holdReason = holdReason;
+		this.holdReason = holdReason;
 		this.holdCallid = holdCallid;
 		this.callDescHold = callDescHold;
 		this.department = department;
-	    this.reservedPool = reservedPool;
+		this.reservedPool = reservedPool;
 		this.otherReason = otherReason;
 		this.discrepancyRemark = discrepancyRemark;
 		this.currentStatus = currentStatus;
-		
+
 	}
-
-
-
-
-
-
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -4044,28 +3574,4 @@ public class ChequeReprocessingModel {
 		this.oneRupeeFlag = oneRupeeFlag;
 	}
 
-
-
-
-
-
-
-	
-
-
-
-
-
-
-
-
-	
-	
-
-
-	
-
-
-	
-	
 }

@@ -50,8 +50,14 @@ public class ChequePayoutContractBoUpload implements UploadProcessor {
 				Double suspensAmt = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
 				String custFullName = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
 				String custIndicator = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
-				String dod = row.getCell(8).getRawValue();
-				BigInteger dateOfDeath = "".equals(dod) ||dod==null? null : new BigInteger(dod);
+//				String dod = row.getCell(8).getRawValue();
+//				BigInteger dateOfDeath = "".equals(dod) ||dod==null? null : new BigInteger(dod);
+//				Double dateOfDeath = row.getCell(9) != null ? row.getCell(9).getNumericCellValue() : "";
+//				Double dateOfDeath = row.getCell(9).getNumericCellValue();
+				String dateOfDeath = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
+
+
+
 
 					
 				

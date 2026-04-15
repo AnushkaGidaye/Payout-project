@@ -562,6 +562,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 				getData = jdbctemplate.queryForObject(
 						"select top(1) nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL' order by convert(date,maturitydate,105)",
 						new BaseFileRowMapper());
+				
 				jdbctemplate.update(
 						"update [payout].[dbo].[payoutfile] set assignto=?,appLockedDate=GETDATE() where contractno=(select top(1) contractno from [payout].[dbo].[payoutfile] where (assignto is null or assignto = '') and flag = 'Y' and remark = 'DataEntryPool' and [accno remark] != 'No Mandate' and current_Status = 'DATA ENTRY POOL' order by maturitydate Asc)",
 						userName);

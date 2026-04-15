@@ -248,5 +248,25 @@ public interface BoUploadService {
 
 		public void insertAssignmentResolveChq(String callid,String policyno,String clientno,String name,String finalremark,String remark
 				,List<MapSqlParameterSource> paramList);
+		
+		//==================================================================================================================================================================================
+
+		public String insertFCPDBo(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		public void insertFCPDBo(String contractnumber,String code,Double effecdate,Double tranno,String statcode,
+			List<MapSqlParameterSource> paramList);
+
+		//==================================================================================================================================================================================
+
+		public String insertcheqAssiCheckingResolBo(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		
+		public void insertcheqAssiCheckingResolBo(String callid, String policyno, String callsource, String location1,
+		        String state, String calldesc, String days, String accountno, String ifsccode,
+		        String nmcode, String mode, String clientno, String name, String assigneename,
+		        String assigneeid, String indicator, String chekarname, String remark,
+		        String reason, List<MapSqlParameterSource> paramList);
+		
+		//==================================================================================================================================================================================
 
 }

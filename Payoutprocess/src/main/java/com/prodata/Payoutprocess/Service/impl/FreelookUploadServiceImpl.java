@@ -419,7 +419,267 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 	
 	//========================================================================================================================
 	
+	@Override
+	public String insertATSBOUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+	    UserModel user = (UserModel) s.getAttribute("user");
+	    String username = user.getEmpid();
+
+	    String sql = "insert into [payout].[dbo].[ATSBO_freelook] "
+	            + "([application_number],[contract_number],[customer_client_number],"
+	            + "[customer_first_name],[customer_last_name],[loan_account_number],"
+	            + "[base_sum_assurance],[upl_date],[upl_name]) "
+	            + "values (:applicationNumber,:contractNumber,:customerClientNumber,"
+	            + ":customerFirstName,:customerLastName,:loanAccountNumber,"
+	            + ":baseSumAssurance,(SELECT CAST(GETDATE() AS Date)),('" + username + "'))";
+
+	    return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
+	}
 	
+	@Override
+	public void insertATSBOUpload(
+	        String applicationNumber,
+	        String contractNumber,
+	        String customerClientNumber,
+	        String customerFirstName,
+	        String customerLastName,
+	        String loanAccountNumber,
+	        String baseSumAssurance,
+	        List<MapSqlParameterSource> paramList) {
+
+	    MapSqlParameterSource param = new MapSqlParameterSource();
+
+	    param.addValue("applicationNumber", applicationNumber);
+	    param.addValue("contractNumber", contractNumber);
+	    param.addValue("customerClientNumber", customerClientNumber);
+	    param.addValue("customerFirstName", customerFirstName);
+	    param.addValue("customerLastName", customerLastName);
+	    param.addValue("loanAccountNumber", loanAccountNumber);
+	    param.addValue("baseSumAssurance", baseSumAssurance);
+
+	    paramList.add(param);
+	}
+	
+	
+	@Override
+	public String insertHoldReleaseUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+	    UserModel user = (UserModel) s.getAttribute("user");
+	    String username = user.getEmpid();
+
+	    String sql = "insert into [payout].[dbo].[HoldRelease_freelook] "
+	            + "([policy],[upl_date],[upl_name]) "
+	            + "values (:policy,(SELECT CAST(GETDATE() AS Date)),('" + username + "'))";
+
+	    return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
+	}
+
+	@Override
+	public void insertHoldReleaseUpload(
+	        String policy,
+	        List<MapSqlParameterSource> paramList) {
+
+	    MapSqlParameterSource param = new MapSqlParameterSource();
+
+	    param.addValue("policy", policy);
+
+	    paramList.add(param);
+	}
+	
+	@Override
+	public String insertIBankCNCUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+	    UserModel user = (UserModel) s.getAttribute("user");
+	    String username = user.getEmpid();
+
+	    String sql = "insert into [payout].[dbo].[IBankCNC_freelook] "
+	            + "([recv_date],[call_type],[sub_type],[call_category],[call_id],[policy_no],[owner_new],"
+	            + "[call_source],[location1],[state],[call_desc],[cust_id],[application_no],[call_status],"
+	            + "[expected_closer_date],[todays_date],[commit_tat],[days],[aging],[esc_age],[tat_status],"
+	            + "[recvd_by],[call_source_ref],[prod_code],[nri],[recvd_time],[call_alerts],[mode_of_dispatch],"
+	            + "[policy_status],[express_payout],[zmastrcd],[long_desc],[lan],[channel_description],[green_channel_tagging],"
+	            + "[upl_date],[upl_name]) "
+	            + "values (:recvDate,:callType,:subType,:callCategory,:callId,:policyNo,:ownerNew,"
+	            + ":callSource,:location1,:state,:callDesc,:custId,:applicationNo,:callStatus,"
+	            + ":expectedCloserDate,:todaysDate,:commitTat,:days,:aging,:escAge,:tatStatus,"
+	            + ":recvdBy,:callSourceRef,:prodCode,:nri,:recvdTime,:callAlerts,:modeOfDispatch,"
+	            + ":policyStatus,:expressPayout,:zmastrcd,:longDesc,:lan,:channelDescription,:greenChannelTagging,"
+	            + "(SELECT CAST(GETDATE() AS Date)),('" + username + "'))";
+
+	    return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
+	}
+	
+	@Override
+	public void insertIBankCNCUpload(
+	        String recvDate,
+	        String callType,
+	        String subType,
+	        String callCategory,
+	        String callId,
+	        String policyNo,
+	        String ownerNew,
+	        String callSource,
+	        String location1,
+	        String state,
+	        String callDesc,
+	        String custId,
+	        String applicationNo,
+	        String callStatus,
+	        String expectedCloserDate,
+	        String todaysDate,
+	        String commitTat,
+	        String days,
+	        String aging,
+	        String escAge,
+	        String tatStatus,
+	        String recvdBy,
+	        String callSourceRef,
+	        String prodCode,
+	        String nri,
+	        String recvdTime,
+	        String callAlerts,
+	        String modeOfDispatch,
+	        String policyStatus,
+	        String expressPayout,
+	        String zmastrcd,
+	        String longDesc,
+	        String lan,
+	        String channelDescription,
+	        String greenChannelTagging,
+	        List<MapSqlParameterSource> paramList) {
+
+	    MapSqlParameterSource param = new MapSqlParameterSource();
+
+	    param.addValue("recvDate", recvDate);
+	    param.addValue("callType", callType);
+	    param.addValue("subType", subType);
+	    param.addValue("callCategory", callCategory);
+	    param.addValue("callId", callId);
+	    param.addValue("policyNo", policyNo);
+	    param.addValue("ownerNew", ownerNew);
+	    param.addValue("callSource", callSource);
+	    param.addValue("location1", location1);
+	    param.addValue("state", state);
+	    param.addValue("callDesc", callDesc);
+	    param.addValue("custId", custId);
+	    param.addValue("applicationNo", applicationNo);
+	    param.addValue("callStatus", callStatus);
+	    param.addValue("expectedCloserDate", expectedCloserDate);
+	    param.addValue("todaysDate", todaysDate);
+	    param.addValue("commitTat", commitTat);
+	    param.addValue("days", days);
+	    param.addValue("aging", aging);
+	    param.addValue("escAge", escAge);
+	    param.addValue("tatStatus", tatStatus);
+	    param.addValue("recvdBy", recvdBy);
+	    param.addValue("callSourceRef", callSourceRef);
+	    param.addValue("prodCode", prodCode);
+	    param.addValue("nri", nri);
+	    param.addValue("recvdTime", recvdTime);
+	    param.addValue("callAlerts", callAlerts);
+	    param.addValue("modeOfDispatch", modeOfDispatch);
+	    param.addValue("policyStatus", policyStatus);
+	    param.addValue("expressPayout", expressPayout);
+	    param.addValue("zmastrcd", zmastrcd);
+	    param.addValue("longDesc", longDesc);
+	    param.addValue("lan", lan);
+	    param.addValue("channelDescription", channelDescription);
+	    param.addValue("greenChannelTagging", greenChannelTagging);
+
+	    paramList.add(param);
+	}
+	
+	@Override
+	public String insertPolicyCharges(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+	    UserModel user = (UserModel) s.getAttribute("user");
+	    String username = user.getEmpid();
+
+	    String sql = "insert into [payout].[dbo].[StampDutyMedicalCharge] "
+	            + "([policy_no],[stamp_duty],[medical],[upl_date],[upl_name]) "
+	            + "values (:policyNo,:stampDuty,:medical,"
+	            + "(SELECT CAST(GETDATE() AS Date)),('" + username + "'))";
+
+	    return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
+	}
+	
+	@Override
+	public void insertPolicyCharges(
+	        String policyNo,
+	        String stampDuty,
+	        String medical,
+	        List<MapSqlParameterSource> paramList) {
+
+	    MapSqlParameterSource param = new MapSqlParameterSource();
+
+	    param.addValue("policyNo", policyNo);
+	    param.addValue("stampDuty", stampDuty);
+	    param.addValue("medical", medical);
+
+	    paramList.add(param);
+	}
+	
+	@Override
+	public String insertEFT(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+	    UserModel user = (UserModel) s.getAttribute("user");
+	    String username = user.getEmpid();
+
+	    String sql = "insert into [payout].[dbo].[EFTSample] "
+	            + "([subtype],[call_id],[policy_no],[cust_id],[application_no],[owner_name],"
+	            + "[lps],[stamp_duty],[medical],[final_amount],[coll_amt],[x],[authcode],"
+	            + "[cheque_type],[nmcode],[remark],[prn],[upl_date],[upl_name]) "
+	            + "values (:subtype,:callId,:policyNo,:custId,:applicationNo,:ownerName,"
+	            + ":lps,:stampDuty,:medical,:finalAmount,:collAmt,:x,:authCode,"
+	            + ":chequeType,:nmCode,:remark,:prn,"
+	            + "(SELECT CAST(GETDATE() AS Date)),('" + username + "'))";
+
+	    return freelookUploadRepo.insertthirdpartypayment(sql, paramList);
+	}
+	
+	@Override
+	public void insertEFT(
+	        String subtype,
+	        String callId,
+	        String policyNo,
+	        String custId,
+	        String applicationNo,
+	        String ownerName,
+	        String lps,
+	        String stampDuty,
+	        String medical,
+	        String finalAmount,
+	        String collAmt,
+	        String x,
+	        String authCode,
+	        String chequeType,
+	        String nmCode,
+	        String remark,
+	        String prn,
+	        List<MapSqlParameterSource> paramList) {
+
+	    MapSqlParameterSource param = new MapSqlParameterSource();
+
+	    param.addValue("subtype", subtype);
+	    param.addValue("callId", callId);
+	    param.addValue("policyNo", policyNo);
+	    param.addValue("custId", custId);
+	    param.addValue("applicationNo", applicationNo);
+	    param.addValue("ownerName", ownerName);
+	    param.addValue("lps", lps);
+	    param.addValue("stampDuty", stampDuty);
+	    param.addValue("medical", medical);
+	    param.addValue("finalAmount", finalAmount);
+	    param.addValue("collAmt", collAmt);
+	    param.addValue("x", x);
+	    param.addValue("authCode", authCode);
+	    param.addValue("chequeType", chequeType);
+	    param.addValue("nmCode", nmCode);
+	    param.addValue("remark", remark);
+	    param.addValue("prn", prn);
+
+	    paramList.add(param);
+	}
 
 
 
@@ -1470,6 +1730,8 @@ public class FreelookUploadServiceImpl implements FreelookUploadService {
 		
 		return freelookUploadRepo.insertElePaymentData(sql, paramList);
 	}
+
+	
 
 	 
 	 
