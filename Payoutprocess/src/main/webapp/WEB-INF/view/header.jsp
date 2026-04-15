@@ -1213,12 +1213,7 @@
 					</div>
 				</div>
 			</div>
-		</div></li>
-		
-		
-		
-		
-
+		</div></li>	
 	</ul>
 	</div>
 	</div>

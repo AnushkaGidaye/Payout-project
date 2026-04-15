@@ -15,4 +15,28 @@ public interface NbrUploadRepo {
 	public String  insertsparrcAssignment(String query, List<MapSqlParameterSource> params);
 
 	public String insertthirdpartypaymentnbr(String sql, List<MapSqlParameterSource> params);
-}
+	
+	public String insertThirdPartyDataNew(String sql, List<MapSqlParameterSource> params);
+	
+	public String insertcncreportpbcasesNbr(String sql, List<MapSqlParameterSource> params);
+	
+	public String insertpolicybazaridNbr(String sql, List<MapSqlParameterSource> params);
+	
+	public String insertCordysStatusNbr(String sql, List<MapSqlParameterSource> params);
+	
+	public String insertAssignedbyNbr(String sql, List<MapSqlParameterSource> params);
+	
+	public String insertCallClosedNbr(String sql, List<MapSqlParameterSource> params);
+	
+	public String insertDisbursalSpoolCases(String sql, List<MapSqlParameterSource> params);
+
+//	 void insertSingleRow(
+//		        String callID, String custType, String recvdDate, String recvdTime,
+//		        String dateAssign, String timeAssign, String assignedBy,
+//		        String callCategory, String masterCallType, String callType,
+//		        String subType, String owner, String commitTAT, String escDate,
+//		        String tracker, String callSourceRef, String state, String aging,
+//		        String agingHHMM, String hni, String prodCode, String nri,
+//		        String applicationNo, String policyNo, String channelDescription9, String username
+//		    );
+}  

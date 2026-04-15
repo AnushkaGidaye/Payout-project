@@ -46,8 +46,16 @@ public class NewBusinessRefundController {
 		NbrRepo.exeQuery();
 
 		return "NewBusinessRefund";
-
 	}
+
+//	@GetMapping("/exeQuery2")
+//	public String exeQuery2() {
+//
+//		NbrRepo.exeQuery2();
+//
+//		return "NewBusinessRefund";          //added
+//
+//	}
 	
 	@GetMapping("/reUpload")
 	public String reUpload(Model m) {
@@ -62,7 +70,7 @@ public class NewBusinessRefundController {
 	
 	@GetMapping("/getFile")
 	public String  getFile(Model m) {
-		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_NBRExportFile] set flag='Y'");
+//		jdbctemplate.batchUpdate("update [payout].[dbo].[tbl_NBRExportFile] set flag='Y'");
 		List<String> downloadlist = NbrRepo.exportFetchFileName();
 		m.addAttribute("downloadlist", downloadlist);
 		return "NewBusinessRefund";

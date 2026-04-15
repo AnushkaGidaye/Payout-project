@@ -15,6 +15,8 @@ import com.prodata.Payoutprocess.model.UserModel;
 public interface NbrRepo {
 
 	boolean exeQuery();
+	
+//	boolean exeQuery2();
 
 	List<UserModel> userlist(UserModel user, HttpSession s);
 
@@ -81,6 +83,10 @@ public interface NbrRepo {
 	List<NbrModel> bulkAssClosurefile(String startdate, String enddate);
 
 	List<NbrModel> BulkCallCloseExport(String startdate, String enddate);
+
+	List<NbrModel> NBRnewMISFile(String startdate, String enddate);
+	
+//	void insertpolicybazaridNbr(List<MapSqlParameterSource> paramList);
 
 	int TppResolveCount(HttpSession s);
 
