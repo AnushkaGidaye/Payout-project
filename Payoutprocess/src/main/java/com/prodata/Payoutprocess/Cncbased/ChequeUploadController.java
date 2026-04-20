@@ -176,6 +176,9 @@ public class ChequeUploadController {
 		}else if ("Assignment Checking Resolved".equalsIgnoreCase(dropdownfiles.trim())) {
 
 			fileProcessor = context.getBean(AssignmentCheckingResolvedUpl.class);
+		}else if ("SPS".equalsIgnoreCase(dropdownfiles.trim())) {
+
+			fileProcessor = context.getBean(ChqSPSContro.class);
 		}
 		
 		
@@ -293,6 +296,10 @@ public class ChequeUploadController {
 
 			model.addAttribute("validationMessage", "Assignment Checking Resolved  File Sucessfully Uploaded ...!");
 
+		}else if (response.equals("SPSSucess")) {
+
+			model.addAttribute("validationMessage", "SPS  File Sucessfully Uploaded ...!");
+
 		} else if (response.equals("column")) {
 
 			model.addAttribute("notvalidationMessage", "Please Check File and Column");
@@ -307,13 +314,19 @@ public class ChequeUploadController {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 		
+		System.out.println("Not in");
+
+		
 		if(cheqdis.contains("cheqdis")) {
+			
+			System.out.println("in ");
 			
 			int i;
 			i= chequeServiceImpl.upldischeq();
 			
 			jdbctemplate.update(
 					"update [payout].[dbo].[ChequeDisbursal] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			
 			jdbctemplate.update("update [payout].[dbo].[ChequeDisbursal] set upl_name = '" + userName + "'");
 			
 			if (i == 1) {

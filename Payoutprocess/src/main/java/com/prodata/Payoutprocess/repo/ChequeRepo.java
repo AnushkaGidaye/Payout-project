@@ -187,6 +187,9 @@ public interface ChequeRepo {
 //	List<ChequeReprocessingModel> chequeMisfile(String startdate, String enddate);
 	
 	List<ChequeReprocessingModel> chequeMisfile();
+	
+	List<ChequeReprocessingModel> chqCallClosureExport(String startdate, String enddate);
+
 
 	List<ChequeReprocessingModel> stopPayment01072023file(String startdate, String enddate);
 

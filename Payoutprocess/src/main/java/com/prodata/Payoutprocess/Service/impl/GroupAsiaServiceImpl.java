@@ -828,14 +828,26 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 //						+ "    FROM [payout].[dbo].[MasterFileConso] \r\n"
 //						+ "    WHERE reqnno = :reqnno)";
 		
+		jdbctemplate.update("truncate table [payout].[dbo].[MasterFileConso]");
+
+//				"([date],[master1rs_ac],[tf1],[master1rs_ifsc],[tf2],[master1rs_name],[tf3],[bank_status],[ibank_upload_time],[final_status],[confirmation_received],[cordys],[cordys_disbursal_date_21],[cordys_reversal_27],[cordys_status_32],[rejection_reason_34],[disbursal_date],[status_decision],[remarks],[status],[utrn],[countif],[customer_name],[paydate],[authdate],[clntnum],[reqnno],[cheqno],[payamt],[reqntype],[chdrnum],[ttmprcno],[salutl],[lgivname],[lsurname],[cnttype],[ctypedes],[agntnum],[lanno],[pymtsurc],[netamt],[bankacckey],[bankdesc],[bankkey],[ifsc],[descr],[cownnum],[tdstot],[gross],[reqnbcde],[dependent_no],[member_no],[policy_number],[master_code],[subsnum],[spool],[upl_date],[upl_name]) " +
+//
+//				"SELECT :date, :master1rs_ac, :tf1, :master1rs_ifsc, :tf2, :master1rs_name, :tf3, :bank_status, :ibank_upload_time, :final_status, :confirmation_received, :cordys, :cordys_disbursal_date_21, :cordys_reversal_27, :cordys_status_32, :rejection_reason_34, :disbursal_date, :status_decision, :remarks, :status, :utrn, :countif, :customer_name, :paydate, :authdate, :clntnum, :reqnno, :cheqno, :payamt, :reqntype, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cnttype, :ctypedes, :agntnum, :lanno, :pymtsurc, :netamt, :bankacckey, :bankdesc, :bankkey, :ifsc, :descr, :cownnum, :tdstot, :gross, :reqnbcde, :dependent_no, :member_no, :policy_number, :master_code, :subsnum, :spool, '" + today +"', ('" + username + "') " +
+//
+//				"WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[MasterFileConso] WHERE reqnno = :reqnno)";
+		
+		
+//		String sql = "insert into [payout].[dbo].[tbl_GADisSpoolStatus]([REQNNO],[AUTHDATE],[CLNTNUM],[PAYAMT],[TDSTOT],[GROSS],[REQNTYPE],[CHDRNUM],[LGIVNAME],[LSURNAME],[CNTTYPE],[CTYPEDES],[PYMTSURC],[PAYMENT_REF_NO],[PAYMENT_STATUS],[PAY_TYPE],[SAMPLING_STATUS],[EXCEPTION_STATUS],[TDS_STATUS],[PICKED_FOR_DISBURSAL],[DISBURSAL_DATE],[DMS_BASE_UPLOAD_FLAG],[DMS_DISBURSAL_UPLOAD_FLAG],[DMS_REJECTION_UPLOAD_FLAG],[DMS_REVERSE_UPLOAD_FLAG],[DMS_AIRWAY_UPLOAD_FLAG],[REVERSAL_STATUS],[REVERSAL_PRN],[SPAARC_CALL_STATUS],[BANK_PAYTYPE],[CHEQUE_SORTING_FLAG],[DISBURSAL_FINAL_STATUS],[BANKACCKEY],[REJECTION_REASON],[SEQUENCE_NO],[EXCEPTION_REMARKS],[SAMPLING_REMARK],[REVERSAL_REMARKS],[DEPENDENT_NO],[MEMBER_NO],[POLICY_ADMIN_SYSTEM],[upl_date],[upl_name]) values "
+//				+ "(:reqnno, :authdate, :clntnum, :payamt, :tdstot, :gross, :reqntype, :chdrnum, :lgivname, :lsurename, :cnttype, :ctypedes, :pymtsurc, :paymentRefNo, :paymentStatus, :payType, :samplingStatus, :exceptionStatus, :tdsStatus, :pickedForDisbursal, :disbursalDate, :dmsBaseUploadFlag, :dmsDisbursalUploadFlag, :dmsRejectionUploadFlag, :dmsReverseUploadFlag, :dmsAirwayUploadFlag, :reversalStatus, :reversalPrn, :spaarcCallStatus, :bankPaytype, :chequeSortingFlag, :disbursalFinalStatus, :bankAccKey, :rejectionReason, :sequenceNo, :exceptionRemarks, :samplingRemark, :reversalRemarks, :dependentNo, :memberNo, :policyAdminSystem,'"
+//				+ today + "',('" + username + "'))";
+		
 		String sql = "INSERT INTO [payout].[dbo].[MasterFileConso] " +
 				"([date],[master1rs_ac],[tf1],[master1rs_ifsc],[tf2],[master1rs_name],[tf3],[bank_status],[ibank_upload_time],[final_status],[confirmation_received],[cordys],[cordys_disbursal_date_21],[cordys_reversal_27],[cordys_status_32],[rejection_reason_34],[disbursal_date],[status_decision],[remarks],[status],[utrn],[countif],[customer_name],[paydate],[authdate],[clntnum],[reqnno],[cheqno],[payamt],[reqntype],[chdrnum],[ttmprcno],[salutl],[lgivname],[lsurname],[cnttype],[ctypedes],[agntnum],[lanno],[pymtsurc],[netamt],[bankacckey],[bankdesc],[bankkey],[ifsc],[descr],[cownnum],[tdstot],[gross],[reqnbcde],[dependent_no],[member_no],[policy_number],[master_code],[subsnum],[spool],[upl_date],[upl_name]) " +
 
-				"SELECT :date, :master1rs_ac, :tf1, :master1rs_ifsc, :tf2, :master1rs_name, :tf3, :bank_status, :ibank_upload_time, :final_status, :confirmation_received, :cordys, :cordys_disbursal_date_21, :cordys_reversal_27, :cordys_status_32, :rejection_reason_34, :disbursal_date, :status_decision, :remarks, :status, :utrn, :countif, :customer_name, :paydate, :authdate, :clntnum, :reqnno, :cheqno, :payamt, :reqntype, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cnttype, :ctypedes, :agntnum, :lanno, :pymtsurc, :netamt, :bankacckey, :bankdesc, :bankkey, :ifsc, :descr, :cownnum, :tdstot, :gross, :reqnbcde, :dependent_no, :member_no, :policy_number, :master_code, :subsnum, :spool, '" + today +"', ('" + username + "') " +
-
-				"WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[MasterFileConso] WHERE reqnno = :reqnno)";
+				"SELECT :date, :master1rs_ac, :tf1, :master1rs_ifsc, :tf2, :master1rs_name, :tf3, :bank_status, :ibank_upload_time, :final_status, :confirmation_received, :cordys, :cordys_disbursal_date_21, :cordys_reversal_27, :cordys_status_32, :rejection_reason_34, :disbursal_date, :status_decision, :remarks, :status, :utrn, :countif, :customer_name, :paydate, :authdate, :clntnum, :reqnno, :cheqno, :payamt, :reqntype, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cnttype, :ctypedes, :agntnum, :lanno, :pymtsurc, :netamt, :bankacckey, :bankdesc, :bankkey, :ifsc, :descr, :cownnum, :tdstot, :gross, :reqnbcde, :dependent_no, :member_no, :policy_number, :master_code, :subsnum, :spool, '" + today +"', '" + username + "'";
 
 		return groupAsiaRepo.insertMasterFileConsoFile(sql, paramList);
+	
 	}
 
 	@Override

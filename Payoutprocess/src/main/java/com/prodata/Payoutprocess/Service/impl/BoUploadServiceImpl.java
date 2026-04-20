@@ -1199,6 +1199,9 @@ public class BoUploadServiceImpl implements BoUploadService {
 		paramList.add(param);
 
 	}
+	// ================================================================================================================================================================================================
+
+
 
 	// ================================================================================================================================================================================================
 
@@ -1276,6 +1279,54 @@ public class BoUploadServiceImpl implements BoUploadService {
 		paramList.add(param);
 	}
 
+	// ================================================================================================================================================================================================
+
+	
+	@Override
+	public String insertChqSPS(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("Truncate table [payout].[dbo].[tbl_chequeAssignCheckResol]");
+
+		String sql = "INSERT INTO [payout].[dbo].[tbl_chequeSPS] ([CallId] ,[PolicyNo] ,[CallSource] ,[Location1] ,[State] ,[Calldesc] ,[Days] ,[AccountNo] ,[IFSCCode] ,[NMCode],[Mode] ,[ClientNo] ,[Name] ,[AssigneeName] ,[AssigneeId] ,[Indicator] ,[ChekarName] ,[Remark],[Reason] ,[upl_date] ,[upl_name]) "
+				+ "VALUES (:callid, :policyno,:callsource,:location1,:state,:calldesc,:days,:accountno,:ifsccode,:nmcode,:mode,"
+				+ ":clientno,:name,:assigneename,:assigneeid,:indicator,:chekarname,:remark,:reason, (SELECT CAST( GETDATE() AS Date )),('"
+				+ username + "'))";
+
+		return Bouplrepo.insertcheqAssignResolve(sql, paramList);
+
+	}
+
+	@Override
+	public void insertChqSPS(String callid, String policyno, String callsource, String location1,
+			String state, String calldesc, String days, String accountno, String ifsccode, String nmcode, String mode,
+			String clientno, String name, String assigneename, String assigneeid, String indicator, String chekarname,
+			String remark, String reason, List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("callid", callid);
+		param.addValue("policyno", policyno);
+		param.addValue("callsource", callsource);
+		param.addValue("location1", location1);
+		param.addValue("state", state);
+		param.addValue("calldesc", calldesc);
+		param.addValue("days", days);
+		param.addValue("accountno", accountno);
+		param.addValue("ifsccode", ifsccode);
+		param.addValue("nmcode", nmcode);
+		param.addValue("mode", mode);
+		param.addValue("clientno", clientno);
+		param.addValue("name", name);
+		param.addValue("assigneename", assigneename);
+		param.addValue("assigneeid", assigneeid);
+		param.addValue("indicator", indicator);
+		param.addValue("chekarname", chekarname);
+		param.addValue("remark", remark);
+		param.addValue("reason", reason);
+		paramList.add(param);
+	}
+	
 	// ================================================================================================================================================================================================
 
 }

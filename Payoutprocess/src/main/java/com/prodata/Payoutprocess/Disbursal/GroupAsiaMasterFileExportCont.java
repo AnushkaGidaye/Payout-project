@@ -15,6 +15,8 @@ import javax.servlet.http.HttpSession;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.DataFormat;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
@@ -26,23 +28,136 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.model.GroupAsiaModel;
 import com.prodata.Payoutprocess.repo.GroupAsiaRepo;
+import com.prodata.Payoutprocess.repo.impl.GroupAsiaRepoImpl;
 
 @Service
 public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 
 	@Autowired
 	GroupAsiaRepo groupAsiaRepo;
+	
+	@Autowired
+	GroupAsiaRepoImpl asiaRepoImpl;
+	
+
+	@Autowired
+	JdbcTemplate jdbcTemplate;
+	
+	int prorow=0;
+	
+	 private void gaSummary(XSSFWorkbook workbook, XSSFSheet sheet1,String startdate, String enddate) {
+
+	        int prorow = 0;
+
+	        List<GroupAsiaModel> gaList = asiaRepoImpl.MaseterPivotStatus();
+
+	        // ================= HEADER =================
+	        XSSFRow headerRow = sheet1.createRow(++prorow);
+
+	        String[] headers = {"Final Remark", "Count of REQNNO", "Sum of PAYAMT"};
+
+	        XSSFFont fontHeader = workbook.createFont();
+	        fontHeader.setFontName("Mulish SemiBold");
+	        fontHeader.setColor(IndexedColors.WHITE.getIndex());
+	        fontHeader.setBold(true);
+	        fontHeader.setFontHeightInPoints((short) 11);
+
+	        XSSFFont fontNormal = workbook.createFont();
+	        fontNormal.setFontName("Mulish SemiBold");
+	        fontNormal.setFontHeightInPoints((short) 11);
+
+	        XSSFCellStyle styleHeader = workbook.createCellStyle();
+	        styleHeader.setFont(fontHeader);
+	        styleHeader.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
+	        styleHeader.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+	        styleHeader.setBorderTop(BorderStyle.THIN);
+	        styleHeader.setBorderBottom(BorderStyle.THIN);
+	        styleHeader.setBorderLeft(BorderStyle.THIN);
+	        styleHeader.setBorderRight(BorderStyle.THIN);
+
+	        XSSFCellStyle styleNormal = workbook.createCellStyle();
+	        styleNormal.setFont(fontNormal);
+	        styleNormal.setBorderTop(BorderStyle.THIN);
+	        styleNormal.setBorderBottom(BorderStyle.THIN);
+	        styleNormal.setBorderLeft(BorderStyle.THIN);
+	        styleNormal.setBorderRight(BorderStyle.THIN);
+
+	        XSSFCellStyle styleRight = workbook.createCellStyle();
+	        styleRight.cloneStyleFrom(styleNormal);
+	        styleRight.setAlignment(HorizontalAlignment.RIGHT);
+
+	        XSSFCellStyle styleTotal = workbook.createCellStyle();
+	        styleTotal.cloneStyleFrom(styleHeader);
+	        styleTotal.setAlignment(HorizontalAlignment.RIGHT);
+
+	        for (int i = 0; i < headers.length; i++) {
+	            XSSFCell cell = headerRow.createCell(i);
+	            cell.setCellValue(headers[i]);
+	            cell.setCellStyle(styleHeader);
+	        }
+
+	        
+	        
+	        // ================= WRITE DATA (CLEAN LOGIC) =================
+
+	        int totalCount = 0;
+	        double totalAmount = 0;
+
+	        for (GroupAsiaModel data : gaList) {
+
+	            XSSFRow row = sheet1.createRow(++prorow);
+
+	            row.createCell(0).setCellValue(data.getFinalRemark());
+	            row.getCell(0).setCellStyle(styleNormal);
+
+	            row.createCell(1).setCellValue(data.getCount());
+	            row.getCell(1).setCellStyle(styleRight);
+
+	            row.createCell(2).setCellValue(data.getGrossAmountSummary());
+	            row.getCell(2).setCellStyle(styleRight);
+
+	            // Grand total calculation
+	            totalCount += data.getCount();
+	            totalAmount += data.getGrossAmountSummary();
+	        }
+   
+	        
+	        
+	        // ================= GRAND TOTAL =================
+
+	        XSSFRow totalRow = sheet1.createRow(++prorow);
+
+	        totalRow.createCell(0).setCellValue("Grand Total");
+	        totalRow.getCell(0).setCellStyle(styleHeader);
+
+	        totalRow.createCell(1).setCellValue(totalCount);
+	        totalRow.getCell(1).setCellStyle(styleTotal);
+
+	        totalRow.createCell(2).setCellValue(totalAmount);
+	        totalRow.getCell(2).setCellStyle(styleTotal);
+
+	    }
+	  
+
+	
 
 	@Override
 	public ResponseEntity<InputStreamResource> fileexport(String startdate, String enddate, HttpSession s)
 			throws IOException {
 
 		XSSFWorkbook workbook = new XSSFWorkbook();
+		
+		   XSSFSheet sheet1=workbook.createSheet("Summary");
+		   
+	        gaSummary(workbook,sheet1, startdate,  enddate);
+
+		   
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
@@ -503,9 +618,9 @@ public class GroupAsiaMasterFileExportCont implements ExportProcessor {
 
 		try (FileOutputStream outputStream = new FileOutputStream(
 
-				"//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File" + today + ".xlsx")) {
+				"//192.168.6.211//upload/GROUP ASIA Disbursal automation/Output/Group Asia Master File" + today + ".xlsx")) {
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/GROUP ASIA Disbursal automation/Group Asia Master File" + today
+			String fileName = "//192.168.6.211//upload/GROUP ASIA Disbursal automation/Output/Group Asia Master File" + today
 					+ ".xlsx";
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);

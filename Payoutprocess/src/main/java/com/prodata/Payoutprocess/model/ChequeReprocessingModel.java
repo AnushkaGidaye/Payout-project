@@ -31,7 +31,7 @@ public class ChequeReprocessingModel {
 			dispatchBy, instructions, gmid, sasCode, sasType, ownerId, groupname, subgroup, assignee, decision,
 			assigneeResolveRemarkBy, assigneeResolveRemarkdate, multiTransRemarkBy, multiTransRemarkDate, reservedPool,
 			otherReason, discrepancyRemark, currentStatus, holdFlag, unclaimRemarkBy, unclaimRemarkDate, oneRupeeFlag,
-			holdRealeaseDate, holdDisc, ovdDocument;
+			holdRealeaseDate, holdDisc, ovdDocument , assignDate;
 
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String days, String callLogDate, String reinstReqstDate, String transactionNo, String unclaimedAmt,
@@ -120,6 +120,20 @@ public class ChequeReprocessingModel {
 		this.trnNo5 = trnNo5;
 		this.oldPrnRecon = oldPrnRecon;
 	}
+
+	
+	
+	public String getAssignDate() {
+		return assignDate;
+	}
+
+
+
+	public void setAssignDate(String assignDate) {
+		this.assignDate = assignDate;
+	}
+
+
 
 	public String getOvdDocument() {
 		return ovdDocument;
@@ -2929,6 +2943,37 @@ public class ChequeReprocessingModel {
 		this.department = department;
 	}
 
+	
+	
+	
+	public ChequeReprocessingModel(String callId, String policyNo, String assignDate,String callSource, String policyStatus, String location1, String state,
+			String callDesc, String days, String ageing, String tATStatus, String recvdBy, String callSourceRef,
+			String productCode, String ownershhip, String status, String discrepancyTag,String indicator,
+			String oneRsCreditRemarks) { // Call closure 19
+		super();
+		this.callId = callId;
+		this.policyNo = policyNo;
+		this.assignDate = assignDate;
+        this.callSource = callSource;
+		this.policyStatus = policyStatus;
+		this.location1 = location1;
+		this.state = state;
+		this.callDesc = callDesc;
+		this.days = days;
+		this.ageing = ageing;
+		this.tATStatus = tATStatus;
+		this.recvdBy = recvdBy;
+		this.callSourceRef = callSourceRef;
+		this.productCode = productCode;
+		this.ownershhip = ownershhip;
+		this.status = status;
+		this.discrepancyTag = discrepancyTag;
+		this.indicator = indicator;
+		
+	}
+
+	
+	
 	public ChequeReprocessingModel(String callId, String policyNo, String callSource, String location1, String state,
 			String callDesc, String days, String accountNo, String ifscCode, String nMCode, String reqnType,
 			String clientNumber, String custFullName, String assigneeName, String assigneeId, String indicator,
@@ -3574,4 +3619,9 @@ public class ChequeReprocessingModel {
 		this.oneRupeeFlag = oneRupeeFlag;
 	}
 
+	
+	
+	
+	
+	
 }
