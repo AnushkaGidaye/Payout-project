@@ -138,9 +138,14 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 					"select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_Flag='N' and T30_Remarks = 'Need To Be Check'",
 					Integer.class);
 			
-			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='Y'select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_flag='N' and T30_Remarks = 'Need To Be Check'");
+//			jdbctemplate.update(
+//					"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='Y'select count(*) from [payout].[dbo].[tbl_payoutfileT30] where T30_flag='N' and T30_Remarks = 'Need To Be Check'");
 
+			
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='Y'");
+
+			
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(
 						"select top(1) reqntype,remark,contractno,clientnumber,custfullname,appno,T30_AccNo,ifsccode,\r\n"
@@ -151,9 +156,43 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 						+ " and T30_Flag = 'N' and T30_Remarks = 'Need To Be Check'\r\n"
 						+ " order by maturitydate Asc",
 						new BaseFileRowMapper());
+				
+//				jdbctemplate.update(
+//						"update [payout].[dbo].[tbl_payoutfileT30] set T30_assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[tbl_payoutfileT30] where (T30_assignto is null or T30_assignto = '') and T30_Flag='N' and T30_Remarks = 'Need To Be Check' order by T30_DueDate Asc)",
+//						empId);
+				
+//				jdbctemplate.update("UPDATE TOP (1) [payout].[dbo].[tbl_payoutfileT30]\r\n"
+//						+ "SET T30_assignto = ?, \r\n"
+//						+ "    appLockedDate = GETDATE()\r\n"
+//						+ "WHERE (T30_assignto IS NULL OR T30_assignto = '')\r\n"
+//						+ "  AND T30_Flag = 'N'\r\n"
+//						+ "  AND T30_Remarks = 'Need To Be Check'\r\n"
+//						+ "ORDER BY T30_DueDate ASC");
+				
+				
+//				jdbctemplate.update(
+//					    "UPDATE TOP (1) [payout].[dbo].[tbl_payoutfileT30] " +
+//					    "SET T30_assignto = ?, appLockedDate = GETDATE() " +
+//					    "WHERE (T30_assignto IS NULL OR T30_assignto = '') " +
+//					    "AND T30_Flag = 'N' " +
+//					    "AND T30_Remarks = 'Need To Be Check' " +
+//					    "ORDER BY T30_DueDate ASC",
+//					    empId   // ✅ this is required
+//					);
+				
+				
 				jdbctemplate.update(
-						"update [payout].[dbo].[tbl_payoutfileT30] set T30_assignto=?,appLockedDate=GETDATE() where contractno=(SELECT TOP (1) contractno FROM [payout].[dbo].[tbl_payoutfileT30] where (T30_assignto is null or T30_assignto = '') and T30_Flag='N' and T30_Remarks = 'Need To Be Check' order by T30_DueDate Asc)",
-						empId);
+					    "UPDATE t SET T30_assignto = ?, appLockedDate = GETDATE() " +
+					    "FROM ( " +
+					    "   SELECT TOP (1) * " +
+					    "   FROM [payout].[dbo].[tbl_payoutfileT30] WITH (ROWLOCK, READPAST, UPDLOCK) " +
+					    "   WHERE (T30_assignto IS NULL OR T30_assignto = '') " +
+					    "   AND T30_Flag = 'N' " +
+					    "   AND T30_Remarks = 'Need To Be Check' " +
+					    "   ORDER BY T30_DueDate ASC " +
+					    ") t",
+					    empId
+					);
 
 				jdbctemplate.update(
 						"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='N' and T30_Remarks = 'Need To Be Check'");

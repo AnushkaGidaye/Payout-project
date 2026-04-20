@@ -251,6 +251,11 @@ public interface BoUploadService {
 		
 		//==================================================================================================================================================================================
 
+	
+		
+		//==================================================================================================================================================================================
+
+		
 		public String insertFCPDBo(List<MapSqlParameterSource> paramList, HttpSession s);
 
 		public void insertFCPDBo(String contractnumber,String code,Double effecdate,Double tranno,String statcode,
@@ -268,5 +273,15 @@ public interface BoUploadService {
 		        String reason, List<MapSqlParameterSource> paramList);
 		
 		//==================================================================================================================================================================================
+
+
+		public String insertChqSPS(List<MapSqlParameterSource> paramList, HttpSession s);
+
+		public void insertChqSPS(String callid, String policyno, String callsource, String location1,
+		        String state, String calldesc, String days, String accountno, String ifsccode,
+		        String nmcode, String mode, String clientno, String name, String assigneename,
+		        String assigneeid, String indicator, String chekarname, String remark,
+		        String reason, List<MapSqlParameterSource> paramList);
+		
 
 }

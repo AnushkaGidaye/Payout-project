@@ -1669,6 +1669,33 @@ public class ChequeRepoImpl implements ChequeRepo {
 		});
 
 	}
+	
+	@Override
+	public List<ChequeReprocessingModel> chqCallClosureExport(String startdate, String enddate) {
+
+
+		final String query = "SELECT callid,policyno,'',callsource,policystatusBO,location1,state,calldesc,days,ageing,tatstatus,recvdby,callsourceref,prodcode,Ownershhip,status,DiscrepancyTag FROM [payout].[dbo].[cheque_reprocessing_revalidation] where status in ('Assigned to CSU','Policy on hold') and   days>=7 and  convert(date,currentdate,105) between '"
+		+ startdate + "' and '" + enddate + "'";
+		
+		System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<ChequeReprocessingModel>>() {
+			@Override
+			public List<ChequeReprocessingModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<ChequeReprocessingModel> studentList = new ArrayList<ChequeReprocessingModel>();
+				while (rs.next()) {
+					ChequeReprocessingModel student = new ChequeReprocessingModel(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7),
+							rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11), rs.getString(12),
+							rs.getString(13), rs.getString(14), rs.getString(15), rs.getString(16), rs.getString(17),"","");
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
 
 	@Override
 	public List<ChequeReprocessingModel> assignmentCheckingResolved(String startdate, String enddate) {
@@ -2084,7 +2111,7 @@ public class ChequeRepoImpl implements ChequeRepo {
 		jdbctemplate.update(
 				"Delete FROM [payout].[dbo].[cheque_reprocessing_revalidation]  WHERE currentdate != CONVERT(varchar, GETDATE(), 105) and  status='Call Closed' and [payout].[dbo].[cheque_reprocessing_revalidation].callid not in (select callid from cncfile)");
 
-		jdbctemplate.update("");
+//		jdbctemplate.update("");
 		return false;
 
 	}
@@ -2410,6 +2437,9 @@ public class ChequeRepoImpl implements ChequeRepo {
 
 	}
 
+
+	
+	
 //	@Override
 //	public List<ChequeReprocessingModel> dataEntryDone(String startdate, String enddate) {
 //		// TODO Auto-generated method stub

@@ -33,6 +33,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.prodata.Payoutprocess.Cncbased.AssigneeAttachedChequeExport;
+import com.prodata.Payoutprocess.Cncbased.CSUClosureExportCont;
 import com.prodata.Payoutprocess.Cncbased.CallCloseChequeExport;
 import com.prodata.Payoutprocess.Cncbased.ChequeMisExport;
 import com.prodata.Payoutprocess.Cncbased.ChequePaymentAuthorizationExport;
@@ -158,6 +159,9 @@ public class ChequeReprocessingExport {
 			}else if ("Assignment Checking".equalsIgnoreCase(chequeddropdown)) { 
 
 				export = context.getBean(AssignmentCheckingExportCon.class);
+			}else if ("CSU Closure Export".equalsIgnoreCase(chequeddropdown)) { 
+
+				export = context.getBean(CSUClosureExportCont.class);
 			}
 
 		

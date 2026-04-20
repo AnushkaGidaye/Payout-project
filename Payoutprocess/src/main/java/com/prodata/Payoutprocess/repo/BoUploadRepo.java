@@ -68,5 +68,8 @@ public interface BoUploadRepo {
     public String insertFCPDBo(String query, List<MapSqlParameterSource> params);
 
 	public String insertcheqAssignResolve(String query, List<MapSqlParameterSource> params);
+	
+	public String insertSps(String query, List<MapSqlParameterSource> params);
+
 
 }

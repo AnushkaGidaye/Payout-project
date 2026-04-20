@@ -5,6 +5,8 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -23,6 +25,7 @@ public class GroupAsiaMasterFileConsoContro implements UploadProcessor {
 
 	@Autowired
 	GroupAsiaService groupAsiaService;
+	
 
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
@@ -44,6 +47,8 @@ public class GroupAsiaMasterFileConsoContro implements UploadProcessor {
 				XSSFRow row = sheet.getRow(rowIndx);
 //				if (row.getCell(0) == null)
 //					break;
+				
+				DataFormatter formatter = new DataFormatter();
 
 				String date = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
 				String master1rs_ac = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
@@ -57,16 +62,65 @@ public class GroupAsiaMasterFileConsoContro implements UploadProcessor {
 				String final_status = row.getCell(9) == null ? "" : row.getCell(9).getStringCellValue();
 				String confirmation_received = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
 				String cordys = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
-				String cordys_disbursal_date_21 = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
-				String cordys_reversal_27 = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
+//				String cordys_disbursal_date_21 = row.getCell(12) == null ? "" : row.getCell(12).getStringCellValue();
+				
+				
+				Cell cell3 = row.getCell(12);
+
+				String cordys_disbursal_date_21 = (cell3 == null || cell3.getCellType() == Cell.CELL_TYPE_ERROR)
+				        ? ""
+				        : formatter.formatCellValue(cell3);
+				
+				
+//				String cordys_reversal_27 = row.getCell(13) == null ? "" : row.getCell(13).getStringCellValue();
+				
+				Cell cell = row.getCell(13);
+				String cordys_reversal_27 = "";
+
+				if (cell != null) {
+				    int type = cell.getCellType();
+
+				    if (type == Cell.CELL_TYPE_STRING) {
+				        cordys_reversal_27 = cell.getStringCellValue();
+				    } else if (type == Cell.CELL_TYPE_NUMERIC) {
+				        cordys_reversal_27 = String.valueOf(cell.getNumericCellValue());
+				    } else if (type == Cell.CELL_TYPE_BOOLEAN) {
+				        cordys_reversal_27 = String.valueOf(cell.getBooleanCellValue());
+				    } else if (type == Cell.CELL_TYPE_ERROR) {
+				        cordys_reversal_27 = "";
+				    } else {
+				        cordys_reversal_27 = "";
+				    }
+				}
+				
 				String cordys_status_32 = row.getCell(14) == null ? "" : row.getCell(14).getStringCellValue();
-				String rejection_reason_34 = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
+//				String rejection_reason_34 = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
+				
+//				DataFormatter formatter = new DataFormatter();
+				Cell cell2 = row.getCell(15);
+
+				String rejection_reason_34 = (cell2 == null || cell2.getCellType() == Cell.CELL_TYPE_ERROR)
+				        ? ""
+				        : formatter.formatCellValue(cell2);
+				
+				
 				String disbursal_date = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
 				String status_decision = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
 				String remarks = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String status = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
-				String utrn = row.getCell(20) == null ? "" : row.getCell(20).getStringCellValue();
-				String countif = row.getCell(21) == null ? "" : row.getCell(21).getStringCellValue();
+				
+//				DataFormatter formatter = new DataFormatter();
+
+				Cell cell1 = row.getCell(20);
+
+				String utrn = "";
+
+				if (cell1 != null && cell1.getCellType() != Cell.CELL_TYPE_ERROR) {
+				    utrn = formatter.formatCellValue(cell1);
+				}
+				
+//				String utrn = row.getCell(20) == null ? "" : formatter.formatCellValue(row.getCell(20));
+				String countif = row.getCell(21) == null ? "" : formatter.formatCellValue(row.getCell(21));
 				String customer_name = row.getCell(22) == null ? "" : row.getCell(22).getStringCellValue();
 				String paydate = row.getCell(23) == null ? "" : row.getCell(23).getStringCellValue();
 				String authdate = row.getCell(24) == null ? "" : row.getCell(24).getStringCellValue();

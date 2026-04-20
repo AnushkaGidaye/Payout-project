@@ -170,7 +170,7 @@
 
 									</form>
 									
-		                                            	<form action="../Cheque/uplChequeDisbursal" method="post">
+		                                            	<form action="../UploadChequeFile/uplChequeDisbursal" method="post">
 															<button id="cheqdisbtn" name="cheqdis" class="upload"
 																value="cheqdis">Upload File</button>
 														</form>

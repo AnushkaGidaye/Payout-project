@@ -207,13 +207,13 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 //		
 
 		jdbcTemplate.update(
-				"update a set a.OneRsAccountNo=b.ACCOUNT_NO,a.OneRsMasterIFSCNo=b.IFSC_CODE,a.OneRsMasterName=b.BANK_BENE_NAME from  [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GAMisOneRs] \r\n"
+				"update a set a.OneRsAccountNo=b.ACCOUNT_NO,a.UserFileName='As Per One Ruppes',a.OneRsMasterIFSCNo=b.IFSC_CODE,a.OneRsMasterName=b.BANK_BENE_NAME from  [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[tbl_GAMisOneRs] \r\n"
 						+ "b where  a.BANKACCKEY = b.ACCOUNT_NO and  a.SALUTL is not null");
 
 		jdbcTemplate.update(
 				"UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] SET ConcateAcNo =  CONCAT(CLNTNUM, BANKACCKEY, IFSC) where ConcateAcNo is null");
 
-		jdbcTemplate.update("update a set a.OneRsAccountNo=b.BankAccountNo,a.OneRsMasterIFSCNo=b.IFSCcode \r\n"
+		jdbcTemplate.update("update a set a.OneRsAccountNo=b.BankAccountNo,a.UserFileName='As Per One Ruppes',a.OneRsMasterIFSCNo=b.IFSCcode \r\n"
 				+ "from  [payout].[dbo].[tbl_GrpAsiaMasterFile] a,[payout].[dbo].[Tbl_GroupMasterChecklist] b where  a.ConcateAcNo = b.MasterConcateAcNo");
 
 //		jdbcTemplate.update("update a set a.OneRsAccountNo=b.ACCOUNT_NO,a.OneRsMasterIFSCNo=b.IFSC_CODE,a.OneRsMasterName=b.BANK_BENE_NAME,\r\n"
@@ -255,11 +255,25 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 				+ "             REPLACE(REPLACE(REPLACE(REPLACE(CLNTNUM, ' ', ''), '-', ''), '/', ''), ',', '') THEN 'True'\r\n"
 				+ "        ELSE 'False'\r\n" + "END");
 
-		jdbcTemplate.update("UPDATE  [payout].[dbo].[tbl_GrpAsiaMasterFile]\r\n" + "SET TFMastName = \r\n"
-				+ "    CASE \r\n"
-				+ "        WHEN REPLACE(REPLACE(REPLACE(REPLACE(Customer_Name, ' ', ''), '-', ''), '/', ''), ',', '') = \r\n"
-				+ "             REPLACE(REPLACE(REPLACE(REPLACE(OneRsMasterName, ' ', ''), '-', ''), '/', ''), ',', '') THEN 'True'\r\n"
-				+ "        ELSE 'False'\r\n" + "END");
+//		jdbcTemplate.update("UPDATE  [payout].[dbo].[tbl_GrpAsiaMasterFile]\r\n" + "SET TFMastName = \r\n"
+//				+ "    CASE \r\n"
+//				+ "        WHEN REPLACE(REPLACE(REPLACE(REPLACE(Customer_Name, ' ', ''), '-', ''), '/', ''), ',', '') = \r\n"
+//				+ "             REPLACE(REPLACE(REPLACE(REPLACE(OneRsMasterName, ' ', ''), '-', ''), '/', ''), ',', '') THEN 'True'\r\n"
+//				+ "        ELSE 'False'\r\n" + "END");
+		
+		jdbcTemplate.update(
+			    "UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] " +
+			    "SET TFMastName = " +
+			    "CASE " +
+			    "WHEN REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Customer_Name,' ',''),'-',''),'/',''),',',''),'.',''),'..','') = " +
+			    "     REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(OneRsMasterName,' ',''),'-',''),'/',''),',',''),'.',''),'..','') " +
+			    "THEN 'True' " +
+			    "ELSE 'False' " +
+			    "END"
+			);
+		
+		
+		
 //		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where TFMastName='True' and TFIFSC='True' and TFAcNo='True' and TFAssignee='True'  and UserFileName in ('As Per Master Checklist Claims','As Per Master Checklist')");
 
 //		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where  TFIFSC='True' and TFAcNo='True'   and UserFileName in ('As Per Master Checklist Claims','As Per Master Checklist')");
@@ -267,9 +281,9 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 //		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where UserFileName like '%Master Checklist%' and TFAcNo='True' and TFIFSC='True' and FinalStatus is null");
 //		jdbcTemplate.update("update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process masterchecklist'  where UserFileName like '%Master Checklist%' and TFAcNo='True' and REQNTYPE in ('4','F')  and FinalStatus is null");
 		jdbcTemplate.update(
-				"update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Name Mismatch',FinalStatus='Need To Check' where UserFileName='As Per One Ruppes' and TFAcNo='True' and TFIFSC='True' and TFMastName='False' and FinalStatus is null");
+				"update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Name Mismatch',FinalStatus='Name Mismatch' where UserFileName='As Per One Ruppes' and TFAcNo='True' and TFIFSC='True' and TFMastName='False' and FinalStatus is null");
 		jdbcTemplate.update(
-				"update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Name Mismatch',FinalStatus='Need To Check' where UserFileName='As Per One Ruppes' and TFAcNo='True' and TFIFSC='False' and REQNTYPE in ('4','F')and TFMastName='False'  and FinalStatus is null");
+				"update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Name Mismatch',FinalStatus='Name Mismatch' where UserFileName='As Per One Ruppes' and TFAcNo='True' and TFIFSC='False' and REQNTYPE in ('4','F')and TFMastName='False'  and FinalStatus is null");
 		jdbcTemplate.update(
 				"update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='IFSC Mismatch',FinalStatus='One Rs Not Done' where UserFileName='As Per One Ruppes' and TFAcNo='True' and TFIFSC='False' and REQNTYPE in ('B','G')and TFMastName='False'  and FinalStatus is null");
 
@@ -282,27 +296,57 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 				+ "                    REPLACE(OneRsMasterName, 'mr.', ''), 'mrs.', ''\r\n"
 				+ "                ), 'mr', ''\r\n" + "            ), 'mrs', ''\r\n" + "        ), ' ', ''  \r\n"
 				+ "    \r\n" + ");\r\n" + "");
-		jdbcTemplate.update("UPDATE  [payout].[dbo].[tbl_GrpAsiaMasterFile]\r\n" + "SET TFNameMismatch = \r\n"
-				+ "    CASE \r\n"
-				+ "        WHEN REPLACE(REPLACE(REPLACE(REPLACE(NameMismatch, ' ', ''), '-', ''), '/', ''), ',', '') = \r\n"
-				+ "             REPLACE(REPLACE(REPLACE(REPLACE(OneRsNameMismatch, ' ', ''), '-', ''), '/', ''), ',', '') THEN 'True'\r\n"
-				+ "        ELSE 'False'\r\n" + "END");
+//		jdbcTemplate.update("UPDATE  [payout].[dbo].[tbl_GrpAsiaMasterFile]\r\n" + "SET TFNameMismatch = \r\n"
+//				+ "    CASE \r\n"
+//				+ "        WHEN REPLACE(REPLACE(REPLACE(REPLACE(NameMismatch, ' ', ''), '-', ''), '/', ''), ',', ''),'.',''),'..','') = \r\n"
+//				+ "             REPLACE(REPLACE(REPLACE(REPLACE(OneRsNameMismatch, ' ', ''), '-', ''), '/', ''), ',', ''),'.',''),'..','') THEN 'True'\r\n"
+//				+ "        ELSE 'False'\r\n" + "END");
+//		
+		
 		jdbcTemplate.update(
-				"update [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='One Rs Ok To Process' ,Reason=null  where TFNameMismatch='True'  and UserFileName='As Per One Ruppes' and FinalStatus='Need To Check' and Reason='Name Mismatch'");
+			    "UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] " +
+			    "SET TFNameMismatch = " +
+			    "CASE " +
+			    "WHEN REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(NameMismatch,' ',''),'-',''),'/',''),',',''),'.',''),'..','') = " +
+			    "     REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(OneRsNameMismatch,' ',''),'-',''),'/',''),',',''),'.',''),'..','') " +
+			    "THEN 'True' " +
+			    "ELSE 'False' " +
+			    "END"
+			);
+		
+		jdbcTemplate.update(
+			    "UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] " +
+			    "SET TFNameMismatch = 'True' " +
+			    "WHERE LEN(NameMismatch) = LEN(OneRsNameMismatch) " +
+			    "AND CHARINDEX(UPPER(NameMismatch), UPPER(OneRsNameMismatch + OneRsNameMismatch)) > 0"
+			);
+	
+		
+		jdbcTemplate.update(
+				"update [payout].[dbo].[tbl_GrpAsiaMasterFile] set FinalStatus='Ok to process as per one rupee' ,Reason=null  where TFNameMismatch='True'  and UserFileName='As Per One Ruppes' and FinalStatus='Name Mismatch' and Reason='Name Mismatch'");
 		jdbcTemplate.update(
 				"UPDATE  [payout].[dbo].[tbl_GrpAsiaMasterFile]  SET ReverseMatchingName =  CONCAT(LSURNAME,'',LGIVNAME) where ReverseMatchingName is null");
 		jdbcTemplate.update(
 				"UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] SET ReverseMatchingName = REPLACE(REPLACE(ReverseMatchingName, ' ', ''), ',', '')");
-		jdbcTemplate.update("UPDATE  [payout].[dbo].[tbl_GrpAsiaMasterFile]\r\n" + "SET TFReverseNameMismatch = \r\n"
-				+ "    CASE \r\n"
-				+ "        WHEN REPLACE(REPLACE(REPLACE(REPLACE(ReverseMatchingName, ' ', ''), '-', ''), '/', ''), ',', '') = \r\n"
-				+ "             REPLACE(REPLACE(REPLACE(REPLACE(OneRsNameMismatch, ' ', ''), '-', ''), '/', ''), ',', '') THEN 'True'\r\n"
-				+ "        ELSE 'False'\r\n" + "END;\r\n" + "");
+		
+		jdbcTemplate.update(
+			    "UPDATE [payout].[dbo].[tbl_GrpAsiaMasterFile] " +
+			    "SET TFReverseNameMismatch = " +
+			    "CASE " +
+			    "WHEN REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(ReverseMatchingName,' ',''),'-',''),'/',''),',',''),'.',''),'..','') = " +
+			    "     REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(OneRsNameMismatch,' ',''),'-',''),'/',''),',',''),'.',''),'..','') " +
+			    "THEN 'True' " +
+			    "ELSE 'False' " +
+			    "END"
+			);
+		
 		jdbcTemplate.update(
 				"update  [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='IFSC Mismatch',FinalStatus='Discrpancy' where UserFileName  like '%Master Checklist%'\r\n"
 						+ "and TFAcNo='True' and TFIFSC='False' and REQNTYPE in ('B','G')");
+		
+		
 		jdbcTemplate.update(
-				"update [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Account Number Mismatch' ,FinalStatus='Discrpancy' where (IFSC like '%icic%' or IFSC like '%000229000%') and REQNTYPE in ('4','F') and len(BANKACCKEY)!=12");
+				"update [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Account Number Mismatch' ,FinalStatus='Reversed_Account Number Mismatch' where (IFSC like '%icic%' or IFSC like '%000229000%') and REQNTYPE in ('4','F') and len(BANKACCKEY)!=12");
 		jdbcTemplate.update(
 				"update [payout].[dbo].[tbl_GrpAsiaMasterFile] set Reason='Wrong Mode' ,FinalStatus='Discrpancy' where  (IFSC like '%icic%' or IFSC like '%000229000%') and REQNTYPE not in ('4','F')");
 
@@ -508,10 +552,10 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		jdbcTemplate.update(
 				"update [payout].[dbo].[MasterFileConso] set final_status='PROCESSED' where remarks like '%process%'");
 
-		final String query = "select date,customer_name,reqnno,chdrnum,gross,payamt,tdstot,clntnum,reqntype,'',reqnbcde,paydate,authdate,disbursal_date,\r\n"
-				+ "status_decision,remarks,'','','',utrn,descr,'',agntnum,'',lanno,member_no,'',policy_number,final_status,spool from [payout].[dbo].[MasterFileConso] where convert(date,date,105)  between '"+ startdate + "' and '" + enddate + "'";
+		final String query = "select date,customer_name,reqnno,chdrnum,gross,payamt,tdstot,clntnum,reqntype,pymtsurc,reqnbcde,paydate,authdate,disbursal_date,\r\n"
+				+ "status_decision,remarks,'',CNTTYPE,CTYPEDES,utrn,descr,'',agntnum,'',lanno,member_no,'',policy_number,final_status,spool from [payout].[dbo].[MasterFileConso] where convert(date,date,105)  between '"+ startdate + "' and '" + enddate + "' order by date";
 
-		System.out.println(" " + query);
+//		System.out.println(" " + query);
 
 		return jdbctemplate.query(query, new ResultSetExtractor<List<GAModel>>() {
 			@Override
@@ -610,10 +654,17 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 	        "   SELECT final_status, " +
 	        "          TRY_CONVERT(date, disbursal_date, 105) AS disbursal_dt, " +
 	        "          reqnno, payamt " +
-	        "   FROM MasterFileConso  WHERE CONVERT(date, date, 105) BETWEEN '" + startdate + "' and '" + enddate + "'  " +
+	        "   FROM [payout].[dbo].[MasterFileConso]  WHERE CONVERT(date, date, 105) BETWEEN '" + startdate + "' and '" + enddate + "'  " +
 	        ") t " +
 	        "GROUP BY final_status, disbursal_dt " +
-	        "ORDER BY final_status, disbursal_dt",
+	        "ORDER BY CASE \r\n"
+	        + "    WHEN final_status = 'PROCESSED' THEN 1\r\n"
+	        + "    WHEN final_status = 'DISBURSAL_ELIGIBLE' THEN 2\r\n"
+	        + "    WHEN final_status LIKE '%HOLD%' THEN 3\r\n"
+	        + "    WHEN final_status LIKE '%REVERSED%' THEN 4\r\n"
+	        + "    ELSE 5\r\n"
+	        + "END,\r\n"
+	        + "disbursal_dt",
 	        
 	        new GARowMapper());
 
@@ -638,6 +689,36 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 
 //================================================================================================================================
 
+	
+	@Override
+	public List<GroupAsiaModel> MaseterPivotStatus() {
+
+	    List<GroupAsiaModel> l = jdbcTemplate.query(
+	        "SELECT FinalStatus, COUNT(reqnno) AS total_count,SUM(TRY_CAST (NULLIF(payamt,'') as decimal(18,2))) AS total_payamt FROM [payout].[dbo].[tbl_GrpAsiaMasterFile]  GROUP BY FinalStatus",
+	        
+	        new GroupAsiaRowMapper());
+
+	    return l;
+	}
+	
+	private static class GroupAsiaRowMapper implements RowMapper<GroupAsiaModel> {
+
+		@Override
+		public GroupAsiaModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+			GroupAsiaModel asiaModel = new GroupAsiaModel();
+			asiaModel.setFinalRemark(rs.getString("FinalStatus"));
+			asiaModel.setCount(rs.getInt("total_count"));
+			asiaModel.setGrossAmountSummary(rs.getDouble("total_payamt"));
+
+	        return asiaModel;
+		}
+
+	}
+	
+	
+	//================================================================================================================================
+
 	@Override
 	public boolean uplMasterFile(String string) {
 
@@ -656,6 +737,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		return true;
 
 	}
+
 
 
 

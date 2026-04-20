@@ -136,10 +136,6 @@ public class GropAsiaController {
 
 			fileProcessor = context.getBean(MasterFileRequiredCont.class);
 
-		}else if ("Master required file".equalsIgnoreCase(dropdownfiles.trim())) {  
-
-			fileProcessor = context.getBean(MasterFileRequiredCont.class);
-
 		}else if ("Group Asia Master File Conso".equalsIgnoreCase(dropdownfiles.trim())) {  
 
 			fileProcessor = context.getBean(GroupAsiaMasterFileConsoContro.class);

@@ -580,9 +580,10 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='Detachment pending',Actionable='Discrepancy',FinalMandateStatus='Detachment pending'  where  finalRemark='Discrepancy' and RepatStatus is null and MandateDetachedCallId is null and NameMismatchipruRemark is null and NameMismatchIPRUConfrimationMailBy is null and MandateDeatchmentIPRUConfrimationMailBy is null");
 		
 		jdbcTemplate.update(
-				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='OK TO PROCESS',Actionable='Process',FinalMandateStatus='Mandate Attached' where  finalRemark='OK TO PROCESS' ");
+				"update  [payout].[dbo].[payoutfile] set  IPRUREMARK='OK TO PROCESS',Actionable='Process',FinalMandateStatus='Mandate Attached' where  finalRemark in ('OK TO PROCESS','OK TO PROCESS ONE RS')");
 
-		jdbcTemplate.update("update [payout].[dbo].[payoutfile] set IPRUREMARK='Detachment pending',Actionable='Discrepancy',FinalMandateStatus='Detachment pending',finalRemark='Discrepancy'  where RepatStatus like '%Not Ok%'");
+		
+				jdbcTemplate.update("update [payout].[dbo].[payoutfile] set IPRUREMARK='Detachment pending',Actionable='Discrepancy',FinalMandateStatus='Detachment pending',finalRemark='Discrepancy'  where RepatStatus like '%Not Ok%'");
 		
 		jdbcTemplate.update(
 				"update a set a.ReasonCodeNew=b.ReasonCodeNew from [payout].[dbo].[payoutfile] a,[payout].[dbo].[tbl_MandateDetachmentRemark] b where a.discripancyreason=b.DiscrepancyReason");

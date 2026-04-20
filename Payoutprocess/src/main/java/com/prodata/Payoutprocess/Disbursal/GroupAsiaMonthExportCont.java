@@ -114,168 +114,267 @@ public class GroupAsiaMonthExportCont implements ExportProcessor {
 	        }
 
 	        // ================= GROUPING =================
-	        int gaCount = 0;
-	        double gaNetAmount = 0;
-	        String finalRem = "";
-
-	        Map<String, Set<String>> dateMap = new HashMap<>();
-	        List<GAPivotModel> gaSumList = new ArrayList<>();
-
-	        for (int i = 0; i < gaList.size(); i++) {
-
-	            String currentStatus = gaList.get(i).getFinalRemark();
-	            String currentDate = gaList.get(i).getDisbursalDate();
-
-	            // store all dates
-	            dateMap.putIfAbsent(currentStatus, new LinkedHashSet<>());
-	            if (currentDate != null) {
-	                dateMap.get(currentStatus).add(currentDate);
-	            }
-
-	            // group change
-	            if (!finalRem.equalsIgnoreCase(currentStatus)) {
-
-	                if (!finalRem.isEmpty()) {
-	                    gaSumList.add(new GAPivotModel(
-	                            finalRem,
-	                            String.valueOf(gaCount),
-	                            String.valueOf(gaNetAmount)
-	                    ));
-	                }
-
-	                finalRem = currentStatus;
-	                gaCount = 0;
-	                gaNetAmount = 0;
-	            }
-
-	            gaCount += gaList.get(i).getCount();
-	            gaNetAmount += gaList.get(i).getGrossAmountSummary();
-	        }
-
-	        // last record
-	        if (!finalRem.isEmpty()) {
-	            gaSumList.add(new GAPivotModel(
-	                    finalRem,
-	                    String.valueOf(gaCount),
-	                    String.valueOf(gaNetAmount)
-	            ));
-	        }
-
-	        // ================= WRITE DATA =================
-
+//	        int gaCount = 0;
+//	        double gaNetAmount = 0;
+//	        String finalRem = "";
+//
+//	        Map<String, Set<String>> dateMap = new HashMap<>();
+//	        List<GAPivotModel> gaSumList = new ArrayList<>();
+//
+//	        for (int i = 0; i < gaList.size(); i++) {
+//
+//	            String currentStatus = gaList.get(i).getFinalRemark();
+//	            String currentDate = gaList.get(i).getDisbursalDate();
+//
+//	            // store all dates
+//	            dateMap.putIfAbsent(currentStatus, new LinkedHashSet<>());
+//	            if (currentDate != null) {
+//	                dateMap.get(currentStatus).add(currentDate);
+//	            }
+//
+//	            // group change
+//	            if (!finalRem.equalsIgnoreCase(currentStatus)) {
+//
+//	                if (!finalRem.isEmpty()) {
+//	                    gaSumList.add(new GAPivotModel(
+//	                            finalRem,
+//	                            String.valueOf(gaCount),
+//	                            String.valueOf(gaNetAmount)
+//	                    ));
+//	                }
+//
+//	                finalRem = currentStatus;
+//	                gaCount = 0;
+//	                gaNetAmount = 0;
+//	            }
+//
+//	            gaCount += gaList.get(i).getCount();
+//	            gaNetAmount += gaList.get(i).getGrossAmountSummary();
+//	        }
+//
+//	        // last record
+//	        if (!finalRem.isEmpty()) {
+//	            gaSumList.add(new GAPivotModel(
+//	                    finalRem,
+//	                    String.valueOf(gaCount),
+//	                    String.valueOf(gaNetAmount)
+//	            ));
+//	        }
+//
+//	        // ================= WRITE DATA =================
+//
+//	        
+//	     // ================= WRITE DATA (ROW-WISE PER DATE) =================
+//	        
+//	        Map<String, Integer> countMap = new HashMap<>();
+//	        Map<String, Double> amountMap = new HashMap<>();
+//
+//	        // 🔹 Step 1: SUM all rows first
+//	        for (GroupAsiaModel data : gaList) {
+//
+//	            String status = data.getFinalRemark().toUpperCase();
+//
+//	            countMap.put(status,
+//	                countMap.getOrDefault(status, 0) + data.getCount());
+//
+//	            amountMap.put(status,
+//	                amountMap.getOrDefault(status, 0.0) + data.getGrossAmountSummary());
+//	        }
+//	        
+//	        
+//	        Set<String> printed = new HashSet<>();
+//
+//	        for (int i = 0; i < gaList.size(); i++) {
+//
+//	            String status = gaList.get(i).getFinalRemark().toUpperCase();
+//	            String date = gaList.get(i).getDisbursalDate();
+//
+//	            boolean isSingleRowStatus =
+//	                    status.contains("REVERSAL") ||
+//	                    status.contains("REVERSED") ||
+//	                    status.contains("HOLD") ||
+//	                    status.equals("DISBURSAL_ELIGIBLE");
+//
+//	            // ✅ Skip only for single-row statuses
+//	            if (isSingleRowStatus && printed.contains(status)) {
+//	                continue;
+//	            }
+//
+//	            XSSFRow row = sheet1.createRow(++prorow);
+//
+//	            // ✅ Final Remark
+//	            String finalRemarkDisplay = "";
+//	            if (!printed.contains(status)) {
+//	            	
+//	            	   finalRemarkDisplay = gaList.get(i).getFinalRemark(); // ✅ EXACT DB VALUE
+//	            }
+//
+//	            // ✅ Disbursal Date
+//	            String disbursalDate;
+//	            if (status.contains("REVERSAL") || status.contains("REVERSED")) {
+//	                disbursalDate = "PRN Reversed";
+//
+//	            } else if (status.equals("DISBURSAL_ELIGIBLE")) {
+//	                disbursalDate = "Pending";
+//
+//	            } else if (status.contains("HOLD FOR SAMPLING")) {
+//	                disbursalDate = "Hold";
+//
+//	            } else if (status.contains("HOLD IN CORDYS")) {
+//	                disbursalDate = "Hold";
+//
+//	            } else if (status.contains("HOLD FOR EXCEPTION")) {
+//	                disbursalDate = "Hold";
+//
+//	            } else {
+//	                disbursalDate = date; // ✅ PROCESSED multiple dates
+//	            }
+//
+//	            // ✅ Count & Amount
+//	            int totalCount;
+//	            double totalAmount;
+//
+//	            if (isSingleRowStatus) {
+//	                totalCount = countMap.get(status);
+//	                totalAmount = amountMap.get(status);
+//	            } else {
+//	                totalCount = gaList.get(i).getCount(); // per row
+//	                totalAmount = gaList.get(i).getGrossAmountSummary();
+//	            }
+//
+//	            row.createCell(0).setCellValue(finalRemarkDisplay);
+//	            row.getCell(0).setCellStyle(styleNormal);
+//
+//	            row.createCell(1).setCellValue(disbursalDate);
+//	            row.getCell(1).setCellStyle(styleNormal);
+//
+//	            row.createCell(2).setCellValue(formatter.format(totalCount));
+//	            row.getCell(2).setCellStyle(styleRight);
+//
+//	            row.createCell(3).setCellValue(formatter.format(totalAmount));
+//	            row.getCell(3).setCellStyle(styleRight);
+//
+//	            printed.add(status);
+//	        }
 	        
-	     // ================= WRITE DATA (ROW-WISE PER DATE) =================
+//	        
+//	        // ================= GRAND TOTAL =================
+//	        ++prorow;
+//
+//	        int countPrn = jdbcTemplate.queryForObject(
+//	                "SELECT COUNT(*) FROM MasterFileConso", Integer.class);
+//
+//	        double sumNet = jdbcTemplate.queryForObject(
+//	                "SELECT SUM(TRY_CONVERT(decimal(18,2), REPLACE(LTRIM(RTRIM(payamt)), ',', ''))) FROM MasterFileConso",
+//	                Double.class);
+//
+//	        XSSFRow totalRow = sheet1.createRow(prorow);
+//
+//	        totalRow.createCell(0).setCellValue("Grand Total");
+//	        totalRow.getCell(0).setCellStyle(styleHeader);
+//
+//	        totalRow.createCell(1).setCellValue("");
+//	        totalRow.getCell(1).setCellStyle(styleHeader);
+//
+//	        totalRow.createCell(2).setCellValue(countPrn);
+//	        totalRow.getCell(2).setCellStyle(styleTotal);
+//
+//	        totalRow.createCell(3).setCellValue(sumNet);
+//	        totalRow.getCell(3).setCellStyle(styleTotal);
+//	        
 	        
-	        Map<String, Integer> countMap = new HashMap<>();
-	        Map<String, Double> amountMap = new HashMap<>();
+	        
+	        // ================= WRITE DATA (CLEAN LOGIC) =================
 
-	        // 🔹 Step 1: SUM all rows first
+	        String lastStatus = "";
+
+	        int reversedCount = 0;
+	        double reversedAmount = 0;
+	        boolean reversedPrinted = false;
+
 	        for (GroupAsiaModel data : gaList) {
 
-	            String status = data.getFinalRemark().toUpperCase();
+	            String status = data.getFinalRemark();
+	            String date = data.getDisbursalDate();
 
-	            countMap.put(status,
-	                countMap.getOrDefault(status, 0) + data.getCount());
+	            // ✅ HANDLE PRN REVERSED (MERGE ROWS)
+	            if (status.toUpperCase().contains("REVERSED")) {
 
-	            amountMap.put(status,
-	                amountMap.getOrDefault(status, 0.0) + data.getGrossAmountSummary());
-	        }
-	        
-	        
-	        Set<String> printed = new HashSet<>();
+	                reversedCount += data.getCount();
+	                reversedAmount += data.getGrossAmountSummary();
 
-	        for (int i = 0; i < gaList.size(); i++) {
+	                if (!reversedPrinted) {
+	                    XSSFRow row = sheet1.createRow(++prorow);
 
-	            String status = gaList.get(i).getFinalRemark().toUpperCase();
-	            String date = gaList.get(i).getDisbursalDate();
+	                    row.createCell(0).setCellValue("PRN Reversed");
+	                    row.getCell(0).setCellStyle(styleRight);
+	                    
+	                    row.createCell(1).setCellValue("PRN Reversed");
+	                    row.getCell(1).setCellStyle(styleRight);
+	                    
+	                    row.createCell(2).setCellValue(reversedCount);
+	                    row.getCell(2).setCellStyle(styleRight);
 
-	            boolean isSingleRowStatus =
-	                    status.contains("REVERSAL") ||
-	                    status.contains("REVERSED") ||
-	                    status.contains("HOLD") ||
-	                    status.equals("DISBURSAL_ELIGIBLE");
+	                    row.createCell(3).setCellValue(reversedAmount);
+	                    row.getCell(3).setCellStyle(styleRight);
 
-	            // ✅ Skip only for single-row statuses
-	            if (isSingleRowStatus && printed.contains(status)) {
+	                    reversedPrinted = true;
+	                } else {
+	                    // update existing row values
+	                    XSSFRow row = sheet1.getRow(prorow);
+	                    row.getCell(2).setCellValue(reversedCount);
+
+	                    row.getCell(3).setCellValue(reversedAmount);
+
+	                }
+
 	                continue;
 	            }
 
+	            // ✅ NORMAL FLOW (PROCESSED etc.)
 	            XSSFRow row = sheet1.createRow(++prorow);
 
-	            // ✅ Final Remark
-	            String finalRemarkDisplay = "";
-	            if (!printed.contains(status)) {
-//	                if (status.contains("HOLD")) {
-//	                    finalRemarkDisplay = "Hold";
-//	                } else if (status.contains("REVERSAL") || status.contains("REVERSED")) {
-//	                    finalRemarkDisplay = "PRN Reversed";
-//	                } else {
-//	                    finalRemarkDisplay = gaList.get(i).getFinalRemark();
-//	                }
-	            	
-	            	   finalRemarkDisplay = gaList.get(i).getFinalRemark(); // ✅ EXACT DB VALUE
+	            if (!status.equalsIgnoreCase(lastStatus)) {
+	                row.createCell(0).setCellValue(status);
+	                lastStatus = status;
+	            } else {
+	                row.createCell(0).setCellValue("");
+	                row.getCell(0).setCellStyle(styleRight);
+
 	            }
 
-	            // ✅ Disbursal Date
-	            String disbursalDate;
-	            if (status.contains("REVERSAL") || status.contains("REVERSED")) {
-	                disbursalDate = "PRN Reversed";
+	            if (status.equalsIgnoreCase("DISBURSAL_ELIGIBLE")) {
+	                row.createCell(1).setCellValue("Pending");
+	                row.getCell(1).setCellStyle(styleRight);
 
-	            } else if (status.equals("DISBURSAL_ELIGIBLE")) {
-	                disbursalDate = "Pending";
 
-	            } else if (status.contains("HOLD FOR SAMPLING")) {
-	                disbursalDate = "Hold";
+	            } else if (status.toUpperCase().contains("HOLD")) {
+	                row.createCell(1).setCellValue("Hold");
+	                row.getCell(1).setCellStyle(styleRight);
 
-	            } else if (status.contains("HOLD IN CORDYS")) {
-	                disbursalDate = "Hold";
-
-	            } else if (status.contains("HOLD FOR EXCEPTION")) {
-	                disbursalDate = "Hold";
 
 	            } else {
-	                disbursalDate = date; // ✅ PROCESSED multiple dates
+	                row.createCell(1).setCellValue(date);
+	                row.getCell(1).setCellStyle(styleRight);
 	            }
 
-	            // ✅ Count & Amount
-	            int totalCount;
-	            double totalAmount;
-
-	            if (isSingleRowStatus) {
-	                totalCount = countMap.get(status);
-	                totalAmount = amountMap.get(status);
-	            } else {
-	                totalCount = gaList.get(i).getCount(); // per row
-	                totalAmount = gaList.get(i).getGrossAmountSummary();
-	            }
-
-	            row.createCell(0).setCellValue(finalRemarkDisplay);
-	            row.getCell(0).setCellStyle(styleNormal);
-
-	            row.createCell(1).setCellValue(disbursalDate);
-	            row.getCell(1).setCellStyle(styleNormal);
-
-	            row.createCell(2).setCellValue(formatter.format(totalCount));
+	            row.createCell(2).setCellValue(data.getCount());
 	            row.getCell(2).setCellStyle(styleRight);
 
-	            row.createCell(3).setCellValue(formatter.format(totalAmount));
+	            row.createCell(3).setCellValue(data.getGrossAmountSummary());
 	            row.getCell(3).setCellStyle(styleRight);
-
-	            printed.add(status);
 	        }
-	        
-	        
 	        // ================= GRAND TOTAL =================
-	        ++prorow;
 
-	        int countPrn = jdbcTemplate.queryForObject(
-	                "SELECT COUNT(*) FROM MasterFileConso", Integer.class);
+	        int totalCount = 0;
+	        double totalAmount = 0;
 
-	        double sumNet = jdbcTemplate.queryForObject(
-	                "SELECT SUM(TRY_CONVERT(decimal(18,2), REPLACE(LTRIM(RTRIM(payamt)), ',', ''))) FROM MasterFileConso",
-	                Double.class);
+	        for (GroupAsiaModel data : gaList) {
+	            totalCount += data.getCount();
+	            totalAmount += data.getGrossAmountSummary();
+	        }
 
-	        XSSFRow totalRow = sheet1.createRow(prorow);
+	        XSSFRow totalRow = sheet1.createRow(++prorow);
 
 	        totalRow.createCell(0).setCellValue("Grand Total");
 	        totalRow.getCell(0).setCellStyle(styleHeader);
@@ -283,12 +382,13 @@ public class GroupAsiaMonthExportCont implements ExportProcessor {
 	        totalRow.createCell(1).setCellValue("");
 	        totalRow.getCell(1).setCellStyle(styleHeader);
 
-	        totalRow.createCell(2).setCellValue(countPrn);
+	        totalRow.createCell(2).setCellValue(totalCount);
 	        totalRow.getCell(2).setCellStyle(styleTotal);
 
-	        totalRow.createCell(3).setCellValue(sumNet);
+	        totalRow.createCell(3).setCellValue(totalAmount);
 	        totalRow.getCell(3).setCellStyle(styleTotal);
 	    }
+	  
 	    
 	   
 	    
@@ -305,158 +405,7 @@ public class GroupAsiaMonthExportCont implements ExportProcessor {
 		
 		
 		
-//		XSSFSheet sheet1 = workbook.createSheet("Table");
-//		XSSFRow rowHeader01 = sheet1.createRow(1);
-//		XSSFCell headerCell01 = rowHeader01.createCell(0);
-//        XSSFCell headerCell02 = rowHeader01.createCell(1);
-//		XSSFCell headerCell03 = rowHeader01.createCell(2);
-//		XSSFCell headerCell04 = rowHeader01.createCell(3);
-//		
-//		
-//		XSSFFont font30 = workbook.createFont();
-//		font30.setFontName("Mulish SemiBold");
-//		font30.setFontHeightInPoints((short) 11);
-//		font30.setBold(false);
-//
-//		XSSFFont font31 = workbook.createFont();
-//		font31.setFontName("Mulish SemiBold");
-//		font31.setColor(IndexedColors.WHITE.getIndex());
-//		font31.setBold(true);
-//		font31.setFontHeightInPoints((short) 11);
-//		
-//		XSSFFont font32 = workbook.createFont();
-//		font32.setFontName("Mulish SemiBold");
-//		font32.setColor(IndexedColors.BLACK.getIndex());
-//		font32.setBold(true);
-//		font32.setFontHeightInPoints((short) 11);
-//
-//		DataFormat fmt6 = workbook.createDataFormat();
-//		CellStyle cellStyle31 = workbook.createCellStyle();
-//		cellStyle31.setDataFormat(fmt6.getFormat("@"));
-//
-//		XSSFCellStyle style30 = workbook.createCellStyle();
-//		style30.setFont(font31);
-//		style30.setDataFormat(fmt6.getFormat("@"));
-//		style30.setFillForegroundColor(IndexedColors.DARK_BLUE.getIndex());
-//		style30.setFillPattern(CellStyle.SOLID_FOREGROUND);
-//		style30.setBorderTop(BorderStyle.THIN);
-//		style30.setBorderBottom(BorderStyle.THIN);
-//		style30.setBorderRight(BorderStyle.THIN);
-//		style30.setBorderLeft(BorderStyle.THIN);
-////		sheet1.addMergedRegion(CellRangeAddress.valueOf("E2:H2"));
-//	
-//		
-//		XSSFCellStyle style32 = workbook.createCellStyle();
-//		style32.setFont(font32);
-//		style32.setDataFormat(fmt6.getFormat("@"));
-//		style32.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
-//		style32.setFillPattern(CellStyle.SOLID_FOREGROUND);
-//		style32.setBorderTop(BorderStyle.THIN);
-//		style32.setBorderBottom(BorderStyle.THIN);
-//		style32.setBorderRight(BorderStyle.THIN);
-//		style32.setBorderLeft(BorderStyle.THIN);
-//		
-//		
-//		XSSFCellStyle style33 = workbook.createCellStyle();
-//		style33.setFont(font32);
-//		style33.setDataFormat(fmt6.getFormat("@"));
-//		style33.setFillForegroundColor(IndexedColors.YELLOW.getIndex());
-//		style33.setFillPattern(CellStyle.SOLID_FOREGROUND);
-////		style33.setBorderTop(BorderStyle.THIN);
-////		style33.setBorderBottom(BorderStyle.THIN);
-////		style33.setBorderRight(BorderStyle.THIN);
-////		style33.setBorderLeft(BorderStyle.THIN);
-//		
-//
-//
-//
-//		XSSFCellStyle style31 = workbook.createCellStyle();
-//		style31.setFont(font30);
-//		style31.setDataFormat(fmt6.getFormat("@"));
-//		style31.setBorderTop(BorderStyle.THIN);
-//		style31.setBorderBottom(BorderStyle.THIN);
-//		style31.setBorderRight(BorderStyle.THIN);
-//		style31.setBorderLeft(BorderStyle.THIN);
-////		sheet1.addMergedRegion(CellRangeAddress.valueOf("B5:B6"));
-////		sheet1.addMergedRegion(CellRangeAddress.valueOf("B7:B11"));
-////		sheet1.addMergedRegion(CellRangeAddress.valueOf("B18:B21"));
-//
-//		headerCell01.setCellValue("Final Remark");
-//		headerCell01.setCellStyle(style30);
-//		
-//		headerCell02.setCellValue("Disbursal Date");
-//		headerCell02.setCellStyle(style30);
-//		
-//		headerCell03.setCellValue("Count of PRN");
-//		headerCell03.setCellStyle(style30);
-//
-//		headerCell04.setCellValue("Sum of Net Amount");
-//		headerCell04.setCellStyle(style30);
-//
-//
-//
-//		String query = "SELECT final_status, " +
-//	            "FORMAT(TRY_CONVERT(date, disbursal_date, 105), 'dd-MMM-yy') AS disbursal_date, " +
-//	            "COUNT(reqnno) AS count_of_prn, " +
-//	            "SUM(TRY_CONVERT(decimal(18,2), REPLACE(LTRIM(RTRIM(payamt)), ',', ''))) AS net_amount " +
-//	            "FROM MasterFileConso " +
-//	            "GROUP BY final_status, FORMAT(TRY_CONVERT(date, disbursal_date, 105), 'dd-MMM-yy') " +
-//	            "ORDER BY final_status, MIN(TRY_CONVERT(date, disbursal_date, 105))";
-//
-//	   
-//		  PreparedStatement ps = conn.prepareStatement(query);
-//		    ResultSet rs = ps.executeQuery();
-//
-//
-//
-//	    // 👉 header code tujh already aahe (skip karto)
-//
-//	    int rowNum = 2;
-//	    String prevStatus = "";
-//	    int startRow = rowNum;
-//	    
-//	  
-//
-//	    while (rs.next()) {
-//
-//	        XSSFRow row = sheet1.createRow(rowNum);
-//
-//	        // 🔥 DB madhun data ghe
-//	        String status = rs.getString("final_status");
-//	        String date = rs.getString("disbursal_date");
-//	        int count = rs.getInt("count_of_prn");
-//	        double amount = rs.getDouble("net_amount");
-//
-//	        // 👉 Excel madhe set kar
-//	        row.createCell(0).setCellValue(status);
-//	        row.createCell(1).setCellValue(date);
-//	        row.createCell(2).setCellValue(count);
-//	        row.createCell(3).setCellValue(amount);
-//
-//	        // 👉 Merge logic (pivot look)
-//	        if (!status.equals(prevStatus)) {
-//	            if (rowNum - 1 > startRow) {
-//	                sheet1.addMergedRegion(
-//	                        new CellRangeAddress(startRow, rowNum - 1, 0, 0)
-//	                );
-//	            }
-//	            startRow = rowNum;
-//	            prevStatus = status;
-//	        }
-//
-//	        rowNum++;
-//	    }
-//
-//	    // last merge
-//	    if (rowNum - 1 > startRow) {
-//	        sheet1.addMergedRegion(
-//	                new CellRangeAddress(startRow, rowNum - 1, 0, 0)
-//	        );
-//	    }
-//
-//	    
-		
-		
+	
 		XSSFSheet sheet = workbook.createSheet("Sheet1");
 		XSSFRow rowHeader = sheet.createRow(0);
 		XSSFCell headerCell1 = rowHeader.createCell(0);
@@ -680,6 +629,7 @@ public class GroupAsiaMonthExportCont implements ExportProcessor {
             spoolName.setCellValue(transactionList.get(row - 1).getSpoolName());
             
             
+            date.setCellStyle(style1);
             customerName.setCellStyle(style1);
             prn.setCellStyle(style1);
             contractNo.setCellStyle(style1);

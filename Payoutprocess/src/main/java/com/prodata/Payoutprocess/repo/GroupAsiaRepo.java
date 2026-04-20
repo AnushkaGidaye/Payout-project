@@ -56,6 +56,9 @@ public interface GroupAsiaRepo {
 	
 	List<GroupAsiaModel> PivotStatus(String startdate, String enddate);
 	
+	List<GroupAsiaModel> MaseterPivotStatus();
+
+	
 //======================================================================================================================
 	
 	List<GroupAsiaModel> needToCheckmasterCodefile(String startdate, String enddate);
