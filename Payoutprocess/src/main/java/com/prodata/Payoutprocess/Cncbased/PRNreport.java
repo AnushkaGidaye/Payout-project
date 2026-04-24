@@ -16,20 +16,20 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.FreelookUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
+
 @Service
 public class PRNreport implements UploadProcessor {
 
-
 	@Autowired
 	FreelookUploadService freelookUploadService;
-	
+
 	@Autowired
 	JdbcTemplate jdbctemplate;
-	
+
 	@Override
 	public String processFile(MultipartFile file, HttpSession s) {
 		// TODO Auto-generated method stub
-	
+
 		try {
 
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
@@ -50,17 +50,16 @@ public class PRNreport implements UploadProcessor {
 				XSSFRow row = sheet.getRow(rowIndx);
 //				if (row.getCell(0) == null)
 //					break;
+				String callid = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
+				String policyno = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
+				String Prn = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
 
-				String policyno = row.getCell(0) == null ? "" : row.getCell(0).getStringCellValue();
-				String Prn = row.getCell(1) == null ? "" : row.getCell(1).getStringCellValue();
-				String callid = row.getCell(2) == null ? "" : row.getCell(2).getStringCellValue();
-			
 				freelookUploadService.insertPRNFile(policyno, Prn, callid, paramList);
 
 			}
 
 			freelookUploadService.insertPRNFile(paramList, s);
-			
+
 			jdbctemplate.update("update [payout].[dbo].[freelook_FileName] set flag='N' where [FileName]='PRN Upload'");
 
 		} catch (Exception e) {

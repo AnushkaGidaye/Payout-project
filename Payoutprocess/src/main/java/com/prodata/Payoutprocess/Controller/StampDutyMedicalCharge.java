@@ -2,6 +2,8 @@ package com.prodata.Payoutprocess.Controller;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 
 import javax.servlet.http.HttpSession;
 
@@ -33,29 +35,49 @@ public class StampDutyMedicalCharge implements UploadProcessor {
 
             DataFormatter formatter = new DataFormatter();
 
+            int batchSize = 500; // 🔥 control
             List<MapSqlParameterSource> paramList = new ArrayList<>();
+
+            // 🔥 duplicate avoid
+            Set<String> uniquePolicies = new HashSet<>();
 
             for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 
                 XSSFRow row = sheet.getRow(rowIndx);
 
-                if (row == null) {
-                    continue;
+                if (row == null) continue;
+
+                // ✅ columns (EFT style clean mapping)
+                String policyNo  = formatter.formatCellValue(row.getCell(0)).trim();
+                String stampDuty = formatter.formatCellValue(row.getCell(1)).trim();
+                String medical   = formatter.formatCellValue(row.getCell(2)).trim();
+
+                // ✅ skip empty
+                if (policyNo.isEmpty()) continue;
+
+                // ✅ duplicate skip
+                if (!uniquePolicies.add(policyNo)) continue;
+
+                // ✅ param add
+                MapSqlParameterSource param = new MapSqlParameterSource();
+                param.addValue("policyNo", policyNo);
+                param.addValue("stampDuty", stampDuty);
+                param.addValue("medical", medical);
+
+                paramList.add(param);
+
+                // 🔥 batch insert
+                if (paramList.size() >= batchSize) {
+                    freelookUploadService.insertPolicyCharges(paramList, s);
+                    paramList.clear();
                 }
-
-                String policyNo = formatter.formatCellValue(row.getCell(0));
-                String stampDuty = formatter.formatCellValue(row.getCell(1));
-                String medical = formatter.formatCellValue(row.getCell(2));
-
-                freelookUploadService.insertPolicyCharges(
-                        policyNo,
-                        stampDuty,
-                        medical,
-                        paramList
-                );
             }
 
-            freelookUploadService.insertPolicyCharges(paramList, s);
+            // 🔥 last batch
+            if (!paramList.isEmpty()) {
+                freelookUploadService.insertPolicyCharges(paramList, s);
+                paramList.clear();
+            }
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -1557,45 +1557,93 @@ $(document)
 //										}
 									});
 
-					$("#chequeType")
-							.blur(
-									function() {
-										var chequetype = $("#chequeType").val();
-										var Str = {
-											"chequetype" : chequetype
-										}; // name madhli value
-										$
-												.ajax({
-													type : "GET",
-													dataType : 'json',
-													url : "/Payoutprocess/freelook/getchequeDetails",
-													data : Str,
-													cache : false,
-													success : function(data) {
-																$("#gateway")
-																		.val(
-																				data.gateway),
-																$("#nmcode")
-																		.val(
-																				data.nmcode)
-													},
-													error : function(e) {
-																$("#gateway")
-																		.val(''),
-																$("#nmcode")
-																		.val('')
+//					$("#chequeType")
+//							.blur(
+//									function() {
+//										var chequetype = $("#chequeType").val();
+//										var Str = {
+//											"chequetype" : chequetype
+//										}; // name madhli value
+//										$
+//												.ajax({
+//													type : "GET",
+//													dataType : 'json',
+//													url : "/Payoutprocess/freelook/getchequeDetails",
+//													data : Str,
+//													cache : false,
+//													success : function(data) {
+//																$("#gateway")
+//																		.val(
+//																				data.gateway),
+//																$("#nmcode")
+//																		.val(
+//																				data.nmcode)
+//													},
+//													error : function(e) {
+//																$("#gateway")
+//																		.val(''),
+//																$("#nmcode")
+//																		.val('')
+//
+//														e
+//													}
+//
+//												});
+//									});
+//
+//					$("#clientid").attr('maxlength', '8');
+//					$("#assigneeId").attr('maxlength', '8');
+//					$("#ifscCode").attr('maxlength', '11');
+//
+//				});
 
-														e
-													}
 
-												});
-									});
+$("#chequeType").change(function () {
 
-					$("#clientid").attr('maxlength', '8');
-					$("#assigneeId").attr('maxlength', '8');
-					$("#ifscCode").attr('maxlength', '11');
+    var chequetype = $("#chequeType").val();
 
-				});
+    if (!chequetype) {
+        return;
+    }
+
+    var Str = {
+        "chequetype": chequetype
+    };
+
+    $.ajax({
+        type: "GET",
+        dataType: 'json',
+        url: "/Payoutprocess/freelook/getchequeDetails",
+        data: Str,
+        cache: false,
+
+        success: function (data) {
+
+            // gateway set karo (ye change ho sakta hai)
+            if (data && data.gateway) {
+                $("#gateway").val(data.gateway);
+            }
+
+            // 🔥 MAIN FIX: nmcode overwrite mat karo
+            if (!$("#nmcode").val()) {
+                if (data && data.nmcode) {
+                    $("#nmcode").val(data.nmcode);
+                }
+            }
+
+        },
+
+        error: function (e) {
+            console.log("API Error:", e);
+        }
+    });
+});
+    // Max length validations
+    $("#clientid").attr('maxlength', '8');
+    $("#assigneeId").attr('maxlength', '8');
+    $("#ifscCode").attr('maxlength', '11');
+
+});
 
 function fetchlocation() {
 	var Str = {};

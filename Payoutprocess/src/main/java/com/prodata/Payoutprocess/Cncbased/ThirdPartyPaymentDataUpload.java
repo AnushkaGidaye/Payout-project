@@ -14,6 +14,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
 
 import com.prodata.Payoutprocess.Service.FreelookUploadService;
 import com.prodata.Payoutprocess.Service.UploadProcessor;
@@ -37,7 +39,17 @@ public class ThirdPartyPaymentDataUpload implements UploadProcessor {
 			List<String> excelColums = new ArrayList<String>();
 			XSSFRow headerRow = sheet.getRow(0);
 			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
-				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
+//				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
+				
+				if (headerRow != null) {
+				    Cell cell = headerRow.getCell(colIndx);
+
+				    if (cell != null) {
+				        excelColums.add(cell.toString().trim());
+				    } else {
+				        excelColums.add(""); // ya skip bhi kar sakti ho
+				    }
+				}
 			}
 //			if (!validateHeader(excelColums)) {
 //				return "failed";
