@@ -47,6 +47,8 @@ public interface FreelookUploadRepo {
 	public String insertPBCases(String sql, List<MapSqlParameterSource> paramList);
 
 	public String insertElePaymentData(String sql, List<MapSqlParameterSource> paramList);
+
+	public String insertcallclosedupload(String query, List<MapSqlParameterSource> params);
 	
 
 	

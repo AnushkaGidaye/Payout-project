@@ -62,7 +62,7 @@ public class SRUBo_Upload implements UploadProcessor {
 			assignmentbasedservice.insertbo_sap(paramList, s);
 
 			jdbctemplate.update(
-					"update a set a.clientid=b.clientnumber,a.clientname=b.custfullname,a.policystatus=b.policystatus,a.suspenseamount=b.suspenseamount FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[payout contract level_sru] b where a.policyno=b.contractno and a.flag='Y'");
+					"update a set a.clientid=b.clientnumber,a.clientname=b.custfullname,a.policystatus=b.policystatus,a.suspenseamount=b.suspenseamount,a.assigneid=b.assigneid FROM [payout].[dbo].[sru_masterfile] a,[payout].[dbo].[payout contract level_sru] b where a.policyno=b.contractno and a.flag='Y'");
 
 			jdbctemplate.update("update [payout].[dbo].[sru_FileName] set flag='N' where fileName='Bo Report'");
 		}

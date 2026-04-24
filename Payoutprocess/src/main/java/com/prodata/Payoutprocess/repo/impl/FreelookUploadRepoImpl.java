@@ -105,6 +105,17 @@ public class FreelookUploadRepoImpl implements FreelookUploadRepo {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+	
+	@Override
+	public String insertcallclosedupload(String query, List<MapSqlParameterSource> params) {
+	    
+	    int[] rowAff = jdbcTemplate.batchUpdate(
+	            query, 
+	            params.toArray(new SqlParameterSource[params.size()])
+	    );
+	    
+	    return rowAff.toString();
+	}
 
 	@Override
 	public String insertFreelookOneRs(String sql, List<MapSqlParameterSource> params) {

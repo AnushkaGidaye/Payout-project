@@ -32,8 +32,8 @@ public interface FreelookUploadService {
 	public String insertATSBOUpload(List<MapSqlParameterSource> paramList, HttpSession s);
 
 	public void insertATSBOUpload(
-	        String applicationNumber,
 	        String contractNumber,
+	        String applicationNumber,
 	        String customerClientNumber,
 	        String customerFirstName,
 	        String customerLastName,
@@ -86,6 +86,51 @@ public interface FreelookUploadService {
 	        String channelDescription,
 	        String greenChannelTagging,
 	        List<MapSqlParameterSource> list);
+	
+	public String insertcallclosedupload(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertcallclosedupload(
+	        String callID,
+	        String callType,
+	        String tracker,
+	        String callStatus,
+	        String closedBy,
+	        String closedDate,
+	        String recvdBy,
+	        String subType,
+	        String commitTAT,
+	        String originalTat,
+	        String closeReason,
+	        String location1,
+	        String owner,
+	        String defectReason,
+	        String callCategory,
+	        String custID,
+	        String custType,
+	        String applicationNo,
+	        String policyNo,
+	        String hni,
+	        String status,
+	        String pruCustID,
+	        String agentType,
+	        String clientType,
+	        String docPin,
+	        String callSourceRef,
+	        String closureType,
+	        String areaCode,
+	        String tatDate,
+	        String strField2,
+	        String closedTime,
+	        String allotedId,
+	        String recvdTime,
+	        String reOpenedBy,
+	        String reOpenedDateTime,
+	        String reOpenedClosedBy,
+	        String reOpenedClosedDateTime,
+	        String sentDt,
+	        String recdDt,
+	        List<MapSqlParameterSource> paramList
+	);
 	
 	
 	public String insertPolicyCharges(List<MapSqlParameterSource> paramList, HttpSession s);

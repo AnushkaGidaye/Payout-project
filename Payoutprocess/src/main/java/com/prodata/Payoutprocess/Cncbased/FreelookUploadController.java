@@ -85,6 +85,10 @@ public class FreelookUploadController {
 
 			fileProcessor = context.getBean(IBankCNCUpload.class);
 			
+		} else if ("CallClosed".equalsIgnoreCase(dropdownfiles)) {
+
+			fileProcessor = context.getBean(callclosedupload.class);
+			
 		} else if ("StampDutyMedicalCharge".equalsIgnoreCase(dropdownfiles)) {
 
 			fileProcessor = context.getBean(StampDutyMedicalCharge.class);
@@ -178,6 +182,10 @@ public class FreelookUploadController {
 		} else if (response.equals("IBankCNCSuccess")) {
 
 			model.addAttribute("validationMessage", "I-BankCNC  File Sucessfully Uploaded ...!");
+			
+		} else if (response.equals("callclosedSuccess")) {
+
+			model.addAttribute("validationMessage", "callclosedSuccess  File Sucessfully Uploaded ...!");
 			
 		} else if (response.equals("StampDutyMedicalCharge")) {
 
@@ -295,6 +303,7 @@ public class FreelookUploadController {
 
 			fileProcessor = context.getBean(CordysCasePRN.class);
 		}
+		
 		 
 		else {
 
