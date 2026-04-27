@@ -104,7 +104,13 @@ public class GroupAsiaMasterFileConsoContro implements UploadProcessor {
 				        : formatter.formatCellValue(cell2);
 				
 				
-				String disbursal_date = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
+//				String disbursal_date = row.getCell(16) == null ? "" : row.getCell(16).getStringCellValue();
+				
+				String disbursal_date = formatter.formatCellValue(row.getCell(16));
+				
+			
+				
+				
 				String status_decision = row.getCell(17) == null ? "" : row.getCell(17).getStringCellValue();
 				String remarks = row.getCell(18) == null ? "" : row.getCell(18).getStringCellValue();
 				String status = row.getCell(19) == null ? "" : row.getCell(19).getStringCellValue();
