@@ -145,6 +145,9 @@ public class BaseFileT_30RepoImpl implements BaseFileT_30Repo {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set appLockedDate=null,T30_assignto=NULL where appLockedDate < dateadd(mi,-15,getdate()) and T30_Flag='Y'");
 
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set T30_assignto=NULL where T30_Flag='N' and T30_Remarks = 'Need To Be Check'");
+
 			
 			if (count > 0) {
 				getData = jdbctemplate.queryForObject(

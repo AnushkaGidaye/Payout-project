@@ -23,9 +23,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	@Override
 	public boolean exequerypayout(String DateT01) {
 
-		
-		String T_180Flag = jdbctemplate
-				.queryForObject("select flag from [COI_FileName] where fileName = 'Basic D'", String.class);
+		String T_180Flag = jdbctemplate.queryForObject("select flag from [COI_FileName] where fileName = 'Basic D'",
+				String.class);
 		String T_04Flag = jdbctemplate.queryForObject("select flag from [COI_FileName] where fileName = 'Epm File-04'",
 				String.class);
 		String T_30Flag = jdbctemplate.queryForObject("select flag from [COI_FileName] where fileName = 'Epm File-30'",
@@ -676,18 +675,18 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update [payout].[dbo].[payoutfile]\r\n"
 					+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incorrect Account Number',flag='D',remark='Discrepancy',finalRemark=null \r\n"
 					+ " where ifsccode like 'ICIC%' and len_AccNo not in ('12','15') and  [accno remark] != 'No Mandate'");
-			
-			//new Query 
+
+			// new Query
 			jdbctemplate.update("update [payout].[dbo].[payoutfile]\r\n"
 					+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incomplete Account Number',flag='D',remark='Discrepancy',finalRemark='Discrepancy' \r\n"
 					+ " WHERE LEN(bankaccno) < 8 and finalRemark not in ('No Mandate','Other than COI')");
-			
-			
+
 			jdbctemplate.update("update [payout].[dbo].[payoutfile]\r\n"
 					+ " set current_Status = 'DISCREPANCY POOL',discripancyreason='Incorrect Account Number',flag='D',remark='Discrepancy',finalRemark='Discrepancy' \r\n"
 					+ " WHERE bankaccno LIKE '%[A-Za-z]%' and finalRemark not in ('No Mandate','Other than COI')");
-			
-			jdbctemplate.update("update [payout].[dbo].[payoutfile] set current_Status = 'DATA ENTRY POOL',  flag='Y',discripancyreason='IFSC Code Not Found',remark='DataEntryPool',finalRemark = 'DataEntryPool' WHERE  ifsccode is null and finalRemark not in ('No Mandate','Other than COI')");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[payoutfile] set current_Status = 'DATA ENTRY POOL',  flag='Y',discripancyreason='IFSC Code Not Found',remark='DataEntryPool',finalRemark = 'DataEntryPool' WHERE  ifsccode is null and finalRemark not in ('No Mandate','Other than COI')");
 
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set finalRemark = 'Discrepancy' where remark='Discrepancy'");
@@ -701,7 +700,6 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update payoutfile set current_Status = 'DATA ENTRY POOL',  flag='Y', remark='DataEntryPool',finalRemark=null where Contract_Status in ('MWPA Case' , 'Death Case')  and remark not in('No Action','No Mandate')");
 
-		
 			// ==================New Data entry spool query added on 22-10-2024
 			// END======================================
 
@@ -714,24 +712,70 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 		if (T_30Flag.equals("N")) {
 
-
 			jdbctemplate.update(
 					"update a set a.baseNonBase=b.fileName from [payout].[dbo].[payoutfile] a, [payout].[dbo].[ClientMergerRawData] b where a.contractno=b.policyNo and a.maturitydate=b.payoutdate");
-			
-			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_payoutfileT30] \r\n"
-					+ "([contractno], [maturitydate], [type], [appno], [truefasle], [mandaterefno], [reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], [newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], [trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], [rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], [mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], [source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], [recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], [bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag],[remark], [namediscripancy], [discripancyreason], [status], [finalRemark], [assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], [Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], [sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], [finaldisreason], [updateflag], [PayinPayoutRemark])\r\n"
-					+ "SELECT \r\n"
-					+ " [contractno], [maturitydate], [type], [appno],[truefasle], [mandaterefno], [reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], [newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], [trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], [rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], [mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], [source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], [recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], [bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag],[remark], [namediscripancy], [discripancyreason], [status], [finalRemark], [assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], [Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], [sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], [finaldisreason], [updateflag], [PayinPayoutRemark] \r\n"
-					+ "FROM \r\n" + "    [payout].[dbo].[payoutfile] c \r\n" + "WHERE \r\n" + "    NOT EXISTS (\r\n"
-					+ "        SELECT 1 \r\n" + "        FROM [payout].[dbo].[tbl_payoutfileT30] s \r\n"
-					+ "        WHERE s.contractno = c.contractno \r\n"
-					+ "        AND TRY_CONVERT(date,maturitydate,105) != '" + DateT01 + "'\r\n" + "    ) \r\n"
-					+ " and (c.baseNonBase IS NULL OR baseNonBase = 'Base file') AND \r\n"
-					+ "    TRY_CONVERT(date,maturitydate,105) ='" + DateT01 + "'");
-			
-		
 
-			
+//			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_payoutfileT30] \r\n"
+//					+ "([contractno], [maturitydate], [type], [appno], [truefasle], [mandaterefno], [reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], [newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], [trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], [rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], [mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], [source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], [recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], [bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag],[remark], [namediscripancy], [discripancyreason], [status], [finalRemark], [assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], [Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], [sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], [finaldisreason], [updateflag], [PayinPayoutRemark])\r\n"
+//					+ "SELECT \r\n"
+//					+ " [contractno], [maturitydate], [type], [appno],[truefasle], [mandaterefno], [reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], [newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], [trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], [rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], [mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], [source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], [recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], [bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag],[remark], [namediscripancy], [discripancyreason], [status], [finalRemark], [assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], [Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], [sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], [finaldisreason], [updateflag], [PayinPayoutRemark] \r\n"
+//					+ "FROM \r\n" + "    [payout].[dbo].[payoutfile] c \r\n" + "WHERE \r\n" + "    NOT EXISTS (\r\n"
+//					+ "        SELECT 1 \r\n" + "        FROM [payout].[dbo].[tbl_payoutfileT30] s \r\n"
+//					+ "        WHERE s.contractno = c.contractno \r\n"
+//					+ "        AND TRY_CONVERT(date,maturitydate,105) != '" + DateT01 + "'\r\n" + "    ) \r\n"
+//					+ " and (c.baseNonBase IS NULL OR baseNonBase = 'Base file') AND \r\n"
+//					+ "    TRY_CONVERT(date,maturitydate,105) ='" + DateT01 + "'");
+
+//			have to add it after Mail Conformation on The issue has been temporarily resolved mail.  
+
+			jdbctemplate.update(
+
+					"INSERT INTO [payout].[dbo].[tbl_payoutfileT30] "
+							+ "([contractno], [maturitydate], [type], [appno], [truefasle], [mandaterefno], "
+							+ "[reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], "
+							+ "[newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], "
+							+ "[trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], "
+							+ "[rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], "
+							+ "[mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], "
+							+ "[source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], "
+							+ "[recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], "
+							+ "[bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag], "
+							+ "[remark], [namediscripancy], [discripancyreason], [status], [finalRemark], "
+							+ "[assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], "
+							+ "[Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], "
+							+ "[sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], "
+							+ "[finaldisreason], [updateflag], [PayinPayoutRemark]) "
+
+							+ "SELECT " + "[contractno], [maturitydate], [type], [appno], [truefasle], [mandaterefno], "
+							+ "[reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], "
+							+ "[newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], "
+							+ "[trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], "
+							+ "[rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], "
+							+ "[mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], "
+							+ "[source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], "
+							+ "[recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], "
+							+ "[bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag], "
+							+ "[remark], [namediscripancy], [discripancyreason], [status], [finalRemark], "
+							+ "[assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], "
+							+ "[Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], "
+							+ "[sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], "
+							+ "[finaldisreason], [updateflag], [PayinPayoutRemark] "
+
+							+ "FROM [payout].[dbo].[payoutfile] c "
+
+							+ "WHERE NOT EXISTS ( " + "    SELECT 1 " + "    FROM [payout].[dbo].[tbl_payoutfileT30] s "
+							+ "    WHERE s.contractno = c.contractno "
+							+ "    AND TRY_CONVERT(date, s.maturitydate, 105) "
+							+ "        = TRY_CONVERT(date, c.maturitydate, 105) " + ") "
+
+							+ "AND (c.baseNonBase IS NULL OR c.baseNonBase = 'Base file') "
+
+							+ "AND TRY_CONVERT(date, c.maturitydate, 105) = '" + DateT01 + "'"
+
+			);
+
+//			System.out.println("date "+DateT01);
+
 //			have to add it after Mail Conformation on The issue has been temporarily resolved mail.  
 
 //			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_payoutfileT30] (\r\n"
@@ -778,9 +822,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update a set a.appno = b.applicationno,a.clientnumber = b.customerclientno,a.custfullname=b.custfullname from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[basic_dT30] b where a.contractno=b.contractno");
 
-			jdbctemplate.update( 
+			jdbctemplate.update(
 					"update a set a.calldesc30 = b.calldesc,a.recvd30 = b.recvdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[epmt30] b where b.flag='Y' and a.contractno=b.policyno");
-
 
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set [epmac] = (select TOP 1 CASE when CHARINDEX('Account NO:',calldesc30)> 0 then REVERSE(LEFT(REVERSE(calldesc30),CHARINDEX(':',REVERSE(calldesc30))-1)) else 'NA' end from [payout].[dbo].[tbl_payoutfileT30] acc where tbl_payoutfileT30.contractno = acc.contractno)");
@@ -788,7 +831,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"UPDATE pf SET pf.[epmac] = CASE WHEN CHARINDEX('Account NO:', acc.calldesc30) > 0 THEN REVERSE(LEFT(REVERSE(acc.calldesc30), CHARINDEX(':', REVERSE(acc.calldesc30)) - 1)) ELSE 'NA' END FROM [payout].[dbo].[tbl_payoutfileT30] pf INNER JOIN [payout].[dbo].[tbl_payoutfileT30] acc ON pf.contractno = acc.contractno WHERE pf.epmac IS NULL");
 
-			jdbctemplate.update(//tmod30
+			jdbctemplate.update(// tmod30
 					"update a set a.mandaterefno30=b.mandateref,a.reqntype30=b.reqntype,a.effectivedate30=b.effdate,a.bankacc30=b.bankacc,a.T30_AccNo=b.modify_banckAccNo,a.mandatestatus30=b.mandatestatus from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR1T30] b where a.contractno=b.contractno");
 
 //			jdbctemplate.update(
@@ -797,10 +840,9 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //	jdbctemplate.update(  //changes done
 //			"update a set a.mandaterefno=b.mandateref,a.reqntype=b.reqntype,a.effectivedate=b.effdate,a.bankacc=b.bankacc,a.T30_AccNo=b.modify_banckAccNo,a.mandatestatus=b.mandatestatus from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR1T30] b where a.contractno=b.contractno and b.flag='Y'");
 
-			jdbctemplate.update(  //modT30
+			jdbctemplate.update( // modT30
 					"update a set a.ifsccode30 = b.ifsc from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum");
 
-			
 			jdbctemplate.update(
 					" update a set a.mandaterefno = b.mandateref from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.mandaterefno is null");
 
@@ -810,7 +852,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //			jdbctemplate.update(
 //					"update a set a.bankacc = b.bankkey from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.bankacc is null");
 
-			//changes 10-01-2026
+			// changes 10-01-2026
 			jdbctemplate.update(
 					"update a set a.effectivedate30 = b.effdate from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[payinpayoutdetailsR2T30] b where a.contractno=b.chdrnum and a.effectivedate30 is null");
 
@@ -839,8 +881,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //			jdbctemplate.update(
 //					"update a set a.ifsccode = b.ifscCode from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[NM_Code_List] b where a.bankacc=b.NM_Code and  convert(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
-			
-			jdbctemplate.update(  //TMode30
+
+			jdbctemplate.update( // TMode30
 					"update a set a.ifsccode30 = b.ifscCode from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[NM_Code_List] b where a.bankacc30=b.NM_Code and  convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
@@ -848,12 +890,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.nmcode30 = b.NM_Code from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[NM_Code_List] b where a.ifsccode30=b.ifscCode and  convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			
 //			jdbctemplate.update(
 //					"update a set a.ifsccode = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[BankCredentials] b where a.bankacc=b.[Nm Code] and  convert(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
-			
-			jdbctemplate.update(  //Tmod30
+
+			jdbctemplate.update( // Tmod30
 					"update a set a.ifsccode30 = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[tbl_payoutfileT30] a,[payout].[dbo].[BankCredentials] b where a.bankacc30=b.[Nm Code] and  convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
@@ -1010,21 +1051,20 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='OK TO PROCESS',current_Status='REONE DONE',T30_finalRemarks = 'OK TO PROCESS ONE RS',T30_Flag='N'  WHERE  LTRIM(RTRIM(custfullname)) = LTRIM(RTRIM(T30_sheet_BeneName)) and  T30_Remarks is null and recvd30  is null and T30_Flag2='Y' and convert(date,maturitydate,105)='"
 							+ DateT01 + "'");
-			
+
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='Need To Be Check',current_Status='REONE PENDING',T30_Flag='N'  WHERE  LTRIM(RTRIM(custfullname)) != LTRIM(RTRIM(T30_sheet_BeneName)) and  T30_Remarks is null and recvd30  is null and T30_Flag2='Y' and convert(date,maturitydate,105)='"
 							+ DateT01 + "'");
-			
+
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks ='Partial OK' , [current_Status] = 'REONE PENDING' , T30_Flag='N'  WHERE (SUBSTRING(custfullname,LEN(custfullname)-5,LEN(custfullname)) = SUBSTRING(T30_sheet_BeneName,LEN(T30_sheet_BeneName)-5,LEN(T30_sheet_BeneName)) or SUBSTRING(custfullname,0,7) = SUBSTRING(T30_sheet_BeneName,0,7) or SUBSTRING(T30_sheet_BeneName,0,LEN(T30_sheet_BeneName)/2) = SUBSTRING(custfullname,0,LEN(custfullname)/2))  and T30_Remarks is null and convert(date,maturitydate,105)='"
 							+ DateT01 + "'");
-			
 
 			jdbctemplate.update(" update [payout].[dbo].[tbl_payoutfileT30] set\r\n"
 					+ " T30_Remarks = 'DataEntryPool' , current_Status = 'DATA ENTRY POOL' ,\r\n"
 					+ " T30_finalRemarks = 'DATA ENTRY POOL' , T30_Flag='N'\r\n"
 					+ " where LTRIM(RTRIM(custfullname)) = LTRIM(RTRIM(T30_sheet_BeneName))  and T30_Remarks='Partial OK' and remark='DataEntryPool'\r\n"
-				    + " and convert(date,maturitydate,105)='" + DateT01 + "'");
+					+ " and convert(date,maturitydate,105)='" + DateT01 + "'");
 
 			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks = 'Need To Be Check' , T30_Flag='N'  , [current_Status] = 'REONE PENDING' where custfullname != LOWER(T30_sheet_BeneName) and T30_Remarks is null and convert(date,maturitydate,105)='"
@@ -1081,7 +1121,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"UPDATE [payout].[dbo].[tbl_payoutfileT30] SET T30_Remarks = 'OK TO PROCESS',  T30_finalRemarks = 'OK TO PROCESS ONE RS', T30_Flag = 'Y',T30_assignto = 'System Done' WHERE\r\n"
 							+ " (bankaccno IS NOT NULL AND bankaccno != '') \r\n"
 							+ " AND (T30_AccNo != '' AND T30_AccNo IS NOT NULL) \r\n"
-							+ " AND (bankaccno = T30_AccNo)\r\n" + " AND (recvd30 = '' OR recvd30 IS NULL) and remark='OK TO PROCESS'\r\n"
+							+ " AND (bankaccno = T30_AccNo)\r\n"
+							+ " AND (recvd30 = '' OR recvd30 IS NULL) and remark='OK TO PROCESS'\r\n"
 							+ " AND convert(date,maturitydate,105) = '" + DateT01 + "'");
 
 			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks = 'Discrepancy' ,\r\n"
@@ -1125,43 +1166,55 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks = 'One Rs Not Found' where T30_sheet_BeneName is NULL and T30_AccNo is not null and reqntype not in ('A','9','1') and convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-		
 //			jdbctemplate.update(
 //					"update [payout].[dbo].[tbl_payoutfileT30] set T30_discripancyreason = discripancyreason where T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			//Mod30
-			
-			jdbctemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT30] SET [ifsccode30] = 'ICIC000' + LEFT([T30_AccNo], 4) WHERE [ifsccode30] LIKE '%ICIC%' AND [reqntype30] = '5' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			// Mod30
 
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks=finalRemark where finalRemark='Other than COI' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='Refer To IPRU',T30_discripancyreason='Ac No Details Mismatched' where calldesc30 is null and recvd30 is null and finalRemark='No Mandate' and [T30_AccNo] is not null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='Refer To IPRU',T30_discripancyreason='Ac No Details Mismatched' where calldesc30 is null and recvd30 is null and finalRemark='OK TO PROCESS' and [T30_AccNo]!=bankaccno  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-
-			
-//			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT30] set  T30_Remarks='OK TO PROCESS' where  calldesc30 is null and recvd is null and [T30_AccNo]=bankaccno and [ifsccode30]=ifsccode and T30_onersaccno=[T30_AccNo] and onersaccno=[T30_AccNo] and  finalRemark='OK TO PROCESS' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT30] set  T30_Remarks='OK TO PROCESS' where  calldesc30 is null and recvd30 is null and [T30_AccNo]=bankaccno and T30_onersaccno=[T30_AccNo] and onersaccno=[T30_AccNo] and  finalRemark='OK TO PROCESS' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-
-			
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks=finalRemark,T30_discripancyreason = discripancyreason where finalRemark like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			
-			
-			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='EMP Call Log' where [recvd30] is not null and [calldesc30] is not  null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+					"UPDATE [payout].[dbo].[tbl_payoutfileT30] SET [ifsccode30] = 'ICIC000' + LEFT([T30_AccNo], 4) WHERE [ifsccode30] LIKE '%ICIC%' AND [reqntype30] = '5' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
-			//change 03-11-2025
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks=finalRemark where finalRemark='Other than COI' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='Refer To IPRU',T30_discripancyreason='Ac No Details Mismatched' where calldesc30 is null and recvd30 is null and finalRemark='No Mandate' and [T30_AccNo] is not null and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='Refer To IPRU',T30_discripancyreason='Ac No Details Mismatched' where calldesc30 is null and recvd30 is null and finalRemark='OK TO PROCESS' and [T30_AccNo]!=bankaccno  and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+//			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT30] set  T30_Remarks='OK TO PROCESS' where  calldesc30 is null and recvd is null and [T30_AccNo]=bankaccno and [ifsccode30]=ifsccode and T30_onersaccno=[T30_AccNo] and onersaccno=[T30_AccNo] and  finalRemark='OK TO PROCESS' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+
+			jdbctemplate.update(
+					"update  [payout].[dbo].[tbl_payoutfileT30] set  T30_Remarks='OK TO PROCESS' where  calldesc30 is null and recvd30 is null and [T30_AccNo]=bankaccno and T30_onersaccno=[T30_AccNo] and onersaccno=[T30_AccNo] and  finalRemark='OK TO PROCESS' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks=finalRemark,T30_discripancyreason = discripancyreason where finalRemark like 'Dis%' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update  [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks='EMP Call Log' where [recvd30] is not null and [calldesc30] is not  null and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			// change 03-11-2025
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30]  set T30_Remarks='No Mandate',[newifsc]=null where finalRemark='Discrepancy' and recvd30 is null and calldesc30 is null and [T30_AccNo] is null  and ifsccode30 is null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30]  set T30_Remarks='No Mandate',[newifsc]=null where recvd30 is null and calldesc30 is null and [T30_AccNo] is null  and ifsccode30 is null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30]  set T30_Remarks='No Mandate',[newifsc]=null where recvd30 is null and calldesc30 is null and [T30_AccNo] is null  and ifsccode30 is null and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_discripancyreason=null where T30_Remarks='No Mandate' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks = 'Discrepancy',[current_Status] = 'DISCREPANCY POOL',T30_finalRemarks = 'Discrepancy', T30_discripancyreason='Incorrect Account Number' where T30_AccNo LIKE '%[A-Za-z]%' and [recvd30] is  null and calldesc30 is null  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set T30_discripancyreason=null where T30_Remarks='No Mandate' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT30] set T30_Remarks = 'Discrepancy',[current_Status] = 'DISCREPANCY POOL',T30_finalRemarks = 'Discrepancy', T30_discripancyreason='Incorrect Account Number' where T30_AccNo LIKE '%[A-Za-z]%' and [recvd30] is  null and calldesc30 is null  and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
- 
 			jdbctemplate.update("");
 		}
 		// ==========================================================================================================================
@@ -1592,7 +1645,8 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ "    T30_KYCName, T30_namediscripancy, T30_onersaccno, T30_onersifsc, T30_ProcessDate, T30_Remarks,\r\n"
 					+ "    T30_sheet_BeneName, T30_SheetUplDate, detachment_status, detachment_done_flag,\r\n"
 					+ "    MakerCheckerStatus, checkername, Tagging, Contract_Status, productcode, statcode,\r\n"
-					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus,calldesc30,recvd30\r\n" + ")\r\n" + "SELECT \r\n"
+					+ "    bank_details_remark_Mandate, jobDate, attachDetachStatus,calldesc30,recvd30\r\n" + ")\r\n"
+					+ "SELECT \r\n"
 					+ "    contractno, maturitydate,ifsccode30,type, appno, calldesc, recvd, epmac, truefasle, mandaterefno,\r\n"
 					+ "    reqntype, effectivedate, bankacc, bankaccno, mandatestatus, ifsccode, newifsc, type1,\r\n"
 					+ "    mode, nmcode, deathdate, srcebus, trusteeclientid, trusteename, assigneeid, assigneename,\r\n"
@@ -1622,8 +1676,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ "FROM [payout].[dbo].[tbl_payoutfileT04] s \r\n" + "WHERE s.contractno = c.contractno \r\n"
 					+ "AND TRY_CONVERT(date,maturitydate,105) != '" + DateT01 + "'  ) \r\n" + "and\r\n"
 					+ "TRY_CONVERT(DATE, maturitydate, 105) = '" + DateT01 + "'");
-			
-			
+
 //			jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_payoutfileT30] \r\n"
 //					+ "([contractno], [maturitydate], [type], [appno], [truefasle], [mandaterefno], [reqntype], [effectivedate], [bankacc], [bankaccno], [mandatestatus], [ifsccode], [newifsc], [type1], [mode], [nmcode], [deathdate], [srcebus], [trusteeclientid], [trusteename], [assigneeid], [assigneename], [clientnumber], [custfullname], [rs1name], [onersifsc], [onersaccno], [bank_status], [bank_remark], [micrcode], [mergeifsc], [bankname], [branchname], [custname], [onersname], [callid], [source], [subtype], [Hold_Date], [Till_Date], [Hold_Ageing], [Calltype], [recvdby], [Hold_Calldesc], [ownership], [Department], [Holdflag], [kyc_name], [bankProof_Name], [appLockedDate], [len_AccNo], [current_Status], [RepatFlag],[remark], [namediscripancy], [discripancyreason], [status], [finalRemark], [assignto], [flag], [processdate], [upl_date], [upl_name], [len_IfscCode], [Bank_Proof], [count], [dateflag], [epmCustnameT1], [ClientNo], [sheet_BeneName], [setdiscrepancy], [nrenro], [SheetUplDate], [finaldisreason], [updateflag], [PayinPayoutRemark])\r\n"
 //					+ "SELECT \r\n"
@@ -1650,10 +1703,9 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update a set a.mandaterefno=b.mandateref,a.reqntype04=b.reqntype,a.effectivedate04=b.effdate,a.bankacc04=b.bankacc,a.T04_AccNo=b.modify_banckAccNo,a.mandatestatus04=b.mandatestatus from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[payinpayoutdetailsR1T04] b where a.contractno=b.contractno and b.flag='Y'");
 
-			jdbctemplate.update(  
+			jdbctemplate.update(
 					"update a set a.ifsccode04 = b.ifsc from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[payinpayoutdetailsR2T04] b where a.contractno=b.chdrnum");
-			
-			
+
 			jdbctemplate.update(
 					"update a set a.mandaterefno = b.mandateref from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[payinpayoutdetailsR2T04] b where a.contractno=b.chdrnum and a.mandaterefno is null");
 
@@ -1685,11 +1737,10 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //			jdbctemplate.update(
 //					"update a set a.ifsccode = b.ifscCode from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[NM_Code_List] b where a.bankacc=b.NM_Code and  convert(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
-			
+
 			jdbctemplate.update(
 					"update a set a.ifsccode04 = b.ifscCode from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[NM_Code_List] b where a.bankacc04=b.NM_Code and  convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
-
 
 			jdbctemplate.update(
 					"update a set a.nmcode04 = b.NM_Code from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[NM_Code_List] b where a.ifsccode04=b.ifscCode and  convert(date,maturitydate,105) = '"
@@ -1698,7 +1749,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //			jdbctemplate.update(
 //					"update a set a.ifsccode = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[BankCredentials] b where a.bankacc=b.[Nm Code] and  convert(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
-			
+
 			jdbctemplate.update(
 					"update a set a.ifsccode04 = b.[Ifsc Code],a.bankname=b.[Bank Name],a.branchname=b.[branch name],a.micrcode=b.[Micr Code] from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[BankCredentials] b where a.bankacc04=b.[Nm Code] and  convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
@@ -1715,12 +1766,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.deathdate = b.deathdate,a.srcebus=b.srcebus,a.statcode=b.statcode from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[glregqueryR1T04] b where a.contractno=b.contractno and  convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			//add query 17-09-2025
+			// add query 17-09-2025
 			jdbctemplate.update(
 					"update a set a.Contract_Status='MWPA Case'  from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[glregqueryR1T04] b where a.contractno=b.contractno  and  b.srcebus='MW' and  convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			
 //			jdbctemplate.update( //query close by 17-09-2025
 //					"update a set a.trusteeclientid = b.clntnum from [payout].[dbo].[tbl_payoutfileT04] a,[payout].[dbo].[glregqueryR4] b where a.contractno=b.chdrnum and  convert(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
@@ -1856,7 +1906,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //					+ " AND DATEDIFF(DAY, CONVERT(date, recvd, 105), CONVERT(date,CONVERT(date, maturitydate, 105), 23)) > 90 \r\n"
 //					+ " AND CONVERT(DATE, maturitydate, 105) = '" + DateT01 + "'");
 
-			//changes 
+			// changes
 			jdbctemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT04] \r\n" + "SET  \r\n"
 					+ " T04_Remarks = 'Ok To Process',\r\n" + " [current_Status] = 'REONE DONE', \r\n"
 					+ " T04_finalRemarks = 'OK TO PROCESS ONE RS',\r\n" + " T04_Flag = 'N',\r\n"
@@ -1865,7 +1915,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					+ " AND (maturitydate != '' OR maturitydate IS NOT NULL)\r\n"
 					+ " AND DATEDIFF(DAY, CONVERT(date, recvd04, 105), CONVERT(date,CONVERT(date, maturitydate, 105), 23)) > 90 \r\n"
 					+ " AND CONVERT(DATE, maturitydate, 105) = '" + DateT01 + "'");
-			
+
 			jdbctemplate.update(
 					" update [payout].[dbo].[tbl_payoutfileT04]  SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS' , T04_assignto = 'System Done' where T04_AccNo = epmac and custfullname =  T04_sheet_BeneName and T04_bank_remark = 'Transaction Success'  and  convert(date,maturitydate,105)='"
 							+ DateT01 + "'");
@@ -1911,8 +1961,6 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //					"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'Need To Be Check' , T04_Flag='N'  , [current_Status] = 'REONE PENDING' where LEFT(custfullname, 1) != LEFT(T04_sheet_BeneName, 1) and custfullname != LOWER(T04_sheet_BeneName) and T04_Remarks != 'Ok To Process' and  convert(date,maturitydate,105)='"
 //							+ DateT01 + "'");
 
-			
-			
 //			jdbctemplate.update(  //close by 17-09-2025
 //					"update [payout].[dbo].[tbl_payoutfileT04] set clientnumber = trusteeclientid where trusteeclientid is not null");
 
@@ -1920,7 +1968,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //					"update [payout].[dbo].[tbl_payoutfileT04] set custfullname = trusteename where trusteename is not null and convert(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
 //
-			jdbctemplate.update( 
+			jdbctemplate.update(
 					"update [payout].[dbo].[tbl_payoutfileT04] set deathdate='-' where deathdate='99999999' and convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
@@ -2007,7 +2055,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y', T04_assignto = 'System Done' WHERE  T30_AccNo = T04_AccNo and T04_AccNo = epmac and convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			jdbctemplate.update(//change 
+			jdbctemplate.update(// change
 					"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET T04_Remarks = 'Ok To Process',  T04_finalRemarks = 'OK TO PROCESS ONE RS', T04_Flag = 'Y',T04_assignto = 'System Done' WHERE  \r\n"
 							+ " (T30_AccNo IS NOT NULL AND T30_AccNo != '')  \r\n"
 							+ " AND (T04_AccNo != '' AND T04_AccNo IS NOT NULL)  \r\n"
@@ -2072,50 +2120,66 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks = 'One Rs Not Found' where T04_sheet_BeneName is NULL and T04_AccNo is not null and reqntype not in ('A','9','1') and convert(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			//T04 MOD
-			
-			jdbctemplate.update("UPDATE [payout].[dbo].[tbl_payoutfileT04] SET [ifsccode04] = 'ICIC000' + LEFT([T04_AccNo], 4) WHERE [ifsccode04] LIKE '%ICIC%' AND [reqntype04] = '5' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			// T04 MOD
 
-			
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks='Other than COI',T04_finalRemarks='Other than COI' where T30_Remarks='Other than COI' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-
-		    jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='Refer To IPRU',T04_Remarks='Refer To IPRU',T04_discripancyreason='Ac No Details Mismatched' where calldesc04 is null and recvd04 is null and T30_Remarks='No Mandate' and [T04_AccNo] is not null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='Refer To IPRU',T04_Remarks='Refer To IPRU',T04_discripancyreason='Ac No Details Mismatched' where calldesc04 is null and recvd04 is null and T30_Remarks='OK TO PROCESS' and [T04_AccNo]!=T30_AccNo  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-
-			
-            jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set  T04_finalRemarks='OK TO PROCESS',T04_Remarks='OK TO PROCESS' where  calldesc04 is null and recvd04 is null and  [T04_AccNo]=[T30_AccNo] and [ifsccode30]=ifsccode04 and T04_onersaccno=T04_AccNo  and  T30_Remarks='OK TO PROCESS' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
 			jdbctemplate.update(
-					"update [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks,T04_discripancyreason=T30_discripancyreason where T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			
+					"UPDATE [payout].[dbo].[tbl_payoutfileT04] SET [ifsccode04] = 'ICIC000' + LEFT([T04_AccNo], 4) WHERE [ifsccode04] LIKE '%ICIC%' AND [reqntype04] = '5' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
-			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04] is not null and [calldesc04] is not  null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-	
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT04] set T04_Remarks='Other than COI',T04_finalRemarks='Other than COI' where T30_Remarks='Other than COI' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='Refer To IPRU',T04_Remarks='Refer To IPRU',T04_discripancyreason='Ac No Details Mismatched' where calldesc04 is null and recvd04 is null and T30_Remarks='No Mandate' and [T04_AccNo] is not null and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='Refer To IPRU',T04_Remarks='Refer To IPRU',T04_discripancyreason='Ac No Details Mismatched' where calldesc04 is null and recvd04 is null and T30_Remarks='OK TO PROCESS' and [T04_AccNo]!=T30_AccNo  and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update  [payout].[dbo].[tbl_payoutfileT04] set  T04_finalRemarks='OK TO PROCESS',T04_Remarks='OK TO PROCESS' where  calldesc04 is null and recvd04 is null and  [T04_AccNo]=[T30_AccNo] and [ifsccode30]=ifsccode04 and T04_onersaccno=T04_AccNo  and  T30_Remarks='OK TO PROCESS' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks,T04_discripancyreason=T30_discripancyreason where T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04] is not null and [calldesc04] is not  null and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
 			// changes query for 11-12-2025
-			jdbctemplate.update("update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks where [recvd04]=recvd30 and [calldesc04]=calldesc30  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			jdbctemplate.update(
+					"update  [payout].[dbo].[tbl_payoutfileT04] set T04_finalRemarks=T30_Remarks,T04_Remarks=T30_Remarks where [recvd04]=recvd30 and [calldesc04]=calldesc30  and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='EMP Call Log',T04_Remarks='EMP Call Log' where [recvd04]=recvd30 and [calldesc04]=calldesc30 and T30_Remarks like 'Dis%' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='No Mandate',T04_Remarks='No Mandate' where T30_finalRemarks='Discrepancy' and recvd is null and calldesc is null and [T04_AccNo] is null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
 
 //			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='No Mandate',T04_Remarks='No Mandate' where recvd is null and calldesc is null and [T04_AccNo] is null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='No Mandate',T04_Remarks='No Mandate',ifsccode04=null where T30_Remarks in ('Discrepancy','No Mandate') and recvd04 is null and calldesc04 is null and [T04_AccNo] is null  and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT04]  set T04_finalRemarks='No Mandate',T04_Remarks='No Mandate',ifsccode04=null where T30_Remarks in ('Discrepancy','No Mandate') and recvd04 is null and calldesc04 is null and [T04_AccNo] is null  and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
-			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT04] set T04_discripancyreason=null where T04_Remarks='No Mandate' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			jdbctemplate.update(
+					"update [payout].[dbo].[tbl_payoutfileT04] set T04_discripancyreason=null where T04_Remarks='No Mandate' and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
-			
-			jdbctemplate.update("update [tbl_payoutfileT04] set T04_Remarks='OK TO PROCESS',T04_finalRemarks='OK TO PROCESS ONE RS' where T30_Remarks='Refer To IPRU' and [custfullname]=T04_sheet_BeneName and  convert(date,maturitydate,105) = '" + DateT01 + "'");
+			jdbctemplate.update(
+					"update [tbl_payoutfileT04] set T04_Remarks='OK TO PROCESS',T04_finalRemarks='OK TO PROCESS ONE RS' where T30_Remarks='Refer To IPRU' and [custfullname]=T04_sheet_BeneName and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
 
-			
-			jdbctemplate.update("update [tbl_payoutfileT04] set T04_Remarks='DataEntryPool',T04_finalRemarks='Data Entry Pool' where T30_Remarks='Refer To IPRU' and [custfullname]!=T04_sheet_BeneName and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			jdbctemplate.update("update [tbl_payoutfileT04] set T04_Remarks='OK TO PROCESS' ,T04_finalRemarks='OK TO PROCESS' where T30_Remarks='OK TO PROCESS' and finalRemark='OK TO PROCESS' and calldesc04 is null and  recvd04 is null and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
-			
+			jdbctemplate.update(
+					"update [tbl_payoutfileT04] set T04_Remarks='DataEntryPool',T04_finalRemarks='Data Entry Pool' where T30_Remarks='Refer To IPRU' and [custfullname]!=T04_sheet_BeneName and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
+			jdbctemplate.update(
+					"update [tbl_payoutfileT04] set T04_Remarks='OK TO PROCESS' ,T04_finalRemarks='OK TO PROCESS' where T30_Remarks='OK TO PROCESS' and finalRemark='OK TO PROCESS' and calldesc04 is null and  recvd04 is null and  convert(date,maturitydate,105) = '"
+							+ DateT01 + "'");
+
 //		jdbctemplate.update(
 //				"update payoutfile set  T04_Flag  = 'Y' where T04_Flag = 'N'  and (T04_Remarks != 'Ok To Process' and T04_Remarks != 'One Rs Not Found' and T04_Remarks != 'No Mandate Found') and convert(date,maturitydate,105)='"+ DateT01 +"'");
 
@@ -2227,12 +2291,10 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update a set a.mandaterefno01=b.mandateref,a.reqntype01=b.reqntype,a.effectivedate01=b.effdate,a.bankacc01=b.bankacc,a.T01_AccNo=b.modify_banckAccNo,a.mandatestatus01=b.mandatestatus from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[payinpayoutdetailsR1T01] b where a.contractno=b.contractno and a.T01_Flag='Y'");
 
-			
-			//new Query add when need 
+			// new Query add when need
 //			jdbctemplate.update(  
 //					"update a set a.ifsccode01 = b.ifsc from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[payinpayoutdetailsR2T01] b where a.contractno=b.chdrnum");
-			
-			
+
 			jdbctemplate.update(
 					"update a set a.mandaterefno01 = b.mandateref from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[payinpayoutdetailsR2T01] b where a.contractno=b.chdrnum and a.mandaterefno01 is null");
 
@@ -2264,9 +2326,6 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.rs1name=b.bankbenname,a.T01_bank_remark=b.bankremarks,a.T01_bank_status=b.bankstatus,a.T01_onersifsc=b.ifsccode,a.T01_onersaccno=b.accountno from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[onersconso] b where a.T01_Flag='Y' and a.T01_AccNo=b.accountno and  TRY_CONVERT(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			
-			
-			
 			jdbctemplate.update(
 					"update a set a.ifsccode01 = b.ifscCode from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[NM_Code_List] b where a.bankacc01=b.NM_Code and  TRY_CONVERT(date,maturitydate,105) = '"
 							+ DateT01 + "'");
@@ -2287,16 +2346,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update [payout].[dbo].[tbl_payoutfileT01] set ifsccode01 = newifsc  where newifsc is not null and  TRY_CONVERT(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			
-			
-			
-			
-			
 			jdbctemplate.update(
 					"update a set a.deathdate = b.deathdate,a.srcebus=b.srcebus,a.statcode=b.statcode from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR1T01] b where a.T01_Flag='Y' and a.contractno=b.contractno and  TRY_CONVERT(date,maturitydate,105) = '"
 							+ DateT01 + "'");
 
-			//query close by 31-01-2026
+			// query close by 31-01-2026
 //			jdbctemplate.update(
 //					"update a set a.trusteeclientid = b.clntnum from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR4] b where a.T01_Flag='Y' and a.contractno=b.chdrnum and  TRY_CONVERT(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
@@ -2309,11 +2363,10 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 //					"update a set a.assigneeid = b.clntnum from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR2T01] b where a.T01_Flag='Y' and  a.contractno=b.contractno and  TRY_CONVERT(date,maturitydate,105) = '"
 //							+ DateT01 + "'");
 
-			
 			jdbctemplate.update(
 					"update a set a.assigneeid = b.clntnum from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR2T01] b where a.contractno=b.contractno and  TRY_CONVERT(date,maturitydate,105) = '"
 							+ DateT01 + "'");
-			
+
 			jdbctemplate.update(
 					"update a set a.assigneename = b.custfullname from [payout].[dbo].[tbl_payoutfileT01] a,[payout].[dbo].[glregqueryR3T01] b where a.assigneeid=b.clientnumber and  TRY_CONVERT(date,maturitydate,105) = '"
 							+ DateT01 + "'");
@@ -2467,21 +2520,20 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set T01_Remarks = 'One Rs Not Found' \r\n"
 					+ " where T01_sheet_BeneName is NULL and T01_AccNo is not null\r\n"
 					+ " and T01_Flag = 'Y' and epmac != 'NA' and  convert(date,maturitydate,105) = '" + DateT01 + "'");
-			
+
 			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set  \r\n"
 					+ " T01_Remarks = 'DataEntryPool' , current_Status = 'DATA ENTRY POOL' ,\r\n"
 					+ " T01_finalRemarks = 'DATA ENTRY POOL'  where T01_Flag = 'Y' and  [recvd04]!=[recvd] and [recvd] is not null  AND "
 					+ " convert(date,maturitydate,105)='" + DateT01 + "'");
-			
+
 			jdbctemplate.update("update [payout].[dbo].[tbl_payoutfileT01] set  \r\n"
 					+ " T01_Remarks = 'DataEntryPool' , current_Status = 'DATA ENTRY POOL' ,\r\n"
 					+ " T01_finalRemarks = 'DATA ENTRY POOL'  where T01_Flag = 'Y' and  [recvd04] is  null  and [recvd] is not null  AND "
 					+ " convert(date,maturitydate,105)='" + DateT01 + "'");
 
-			jdbctemplate.update("update [tbl_payoutfileT01] set T01_finalRemarks=T04_finalRemarks,T01_Remarks=T04_Remarks where [recvd04]=[recvd] and T04_finalRemarks like '%OK TO PROCESS%'");
-			
+			jdbctemplate.update(
+					"update [tbl_payoutfileT01] set T01_finalRemarks=T04_finalRemarks,T01_Remarks=T04_Remarks where [recvd04]=[recvd] and T04_finalRemarks like '%OK TO PROCESS%'");
 
-		
 //			jdbctemplate.update(
 //					"update [payout].[dbo].[tbl_payoutfileT01] set   \r\n"
 //					+ " T01_Remarks = 'DataEntryPool' , current_Status = 'DATA ENTRY POOL' , \r\n"
@@ -2543,16 +2595,11 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	public boolean exepayinfileT30() {
 		return companyinitiatedrepo.exepayinfileT30();
 	}
-	
-	
+
 	@Override
 	public boolean exepayoutfileT30() {
 		return companyinitiatedrepo.exepayoutfileT30();
 	}
-
-	
-
-	
 
 	@Override
 	public boolean exepayoutfileT01() {
@@ -2560,19 +2607,16 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 
 	}
 
-
-
-	
 	@Override
 	public boolean exepayinfileT01() {
 		return companyinitiatedrepo.exepayinfileT01();
 	}
 
-
 	@Override
 	public boolean exepayoutfileT04() {
 		return companyinitiatedrepo.exepayoutfileT04();
 	}
+
 	@Override
 	public boolean exepayinfileT04() {
 		return companyinitiatedrepo.exepayinfileT04();
@@ -2753,11 +2797,5 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 	public boolean exeQueryEmpT_90() {
 		return companyinitiatedrepo.exeQueryEmpT_90();
 	}
-
-	
-	
-
-	
-	
 
 }
