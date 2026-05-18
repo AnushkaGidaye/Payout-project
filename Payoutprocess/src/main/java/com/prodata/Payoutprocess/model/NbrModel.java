@@ -16,7 +16,9 @@ public class NbrModel {
 			MedicalFlag,FinalAmount,Medical,MedicalMailReceived,Remarks,FinalRemark,ThirdPartyCase,StandardRemarks,
 			DelayReason,CallClosedAgeing,DisbursalStatus,Ipru,Holdcallid1,Holdowner1,HoldDate1,CallReceivedBy1,Holdcallid2,
 			Holdowner2,HoldDate2,CallReceivedBy2,Holdcallid3,Holdowner3,Stp,Mode2,AgentCode,PbCases,AccountNo,IfscCode,
-			NmCode,Mode,Re1Checking,Ownership,FirstRemark,LastRemark,Ageing_HHMM,Tot_Ele_DisbursalStatus,PaymentReason,Agentid;
+			NmCode,Mode,Re1Checking,Ownership,FirstRemark,LastRemark,Ageing_HHMM,Tot_Ele_DisbursalStatus,PaymentReason,Agentid,
+			Bankcode,Cordyprn,Vendor,Vendor2,CordyNmCode;
+	        
 
 	/**
 	 * 
@@ -50,6 +52,18 @@ public class NbrModel {
 
 	public void setClosureType(String closureType) {
 		this.closureType = closureType;
+	}
+
+
+
+	public String getCordyNmCode() {
+		return CordyNmCode;
+	}
+
+
+
+	public void setCordyNmCode(String cordyNmCode) {
+		CordyNmCode = cordyNmCode;
 	}
 
 
@@ -1093,14 +1107,66 @@ public class NbrModel {
 		this.PaymentReason = PaymentReason;
 		
 	}
+//	public String getAgentid() {
+//		return Agentid;
+//	}
+//
+//	public void setAgentid(String agentid) {
+//		this.Agentid = Agentid;
+//		
+//	}
 	public String getAgentid() {
-		return Agentid;
+	    return Agentid;
 	}
 
 	public void setAgentid(String agentid) {
-		this.Agentid = Agentid;
-		
+	    this.Agentid = agentid;
 	}
+	
+	public String getBankcode() {
+	    return Bankcode;
+	}
+
+	public void setBankcode(String bankcode) {
+	    this.Bankcode = bankcode;
+	}
+	public String getCordyprn() {
+	    return Cordyprn;
+	}
+
+	public void setCordyprn(String cordyprn) {
+	    this.Cordyprn = cordyprn;
+	}
+//	public String getCordyprn() {
+//	    return Cordyprn;
+//	}
+//
+//	public void setCordyprn(String cordyprn) {
+//	    this.Cordyprn = Cordyprn;
+//	}
+	public String getVendor() {
+		return Vendor;
+	}
+
+	public void setVendor(String vendor) {
+		Vendor = vendor;
+	}
+
+//	public String getVendor2() {
+//		return Vendor2;
+//	}
+//
+//	public void setVendor2(String vendor2) {
+//		Vendor2 = vendor2;
+//	}
+	public String getVendor2() {
+	    return Vendor2;
+	}
+
+	public void setVendor2(String vendor2) {
+	    this.Vendor2 = vendor2;
+	}
+
 	@Override
 	public String toString() {
 		return "NbrModel [srno=" + srno + ", callid=" + callid + ", policyno=" + policyno + ", subtype=" + subtype
@@ -1123,84 +1189,200 @@ public class NbrModel {
 				+ ", callcategory=" + callcategory + ", owner=" + owner + ", state=" + state
 				+ ", expectedclosuredatetime=" + expectedclosuredatetime + ", days=" + days + ", dayAgeing=" + dayAgeing
 				+ ", escage=" + escage + ", tatstatus=" + tatstatus + ", recvdby=" + recvdby + ", callsourceref="
-				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", CallAlerts="+ CallAlerts +", ContractPolicy_status="
-				+ ContractPolicy_status + ", prn=" + prn + ", prnCreatedDate=" + prnCreatedDate + ", prnauthDate="
-				+ prnauthDate + ", disbursalDT=" + disbursalDT + ", ReprocessPrn=" + ReprocessPrn
-				+ ", reprocessPrnCreationDate=" + reprocessPrnCreationDate + ", authDate=" + authDate
+				+ callsourceref + ", prodcode=" + prodcode + ", nri=" + nri + ", CallAlerts=" + CallAlerts
+				+ ", ContractPolicy_status=" + ContractPolicy_status + ", prn=" + prn + ", prnCreatedDate="
+				+ prnCreatedDate + ", prnauthDate=" + prnauthDate + ", disbursalDT=" + disbursalDT + ", ReprocessPrn="
+				+ ReprocessPrn + ", reprocessPrnCreationDate=" + reprocessPrnCreationDate + ", authDate=" + authDate
 				+ ", disbursalDate=" + disbursalDate + ", assignmentRemark=" + assignmentRemark + ", finalRemarkDate="
 				+ finalRemarkDate + ", CallCloseDate=" + CallCloseDate + ", assignmentDate=" + assignmentDate
 				+ ", channel=" + channel + ", blank=" + blank + ", assigneeGroup=" + assigneeGroup + ", subGroup="
 				+ subGroup + ", Assignee=" + Assignee + ", decision=" + decision + ", cops=" + cops + ", finops1="
 				+ finops1 + ", finops2=" + finops2 + ", pdr=" + pdr + ", closeDesc=" + closeDesc + ", closureType="
-				+ closureType + ", defectReason=" + defectReason + ", ClientIndicator="+ ClientIndicator +","
-				+ ", ContractPolicy=" + ContractPolicy + ", Amount=" + Amount
-                + " MedicalCharges=" + MedicalCharges + ", MedicalFlag=" + MedicalFlag
-                + ", FinalAmount=" + FinalAmount + ", Medical=" + Medical
-                + ", MedicalMailReceived=" + MedicalMailReceived + ", Remarks=" + Remarks
-                + ", FinalRemark=" + FinalRemark + ", ThirdPartyCase=" + ThirdPartyCase
-                + ", StandardRemarks=" + StandardRemarks + ", DelayReason=" + DelayReason
-                + ", CallClosedAgeing=" + CallClosedAgeing + ", DisbursalStatus=" + DisbursalStatus
-                + ", Ipru=" + Ipru + ", Holdcallid1=" + Holdcallid1
-                + ", Holdowner1=" + Holdowner1 + ", HoldDate1=" + HoldDate1
-                + ", CallReceivedBy1=" + CallReceivedBy1 + ", Holdcallid2=" + Holdcallid2
-                + ", Holdowner2=" + Holdowner2 + ", HoldDate2=" + HoldDate2
-                + ", CallReceivedBy2=" + CallReceivedBy2 + ", Holdcallid3=" + Holdcallid3
-                + ", Holdowner3=" + Holdowner3 + ", Stp=" + Stp
-                + ", Mode2=" + Mode2 + ", AgentCode=" + AgentCode
-                + ",PbCases=" + PbCases +", AccountNo=" + AccountNo + ", IfscCode=" + IfscCode
-                + ", NmCode=" + NmCode + ", Mode=" + Mode
-                + ", Re1Checking=" + Re1Checking + ", Ownership=" + Ownership
-                + ", FirstRemark=" + FirstRemark + ", LastRemark=" + LastRemark + ", Ageing_HHMM=" + ", Tot_Ele_DisbursalStatus=" + ", PaymentReason=" + ", Agentid=" + "]";
+				+ closureType + ", defectReason=" + defectReason + ", ClientIndicator=" + ClientIndicator
+				+ ", ContractPolicy=" + ContractPolicy + ", Amount=" + Amount + ", MedicalCharges=" + MedicalCharges
+				+ ", MedicalFlag=" + MedicalFlag + ", FinalAmount=" + FinalAmount + ", Medical=" + Medical
+				+ ", MedicalMailReceived=" + MedicalMailReceived + ", Remarks=" + Remarks + ", FinalRemark="
+				+ FinalRemark + ", ThirdPartyCase=" + ThirdPartyCase + ", StandardRemarks=" + StandardRemarks
+				+ ", DelayReason=" + DelayReason + ", CallClosedAgeing=" + CallClosedAgeing + ", DisbursalStatus="
+				+ DisbursalStatus + ", Ipru=" + Ipru + ", Holdcallid1=" + Holdcallid1 + ", Holdowner1=" + Holdowner1
+				+ ", HoldDate1=" + HoldDate1 + ", CallReceivedBy1=" + CallReceivedBy1 + ", Holdcallid2=" + Holdcallid2
+				+ ", Holdowner2=" + Holdowner2 + ", HoldDate2=" + HoldDate2 + ", CallReceivedBy2=" + CallReceivedBy2
+				+ ", Holdcallid3=" + Holdcallid3 + ", Holdowner3=" + Holdowner3 + ", Stp=" + Stp + ", Mode2=" + Mode2
+				+ ", AgentCode=" + AgentCode + ", PbCases=" + PbCases + ", AccountNo=" + AccountNo + ", IfscCode="
+				+ IfscCode + ", NmCode=" + NmCode + ", Mode=" + Mode + ", Re1Checking=" + Re1Checking + ", Ownership="
+				+ Ownership + ", FirstRemark=" + FirstRemark + ", LastRemark=" + LastRemark + ", Ageing_HHMM="
+				+ Ageing_HHMM + ", Tot_Ele_DisbursalStatus=" + Tot_Ele_DisbursalStatus + ", PaymentReason="
+				+ PaymentReason + ", Agentid=" + Agentid + ", Bankcode=" + Bankcode + ", Cordyprn=" + Cordyprn
+				+ ", Vendor=" + Vendor + ", Vendor2=" + Vendor2 + ", CordyNmCode=" + CordyNmCode + "]";
 	}
 
-	/**
-	 * @param callid
-	 * @param policyno
-	 * @param subtype
-	 * @param ageing
-	 * @param applicationno
-	 * @param customerFullName
-	 * @param custid
-	 * @param recvddatedateformat
-	 * @param holdcallid
-	 * @param holdowner
-	 * @param location1
-	 * @param holdReason
-	 * @param callsource
-	 * @param collectionCheque_Type
-	 * @param holdDate
-	 * @param callLogDate
-	 * @param calltype
-	 * @param callcategory
-	 * @param owner
-	 * @param state
-	 * @param expectedclosuredatetime
-	 * @param days
-	 * @param dayAgeing
-	 * @param escage
-	 * @param tatstatus
-	 * @param recvdby
-	 * @param callsourceref
-	 * @param prodcode
-	 * @param nri
-	 * @param contractPolicy_status
-	 * @param prn
-	 * @param prnCreatedDate
-	 * @param prnauthDate
-	 * @param disbursalDT
-	 * @param reprocessPrn
-	 * @param reprocessPrnCreationDate
-	 * @param authDate
-	 * @param disbursalDate
-	 * @param assignmentRemark
-	 * @param callCloseDate
-	 * @param assignmentDate
-	 * @param channel
-	 */
-	
-	
-	
-	
+
+
+	public NbrModel(String srno, String callid, String policyno, String subtype, String ageing, String applicationno,
+			String customerFullName, String custid, String recvddatedateformat, String holdcallid, String holdflag,
+			String holdsubtype, String holdowner, String location1, String holdReason, String callsource,
+			String contractSuspence_amount, String masterIFSC, String masterNmCode, String clientId, String mICRCode,
+			String collectionReceipt_Number, String collectionReceipt_Date, String pAY_TYPE,
+			String collectionOrig_Amount, String collection_cheque_date, String collection_cheque_number,
+			String collectionCheque_Type, String assignid, String assigneeName, String statusDecision,
+			String current_Status, String holdDate, String remark, String reserve, String accountNumber, String ifsc,
+			String bankname, String paymentMode, String nmcode, String branchName, String instruction,
+			String discrepancyTag, String remarkDate, String checkerId, String calllogDate, String calltype,
+			String callcategory, String owner, String state, String expectedclosuredatetime, String days,
+			String dayAgeing, String escage, String tatstatus, String recvdby, String callsourceref, String prodcode,
+			String nri, String callAlerts, String contractPolicy_status, String prn, String prnCreatedDate,
+			String prnauthDate, String disbursalDT, String reprocessPrn, String reprocessPrnCreationDate,
+			String authDate, String disbursalDate, String assignmentRemark, String finalRemarkDate,
+			String callCloseDate, String assignmentDate, String channel, String blank, String assigneeGroup,
+			String subGroup, String assignee, String decision, String cops, String finops1, String finops2, String pdr,
+			String closeDesc, String closureType, String defectReason, String clientIndicator, String contractPolicy,
+			String amount, String medicalCharges, String medicalFlag, String finalAmount, String medical,
+			String medicalMailReceived, String remarks, String finalRemark, String thirdPartyCase,
+			String standardRemarks, String delayReason, String callClosedAgeing, String disbursalStatus, String ipru,
+			String holdcallid1, String holdowner1, String holdDate1, String callReceivedBy1, String holdcallid2,
+			String holdowner2, String holdDate2, String callReceivedBy2, String holdcallid3, String holdowner3,
+			String stp, String mode2, String agentCode, String pbCases, String accountNo, String ifscCode,
+			String nmCode2, String mode, String re1Checking, String ownership, String firstRemark, String lastRemark,
+			String ageing_HHMM, String tot_Ele_DisbursalStatus, String paymentReason, String agentid, String bankcode,
+			String cordyprn, String vendor, String vendor2, String cordyNmCode) {
+		super();
+		this.srno = srno;
+		this.callid = callid;
+		this.policyno = policyno;
+		this.subtype = subtype;
+		this.ageing = ageing;
+		this.applicationno = applicationno;
+		this.customerFullName = customerFullName;
+		this.custid = custid;
+		this.recvddatedateformat = recvddatedateformat;
+		this.holdcallid = holdcallid;
+		this.holdflag = holdflag;
+		this.holdsubtype = holdsubtype;
+		this.holdowner = holdowner;
+		this.location1 = location1;
+		this.holdReason = holdReason;
+		this.callsource = callsource;
+		this.contractSuspence_amount = contractSuspence_amount;
+		this.masterIFSC = masterIFSC;
+		this.masterNmCode = masterNmCode;
+		this.clientId = clientId;
+		this.mICRCode = mICRCode;
+		this.collectionReceipt_Number = collectionReceipt_Number;
+		this.collectionReceipt_Date = collectionReceipt_Date;
+		this.pAY_TYPE = pAY_TYPE;
+		this.collectionOrig_Amount = collectionOrig_Amount;
+		this.collection_cheque_date = collection_cheque_date;
+		this.collection_cheque_number = collection_cheque_number;
+		this.collectionCheque_Type = collectionCheque_Type;
+		this.assignid = assignid;
+		this.assigneeName = assigneeName;
+		this.statusDecision = statusDecision;
+		this.current_Status = current_Status;
+		this.holdDate = holdDate;
+		this.remark = remark;
+		this.reserve = reserve;
+		this.accountNumber = accountNumber;
+		this.ifsc = ifsc;
+		this.bankname = bankname;
+		this.paymentMode = paymentMode;
+		this.nmcode = nmcode;
+		BranchName = branchName;
+		this.instruction = instruction;
+		DiscrepancyTag = discrepancyTag;
+		this.remarkDate = remarkDate;
+		this.checkerId = checkerId;
+		this.calllogDate = calllogDate;
+		this.calltype = calltype;
+		this.callcategory = callcategory;
+		this.owner = owner;
+		this.state = state;
+		this.expectedclosuredatetime = expectedclosuredatetime;
+		this.days = days;
+		this.dayAgeing = dayAgeing;
+		this.escage = escage;
+		this.tatstatus = tatstatus;
+		this.recvdby = recvdby;
+		this.callsourceref = callsourceref;
+		this.prodcode = prodcode;
+		this.nri = nri;
+		CallAlerts = callAlerts;
+		ContractPolicy_status = contractPolicy_status;
+		this.prn = prn;
+		this.prnCreatedDate = prnCreatedDate;
+		this.prnauthDate = prnauthDate;
+		this.disbursalDT = disbursalDT;
+		ReprocessPrn = reprocessPrn;
+		this.reprocessPrnCreationDate = reprocessPrnCreationDate;
+		this.authDate = authDate;
+		this.disbursalDate = disbursalDate;
+		this.assignmentRemark = assignmentRemark;
+		this.finalRemarkDate = finalRemarkDate;
+		CallCloseDate = callCloseDate;
+		this.assignmentDate = assignmentDate;
+		this.channel = channel;
+		this.blank = blank;
+		this.assigneeGroup = assigneeGroup;
+		this.subGroup = subGroup;
+		Assignee = assignee;
+		this.decision = decision;
+		this.cops = cops;
+		this.finops1 = finops1;
+		this.finops2 = finops2;
+		this.pdr = pdr;
+		this.closeDesc = closeDesc;
+		this.closureType = closureType;
+		this.defectReason = defectReason;
+		ClientIndicator = clientIndicator;
+		ContractPolicy = contractPolicy;
+		Amount = amount;
+		MedicalCharges = medicalCharges;
+		MedicalFlag = medicalFlag;
+		FinalAmount = finalAmount;
+		Medical = medical;
+		MedicalMailReceived = medicalMailReceived;
+		Remarks = remarks;
+		FinalRemark = finalRemark;
+		ThirdPartyCase = thirdPartyCase;
+		StandardRemarks = standardRemarks;
+		DelayReason = delayReason;
+		CallClosedAgeing = callClosedAgeing;
+		DisbursalStatus = disbursalStatus;
+		Ipru = ipru;
+		Holdcallid1 = holdcallid1;
+		Holdowner1 = holdowner1;
+		HoldDate1 = holdDate1;
+		CallReceivedBy1 = callReceivedBy1;
+		Holdcallid2 = holdcallid2;
+		Holdowner2 = holdowner2;
+		HoldDate2 = holdDate2;
+		CallReceivedBy2 = callReceivedBy2;
+		Holdcallid3 = holdcallid3;
+		Holdowner3 = holdowner3;
+		Stp = stp;
+		Mode2 = mode2;
+		AgentCode = agentCode;
+		PbCases = pbCases;
+		AccountNo = accountNo;
+		IfscCode = ifscCode;
+		NmCode = nmCode2;
+		Mode = mode;
+		Re1Checking = re1Checking;
+		Ownership = ownership;
+		FirstRemark = firstRemark;
+		LastRemark = lastRemark;
+		Ageing_HHMM = ageing_HHMM;
+		Tot_Ele_DisbursalStatus = tot_Ele_DisbursalStatus;
+		PaymentReason = paymentReason;
+		Agentid = agentid;
+		Bankcode = bankcode;
+		Cordyprn = cordyprn;
+		Vendor = vendor;
+		Vendor2 = vendor2;
+		CordyNmCode = cordyNmCode;
+	}
+
+
+
 	public NbrModel(String recvddatedateformat, String callLogDate, String calltype, String subtype,
 			String callcategory, String callid, String policyno, String owner, String callsource, String location1,
 			String state, String custid, String applicationno, String expectedclosuredatetime, String days,
@@ -1316,10 +1498,10 @@ public class NbrModel {
 		this.closureType = closureType;
 		this.defectReason = defectReason;
 	}
-	
-	
 
-	
+
+
+
 	
 	/**
 	 * @param blank

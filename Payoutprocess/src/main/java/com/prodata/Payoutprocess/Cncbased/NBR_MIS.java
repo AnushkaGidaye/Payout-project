@@ -105,20 +105,7 @@ public class NBR_MIS implements ExportProcessor {
 		XSSFCell headerCell58 = rowHeader.createCell(57);
 		XSSFCell headerCell59 = rowHeader.createCell(58);
 		XSSFCell headerCell60 = rowHeader.createCell(59);
-	//	XSSFCell headerCell61 = rowHeader.createCell(60);
-	//	XSSFCell headerCell62 = rowHeader.createCell(61);
-//		XSSFCell headerCell63 = rowHeader.createCell(62);
-//		XSSFCell headerCell64 = rowHeader.createCell(63);
-//		XSSFCell headerCell65 = rowHeader.createCell(64);
-//		XSSFCell headerCell66 = rowHeader.createCell(65);
-//		XSSFCell headerCell67 = rowHeader.createCell(66);
-//		XSSFCell headerCell68 = rowHeader.createCell(67);
-//		XSSFCell headerCell69 = rowHeader.createCell(68);
-//		XSSFCell headerCell70 = rowHeader.createCell(69);
-//		XSSFCell headerCell71 = rowHeader.createCell(70);
-//		XSSFCell headerCell72 = rowHeader.createCell(71);
-		
-		//		XSSFCell headerCell19 = rowHeader.createCell(18);
+
         rowHeader.setHeightInPoints(17);          //
 
 		XSSFFont font = workbook.createFont();
@@ -155,7 +142,6 @@ public class NBR_MIS implements ExportProcessor {
 		style1.setBorderRight(BorderStyle.THIN);
 		style1.setBorderLeft(BorderStyle.THIN);
 
-		// ✅ ACTIVE HEADERS (1–61 CONTINUOUS)
 
 		headerCell1.setCellValue("Received Date");
 		headerCell1.setCellStyle(style);
@@ -340,17 +326,6 @@ public class NBR_MIS implements ExportProcessor {
 		headerCell60.setCellValue("Last-Remark");
 		headerCell60.setCellStyle(style);
 
-		// headerCellXX.setCellValue("Call alerts");
-		// headerCellXX.setCellValue("Client indicator");
-		// headerCellXX.setCellValue("REPROCESS-PRN-CREATION-DATE");
-		// headerCellXX.setCellValue("Standard-Remarks");
-		// headerCellXX.setCellValue("Call-closed-Ageing");
-		// headerCellXX.setCellValue("Hold-call-id-2");
-		// headerCellXX.setCellValue("Hold-Ownership-2");
-		// headerCellXX.setCellValue("Call-Received-By");
-		// headerCellXX.setCellValue("Hold-call-id-3");
-		// headerCellXX.setCellValue("Hold-Ownership-3");
-								
 		
 		List<NbrModel> transactionList = NbrRepo.NBRnewMISFile(startdate, enddate);
         for (int row = 1; row <= transactionList.size(); row++) {
@@ -594,7 +569,6 @@ public class NBR_MIS implements ExportProcessor {
 	    sheet.autoSizeColumn(i);
 	}
 
-//	// 👇 phir workbook write
 //	   workbook.write(fileOut);
 
 		Date date = Calendar.getInstance().getTime();
@@ -605,13 +579,13 @@ public class NBR_MIS implements ExportProcessor {
 				 
 //				"//C://Users/DELL/Desktop/branch/MISNBR" + today + ".xlsx")) {
 
-			//	"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
+				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
 			
-			"C:\\NBROUTPUT\\NBR_MIS_" + today + ".xlsx")) {
+		//	"C:\\NBROUTPUT\\NBR_MIS_" + today + ".xlsx")) {
 			workbook.write(outputStream);
 			
-			String fileName ="C:\\\\NBROUTPUT\\\\NBR_MIS_" + today 
-		//	String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
+		//	String fileName ="C:\\\\NBROUTPUT\\\\NBR_MIS_" + today 
+			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
 					+ ".xlsx";
 			
 			File file = new File(fileName);

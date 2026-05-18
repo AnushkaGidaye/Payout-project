@@ -711,7 +711,35 @@ public class NbrRepoImpl implements NbrRepo {
 		});
 
 	}
-	
+
+	@Override
+	public List<NbrModel> NBRFreshcasesFile(String startdate, String enddate) {
+		
+		String sql =
+				"SELECT FORMAT(TRY_CONVERT(date,Recdate),'dd-MMM-yy') AS recvddatedateformat, " +
+				"FORMAT(TRY_CONVERT(date,Calllogdate),'dd-MMM-yy') AS calllogDate, " +
+				"Calltype, Subtype, Callcategory, Callid, Policyno, Owner, Callsource, Location1, State, " +
+				"Custid, Application_no AS applicationno, Days, Day_Ageing AS dayAgeing, Agentid AS agentid, " +
+				"Final_Remarks AS finalRemark, Third_Party_Case AS thirdPartyCase, PB_cases AS pbCases, " +
+				"AssigneeName, CollectionReceipt_Number, pAY_TYPE, CollectionReceipt_Date, " +
+				"CollectionOrig_Amount, Collection_cheque_number, CollectionCheque_Type, " +
+				"BankCode AS bankcode, Amount, Final_Amount AS finalAmount, " +
+				"Medical_charges AS medicalCharges, Medical_Flag AS medicalFlag, Medical, " +
+				"Policy_Status AS contractPolicy_status, AUTH_DATE AS authDate, " +
+				"NM_code , Close_Desc AS closeDesc, Hold_Reason AS holdReason, " +
+				"PRN, Remarks as remark, Assignment_Remark AS assignmentRemark, " +
+				"Cordy_PRN AS Cordyprn, Current_Status, " +
+				"ClientId AS vendor,ClientIndicator as vendor2, " +
+				"Account_no AS accountNo, IFSC_CODE AS ifscCode, " +
+				"Mode, Re1_checking AS re1Checking, STP , Cordy_NM_code " +
+				"FROM NBR_Basetable " +
+				"ORDER BY TRY_CONVERT(date, CollectionReceipt_Date) DESC";
+		
+		
+		List<NbrModel> list = jdbctemplate.query(sql, new BeanPropertyRowMapper<>(NbrModel.class));
+
+		return list;
+	}
 
 	@Override
 	public List<NbrModel> NBRnewMISFile(String startdate, String enddate) {
@@ -722,43 +750,38 @@ public class NbrRepoImpl implements NbrRepo {
 
 				+ "Calltype, Subtype, Callcategory, Callid, Policyno, Owner, Callsource, Location1, State, Custid, "
 				+ "Application_no AS applicationno, "
-                + "FORMAT(TRY_CONVERT(date, Expectedclosuredate),'dd-MMM-yy') AS expectedclosuredatetime, "
+				+ "FORMAT(TRY_CONVERT(date, Expectedclosuredate),'dd-MMM-yy') AS expectedclosuredatetime, "
 
 				+ "Days, Day_Ageing AS dayAgeing, Ageing, ESC_Age AS escage, TAT_Status AS tatstatus, "
 				+ "Recvdby, Callsourceref, Prodcode, Nri, "
 
 				+ "Policy_Status AS contractPolicy_status, Amount, Hold_Reason AS holdReason, "
-                + "FORMAT(TRY_CONVERT(date, HOLD_RELEASE_DATE),'dd-MMM-yy') AS holdDate, "
+				+ "FORMAT(TRY_CONVERT(date, HOLD_RELEASE_DATE),'dd-MMM-yy') AS holdDate, "
 
 				+ "PRN, Medical_charges AS medicalCharges, Medical_Flag AS medicalFlag, Final_Amount AS finalAmount, "
 				+ "Mail_received AS medicalMailReceived, AUTH_DATE AS authDate, "
 				+ "DISBURSAL_DATE AS disbursalDate, Remarks, Final_Remarks AS finalRemark, "
 
 				+ "FORMAT(TRY_CONVERT(date, Call_close_Assignment_date),'dd-MMM-yy') AS callCloseDate, Third_Party_Case AS thirdPartyCase, "
-				+ "DELAY_REASON AS delayReason, "
-				+ "Disbursal_status AS disbursalStatus, IPRU, "
+				+ "DELAY_REASON AS delayReason, " + "Disbursal_status AS disbursalStatus, IPRU, "
 
 				+ "FORMAT(TRY_CONVERT(date, Assignment_date),'dd-MMM-yy') AS assignmentDate, "
 
 				+ "Assignment_Remark AS assignmentRemark, "
 				+ "Hold_call_id_1 AS holdcallid1, Hold_Ownership_1 AS holdowner1, "
-                + "FORMAT(TRY_CONVERT(date, Hold_Date_1),'dd-MMM-yy') AS holdDate1, "
+				+ "FORMAT(TRY_CONVERT(date, Hold_Date_1),'dd-MMM-yy') AS holdDate1, "
 
-				+ "Call_Received_By_1 AS callReceivedBy1, "
-				+ "STP, Mode2, Agent_Code AS agentCode, "
+				+ "Call_Received_By_1 AS callReceivedBy1, " + "STP, Mode2, Agent_Code AS agentCode, "
 				+ "PB_cases AS pbCases, Account_no AS accountNo, IFSC_CODE AS ifscCode, NM_code AS nmCode, Mode, "
-				+ "Re1_checking AS re1Checking, Ownership, First_Remark AS firstRemark, Last_Remark AS lastRemark "
+				+ "Re1_checking AS re1Checking, Ownership, First_Remark AS firstRemark, Last_Remark AS lastRemark ,Hold_Flag "
 
 				+ "FROM [dbo].[tbl_Nbr_newMISExport] "
-			//	+ "WHERE CAST(TRY_CONVERT(date, Recdate) AS DATE) BETWEEN '" + startdate + "' AND '" + enddate + "' "
-						+ "ORDER BY TRY_CONVERT(date, Recdate) ASC ";
-	
-		
+				+ "ORDER BY TRY_CONVERT(date, Recdate) ASC ";
+
 		List<NbrModel> list = jdbctemplate.query(query, new BeanPropertyRowMapper<>(NbrModel.class));
 
 		return list;
 	}
-	
 
 	@Override
 	public boolean exeQuery() {
@@ -767,33 +790,36 @@ public class NbrRepoImpl implements NbrRepo {
 		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
 		String today = Formatter.format(date);
 
+		Date date1 = Calendar.getInstance().getTime();
+		DateFormat Formatter1 = new SimpleDateFormat("dd-MMM-yy");
+		//String today1 = Formatter.format(date);
+		String today1 = Formatter1.format(date1);
 
 		jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_Nbr_newMISExport] "
-				+ "(Recdate, Calllogdate,Calltype,Subtype,Callcategory,Callid,Policyno,Owner,Callsource,Location1,State,Application_no,Recvdby,Callsourceref,Prodcode,Nri,Agent_Code) "
-				+ "SELECT FORMAT(GETDATE(),'dd-MMM-yy') AS Recdate, "  
-				+ "recvddatedateformat,calltype,subtype,callcategory,callid,policyno,owner,callsource,location1,state,applicationno,recvdby,callsourceref,prodcode,nri,agentid "
-				+ "FROM [payout].[dbo].[cncfile] c " 
-                + "WHERE subtype='New Business Refund' AND owner LIKE '%Finops%Payout%' "
-				+ "AND callsource NOT IN ('Legal','SRU') AND prodcode NOT LIKE '%G%' "
-				+ "AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_Nbr_newMISExport] s "
-				+ "WHERE s.Callid = c.callid)");
-
+				+ "(Calllogdate, Calltype, Subtype, Callcategory, Callid, Policyno, Owner, "
+				+ "Callsource, Location1, State, Application_no, Recvdby, Callsourceref, "
+				+ "Prodcode, Nri, Agent_Code) "
+				+ "SELECT recvddatedateformat, calltype, subtype, callcategory, callid, "
+				+ "policyno, owner, callsource, location1, state, applicationno, recvdby, "
+				+ "callsourceref, prodcode, nri, agentid " + "FROM [payout].[dbo].[cncfile] c "
+				+ "WHERE subtype = 'New Business Refund' " + "AND owner LIKE '%Finops%Payout%' "
+				+ "AND callsource NOT IN ('Legal','SRU') " + "AND prodcode NOT LIKE '%G%' " + "AND NOT EXISTS ( "
+				+ "SELECT 1 FROM [payout].[dbo].[tbl_Nbr_newMISExport] s " + "    WHERE s.Callid = c.callid "
+				+ ")");
 
 		jdbctemplate.update(
-		"update  a set a.Expectedclosuredate=b.expectedclosuredatetime,a.Ageing=b.ageing,a.ESC_Age=b.escage,a.TAT_Status=b.tatstatus from tbl_Nbr_newMISExport a,cncfile b where a.callid=b.callid");
-
+				"update a set a.Expectedclosuredate=b.expectedclosuredatetime,a.Ageing=b.ageing,a.ESC_Age=b.escage,a.TAT_Status=b.tatstatus from tbl_Nbr_newMISExport a,cncfile b where a.callid=b.callid");
 		
-		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_Nbr_newMISExport] set upl_date='" + today + "' where upl_date is null");
+		jdbctemplate.update("update [payout].[dbo].[tbl_Nbr_newMISExport] set upl_date='" + today + "' ,Recdate ='" + today1 + "' where upl_date is null");
 
-		jdbctemplate.update(
-				"WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY Callid ORDER BY Callid) AS seq,countif FROM  [payout].[dbo].[tbl_Nbr_newMISExport] ) "
+		jdbctemplate.update("UPDATE tbl_Nbr_newMISExport SET Recdate = REPLACE(CONVERT(varchar(9), TRY_CONVERT(date, Recdate), 6), ' ', '-')  WHERE TRY_CONVERT(date, Recdate) IS NOT NULL");
+
+		jdbctemplate.update("WITH t AS ( SELECT ROW_NUMBER() OVER (PARTITION BY Callid ORDER BY Callid) AS seq,countif FROM  [payout].[dbo].[tbl_Nbr_newMISExport] ) "
 						+ "UPDATE t SET  countif = CASE WHEN seq = 1 THEN '1' WHEN seq = 2 THEN '2'  else '3' END");
 
 		jdbctemplate.update("delete from [payout].[dbo].[tbl_Nbr_newMISExport] where countif!='1'");
 
-
-		//  Update Remarks for PB Cases based on Agent_Code
+		// Update Remarks for PB Cases based on Agent_Code
 		jdbctemplate.update("UPDATE mis SET mis.[PB_cases]='PB' FROM [payout].[dbo].[tbl_Nbr_newMISExport] mis "
 				+ "JOIN [payout].[dbo].[NBR_PB_AGENTID] pb "
 				+ "ON LTRIM(RTRIM(mis.Agent_Code)) = LTRIM(RTRIM(pb.AgentID))");
@@ -817,81 +843,169 @@ public class NbrRepoImpl implements NbrRepo {
 
 		jdbctemplate.update(eveningQuery);
 
-		//  Update CustID, Policy_Status, Amount from contract level BO
-		jdbctemplate
-				.update("UPDATE mis SET mis.Custid = bo.clientnumber, mis.Policy_Status = bo.policystatus, "
-						+ "mis.Amount = bo.suspenseamount FROM [payout].[dbo].[tbl_Nbr_newMISExport] mis "
-						+ "JOIN [payout].[dbo].[Nbr_payout_contract_level_BO] bo "
-						+ "ON LTRIM(RTRIM(mis.Policyno)) = LTRIM(RTRIM(bo.contractno))");
+		// Update CustID, Policy_Status, Amount from contract level BO
+		jdbctemplate.update("UPDATE mis SET mis.Custid = bo.clientnumber, mis.Policy_Status = bo.policystatus, "
+				+ "mis.Amount = bo.suspenseamount FROM [payout].[dbo].[tbl_Nbr_newMISExport] mis "
+				+ "JOIN [payout].[dbo].[Nbr_payout_contract_level_BO] bo "
+				+ "ON LTRIM(RTRIM(mis.Policyno)) = LTRIM(RTRIM(bo.contractno))");
 
-		//  Update Mode2, CollectionReceiptDate, PayType - EFT cases
+		// Update Mode2, CollectionReceiptDate, PayType - EFT cases
 		jdbctemplate.update("UPDATE a SET a.Mode2 = 'EFT' FROM [payout].[dbo].[tbl_Nbr_newMISExport] a "
 				+ "JOIN [payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b "
 				+ "ON a.Policyno = b.Contract_Number WHERE b.Pay_Type IN ('3','B','C','6','7') "
 				+ "AND b.Receipt_Date IS NOT NULL AND DATEDIFF(DAY, b.Receipt_Date, GETDATE()) <= 150");
 
-		
 		jdbctemplate.update("UPDATE a SET " + "a.Mode2 = 'Non EFT',a.Remarks = 'Omni Check / Proof' "
 				+ "FROM [payout].[dbo].[tbl_Nbr_newMISExport] a "
 				+ "JOIN [payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] b "
 				+ "ON a.Policyno = b.Contract_Number " + "WHERE b.Pay_Type NOT IN ('3','7','6','B','C')");
 
-		
-		//  Update Remarks for Third Party Case
-		jdbctemplate
-				.update("UPDATE a SET a.Remarks = 'Third Party Case', a.Third_Party_Case = 'Third Party' FROM [payout].[dbo].[tbl_Nbr_newMISExport] a JOIN [payout].[dbo].[Third_Party_Payment_Data_Nbr_New] b ON a.Policyno = b.Chdrno ");
-						
+		// Update Remarks for Third Party Case
+		jdbctemplate.update(
+				"UPDATE a SET a.Remarks = 'Third Party Case', a.Third_Party_Case = 'Third Party' FROM [payout].[dbo].[tbl_Nbr_newMISExport] a JOIN [payout].[dbo].[Third_Party_Payment_Data_Nbr_New] b ON a.Policyno = b.Chdrno ");
 
 		jdbctemplate.update("UPDATE a SET a.STP = CASE WHEN b.STP_FLAG = 'Y' THEN 'STP' ELSE a.STP END, "
-						+ "a.First_Remark = CASE WHEN b.STP_FLAG = 'Y' THEN 'STP CASE' "
-						+ "   ELSE ISNULL(b.STATUS, '-') END, " 
-						+ "a.PRN = ISNULL(b.PRN_No, '-'), " 
-						+ "a.NM_code = ISNULL(b.NMCODE, '-'), "
-						+ "a.Account_no = ISNULL(b.BANK_ACCOUNT_NO, '-'), " 
-						+ "a.IFSC_CODE = ISNULL(b.IFSC_CODE, '-'), "
-						+ "a.[Medical_charges] = b.[MEDICAL_CHARGES], "
-						+ "a.Medical_Flag = b.[MEDICAL_CHARGES_APPLICABLE] " 
-                        + "FROM [payout].[dbo].[tbl_Nbr_newMISExport] a " 
-                        + "LEFT JOIN [payout].[dbo].[Cordys_Status_Details_Nbr] b " 
-                        + "ON LTRIM(RTRIM(a.Callid)) = LTRIM(RTRIM(b.CALLID))");
+				+ "a.First_Remark = CASE WHEN b.STP_FLAG = 'Y' THEN 'STP CASE' " + "   ELSE ISNULL(b.STATUS, '-') END, "
+				+ "a.PRN = ISNULL(b.PRN_No, '-'), " + "a.NM_code = ISNULL(b.NMCODE, '-'), "
+				+ "a.Account_no = ISNULL(b.BANK_ACCOUNT_NO, '-'), " + "a.IFSC_CODE = ISNULL(b.IFSC_CODE, '-'), "
+				+ "a.[Medical_charges] = b.[MEDICAL_CHARGES], " + "a.Medical_Flag = b.[MEDICAL_CHARGES_APPLICABLE] "
+				+ "FROM [payout].[dbo].[tbl_Nbr_newMISExport] a "
+				+ "LEFT JOIN [payout].[dbo].[Cordys_Status_Details_Nbr] b "
+				+ "ON LTRIM(RTRIM(a.Callid)) = LTRIM(RTRIM(b.CALLID))");
 
-		
-		jdbctemplate
-        .update("update a set a.Call_close_Assignment_date = b.ClosedDate from tbl_Nbr_newMISExport a,Nbr_CallClosed_Today b where a.Callid=b.CallID");
-		
-		jdbctemplate
-		        .update("update a set a.Hold_Reason=b.source,a.HOLD_RELEASE_DATE=b.[hold date],a.Hold_call_id_1=b.[call id],a.Hold_Ownership_1=b.department,a.Call_Received_By_1=b.recvdby,a.Hold_Date_1=b.[hold date] from tbl_Nbr_newMISExport a,holdfile b where a.Policyno=b.[contract no]");
+		jdbctemplate.update(
+				"update a set a.Call_close_Assignment_date = b.ClosedDate from tbl_Nbr_newMISExport a,Nbr_CallClosed_Today b where a.Callid=b.CallID");
 
-		//  Update Days column
+		jdbctemplate.update("update tbl_Nbr_newMISExport  set Hold_Real_Flag=null");
+
+		jdbctemplate.update(
+				"UPDATE a SET a.Hold_Real_Flag='Y' FROM tbl_Nbr_newMISExport a WHERE a.Hold_Flag='Y' AND NOT EXISTS (SELECT 1 FROM holdfile h WHERE h.[contract no]=a.Policyno);");
+
+		jdbctemplate.update("update tbl_Nbr_newMISExport set Hold_Flag=null");
+
+		jdbctemplate.update(
+				"update a set a.Hold_Reason=b.source,a.HOLD_RELEASE_DATE=b.[hold date],a.Hold_call_id_1=b.[call id],a.Hold_Ownership_1=b.department,a.Call_Received_By_1=b.recvdby,a.Hold_Date_1=b.[hold date],a.Hold_Flag='Y' from tbl_Nbr_newMISExport a,holdfile b where a.Policyno=b.[contract no]");
+
+		// Update Days column
 		jdbctemplate
 				.update("UPDATE [payout].[dbo].[tbl_Nbr_newMISExport] SET Days = DATEDIFF(day, Recdate, GETDATE())");
 
-		jdbctemplate
-				.update("update [payout].[dbo].[tbl_Nbr_newMISExport] set Remarks = 'Amount Zero' where Amount = '0'");
-
 		jdbctemplate.update(
 				"update tbl_Nbr_newMISExport set tbl_Nbr_newMISExport.Remarks='Call Closed' where tbl_Nbr_newMISExport.callid not in (select callid from cncfile)");
-		
+
 		jdbctemplate.update("INSERT INTO [dbo].[tbl_Nbr_newMISExport_CallClosed] "
 				+ "([Recdate],[Calllogdate],[Calltype],[Subtype],[Callcategory],[Callid],[Policyno],[Owner],[Callsource],[Location1],[State],[Custid],[Application_no],[Expectedclosuredate],[Days],[Day_Ageing], "
 				+ "[Ageing],[ESC_Age],[TAT_Status],[Recvdby],[Callsourceref],[Prodcode],[Nri],[Call_alerts],[Client_indicator],[Policy_Status],[Amount],[StarColumn],[Hold_Reason],[HOLD_RELEASE_DATE], "
 				+ "[PRN],[Medical_charges],[Medical_Flag],[Final_Amount],[Medical],[Mail_received],[REPROCESS_PRN_CREATION_DATE],[AUTH_DATE],[DISBURSAL_DATE],[Remarks],[Final_Remarks], "
 				+ "[Call_close_Assignment_date],[Third_Party_Case],[Standard_Remarks],[DELAY_REASON],[Call_closed_Ageing],[Disbursal_status],[IPRU],[Assignment_date],[Assignment_Remark], "
 				+ "[Hold_call_id_1],[Hold_Ownership_1],[Hold_Date_1],[Call_Received_By_1],[Hold_call_id_2],[Hold_Ownership_2],[Hold_Date_2],[Call_Received_By_2],[Hold_call_id_3],[Hold_Ownership_3], "
-				+ "[STP],[Mode2],[Agent_Code],[PB_cases],[Account_no],[IFSC_CODE],[NM_code],[Mode],[Re1_checking],[Ownership],[First_Remark],[Last_Remark],[countif],[upl_date],[upl_name]) "
+				+ "[STP],[Mode2],[Agent_Code],[PB_cases],[Account_no],[IFSC_CODE],[NM_code],[Mode],[Re1_checking],[Ownership],[First_Remark],[Last_Remark],[countif],[upl_date],[upl_name],Hold_Flag, PB_Flag,Hold_Real_Flag,HoldRemark) "
 				+ "SELECT * FROM [payout].[dbo].[tbl_Nbr_newMISExport] WHERE Remarks = 'Call Closed'");
 
 		jdbctemplate.update("DELETE FROM [payout].[dbo].[tbl_Nbr_newMISExport] WHERE Remarks = 'Call Closed'");
-		
-		//  Update Day_Ageing column based on Days
+
+		// Update Day_Ageing column based on Days
 		jdbctemplate.update("UPDATE [payout].[dbo].[tbl_Nbr_newMISExport] SET "
 				+ "Days = DATEDIFF(DAY, Calllogdate, GETDATE()),Day_Ageing = CASE "
-				+ "WHEN DATEDIFF(DAY, Calllogdate, GETDATE()) BETWEEN 0 AND 1 THEN '0-1 days' "    
+				+ "WHEN DATEDIFF(DAY, Calllogdate, GETDATE()) BETWEEN 0 AND 1 THEN '0-1 days' "
 				+ "WHEN DATEDIFF(DAY, Calllogdate, GETDATE()) BETWEEN 2 AND 4 THEN '2-4 days' "
-				+ "WHEN DATEDIFF(DAY, Calllogdate, GETDATE()) BETWEEN 5 AND 7 THEN '5-7 days' ELSE '>7-Days' END");  
+				+ "WHEN DATEDIFF(DAY, Calllogdate, GETDATE()) BETWEEN 5 AND 7 THEN '5-7 days' ELSE '>7-Days' END");
+
+
+		jdbctemplate.update("TRUNCATE TABLE [payout].[dbo].[NBR_Basetable]");
+
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[NBR_Basetable] "
+				+ "(Recdate, Calllogdate, Calltype, Subtype, Callcategory, Callid, Policyno, "
+				+ "Owner, Callsource, Location1, State, Application_no, Days, Day_Ageing, Agentid) "
+				+ "SELECT c.Recdate, c.Calllogdate, c.Calltype, c.Subtype, c.Callcategory, c.Callid, "
+				+ "c.Policyno, c.Owner, c.Callsource, c.Location1, c.State, c.Application_no, "
+				+ "c.Days, c.Day_Ageing, c.Agent_Code " + "FROM tbl_Nbr_newMISExport c "
+				+ "WHERE ((c.Recdate=FORMAT(GETDATE(),'dd-MMM-yy')) " + "OR c.Hold_Real_Flag='Y') "
+				+ "AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[NBR_Basetable] s WHERE s.Callid=c.Callid)");
 		
-	
-	//	jdbctemplate.update("UPDATE tbl_Nbr_newMISExport SET Final_Remarks = CONCAT('Fresh cases ', Recdate) WHERE Recdate = FORMAT(GETDATE(), 'dd-MMM-yy'");
+		jdbctemplate.update("update a set a.HoldRemark='Policy on hold'   from tbl_Nbr_newMISExport a,holdfile b where a.Policyno=b.[contract no] and b.source='CALL-LOG'");
+		
+		jdbctemplate.update("update a set a.HoldRemark='Policy on DOR'   from tbl_Nbr_newMISExport a,holdfile b where a.Policyno=b.[contract no] and b.source='DOR'");
+		
+		jdbctemplate.update("INSERT INTO [payout].[dbo].[NBR_Basetable] (Recdate,Calllogdate,Calltype,Subtype,Callcategory,Callid,Policyno,Owner,Callsource,Location1,State,Application_no,Days,Day_Ageing,Agentid) " +
+						"SELECT c.Recdate,c.Calllogdate,c.Calltype,c.Subtype,c.Callcategory,c.Callid,c.Policyno,c.Owner,c.Callsource,c.Location1,c.State,c.Application_no,c.Days,c.Day_Ageing,c.Agent_Code " +
+						"FROM tbl_Nbr_newMISExport c " +
+						"WHERE c.HoldRemark IN ('Policy on hold','Policy on DOR') " +
+						"AND NOT EXISTS (SELECT 1 FROM [payout].[dbo].[NBR_Basetable] s WHERE s.Callid = c.Callid)");
+		
+		
+		// Mapping for Freshcases and holdrelease
+
+		 jdbctemplate.update("update a set a.PB_cases='PB' from [NBR_Basetable] a join NBR_PB_AGENTID b on a.Agentid=b.AgentID");
+
+		 jdbctemplate.update("update a set a.Custid=b.clientnumber,a.AssigneeName=b.custfullname,a.Amount=b.suspenseamount,a.Policy_Status=b.policystatus from [NBR_Basetable] a join [Nbr_payout_contract_level_BO] b on a.Policyno=b.contractno");
+
+		 jdbctemplate.update("update a set "
+		 + "a.CollectionReceipt_Number=b.Receipt_Number,a.pAY_TYPE=b.Pay_Type,a.CollectionReceipt_Date=b.Receipt_Date,"
+		 + "a.CollectionOrig_Amount=b.Orig_Amount,a.Collection_cheque_number=b.Cheque_Number,a.CollectionCheque_Type=b.Cheque_Type,"
+		 + "a.BankCode=b.Bank_Code from [NBR_Basetable] a join Nbr_Payout_Collection_Prompt_freelook b on a.Policyno=b.Contract_Number");
+		
+//		 jdbctemplate.update("UPDATE b SET " +
+//				 "b.Medical_charges = a.MEDICAL_CHARGES, " +
+//				 "b.Medical_Flag = a.MEDICAL_CHARGES_APPLICABLE, " +
+//				 "b.Cordy_PRN = a.PRN_NO, " +
+//				 "b.PRN = a.PRN_NO, " +
+//				 "b.Current_Status = a.STATUS, " +
+//				 "b.ClientId = a.VENDOR_POOL_REASON, " +
+//				 "b.ClientIndicator = a.VENDOR_REMARK, " +
+//				 "b.Account_no = a.BANK_ACCOUNT_NO, " +
+//				 "b.IFSC_CODE = a.IFSC_CODE, " +
+//				 "b.Cordy_NM_code = a.NMCODE, " +
+//				 "b.STP = a.STP_FLAG, " +
+//				 "b.Mode = a.PAY_TYPE " +
+//				 "FROM NBR_Basetable b " +
+//				 "JOIN Cordys_Status_Details_Nbr a ON b.Callid = a.CALLID");
+
+	    jdbctemplate.update("UPDATE NBR_Basetable SET Final_Amount = ISNULL(TRY_CONVERT(decimal(18,2), Amount),0) - ISNULL(TRY_CONVERT(decimal(18,2), Medical_charges),0)");
+		
+	    jdbctemplate.update("UPDATE a SET a.Hold_Reason=h.source,a.Remarks=CASE WHEN h.source='CALL-LOG'"
+				+ " THEN 'Policy on hold' WHEN h.source='DOR'"
+				+ " THEN 'Policy on hold_DOR' ELSE a.Remarks END "
+				+ "FROM NBR_Basetable a JOIN holdfile h ON a.Policyno=h.[contract no]");
+
+		jdbctemplate.update("UPDATE nb SET nb.NM_code = nm.nmcode FROM NBR_Basetable nb INNER JOIN NMCodeMaster nm ON nm.ChequeType = nb.CollectionCheque_Type");
+		
+		jdbctemplate.update("UPDATE NBR_Basetable SET AUTH_DATE = CASE WHEN Collection_cheque_number IS NULL OR LTRIM(RTRIM(Collection_cheque_number))='' THEN NULL "
+		           + "ELSE CONCAT(Collection_cheque_number, CONVERT(varchar(2), DATEPART(DAY, CollectionReceipt_Date)), UPPER(LEFT(DATENAME(MONTH, CollectionReceipt_Date),3)), CONVERT(varchar(4), DATEPART(YEAR, CollectionReceipt_Date))) END");
+		
+	//	UPDATE NBR_Basetable
+		
+		jdbctemplate.update("UPDATE NBR_Basetable "
+				+ "SET Final_Remarks = 'Assignee attached' "
+		    + "WHERE "
+		    + "AssigneeName IS NOT NULL "
+		    + "AND LTRIM(RTRIM(AssigneeName)) <> '' "
+		    + "AND AssigneeName <> 'ICICI Prudential Life Insurance'");
+		
+		jdbctemplate.update("UPDATE NBR_Basetable SET Final_Remarks = 'Amount Zero' WHERE Amount = '0'");
+		
+		jdbctemplate.update("update NBR_Basetable set Final_Remarks='Incorrect CT/ST' where Policy_status not in ('PS','PO','WD','RJ','DC','IF')");
+		
+		jdbctemplate.update("UPDATE NBR_Basetable SET Final_Remarks = 'INFORCE' where Policy_status='IF'");
+		
+		jdbctemplate.update("UPDATE NBR_Basetable SET Remarks = Current_Status WHERE Current_Status = 'PAYMENT AUTHORIZATION DONE'");
+		
+		jdbctemplate.update("UPDATE NBR_Basetable SET Final_Remarks = 'Receipting not done' where CollectionReceipt_Number is null");
+		
+		jdbctemplate.update("UPDATE NBR_Basetable SET Final_Remarks = 'Web cases' WHERE "
+			+ "TRY_CONVERT(DECIMAL(18,2), CollectionOrig_Amount) = TRY_CONVERT(DECIMAL(18,2), Amount) "
+		    + "AND DATEDIFF(DAY,TRY_CONVERT(DATE, CollectionReceipt_Date),GETDATE()) BETWEEN 0 AND 150 "
+            + "AND pAY_TYPE IN ('3','B','6','C','7')");
+		
+		jdbctemplate.update("UPDATE NBR_Basetable "
+				+ "SET Close_Desc = CASE "
+		           + "WHEN Callcategory = 'Request' "
+		           + "THEN 'NBR CALL ID-' + callid "
+		           + "WHEN Callcategory = 'InternalTrackin' "
+		           + "THEN 'NBIT CALL ID-' + callid ELSE Close_Desc END "
+		           + "WHERE Callcategory IN ('Request', 'InternalTrackin')");
+		
+		jdbctemplate.update("update a set a.Third_Party_Case='Third Party', a.Final_Remarks='Third Party Case' from [NBR_Basetable] a join [Third_Party_Payment_Data_Nbr_New] b on a.Policyno=b.Chdrno ");
 		
 		return false;
 	}

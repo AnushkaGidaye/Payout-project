@@ -435,12 +435,12 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 			    	    "INSERT INTO tbl_Nbr_newMISExport " +
 			    	    "(Recdate, Calllogdate, Days, Calltype, Subtype, Callcategory, Callid, Policyno, Owner, Callsource, " +
 			    	    "Custid, Application_no, Expectedclosuredate, Recvdby, Callsourceref, Prodcode, Nri, Hold_Reason, PRN, Agent_Code, " +
-			    	    "Policy_Status, upl_date, upl_name, Medical_charges, Medical_Flag, Final_Remarks, Assignment_Remark) " +
+			    	    "Policy_Status, upl_date, upl_name, Medical_charges, Medical_Flag, Final_Remarks, Assignment_Remark, PB_Flag) " +
 
 			    	    "SELECT " +
 			    	    "RecvdDateTime, CurrentDate, Days, CallType, SubType, CallCategory, CallID, PolicyNo, Owner, Source, " +
 			    	    "CustID, ApplicationNo, ExpectedClosureDateTime, RecvdBy, Reference, ProdCode, NRI, HoldReason, PRN, AgentID, " +
-			    	    "PolicyStatus, upl_date, upl_name, MedicalCharges, MedicalFlag, FinalRemarks, AssignmentRemark " +
+			    	    "PolicyStatus, upl_date, upl_name, MedicalCharges, MedicalFlag, FinalRemarks, AssignmentRemark, 'Y' " +
 
 			    	    "FROM NRB_CNC_PB_Cases xyz " +
 
