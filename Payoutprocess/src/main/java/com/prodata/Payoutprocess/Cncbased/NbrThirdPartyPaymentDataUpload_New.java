@@ -97,7 +97,7 @@ public class NbrThirdPartyPaymentDataUpload_New implements UploadProcessor {
             nbrUploadService.insertThirdPartyDataNew(paramList, s);
 
             jdbctemplate.update(
-                    "UPDATE [payout].[dbo].[Nbr_FileName] SET flag='N' WHERE FileName='Third Party Payment Data'"
+                    "UPDATE [payout].[dbo].[Nbr_FileName] SET flag='N' WHERE FileName='Third Party Payment Data NBR'"
             );
 
         } catch (Exception e) {

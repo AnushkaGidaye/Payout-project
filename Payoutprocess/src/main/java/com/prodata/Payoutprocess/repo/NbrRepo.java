@@ -94,6 +94,6 @@ public interface NbrRepo {
 
 	List<NbrModel> fetchTppResolveDE(String policyNo, HttpSession s, String callID);
 
- 
-  
+	List<NbrModel> NBRFreshcasesFile(String startdate, String enddate);
+
 }

@@ -1,16 +1,12 @@
 package com.prodata.Payoutprocess.Cncbased;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.text.SimpleDateFormat;
+import java.util.*;
 
 import javax.servlet.http.HttpSession;
 
 import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.DateUtil;
-import org.apache.poi.xssf.usermodel.XSSFRow;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.xssf.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -37,115 +33,43 @@ public class NbrPayoutCollectionPromptUpload implements UploadProcessor {
 			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
 			XSSFSheet sheet = workbook.getSheetAt(0);
 
-			List<String> excelColums = new ArrayList<String>();
+			DataFormatter formatter = new DataFormatter();
+
+			Map<String, Integer> columnMap = new HashMap<String, Integer>();
+
 			XSSFRow headerRow = sheet.getRow(0);
 
-			for (int colIndx = 0; colIndx < headerRow.getPhysicalNumberOfCells(); colIndx++) {
-				excelColums.add(headerRow.getCell(colIndx).getStringCellValue());
+			for (int i = 0; i < headerRow.getLastCellNum(); i++) {
+
+				String colName = getCellValue(headerRow.getCell(i), formatter);
+
+				if (colName != null && !colName.equals("")) {
+					colName = colName.replaceAll("\\s+", "").toLowerCase();
+					columnMap.put(colName, i);
+				}
 			}
 
 			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 
-			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-
-			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
+			for (int rowIndx = 1; rowIndx <= sheet.getLastRowNum(); rowIndx++) {
 
 				XSSFRow row = sheet.getRow(rowIndx);
 
-				String contractNumber = row.getCell(0) == null ? "" : row.getCell(0).toString();
-				String receiptNumber = row.getCell(1) == null ? "" : row.getCell(1).toString();
-				String custFullName = row.getCell(2) == null ? "" : row.getCell(2).toString();
-				String payType = row.getCell(3) == null ? "" : row.getCell(3).toString();
+				if (row == null)
+					continue;
 
-				// ================= RECEIPT DATE =================
-
-				// Original Code
-				/*
-				long receiptDateLong = row.getCell(4) == null ? 0 : (long)row.getCell(4).getNumericCellValue();
-				String receiptDate = receiptDateLong == 0 ? "" : receiptDateLong + "";
-				*/
-
-				String receiptDate = "";
-
-				if (row.getCell(4) != null) {
-
-					if (row.getCell(4).getCellType() == Cell.CELL_TYPE_NUMERIC) {
-
-						if (DateUtil.isCellDateFormatted(row.getCell(4))) {
-							receiptDate = sdf.format(row.getCell(4).getDateCellValue());
-						} else {
-							receiptDate = String.valueOf(row.getCell(4).getNumericCellValue());
-						}
-
-					} else if (row.getCell(4).getCellType() == Cell.CELL_TYPE_STRING) {
-
-						receiptDate = row.getCell(4).getStringCellValue();
-
-					}
-				}
-
-				String OA = row.getCell(5) == null ? "" : row.getCell(5).toString();
-				String origAmount = "".equals(OA) || OA == null ? null : new String(OA);
-
-				String chequeNumber = row.getCell(6) == null ? "" : row.getCell(6).toString();
-
-				// ================= CHEQUE DATE =================
-
-				// Original Code
-				/*
-				long chequeDateLong = row.getCell(7) == null ? 0 : (long)row.getCell(7).getNumericCellValue();
-				String chequeDate = chequeDateLong == 0 ? "" : chequeDateLong + "";
-				*/
-
-				String chequeDate = "";
-
-				if (row.getCell(7) != null) {
-
-					if (row.getCell(7).getCellType() == Cell.CELL_TYPE_NUMERIC) {
-
-						if (DateUtil.isCellDateFormatted(row.getCell(7))) {
-							chequeDate = sdf.format(row.getCell(7).getDateCellValue());
-						} else {
-							chequeDate = String.valueOf(row.getCell(7).getNumericCellValue());
-						}
-
-					} else if (row.getCell(7).getCellType() == Cell.CELL_TYPE_STRING) {
-
-						chequeDate = row.getCell(7).getStringCellValue();
-
-					}
-				}
-
-				String chequeType = row.getCell(8) == null ? "" : row.getCell(8).toString();
-				String bankCode = row.getCell(9) == null ? "" : row.getCell(9).toString();
-
-				// ================= MONEY REALIZATION DATE =================
-
-				// Original Code
-				/*
-				String moneyRealizationDate = row.getCell(10) == null ? "" : row.getCell(10).getStringCellValue();
-				*/
-
-				String moneyRealizationDate = "";
-
-				if (row.getCell(10) != null) {
-
-					if (row.getCell(10).getCellType() == Cell.CELL_TYPE_NUMERIC) {
-
-						if (DateUtil.isCellDateFormatted(row.getCell(10))) {
-							moneyRealizationDate = sdf.format(row.getCell(10).getDateCellValue());
-						} else {
-							moneyRealizationDate = String.valueOf(row.getCell(10).getNumericCellValue());
-						}
-
-					} else if (row.getCell(10).getCellType() == Cell.CELL_TYPE_STRING) {
-
-						moneyRealizationDate = row.getCell(10).getStringCellValue();
-
-					}
-				}
-
-				String reverseRept = row.getCell(11) == null ? "" : row.getCell(11).toString();
+				String contractNumber = getValue(row, columnMap, "Contract Number", formatter);
+				String receiptNumber = getValue(row, columnMap, "Receipt Number", formatter);
+				String custFullName = getValue(row, columnMap, "Cust_Full_Name", formatter);
+				String payType = getValue(row, columnMap, "Pay Type", formatter);
+				String receiptDate = getValue(row, columnMap, "Receipt Date", formatter);
+				String origAmount = getValue(row, columnMap, "Orig Amount", formatter);
+				String chequeNumber = getValue(row, columnMap, "Cheque Number", formatter);
+				String chequeDate = getValue(row, columnMap, "Cheque Date", formatter);
+				String chequeType = getValue(row, columnMap, "Cheque Type", formatter);
+				String bankCode = getValue(row, columnMap, "Bank Code", formatter);
+				String moneyRealizationDate = getValue(row, columnMap, "Money Realization Date", formatter);
+				String reverseRept = getValue(row, columnMap, "Reverse Rept", formatter);
 
 				nbrUploadService.insertpayoutcollection(
 						contractNumber,
@@ -174,5 +98,37 @@ public class NbrPayoutCollectionPromptUpload implements UploadProcessor {
 		}
 
 		return "payoutcollectionsucess";
+	}
+
+	private String getValue(XSSFRow row, Map<String, Integer> columnMap, String columnName, DataFormatter formatter) {
+
+		String key = columnName.replaceAll("\\s+", "").toLowerCase();
+
+		Integer index = columnMap.get(key);
+
+		if (index == null)
+			return "";
+
+		return getCellValue(row.getCell(index), formatter);
+	}
+
+	private String getCellValue(Cell cell, DataFormatter formatter) {
+
+		try {
+
+			if (cell == null)
+				return "";
+
+			if (cell.getCellType() == Cell.CELL_TYPE_BLANK)
+				return "";
+
+			if (cell.getCellType() == 5)
+				return "";
+
+			return formatter.formatCellValue(cell).trim();
+
+		} catch (Exception e) {
+			return "";
+		}
 	}
 }
