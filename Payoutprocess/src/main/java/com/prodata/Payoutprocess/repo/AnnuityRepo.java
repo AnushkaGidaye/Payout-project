@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.prodata.Payoutprocess.Service.impl.Annuity_EPM_FileExport;
 import com.prodata.Payoutprocess.model.AnnuityFile;
 import com.prodata.Payoutprocess.model.Export_AnnuityFile;
 
@@ -41,5 +42,13 @@ public interface AnnuityRepo {
 	List<AnnuityFile> marqueCount();
 
 	boolean uploadDisbursalSpool(String string);
+	
+	boolean uploadAnnuityCallDetails(String string);
+
+	
+
+	List<Export_AnnuityFile> annuityEPMFile(String startdate, String enddate);
+
+	List<Export_AnnuityFile> annuityMISFile(String startdate, String enddate);
 
 }

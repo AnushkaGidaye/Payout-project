@@ -22,6 +22,8 @@ import com.prodata.Payoutprocess.repo.BaseFileUploadRepo;
 @Service
 public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 
+	private static final Object proposer_client_id = null;
+
 	@Autowired
 	BaseFileUploadRepo companyinitiateduplrepo;
 
@@ -765,6 +767,1202 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 				+ ":ddpayloc,:anncardno,:chgdte,:currCode,:description,:datime,:zinpusr,:createDate,:updateDate,:createdBy,:recordKey)";
 		return companyinitiateduplrepo.insertAnnutiyIApayoutUpl(sql, paramList);
 	}
+	
+	@Override
+	public void insertAnnuity0430Upload(
+
+	String seqNo, String payDate, String authDate, String clntnum, String reqnno,
+	String cheqno, String payamt, String reqntype, String chdrnum, String ttmprcno,
+	String salutl, String lgivname, String lsurname,
+
+	String cltaddr01, String cltaddr02, String cltaddr03, String cltaddr04, String cltaddr05,
+	String landmark, String cltpcode, String rmblphone,
+	String stdhome01, String stdhome02, String homeph01, String homeph02,
+
+	String description, String cnttype, String ctypedes, String agntnum,
+	String aggivname, String agsurname,
+
+	String agntad01, String agntad02, String agntad03, String agntad04, String agntad05,
+	String lndmark, String pcode,
+
+	String grossprem, String pmiscchg, String sduty, String asgnind,
+	String cpdate, String sinstamt, String ptdate, String splindic, String mbnkref,
+
+	String rstaFlag, String rinternet, String emailoff,
+	String agstdhom01, String agstdhom02, String aghomeph01, String aghomeph02,
+	String agemailoff, String pymtsurc,
+
+	String adsc01, String adsc02, String adsc03, String adsc04, String adsc05,
+	String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
+
+	String forAttOf, String netamt, String bankacckey, String bankdesc,
+	String bankkey, String ifsc, String branchdesc, String bankaccdsc,
+	String remittype, String recdate, String authcode,
+
+	String collamt, String fundAmount, String moniesDate, String ptrneff,
+	String descr, String register, String brhdesc, String bankcode,
+	String areacdemv, String statcode, String cownnum, String asgnnum, String bnyclt,
+	String prmdetails, String mlresind, String chdrstcdE,
+	String noteline01, String noteline02, String noteline03,
+	String noteline04, String noteline05,
+
+	String zisolname, String createdBy, String createdOn,
+	String modifiedBy, String modifiedOn,
+
+	String autocheckStatus, String samplingStatus, String errorDetails,
+	String samplingUserRemarks, String finalUserRemarks,
+	String samplingErrorDetails, String flag1,
+
+	String chequeNo, String tdstot, String gross,
+	String totalFundValue, String bonusAmount, String surrenderCharge,
+	String serviceTax, String surrenderValue, String taxDeducted,
+	String surrenderValuePaid,
+
+	String tofFlag, String tofValue, String validFlag,
+	String vip, String custIndicator,
+
+	String accntBalLnLo, String accntBalLpTr,
+	String mwMwpTagging, String emTagging, String kTagging,
+	String maxRecDate, String payType,
+
+	String accntBalLpS, String accntBalLcAp, String accntBalLcCw,
+	String accntBalLcOn, String accntBalLeBr, String accntBalLnLa,
+	String accntBalLpEo, String accntBalLpFr, String accntBalLpPs,
+
+	String sob, String panNumber, String panFlag,
+	String proposerClientType, String proposerClientId,
+
+	String annualBasePremium, String sumAssured,
+	String topupSumAssured, String rcd, String productCode,
+
+	String elcBenefit, String elcValidTillDate,
+	String elcNameOfLifeAssured,
+
+	String totalPaymentReceived, String totalPremium,
+	String lpTrFlag,
+
+	String accntBalLeRb, String accntBalLcAy, String accntBalLcAz,
+	String accntBalLpPl, String accntBalLeHa, String accntBalLcPc,
+	String accntBalLpHc, String accntBalLpDc, String accntBalLeBd,
+	String accntBalLpMu,
+
+	String reqnbcde, String dependentNo,
+	String memberNo, String policyAdminSystem,
+	
+
+	List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		/* 🔹 Basic */
+		param.addValue("seqNo", seqNo);
+		param.addValue("payDate", payDate);
+		param.addValue("authDate", authDate);
+		param.addValue("clntnum", clntnum);
+		param.addValue("reqnno", reqnno);
+		param.addValue("cheqno", cheqno);
+		param.addValue("payamt", payamt);
+		param.addValue("reqntype", reqntype);
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("ttmprcno", ttmprcno);
+
+		/* 🔹 Name */
+		param.addValue("salutl", salutl);
+		param.addValue("lgivname", lgivname);
+		param.addValue("lsurname", lsurname);
+
+		/* 🔹 Address */
+		param.addValue("cltaddr01", cltaddr01);
+		param.addValue("cltaddr02", cltaddr02);
+		param.addValue("cltaddr03", cltaddr03);
+		param.addValue("cltaddr04", cltaddr04);
+		param.addValue("cltaddr05", cltaddr05);
+		param.addValue("landmark", landmark);
+		param.addValue("cltpcode", cltpcode);
+		param.addValue("rmblphone", rmblphone);
+
+		/* 🔹 Contact */
+		param.addValue("stdhome01", stdhome01);
+		param.addValue("stdhome02", stdhome02);
+		param.addValue("homeph01", homeph01);
+		param.addValue("homeph02", homeph02);
+
+		/* 🔹 Main Required Fix (IMPORTANT) */
+		param.addValue("description", description == null ? "" : description);
+		param.addValue("cnttype", cnttype);
+		param.addValue("ctypedes", ctypedes);
+
+		/* 🔹 Agent */
+		param.addValue("agntnum", agntnum);
+		param.addValue("aggivname", aggivname);
+		param.addValue("agsurname", agsurname);
+
+		param.addValue("agntad01", agntad01);
+		param.addValue("agntad02", agntad02);
+		param.addValue("agntad03", agntad03);
+		param.addValue("agntad04", agntad04);
+		param.addValue("agntad05", agntad05);
+		param.addValue("lndmark", lndmark);
+		param.addValue("pcode", pcode);
+
+		/* 🔹 Financial */
+		param.addValue("grossprem", grossprem);
+		param.addValue("pmiscchg", pmiscchg);
+		param.addValue("sduty", sduty);
+		param.addValue("asgnind", asgnind);
+		param.addValue("cpdate", cpdate);
+		param.addValue("sinstamt", sinstamt);
+		param.addValue("ptdate", ptdate);
+		param.addValue("splindic", splindic);
+		param.addValue("mbnkref", mbnkref);
+
+		/* 🔹 Flags */
+		param.addValue("rstaFlag", rstaFlag);
+		param.addValue("rinternet", rinternet);
+		param.addValue("emailoff", emailoff);
+		param.addValue("agstdhom01", agstdhom01);
+		param.addValue("agstdhom02", agstdhom02);
+		param.addValue("aghomeph01", aghomeph01);
+		param.addValue("aghomeph02", aghomeph02);
+		param.addValue("agemailoff", agemailoff);
+		param.addValue("pymtsurc", pymtsurc);
+
+		/* 🔹 Extra Ads */
+		param.addValue("adsc01", adsc01);
+		param.addValue("adsc02", adsc02);
+		param.addValue("adsc03", adsc03);
+		param.addValue("adsc04", adsc04);
+		param.addValue("adsc05", adsc05);
+		param.addValue("adsc06", adsc06);
+		param.addValue("adsc07", adsc07);
+		param.addValue("adsc08", adsc08);
+		param.addValue("adsc09", adsc09);
+		param.addValue("adsc10", adsc10);
+		param.addValue("forAttOf", forAttOf);
+
+		/* 🔹 Bank */
+		param.addValue("bankacckey", bankacckey);
+		param.addValue("bankdesc", bankdesc);
+		param.addValue("bankkey", bankkey);
+		param.addValue("ifsc", ifsc);
+		param.addValue("branchdesc", branchdesc);
+		param.addValue("bankaccdsc", bankaccdsc);
+		param.addValue("remittype", remittype);/* 🔹 Amounts */
+		param.addValue("netamt", netamt);
+		param.addValue("collamt", collamt);
+		param.addValue("fundAmount", fundAmount);
+
+		/* 🔹 Dates */
+		param.addValue("recdate", recdate);
+		param.addValue("authcode", authcode);
+		param.addValue("moniesDate", moniesDate);
+		param.addValue("ptrneff", ptrneff);
+		param.addValue("descr",descr);
+		param.addValue("register", register);
+		param.addValue("brhdesc",brhdesc);
+		param.addValue("bankcode",bankcode);
+		param.addValue("areacdemv", areacdemv);
+		param.addValue("statcode", statcode);
+		param.addValue("cownnum", cownnum);
+		param.addValue("asgnnum", asgnnum);
+		param.addValue("maxRecDate", maxRecDate);
+
+		/* 🔹 Policy */
+		param.addValue("bnyclt", bnyclt);
+		param.addValue("prmdetails", prmdetails);
+		param.addValue("mlresind", mlresind);
+		param.addValue("chdrstcdE", chdrstcdE);
+
+		/* 🔹 Notes */
+		param.addValue("noteline01", noteline01);
+		param.addValue("noteline02", noteline02);
+		param.addValue("noteline03", noteline03);
+		param.addValue("noteline04", noteline04);
+		param.addValue("noteline05", noteline05);
+		param.addValue("zisolname", zisolname);
+
+		/* 🔹 Audit */
+		param.addValue("createdBy", createdBy);
+		param.addValue("createdOn", createdOn);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("modifiedOn", modifiedOn);
+
+		/* 🔹 Status */
+		param.addValue("autocheckStatus", autocheckStatus);
+		param.addValue("samplingStatus", samplingStatus);
+		param.addValue("errorDetails", errorDetails);
+		param.addValue("samplingUserRemarks", samplingUserRemarks);
+		param.addValue("finalUserRemarks", finalUserRemarks);
+		param.addValue("samplingErrorDetails", samplingErrorDetails);
+
+		/* 🔹 Cheque */
+		param.addValue("flag1", flag1);
+		param.addValue("chequeNo", chequeNo);
+		param.addValue("tdstot", tdstot);
+		param.addValue("gross", gross);
+
+		/* 🔹 Tax */
+		param.addValue("serviceTax", serviceTax);
+		param.addValue("taxDeducted", taxDeducted);
+
+		/* 🔹 Surrender */
+		param.addValue("totalFundValue", totalFundValue);
+		param.addValue("bonusAmount", bonusAmount);
+		param.addValue("surrenderCharge", surrenderCharge);
+		param.addValue("surrenderValue", surrenderValue);
+		param.addValue("surrenderValuePaid", surrenderValuePaid);
+
+		/* 🔹 Flags */
+		param.addValue("tofFlag", tofFlag);
+		param.addValue("tofValue", tofValue);
+		param.addValue("validFlag", validFlag);
+		param.addValue("vip", vip);
+		param.addValue("custIndicator", custIndicator);
+
+		/* 🔹 Account */
+		param.addValue("accntBalLnLo", accntBalLnLo);
+		param.addValue("accntBalLpTr", accntBalLpTr);
+		param.addValue("mwMwpTagging", mwMwpTagging);
+		param.addValue("emTagging", emTagging);
+		param.addValue("kTagging", kTagging);
+
+		/* 🔹 Final */
+		param.addValue("payType", payType);
+		param.addValue("accntBalLpS", accntBalLpS);
+		param.addValue("accntBalLcAp", accntBalLcAp);
+		param.addValue("accntBalLcCw", accntBalLcCw);
+		param.addValue("accntBalLcOn", accntBalLcOn);
+		param.addValue("accntBalLeBr", accntBalLeBr);
+		param.addValue("accntBalLnLa", accntBalLnLa);
+		param.addValue("accntBalLpEo", accntBalLpEo);
+		param.addValue("accntBalLpFr", accntBalLpFr);
+		param.addValue("accntBalLpPs", accntBalLpPs);
+		param.addValue("sob", sob);
+		param.addValue("panNumber", panNumber);
+		param.addValue("panFlag", panFlag);
+		param.addValue("proposerClientType", proposerClientType);
+		param.addValue("proposerClientId", proposerClientId);
+
+		/* 🔹 Product */
+		param.addValue("annualBasePremium", annualBasePremium);
+		param.addValue("sumAssured", sumAssured);
+		param.addValue("topupSumAssured", topupSumAssured);
+		param.addValue("rcd", rcd);
+		param.addValue("productCode", productCode);
+
+		/* 🔹 ELC */
+		param.addValue("elcBenefit", elcBenefit);
+		param.addValue("elcValidTillDate", elcValidTillDate);
+		param.addValue("elcNameOfLifeAssured", elcNameOfLifeAssured);
+
+		/* 🔹 Payment */
+		param.addValue("totalPaymentReceived", totalPaymentReceived);
+		param.addValue("totalPremium", totalPremium);
+		param.addValue("lpTrFlag", lpTrFlag);
+
+		/* 🔹 Balance */
+		param.addValue("accntBalLeRb", accntBalLeRb);
+		param.addValue("accntBalLcAy", accntBalLcAy);
+		param.addValue("accntBalLcAz", accntBalLcAz);
+		param.addValue("accntBalLpPl", accntBalLpPl);
+		param.addValue("accntBalLeHa", accntBalLeHa);
+		param.addValue("accntBalLcPc", accntBalLcPc);
+		param.addValue("accntBalLpHc", accntBalLpHc);
+		param.addValue("accntBalLpDc", accntBalLpDc);
+		param.addValue("accntBalLeBd", accntBalLeBd);
+		param.addValue("accntBalLpMu", accntBalLpMu);
+
+		/* 🔹 Final IDs */
+		param.addValue("reqnbcde", reqnbcde);
+		param.addValue("dependentNo", dependentNo);
+		param.addValue("memberNo", memberNo);
+		param.addValue("policyAdminSystem", policyAdminSystem);
+
+		/* 🔥 FINAL ADD */
+		paramList.add(param);
+	}
+	
+	
+	@Override
+	public String insertAnnuity0430Upload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+//	    jdbctemplate.update("TRUNCATE TABLE [payout].[dbo].[Annuity_0430_upload]");
+
+	    String sql = "INSERT INTO [payout].[dbo].[Annuity_0430_upload] (" +
+	            "SEQ_NO, PAYDATE, AUTHDATE, CLNTNUM, REQNNO, CHEQNO, PAYAMT, REQNTYPE, CHDRNUM, TTMPRCNO," +
+	            "SALUTL, LGIVNAME, LSURNAME, CLTADDR01, CLTADDR02, CLTADDR03, CLTADDR04, CLTADDR05," +
+	            "LANDMARK, CLTPCODE, RMBLPHONE, STDHOME01, STDHOME02, HOMEPH01, HOMEPH02," +
+	            "DESCRIPTION, CNTTYPE, CTYPEDES, AGNTNUM, AGGIVNAME, AGSURNAME," +
+	            "AGNTAD01, AGNTAD02, AGNTAD03, AGNTAD04, AGNTAD05, LNDMARK, PCODE," +
+	            "GROSSPREM, PMISCCHG, SDUTY, ASGNIND, CPDATE, SINSTAMT, PTDATE, SPLINDIC, MBNKREF," +
+	            "RSTAFLAG, RINTERNET, EMAILOFF, AGSTDHOM01, AGSTDHOM02, AGHOMEPH01, AGHOMEPH02, AGEMAILOFF, PYMTSURC," +
+	            "ADSC01, ADSC02, ADSC03, ADSC04, ADSC05, ADSC06, ADSC07, ADSC08, ADSC09, ADSC10," +
+	            "FOR_ATT_OF, NETAMT, BANKACCKEY, BANKDESC, BANKKEY, IFSC, BRANCHDESC, BANKACCDSC," +
+	            "REMITTYPE, RECDATE, AUTHCODE, COLLAMT, FUND_AMOUNT, MONIES_DATE, PTRNEFF," +
+	            "DESCR, REGISTER, BRHDESC, BANKCODE, AREACDEMV, STATCODE, COWNNUM, ASGNNUM, BNYCLT," +
+	            "PRMDETAILS, MLRESIND, CHDRSTCD_E, NOTELINE01, NOTELINE02, NOTELINE03, NOTELINE04, NOTELINE05," +
+	            "ZISOLNAME, CREATED_BY, CREATED_ON, MODIFIED_BY, MODIFIED_ON," +
+	            "AUTOCHECK_STATUS, SAMPLING_STATUS, ERROR_DETAILS, SAMPLING_USER_REMARKS, FINAL_USER_REMARKS, SAMPLING_ERROR_DETAILS," +
+	            "FLAG1, CHEQUE_NO, TDSTOT, GROSS, TOTAL_FUND_VALUE, BONUS_AMOUNT, SURRENDER_CHARGE, SERVICE_TAX," +
+	            "SURRENDER_VALUE, TAX_DEDUCTED, SURRENDER_VALUE_PAID, TOF_FLAG, TOF_VALUE, VALID_FLAG, VIP, CUST_INDICATOR," +
+	            "ACCNT_BAL_LN_LO, ACCNT_BAL_LP_TR, MW_MWP_TAGGING, EM_TAGGING, K_TAGGING, MAX_REC_DATE, PAY_TYPE," +
+	            "ACCNT_BAL_LP_S, ACCNT_BAL_LC_AP, ACCNT_BAL_LC_CW, ACCNT_BAL_LC_ON, ACCNT_BAL_LE_BR, ACCNT_BAL_LN_LA," +
+	            "ACCNT_BAL_LP_EO, ACCNT_BAL_LP_FR, ACCNT_BAL_LP_PS, SOB, PAN_NUMBER, PAN_FLAG, PROPOSER_CLIENT_TYPE, PROPOSER_CLIENT_ID," +
+	            "ANNUAL_BASE_PREMIUM, SUM_ASSURED, TOPUP_SUM_ASSURED, RCD, PRODUCT_CODE," +
+	            "ELC_BENEFIT, ELC_VALID_TILL_DATE, ELC_NAME_OF_LIFE_ASSURED," +
+	            "TOTAL_PAYMENT_RECEIVED, TOTAL_PREMIUM, LP_TR_FLAG," +
+	            "ACCNT_BAL_LE_RB, ACCNT_BAL_LC_AY, ACCNT_BAL_LC_AZ, ACCNT_BAL_LP_PL, ACCNT_BAL_LE_HA, ACCNT_BAL_LC_PC," +
+	            "ACCNT_BAL_LP_HC, ACCNT_BAL_LP_DC, ACCNT_BAL_LE_BD, ACCNT_BAL_LP_MU," +
+	            "REQNBCDE, DEPENDENT_NO, MEMBER_NO, POLICY_ADMIN_SYSTEM" +
+
+	            ") VALUES (" +
+
+	            ":seqNo,:payDate,:authDate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno," +
+	            ":salutl,:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05," +
+	            ":landmark,:cltpcode,:rmblphone,:stdhome01,:stdhome02,:homeph01,:homeph02," +
+	            ":description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname," +
+	            ":agntad01,:agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode," +
+	            ":grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,:sinstamt,:ptdate,:splindic,:mbnkref," +
+	            ":rstaFlag,:rinternet,:emailoff,:agstdhom01,:agstdhom02,:aghomeph01,:aghomeph02,:agemailoff,:pymtsurc," +
+	            ":adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,:adsc10," +
+	            ":forAttOf,:netamt,:bankacckey,:bankdesc,:bankkey,:ifsc,:branchdesc,:bankaccdsc," +
+	            ":remittype,:recdate,:authcode,:collamt,:fundAmount,:moniesDate,:ptrneff," +
+	            ":descr,:register,:brhdesc,:bankcode,:areacdemv,:statcode,:cownnum,:asgnnum,:bnyclt," +
+	            ":prmdetails,:mlresind,:chdrstcdE,:noteline01,:noteline02,:noteline03,:noteline04,:noteline05," +
+	            ":zisolname,:createdBy,:createdOn,:modifiedBy,:modifiedOn," +
+	            ":autocheckStatus,:samplingStatus,:errorDetails,:samplingUserRemarks,:finalUserRemarks,:samplingErrorDetails," +
+	            ":flag1,:chequeNo,:tdstot,:gross,:totalFundValue,:bonusAmount,:surrenderCharge,:serviceTax," +
+	            ":surrenderValue,:taxDeducted,:surrenderValuePaid,:tofFlag,:tofValue,:validFlag,:vip,:custIndicator," +
+	            ":accntBalLnLo,:accntBalLpTr,:mwMwpTagging,:emTagging,:kTagging,:maxRecDate,:payType," +
+	            ":accntBalLpS,:accntBalLcAp,:accntBalLcCw,:accntBalLcOn,:accntBalLeBr,:accntBalLnLa," +
+	            ":accntBalLpEo,:accntBalLpFr,:accntBalLpPs,:sob,:panNumber,:panFlag,:proposerClientType,:proposerClientId," +
+	            ":annualBasePremium,:sumAssured,:topupSumAssured,:rcd,:productCode," +
+	            ":elcBenefit,:elcValidTillDate,:elcNameOfLifeAssured," +
+	            ":totalPaymentReceived,:totalPremium,:lpTrFlag," +
+	            ":accntBalLeRb,:accntBalLcAy,:accntBalLcAz,:accntBalLpPl,:accntBalLeHa,:accntBalLcPc," +
+	            ":accntBalLpHc,:accntBalLpDc,:accntBalLeBd,:accntBalLpMu," +
+	            ":reqnbcde,:dependentNo,:memberNo,:policyAdminSystem" +
+
+	            ")";
+	    return companyinitiateduplrepo.insertAnnutiyIApayoutUpl(sql, paramList);
+	}
+	
+//	@Override
+//	public void insertAnnuityCallDetails(
+//	        String policyno,
+//	        String calldesc,
+//	        String recvdDateDateFormat,
+//	        String callid,
+//	        List<MapSqlParameterSource> paramList) {
+//
+//	    MapSqlParameterSource param =
+//	            new MapSqlParameterSource();
+//
+//	    param.addValue("policyno", policyno);
+//	    param.addValue("calldesc", calldesc);
+//	    param.addValue("recvdDateDateFormat",
+//	            recvdDateDateFormat);
+//	    param.addValue("callid", callid);
+//
+//	    paramList.add(param);
+//	}
+
+//	@Override
+//	public String insertAnnuityCallDetails(
+//	        List<MapSqlParameterSource> paramList,
+//	        HttpSession s) {
+//
+//	    // OPTIONAL
+////	    jdbctemplate.update(
+////	        "truncate table [payout].[dbo].[Annuity_CallDetails]"
+////	    );
+//
+//	    String username = "SYSTEM";
+//
+//	    Object userObj =
+//	            s.getAttribute("userId");
+//
+//	    if (userObj != null) {
+//
+//	        username = userObj.toString();
+//	    }
+//
+//	    // ===== ADD USERNAME IN PARAM LIST =====
+//
+//	    for (MapSqlParameterSource param : paramList) {
+//
+//	        param.addValue("uplname", username);
+//	    }
+//
+//	    String sql =
+//	            "INSERT INTO [payout].[dbo].[Annuity_CallDetails_Temp] " +
+//	            "([Policyno],[Calldesc],[RecvdDateDateFormat],[callid],[upldate],[uplname]) " +
+//	            "VALUES " +
+//	            "(:policyno,:calldesc,:recvdDateDateFormat,:callid,GETDATE(),:uplname)";
+//
+//	    return companyinitiateduplrepo
+//	            .insertAnnutiyIApayoutUpl(sql, paramList);
+//	}
+//	
+//	
+	@Override
+	public void insertAnnuity0630Upload(
+
+	String seqNo, String payDate, String authDate, String clntnum, String reqnno,
+	String cheqno, String payamt, String reqntype, String chdrnum, String ttmprcno,
+	String salutl, String lgivname, String lsurname,
+
+	String cltaddr01, String cltaddr02, String cltaddr03, String cltaddr04, String cltaddr05,
+	String landmark, String cltpcode, String rmblphone,
+	String stdhome01, String stdhome02, String homeph01, String homeph02,
+
+	String description, String cnttype, String ctypedes, String agntnum,
+	String aggivname, String agsurname,
+
+	String agntad01, String agntad02, String agntad03, String agntad04, String agntad05,
+	String lndmark, String pcode,
+
+	String grossprem, String pmiscchg, String sduty, String asgnind,
+	String cpdate, String sinstamt, String ptdate, String splindic, String mbnkref,
+
+	String rstaFlag, String rinternet, String emailoff,
+	String agstdhom01, String agstdhom02, String aghomeph01, String aghomeph02,
+	String agemailoff, String pymtsurc,
+
+	String adsc01, String adsc02, String adsc03, String adsc04, String adsc05,
+	String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
+
+	String forAttOf, String netamt, String bankacckey, String bankdesc,
+	String bankkey, String ifsc, String branchdesc, String bankaccdsc,
+	String remittype, String recdate, String authcode,
+
+	String collamt, String fundAmount, String moniesDate, String ptrneff,
+	String descr, String register, String brhdesc, String bankcode,
+	String areacdemv, String statcode, String cownnum, String asgnnum, String bnyclt,
+	String prmdetails, String mlresind, String chdrstcdE,
+	String noteline01, String noteline02, String noteline03,
+	String noteline04, String noteline05,
+
+	String zisolname, String createdBy, String createdOn,
+	String modifiedBy, String modifiedOn,
+
+	String autocheckStatus, String samplingStatus, String errorDetails,
+	String samplingUserRemarks, String finalUserRemarks,
+	String samplingErrorDetails, String flag1,
+
+	String chequeNo, String tdstot, String gross,
+	String totalFundValue, String bonusAmount, String surrenderCharge,
+	String serviceTax, String surrenderValue, String taxDeducted,
+	String surrenderValuePaid,
+
+	String tofFlag, String tofValue, String validFlag,
+	String vip, String custIndicator,
+
+	String accntBalLnLo, String accntBalLpTr,
+	String mwMwpTagging, String emTagging, String kTagging,
+	String maxRecDate, String payType,
+
+	String accntBalLpS, String accntBalLcAp, String accntBalLcCw,
+	String accntBalLcOn, String accntBalLeBr, String accntBalLnLa,
+	String accntBalLpEo, String accntBalLpFr, String accntBalLpPs,
+
+	String sob, String panNumber, String panFlag,
+	String proposerClientType, String proposerClientId,
+
+	String annualBasePremium, String sumAssured,
+	String topupSumAssured, String rcd, String productCode,
+
+	String elcBenefit, String elcValidTillDate,
+	String elcNameOfLifeAssured,
+
+	String totalPaymentReceived, String totalPremium,
+	String lpTrFlag,
+
+	String accntBalLeRb, String accntBalLcAy, String accntBalLcAz,
+	String accntBalLpPl, String accntBalLeHa, String accntBalLcPc,
+	String accntBalLpHc, String accntBalLpDc, String accntBalLeBd,
+	String accntBalLpMu,
+
+	String reqnbcde, String dependentNo,
+	String memberNo, String policyAdminSystem,
+	
+
+	List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		/* 🔹 Basic */
+		param.addValue("seqNo", seqNo);
+		param.addValue("payDate", payDate);
+		param.addValue("authDate", authDate);
+		param.addValue("clntnum", clntnum);
+		param.addValue("reqnno", reqnno);
+		param.addValue("cheqno", cheqno);
+		param.addValue("payamt", payamt);
+		param.addValue("reqntype", reqntype);
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("ttmprcno", ttmprcno);
+
+		/* 🔹 Name */
+		param.addValue("salutl", salutl);
+		param.addValue("lgivname", lgivname);
+		param.addValue("lsurname", lsurname);
+
+		/* 🔹 Address */
+		param.addValue("cltaddr01", cltaddr01);
+		param.addValue("cltaddr02", cltaddr02);
+		param.addValue("cltaddr03", cltaddr03);
+		param.addValue("cltaddr04", cltaddr04);
+		param.addValue("cltaddr05", cltaddr05);
+		param.addValue("landmark", landmark);
+		param.addValue("cltpcode", cltpcode);
+		param.addValue("rmblphone", rmblphone);
+
+		/* 🔹 Contact */
+		param.addValue("stdhome01", stdhome01);
+		param.addValue("stdhome02", stdhome02);
+		param.addValue("homeph01", homeph01);
+		param.addValue("homeph02", homeph02);
+
+		/* 🔹 Main Required Fix (IMPORTANT) */
+		param.addValue("description", description == null ? "" : description);
+		param.addValue("cnttype", cnttype);
+		param.addValue("ctypedes", ctypedes);
+
+		/* 🔹 Agent */
+		param.addValue("agntnum", agntnum);
+		param.addValue("aggivname", aggivname);
+		param.addValue("agsurname", agsurname);
+
+		param.addValue("agntad01", agntad01);
+		param.addValue("agntad02", agntad02);
+		param.addValue("agntad03", agntad03);
+		param.addValue("agntad04", agntad04);
+		param.addValue("agntad05", agntad05);
+		param.addValue("lndmark", lndmark);
+		param.addValue("pcode", pcode);
+
+		/* 🔹 Financial */
+		param.addValue("grossprem", grossprem);
+		param.addValue("pmiscchg", pmiscchg);
+		param.addValue("sduty", sduty);
+		param.addValue("asgnind", asgnind);
+		param.addValue("cpdate", cpdate);
+		param.addValue("sinstamt", sinstamt);
+		param.addValue("ptdate", ptdate);
+		param.addValue("splindic", splindic);
+		param.addValue("mbnkref", mbnkref);
+
+		/* 🔹 Flags */
+		param.addValue("rstaFlag", rstaFlag);
+		param.addValue("rinternet", rinternet);
+		param.addValue("emailoff", emailoff);
+		param.addValue("agstdhom01", agstdhom01);
+		param.addValue("agstdhom02", agstdhom02);
+		param.addValue("aghomeph01", aghomeph01);
+		param.addValue("aghomeph02", aghomeph02);
+		param.addValue("agemailoff", agemailoff);
+		param.addValue("pymtsurc", pymtsurc);
+
+		/* 🔹 Extra Ads */
+		param.addValue("adsc01", adsc01);
+		param.addValue("adsc02", adsc02);
+		param.addValue("adsc03", adsc03);
+		param.addValue("adsc04", adsc04);
+		param.addValue("adsc05", adsc05);
+		param.addValue("adsc06", adsc06);
+		param.addValue("adsc07", adsc07);
+		param.addValue("adsc08", adsc08);
+		param.addValue("adsc09", adsc09);
+		param.addValue("adsc10", adsc10);
+		param.addValue("forAttOf", forAttOf);
+
+		/* 🔹 Bank */
+		param.addValue("bankacckey", bankacckey);
+		param.addValue("bankdesc", bankdesc);
+		param.addValue("bankkey", bankkey);
+		param.addValue("ifsc", ifsc);
+		param.addValue("branchdesc", branchdesc);
+		param.addValue("bankaccdsc", bankaccdsc);
+		param.addValue("remittype", remittype);/* 🔹 Amounts */
+		param.addValue("netamt", netamt);
+		param.addValue("collamt", collamt);
+		param.addValue("fundAmount", fundAmount);
+
+		/* 🔹 Dates */
+		param.addValue("recdate", recdate);
+		param.addValue("authcode", authcode);
+		param.addValue("moniesDate", moniesDate);
+		param.addValue("ptrneff", ptrneff);
+		param.addValue("descr",descr);
+		param.addValue("register", register);
+		param.addValue("brhdesc",brhdesc);
+		param.addValue("bankcode",bankcode);
+		param.addValue("areacdemv", areacdemv);
+		param.addValue("statcode", statcode);
+		param.addValue("cownnum", cownnum);
+		param.addValue("asgnnum", asgnnum);
+		param.addValue("maxRecDate", maxRecDate);
+
+		/* 🔹 Policy */
+		param.addValue("bnyclt", bnyclt);
+		param.addValue("prmdetails", prmdetails);
+		param.addValue("mlresind", mlresind);
+		param.addValue("chdrstcdE", chdrstcdE);
+
+		/* 🔹 Notes */
+		param.addValue("noteline01", noteline01);
+		param.addValue("noteline02", noteline02);
+		param.addValue("noteline03", noteline03);
+		param.addValue("noteline04", noteline04);
+		param.addValue("noteline05", noteline05);
+		param.addValue("zisolname", zisolname);
+
+		/* 🔹 Audit */
+		param.addValue("createdBy", createdBy);
+		param.addValue("createdOn", createdOn);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("modifiedOn", modifiedOn);
+
+		/* 🔹 Status */
+		param.addValue("autocheckStatus", autocheckStatus);
+		param.addValue("samplingStatus", samplingStatus);
+		param.addValue("errorDetails", errorDetails);
+		param.addValue("samplingUserRemarks", samplingUserRemarks);
+		param.addValue("finalUserRemarks", finalUserRemarks);
+		param.addValue("samplingErrorDetails", samplingErrorDetails);
+
+		/* 🔹 Cheque */
+		param.addValue("flag1", flag1);
+		param.addValue("chequeNo", chequeNo);
+		param.addValue("tdstot", tdstot);
+		param.addValue("gross", gross);
+
+		/* 🔹 Tax */
+		param.addValue("serviceTax", serviceTax);
+		param.addValue("taxDeducted", taxDeducted);
+
+		/* 🔹 Surrender */
+		param.addValue("totalFundValue", totalFundValue);
+		param.addValue("bonusAmount", bonusAmount);
+		param.addValue("surrenderCharge", surrenderCharge);
+		param.addValue("surrenderValue", surrenderValue);
+		param.addValue("surrenderValuePaid", surrenderValuePaid);
+
+		/* 🔹 Flags */
+		param.addValue("tofFlag", tofFlag);
+		param.addValue("tofValue", tofValue);
+		param.addValue("validFlag", validFlag);
+		param.addValue("vip", vip);
+		param.addValue("custIndicator", custIndicator);
+
+		/* 🔹 Account */
+		param.addValue("accntBalLnLo", accntBalLnLo);
+		param.addValue("accntBalLpTr", accntBalLpTr);
+		param.addValue("mwMwpTagging", mwMwpTagging);
+		param.addValue("emTagging", emTagging);
+		param.addValue("kTagging", kTagging);
+
+		/* 🔹 Final */
+		param.addValue("payType", payType);
+		param.addValue("accntBalLpS", accntBalLpS);
+		param.addValue("accntBalLcAp", accntBalLcAp);
+		param.addValue("accntBalLcCw", accntBalLcCw);
+		param.addValue("accntBalLcOn", accntBalLcOn);
+		param.addValue("accntBalLeBr", accntBalLeBr);
+		param.addValue("accntBalLnLa", accntBalLnLa);
+		param.addValue("accntBalLpEo", accntBalLpEo);
+		param.addValue("accntBalLpFr", accntBalLpFr);
+		param.addValue("accntBalLpPs", accntBalLpPs);
+		param.addValue("sob", sob);
+		param.addValue("panNumber", panNumber);
+		param.addValue("panFlag", panFlag);
+		param.addValue("proposerClientType", proposerClientType);
+		param.addValue("proposerClientId", proposerClientId);
+
+		/* 🔹 Product */
+		param.addValue("annualBasePremium", annualBasePremium);
+		param.addValue("sumAssured", sumAssured);
+		param.addValue("topupSumAssured", topupSumAssured);
+		param.addValue("rcd", rcd);
+		param.addValue("productCode", productCode);
+
+		/* 🔹 ELC */
+		param.addValue("elcBenefit", elcBenefit);
+		param.addValue("elcValidTillDate", elcValidTillDate);
+		param.addValue("elcNameOfLifeAssured", elcNameOfLifeAssured);
+
+		/* 🔹 Payment */
+		param.addValue("totalPaymentReceived", totalPaymentReceived);
+		param.addValue("totalPremium", totalPremium);
+		param.addValue("lpTrFlag", lpTrFlag);
+
+		/* 🔹 Balance */
+		param.addValue("accntBalLeRb", accntBalLeRb);
+		param.addValue("accntBalLcAy", accntBalLcAy);
+		param.addValue("accntBalLcAz", accntBalLcAz);
+		param.addValue("accntBalLpPl", accntBalLpPl);
+		param.addValue("accntBalLeHa", accntBalLeHa);
+		param.addValue("accntBalLcPc", accntBalLcPc);
+		param.addValue("accntBalLpHc", accntBalLpHc);
+		param.addValue("accntBalLpDc", accntBalLpDc);
+		param.addValue("accntBalLeBd", accntBalLeBd);
+		param.addValue("accntBalLpMu", accntBalLpMu);
+
+		/* 🔹 Final IDs */
+		param.addValue("reqnbcde", reqnbcde);
+		param.addValue("dependentNo", dependentNo);
+		param.addValue("memberNo", memberNo);
+		param.addValue("policyAdminSystem", policyAdminSystem);
+
+		/* 🔥 FINAL ADD */
+		paramList.add(param);
+	}
+	
+	
+	@Override
+	public String insertAnnuity0630Upload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+	    jdbctemplate.update("TRUNCATE TABLE [payout].[dbo].[Annuity_0430_upload]");
+
+	    String sql = "INSERT INTO [payout].[dbo].[Annuity_0430_upload] (" +
+	            "SEQ_NO, PAYDATE, AUTHDATE, CLNTNUM, REQNNO, CHEQNO, PAYAMT, REQNTYPE, CHDRNUM, TTMPRCNO," +
+	            "SALUTL, LGIVNAME, LSURNAME, CLTADDR01, CLTADDR02, CLTADDR03, CLTADDR04, CLTADDR05," +
+	            "LANDMARK, CLTPCODE, RMBLPHONE, STDHOME01, STDHOME02, HOMEPH01, HOMEPH02," +
+	            "DESCRIPTION, CNTTYPE, CTYPEDES, AGNTNUM, AGGIVNAME, AGSURNAME," +
+	            "AGNTAD01, AGNTAD02, AGNTAD03, AGNTAD04, AGNTAD05, LNDMARK, PCODE," +
+	            "GROSSPREM, PMISCCHG, SDUTY, ASGNIND, CPDATE, SINSTAMT, PTDATE, SPLINDIC, MBNKREF," +
+	            "RSTAFLAG, RINTERNET, EMAILOFF, AGSTDHOM01, AGSTDHOM02, AGHOMEPH01, AGHOMEPH02, AGEMAILOFF, PYMTSURC," +
+	            "ADSC01, ADSC02, ADSC03, ADSC04, ADSC05, ADSC06, ADSC07, ADSC08, ADSC09, ADSC10," +
+	            "FOR_ATT_OF, NETAMT, BANKACCKEY, BANKDESC, BANKKEY, IFSC, BRANCHDESC, BANKACCDSC," +
+	            "REMITTYPE, RECDATE, AUTHCODE, COLLAMT, FUND_AMOUNT, MONIES_DATE, PTRNEFF," +
+	            "DESCR, REGISTER, BRHDESC, BANKCODE, AREACDEMV, STATCODE, COWNNUM, ASGNNUM, BNYCLT," +
+	            "PRMDETAILS, MLRESIND, CHDRSTCD_E, NOTELINE01, NOTELINE02, NOTELINE03, NOTELINE04, NOTELINE05," +
+	            "ZISOLNAME, CREATED_BY, CREATED_ON, MODIFIED_BY, MODIFIED_ON," +
+	            "AUTOCHECK_STATUS, SAMPLING_STATUS, ERROR_DETAILS, SAMPLING_USER_REMARKS, FINAL_USER_REMARKS, SAMPLING_ERROR_DETAILS," +
+	            "FLAG1, CHEQUE_NO, TDSTOT, GROSS, TOTAL_FUND_VALUE, BONUS_AMOUNT, SURRENDER_CHARGE, SERVICE_TAX," +
+	            "SURRENDER_VALUE, TAX_DEDUCTED, SURRENDER_VALUE_PAID, TOF_FLAG, TOF_VALUE, VALID_FLAG, VIP, CUST_INDICATOR," +
+	            "ACCNT_BAL_LN_LO, ACCNT_BAL_LP_TR, MW_MWP_TAGGING, EM_TAGGING, K_TAGGING, MAX_REC_DATE, PAY_TYPE," +
+	            "ACCNT_BAL_LP_S, ACCNT_BAL_LC_AP, ACCNT_BAL_LC_CW, ACCNT_BAL_LC_ON, ACCNT_BAL_LE_BR, ACCNT_BAL_LN_LA," +
+	            "ACCNT_BAL_LP_EO, ACCNT_BAL_LP_FR, ACCNT_BAL_LP_PS, SOB, PAN_NUMBER, PAN_FLAG, PROPOSER_CLIENT_TYPE, PROPOSER_CLIENT_ID," +
+	            "ANNUAL_BASE_PREMIUM, SUM_ASSURED, TOPUP_SUM_ASSURED, RCD, PRODUCT_CODE," +
+	            "ELC_BENEFIT, ELC_VALID_TILL_DATE, ELC_NAME_OF_LIFE_ASSURED," +
+	            "TOTAL_PAYMENT_RECEIVED, TOTAL_PREMIUM, LP_TR_FLAG," +
+	            "ACCNT_BAL_LE_RB, ACCNT_BAL_LC_AY, ACCNT_BAL_LC_AZ, ACCNT_BAL_LP_PL, ACCNT_BAL_LE_HA, ACCNT_BAL_LC_PC," +
+	            "ACCNT_BAL_LP_HC, ACCNT_BAL_LP_DC, ACCNT_BAL_LE_BD, ACCNT_BAL_LP_MU," +
+	            "REQNBCDE, DEPENDENT_NO, MEMBER_NO, POLICY_ADMIN_SYSTEM" +
+
+	            ") VALUES (" +
+
+	            ":seqNo,:payDate,:authDate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno," +
+	            ":salutl,:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05," +
+	            ":landmark,:cltpcode,:rmblphone,:stdhome01,:stdhome02,:homeph01,:homeph02," +
+	            ":description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname," +
+	            ":agntad01,:agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode," +
+	            ":grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,:sinstamt,:ptdate,:splindic,:mbnkref," +
+	            ":rstaFlag,:rinternet,:emailoff,:agstdhom01,:agstdhom02,:aghomeph01,:aghomeph02,:agemailoff,:pymtsurc," +
+	            ":adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,:adsc10," +
+	            ":forAttOf,:netamt,:bankacckey,:bankdesc,:bankkey,:ifsc,:branchdesc,:bankaccdsc," +
+	            ":remittype,:recdate,:authcode,:collamt,:fundAmount,:moniesDate,:ptrneff," +
+	            ":descr,:register,:brhdesc,:bankcode,:areacdemv,:statcode,:cownnum,:asgnnum,:bnyclt," +
+	            ":prmdetails,:mlresind,:chdrstcdE,:noteline01,:noteline02,:noteline03,:noteline04,:noteline05," +
+	            ":zisolname,:createdBy,:createdOn,:modifiedBy,:modifiedOn," +
+	            ":autocheckStatus,:samplingStatus,:errorDetails,:samplingUserRemarks,:finalUserRemarks,:samplingErrorDetails," +
+	            ":flag1,:chequeNo,:tdstot,:gross,:totalFundValue,:bonusAmount,:surrenderCharge,:serviceTax," +
+	            ":surrenderValue,:taxDeducted,:surrenderValuePaid,:tofFlag,:tofValue,:validFlag,:vip,:custIndicator," +
+	            ":accntBalLnLo,:accntBalLpTr,:mwMwpTagging,:emTagging,:kTagging,:maxRecDate,:payType," +
+	            ":accntBalLpS,:accntBalLcAp,:accntBalLcCw,:accntBalLcOn,:accntBalLeBr,:accntBalLnLa," +
+	            ":accntBalLpEo,:accntBalLpFr,:accntBalLpPs,:sob,:panNumber,:panFlag,:proposerClientType,:proposerClientId," +
+	            ":annualBasePremium,:sumAssured,:topupSumAssured,:rcd,:productCode," +
+	            ":elcBenefit,:elcValidTillDate,:elcNameOfLifeAssured," +
+	            ":totalPaymentReceived,:totalPremium,:lpTrFlag," +
+	            ":accntBalLeRb,:accntBalLcAy,:accntBalLcAz,:accntBalLpPl,:accntBalLeHa,:accntBalLcPc," +
+	            ":accntBalLpHc,:accntBalLpDc,:accntBalLeBd,:accntBalLpMu," +
+	            ":reqnbcde,:dependentNo,:memberNo,:policyAdminSystem" +
+
+	            ")";
+	    return companyinitiateduplrepo.insertAnnutiyIApayoutUpl(sql, paramList);
+	}
+	
+	@Override
+	public void insertAnnuity0930Upload(
+
+	String seqNo, String payDate, String authDate, String clntnum, String reqnno,
+	String cheqno, String payamt, String reqntype, String chdrnum, String ttmprcno,
+	String salutl, String lgivname, String lsurname,
+
+	String cltaddr01, String cltaddr02, String cltaddr03, String cltaddr04, String cltaddr05,
+	String landmark, String cltpcode, String rmblphone,
+	String stdhome01, String stdhome02, String homeph01, String homeph02,
+
+	String description, String cnttype, String ctypedes, String agntnum,
+	String aggivname, String agsurname,
+
+	String agntad01, String agntad02, String agntad03, String agntad04, String agntad05,
+	String lndmark, String pcode,
+
+	String grossprem, String pmiscchg, String sduty, String asgnind,
+	String cpdate, String sinstamt, String ptdate, String splindic, String mbnkref,
+
+	String rstaFlag, String rinternet, String emailoff,
+	String agstdhom01, String agstdhom02, String aghomeph01, String aghomeph02,
+	String agemailoff, String pymtsurc,
+
+	String adsc01, String adsc02, String adsc03, String adsc04, String adsc05,
+	String adsc06, String adsc07, String adsc08, String adsc09, String adsc10,
+
+	String forAttOf, String netamt, String bankacckey, String bankdesc,
+	String bankkey, String ifsc, String branchdesc, String bankaccdsc,
+	String remittype, String recdate, String authcode,
+
+	String collamt, String fundAmount, String moniesDate, String ptrneff,
+	String descr, String register, String brhdesc, String bankcode,
+	String areacdemv, String statcode, String cownnum, String asgnnum, String bnyclt,
+	String prmdetails, String mlresind, String chdrstcdE,
+	String noteline01, String noteline02, String noteline03,
+	String noteline04, String noteline05,
+
+	String zisolname, String createdBy, String createdOn,
+	String modifiedBy, String modifiedOn,
+
+	String autocheckStatus, String samplingStatus, String errorDetails,
+	String samplingUserRemarks, String finalUserRemarks,
+	String samplingErrorDetails, String flag1,
+
+	String chequeNo, String tdstot, String gross,
+	String totalFundValue, String bonusAmount, String surrenderCharge,
+	String serviceTax, String surrenderValue, String taxDeducted,
+	String surrenderValuePaid,
+
+	String tofFlag, String tofValue, String validFlag,
+	String vip, String custIndicator,
+
+	String accntBalLnLo, String accntBalLpTr,
+	String mwMwpTagging, String emTagging, String kTagging,
+	String maxRecDate, String payType,
+
+	String accntBalLpS, String accntBalLcAp, String accntBalLcCw,
+	String accntBalLcOn, String accntBalLeBr, String accntBalLnLa,
+	String accntBalLpEo, String accntBalLpFr, String accntBalLpPs,
+
+	String sob, String panNumber, String panFlag,
+	String proposerClientType, String proposerClientId,
+
+	String annualBasePremium, String sumAssured,
+	String topupSumAssured, String rcd, String productCode,
+
+	String elcBenefit, String elcValidTillDate,
+	String elcNameOfLifeAssured,
+
+	String totalPaymentReceived, String totalPremium,
+	String lpTrFlag,
+
+	String accntBalLeRb, String accntBalLcAy, String accntBalLcAz,
+	String accntBalLpPl, String accntBalLeHa, String accntBalLcPc,
+	String accntBalLpHc, String accntBalLpDc, String accntBalLeBd,
+	String accntBalLpMu,
+
+	String reqnbcde, String dependentNo,
+	String memberNo, String policyAdminSystem,
+	
+
+	List<MapSqlParameterSource> paramList) {
+
+		MapSqlParameterSource param = new MapSqlParameterSource();
+
+		/* 🔹 Basic */
+		param.addValue("seqNo", seqNo);
+		param.addValue("payDate", payDate);
+		param.addValue("authDate", authDate);
+		param.addValue("clntnum", clntnum);
+		param.addValue("reqnno", reqnno);
+		param.addValue("cheqno", cheqno);
+		param.addValue("payamt", payamt);
+		param.addValue("reqntype", reqntype);
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("ttmprcno", ttmprcno);
+
+		/* 🔹 Name */
+		param.addValue("salutl", salutl);
+		param.addValue("lgivname", lgivname);
+		param.addValue("lsurname", lsurname);
+
+		/* 🔹 Address */
+		param.addValue("cltaddr01", cltaddr01);
+		param.addValue("cltaddr02", cltaddr02);
+		param.addValue("cltaddr03", cltaddr03);
+		param.addValue("cltaddr04", cltaddr04);
+		param.addValue("cltaddr05", cltaddr05);
+		param.addValue("landmark", landmark);
+		param.addValue("cltpcode", cltpcode);
+		param.addValue("rmblphone", rmblphone);
+
+		/* 🔹 Contact */
+		param.addValue("stdhome01", stdhome01);
+		param.addValue("stdhome02", stdhome02);
+		param.addValue("homeph01", homeph01);
+		param.addValue("homeph02", homeph02);
+
+		/* 🔹 Main Required Fix (IMPORTANT) */
+		param.addValue("description", description == null ? "" : description);
+		param.addValue("cnttype", cnttype);
+		param.addValue("ctypedes", ctypedes);
+
+		/* 🔹 Agent */
+		param.addValue("agntnum", agntnum);
+		param.addValue("aggivname", aggivname);
+		param.addValue("agsurname", agsurname);
+
+		param.addValue("agntad01", agntad01);
+		param.addValue("agntad02", agntad02);
+		param.addValue("agntad03", agntad03);
+		param.addValue("agntad04", agntad04);
+		param.addValue("agntad05", agntad05);
+		param.addValue("lndmark", lndmark);
+		param.addValue("pcode", pcode);
+
+		/* 🔹 Financial */
+		param.addValue("grossprem", grossprem);
+		param.addValue("pmiscchg", pmiscchg);
+		param.addValue("sduty", sduty);
+		param.addValue("asgnind", asgnind);
+		param.addValue("cpdate", cpdate);
+		param.addValue("sinstamt", sinstamt);
+		param.addValue("ptdate", ptdate);
+		param.addValue("splindic", splindic);
+		param.addValue("mbnkref", mbnkref);
+
+		/* 🔹 Flags */
+		param.addValue("rstaFlag", rstaFlag);
+		param.addValue("rinternet", rinternet);
+		param.addValue("emailoff", emailoff);
+		param.addValue("agstdhom01", agstdhom01);
+		param.addValue("agstdhom02", agstdhom02);
+		param.addValue("aghomeph01", aghomeph01);
+		param.addValue("aghomeph02", aghomeph02);
+		param.addValue("agemailoff", agemailoff);
+		param.addValue("pymtsurc", pymtsurc);
+
+		/* 🔹 Extra Ads */
+		param.addValue("adsc01", adsc01);
+		param.addValue("adsc02", adsc02);
+		param.addValue("adsc03", adsc03);
+		param.addValue("adsc04", adsc04);
+		param.addValue("adsc05", adsc05);
+		param.addValue("adsc06", adsc06);
+		param.addValue("adsc07", adsc07);
+		param.addValue("adsc08", adsc08);
+		param.addValue("adsc09", adsc09);
+		param.addValue("adsc10", adsc10);
+		param.addValue("forAttOf", forAttOf);
+
+		/* 🔹 Bank */
+		param.addValue("bankacckey", bankacckey);
+		param.addValue("bankdesc", bankdesc);
+		param.addValue("bankkey", bankkey);
+		param.addValue("ifsc", ifsc);
+		param.addValue("branchdesc", branchdesc);
+		param.addValue("bankaccdsc", bankaccdsc);
+		param.addValue("remittype", remittype);/* 🔹 Amounts */
+		param.addValue("netamt", netamt);
+		param.addValue("collamt", collamt);
+		param.addValue("fundAmount", fundAmount);
+
+		/* 🔹 Dates */
+		param.addValue("recdate", recdate);
+		param.addValue("authcode", authcode);
+		param.addValue("moniesDate", moniesDate);
+		param.addValue("ptrneff", ptrneff);
+		param.addValue("descr",descr);
+		param.addValue("register", register);
+		param.addValue("brhdesc",brhdesc);
+		param.addValue("bankcode",bankcode);
+		param.addValue("areacdemv", areacdemv);
+		param.addValue("statcode", statcode);
+		param.addValue("cownnum", cownnum);
+		param.addValue("asgnnum", asgnnum);
+		param.addValue("maxRecDate", maxRecDate);
+
+		/* 🔹 Policy */
+		param.addValue("bnyclt", bnyclt);
+		param.addValue("prmdetails", prmdetails);
+		param.addValue("mlresind", mlresind);
+		param.addValue("chdrstcdE", chdrstcdE);
+
+		/* 🔹 Notes */
+		param.addValue("noteline01", noteline01);
+		param.addValue("noteline02", noteline02);
+		param.addValue("noteline03", noteline03);
+		param.addValue("noteline04", noteline04);
+		param.addValue("noteline05", noteline05);
+		param.addValue("zisolname", zisolname);
+
+		/* 🔹 Audit */
+		param.addValue("createdBy", createdBy);
+		param.addValue("createdOn", createdOn);
+		param.addValue("modifiedBy", modifiedBy);
+		param.addValue("modifiedOn", modifiedOn);
+
+		/* 🔹 Status */
+		param.addValue("autocheckStatus", autocheckStatus);
+		param.addValue("samplingStatus", samplingStatus);
+		param.addValue("errorDetails", errorDetails);
+		param.addValue("samplingUserRemarks", samplingUserRemarks);
+		param.addValue("finalUserRemarks", finalUserRemarks);
+		param.addValue("samplingErrorDetails", samplingErrorDetails);
+
+		/* 🔹 Cheque */
+		param.addValue("flag1", flag1);
+		param.addValue("chequeNo", chequeNo);
+		param.addValue("tdstot", tdstot);
+		param.addValue("gross", gross);
+
+		/* 🔹 Tax */
+		param.addValue("serviceTax", serviceTax);
+		param.addValue("taxDeducted", taxDeducted);
+
+		/* 🔹 Surrender */
+		param.addValue("totalFundValue", totalFundValue);
+		param.addValue("bonusAmount", bonusAmount);
+		param.addValue("surrenderCharge", surrenderCharge);
+		param.addValue("surrenderValue", surrenderValue);
+		param.addValue("surrenderValuePaid", surrenderValuePaid);
+
+		/* 🔹 Flags */
+		param.addValue("tofFlag", tofFlag);
+		param.addValue("tofValue", tofValue);
+		param.addValue("validFlag", validFlag);
+		param.addValue("vip", vip);
+		param.addValue("custIndicator", custIndicator);
+
+		/* 🔹 Account */
+		param.addValue("accntBalLnLo", accntBalLnLo);
+		param.addValue("accntBalLpTr", accntBalLpTr);
+		param.addValue("mwMwpTagging", mwMwpTagging);
+		param.addValue("emTagging", emTagging);
+		param.addValue("kTagging", kTagging);
+
+		/* 🔹 Final */
+		param.addValue("payType", payType);
+		param.addValue("accntBalLpS", accntBalLpS);
+		param.addValue("accntBalLcAp", accntBalLcAp);
+		param.addValue("accntBalLcCw", accntBalLcCw);
+		param.addValue("accntBalLcOn", accntBalLcOn);
+		param.addValue("accntBalLeBr", accntBalLeBr);
+		param.addValue("accntBalLnLa", accntBalLnLa);
+		param.addValue("accntBalLpEo", accntBalLpEo);
+		param.addValue("accntBalLpFr", accntBalLpFr);
+		param.addValue("accntBalLpPs", accntBalLpPs);
+		param.addValue("sob", sob);
+		param.addValue("panNumber", panNumber);
+		param.addValue("panFlag", panFlag);
+		param.addValue("proposerClientType", proposerClientType);
+		param.addValue("proposerClientId", proposerClientId);
+
+		/* 🔹 Product */
+		param.addValue("annualBasePremium", annualBasePremium);
+		param.addValue("sumAssured", sumAssured);
+		param.addValue("topupSumAssured", topupSumAssured);
+		param.addValue("rcd", rcd);
+		param.addValue("productCode", productCode);
+
+		/* 🔹 ELC */
+		param.addValue("elcBenefit", elcBenefit);
+		param.addValue("elcValidTillDate", elcValidTillDate);
+		param.addValue("elcNameOfLifeAssured", elcNameOfLifeAssured);
+
+		/* 🔹 Payment */
+		param.addValue("totalPaymentReceived", totalPaymentReceived);
+		param.addValue("totalPremium", totalPremium);
+		param.addValue("lpTrFlag", lpTrFlag);
+
+		/* 🔹 Balance */
+		param.addValue("accntBalLeRb", accntBalLeRb);
+		param.addValue("accntBalLcAy", accntBalLcAy);
+		param.addValue("accntBalLcAz", accntBalLcAz);
+		param.addValue("accntBalLpPl", accntBalLpPl);
+		param.addValue("accntBalLeHa", accntBalLeHa);
+		param.addValue("accntBalLcPc", accntBalLcPc);
+		param.addValue("accntBalLpHc", accntBalLpHc);
+		param.addValue("accntBalLpDc", accntBalLpDc);
+		param.addValue("accntBalLeBd", accntBalLeBd);
+		param.addValue("accntBalLpMu", accntBalLpMu);
+
+		/* 🔹 Final IDs */
+		param.addValue("reqnbcde", reqnbcde);
+		param.addValue("dependentNo", dependentNo);
+		param.addValue("memberNo", memberNo);
+		param.addValue("policyAdminSystem", policyAdminSystem);
+
+		/* 🔥 FINAL ADD */
+		paramList.add(param);
+	}
+	
+	
+	@Override
+	public String insertAnnuity0930Upload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+	    jdbctemplate.update("TRUNCATE TABLE [payout].[dbo].[Annuity_0430_upload]");
+
+	    String sql = "INSERT INTO [payout].[dbo].[Annuity_0430_upload] (" +
+	            "SEQ_NO, PAYDATE, AUTHDATE, CLNTNUM, REQNNO, CHEQNO, PAYAMT, REQNTYPE, CHDRNUM, TTMPRCNO," +
+	            "SALUTL, LGIVNAME, LSURNAME, CLTADDR01, CLTADDR02, CLTADDR03, CLTADDR04, CLTADDR05," +
+	            "LANDMARK, CLTPCODE, RMBLPHONE, STDHOME01, STDHOME02, HOMEPH01, HOMEPH02," +
+	            "DESCRIPTION, CNTTYPE, CTYPEDES, AGNTNUM, AGGIVNAME, AGSURNAME," +
+	            "AGNTAD01, AGNTAD02, AGNTAD03, AGNTAD04, AGNTAD05, LNDMARK, PCODE," +
+	            "GROSSPREM, PMISCCHG, SDUTY, ASGNIND, CPDATE, SINSTAMT, PTDATE, SPLINDIC, MBNKREF," +
+	            "RSTAFLAG, RINTERNET, EMAILOFF, AGSTDHOM01, AGSTDHOM02, AGHOMEPH01, AGHOMEPH02, AGEMAILOFF, PYMTSURC," +
+	            "ADSC01, ADSC02, ADSC03, ADSC04, ADSC05, ADSC06, ADSC07, ADSC08, ADSC09, ADSC10," +
+	            "FOR_ATT_OF, NETAMT, BANKACCKEY, BANKDESC, BANKKEY, IFSC, BRANCHDESC, BANKACCDSC," +
+	            "REMITTYPE, RECDATE, AUTHCODE, COLLAMT, FUND_AMOUNT, MONIES_DATE, PTRNEFF," +
+	            "DESCR, REGISTER, BRHDESC, BANKCODE, AREACDEMV, STATCODE, COWNNUM, ASGNNUM, BNYCLT," +
+	            "PRMDETAILS, MLRESIND, CHDRSTCD_E, NOTELINE01, NOTELINE02, NOTELINE03, NOTELINE04, NOTELINE05," +
+	            "ZISOLNAME, CREATED_BY, CREATED_ON, MODIFIED_BY, MODIFIED_ON," +
+	            "AUTOCHECK_STATUS, SAMPLING_STATUS, ERROR_DETAILS, SAMPLING_USER_REMARKS, FINAL_USER_REMARKS, SAMPLING_ERROR_DETAILS," +
+	            "FLAG1, CHEQUE_NO, TDSTOT, GROSS, TOTAL_FUND_VALUE, BONUS_AMOUNT, SURRENDER_CHARGE, SERVICE_TAX," +
+	            "SURRENDER_VALUE, TAX_DEDUCTED, SURRENDER_VALUE_PAID, TOF_FLAG, TOF_VALUE, VALID_FLAG, VIP, CUST_INDICATOR," +
+	            "ACCNT_BAL_LN_LO, ACCNT_BAL_LP_TR, MW_MWP_TAGGING, EM_TAGGING, K_TAGGING, MAX_REC_DATE, PAY_TYPE," +
+	            "ACCNT_BAL_LP_S, ACCNT_BAL_LC_AP, ACCNT_BAL_LC_CW, ACCNT_BAL_LC_ON, ACCNT_BAL_LE_BR, ACCNT_BAL_LN_LA," +
+	            "ACCNT_BAL_LP_EO, ACCNT_BAL_LP_FR, ACCNT_BAL_LP_PS, SOB, PAN_NUMBER, PAN_FLAG, PROPOSER_CLIENT_TYPE, PROPOSER_CLIENT_ID," +
+	            "ANNUAL_BASE_PREMIUM, SUM_ASSURED, TOPUP_SUM_ASSURED, RCD, PRODUCT_CODE," +
+	            "ELC_BENEFIT, ELC_VALID_TILL_DATE, ELC_NAME_OF_LIFE_ASSURED," +
+	            "TOTAL_PAYMENT_RECEIVED, TOTAL_PREMIUM, LP_TR_FLAG," +
+	            "ACCNT_BAL_LE_RB, ACCNT_BAL_LC_AY, ACCNT_BAL_LC_AZ, ACCNT_BAL_LP_PL, ACCNT_BAL_LE_HA, ACCNT_BAL_LC_PC," +
+	            "ACCNT_BAL_LP_HC, ACCNT_BAL_LP_DC, ACCNT_BAL_LE_BD, ACCNT_BAL_LP_MU," +
+	            "REQNBCDE, DEPENDENT_NO, MEMBER_NO, POLICY_ADMIN_SYSTEM" +
+
+	            ") VALUES (" +
+
+	            ":seqNo,:payDate,:authDate,:clntnum,:reqnno,:cheqno,:payamt,:reqntype,:chdrnum,:ttmprcno," +
+	            ":salutl,:lgivname,:lsurname,:cltaddr01,:cltaddr02,:cltaddr03,:cltaddr04,:cltaddr05," +
+	            ":landmark,:cltpcode,:rmblphone,:stdhome01,:stdhome02,:homeph01,:homeph02," +
+	            ":description,:cnttype,:ctypedes,:agntnum,:aggivname,:agsurname," +
+	            ":agntad01,:agntad02,:agntad03,:agntad04,:agntad05,:lndmark,:pcode," +
+	            ":grossprem,:pmiscchg,:sduty,:asgnind,:cpdate,:sinstamt,:ptdate,:splindic,:mbnkref," +
+	            ":rstaFlag,:rinternet,:emailoff,:agstdhom01,:agstdhom02,:aghomeph01,:aghomeph02,:agemailoff,:pymtsurc," +
+	            ":adsc01,:adsc02,:adsc03,:adsc04,:adsc05,:adsc06,:adsc07,:adsc08,:adsc09,:adsc10," +
+	            ":forAttOf,:netamt,:bankacckey,:bankdesc,:bankkey,:ifsc,:branchdesc,:bankaccdsc," +
+	            ":remittype,:recdate,:authcode,:collamt,:fundAmount,:moniesDate,:ptrneff," +
+	            ":descr,:register,:brhdesc,:bankcode,:areacdemv,:statcode,:cownnum,:asgnnum,:bnyclt," +
+	            ":prmdetails,:mlresind,:chdrstcdE,:noteline01,:noteline02,:noteline03,:noteline04,:noteline05," +
+	            ":zisolname,:createdBy,:createdOn,:modifiedBy,:modifiedOn," +
+	            ":autocheckStatus,:samplingStatus,:errorDetails,:samplingUserRemarks,:finalUserRemarks,:samplingErrorDetails," +
+	            ":flag1,:chequeNo,:tdstot,:gross,:totalFundValue,:bonusAmount,:surrenderCharge,:serviceTax," +
+	            ":surrenderValue,:taxDeducted,:surrenderValuePaid,:tofFlag,:tofValue,:validFlag,:vip,:custIndicator," +
+	            ":accntBalLnLo,:accntBalLpTr,:mwMwpTagging,:emTagging,:kTagging,:maxRecDate,:payType," +
+	            ":accntBalLpS,:accntBalLcAp,:accntBalLcCw,:accntBalLcOn,:accntBalLeBr,:accntBalLnLa," +
+	            ":accntBalLpEo,:accntBalLpFr,:accntBalLpPs,:sob,:panNumber,:panFlag,:proposerClientType,:proposerClientId," +
+	            ":annualBasePremium,:sumAssured,:topupSumAssured,:rcd,:productCode," +
+	            ":elcBenefit,:elcValidTillDate,:elcNameOfLifeAssured," +
+	            ":totalPaymentReceived,:totalPremium,:lpTrFlag," +
+	            ":accntBalLeRb,:accntBalLcAy,:accntBalLcAz,:accntBalLpPl,:accntBalLeHa,:accntBalLcPc," +
+	            ":accntBalLpHc,:accntBalLpDc,:accntBalLeBd,:accntBalLpMu," +
+	            ":reqnbcde,:dependentNo,:memberNo,:policyAdminSystem" +
+
+	            ")";
+	    return companyinitiateduplrepo.insertAnnutiyIApayoutUpl(sql, paramList);
+	}
+	
 
 	@Override
 	public String insertAnnuityFile(List<MapSqlParameterSource> paramList, HttpSession s) {
@@ -2219,6 +3417,19 @@ public class BaseFileUploadServiceImpl implements BaseFileUploadService {
 		param.addValue("namematchpercentage", namematchpercentage);
 		param.addValue("namematchstatus", namematchstatus);
 		paramList.add(param);
+	}
+
+	@Override
+	public void insertPolicyCallDescUpload(String policyno, String calldesc, String recvdDateDateFormat,
+			List<MapSqlParameterSource> paramList) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public String insertPolicyCallDescUpload(List<MapSqlParameterSource> paramList, HttpSession s) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 

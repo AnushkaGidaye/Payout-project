@@ -69,23 +69,23 @@ public class Annuity_Controller {
 	}
 	
 	
-//	
-//	@GetMapping("/annuityPage")
-//	public String annuityPage(Model m) {
-//
-//		try {
-//
-//			List<String> uploadList = annuityRepo.fetchFileName();
-//			m.addAttribute("uploadList", uploadList);
-//
-//		} catch (Exception e) {
-//
-//			e.printStackTrace();
-//		}
-//
-//		return "Annuity";
-//
-//	}
+	
+	@GetMapping("/annuityPage")
+	public String annuityPage(Model m) {
+
+		try {
+
+			List<String> uploadList = annuityRepo.fetchFileName();
+			m.addAttribute("uploadList", uploadList);
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+		}
+
+		return "Annuity";
+
+	}
 
 	@PostMapping("/exeQuery")
 	public String exeQuery(Model m) {

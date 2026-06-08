@@ -147,14 +147,33 @@ public class AnnuityServicesImpl implements AnnuityServices {
 				+ " where a.bankAccNo = b.accountNo");
 		
 		jdbcTemplate.update("update [payout].[dbo].[Annity_File] set remark = 'OK TO PROCESS' , finalRemark = 'OK TO PROCESS REONE DONE' where samplingAccountNo = bankAccNo and sampling = 'PROCESS'");
-		   
 		
+//		jdbcTemplate.update("update [payout].[dbo].[Annuity_EPM_FileExport] set Calldesc")
+		
+		 
+//		jdbcTemplate.update(
+//			    
+//			    "UPDATE E " +
+//			    "SET E.Calldesc = C.Calldesc, " +
+//			    "E.RecvdDateDateFormat = C.RecvdDateDateFormat " +
+//			    "FROM [payout].[dbo].Annuity_CallDetails_Temp E " +
+//			    "INNER JOIN [payout].[dbo].[Annuity_EPM_FileExport] C " +
+//			    "ON LTRIM(RTRIM(E.Policyno)) = LTRIM(RTRIM(C.CHDRNUM))"
+				
+				jdbcTemplate.update("update a set a.Calldesc=b.Calldesc,a.RecvdDateDateFormat=b.RecvdDateDateFormat from [payout].[dbo].[Annuity_EPM_FileExport] a,[payout].[dbo].[Annuity_CallDetails_Temp] b where a.CHDRNUM=b.Policyno ");
+			    
+	
 		return annuityRepo.exeQuery();
 	}
 
 	@Override
 	public List<Export_AnnuityFile> annuityFile(String startdate, String enddate) {
 		return annuityRepo.annuityFile(startdate, enddate);
+	}
+	
+	@Override
+	public List annuityEPMFile(String startdate, String enddate) {
+	    return annuityRepo.annuityEPMFile(startdate, enddate);
 	}
 
 	@Override
@@ -211,7 +230,52 @@ public class AnnuityServicesImpl implements AnnuityServices {
 	public AnnuityFile searchpolicyNeedToBeCheck(String policyData) {
 		return annuityRepo.searchpolicyNeedToBeCheck(policyData);
 	}
+	
+	public int uplAnnuityCallDetails() {
 
+		int flag = 0;
+
+		// File directory = new File("C:\\AnnuityAutomation\\");
+
+		File directory = new File("//192.168.6.211/upload/Annuity/");
+
+		String[] n = directory.list();
+
+		File file = null;
+
+		for (String string : n) {
+
+			if (string.contains("Annuity_CallDetails")) {
+
+				file = new File(directory, string);
+
+				if (file.exists()) {
+
+					try {
+
+						boolean f = annuityRepo.uploadAnnuityCallDetails(string);
+
+						if (f == true) {
+
+							flag = 1;
+						}
+
+					}
+
+					catch (Exception e) {
+
+						flag = 0;
+
+						e.printStackTrace();
+					}
+				}
+			}
+		}
+
+		return flag;
+	}	
+	
+	
 	public int upldischeq() {
 
 		int flag = 0;

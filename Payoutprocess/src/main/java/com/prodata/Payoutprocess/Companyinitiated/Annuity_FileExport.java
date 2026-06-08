@@ -1,4 +1,4 @@
-package com.prodata.Payoutprocess.Companyinitiated;
+ package com.prodata.Payoutprocess.Companyinitiated;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -384,10 +384,17 @@ public class Annuity_FileExport implements ExportProcessor {
 		String today = Formatter.format(date);
 
 		try (FileOutputStream outputStream = new FileOutputStream(
-				"//192.168.6.211//upload/Payout/Coinitiated Export/Annuity File/Annuity File_" + today + ".xlsx")) {
+//				"//192.168.6.211//upload/Payout/Coinitiated Export/Annuity File/Annuity File_" + today + ".xlsx")) {
+//				"C:\\Upload/SRU/SRUMaterFile_Export_ " + today + ".xlsx")) {
+				"C:\\Output\\Annuity_FileExport" + today + ".xlsx")) {
+
+
 			workbook.write(outputStream);
-			String fileName = "//192.168.6.211//upload/Payout/Coinitiated Export/Annuity File/Annuity File_" + today
-					+ ".xlsx";
+//			String fileName = "//192.168.6.211//upload/Payout/Coinitiated Export/Annuity File/Annuity File_" + today
+//					+ ".xlsx";
+//			String fileName = "C:\\Upload/SRU/SRUMaterFile_Export_ " + today + ".xlsx";
+			String fileName = "C:\\Output\\Annuity_FileExport" + today + ".xlsx";
+
 			File file = new File(fileName);
 			//System.out.println("file name is............. " + file);
 			String filename = file.toString();
