@@ -1448,7 +1448,11 @@ public class FreelookRepoImpl implements FreelookRepo {
 			    "   WHEN seq = 2 THEN '2' " +
 			    "   ELSE '3' END, " +
 			    " upl_Date = FORMAT(TRY_CONVERT(DATE, upl_Date), 'dd MMM yy')"
-			);		
+			);	
+		
+		
+		
+		
 		
 		return false;
 	}
@@ -1725,7 +1729,8 @@ public class FreelookRepoImpl implements FreelookRepo {
 		        + "applicationno AS [Application no], "
 		        + "expectedclosuredatetime AS [Expected Closer Date], "
 		        + "days AS [Day], "
-		        + "ageing AS [Day Ageing], "
+//		        + "ageing AS [Day Ageing], "
+				+ "REPLACE(REPLACE(ageing, ' days', ''), '-', '<') AS [Day Ageing], "
 		        + "recvdby AS [Recvdby], "
 		        + "callsourceref AS [Callsourceref], "
 		        + "prodcode AS [Prodcode], "
