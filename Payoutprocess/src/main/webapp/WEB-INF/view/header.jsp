@@ -1158,19 +1158,53 @@
 					style="margin-left: 469px; width: fit-content;">
 					<div class="row">
 
-						<div class="col-sm-6 col-md-6">
+<!--						<div class="col-sm-6 col-md-6">-->
 
-							<a class="custom" href="../Finops/FinopsPage"
-								data-bs-auto-close="outside">Finops Payout MIS</a>
+<!--							<a class="custom" href="../Finops/FinopsPage"-->
+<!--								data-bs-auto-close="outside">Finops Payout MIS</a>-->
 
-						</div>
-						<div class="col-sm-6 col-md-6">
+<!--						</div>-->
+<!--						<div class="col-sm-6 col-md-6">-->
 
-							<a class="custom" href="../PolicyBajar/PBPage"
-								data-bs-auto-close="outside">Policy Bazar</a>
+<!--							<a class="custom" href="../PolicyBajar/PBPage"-->
+<!--								data-bs-auto-close="outside">Policy Bazar</a>-->
 
 
-						</div>
+<!--						</div>-->
+						
+<!--						<div class="col-sm-6 col-md-6">-->
+
+<!--							<a class="custom" href="../Finops/FinopsPage"-->
+<!--								data-bs-auto-close="outside">Summary export</a>-->
+
+<!--						</div>-->
+
+
+<div class="row">
+
+    <div class="col-sm-4 col-md-4">
+        <a class="custom" href="../Finops/FinopsPage"
+           data-bs-auto-close="outside">
+            Finops Payout MIS
+        </a>
+    </div>
+
+    <div class="col-sm-4 col-md-4">
+        <a class="custom" href="../PolicyBajar/PBPage"
+           data-bs-auto-close="outside">
+            Policy Bazar
+        </a>
+    </div>
+
+	<div class="col-sm-4 col-md-4">
+	    <a class="custom"
+	       href="../SummaryExport/SummaryExportPage">
+	       Summary Export
+	    </a>
+	</div>
+</div>
+
+
 
 						<!-- 											<div class="col-sm-6 col-md-6"> -->
 

@@ -68,16 +68,16 @@
 				PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK =
 				"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }"
 			</b>
-			<!-- 				<br> -->
+			 				<br> 
 			<%-- 				<b>T-04 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
 			<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
 			<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-			<!-- 				</b> -->
-			<!-- 				<br> -->
+			 				</b> 
+			 				<br> 
 			<%-- 				<b>T-01 -- OK TO PROCESS = "${ marqueCount.getOkToProcess() }" --%>
 			<%-- 					PARTIAL OK = "${ marqueCount.getPartialOk() }" NEED TO BE CHECK = --%>
 			<%-- 					"${ marqueCount.getNeedToBeCheck() }" ONE RS NOT FOUND = "${ marqueCount.getOneRsNotFound() }" --%>
-			<!-- 				</b> -->
+			 				</b> 
 			<%-- 			</c:forEach> --%>
 		</marquee>
 		<nav class="navigation">
@@ -108,7 +108,7 @@
 
 									<div class="card-body p-4 p-lg-5 text-black">
 
-										<form action="../anuuityupload/uploadAnnutyFile" name="excel"
+										<form action="../annuityupload/uploadAnnutyFile" name="excel"
 											enctype="multipart/form-data">
 
 											<div class="d-flex align-items-center mb-3 pb-1">
@@ -120,44 +120,60 @@
 												Your Excel Files</h5>
 
 
-											<div class="row">
-												<div class="col-md-6 mb-4">
-													<div class="form-outline">
-														<select name="dropdownfiles" id="dropdownfiles"
-															class="selectpicker show-menu-arrow form-control form-control-md ">
+<!--											<div class="row">-->
+<!--												<div class="col-md-6 mb-4">-->
+<!--													<div class="form-outline">-->
+<!--														<select name="dropdownfiles" id="dropdownfiles"-->
+<!--															class="selectpicker show-menu-arrow form-control form-control-md ">-->
 
-															<option>--------select--------</option>
-															<c:forEach var="uploadList" items="${uploadList}">
-																<option value="${uploadList}">${uploadList}</option>
-															</c:forEach>
-														</select>
-													</div>
-												</div>
-												<div class="col-md-6 mb-4">
-													<div class="form-outline">
-														<input type="submit" id="reUpload" class="mybutton2"
-															formaction="../anuuityupload/reUpload" value="Re Upload">
+<!--															<option>--------select--------</option>-->
+<!--															<c:forEach var="uploadList" items="${uploadList}">-->
+<!--																<option value="${uploadList}">${uploadList}</option>-->
+<!--															</c:forEach>-->
+<!--														</select>-->
+<!--													</div>-->
+<!--												</div>-->
+<!--												<div class="col-md-6 mb-4">-->
+<!--													<div class="form-outline">-->
+<!--														<input type="submit" id="reUpload" class="mybutton2"-->
+<!--															formaction="../annuityupload/reUpload" value="Re Upload">-->
 
-													</div>
-												</div>
-											</div>
+<!--													</div>-->
+<!--												</div>-->
+<!--											</div>-->
 
-											<div class="form-outline ">
+<!--<div class="row">-->
+<!--	<div class="col-md-6 mb-4">-->
+<!--		<div class="form-outline">-->
+<!--			<select name="dropdownfiles" id="dropdownfiles"-->
+<!--				class="form-control form-control-md">-->
 
-												<input type="file" name="file" id="choose"
-													class="file form-control form-control-md " />
-												<div class="row">
-													<div class="col-md-6 mb-4">
-														<input type="submit" class="mybutton2"  id="upload"
-															style="margin-top: 45px;" formmethod="post"
-															formmethod="post" value="Upload Report">
-													</div>
-													<div class="col-md-6 mb-4">
-														<button class="mybutton2"
-															style="background-color: dodgerblue;margin-top: 45px;"
-															formaction="../annuity/exeQuery" formmethod="post">Execute
-															Files</button>
-													</div>
+<!--				<option>--------select--------</option>-->
+<!--				<c:forEach var="uploadList" items="${uploadList}">-->
+<!--					<option value="${uploadList}">${uploadList}</option>-->
+<!--				</c:forEach>-->
+
+<!--			</select>-->
+<!--		</div>-->
+<!--	</div>-->
+<!--</div>-->
+
+<!--											<div class="form-outline ">-->
+
+<!--												<input type="file" name="file" id="choose"-->
+<!--													class="file form-control form-control-md " />-->
+<!--												<div class="row">-->
+<!--													<div class="col-md-6 mb-4">-->
+<!--														<input type="submit" class="mybutton2"  id="upload"-->
+<!--															style="margin-top: 45px;" formmethod="post"-->
+<!--															formmethod="post" value="Upload Report">-->
+<!--													</div>-->
+<!--													<div class="col-md-6 mb-4">-->
+<!--														<button class="mybutton2"-->
+<!--															style="background-color: dodgerblue;margin-top: 45px;"-->
+<!--															formaction="../annuity/exeQuery" formmethod="post">Execute-->
+<!--															Files</button>-->
+<!--													</div>-->
 
 <!-- 													<div class="form-outline "> -->
 
@@ -168,23 +184,131 @@
 <!-- 															formmethod="post" id="upload" formmethod="post" -->
 <!-- 															value="Upload Report"> -->
 <!-- 													</div> -->
-													<!-- <div class="col-md-6 mb-4">
+<!--													 <div class="col-md-6 mb-4">-->
 
-														<div class="form-outline" style="margin-top: 18px;">
-															<input type="date" name="dateT01" id="dateT01"
-																class="form-control" />
+<!--														<div class="form-outline" style="margin-top: 18px;">-->
+<!--															<input type="date" name="dateT01" id="dateT01"-->
+<!--																class="form-control" />-->
 
-															<button class="mybutton2"
-																style="background-color: dodgerblue; margin-left: 5px; margin-top: 5px;"
-																formaction="../annuity/exeQuery" formmethod="post">Execute
-																Files</button>
-														</div>
+<!--															<button class="mybutton2"-->
+<!--																style="background-color: dodgerblue; margin-left: 5px; margin-top: 5px;"-->
+<!--																formaction="../annuity/exeQuery" formmethod="post">Execute-->
+<!--																Files</button>-->
+<!--														</div>-->
 
-													</div> -->
+<!--													</div> -->
 
-												</div>
+<!--												</div>-->
 
-											</div>
+<!--											</div>-->
+
+
+<!--<div class="form-outline">-->
+
+<!--	 File Input -->
+<!--	<input type="file" name="file" id="choose"-->
+<!--		class="form-control form-control-md mb-3" />-->
+
+<!--	 Buttons Row -->
+<!--	<div class="row">-->
+<!--		<div class="col-md-6">-->
+<!--			<input type="submit"-->
+<!--				class="btn btn-primary w-100"-->
+<!--				id="upload"-->
+<!--				formmethod="post"-->
+<!--				value="Upload Report">-->
+<!--		</div>-->
+
+<!--		<div class="col-md-6">-->
+<!--			<button class="btn btn-success w-100"-->
+<!--				formaction="../annuity/exeQuery"-->
+<!--				formmethod="post">-->
+<!--				Execute Files-->
+<!--			</button>-->
+<!--		</div>-->
+<!--	</div>-->
+
+<!--</div>-->
+
+<div class="form-outline mb-4 d-flex align-items-center">
+
+    <!-- Dropdown -->
+    <select name="dropdownfiles" id="dropdownfiles"
+        class="form-control form-control-md"
+        style="width: 70%; margin-right: 10px;">
+
+        <option>--------select--------</option>
+        <c:forEach var="uploadList" items="${uploadList}">
+            <option value="${uploadList}">${uploadList}</option>
+        </c:forEach>
+
+    </select>
+
+    <!-- Get Files Button -->
+<!--    <input type="submit"-->
+<!--        class="upload"-->
+<!--        value="Get Files"-->
+<!--        formaction="../annuity/annuityPage"-->
+<!--        formmethod="get"-->
+<!--        style="height: 38px;">-->
+
+<!-- Get Files Button -->
+<input type="submit"
+       class="upload"
+       value="Get Files"
+       formaction="../annuity/annuityPage"
+       formmethod="get"
+       style="height: 38px;"
+       onclick="resetForm()">
+
+<script>
+function resetForm() {
+
+    // thoda delay taki submit pehle ho jaye
+    setTimeout(function () {
+
+        // saare input clear
+        document.getElementById("yourFormId").reset();
+
+    }, 100);
+}
+</script>
+
+</div>
+
+
+<!-- File Upload -->
+<div class="form-outline mb-3">
+    <input type="file" name="file" id="choose"
+        class="file form-control form-control-md" />
+</div>
+
+
+<!-- Buttons Row -->
+<div class="row">
+
+    <!-- Upload -->
+    <div class="col-md-6 mb-4">
+        <input type="submit"
+            class="mybutton2"
+            id="upload"
+            formmethod="post"
+            value="Upload Report">
+    </div>
+	
+	
+
+    <!-- Execute -->
+    <div class="col-md-6 mb-4">
+        <input type="submit"
+            class="mybutton2"
+            style="background-color: dodgerblue;"
+            formaction="../annuity/exeQuery"
+            formmethod="post"
+            value="Execute Files">
+    </div>
+
+</div>
 
 											<h2 class="successmsg">${validationMessageass }</h2>
 											<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
@@ -197,6 +321,19 @@
 															<button id="cheqdisbtn" name="cheqdis" class="mybutton2"
 																value="cheqdis">Upload File</button>
 														</form>
+														
+														<form action="../annuityupload/uplAnnuityCallDetails" method="post">
+
+															    <button id="annuitycallbtn"
+															        name="annuitycall"
+															        class="mybutton2"
+															        value="annuitycall">
+
+															        Upload File
+
+															    </button>
+
+															</form>
 										
 
 									</div>
@@ -225,6 +362,8 @@
 
 													<option>FC24 File</option>
 													<option>Annuity File</option>
+													<option>Annuity EPM FIle</option>
+													<option>Annuity MIS Exportfile</option>
 
 												</select>
 											</div>
@@ -283,7 +422,7 @@
 				<h2 class="successmsg">${validationMessageass }</h2>
 				<h2 class="notsuccessmsg">${notvalidationMessageass }</h2>
 
-				<form action="../anuuityupload/uploadAnnutyFile" name="excel"
+				<form action="../annuityupload/uploadAnnutyFile" name="excel"
 					enctype="multipart/form-data">
 					<b>Select File:</b> <select name="dropdownfiles" id="dropdownfiles"
 						class="selectpicker show-menu-arrow">
@@ -292,7 +431,7 @@
 							<option value="${uploadList}">${uploadList}</option>
 						</c:forEach>
 					</select> <input type="submit" id="reUpload" class="upload"
-						formaction="../anuuityupload/reUpload" value="Re Upload">
+						formaction="../annuityupload/reUpload" value="Re Upload">
 					<table>
 						<tr>
 							<td><b><input type="file" name="file" class="file" /></b></td>
@@ -326,3 +465,5 @@
 	</div>
 </body>
 </html>
+
+

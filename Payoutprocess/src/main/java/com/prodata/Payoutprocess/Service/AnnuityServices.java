@@ -2,6 +2,7 @@ package com.prodata.Payoutprocess.Service;
 
 import java.util.List;
 
+import com.prodata.Payoutprocess.Companyinitiated.Annuity_EPM_FileExport;
 import com.prodata.Payoutprocess.model.AnnuityFile;
 import com.prodata.Payoutprocess.model.Export_AnnuityFile;
 
@@ -32,5 +33,11 @@ public interface AnnuityServices {
 	public AnnuityFile searchpolicyPartialOk(String policyData);
 
 	public AnnuityFile searchpolicyNeedToBeCheck(String policyData);
+
+
+
+	List annuityEPMFile(String startdate, String enddate);
+
+	int uplAnnuityCallDetails();
 
 }

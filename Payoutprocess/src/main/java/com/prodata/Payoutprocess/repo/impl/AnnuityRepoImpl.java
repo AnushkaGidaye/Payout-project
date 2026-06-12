@@ -18,7 +18,10 @@ import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.model.AnnuityFile;
 import com.prodata.Payoutprocess.model.Export_AnnuityFile;
+import com.prodata.Payoutprocess.model.Export_ClientMergerFile;
 import com.prodata.Payoutprocess.repo.AnnuityRepo;
+import com.prodata.Payoutprocess.model.Annuity_EPM_FileExport;
+import com.prodata.Payoutprocess.model.Annuity_MIS_FileExport;
 
 @Service
 public class AnnuityRepoImpl implements AnnuityRepo {
@@ -37,8 +40,12 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 
 	@Override
 	public boolean exeQuery() {
+		
+//		final String query = "" 
 		return false;
 	}
+	
+	
 
 	@Override
 	public List<Export_AnnuityFile> annuityFile(String startdate, String enddate) {
@@ -66,7 +73,122 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 			}
 		});
 	}
+	
 
+	
+
+		@Override
+		public List<Export_AnnuityFile> annuityEPMFile(String startdate, String enddate) {
+
+						
+			
+			jdbctemplate.update(
+
+				    "TRUNCATE TABLE [payout].[dbo].[Annuity_EPM_FileExport]"
+
+				);
+
+
+				// ==========================================
+				// STEP 2 : INSERT ONLY REQUIRED DATA
+				// ==========================================
+
+				jdbctemplate.update(
+
+				    "INSERT INTO [payout].[dbo].[Annuity_EPM_FileExport] " +
+				    "(PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,SAP_NAME,PYMTSURC,BANKACCKEY,BANKDESC,BANKKEY,IFSC,Calldesc,RecvdDateDateFormat,EPM_AC)"  +
+				    "SELECT A.PAYDATE,A.AUTHDATE,A.CLNTNUM,A.REQNNO,A.PAYAMT,A.REQNTYPE,A.CHDRNUM,A.TTMPRCNO,ISNULL(A.LGIVNAME,'') + ' ' +ISNULL(A.LSURNAME,'') AS SAP_NAME,A.PYMTSURC,A.BANKACCKEY,A.BANKDESC,A.BANKKEY,A.IFSC,ISNULL(T.Calldesc,'') AS Calldesc,ISNULL(T.RecvdDateDateFormat,'') AS RecvdDateDateFormat," +
+
+				     // ==========================================
+				    // EPM ACCOUNT LOGIC
+				    // ==========================================
+
+				    "CASE WHEN T.Calldesc LIKE '%Account NO:%' THEN LTRIM(RTRIM(SUBSTRING(T.Calldesc,CHARINDEX('Account NO:', T.Calldesc) + LEN('Account NO:'),CASE WHEN PATINDEX('%[^0-9]%',SUBSTRING( T.Calldesc,CHARINDEX('Account NO:', T.Calldesc) + LEN('Account NO:'),50)) > 0 THEN PATINDEX('%[^0-9]%',SUBSTRING( T.Calldesc, CHARINDEX('Account NO:', T.Calldesc) + LEN('Account NO:'), 50 )) - 1 ELSE 50 END ) )) ELSE '' END AS EPM_AC " +
+
+					// ==========================================
+				    // MAIN TABLE
+				    // ==========================================
+
+				    "FROM [payout].[dbo].[Annuity_0430_upload] A " +
+
+
+					"INNER JOIN ( SELECT Policyno, Calldesc, RecvdDateDateFormat, Callid FROM ( SELECT REPLACE(LTRIM(RTRIM(Policyno)),' ','') AS Policyno, Calldesc, RecvdDateDateFormat, Callid, ROW_NUMBER() OVER ( PARTITION BY REPLACE(LTRIM(RTRIM(Policyno)),' ','') ORDER BY Callid DESC ) AS RN FROM [payout].[dbo].[Annuity_CallDetails_Temp] ) X WHERE RN = 1 ) T " +
+				    
+					// POLICY MATCH
+				    // ==========================================
+
+				    "ON REPLACE(LTRIM(RTRIM(A.CHDRNUM)),' ','') = T.Policyno WHERE LTRIM(RTRIM(UPPER(A.PYMTSURC))) IN ('EO','FRULIP','GCB','MU','PL','SB') AND ISNULL(LTRIM(RTRIM(A.REQNTYPE)),'') <> '1'");
+
+
+				// ==========================================
+				// FINAL QUERY
+				// ==========================================
+
+				final String query =
+						"SELECT PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,SAP_NAME,PYMTSURC,BANKACCKEY,BANKDESC,BANKKEY,IFSC,Calldesc,RecvdDateDateFormat,EPM_AC " +
+						"FROM [payout].[dbo].[Annuity_EPM_FileExport]";
+		
+			System.out.println(query);
+
+			return jdbctemplate.query(query,
+			        new ResultSetExtractor<List<Export_AnnuityFile>>() {			@Override
+			public List<Export_AnnuityFile> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<Export_AnnuityFile> onersdataList = new ArrayList<Export_AnnuityFile>();
+				while (rs.next()) {
+					Export_AnnuityFile oners = new Export_AnnuityFile(rs.getString(1), rs.getString(2),
+							rs.getString(3), rs.getString(4),rs.getString(5), rs.getString(6),
+							rs.getString(7), rs.getString(8),rs.getString(9), rs.getString(10),
+							rs.getString(11), rs.getString(12),rs.getString(13),
+							rs.getString(14), rs.getString(15),rs.getString(16), rs.getString(17));
+
+					onersdataList.add(oners);
+
+				}
+				return onersdataList;
+
+			}
+
+		});
+
+	}
+		
+		@Override
+		public List annuityMISFile(String startdate, String enddate) {
+
+		    final String query =
+		            "SELECT Cont_no,Date,Client_ID,PRN,Amt,mode " +
+		            "FROM [payout].[dbo].[Annuity_MIS__Sheet1_FileExport] " +
+		            "WHERE CONVERT(date,Date,105) BETWEEN '" + startdate + "' AND '" + enddate + "'";
+
+		    return jdbctemplate.query(query,
+		            new ResultSetExtractor<List<Annuity_MIS_FileExport>>() {
+
+		        		        	@Override
+		        	public List<Annuity_MIS_FileExport> extractData(ResultSet rs)
+		        	        throws SQLException, DataAccessException {
+
+		        	    List<Annuity_MIS_FileExport> transactionList =
+		        	            new ArrayList<Annuity_MIS_FileExport>();
+
+		        	    while (rs.next()) {
+
+		        	        Annuity_MIS_FileExport rs1 = new Annuity_MIS_FileExport();
+
+		        	        rs1.setContNo(rs.getString(1));
+		        	        rs1.setDate(rs.getString(2));
+		        	        rs1.setClientId(rs.getString(3));
+		        	        rs1.setPrn(rs.getString(4));
+		        	        rs1.setAmt(rs.getString(5));
+		        	        rs1.setMode(rs.getString(6));
+
+		        	        transactionList.add(rs1);
+		        	    }
+
+		        	    return transactionList;
+		        	}		    });
+		}		
+		
+		
 	@Override
 	public int getLatestCountPartial(String empId, String currentdate) {
 
@@ -334,7 +456,32 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 //				new MarqueRowMapper());
 //		return li;
 	}
+	
+	@Override
+	public boolean uploadAnnuityCallDetails(String fileName) {
 
+	    try {
+
+	        Connection con = dataSource.getConnection();
+
+	        CallableStatement cs = con.prepareCall("{ call [payout].[dbo].[SP_Annuity_CallDetails_upload](?) }" );
+
+	        cs.setString(1, fileName);
+            cs.execute();
+            cs.close();
+            con.close();
+
+	    }
+
+	    catch (Exception e) {
+
+	        e.printStackTrace();
+           return false;
+	    }
+
+	    return true;
+	}	
+	
 	@Override
 	public boolean uploadDisbursalSpool(String string) {
 
@@ -356,7 +503,9 @@ public class AnnuityRepoImpl implements AnnuityRepo {
 		return true;
 
 	}
-	
+
+
+		
 //	private static class MarqueRowMapper implements RowMapper<BaseFileStatus> {
 //		@Override
 //		public BaseFileStatus mapRow(ResultSet rs, int rowNum) throws SQLException {

@@ -18,6 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.prodata.Payoutprocess.Service.FileProcessor;
 import com.prodata.Payoutprocess.Service.Tofupl_service;
+import org.apache.poi.ss.usermodel.DataFormatter;
 
 @Service
 public class ToiReportFileupl implements FileProcessor {
@@ -61,93 +62,101 @@ public class ToiReportFileupl implements FileProcessor {
 			for (int rowIndx = 1; rowIndx < sheet.getPhysicalNumberOfRows(); rowIndx++) {
 				
 				
-			
+				DataFormatter formatter = new DataFormatter();
 
 				XSSFRow row = sheet.getRow(rowIndx);
 				
 				if (row.getCell(0) == null)
 				break;
 				
-				String callid = row.getCell(0) != null ? row.getCell(0).getStringCellValue() : "";
-				String dateassign = row.getCell(1) != null ? row.getCell(1).getStringCellValue() : "";
-				String assigndby = row.getCell(2) != null ? row.getCell(2).getStringCellValue() : "";
-				String assignee = row.getCell(3) != null ? row.getCell(3).getStringCellValue() : "";
-				String calltype = row.getCell(4) != null ? row.getCell(4).getStringCellValue() : "";
-				String subtype = row.getCell(5) != null ? row.getCell(5).getStringCellValue() : "";
-				String tracker = row.getCell(6) != null ? row.getCell(6).getStringCellValue() : "";
-				String callsource = row.getCell(7) != null ? row.getCell(7).getStringCellValue() : "";
-				String callsourceref = row.getCell(8) != null ? row.getCell(8).getStringCellValue() : "";
+				String callid = row.getCell(0) != null ? formatter.formatCellValue(row.getCell(0)) : "";
+				String dateassign = row.getCell(1) != null ? formatter.formatCellValue(row.getCell(1)) : "";
+				String assigndby = row.getCell(2) != null ? formatter.formatCellValue(row.getCell(2)) : "";
+				String assignee = row.getCell(3) != null ? formatter.formatCellValue(row.getCell(3)) : "";
+				String calltype = row.getCell(4) != null ? formatter.formatCellValue(row.getCell(4)) : "";
+				String subtype = row.getCell(5) != null ? formatter.formatCellValue(row.getCell(5)) : "";
+				String tracker = row.getCell(6) != null ? formatter.formatCellValue(row.getCell(6)) : "";
+				String callsource = row.getCell(7) != null ? formatter.formatCellValue(row.getCell(7)) : "";
+				String callsourceref = row.getCell(8) != null ? formatter.formatCellValue(row.getCell(8)) : "";
+
 				Double commitat = row.getCell(9) != null ? row.getCell(9).getNumericCellValue() : 0;
-				String callcategory = row.getCell(10) != null ? row.getCell(10).getStringCellValue() : "";
-				String recvddate = row.getCell(11) != null ? row.getCell(11).getStringCellValue() : "";
-				String owner = row.getCell(12) != null ? row.getCell(12).getStringCellValue() : "";
-				String subsethni = row.getCell(13) != null ? row.getCell(13).getStringCellValue() : "";
-				String policyno = row.getCell(14) != null ? row.getCell(14).getStringCellValue() : "";
-				String applicationno = row.getCell(15) != null ? row.getCell(15).getStringCellValue() : "";
-				String closereason = row.getCell(16) != null ? row.getCell(16).getStringCellValue() : "";
-				String advisorname = row.getCell(17) != null ? row.getCell(17).getStringCellValue() : "";
-				String smname = row.getCell(18) != null ? row.getCell(18).getStringCellValue() : "";
-				String calldesc = row.getCell(19) != null ? row.getCell(19).getStringCellValue() : "";
-				String location1 = row.getCell(20) != null ? row.getCell(20).getStringCellValue() : "";
-				String blackliststatus = row.getCell(21) != null ? row.getCell(21).getStringCellValue() : "";
-				String tatdate = row.getCell(22) != null ? row.getCell(22).getStringCellValue() : "";
-				String accmgr = row.getCell(23) != null ? row.getCell(23).getStringCellValue() : "";
-				String desc1 = row.getCell(24) != null ? row.getCell(24).getStringCellValue() : "";
-				String groupname = row.getCell(25) != null ? row.getCell(25).getStringCellValue() : "";
-				String subgroup = row.getCell(26) != null ? row.getCell(26).getStringCellValue() : "";
-				String strfield = row.getCell(27) != null ? row.getCell(27).getStringCellValue() : "";
-				String areacode = row.getCell(28) != null ? row.getCell(28).getStringCellValue() : "";
-				String nri = row.getCell(29) != null ? row.getCell(29).getStringCellValue() : "";
-				String agenttype = row.getCell(30) != null ? row.getCell(30).getStringCellValue() : "";
-				String srcappno = row.getCell(31) != null ? row.getCell(31).getStringCellValue() : "";
-				String srcnntno = row.getCell(32) != null ? row.getCell(32).getStringCellValue() : "";
-				String targetapplicatonno1 = row.getCell(33) != null ? row.getCell(33).getStringCellValue() : "";
-				String targetcontractno1 = row.getCell(34) != null ? row.getCell(34).getStringCellValue() : "";
-				String amounttrasfer1 = row.getCell(35) != null ? row.getCell(35).getNumericCellValue()+"" : "0";
-				String targetapplicatonno2 = row.getCell(36) != null ? row.getCell(36).getStringCellValue() : "";
-				String targetcontractno2 = row.getCell(37) != null ? row.getCell(37).getStringCellValue() : "";
-				String amounttrasfer2 = row.getCell(38) != null ? row.getCell(38).getNumericCellValue()+"" : "0";
-				String targetapplicatonno3 = row.getCell(39) != null ? row.getCell(39).getStringCellValue() : "";
-				String targetcontractno3 = row.getCell(40) != null ? row.getCell(40).getStringCellValue() : "";
-				String amounttrasfer3 = row.getCell(41) != null ? row.getCell(41).getNumericCellValue()+"" : "0";
+
+				String callcategory = row.getCell(10) != null ? formatter.formatCellValue(row.getCell(10)) : "";
+				String recvddate = row.getCell(11) != null ? formatter.formatCellValue(row.getCell(11)) : "";
+				String owner = row.getCell(12) != null ? formatter.formatCellValue(row.getCell(12)) : "";
+				String subsethni = row.getCell(13) != null ? formatter.formatCellValue(row.getCell(13)) : "";
+				String policyno = row.getCell(14) != null ? formatter.formatCellValue(row.getCell(14)) : "";
+				String applicationno = row.getCell(15) != null ? formatter.formatCellValue(row.getCell(15)) : "";
+				String closereason = row.getCell(16) != null ? formatter.formatCellValue(row.getCell(16)) : "";
+				String advisorname = row.getCell(17) != null ? formatter.formatCellValue(row.getCell(17)) : "";
+				String smname = row.getCell(18) != null ? formatter.formatCellValue(row.getCell(18)) : "";
+				String calldesc = row.getCell(19) != null ? formatter.formatCellValue(row.getCell(19)) : "";
+				String location1 = row.getCell(20) != null ? formatter.formatCellValue(row.getCell(20)) : "";
+				String blackliststatus = row.getCell(21) != null ? formatter.formatCellValue(row.getCell(21)) : "";
+				String tatdate = row.getCell(22) != null ? formatter.formatCellValue(row.getCell(22)) : "";
+				String accmgr = row.getCell(23) != null ? formatter.formatCellValue(row.getCell(23)) : "";
+				String desc1 = row.getCell(24) != null ? formatter.formatCellValue(row.getCell(24)) : "";
+				String groupname = row.getCell(25) != null ? formatter.formatCellValue(row.getCell(25)) : "";
+				String subgroup = row.getCell(26) != null ? formatter.formatCellValue(row.getCell(26)) : "";
+				String strfield = row.getCell(27) != null ? formatter.formatCellValue(row.getCell(27)) : "";
+				String areacode = row.getCell(28) != null ? formatter.formatCellValue(row.getCell(28)) : "";
+				String nri = row.getCell(29) != null ? formatter.formatCellValue(row.getCell(29)) : "";
+				String agenttype = row.getCell(30) != null ? formatter.formatCellValue(row.getCell(30)) : "";
+				String srcappno = row.getCell(31) != null ? formatter.formatCellValue(row.getCell(31)) : "";
+				String srcnntno = row.getCell(32) != null ? formatter.formatCellValue(row.getCell(32)) : "";
+				String targetapplicatonno1 = row.getCell(33) != null ? formatter.formatCellValue(row.getCell(33)) : "";
+				String targetcontractno1 = row.getCell(34) != null ? formatter.formatCellValue(row.getCell(34)) : "";
+				String amounttrasfer1 = row.getCell(35) != null ? formatter.formatCellValue(row.getCell(35)) : "0";
+				String targetapplicatonno2 = row.getCell(36) != null ? formatter.formatCellValue(row.getCell(36)) : "";
+				String targetcontractno2 = row.getCell(37) != null ? formatter.formatCellValue(row.getCell(37)) : "";
+				String amounttrasfer2 = row.getCell(38) != null ? formatter.formatCellValue(row.getCell(38)) : "0";
+				String targetapplicatonno3 = row.getCell(39) != null ? formatter.formatCellValue(row.getCell(39)) : "";
+				String targetcontractno3 = row.getCell(40) != null ? formatter.formatCellValue(row.getCell(40)) : "";
+				String amounttrasfer3 = row.getCell(41) != null ? formatter.formatCellValue(row.getCell(41)) : "0";
+
 				Double amountexcessrefund = row.getCell(42) != null ? row.getCell(42).getNumericCellValue() : 0;
-				String cheqno = row.getCell(43) != null ? row.getCell(43).getStringCellValue() : "";
+
+				String cheqno = row.getCell(43) != null ? formatter.formatCellValue(row.getCell(43)) : "";
+
 				Double amount = row.getCell(44) != null ? row.getCell(44).getNumericCellValue() : 0;
-				String chequedefaced = row.getCell(45) != null ? row.getCell(45).getStringCellValue() : "";
-				String agentid = row.getCell(46) != null ? row.getCell(46).getStringCellValue() : "";
-				String proddesc = row.getCell(47) != null ? row.getCell(47).getStringCellValue() : "";
-				String dbocustmaster = row.getCell(48) != null ? row.getCell(48).getStringCellValue() : "";
-				String vipinindicator = row.getCell(49) != null ? row.getCell(49).getStringCellValue() : "";
-				String firstname = row.getCell(50) != null ? row.getCell(50).getStringCellValue() : "";
-				String lastname = row.getCell(51) != null ? row.getCell(51).getStringCellValue() : "";
-				String status = row.getCell(52) != null ? row.getCell(52).getStringCellValue() : "";
-				String sourceofbusiness = row.getCell(53) != null ? row.getCell(53).getStringCellValue() : "";
+
+				String chequedefaced = row.getCell(45) != null ? formatter.formatCellValue(row.getCell(45)) : "";
+				String agentid = row.getCell(46) != null ? formatter.formatCellValue(row.getCell(46)) : "";
+				String proddesc = row.getCell(47) != null ? formatter.formatCellValue(row.getCell(47)) : "";
+				String dbocustmaster = row.getCell(48) != null ? formatter.formatCellValue(row.getCell(48)) : "";
+				String vipinindicator = row.getCell(49) != null ? formatter.formatCellValue(row.getCell(49)) : "";
+				String firstname = row.getCell(50) != null ? formatter.formatCellValue(row.getCell(50)) : "";
+				String lastname = row.getCell(51) != null ? formatter.formatCellValue(row.getCell(51)) : "";
+				String status = row.getCell(52) != null ? formatter.formatCellValue(row.getCell(52)) : "";
+				String sourceofbusiness = row.getCell(53) != null ? formatter.formatCellValue(row.getCell(53)) : "";
+
 				Double dateofdeath = row.getCell(54) != null ? row.getCell(54).getNumericCellValue() : 0;
-				String assigneetag = row.getCell(55) != null ? row.getCell(55).getStringCellValue() : "";
-				String product1 = row.getCell(56) != null ? row.getCell(56).getStringCellValue() : "";
-				String rainvesttag = row.getCell(57) != null ? row.getCell(57).getStringCellValue() : "";
-				String product2 = row.getCell(58) != null ? row.getCell(58).getStringCellValue() : "";
-				String s2spropensity = row.getCell(59) != null ? row.getCell(59).getStringCellValue() : "";
-				String dnpindicator = row.getCell(60) != null ? row.getCell(60).getStringCellValue() : "";
-				String branchcode = row.getCell(61) != null ? row.getCell(61).getStringCellValue() : "";
-				String channel1 = row.getCell(62) != null ? row.getCell(62).getStringCellValue() : "";
-				String channel10 = row.getCell(63) != null ? row.getCell(63).getStringCellValue() : "";
-				String channel9 = row.getCell(64) != null ? row.getCell(64).getStringCellValue() : "";
-				String channel13 = row.getCell(65) != null ? row.getCell(65).getStringCellValue() : "";
-				String channel = row.getCell(66) != null ? row.getCell(66).getStringCellValue() : "";
-				String targetchannel10 = row.getCell(67) != null ? row.getCell(67).getStringCellValue() : "";
-				String targetchannel10final = row.getCell(68) != null ? row.getCell(68).getStringCellValue() : "";
-				String targetchannel13 = row.getCell(69) != null ? row.getCell(69).getStringCellValue() : "";
-				String targetchannel13final = row.getCell(70) != null ? row.getCell(70).getStringCellValue() : "";
-				String targetstructure = row.getCell(71) != null ? row.getCell(71).getStringCellValue() : "";
-				String targetproductcategoryfinal = row.getCell(72) != null ? row.getCell(72).getStringCellValue() : "";
-				String salezone = row.getCell(73) != null ? row.getCell(73).getStringCellValue() : "";
-				String salestate = row.getCell(74) != null ? row.getCell(74).getStringCellValue() : "";
-				String approver = row.getCell(75) != null ? row.getCell(75).getStringCellValue() : "";
-				String approver2 = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
-//				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
-//				String approvaldnprenewal = row.getCell(78).getStringCellValue().equals("null") ? "" : row.getCell(78).getStringCellValue();
-				String approvaldnprenewal = row.getCell(78) == null ? "" : row.getCell(78).getStringCellValue();
+
+
+				String assigneetag = row.getCell(55) != null ? formatter.formatCellValue(row.getCell(55)) : "";
+				String product1 = row.getCell(56) != null ? formatter.formatCellValue(row.getCell(56)) : "";
+				String rainvesttag = row.getCell(57) != null ? formatter.formatCellValue(row.getCell(57)) : "";
+				String product2 = row.getCell(58) != null ? formatter.formatCellValue(row.getCell(58)) : "";
+				String s2spropensity = row.getCell(59) != null ? formatter.formatCellValue(row.getCell(59)) : "";
+				String dnpindicator = row.getCell(60) != null ? formatter.formatCellValue(row.getCell(60)) : "";
+				String branchcode = row.getCell(61) != null ? formatter.formatCellValue(row.getCell(61)) : "";
+				String channel1 = row.getCell(62) != null ? formatter.formatCellValue(row.getCell(62)) : "";
+				String channel10 = row.getCell(63) != null ? formatter.formatCellValue(row.getCell(63)) : "";
+				String channel9 = row.getCell(64) != null ? formatter.formatCellValue(row.getCell(64)) : "";
+				String channel13 = row.getCell(65) != null ? formatter.formatCellValue(row.getCell(65)) : "";
+				String channel = row.getCell(66) != null ? formatter.formatCellValue(row.getCell(66)) : "";
+				String targetchannel10 = row.getCell(67) != null ? formatter.formatCellValue(row.getCell(67)) : "";
+				String targetchannel10final = row.getCell(68) != null ? formatter.formatCellValue(row.getCell(68)) : "";
+				String targetchannel13 = row.getCell(69) != null ? formatter.formatCellValue(row.getCell(69)) : "";
+				String targetchannel13final = row.getCell(70) != null ? formatter.formatCellValue(row.getCell(70)) : "";
+				String targetstructure = row.getCell(71) != null ? formatter.formatCellValue(row.getCell(71)) : "";
+				String targetproductcategoryfinal = row.getCell(72) != null ? formatter.formatCellValue(row.getCell(72)) : "";
+				String salezone = row.getCell(73) != null ? formatter.formatCellValue(row.getCell(73)) : "";
+				String salestate = row.getCell(74) != null ? formatter.formatCellValue(row.getCell(74)) : "";
+				String approver = row.getCell(75) != null ? formatter.formatCellValue(row.getCell(75)) : "";
+				String approver2 = row.getCell(77) != null ? formatter.formatCellValue(row.getCell(77)) : "";
+				String approvaldnprenewal = row.getCell(79) != null ? formatter.formatCellValue(row.getCell(79)) : "";
+
 				
 //				String approvaldnprenewal = "";
 //				Cell cell = row.getCell(78);
