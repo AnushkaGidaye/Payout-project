@@ -344,6 +344,8 @@ public interface BaseFileUploadService {
 
 	public String insertemp_fileT03(List<MapSqlParameterSource> paramList, HttpSession s);
 
+
+	
 	public void insertemp_fileT04(String policyno, String callid, String calltype, String subtype, String calldesc,
 			Date recvdate, List<MapSqlParameterSource> paramList);
 

@@ -147,7 +147,7 @@ public class ToiReportFileupl implements FileProcessor {
 				String approver2 = row.getCell(77) != null ? row.getCell(77).getStringCellValue() : "";
 //				String approvaldnprenewal = row.getCell(78) != null ? row.getCell(78).getStringCellValue() : "";
 //				String approvaldnprenewal = row.getCell(78).getStringCellValue().equals("null") ? "" : row.getCell(78).getStringCellValue();
-				String approvaldnprenewal = row.getCell(79) == null ? "" : row.getCell(79).getStringCellValue();
+				String approvaldnprenewal = row.getCell(78) == null ? "" : row.getCell(78).getStringCellValue();
 				
 //				String approvaldnprenewal = "";
 //				Cell cell = row.getCell(78);

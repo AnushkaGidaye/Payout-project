@@ -1127,6 +1127,13 @@
 								data-bs-auto-close="outside">Reversal Reprocess</a>
 
 						</div>
+						
+									<div class="col-sm-6 col-md-6">
+
+							<a class="custom" href="../COIReversal/COIReprocessPage"
+								data-bs-auto-close="outside">COI Reversal Reprocess</a>
+
+						</div>
 
 						<!-- 											<div class="col-sm-6 col-md-6"> -->
 
