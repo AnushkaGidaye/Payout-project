@@ -1,5 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+	
+	<%@ page import="java.util.Calendar,java.text.SimpleDateFormat" %>
+
+	<%
+	    Calendar cal = Calendar.getInstance();
+	    cal.add(Calendar.DATE, -1);
+	%>
+
 
 <!DOCTYPE html>
 <html>
@@ -77,12 +85,17 @@ function calculateTotal(){
     let tofDone = count1 + count2 + count3;
 
     let pending = count4;
+	
+	let callClosed = count5;
+
 
     document.getElementById("grandTotal").innerHTML = totalCases;
 
     document.getElementById("totalCasesHidden").value = totalCases;
     document.getElementById("tofDoneHidden").value = tofDone;
     document.getElementById("pendingHidden").value = pending;
+	document.getElementById("callClosedHidden").value = callClosed;
+
 }
 
 window.onload = function(){
@@ -99,14 +112,15 @@ window.onload = function(){
 	  <input type="hidden" id="totalCasesHidden" name="totalCases">
 	  <input type="hidden" id="tofDoneHidden" name="tofDone">
 	  <input type="hidden" id="pendingHidden" name="pending">
+	  <input type="hidden" id="callClosedHidden" name="callClosed">
 
 <table class="report-table">
 
-    <tr>
-        <th colspan="2">
-            TOF Control MIS as of 03 Jun,2026
-        </th>
-    </tr>
+	<tr>
+	    <th colspan="2">
+	        TOF Control MIS as of <%= new SimpleDateFormat("dd MMM, yyyy").format(cal.getTime()) %>
+	    </th>
+	</tr>
 
     <tr>
         <th>Remark</th>
@@ -118,7 +132,7 @@ window.onload = function(){
         <td>
             <input type="number"
                    class="count-input"
-                   value="41"
+                   value="0"
                    onkeyup="calculateTotal()"
                    onchange="calculateTotal()">
         </td>
@@ -129,7 +143,7 @@ window.onload = function(){
         <td>
             <input type="number"
                    class="count-input"
-                   value="10"
+                   value="0"
                    onkeyup="calculateTotal()"
                    onchange="calculateTotal()">
         </td>
@@ -140,7 +154,7 @@ window.onload = function(){
         <td>
             <input type="number"
                    class="count-input"
-                   value="2"
+                   value="0"
                    onkeyup="calculateTotal()"
                    onchange="calculateTotal()">
         </td>
@@ -151,7 +165,7 @@ window.onload = function(){
         <td>
             <input type="number"
                    class="count-input"
-                   value="26"
+                   value="0"
                    onkeyup="calculateTotal()"
                    onchange="calculateTotal()">
         </td>

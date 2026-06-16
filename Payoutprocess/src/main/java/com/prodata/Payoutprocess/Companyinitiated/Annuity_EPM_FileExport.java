@@ -251,11 +251,13 @@ public class Annuity_EPM_FileExport implements ExportProcessor {
         String today = Formatter.format(date);
 
         try (FileOutputStream outputStream = new FileOutputStream(
-                "C:\\Output\\Annuity_EPM_FileExport_" + today + ".xlsx")) {
+        		"//192.168.6.211//upload/Annuity/Annuity_EPM_FileExport_" + today + ".xlsx")) {
 
             workbook.write(outputStream);
 
-            String fileName = "C:\\Output\\Annuity_EPM_FileExport_" + today + ".xlsx";
+//            String fileName = "C:\\Output\\Annuity_EPM_FileExport_" + today + ".xlsx";
+            String fileName="//192.168.6.211//upload/Annuity/Annuity_EPM_FileExport_" + today + ".xlsx"; 
+
 
             File file = new File(fileName);
 

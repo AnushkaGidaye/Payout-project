@@ -85,9 +85,27 @@ public interface SummaryExportService {
     		int closingTpp,
     		int closingLegal,
     		int closingOmbudsman,
-    		int closingChequeNre
+    		int closingChequeNre,
+    		
+    		int openingTotal,
+    		int freshTotal,
+    		int grandTotal,
+    		int identifiedTotal,
+    		int okTotal,
+    		int notOkTotal,
+    		int closingTotal
+
 
     		);
+    
+    void saveHeaderData(
+            String action1,
+            String action2,
+            String action3,
+            String action4,
+            String action5,
+            String action6,
+            String action7);
 	void saveSummaryExport(SummaryExportController bean);
 
 }
