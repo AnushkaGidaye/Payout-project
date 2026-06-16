@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 pageEncoding="UTF-8"%>
+<%@ page import="java.time.LocalDate" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 
 <!DOCTYPE html>
 
@@ -122,6 +124,10 @@ body{
     background:transparent;
     text-align:center;
     font-weight:bold;
+    color:black;
+}
+
+.blue-total .owner-input{
     color:white;
 }
 .reason-input{
@@ -169,66 +175,90 @@ body{
 
 	<tr class="yellow-row" id="ipruRow">
 	    <td><b>IPRU (A)</b></td>
-	    <td><input type="text" class="owner-input" value="1" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" class="owner-input" value="-" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" class="owner-input" value="-" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" class="owner-input" value="1" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	</tr>
-    <tr>
-        <td>
-            <input type="text"
-                   class="reason-input"
-                   value="Send for Stop payment / Unclaimed (PENDING)">
-        </td>
-        <td><input type="text" class="owner-input" value="1"></td>
-        <td><input type="text" class="owner-input" value="-"></td>
-        <td><input type="text" class="owner-input" value="-"></td>
-        <td><input type="text" class="owner-input" value="1"></td>
-    </tr>
+	    <td><input type="text" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+	    <td><input type="text" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+	    <td><input type="text" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+		<td><input type="text" id="ipruTotal" readonly></td> 
+		</tr>  
+		<tr id="stopPaymentRow">
+		    <td>
+		        <input type="text"
+		               class="reason-input"
+		               value="Send for Stop payment / Unclaimed (PENDING)">
+		    </td>
 
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" id="stopPaymentTotal" readonly></td>
+		</tr>
 	<tr class="yellow-row" id="prodataRow">
 	    <td><b>PRODATA (B)</b></td>
-	    <td><input type="text" class="owner-input" value="5" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" class="owner-input" value="1" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" class="owner-input" value="-" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" class="owner-input" value="6" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	</tr>
+	    <td><input type="text" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+	    <td><input type="text" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+	    <td><input type="text" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+		<td><input type="text" id="prodataTotal" readonly></td>
+		</tr>
+		<tr id="callClosedRow">
+		    <td>
+		        <input type="text"
+		               class="reason-input"
+		               value="Call Closed">
+		    </td>
 
-    <tr>
-        <td>
-            <input type="text"
-                   class="reason-input"
-                   value="Call Closed">
-        </td>
-        <td><input type="text" class="owner-input" value=""></td>
-        <td><input type="text" class="owner-input" value=""></td>
-        <td><input type="text" class="owner-input" value="-"></td>
-        <td><input type="text" class="owner-input" value="-"></td>
-    </tr>
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-    <tr>
-        <td>
-            <input type="text"
-                   class="reason-input"
-                   value="Confirmed to Branch">
-        </td>
-        <td><input type="text" class="owner-input" value="5"></td>
-        <td><input type="text" class="owner-input" value="1"></td>
-        <td><input type="text" class="owner-input" value="-"></td>
-        <td><input type="text" class="owner-input" value="6"></td>
-    </tr>
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-    <tr class="green-row2">
-        <td>
-            <input type="text"
-                   class="reason-input"
-                   value="Under Processing (PENDING)">
-        </td>
-        <td><input type="text" class="owner-input" value=""></td>
-        <td><input type="text" class="owner-input" value=""></td>
-        <td><input type="text" class="owner-input" value=""></td>
-        <td><input type="text" class="owner-input" value="-"></td>
-    </tr>
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" id="callClosedTotal" readonly></td>
+		</tr>
+		<tr id="confirmedRow">
+		    <td>
+		        <input type="text"
+		               class="reason-input"
+		               value="Confirmed to Branch">
+		    </td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" id="confirmedTotal" readonly></td>
+		</tr>
+		<tr class="green-row2" id="underProcessRow">
+		    <td>
+		        <input type="text"
+		               class="reason-input"
+		               value="Under Processing (PENDING)">
+		    </td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" class="owner-input" value="0"
+		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+
+		    <td><input type="text" id="underProcessTotal" readonly></td>
+		</tr>
 
 	<tr class="blue-total" id="grandTotalRow">
 	    <td><b>Grand Total (A+B)</b></td>
@@ -248,100 +278,58 @@ body{
 <table class="report-table">
 
 
-<tr>
-    <th colspan="5">
-        EOD PENDING STATUS AS OF 03 Jun, 2026
-    </th>
-</tr>
+	<tr>
+	    <th colspan="5">
+	        EOD PENDING STATUS AS OF
+	        <%
+	            LocalDate yesterday = LocalDate.now().minusDays(1);
+	            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM, yyyy");
+	            out.print(yesterday.format(formatter));
+	        %>
+	    </th>
+	</tr>
 
-<tr>
-    <th style="width:40%;">Process Owner</th>
-    <th>BOD</th>
-    <th>RDD</th>
-    <th>Mail Revert</th>
-    <th>Pending EOD</th>
-</tr>
+	<tr class="data-row" id="ipruDataRow">
+	    <td><b>IPRU</b></td>
 
-<tr class="data-row">
-    <td><b>IPRU</b></td>
+	    <td><input type="number" class="count-input" value="0"
+	        onkeyup="calculateTotal()" onchange="calculateTotal()"></td>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="1"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
+	    <td><input type="number" class="count-input" value="0"
+	        onkeyup="calculateTotal()" onchange="calculateTotal()"></td>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="0"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
+	    <td><input type="number" class="count-input" value="0"
+	        onkeyup="calculateTotal()" onchange="calculateTotal()"></td>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="0"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
+	    <td>
+	        <input type="number" class="count-input" id="ipruEod" readonly>
+	    </td>
+	</tr>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="1"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
-</tr>
+	<tr class="data-row" id="prodataDataRow">
+	    <td><b>PRODATA</b></td>
 
-<tr class="data-row">
-    <td><b>PRODATA</b></td>
+	    <td><input type="number" class="count-input" value="0"
+	        onkeyup="calculateTotal()" onchange="calculateTotal()"></td>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="1"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
+	    <td><input type="number" class="count-input" value="0"
+	        onkeyup="calculateTotal()" onchange="calculateTotal()"></td>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="5"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
+	    <td><input type="number" class="count-input" value="0"
+	        onkeyup="calculateTotal()" onchange="calculateTotal()"></td>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="6"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
+	    <td>
+	        <input type="number" class="count-input" id="prodataEod" readonly>
+	    </td>
+	</tr>
 
-    <td>
-        <input type="number"
-               class="count-input"
-               value="0"
-               onkeyup="calculateTotal()"
-               onchange="calculateTotal()">
-    </td>
-</tr>
-
-<tr class="grand-total">
-    <td>Total Request</td>
-    <td id="bodTotal">0</td>
-    <td id="rddTotal">0</td>
-    <td id="mailTotal">0</td>
-    <td id="eodTotal">0</td>
-</tr>
-
+	<tr class="grand-total">
+	    <td>Total Request</td>
+	    <td id="bodTotal">0</td>
+	    <td id="rddTotal">0</td>
+	    <td id="mailTotal">0</td>
+	    <td id="eodTotal">0</td>
+	</tr>
 
 </table>
 
@@ -354,58 +342,55 @@ body{
 </form>
 
 <script>
-function calculateTotal(){
+	function calculateTotal(){
 
-    let rows = document.querySelectorAll(".data-row");
+	    // IPRU
+	    let ipruInputs =
+	        document.querySelectorAll("#ipruDataRow .count-input");
 
-    let bod = 0;
-    let rdd = 0;
-    let mail = 0;
-    let eod = 0;
+	    let ipruBod  = parseInt(ipruInputs[0].value) || 0;
+	    let ipruRdd  = parseInt(ipruInputs[1].value) || 0;
+	    let ipruMail = parseInt(ipruInputs[2].value) || 0;
 
-    rows.forEach(function(row){
+	    let ipruEod = ipruBod + ipruRdd - ipruMail;
 
-        let inputs = row.querySelectorAll(".count-input");
+	    document.getElementById("ipruEod").value = ipruEod;
 
-        bod += parseInt(inputs[0].value) || 0;
-        rdd += parseInt(inputs[1].value) || 0;
-        mail += parseInt(inputs[2].value) || 0;
-        eod += parseInt(inputs[3].value) || 0;
-    });
 
-    document.getElementById("bodTotal").innerHTML = bod;
-    document.getElementById("rddTotal").innerHTML = rdd;
-    document.getElementById("mailTotal").innerHTML = mail;
-    document.getElementById("eodTotal").innerHTML = eod;
+	    // PRODATA
+	    let prodataInputs =
+	        document.querySelectorAll("#prodataDataRow .count-input");
 
-    document.getElementById("hiddenRddTotal").value = rdd;
-    document.getElementById("hiddenPendingEodTotal").value = eod;
-}
+	    let prodataBod  = parseInt(prodataInputs[0].value) || 0;
+	    let prodataRdd  = parseInt(prodataInputs[1].value) || 0;
+	    let prodataMail = parseInt(prodataInputs[2].value) || 0;
 
-function getValue(val){
-    return (val === "-" || val === "") ? 0 : parseInt(val) || 0;
-}
+	    let prodataEod = prodataBod + prodataRdd - prodataMail;
 
-function calculateGrandTotal(){
+	    document.getElementById("prodataEod").value = prodataEod;
 
-    let ipruInputs = document.querySelectorAll("#ipruRow .owner-input");
-    let prodataInputs = document.querySelectorAll("#prodataRow .owner-input");
-    let totalInputs = document.querySelectorAll("#grandTotalRow .owner-input");
 
-    for(let i = 0; i < totalInputs.length; i++){
+	    // Grand Total Row
+	    document.getElementById("bodTotal").innerHTML =
+	        ipruBod + prodataBod;
 
-        let a = getValue(ipruInputs[i].value);
-        let b = getValue(prodataInputs[i].value);
+	    document.getElementById("rddTotal").innerHTML =
+	        ipruRdd + prodataRdd;
 
-        let total = a + b;
+	    document.getElementById("mailTotal").innerHTML =
+	        ipruMail + prodataMail;
 
-        totalInputs[i].value = total === 0 ? "-" : total;
-    }
-}
+	    document.getElementById("eodTotal").innerHTML =
+	        ipruEod + prodataEod;
 
-function getValue(val){
-    return (val === "-" || val === "") ? 0 : parseInt(val) || 0;
-}
+
+	    document.getElementById("hiddenRddTotal").value =
+	        ipruRdd + prodataRdd;
+
+	    document.getElementById("hiddenPendingEodTotal").value =
+	        ipruEod + prodataEod;
+	}
+
 
 function calculateGrandTotal(){
 
@@ -413,19 +398,84 @@ function calculateGrandTotal(){
     let prodataInputs = document.querySelectorAll("#prodataRow .owner-input");
     let totalInputs = document.querySelectorAll("#grandTotalRow .owner-input");
 
-    for(let i = 0; i < totalInputs.length; i++){
+    // IPRU Total
+    let ipruTotal =
+        getValue(ipruInputs[0].value) +
+        getValue(ipruInputs[1].value) +
+        getValue(ipruInputs[2].value);
 
-        let total =
-            getValue(ipruInputs[i].value) +
-            getValue(prodataInputs[i].value);
+    document.getElementById("ipruTotal").value = ipruTotal;
 
-        totalInputs[i].value = total === 0 ? "-" : total;
-    }
+    // PRODATA Total
+    let prodataTotal =
+        getValue(prodataInputs[0].value) +
+        getValue(prodataInputs[1].value) +
+        getValue(prodataInputs[2].value);
+
+    document.getElementById("prodataTotal").value = prodataTotal;
+
+    // Grand Total (A+B)
+    totalInputs[0].value =
+        getValue(ipruInputs[0].value) +
+        getValue(prodataInputs[0].value);
+
+    totalInputs[1].value =
+        getValue(ipruInputs[1].value) +
+        getValue(prodataInputs[1].value);
+
+    totalInputs[2].value =
+        getValue(ipruInputs[2].value) +
+        getValue(prodataInputs[2].value);
+
+    totalInputs[3].value = ipruTotal + prodataTotal;
+	
+	let stopInputs =
+	    document.querySelectorAll("#stopPaymentRow .owner-input");
+
+	let stopTotal =
+	    getValue(stopInputs[0].value) +
+	    getValue(stopInputs[1].value) +
+	    getValue(stopInputs[2].value);
+
+	document.getElementById("stopPaymentTotal").value = stopTotal;
+	
+	let callClosedInputs =
+	    document.querySelectorAll("#callClosedRow .owner-input");
+
+	let callClosedTotal =
+	    getValue(callClosedInputs[0].value) +
+	    getValue(callClosedInputs[1].value) +
+	    getValue(callClosedInputs[2].value);
+
+	document.getElementById("callClosedTotal").value = callClosedTotal;
+	
+	let confirmedInputs =
+	    document.querySelectorAll("#confirmedRow .owner-input");
+
+	let confirmedTotal =
+	    getValue(confirmedInputs[0].value) +
+	    getValue(confirmedInputs[1].value) +
+	    getValue(confirmedInputs[2].value);
+
+	document.getElementById("confirmedTotal").value = confirmedTotal;
+	
+	let underProcessInputs =
+	    document.querySelectorAll("#underProcessRow .owner-input");
+
+	let underProcessTotal =
+	    getValue(underProcessInputs[0].value) +
+	    getValue(underProcessInputs[1].value) +
+	    getValue(underProcessInputs[2].value);
+
+	document.getElementById("underProcessTotal").value = underProcessTotal;
+}
+function getValue(val){
+    return (val === "-" || val === "") ? 0 : parseInt(val) || 0;
 }
 
-window.onload = function(){
-    calculateGrandTotal();
-}
+
+
+
 
 
 window.onload = function(){

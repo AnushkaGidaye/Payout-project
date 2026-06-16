@@ -127,8 +127,9 @@ function calculateTotal() {
     document.getElementById("total3plus").innerHTML = total3plus;
     document.getElementById("grandTotal").innerHTML = grandTotal;
 
-    document.getElementById("lessThan3Hidden").value = total1to3;
-    document.getElementById("greaterThan3Hidden").value = total3plus;
+	document.getElementById("sameDayHidden").value = total0Day;
+	document.getElementById("lessThan3Hidden").value = total1to3;
+	document.getElementById("greaterThan3Hidden").value = total3plus;
 }
 
 window.onload = function(){
@@ -147,9 +148,13 @@ window.onload = function(){
 
 <form action="${pageContext.request.contextPath}/SummaryExport/saveIPRUFollowUp"
       method="post">
+	  
+<input type="hidden" id="sameDayHidden" name="sameDay">
 
 <input type="hidden" id="lessThan3Hidden" name="lessThan3">
 <input type="hidden" id="greaterThan3Hidden" name="greaterThan3">
+
+
 
 <table class="report-table">
 
@@ -180,7 +185,7 @@ window.onload = function(){
 	    <td>
 	        <input type="number"
 	               class="count-input day1to3"
-	               value="347"
+	               value="0"
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -188,12 +193,12 @@ window.onload = function(){
 	    <td>
 	        <input type="number"
 	               class="count-input day3plus"
-	               value="142"
+	               value="0"
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
 
-	    <td class="rowTotal">489</td>
+	    <td class="rowTotal">0</td>
 
 	</tr>
 	<tr class="data-row">
@@ -238,7 +243,7 @@ window.onload = function(){
 	    <td>
 	        <input type="number"
 	               class="count-input day1to3"
-	               value="33"
+	               value="0"
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -246,12 +251,12 @@ window.onload = function(){
 	    <td>
 	        <input type="number"
 	               class="count-input day3plus"
-	               value="3"
+	               value="0"
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
 
-	    <td class="rowTotal">36</td>
+	    <td class="rowTotal">0</td>
 
 	</tr>
 	<tr class="data-row">
@@ -269,7 +274,7 @@ window.onload = function(){
 	    <td>
 	        <input type="number"
 	               class="count-input day1to3"
-	               value="3"
+	               value="0"
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -282,7 +287,7 @@ window.onload = function(){
 	               onchange="calculateTotal()">
 	    </td>
 
-	    <td class="rowTotal">3</td>
+	    <td class="rowTotal">0</td>
 
 	</tr>
 	<tr class="data-row">
@@ -361,7 +366,7 @@ window.onload = function(){
 	    <td>
 	        <input type="number"
 	               class="count-input day1to3"
-	               value="4"
+	               value="0"
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -369,12 +374,12 @@ window.onload = function(){
 	    <td>
 	        <input type="number"
 	               class="count-input day3plus"
-	               value="1"
+	               value="0"
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
 
-	    <td class="rowTotal">5</td>
+	    <td class="rowTotal">0</td>
 
 	</tr>
 	<tr class="data-row">
@@ -994,7 +999,7 @@ window.onload = function(){
 																	    <td>
 																	        <input type="number"
 																	               class="count-input day1to3"
-																	               value="2"
+																	               value="0"
 																	               onkeyup="calculateTotal()"
 																	               onchange="calculateTotal()">
 																	    </td>
@@ -1002,12 +1007,12 @@ window.onload = function(){
 																	    <td>
 																	        <input type="number"
 																	               class="count-input day3plus"
-																	               value="1"
+																	               value="0"
 																	               onkeyup="calculateTotal()"
 																	               onchange="calculateTotal()">
 																	    </td>
 
-																	    <td class="rowTotal">3</td>
+																	    <td class="rowTotal">0</td>
 
 																	</tr>
 
@@ -1354,7 +1359,7 @@ window.onload = function(){
 																    <td>
 																        <input type="number"
 																               class="count-input day1to3"
-																               value="1"
+																               value="0"
 																               onkeyup="calculateTotal()"
 																               onchange="calculateTotal()">
 																    </td>
@@ -1367,7 +1372,7 @@ window.onload = function(){
 																               onchange="calculateTotal()">
 																    </td>
 
-																    <td class="rowTotal">3</td>
+																    <td class="rowTotal">0</td>
 
 																</tr>
 
@@ -1379,11 +1384,11 @@ window.onload = function(){
 
     <td id="total0Day">0</td>
 
-    <td id="total1to3">390</td>
+    <td id="total1to3">0</td>
 
-    <td id="total3plus">147</td>
+    <td id="total3plus">0</td>
 
-    <td id="grandTotal">537</td>
+    <td id="grandTotal">0</td>
 
 </tr>
 </tbody>
