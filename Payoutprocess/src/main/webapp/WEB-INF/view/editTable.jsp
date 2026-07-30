@@ -110,140 +110,468 @@ input[type="number"]{
 
             <tbody>
 
-                <tr>
-                    <td><input type="text" value="Under Processing / WIP"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                   
-					<td><input type="text" value="Delay resolutions received"></td>
-                </tr>
-
-                <tr>
-                    <td><input type="text" value="Payments disbursed / No action"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-					<td><input type="text" value="Call closed"></td>
-                </tr>
-
-                <tr>
-                    <td><input type="text" value="Payment Processed"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="Disbursal Pending"></td>
-                </tr>
 				<tr>
-				    <td><input type="text" value="Not pertain to us"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-				    <td><input type="text" value="Not pertain to us"></td>
+				    <td>
+				        <input type="text" name="status"
+				               value="Under Processing / WIP">
+				    </td>
+
+				    <td>
+				        <input type="number" name="volume"
+				               class="volume"
+				               value="0"
+				               onkeyup="calculateTotal()"
+				               onchange="calculateTotal()">
+				    </td>
+
+				    <td>
+				        <input type="text" name="note"
+				               value="Delay resolutions received">
+				    </td>
 				</tr>
 
+				<tr>
+				    <td>
+				        <input type="text" name="status"
+				               value="Payments disbursed / No action">
+				    </td>
 
-                <tr>
-                    <td><input type="text" value="Policy on hold"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="No actionable from our end"></td>
-                </tr>
+				    <td>
+				        <input type="number"
+				               name="volume"
+				               class="volume"
+				               value="0"
+				               onkeyup="calculateTotal()"
+				               onchange="calculateTotal()">
+				    </td>
+
+				    <td>
+				        <input type="text"
+				               name="note"
+				               value="Call closed">
+				    </td>
+				</tr>
+
+				<tr>
+				    <td>
+				        <input type="text" name="status"
+				               value="Payment Processed">
+				    </td>
+
+				    <td>
+				        <input type="number"
+				               name="volume"
+				               class="volume"
+				               value="0"
+				               onkeyup="calculateTotal()"
+				               onchange="calculateTotal()">
+				    </td>
+
+				    <td>
+				        <input type="text"
+				               name="note"
+				               value="Disbursal Pending">
+				    </td>
+				</tr>
+				<tr>
+				    <td>
+				        <input type="text" name="status"
+				               value="Not pertain to us">
+				    </td>
+
+				    <td>
+				        <input type="number"
+				               name="volume"
+				               class="volume"
+				               value="0"
+				               onkeyup="calculateTotal()"
+				               onchange="calculateTotal()">
+				    </td>
+
+				    <td>
+				        <input type="text"
+				               name="note"
+				               value="Not pertain to us">
+				    </td>
+				</tr>
+
+				<tr>
+				    <td>
+				        <input type="text" name="status"
+				               value="Policy on hold">
+				    </td>
+
+				    <td>
+				        <input type="number"
+				               name="volume"
+				               class="volume"
+				               value="0"
+				               onkeyup="calculateTotal()"
+				               onchange="calculateTotal()">
+				    </td>
+
+				    <td>
+				        <input type="text"
+				               name="note"
+				               value="No actionable from our end">
+				    </td>
+				</tr>
 				
 				<tr>
-				    <td><input type="text" value="Pending with Group Claim Cell"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-					<td><input type="text" value="Pending with Group Claim Cell"></td>
-				</tr>
-				
+				    <td>
+				        <input type="text" name="status"
+				               value="Pending with Group Claim Cell">
+				    </td>
+
+				    <td>
+				        <input type="number"
+				               name="volume"
+				               class="volume"
+				               value="0"
+				               onkeyup="calculateTotal()"
+				               onchange="calculateTotal()">
+				    </td>
+
+				    <td>
+				        <input type="text"
+				               name="note"
+				               value="Pending with Group Claim Cell">
+				    </td>
+				</tr>				
 				<tr>
-				    <td><input type="text" value="Pending with Legal Team"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>  
-					<td><input type="text" value="Pending with Legal Team"></td>
-               
-				</tr>
-				<tr>
-							    <td><input type="text" value="Pending with CSU Corres"></td>
-								<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-								<td><input type="text" value="Pending with CSU Corres"></td>
-							</tr>
+				    <td>
+				        <input type="text" name="status"
+				               value="Pending with Legal Team">
+				    </td>
+
+				    <td>
+				        <input type="number"
+				               name="volume"
+				               class="volume"
+				               value="0"
+				               onkeyup="calculateTotal()"
+				               onchange="calculateTotal()">
+				    </td>
+
+				    <td>
+				        <input type="text"
+				               name="note"
+				               value="Pending with Legal Team">
+				    </td>
+					</tr>				
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with CSU Corres">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Pending with CSU Corres">
+					    </td>
+					</tr>
 
 					
 				
 
 				
 
-                <tr>
-                    <td><input type="text" value="Pending with IPRU SPC"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="Dependency on IPRU SPC"></td>
-                </tr>
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with IPRU SPC">
+					    </td>
 
-                <tr>
-                    <td><input type="text" value="Pending with Branch"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="Dependency on CSU Correspondence"></td>
-                </tr>
-				
-				<tr>
-										    <td><input type="text" value="Assigned to CSU-RESOLUTION"></td>
-											<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-											<td><input type="text" value="Assigned to CSU-RESOLUTION"></td>
-										</tr>
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Dependency on IPRU SPC">
+					    </td>
+					</tr>
+
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with Branch">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Dependency on CSU Correspondence">
+					    </td>
+					</tr>				
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Assigned to CSU-RESOLUTION">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Assigned to CSU-RESOLUTION">
+					    </td>
+					</tr>
 										
-				<tr>
-					<td><input type="text" value="Assigned to CSU Closure"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-					<td><input type="text" value="Assigned to CSU Closure"></td>
-				</tr>
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Assigned to CSU Closure">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Assigned to CSU Closure">
+					    </td>
+					</tr>
 
 
 
-                <tr>
-                    <td><input type="text" value="Pending with CSU-CLOSURE"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="Transaction does not trigger and send for stop payment / unclaimed"></td>
-                </tr>
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with CSU-CLOSURE">
+					    </td>
 
-                <tr>
-                    <td><input type="text" value="Pending with CSU-RESOLUTION"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="Pending with CSU Resolution"></td>
-                </tr>
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
 
-                <tr>
-                    <td><input type="text" value="Pending with Payout"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="Dependency on Freelook Central"></td>
-                </tr>
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Transaction does not trigger and send for stop payment / unclaimed">
+					    </td>
+					</tr>
+
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with CSU-RESOLUTION">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Pending with CSU Resolution">
+					    </td>
+					</tr>
+
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with Payout">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Dependency on Freelook Central">
+					    </td>
+					</tr>
 				
-				<tr>
-								<td><input type="text" value="Pending with Annuity Team"></td>
-								<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-								<td><input type="text" value="Pending with Annuity Team"></td>
-				</tr>
-				<tr>
-											<td><input type="text" value="Pending with IPRU"></td>
-											<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-											<td><input type="text" value="Pending with IPRU"></td>
-				</tr>
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with Annuity Team">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Pending with Annuity Team">
+					    </td>
+					</tr>
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with IPRU">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Pending with IPRU">
+					    </td>
+					</tr>
 										
-				<tr>
-					<td><input type="text" value="Pending with I-Risk Team"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-					<td><input type="text" value="Pending with I-Risk Team"></td>
-				</tr>
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with I-Risk Team">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Pending with I-Risk Team">
+					    </td>
+					</tr>
 
 
 
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with SRU-Legal">
+					    </td>
 
-                <tr>
-                    <td><input type="text" value="Pending with SRU-Legal"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-                    <td><input type="text" value="Dependency on SRU & Legal"></td>
-                </tr>
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Dependency on SRU & Legal">
+					    </td>
+					</tr>
 				
-				<tr>
-					<td><input type="text" value="Pending with Central Misselling"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-					<td><input type="text" value="Pending with Central Misselling"></td>
-				</tr>
-				
-				<tr>
-					<td><input type="text" value="Pending with Claim Team"></td>
-					<td><input type="number" class="volume" value="0" onkeyup="calculateTotal()" onchange="calculateTotal()"></td>                 
-					<td><input type="text" value="Pending with Claim Team"></td>
-				</tr>
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with Central Misselling">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Pending with Central Misselling">
+					    </td>
+					</tr>				
+					<tr>
+					    <td>
+					        <input type="text" name="status"
+					               value="Pending with Claim Team">
+					    </td>
+
+					    <td>
+					        <input type="number"
+					               name="volume"
+					               class="volume"
+					               value="0"
+					               onkeyup="calculateTotal()"
+					               onchange="calculateTotal()">
+					    </td>
+
+					    <td>
+					        <input type="text"
+					               name="note"
+					               value="Pending with Claim Team">
+					    </td>
+					</tr>
 
 
 

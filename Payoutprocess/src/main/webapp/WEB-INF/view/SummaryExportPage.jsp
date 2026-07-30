@@ -1,11 +1,12 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-	<%@ page import="java.text.SimpleDateFormat,java.util.Date" %>
-	<%
-	    java.util.Calendar cal = java.util.Calendar.getInstance();
-	    cal.add(java.util.Calendar.DATE, -1);
-	%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.text.SimpleDateFormat,java.util.Date" %>
+<%
+    java.util.Calendar cal = java.util.Calendar.getInstance();
+    cal.add(java.util.Calendar.DATE, -1);
+%>
 
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.Map" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -97,14 +98,6 @@ href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
 	.btn-edit:hover{
 	    background:#0b5ed7;
 	}
-<!--.green-row{-->
-<!--    background-color:#d4edda;-->
-<!--}-->
-
-<!--.green-row td{-->
-<!--    color:#155724;-->
-<!--    font-weight:bold;-->
-<!--}-->
 
 .action-buttons{
     display:flex;
@@ -264,13 +257,21 @@ href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     font-weight:bold;
 }
 
+.total-row td{
+    background:#002060;
+    color:white;
+    font-weight:bold;
+}
+
 </style>
 
 </head>
 
-<form action="${pageContext.request.contextPath}/SummaryExport/saveSummaryExport"
-      method="post">
+
 <body>
+	
+	<form action="${pageContext.request.contextPath}/SummaryExport/saveSummaryExport"
+	      method="post">
 
 	<div class="title-section">
 	    <h3 class="page-title">SUMMARY EXPORT DASHBOARD</h3>
@@ -298,27 +299,18 @@ href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
 				</th>
 			    <th width="10%">Action</th>
 			</tr>
-<!--            <tr>-->
-<!--                <td align="center">1</td>-->
-<!--                <td><b>Tracking of TAT</b></td>-->
-<!--                <td><b>Quantity</b></td>-->
-<!--                <td>-->
-<!--                    <input type="text" class="form-control"-->
-<!--                    value="> 07 days 189 cases please refer below summary.">-->
-<!--                </td>-->
-<!--                <td align="center">-->
-<!--                    <button class="btn-edit">Edit Table</button>-->
-<!--                </td>-->
-<!--            </tr>-->
+
 
 <tr>
     <td align="center">1</td>
     <td><b>Tracking of TAT</b></td>
     <td><b>Quantity</b></td>
     <td>
-        <input type="text" class="form-control"
-		name="action1"
-value="> 07 days ${sessionScope.grandTotal} cases please refer below summary."	   </td>
+		<input type="text"
+		       class="form-control"
+		       name="action1"
+		       value="> 07 days ${sessionScope.grandTotal} cases please refer below summary.">
+		   	   </td>
 	<td align="center">
 	    <button type="button"
 	            class="btn-edit"
@@ -439,6 +431,275 @@ value="TOF Control MIS - Total Cases received - ${empty sessionScope.totalCases 
 				</tr>				
 				
         </table>
+		
+		<div id="tatSummarySection" style="margin-top:20px;">
+
+		    <table class="summary-table">
+		        <thead>
+		            <tr>
+		                <th>Status</th>
+		                <th>Volume</th>
+		                <th>Note</th>
+		            </tr>
+		        </thead>
+
+				<tbody id="tatSummaryBody">
+
+				<%
+				List<Map<String, Object>> tatSummaryList =
+				    (List<Map<String, Object>>) session.getAttribute("tatSummaryList");
+
+				int grandTotal = 0;
+
+				if(tatSummaryList != null){
+
+				    for(Map<String, Object> row : tatSummaryList){
+
+				        int volume = Integer.parseInt(row.get("volume").toString());
+				        grandTotal += volume;
+				%>
+
+				<tr>
+				    <td><%= row.get("status") %></td>
+				    <td><%= volume %></td>
+				    <td><%= row.get("note") %></td>
+				</tr>
+
+				<%
+				    }
+				%>
+
+				<tr class="total-row">
+				    <td><b>Grand Total</b></td>
+				    <td><b><%= grandTotal %></b></td>
+				    <td></td>
+				</tr>
+
+				<%
+				}
+				%>
+
+				</tbody>
+		    </table>
+
+		</div>
+		
+<!--		<h3>TOF Control MIS</h3>-->
+
+		<%@ page import="java.util.*" %>
+
+		<%
+		List<Map<String,Object>> tofControlList =
+		(List<Map<String,Object>>)session.getAttribute("tofControlList");
+
+		Integer tofGrandTotal =
+		(Integer)session.getAttribute("grandTotal");
+		%>
+
+<table class="summary-table">
+		    <tr>
+		        <th>Remark</th>
+		        <th>Count</th>
+		    </tr>
+
+		<%
+		if(tofControlList != null){
+
+		    for(Map<String,Object> row : tofControlList){
+		%>
+
+		    <tr>
+		        <td><%= row.get("remark") %></td>
+		        <td><%= row.get("count") %></td>
+		    </tr>
+
+		<%
+		    }
+		}
+		%>
+		
+		
+
+		    <tr>
+		        <td><b>Grand Total</b></td>
+<td><b><%= tofGrandTotal != null ? tofGrandTotal : 0 %></b></td>
+		    </tr>
+
+		</table>
+		
+		<%
+		List<Map<String,Object>> ipruFollowUpList =
+		(List<Map<String,Object>>)session.getAttribute("ipruList");
+
+		Integer ipruFollowUpTotal =
+		(Integer)session.getAttribute("ipruSameDay");
+		%>
+
+		<h3></h3>
+
+		<table class="summary-table">
+
+		    <tr>
+		        <th>Remarks</th>
+		        <th>0 Day</th>
+		        <th>1 - 3 Days</th>
+		        <th>> 3 Days</th>
+		        <th>Grand Total</th>
+		    </tr>
+
+		<%
+		if(ipruFollowUpList != null){
+
+		    for(Map<String,Object> row : ipruFollowUpList){
+		%>
+
+		<tr>
+		    <td><%= row.get("remark") %></td>
+		    <td><%= row.get("day0") %></td>
+		    <td><%= row.get("day1to3") %></td>
+		    <td><%= row.get("day3plus") %></td>
+		    <td><%= row.get("total") %></td>
+		</tr>
+
+		<%
+		    }
+		}
+		%>
+
+		<tr class="total-row">
+		    <td colspan="4"><b>Grand Total</b></td>
+		    <td><b><%= ipruFollowUpTotal != null ? ipruFollowUpTotal : 0 %></b></td>
+		</tr>
+
+		</table>
+		
+		<%
+		List<Map<String,Object>> eodDetailList =
+		(List<Map<String,Object>>)session.getAttribute("eodDetailList");
+
+		Integer detailGrand0 =
+		(Integer)session.getAttribute("detailGrand0");
+
+		Integer detailGrand1to3 =
+		(Integer)session.getAttribute("detailGrand1to3");
+
+		Integer detailGrand3Plus =
+		(Integer)session.getAttribute("detailGrand3Plus");
+
+		Integer detailGrandTotal =
+		(Integer)session.getAttribute("detailGrandTotal");
+		%>
+
+		<%
+		if(eodDetailList != null && !eodDetailList.isEmpty()){
+		%>
+
+		<table class="summary-table">
+
+		<tr>
+		    <th>Owner / Reason</th>
+		    <th>0 Day</th>
+		    <th>1 - 3 Days</th>
+		    <th>> 3 Days</th>
+		    <th>Total</th>
+		</tr>
+
+		<%
+		for(Map<String,Object> row : eodDetailList){
+		%>
+
+		<tr>
+		    <td><%= row.get("owner") %></td>
+		    <td><%= row.get("day0") %></td>
+		    <td><%= row.get("day1to3") %></td>
+		    <td><%= row.get("day3plus") %></td>
+		    <td><%= row.get("total") %></td>
+		</tr>
+
+		<%
+		}
+		%>
+
+		<tr class="total-row">
+		    <td><b>Grand Total (A+B)</b></td>
+		    <td><b><%= detailGrand0 %></b></td>
+		    <td><b><%= detailGrand1to3 %></b></td>
+		    <td><b><%= detailGrand3Plus %></b></td>
+		    <td><b><%= detailGrandTotal %></b></td>
+		</tr>
+
+		</table>
+
+		<%
+		}
+		%>
+		
+		<%
+		List<Map<String,Object>> eodSummaryList =
+		(List<Map<String,Object>>)session.getAttribute("eodSummaryList");
+
+		Integer summaryGrand0 =
+		(Integer)session.getAttribute("summaryGrand0");
+
+		Integer summaryGrand1to3 =
+		(Integer)session.getAttribute("summaryGrand1to3");
+
+		Integer summaryGrand3Plus =
+		(Integer)session.getAttribute("summaryGrand3Plus");
+
+		Integer summaryGrandTotal =
+		(Integer)session.getAttribute("summaryGrandTotal");
+		%>
+
+		<%
+		if(eodSummaryList != null && !eodSummaryList.isEmpty()){
+		%>
+
+		<table class="summary-table">
+
+		<tr>
+		    <th colspan="5">
+		        EOD PENDING STATUS
+		    </th>
+		</tr>
+
+		<tr>
+		    <th>Owner / Reason</th>
+		    <th>0 Day</th>
+		    <th>1 - 3 Days</th>
+		    <th>> 3 Days</th>
+		    <th>Total</th>
+		</tr>
+
+		<%
+		for(Map<String,Object> row : eodSummaryList){
+		%>
+
+		<tr>
+		    <td><%= row.get("owner") %></td>
+		    <td><%= row.get("day0") %></td>
+		    <td><%= row.get("day1to3") %></td>
+		    <td><%= row.get("day3plus") %></td>
+		    <td><%= row.get("total") %></td>
+		</tr>
+
+		<%
+		}
+		%>
+
+		<tr class="total-row">
+		    <td><b>Grand Total</b></td>
+		    <td><b><%= summaryGrand0 %></b></td>
+		    <td><b><%= summaryGrand1to3 %></b></td>
+		    <td><b><%= summaryGrand3Plus %></b></td>
+		    <td><b><%= summaryGrandTotal %></b></td>
+		</tr>
+
+		</table>
+
+		<%
+		}
+		%>
 		
 		<table class="summary-table">
 
