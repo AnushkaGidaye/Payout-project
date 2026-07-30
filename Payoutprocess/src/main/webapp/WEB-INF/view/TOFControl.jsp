@@ -1,13 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-	
-	<%@ page import="java.util.Calendar,java.text.SimpleDateFormat" %>
 
-	<%
-	    Calendar cal = Calendar.getInstance();
-	    cal.add(Calendar.DATE, -1);
-	%>
+<%@ page import="java.util.Calendar,java.text.SimpleDateFormat" %>
 
+<%
+    Calendar cal = Calendar.getInstance();
+    cal.add(Calendar.DATE, -1);
+%>
 
 <!DOCTYPE html>
 <html>
@@ -66,36 +65,31 @@ body{
     border-radius:4px;
 }
 
+.btn-save:hover{
+    background:#003a99;
+}
+
 </style>
 
 <script>
 
 function calculateTotal(){
 
-    let counts = document.querySelectorAll(".count-input");
+    let total = 0;
 
-    let count1 = parseInt(counts[0].value) || 0;
-    let count2 = parseInt(counts[1].value) || 0;
-    let count3 = parseInt(counts[2].value) || 0;
-    let count4 = parseInt(counts[3].value) || 0;
-    let count5 = parseInt(counts[4].value) || 0;
+    let inputs = document.querySelectorAll(".count-input");
 
-    let totalCases = count1 + count2 + count3 + count4 + count5;
+    inputs.forEach(function(input){
 
-    let tofDone = count1 + count2 + count3;
+        let value = parseInt(input.value) || 0;
 
-    let pending = count4;
-	
-	let callClosed = count5;
+        total += value;
 
+    });
 
-    document.getElementById("grandTotal").innerHTML = totalCases;
+    document.getElementById("grandTotal").innerHTML = total;
 
-    document.getElementById("totalCasesHidden").value = totalCases;
-    document.getElementById("tofDoneHidden").value = tofDone;
-    document.getElementById("pendingHidden").value = pending;
-	document.getElementById("callClosedHidden").value = callClosed;
-
+    document.getElementById("grandTotalHidden").value = total;
 }
 
 window.onload = function(){
@@ -103,99 +97,127 @@ window.onload = function(){
 };
 
 </script>
+
 </head>
 <body>
 
 <form action="${pageContext.request.contextPath}/SummaryExport/saveTOFControl"
       method="post">
-	  
-	  <input type="hidden" id="totalCasesHidden" name="totalCases">
-	  <input type="hidden" id="tofDoneHidden" name="tofDone">
-	  <input type="hidden" id="pendingHidden" name="pending">
-	  <input type="hidden" id="callClosedHidden" name="callClosed">
 
-<table class="report-table">
+    <input type="hidden"
+           id="grandTotalHidden"
+           name="grandTotal">
 
-	<tr>
-	    <th colspan="2">
-	        TOF Control MIS as of <%= new SimpleDateFormat("dd MMM, yyyy").format(cal.getTime()) %>
-	    </th>
-	</tr>
+    <input type="hidden" name="remark"
+           value="100% Amount Match and TOF done">
 
-    <tr>
-        <th>Remark</th>
-        <th width="120">Count</th>
-    </tr>
+    <input type="hidden" name="remark"
+           value="TOF Req Amt > Suspense Amt - Matched with suspense account and TOF done">
 
-    <tr>
-        <td>100% Amount Match and TOF done</td>
-        <td>
-            <input type="number"
-                   class="count-input"
-                   value="0"
-                   onkeyup="calculateTotal()"
-                   onchange="calculateTotal()">
-        </td>
-    </tr>
+    <input type="hidden" name="remark"
+           value="TOF Req Amt < Suspense Amt - Matched with TOF amount and TOF done">
 
-    <tr>
-        <td>TOF Req Amt > Suspense Amt - Matched with suspense account and TOF done</td>
-        <td>
-            <input type="number"
-                   class="count-input"
-                   value="0"
-                   onkeyup="calculateTotal()"
-                   onchange="calculateTotal()">
-        </td>
-    </tr>
+    <input type="hidden" name="remark"
+           value="Discrepancy - TOF Hold / Approval Pending">
 
-    <tr>
-        <td>TOF Req Amt < Suspense Amt - Matched with TOF amount and TOF done</td>
-        <td>
-            <input type="number"
-                   class="count-input"
-                   value="0"
-                   onkeyup="calculateTotal()"
-                   onchange="calculateTotal()">
-        </td>
-    </tr>
+    <input type="hidden" name="remark"
+           value="Call Closed">
 
-    <tr>
-        <td>Discrepancy - TOF Hold / Approval Pending</td>
-        <td>
-            <input type="number"
-                   class="count-input"
-                   value="0"
-                   onkeyup="calculateTotal()"
-                   onchange="calculateTotal()">
-        </td>
-    </tr>
+    <table class="report-table">
 
-    <tr>
-        <td>Call Closed</td>
-        <td>
-            <input type="number"
-                   class="count-input"
-                   value="0"
-                   onkeyup="calculateTotal()"
-                   onchange="calculateTotal()">
-        </td>
-    </tr>
+        <tr>
+            <th colspan="2">
+                TOF Control MIS as of
+                <%= new SimpleDateFormat("dd MMM, yyyy").format(cal.getTime()) %>
+            </th>
+        </tr>
 
-    <tr class="grand-total">
-        <td>Grand Total</td>
-        <td align="center" id="grandTotal">0</td>
-    </tr>
+        <tr>
+            <th>Remark</th>
+            <th width="120">Count</th>
+        </tr>
 
-</table>
+        <tr>
+            <td>100% Amount Match and TOF done</td>
+            <td>
+                <input type="number"
+                       name="count"
+                       class="count-input"
+                       value="0"
+                       onkeyup="calculateTotal()"
+                       onchange="calculateTotal()">
+            </td>
+        </tr>
 
-<div class="btn-section">
-    <button type="submit" class="btn-save">
-        Save Changes
-    </button>
-</div>
+        <tr>
+            <td>
+                TOF Req Amt > Suspense Amt - Matched with suspense account and TOF done
+            </td>
+            <td>
+                <input type="number"
+                       name="count"
+                       class="count-input"
+                       value="0"
+                       onkeyup="calculateTotal()"
+                       onchange="calculateTotal()">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                TOF Req Amt &lt; Suspense Amt - Matched with TOF amount and TOF done
+            </td>
+            <td>
+                <input type="number"
+                       name="count"
+                       class="count-input"
+                       value="0"
+                       onkeyup="calculateTotal()"
+                       onchange="calculateTotal()">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Discrepancy - TOF Hold / Approval Pending
+            </td>
+            <td>
+                <input type="number"
+                       name="count"
+                       class="count-input"
+                       value="0"
+                       onkeyup="calculateTotal()"
+                       onchange="calculateTotal()">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Call Closed</td>
+            <td>
+                <input type="number"
+                       name="count"
+                       class="count-input"
+                       value="0"
+                       onkeyup="calculateTotal()"
+                       onchange="calculateTotal()">
+            </td>
+        </tr>
+
+        <tr class="grand-total">
+            <td>Grand Total</td>
+            <td align="center" id="grandTotal">0</td>
+        </tr>
+
+    </table>
+
+    <div class="btn-section">
+        <button type="submit" class="btn-save">
+            Save Changes
+        </button>
+    </div>
 
 </form>
 
 </body>
 </html>
+

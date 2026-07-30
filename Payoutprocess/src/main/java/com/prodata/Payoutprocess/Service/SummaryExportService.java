@@ -107,5 +107,36 @@ public interface SummaryExportService {
             String action6,
             String action7);
 	void saveSummaryExport(SummaryExportController bean);
+	
+	void saveTatSummary(String[] status,
+            String[] volume,
+            String[] note);
+	
+	void saveTOFControl(String[] remark,
+            String[] count);
+	
+	void saveIPRUFollowUp(String[] remark,
+            String[] day0,
+            String[] day1to3,
+            String[] day3plus,
+            int sameDay,
+            int lessThan3,
+            int greaterThan3);
+	
+	
+	void saveEODPendingStatus(
+
+	        String[] owner,
+	        String[] day0,
+	        String[] day1to3,
+	        String[] day3plus,
+
+	        String[] eodOwner,
+	        String[] eodDay0,
+	        String[] eodDay1to3,
+	        String[] eodDay3plus
+	);
+
+	void saveEODPendingStatus(String[] owner, String[] day0, String[] day1to3, String[] day3plus);
 
 }
