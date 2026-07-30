@@ -519,10 +519,13 @@ public class BaseFileExportRepoImpl implements BaseFileExportRepo {
 				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where remark = 'Discrepancy' and finalRemark != 'Discrepancy Maker'");
 		jdbcTemplate.update(
 				"update [payout].[dbo].[payoutfile]	  set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
-		jdbcTemplate.update(
-				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
+		
+//		jdbcTemplate.update(
+//				"update [payout].[dbo].[payoutfile]	  set  finalRemark = 'Discrepancy' where setdiscrepancy = 'Discrepancy'  and finalRemark != 'Discrepancy Maker'");
+		
+//		jdbcTemplate.update(
+//				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' , finalRemark = 'Discrepancy' where discripancyreason is not null  and finalRemark != 'Discrepancy Maker' ");
+		
 		jdbcTemplate.update(
 				"update [payout].[dbo].[payoutfile]   set  setdiscrepancy = 'Discrepancy' where discripancyreason is not null  and finalRemark = 'Discrepancy Maker' ");
 		jdbcTemplate.update(

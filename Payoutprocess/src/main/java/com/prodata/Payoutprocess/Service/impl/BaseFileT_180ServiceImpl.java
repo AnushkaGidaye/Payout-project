@@ -694,6 +694,12 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 			jdbctemplate.update(
 					"update [payout].[dbo].[payoutfile] set remark = 'No Action' , finalRemark = 'Other than COI', discripancyreason = 'Invalid Policy Status' where statcode in ('SU','DH','CF','NV','FL','RD','DR','SO','WD')");
 
+			
+			
+			
+			
+			
+			
 			// ==================New Data entry spool query added on
 			// 22-10-2024======================================
 
