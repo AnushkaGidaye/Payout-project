@@ -46,6 +46,8 @@ public class ClientMergerRepoImpl implements ClientMergerRepo {
 		DateFormat Formatter = new SimpleDateFormat("yyyy-MM-dd");
 		String today = Formatter.format(date);
 
+		
+		System.out.println("exeQuery() called");
 //		jdbctemplate.update(
 //				"insert into [payout].[dbo].[ClientMergerConso] (payDate,authDate,clntNum,reqnNo,amount,reqnType,chdrNum,ttmPrcNo,sapName,cntType,pymtSurc,bankAccKey,ifsc,bankDesc,bankKey,ASGNIND,ASGNNUM )\r\n"
 //						+ "select PAYDATE,AUTHDATE,CLNTNUM,REQNNO,PAYAMT,REQNTYPE,CHDRNUM,TTMPRCNO,CONCAT(LGIVNAME,LSURNAME) as SAPNAME, CNTTYPE,PYMTSURC,BANKACCKEY,IFSC,BANKDESC,BANKKEY,ASGNIND,ASGNNUM from [payout].[dbo].[tbl_ClientMergerdisbursalspool] where PYMTSURC in ('EO','SB','GCB','MU','FRULIP','IA')");

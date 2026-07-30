@@ -72,6 +72,8 @@ public class CoiClientMergerController {
 
 	@GetMapping("/exeQuery")
 	public String exeQuery() {
+		
+//		System.out.println("in");
 		clientMergerRepo.exeQuery();
 		return "ClientMergerActivity";
 	}
