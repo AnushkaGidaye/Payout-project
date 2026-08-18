@@ -5,7 +5,26 @@ public class GAModel {
 	String date, customerName, prn, contractNo, grossAmount, netAmount, tdsAmt, clientId, reqnType, paymentReason,
 			reqnbcde, payDate, authDate, disbursalDate, statusDecision, remarks, bankRejection, productCode,
 			productName, utrNumber, descr, aplnno, agnnum, sacode, lanno, mbrno, dpnno, policyNumber, finalRemark,
-			spoolName;
+			spoolName,dispatchdate,aWBNo;
+
+	
+	
+	
+	public String getDispatchdate() {
+		return dispatchdate;
+	}
+
+	public void setDispatchdate(String dispatchdate) {
+		this.dispatchdate = dispatchdate;
+	}
+
+	public String getaWBNo() {
+		return aWBNo;
+	}
+
+	public void setaWBNo(String aWBNo) {
+		this.aWBNo = aWBNo;
+	}
 
 	public String getDate() {
 		return date;
@@ -247,6 +266,7 @@ public class GAModel {
 		this.spoolName = spoolName;
 	}
 
+
 	@Override
 	public String toString() {
 		return "GAModel [date=" + date + ", customerName=" + customerName + ", prn=" + prn + ", contractNo="
@@ -257,7 +277,8 @@ public class GAModel {
 				+ bankRejection + ", productCode=" + productCode + ", productName=" + productName + ", utrNumber="
 				+ utrNumber + ", descr=" + descr + ", aplnno=" + aplnno + ", agnnum=" + agnnum + ", sacode=" + sacode
 				+ ", lanno=" + lanno + ", mbrno=" + mbrno + ", dpnno=" + dpnno + ", policyNumber=" + policyNumber
-				+ ", finalRemark=" + finalRemark + ", spoolName=" + spoolName + "]";
+				+ ", finalRemark=" + finalRemark + ", spoolName=" + spoolName + ", dispatchdate=" + dispatchdate
+				+ ", aWBNo=" + aWBNo + "]";
 	}
 
 	public GAModel(String date, String customerName, String prn, String contractNo, String grossAmount,
@@ -298,6 +319,42 @@ public class GAModel {
 		this.finalRemark = finalRemark;
 		this.spoolName = spoolName;
 	}
+	
+	
+	public GAModel(String date, String customerName, String prn, String contractNo, String grossAmount,
+			String netAmount, String tdsAmt, String clientId, String reqnType, String paymentReason, String reqnbcde,
+			String payDate, String authDate, String dispatchdate, String productCode, String productName, String aWBNo, String descr, String aplnno,
+			String agnnum, String sacode, String lanno, String mbrno, String dpnno, String policyNumber,
+			String finalRemark) {
+		super();
+		this.date = date;
+		this.customerName = customerName;
+		this.prn = prn;
+		this.contractNo = contractNo;
+		this.grossAmount = grossAmount;
+		this.netAmount = netAmount;
+		this.tdsAmt = tdsAmt;
+		this.clientId = clientId;
+		this.reqnType = reqnType;
+		this.paymentReason = paymentReason;
+		this.reqnbcde = reqnbcde;
+		this.payDate = payDate;
+		this.authDate = authDate;
+		this.dispatchdate = dispatchdate;
+		this.productCode = productCode;
+		this.productName = productName;
+		this.aWBNo = aWBNo;
+		this.descr = descr;
+		this.aplnno = aplnno;
+		this.agnnum = agnnum;
+		this.sacode = sacode;
+		this.lanno = lanno;
+		this.mbrno = mbrno;
+		this.dpnno = dpnno;
+		this.policyNumber = policyNumber;
+		this.finalRemark = finalRemark;
+	}
+
 
 	public GAModel() {
 		super();

@@ -278,7 +278,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
 
 	    <button type="button"
 	            class="back-btn"
-	            onclick="window.location.href='${pageContext.request.contextPath}/SummaryExport/SummaryExportPage';">
+	            onclick="window.location.href='${pageContext.request.contextPath}/user/main';">
 	        ← Back
 	    </button>
 	</div>
@@ -340,7 +340,8 @@ href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
 				    <input type="text"
 					name="action3"
 				           class="form-control"
-value="TOF Control MIS - Total Cases received - ${empty sessionScope.totalCases ? 0 : sessionScope.totalCases} TOF Done ${empty sessionScope.tofDone ? 0 : sessionScope.tofDone} Pending - ${empty sessionScope.pending ? 0 : sessionScope.pending} Call Closed - ${empty sessionScope.callClosed ? 0 : sessionScope.callClosed}"				</td>				<td align="center">
+value="TOF Control MIS - Total Cases received - ${empty sessionScope.totalCases ? 0 : sessionScope.totalCases} TOF Done ${empty sessionScope.tofDone ? 0 : sessionScope.tofDone} Pending - ${empty sessionScope.pending ? 0 : sessionScope.pending} Call Closed - ${empty sessionScope.callClosed ? 0 : sessionScope.callClosed}">				
+</td>				<td align="center">
 				    <button type="button"
 				            class="btn-edit"
 				            onclick="window.location.href='${pageContext.request.contextPath}/SummaryExport/TOFControl';">

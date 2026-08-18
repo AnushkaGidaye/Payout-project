@@ -46,6 +46,7 @@ public interface GroupAsiaRepo {
 	public String insertMasterFileConsoFile(String query, List<MapSqlParameterSource> params);
 
 	
+	public String insertChequeMasterFileConsoFile(String query, List<MapSqlParameterSource> params);
 
 
 
@@ -72,6 +73,7 @@ public interface GroupAsiaRepo {
     
     List<GAModel> groupAsiaTot(String startdate,String enddate);
 
+    List<GAModel> groupAsiaChqTot(String startdate,String enddate);
     
 
 

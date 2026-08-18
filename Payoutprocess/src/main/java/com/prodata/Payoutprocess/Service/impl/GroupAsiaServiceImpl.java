@@ -922,8 +922,111 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		paramList.add(param);
 
 	}
-	// ===================================================================================================================================================================
+// ===================================================================================================================================================================
 
+
+
+	
+
+	@Override
+	public String insertChequeMasterFileConso(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		Date date = Calendar.getInstance().getTime();
+		DateFormat Formatter = new SimpleDateFormat("dd-MM-yyyy");
+		String today = Formatter.format(date);
+		
+		
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_GroupAsiaChqMasterFileConso]");
+		
+		
+		String sql = "INSERT INTO [payout].[dbo].[tbl_GroupAsiaChqMasterFileConso] " +
+				"([date],[master1rs_ac],[tf1],[master1rs_ifsc],[tf2],[master1rs_name],[tf3],[bank_status],[ibank_upload_time],[final_status],[confirmation_received],[cordys],[cordys_disbursal_date_21],[cordys_reversal_27],[cordys_status_32],[rejection_reason_34],[disbursal_date],[status_decision],[remarks],[status],[AWB No],[Dispatch date],[countif],[customer_name],[paydate],[authdate],[clntnum],[reqnno],[cheqno],[payamt],[reqntype],[chdrnum],[ttmprcno],[salutl],[lgivname],[lsurname],[cnttype],[ctypedes],[agntnum],[lanno],[pymtsurc],[netamt],[bankacckey],[bankdesc],[bankkey],[ifsc],[descr],[cownnum],[tdstot],[gross],[reqnbcde],[dependent_no],[member_no],[policy_number],[master_code],[subsnum],[spool],[upl_date],[upl_name]) " +
+
+				"SELECT :date, :master1rs_ac, :tf1, :master1rs_ifsc, :tf2, :master1rs_name, :tf3, :bank_status, :ibank_upload_time, :final_status, :confirmation_received, :cordys, :cordys_disbursal_date_21, :cordys_reversal_27, :cordys_status_32, :rejection_reason_34, :disbursal_date, :status_decision, :remarks, :status, :aWBNo,:dispatchdate, :countif, :customer_name, :paydate, :authdate, :clntnum, :reqnno, :cheqno, :payamt, :reqntype, :chdrnum, :ttmprcno, :salutl, :lgivname, :lsurname, :cnttype, :ctypedes, :agntnum, :lanno, :pymtsurc, :netamt, :bankacckey, :bankdesc, :bankkey, :ifsc, :descr, :cownnum, :tdstot, :gross, :reqnbcde, :dependent_no, :member_no, :policy_number, :master_code, :subsnum, :spool, '" + today +"', '" + username + "'";
+
+		return groupAsiaRepo.insertChequeMasterFileConsoFile(sql, paramList);
+
+	}
+
+	@Override
+	public void insertChequeMasterFileConso(String date, String master1rs_ac, String tf1, String master1rs_ifsc,
+			String tf2, String master1rs_name, String tf3, String bank_status, String ibank_upload_time,
+			String final_status, String confirmation_received, String cordys, String cordys_disbursal_date_21,
+			String cordys_reversal_27, String cordys_status_32, String rejection_reason_34, String disbursal_date,
+			String status_decision, String remarks, String status, String aWBNo, String dispatchdate, String countif,
+			String customer_name, String paydate, String authdate, String clntnum, String reqnno, String cheqno,
+			String payamt, String reqntype, String chdrnum, String ttmprcno, String salutl, String lgivname,
+			String lsurname, String cnttype, String ctypedes, String agntnum, String lanno, String pymtsurc,
+			String netamt, String bankacckey, String bankdesc, String bankkey, String ifsc, String descr,
+			String cownnum, String tdstot, String gross, String reqnbcde, String dependent_no, String member_no,
+			String policy_number, String master_code, String subsnum, String spool, List<MapSqlParameterSource> paramList) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+        param.addValue("date", date);
+		param.addValue("master1rs_ac", master1rs_ac);
+		param.addValue("tf1", tf1);
+		param.addValue("master1rs_ifsc", master1rs_ifsc);
+		param.addValue("tf2", tf2);
+		param.addValue("master1rs_name", master1rs_name);
+		param.addValue("tf3", tf3);
+		param.addValue("bank_status", bank_status);
+		param.addValue("ibank_upload_time", ibank_upload_time);
+		param.addValue("final_status", final_status);
+		param.addValue("confirmation_received", confirmation_received);
+		param.addValue("cordys", cordys);
+		param.addValue("cordys_disbursal_date_21", cordys_disbursal_date_21);
+		param.addValue("cordys_reversal_27", cordys_reversal_27);
+		param.addValue("cordys_status_32", cordys_status_32);
+		param.addValue("rejection_reason_34", rejection_reason_34);
+		param.addValue("disbursal_date", disbursal_date);
+		param.addValue("status_decision", status_decision);
+		param.addValue("remarks", remarks);
+		param.addValue("status", status);
+		param.addValue("aWBNo", aWBNo);
+        param.addValue("dispatchdate", dispatchdate);
+        param.addValue("countif", countif);
+        param.addValue("customer_name", customer_name);
+		param.addValue("paydate", paydate);
+		param.addValue("authdate", authdate);
+		param.addValue("clntnum", clntnum);
+		param.addValue("reqnno", reqnno);
+		param.addValue("cheqno", cheqno);
+		param.addValue("payamt", payamt);
+		param.addValue("reqntype", reqntype);
+		param.addValue("chdrnum", chdrnum);
+		param.addValue("ttmprcno", ttmprcno);
+		param.addValue("salutl", salutl);
+		param.addValue("lgivname", lgivname);
+		param.addValue("lsurname", lsurname);
+		param.addValue("cnttype", cnttype);
+		param.addValue("ctypedes", ctypedes);
+		param.addValue("agntnum", agntnum);
+		param.addValue("lanno", lanno);
+		param.addValue("pymtsurc", pymtsurc);
+		param.addValue("netamt", netamt);
+		param.addValue("bankacckey", bankacckey);
+		param.addValue("bankdesc", bankdesc);
+		param.addValue("bankkey", bankkey);
+		param.addValue("ifsc", ifsc);
+		param.addValue("descr", descr);
+		param.addValue("cownnum", cownnum);
+		param.addValue("tdstot", tdstot);
+		param.addValue("gross", gross);
+		param.addValue("reqnbcde", reqnbcde);
+		param.addValue("dependent_no", dependent_no);
+		param.addValue("member_no", member_no);
+		param.addValue("policy_number", policy_number);
+		param.addValue("master_code", master_code);
+		param.addValue("subsnum", subsnum);
+		param.addValue("spool", spool);
+		paramList.add(param);
+		
+	}
+
+// ===================================================================================================================================================================
+
+	
 	public int uplMasterCode() {
 
 		int flag = 0;
@@ -958,7 +1061,8 @@ public class GroupAsiaServiceImpl implements GroupAsiaService {
 		return flag;
 
 	}
-
+	
+// ===================================================================================================================================================================
 
 
 }

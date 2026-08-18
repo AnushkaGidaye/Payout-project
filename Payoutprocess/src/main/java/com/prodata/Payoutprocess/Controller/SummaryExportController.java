@@ -28,7 +28,7 @@ public class SummaryExportController {
     @GetMapping("/SummaryExportPage")
     public String SummaryExportPage() {
 
-        System.out.println("Summary Export Controller Hit");
+//        System.out.println("Summary Export Controller Hit");
 
         return "SummaryExportPage";
     }
@@ -36,7 +36,7 @@ public class SummaryExportController {
     @GetMapping("/EditTable")
     public String editTable() {
 
-        System.out.println("Edit Table Controller Hit");
+//        System.out.println("Edit Table Controller Hit");
 
         return "editTable";
     }
@@ -44,10 +44,20 @@ public class SummaryExportController {
     @GetMapping("/TOFControl")
     public String tofControl() {
 
-        System.out.println("TOF Control Page Opened");
+//        System.out.println("TOF Control Page Opened");
 
         return "TOFControl";
     }
+    
+    @GetMapping("/D1D2Control")
+    public String d1d2Control() {
+
+//        System.out.println("D1D2Control Page Opened");
+
+        return "D1D2Control";
+    }
+    
+    
     @PostMapping("/saveTatSummary")
     public String saveTatSummary(
 
@@ -311,11 +321,11 @@ public class SummaryExportController {
     @GetMapping("/ExportFile")
     public void exportFile(HttpServletResponse response) throws Exception {
 
-        System.out.println("===== EXPORT START =====");
+//        System.out.println("===== EXPORT START =====");
 
         summaryExportService.exportExcel(response);
 
-        System.out.println("===== EXPORT END =====");
+//        System.out.println("===== EXPORT END =====");
     }
     
        
