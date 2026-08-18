@@ -145,8 +145,23 @@ public interface GroupAsiaService {
 			String tdstot, String gross, String reqnbcde, String dependent_no, String member_no, String policy_number,
 			String master_code, String subsnum, String spool, List<MapSqlParameterSource> list);
 
+	//=============================================================================================================================================================================
 
 	
+	public String insertChequeMasterFileConso(List<MapSqlParameterSource> paramList, HttpSession s);
+
+	public void insertChequeMasterFileConso(String date, String master1rs_ac, String tf1, String master1rs_ifsc, String tf2,
+			String master1rs_name, String tf3, String bank_status, String ibank_upload_time, String final_status, 
+			String confirmation_received, String cordys, String cordys_disbursal_date_21, String cordys_reversal_27,
+			String cordys_status_32, String rejection_reason_34, String disbursal_date, String status_decision, String remarks, 
+			String status, String aWBNo,String dispatchdate, String countif, String customer_name, String paydate, String authdate, String clntnum, 
+			String reqnno, String cheqno, String payamt, String reqntype, String chdrnum, String ttmprcno, String salutl,
+			String lgivname, String lsurname, String cnttype, String ctypedes, String agntnum, String lanno, String pymtsurc, 
+			String netamt, String bankacckey, String bankdesc, String bankkey, String ifsc, String descr, String cownnum,
+			String tdstot, String gross, String reqnbcde, String dependent_no, String member_no, String policy_number,
+			String master_code, String subsnum, String spool, List<MapSqlParameterSource> list);
+
+
 
 	
 //=============================================================================================================================================================================

@@ -368,11 +368,11 @@ body{
     </tr>
 
     <tr>
-        <th>Owner / Reason</th>
-        <th>0 Day</th>
-        <th>1 - 3 Days</th>
-        <th>> 3 Days</th>
-        <th>Total</th>
+        <th>Process   Owner</th>
+        <th>BOD</th>
+        <th>Received during the day</th>
+        <th>closed</th>
+        <th>Pending EOD</th>
     </tr>
 
     <!-- IPRU -->
@@ -489,7 +489,13 @@ body{
 
 
 
+
 </form>
+
+<!-- <a class="nav-link scroll" href="../SummaryExport/saveSummaryExport"> -->
+<!-- 									<button type="button" class="btn btn-outline-primary">&#127969; -->
+<!-- 										Back</button> -->
+<!-- 								</a> -->
 
 <script>
 	function calculateTotal() {
@@ -585,8 +591,19 @@ body{
 	    // ====================
 	    // GRAND TOTAL
 	    // ====================
+	    	
+	    	
 
 	    let ipru = document.querySelectorAll("#ipruRow .owner-input");
+	    
+
+	    let ipru0 = parseInt(ipru[0].value) || 0;
+	    let ipru13 = parseInt(ipru[1].value) || 0;
+	    let ipru3 = parseInt(ipru[2].value) || 0;
+
+	    let ipruTotal = ipru0 + ipru13 + ipru3;
+
+	    document.getElementById("ipruTotal").value = ipruTotal;
 
 	    let grand = document.querySelectorAll("#grandTotalRow .owner-input");
 
@@ -631,7 +648,7 @@ function copyToIPRU() {
 
 window.onload = function(){
     calculateTotal();
-    calculateGrandTotal();
+    copyToIPRU();
 };
 </script>
 

@@ -68,6 +68,11 @@ public class GroupAsiaExportController {
 
 				export = context.getBean(MasterRequiredExportController.class);
 
+			}else if ("GroupAsiaChequeTotFile".equalsIgnoreCase(groupAsiadropdown)) { 
+
+
+				export = context.getBean(GroupAsiaCHQMasterExportCont.class);
+
 			}
 					
 			response = export.fileexport(startdate, enddate, s);

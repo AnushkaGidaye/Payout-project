@@ -131,6 +131,13 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		int[] rowAff = jdbctemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();
 	}
+	
+	
+	@Override
+	public String insertChequeMasterFileConsoFile(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbctemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
 //================================================================================================================================
 
 	@Override
@@ -717,6 +724,52 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		});
 
 	}
+	
+	//================================================================================================================================
+	
+	
+	
+	@Override
+	public List<GAModel> groupAsiaChqTot(String startdate, String enddate) {
+
+
+		jdbcTemplate.update("Truncate table tbl_GroupAsiaChqMasterFileConsoMonth");
+	
+		jdbcTemplate.update("INSERT INTO [payout].[dbo].[tbl_GroupAsiaChqMasterFileConsoMonth] SELECT * FROM tbl_GroupAsiaChqMasterFileConso AS A\r\n"
+				+ "WHERE NOT EXISTS (SELECT 1 FROM [payout].[dbo].[tbl_GroupAsiaChqMasterFileConsoMonth] AS B WHERE B.reqnno = A.reqnno);");
+	
+//		jdbcTemplate.update("INSERT INTO [payout].[dbo].[tbl_GroupAsiaChqMasterFileConsoMonth] SELECT * from [payout].[dbo].[tbl_GroupAsiaChqMasterFileConso]");
+		
+//		final String query = "select  date,customer_name,reqnno,chdrnum,gross,netamt,tdstot,clntnum,reqntype,pymtsurc,reqnbcde,paydate,authdate,\r\n"
+//				+ "[Dispatch date],cnttype,ctypedes,[AWB No],descr,'',agntnum,'',lanno,member_no,dependent_no,policy_number,remarks from [payout].[dbo].[tbl_GroupAsiaChqMasterFileConsoMonth] where convert(date,upl_date,105)  between '"+ startdate + "' and '" + enddate + "' order by upl_date";
+
+		
+		final String query = "select  date,customer_name,reqnno,chdrnum,gross,netamt,tdstot,clntnum,reqntype,pymtsurc,reqnbcde,paydate,authdate,\r\n"
+				+ "[Dispatch date],cnttype,ctypedes,[AWB No],descr,'',agntnum,'',lanno,member_no,dependent_no,policy_number,remarks from [payout].[dbo].[tbl_GroupAsiaChqMasterFileConsoMonth]";
+
+//		System.out.println(" " + query);
+
+		return jdbctemplate.query(query, new ResultSetExtractor<List<GAModel>>() {
+			@Override
+			public List<GAModel> extractData(ResultSet rs) throws SQLException, DataAccessException {
+				List<GAModel> studentList = new ArrayList<GAModel>();
+				while (rs.next()) {
+					GAModel student = new GAModel(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4),
+							rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9),
+							rs.getString(10), rs.getString(11), rs.getString(12), rs.getString(13), rs.getString(14),
+							rs.getString(15), rs.getString(16), rs.getString(17), rs.getString(18), rs.getString(19),
+							rs.getString(20), rs.getString(21), rs.getString(22), rs.getString(23), rs.getString(24),
+							rs.getString(25), rs.getString(26));
+					studentList.add(student);
+				}
+				return studentList;
+			}
+		});
+
+	}
+
+
+
 //================================================================================================================================
 
 	@Override
@@ -878,6 +931,7 @@ public class GroupAsiaRepoImpl implements GroupAsiaRepo {
 		return true;
 
 	}
+
 
 
 

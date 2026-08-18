@@ -140,6 +140,10 @@ public class GropAsiaController {
 
 			fileProcessor = context.getBean(GroupAsiaMasterFileConsoContro.class);
 
+		}else if ("GroupAsiaChequeMasterFile".equalsIgnoreCase(dropdownfiles.trim())) {  
+
+			fileProcessor = context.getBean(GroupAsiaChequeMasterController.class);
+
 		}
 
 

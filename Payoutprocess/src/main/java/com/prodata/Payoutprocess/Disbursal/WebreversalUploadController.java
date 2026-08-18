@@ -75,8 +75,8 @@ public class WebreversalUploadController implements UploadProcessor {
 				String xx1 = row.getCell(22) != null ? row.getCell(22).toString() : "";
 				String date2 = row.getCell(23) != null ? row.getCell(23).toString() : "";
 				String pbItemId = row.getCell(24) != null ? row.getCell(24).toString() : "";
-//				String authCode2 = row.getCell(25) != null ? row.getCell(25).toString() : "";
-				String authCode2 = row.getCell(25) != null ? formatter.formatCellValue(row.getCell(25)) : "";
+				String authCode2 = row.getCell(25) != null ? row.getCell(25).toString() : "";
+//				String authCode2 = row.getCell(25) != null ? formatter.formatCellValue(row.getCell(25)) : "";
 				String tf1 = row.getCell(26) != null ? row.getCell(26).toString() : "";
 				String amt = row.getCell(27) != null ? row.getCell(27).toString() : "";
 				String tf2 = row.getCell(28) != null ? row.getCell(28).toString() : "";

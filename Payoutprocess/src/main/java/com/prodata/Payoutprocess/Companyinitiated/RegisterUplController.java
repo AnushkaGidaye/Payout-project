@@ -285,7 +285,7 @@ public class RegisterUplController {
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 
-		String oldDate = jdbctemplate.queryForObject("select top(1)upl_date from YesturdayRegisterMasterConsoBKP", String.class);
+		String oldDate = jdbctemplate.queryForObject("select top(1) upl_date from YesturdayRegisterMasterConsoBKP", String.class);
 		
 		if (RegisterMIS.contains("RegisterMIS")) {
 
