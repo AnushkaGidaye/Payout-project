@@ -119,7 +119,7 @@ input[type="number"]{
 				    <td>
 				        <input type="number" name="volume"
 				               class="volume"
-				               value="0"
+				               value=""
 				               onkeyup="calculateTotal()"
 				               onchange="calculateTotal()">
 				    </td>
@@ -140,7 +140,7 @@ input[type="number"]{
 				        <input type="number"
 				               name="volume"
 				               class="volume"
-				               value="0"
+				               value=""
 				               onkeyup="calculateTotal()"
 				               onchange="calculateTotal()">
 				    </td>
@@ -162,7 +162,7 @@ input[type="number"]{
 				        <input type="number"
 				               name="volume"
 				               class="volume"
-				               value="0"
+				               value=""
 				               onkeyup="calculateTotal()"
 				               onchange="calculateTotal()">
 				    </td>
@@ -183,7 +183,7 @@ input[type="number"]{
 				        <input type="number"
 				               name="volume"
 				               class="volume"
-				               value="0"
+				               value=""
 				               onkeyup="calculateTotal()"
 				               onchange="calculateTotal()">
 				    </td>
@@ -205,7 +205,7 @@ input[type="number"]{
 				        <input type="number"
 				               name="volume"
 				               class="volume"
-				               value="0"
+				               value=""
 				               onkeyup="calculateTotal()"
 				               onchange="calculateTotal()">
 				    </td>
@@ -227,7 +227,7 @@ input[type="number"]{
 				        <input type="number"
 				               name="volume"
 				               class="volume"
-				               value="0"
+				               value=""
 				               onkeyup="calculateTotal()"
 				               onchange="calculateTotal()">
 				    </td>
@@ -248,7 +248,7 @@ input[type="number"]{
 				        <input type="number"
 				               name="volume"
 				               class="volume"
-				               value="0"
+				               value=""
 				               onkeyup="calculateTotal()"
 				               onchange="calculateTotal()">
 				    </td>
@@ -269,7 +269,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -296,7 +296,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -318,7 +318,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -339,7 +339,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -361,7 +361,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -385,7 +385,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -407,7 +407,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -429,7 +429,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -451,7 +451,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -472,7 +472,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -494,7 +494,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -518,7 +518,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -540,7 +540,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>
@@ -561,7 +561,7 @@ input[type="number"]{
 					        <input type="number"
 					               name="volume"
 					               class="volume"
-					               value="0"
+					               value=""
 					               onkeyup="calculateTotal()"
 					               onchange="calculateTotal()">
 					    </td>

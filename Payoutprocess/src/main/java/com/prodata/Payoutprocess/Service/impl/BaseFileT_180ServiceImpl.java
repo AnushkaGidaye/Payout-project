@@ -523,7 +523,7 @@ public class BaseFileT_180ServiceImpl implements BaseFileT_180Service {
 					"update a set a.current_Status = 'DISCREPANCY POOL',a.finalRemark= null, a.discripancyreason='ACCOUNT NUMBER LESS THAN 5 DIGIT EFT CASE', a.flag='D', remark='Discrepancy' from [payout].[dbo].[payoutfile] a, [payout].[dbo].[payinpayoutdetailsR1] b where a.contractno=b.contractno and a.reqntype in ('A') and LEN(a.bankaccno) <= 5 and   [accno remark] != 'No Mandate'");
 
 			jdbctemplate.update(
-					" update payoutfile set discripancyreason='Wrong Mode' , current_Status = 'DISCREPANCY POOL', finalRemark= null,  flag='D', remark='Discrepancy' where reqntype in ('A')  and remark != 'Discrepancy' ");
+					"update payoutfile set discripancyreason='Wrong Mode' , current_Status = 'DISCREPANCY POOL', finalRemark= null,  flag='D', remark='Discrepancy' where reqntype in ('A')  and remark != 'Discrepancy' ");
 
 			// =================Query is removed Start by navneet
 			// 24-10-2024=============================

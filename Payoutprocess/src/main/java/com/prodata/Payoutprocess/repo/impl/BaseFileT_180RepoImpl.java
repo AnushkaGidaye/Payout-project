@@ -418,7 +418,7 @@ public class BaseFileT_180RepoImpl implements BaseFileT_180Repo {
 		BaseFile getdata = null;
 
 		getdata = jdbctemplate.queryForObject(
-				"select nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Need To Be Check' and current_Status = 'REONE PENDING' and [accno remark] != 'No Mandate'",
+				"select nrenro,reqntype,remark,contractno,clientnumber,custfullname,appno,bankaccno,ifsccode,onersaccno,rs1name,onersifsc,bank_status,bank_remark,micrcode,mergeifsc,bankname,nmcode,branchname,maturitydate,type,assigneeid,assigneename,srcebus,deathdate,calldesc,recvd,epmac,discripancyreason from [payout].[dbo].[payoutfile] where flag = 'Y' and [contractno] =  ? and remark='Need To Be Check' and current_Status = 'REONE PENDING' and [accno remark] != 'No Mandate'",
 				new BaseFileRowMapper(), policyData);
 
 		return getdata;

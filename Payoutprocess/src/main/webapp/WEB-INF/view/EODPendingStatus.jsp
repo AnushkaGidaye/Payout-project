@@ -181,19 +181,19 @@ body{
 
 	    <td>
 	        <input type="text" id="ipruDay0" name="day0"
-	               class="owner-input" value="0"
+	               class="owner-input" value=""
 	               onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()">
 	    </td>
 
 	    <td>
 	        <input type="text" id="ipruDay1to3" name="day1to3"
-	               class="owner-input" value="0"
+	               class="owner-input" value=""
 	               onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()">
 	    </td>
 
 	    <td>
 	        <input type="text" id="ipruDay3plus" name="day3plus"
-	               class="owner-input" value="0"
+	               class="owner-input" value=""
 	               onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()">
 	    </td>
 
@@ -213,7 +213,7 @@ body{
 	               id="stopDay0"
 	               name="day0"
 	               class="owner-input"
-	               value="0"
+	               value=""
 	               onkeyup="copyToIPRU(); calculateGrandTotal();"
 	               onchange="copyToIPRU(); calculateGrandTotal();">
 	    </td>
@@ -223,7 +223,7 @@ body{
 	               id="stopDay1to3"
 	               name="day1to3"
 	               class="owner-input"
-	               value="0"
+	               value=""
 	               onkeyup="copyToIPRU(); calculateGrandTotal();"
 	               onchange="copyToIPRU(); calculateGrandTotal();">
 	    </td>
@@ -233,7 +233,7 @@ body{
 	               id="stopDay3plus"
 	               name="day3plus"
 	               class="owner-input"
-	               value="0"
+	               value=""
 	               onkeyup="copyToIPRU(); calculateGrandTotal();"
 	               onchange="copyToIPRU(); calculateGrandTotal();">
 	    </td>
@@ -248,9 +248,9 @@ body{
 		    <input type="hidden" name="owner" value="PRODATA (B)">
 		    <b>PRODATA (B)</b>
 		</td>
-	    <td><input type="text" name="day0" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" name="day1to3" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
-	    <td><input type="text" name="day3plus" class="owner-input" value="0" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+	    <td><input type="text" name="day0" class="owner-input" value="" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+	    <td><input type="text" name="day1to3" class="owner-input" value="" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
+	    <td><input type="text" name="day3plus" class="owner-input" value="" onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 		<td><input type="text" id="prodataTotal" readonly></td>
 		</tr>
 		<tr id="callClosedRow">
@@ -261,13 +261,13 @@ body{
 			           value="Call Closed">
 			</td>
 
-		    <td><input type="text" name="day0" class="owner-input" value="0"
+		    <td><input type="text" name="day0" class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-		    <td><input type="text" name="day1to3"  class="owner-input" value="0"
+		    <td><input type="text" name="day1to3"  class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-		    <td><input type="text" name="day3plus"  class="owner-input" value="0"
+		    <td><input type="text" name="day3plus"  class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
 		    <td><input type="text" id="callClosedTotal" readonly></td>
@@ -280,13 +280,13 @@ body{
 			           value="Confirmed to Branch">
 			</td>
 
-		    <td><input type="text"  name="day0" class="owner-input" value="0"
+		    <td><input type="text"  name="day0" class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-		    <td><input type="text" name="day1to3"  class="owner-input" value="0"
+		    <td><input type="text" name="day1to3"  class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-		    <td><input type="text" name="day3plus"  class="owner-input" value="0"
+		    <td><input type="text" name="day3plus"  class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
 		    <td><input type="text" id="confirmedTotal" readonly></td>
@@ -299,13 +299,13 @@ body{
 			           value="Under Processing (PENDING)">
 			</td>
 
-		    <td><input type="text" name="day0"  class="owner-input" value="0"
+		    <td><input type="text" name="day0"  class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-		    <td><input type="text" name="day1to3"  class="owner-input" value="0"
+		    <td><input type="text" name="day1to3"  class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
-		    <td><input type="text" name="day3plus"  class="owner-input" value="0"
+		    <td><input type="text" name="day3plus"  class="owner-input" value=""
 		        onkeyup="calculateGrandTotal()" onchange="calculateGrandTotal()"></td>
 
 		    <td><input type="text" id="underProcessTotal" readonly></td>
@@ -388,7 +388,7 @@ body{
 	        <input type="number"
 	               name="eodDay0"
 	               class="count-input day0"
-	               value="0"
+	               value=""
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -397,7 +397,7 @@ body{
 	        <input type="number"
 	               name="eodDay1to3"
 	               class="count-input day1to3"
-	               value="0"
+	               value=""
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -406,7 +406,7 @@ body{
 	        <input type="number"
 	               name="eodDay3plus"
 	               class="count-input day3plus"
-	               value="0"
+	               value=""
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -414,7 +414,7 @@ body{
 	    <td>
 	        <input type="number"
 	               class="count-input total"
-	               value="0"
+	               value=""
 	               readonly>
 	    </td>
 
@@ -431,7 +431,7 @@ body{
 	        <input type="number"
 	               name="eodDay0"
 	               class="count-input day0"
-	               value="0"
+	               value=""
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -440,7 +440,7 @@ body{
 	        <input type="number"
 	               name="eodDay1to3"
 	               class="count-input day1to3"
-	               value="0"
+	               value=""
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -449,7 +449,7 @@ body{
 	        <input type="number"
 	               name="eodDay3plus"
 	               class="count-input day3plus"
-	               value="0"
+	               value=""
 	               onkeyup="calculateTotal()"
 	               onchange="calculateTotal()">
 	    </td>
@@ -457,7 +457,7 @@ body{
 	    <td>
 	        <input type="number"
 	               class="count-input total"
-	               value="0"
+	               value=""
 	               readonly>
 	    </td>
 
