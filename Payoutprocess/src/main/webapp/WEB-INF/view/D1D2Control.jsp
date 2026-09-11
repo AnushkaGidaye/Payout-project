@@ -133,7 +133,7 @@ window.onload = function(){
         <input type="number"
                id="d1"
                name="d1Count"
-               value="0"
+               value=""
                onkeyup="calculateTotal()"
                onchange="calculateTotal()">
     </td>
@@ -142,7 +142,7 @@ window.onload = function(){
         <input type="number"
                id="d2"
                name="d2Count"
-               value="0"
+               value=""
                onkeyup="calculateTotal()"
                onchange="calculateTotal()">
     </td>

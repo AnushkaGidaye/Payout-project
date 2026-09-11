@@ -143,7 +143,7 @@ window.onload = function(){
                 <input type="number"
                        name="count"
                        class="count-input"
-                       value="0"
+                       value=""
                        onkeyup="calculateTotal()"
                        onchange="calculateTotal()">
             </td>
@@ -157,7 +157,7 @@ window.onload = function(){
                 <input type="number"
                        name="count"
                        class="count-input"
-                       value="0"
+                       value=""
                        onkeyup="calculateTotal()"
                        onchange="calculateTotal()">
             </td>
@@ -171,7 +171,7 @@ window.onload = function(){
                 <input type="number"
                        name="count"
                        class="count-input"
-                       value="0"
+                       value=""
                        onkeyup="calculateTotal()"
                        onchange="calculateTotal()">
             </td>
@@ -185,7 +185,7 @@ window.onload = function(){
                 <input type="number"
                        name="count"
                        class="count-input"
-                       value="0"
+                       value=""
                        onkeyup="calculateTotal()"
                        onchange="calculateTotal()">
             </td>
@@ -197,7 +197,7 @@ window.onload = function(){
                 <input type="number"
                        name="count"
                        class="count-input"
-                       value="0"
+                       value=""
                        onkeyup="calculateTotal()"
                        onchange="calculateTotal()">
             </td>

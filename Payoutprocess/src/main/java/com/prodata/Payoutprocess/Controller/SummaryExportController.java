@@ -195,11 +195,14 @@ public class SummaryExportController {
 
         return "redirect:/SummaryExport/SummaryExportPage";
     }
+    
     @GetMapping("/EODPendingStatus")
     public String eodPendingStatus() {
 
         return "EODPendingStatus";
     }
+    
+    
     @PostMapping("/saveEODPendingStatus")
     public String saveEODPendingStatus(
 
@@ -335,101 +338,101 @@ public class SummaryExportController {
     		
 
             // Opening Balance
-            @RequestParam("openingMwpa") int openingMwpa,
-            @RequestParam("openingEft") int openingEft,
-            @RequestParam("openingNre") int openingNre,
-            @RequestParam("openingAssn") int openingAssn,
-            @RequestParam("openingTof") int openingTof,
-            @RequestParam("openingSdMed") int openingSdMed,
-            @RequestParam("openingTpp") int openingTpp,
-            @RequestParam("openingLegal") int openingLegal,
-            @RequestParam("openingOmbudsman") int openingOmbudsman,
-            @RequestParam("openingChequeNre") int openingChequeNre,
-            @RequestParam("openingTotal") int openingTotal,
+            @RequestParam(value = "openingMwpa", defaultValue = "0") int openingMwpa,
+            @RequestParam(value = "openingEft", defaultValue = "0") int openingEft,
+            @RequestParam(value = "openingNre", defaultValue = "0") int openingNre,
+            @RequestParam(value = "openingAssn", defaultValue = "0") int openingAssn,
+            @RequestParam(value = "openingTof", defaultValue = "0") int openingTof,
+            @RequestParam(value = "openingSdMed", defaultValue = "0") int openingSdMed,
+            @RequestParam(value = "openingTpp", defaultValue = "0") int openingTpp,
+            @RequestParam(value = "openingLegal", defaultValue = "0") int openingLegal,
+            @RequestParam(value = "openingOmbudsman", defaultValue = "0") int openingOmbudsman,
+            @RequestParam(value = "openingChequeNre", defaultValue = "0") int openingChequeNre,
+            @RequestParam(value = "openingTotal", defaultValue = "0") int openingTotal,
+
+         // Fresh Cases
+            @RequestParam(value = "freshMwpa", defaultValue = "0") int freshMwpa,
+            @RequestParam(value = "freshEft", defaultValue = "0") int freshEft,
+            @RequestParam(value = "freshNre", defaultValue = "0") int freshNre,
+            @RequestParam(value = "freshAssn", defaultValue = "0") int freshAssn,
+            @RequestParam(value = "freshTof", defaultValue = "0") int freshTof,
+            @RequestParam(value = "freshSdMed", defaultValue = "0") int freshSdMed,
+            @RequestParam(value = "freshTpp", defaultValue = "0") int freshTpp,
+            @RequestParam(value = "freshLegal", defaultValue = "0") int freshLegal,
+            @RequestParam(value = "freshOmbudsman", defaultValue = "0") int freshOmbudsman,
+            @RequestParam(value = "freshChequeNre", defaultValue = "0") int freshChequeNre,
+            @RequestParam(value = "freshTotal", defaultValue = "0") int freshTotal,
 
 
-            // Fresh Cases
-            @RequestParam("freshMwpa") int freshMwpa,
-            @RequestParam("freshEft") int freshEft,
-            @RequestParam("freshNre") int freshNre,
-            @RequestParam("freshAssn") int freshAssn,
-            @RequestParam("freshTof") int freshTof,
-            @RequestParam("freshSdMed") int freshSdMed,
-            @RequestParam("freshTpp") int freshTpp,
-            @RequestParam("freshLegal") int freshLegal,
-            @RequestParam("freshOmbudsman") int freshOmbudsman,
-            @RequestParam("freshChequeNre") int freshChequeNre,
-            @RequestParam("freshTotal") int freshTotal,
+         // Grand Total
+            @RequestParam(value = "grandMwpa", defaultValue = "0") int grandMwpa,
+            @RequestParam(value = "grandEft", defaultValue = "0") int grandEft,
+            @RequestParam(value = "grandNre", defaultValue = "0") int grandNre,
+            @RequestParam(value = "grandAssn", defaultValue = "0") int grandAssn,
+            @RequestParam(value = "grandTof", defaultValue = "0") int grandTof,
+            @RequestParam(value = "grandSdMed", defaultValue = "0") int grandSdMed,
+            @RequestParam(value = "grandTpp", defaultValue = "0") int grandTpp,
+            @RequestParam(value = "grandLegal", defaultValue = "0") int grandLegal,
+            @RequestParam(value = "grandOmbudsman", defaultValue = "0") int grandOmbudsman,
+            @RequestParam(value = "grandChequeNre", defaultValue = "0") int grandChequeNre,
+            @RequestParam(value = "grandTotal", defaultValue = "0") int grandTotal,
 
 
-            // Grand Total
-            @RequestParam("grandMwpa") int grandMwpa,
-            @RequestParam("grandEft") int grandEft,
-            @RequestParam("grandNre") int grandNre,
-            @RequestParam("grandAssn") int grandAssn,
-            @RequestParam("grandTof") int grandTof,
-            @RequestParam("grandSdMed") int grandSdMed,
-            @RequestParam("grandTpp") int grandTpp,
-            @RequestParam("grandLegal") int grandLegal,
-            @RequestParam("grandOmbudsman") int grandOmbudsman,
-            @RequestParam("grandChequeNre") int grandChequeNre,
-            @RequestParam("grandTotal") int grandTotal,
+         // Identified
+            @RequestParam(value = "identifiedMwpa", defaultValue = "0") int identifiedMwpa,
+            @RequestParam(value = "identifiedEft", defaultValue = "0") int identifiedEft,
+            @RequestParam(value = "identifiedNre", defaultValue = "0") int identifiedNre,
+            @RequestParam(value = "identifiedAssn", defaultValue = "0") int identifiedAssn,
+            @RequestParam(value = "identifiedTof", defaultValue = "0") int identifiedTof,
+            @RequestParam(value = "identifiedSdMed", defaultValue = "0") int identifiedSdMed,
+            @RequestParam(value = "identifiedTpp", defaultValue = "0") int identifiedTpp,
+            @RequestParam(value = "identifiedLegal", defaultValue = "0") int identifiedLegal,
+            @RequestParam(value = "identifiedOmbudsman", defaultValue = "0") int identifiedOmbudsman,
+            @RequestParam(value = "identifiedChequeNre", defaultValue = "0") int identifiedChequeNre,
+            @RequestParam(value = "identifiedTotal", defaultValue = "0") int identifiedTotal,
+
+         // Ok Case
+            @RequestParam(value = "okMwpa", defaultValue = "0") int okMwpa,
+            @RequestParam(value = "okEft", defaultValue = "0") int okEft,
+            @RequestParam(value = "okNre", defaultValue = "0") int okNre,
+            @RequestParam(value = "okAssn", defaultValue = "0") int okAssn,
+            @RequestParam(value = "okTof", defaultValue = "0") int okTof,
+            @RequestParam(value = "okSdMed", defaultValue = "0") int okSdMed,
+            @RequestParam(value = "okTpp", defaultValue = "0") int okTpp,
+            @RequestParam(value = "okLegal", defaultValue = "0") int okLegal,
+            @RequestParam(value = "okOmbudsman", defaultValue = "0") int okOmbudsman,
+            @RequestParam(value = "okChequeNre", defaultValue = "0") int okChequeNre,
+            @RequestParam(value = "okTotal", defaultValue = "0") int okTotal,
 
 
-            // Identified
-            @RequestParam("identifiedMwpa") int identifiedMwpa,
-            @RequestParam("identifiedEft") int identifiedEft,
-            @RequestParam("identifiedNre") int identifiedNre,
-            @RequestParam("identifiedAssn") int identifiedAssn,
-            @RequestParam("identifiedTof") int identifiedTof,
-            @RequestParam("identifiedSdMed") int identifiedSdMed,
-            @RequestParam("identifiedTpp") int identifiedTpp,
-            @RequestParam("identifiedLegal") int identifiedLegal,
-            @RequestParam("identifiedOmbudsman") int identifiedOmbudsman,
-            @RequestParam("identifiedChequeNre") int identifiedChequeNre,
-            @RequestParam("identifiedTotal") int identifiedTotal,
+
+         // Not Ok
+            @RequestParam(value = "notOkMwpa", defaultValue = "0") int notOkMwpa,
+            @RequestParam(value = "notOkEft", defaultValue = "0") int notOkEft,
+            @RequestParam(value = "notOkNre", defaultValue = "0") int notOkNre,
+            @RequestParam(value = "notOkAssn", defaultValue = "0") int notOkAssn,
+            @RequestParam(value = "notOkTof", defaultValue = "0") int notOkTof,
+            @RequestParam(value = "notOkSdMed", defaultValue = "0") int notOkSdMed,
+            @RequestParam(value = "notOkTpp", defaultValue = "0") int notOkTpp,
+            @RequestParam(value = "notOkLegal", defaultValue = "0") int notOkLegal,
+            @RequestParam(value = "notOkOmbudsman", defaultValue = "0") int notOkOmbudsman,
+            @RequestParam(value = "notOkChequeNre", defaultValue = "0") int notOkChequeNre,
+            @RequestParam(value = "notOkTotal", defaultValue = "0") int notOkTotal,
 
 
-            // Ok Case
-            @RequestParam("okMwpa") int okMwpa,
-            @RequestParam("okEft") int okEft,
-            @RequestParam("okNre") int okNre,
-            @RequestParam("okAssn") int okAssn,
-            @RequestParam("okTof") int okTof,
-            @RequestParam("okSdMed") int okSdMed,
-            @RequestParam("okTpp") int okTpp,
-            @RequestParam("okLegal") int okLegal,
-            @RequestParam("okOmbudsman") int okOmbudsman,
-            @RequestParam("okChequeNre") int okChequeNre,
-            @RequestParam("okTotal") int okTotal,
 
-
-            // Not Ok
-            @RequestParam("notOkMwpa") int notOkMwpa,
-            @RequestParam("notOkEft") int notOkEft,
-            @RequestParam("notOkNre") int notOkNre,
-            @RequestParam("notOkAssn") int notOkAssn,
-            @RequestParam("notOkTof") int notOkTof,
-            @RequestParam("notOkSdMed") int notOkSdMed,
-            @RequestParam("notOkTpp") int notOkTpp,
-            @RequestParam("notOkLegal") int notOkLegal,
-            @RequestParam("notOkOmbudsman") int notOkOmbudsman,
-            @RequestParam("notOkChequeNre") int notOkChequeNre,
-            @RequestParam("notOkTotal") int notOkTotal,
-
-
-            // Closing
-            @RequestParam("closingMwpa") int closingMwpa,
-            @RequestParam("closingEft") int closingEft,
-            @RequestParam("closingNre") int closingNre,
-            @RequestParam("closingAssn") int closingAssn,
-            @RequestParam("closingTof") int closingTof,
-            @RequestParam("closingSdMed") int closingSdMed,
-            @RequestParam("closingTpp") int closingTpp,
-            @RequestParam("closingLegal") int closingLegal,
-            @RequestParam("closingOmbudsman") int closingOmbudsman,
-            @RequestParam("closingChequeNre") int closingChequeNre,
-            @RequestParam("closingTotal") int closingTotal,
+         // Closing
+            @RequestParam(value = "closingMwpa", defaultValue = "0") int closingMwpa,
+            @RequestParam(value = "closingEft", defaultValue = "0") int closingEft,
+            @RequestParam(value = "closingNre", defaultValue = "0") int closingNre,
+            @RequestParam(value = "closingAssn", defaultValue = "0") int closingAssn,
+            @RequestParam(value = "closingTof", defaultValue = "0") int closingTof,
+            @RequestParam(value = "closingSdMed", defaultValue = "0") int closingSdMed,
+            @RequestParam(value = "closingTpp", defaultValue = "0") int closingTpp,
+            @RequestParam(value = "closingLegal", defaultValue = "0") int closingLegal,
+            @RequestParam(value = "closingOmbudsman", defaultValue = "0") int closingOmbudsman,
+            @RequestParam(value = "closingChequeNre", defaultValue = "0") int closingChequeNre,
+            @RequestParam(value = "closingTotal", defaultValue = "0") int closingTotal,
             
             
             @RequestParam("action1") String action1,
@@ -450,26 +453,89 @@ public class SummaryExportController {
 
         summaryExportService.saveSummaryExport(
                 openingMwpa, openingEft, openingNre, openingAssn, openingTof,
-                openingSdMed, openingTpp, openingLegal, openingOmbudsman, openingChequeNre,freshTotal,
+                openingSdMed, openingTpp, openingLegal, openingOmbudsman, openingChequeNre,
 
                 freshMwpa, freshEft, freshNre, freshAssn, freshTof,
-                freshSdMed, freshTpp, freshLegal, freshOmbudsman, freshChequeNre,freshTotal,
+                freshSdMed, freshTpp, freshLegal, freshOmbudsman, freshChequeNre,
 
                 grandMwpa, grandEft, grandNre, grandAssn, grandTof,
-                grandSdMed, grandTpp, grandLegal, grandOmbudsman, grandChequeNre,grandTotal,
+                grandSdMed, grandTpp, grandLegal, grandOmbudsman, grandChequeNre,
 
                 identifiedMwpa, identifiedEft, identifiedNre, identifiedAssn, identifiedTof,
-                identifiedSdMed, identifiedTpp, identifiedLegal, identifiedOmbudsman, identifiedChequeNre,identifiedTotal,
+                identifiedSdMed, identifiedTpp, identifiedLegal, identifiedOmbudsman, identifiedChequeNre,
 
                 okMwpa, okEft, okNre, okAssn, okTof,
-                okSdMed, okTpp, okLegal, okOmbudsman, okChequeNre,okTotal,
+                okSdMed, okTpp, okLegal, okOmbudsman, okChequeNre,
 
                 notOkMwpa, notOkEft, notOkNre, notOkAssn, notOkTof,
-                notOkSdMed, notOkTpp, notOkLegal, notOkOmbudsman, notOkChequeNre,notOkTotal,
+                notOkSdMed, notOkTpp, notOkLegal, notOkOmbudsman, notOkChequeNre,
 
                 closingMwpa, closingEft, closingNre, closingAssn, closingTof,
-                closingSdMed, closingTpp, closingLegal, closingOmbudsman, closingChequeNre,closingTotal
+                closingSdMed, closingTpp, closingLegal, closingOmbudsman, closingChequeNre,
+                
+                openingTotal,
+                freshTotal,
+                grandTotal,
+                identifiedTotal,
+                okTotal,
+                notOkTotal,
+                closingTotal
         );
+        
+     // Opening Balance - Session
+        session.setAttribute("openingMwpa", openingMwpa);
+        session.setAttribute("openingEft", openingEft);
+        session.setAttribute("openingNre", openingNre);
+        session.setAttribute("openingAssn", openingAssn);
+        session.setAttribute("openingTof", openingTof);
+        session.setAttribute("openingSdMed", openingSdMed);
+        session.setAttribute("openingTpp", openingTpp);
+        session.setAttribute("openingLegal", openingLegal);
+        session.setAttribute("openingOmbudsman", openingOmbudsman);
+        session.setAttribute("openingChequeNre", openingChequeNre);
+        session.setAttribute("openingTotal", openingTotal);
+
+
+        // Fresh Cases - Session
+        session.setAttribute("freshMwpa", freshMwpa);
+        session.setAttribute("freshEft", freshEft);
+        session.setAttribute("freshNre", freshNre);
+        session.setAttribute("freshAssn", freshAssn);
+        session.setAttribute("freshTof", freshTof);
+        session.setAttribute("freshSdMed", freshSdMed);
+        session.setAttribute("freshTpp", freshTpp);
+        session.setAttribute("freshLegal", freshLegal);
+        session.setAttribute("freshOmbudsman", freshOmbudsman);
+        session.setAttribute("freshChequeNre", freshChequeNre);
+        session.setAttribute("freshTotal", freshTotal);
+
+
+        // Identified - Session
+        session.setAttribute("identifiedMwpa", identifiedMwpa);
+        session.setAttribute("identifiedEft", identifiedEft);
+        session.setAttribute("identifiedNre", identifiedNre);
+        session.setAttribute("identifiedAssn", identifiedAssn);
+        session.setAttribute("identifiedTof", identifiedTof);
+        session.setAttribute("identifiedSdMed", identifiedSdMed);
+        session.setAttribute("identifiedTpp", identifiedTpp);
+        session.setAttribute("identifiedLegal", identifiedLegal);
+        session.setAttribute("identifiedOmbudsman", identifiedOmbudsman);
+        session.setAttribute("identifiedChequeNre", identifiedChequeNre);
+        session.setAttribute("identifiedTotal", identifiedTotal);
+
+
+        // OK Case - Session
+        session.setAttribute("okMwpa", okMwpa);
+        session.setAttribute("okEft", okEft);
+        session.setAttribute("okNre", okNre);
+        session.setAttribute("okAssn", okAssn);
+        session.setAttribute("okTof", okTof);
+        session.setAttribute("okSdMed", okSdMed);
+        session.setAttribute("okTpp", okTpp);
+        session.setAttribute("okLegal", okLegal);
+        session.setAttribute("okOmbudsman", okOmbudsman);
+        session.setAttribute("okChequeNre", okChequeNre);
+        session.setAttribute("okTotal", okTotal);
         Integer total = (Integer) session.getAttribute("grandTotal");
 
         if (total != null) {
@@ -488,6 +554,8 @@ public class SummaryExportController {
 
         return "redirect:/SummaryExport/SummaryExportPage";
     }
+  
+    
     @PostMapping("/saveTOFControl")
     public String saveTOFControl(
 

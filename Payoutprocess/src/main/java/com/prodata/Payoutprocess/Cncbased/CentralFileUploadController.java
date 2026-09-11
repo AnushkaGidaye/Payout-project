@@ -481,7 +481,8 @@ public class CentralFileUploadController {
 		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
 
 			m.addAttribute("validationMessage", "Please select Date and Time before upload");
-			return "header";
+			
+			return "Exception";
 		}
 
 		String tableName = "tbl_disbursalspool4PM";
@@ -510,22 +511,27 @@ public class CentralFileUploadController {
 
 //			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag4PM='Y'  where SpoolFlag4PM is null");
 			if (i == 2) {
-			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile4PM and file format must be .xlsx");
+			  
+				m.addAttribute("validationMessageass","Filename should be DisbursalSpoolFile4PM and file format must be .xlsx");
 			    
-			    return "header";
+			    return "Exception";
 			}
 			
 			if (i == 1) {
 
-				m.addAttribute("validationMessage", "Disbursal Spool File 4PM uploaded sucessfully");
+				m.addAttribute("validationMessageass", "Disbursal Spool File 4PM uploaded sucessfully");
+				
+				 return "Exception";
 
 			} else {
-				m.addAttribute("validationMessage", "Disbursal Spool File 4pm uploaded Unsucessfully");
+				m.addAttribute("notvalidationMessageass", "Disbursal Spool File 4pm uploaded Unsucessfully");
+				
+				 return "Exception";
 			}
 
 		}
 
-		return "header";
+		return "Exception";
 	}
 
 	@PostMapping("/upldisSpool6PmFile")
@@ -538,7 +544,7 @@ public class CentralFileUploadController {
 		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
 
 			m.addAttribute("validationMessage", "Please select Date and Time before upload");
-			return "header";
+			return "Exception";
 		}
 
 		String tableName = "tbl_disbursalspool6PM";
@@ -563,28 +569,41 @@ public class CentralFileUploadController {
 //			Jdbctemplate.update("INSERT INTO [payout].[dbo].[tbl_ClientMergerdisbursalspool] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]");
 
 //			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag6PM='Y'  where SpoolFlag6PM is null");
-			if (i == 2) {
-			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile6PM and file format must be .xlsx");
-			    
-			    return "header";
-			}
+			
+			System.out.println("Value of i = " + i);
 			
 			if (i == 2) {
-			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile6PM and file format must be .xlsx");
+				
+				 System.out.println("Inside i == 2");
+			    m.addAttribute("validationMessageass","Filename should be DisbursalSpoolFile6PM and file format must be .xlsx");
 			    
-			    return "header";
+			    return "Exception";
 			}
+			
+		
 			if (i == 1) {
 
-				m.addAttribute("validationMessage", "Disbursal Spool File 6PM uploaded sucessfully");
+				 System.out.println("Inside i == 1");
+				 
+				m.addAttribute("validationMessageass", "Disbursal Spool File 6PM uploaded sucessfully");
+				
+				 System.out.println("Message added successfully");
+				 
+				 return "Exception";
+
 
 			} else {
-				m.addAttribute("validationMessage", "Disbursal Spool File 6pm uploaded Unsucessfully");
+				
+				 System.out.println("Inside else");
+				
+				m.addAttribute("notvalidationMessageass", "Disbursal Spool File 6pm uploaded Unsucessfully");
+				
+				 return "Exception";
 			}
 
 		}
 
-		return "header";
+		return "Exception";
 	}
 
 	@PostMapping("/upldisSpool8PmFile")
@@ -597,7 +616,7 @@ public class CentralFileUploadController {
 		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
 
 			m.addAttribute("validationMessage", "Please select Date and Time before upload");
-			return "header";
+			return "Exception";
 		}
 
 		String tableName = "tbl_disbursalspool8PM";
@@ -619,22 +638,24 @@ public class CentralFileUploadController {
 							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
 
 			if (i == 2) {
-			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile8PM and file format must be .xlsx");
+			    m.addAttribute("validationMessageass","Filename should be DisbursalSpoolFile8PM and file format must be .xlsx");
 			    
-			    return "header";
+			    return "Exception";
 			}
 
 			if (i == 1) {
 
-				m.addAttribute("validationMessage", "Disbursal Spool File 8PM uploaded sucessfully");
+				m.addAttribute("validationMessageass", "Disbursal Spool File 8PM uploaded sucessfully");
+				   return "Exception";
 
 			} else {
-				m.addAttribute("validationMessage", "Disbursal Spool File 8pm uploaded Unsucessfully");
+				m.addAttribute("notvalidationMessageass", "Disbursal Spool File 8pm uploaded Unsucessfully");
+				   return "Exception";
 			}
 
 		}
 
-		return "header";
+		return "Exception";
 	}
 
 	@PostMapping("/upldisTotFile")

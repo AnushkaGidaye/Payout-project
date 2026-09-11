@@ -158,12 +158,24 @@ th {
 
 						<button formaction="../Upload/upldisSpool4PmFile"
 							formmethod="post" name="disVal" class="upload" value="disVal">Disbursalspool4PM</button>
+								<select id="disbursalTime" name="spool">
+							<option value="">--Select--</option>
+							<option value="4PM">4 PM</option>
+						</select> <input type="date" name="disbursalDate" id="disbursalDate" />
 
 						<button formaction="../Upload/upldisSpool6PmFile"
 							formmethod="post" name="disVal" class="upload" value="disVal">Disbursalspool6PM</button>
+									<select id="disbursalTime" name="spool">
+							<option value="">--Select--</option>
+							<option value="6PM">6 PM</option>
+						</select> <input type="date" name="disbursalDate" id="disbursalDate" />
 
 						<button formaction="../Upload/upldisSpool8PmFile"
 							formmethod="post" name="disVal" class="upload" value="disVal">Disbursalspool8PM</button>
+									<select id="disbursalTime" name="spool">
+							<option value="">--Select--</option>
+							<option value="8PM">8 PM</option>
+						</select> <input type="date" name="disbursalDate" id="disbursalDate" />
 					</div>
 
 
