@@ -147,8 +147,8 @@ th {
 
 					<!-- Left Side -->
 					<div class="vertical-btns">
-						<button formaction="../Exfileupload/upldisSpoolFile" formmethod="post"
-							name="dis9Val" class="upload" value="disVal">Disbursalspool9AM</button>
+						<button formaction="../Upload/upldisSpoolFile" formmethod="post"
+							name="disVal" class="upload" value="disVal">Disbursalspool9AM</button>
 
 						<select id="disbursalTime" name="spool">
 							<option value="">--Select--</option>
@@ -198,11 +198,11 @@ th {
 							name="dropdown4" class="mybutton2" value="Download Report">Ex-RefundExport
 							4PM</button>
 
-						<button formaction="../Exfileupload/exportfile6" formmethod="post"
+						<button formaction="../ExRefundP/exportfile6" formmethod="post"
 							name="dropdown6" class="mybutton2" value="Download Report">Ex-RefundExport
 							6PM</button>
 
-						<button formaction="../Exfileupload/exportfile8" formmethod="post"
+						<button formaction="../ExRefundP/exportfile8" formmethod="post"
 							name="dropdown8" class="mybutton2" value="Download Report">Ex-RefundExport
 							8PM</button>
 					</div>

@@ -4,6 +4,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,26 +27,50 @@ public class SummaryExportController {
     private SummaryExportService summaryExportService;
 
     @GetMapping("/SummaryExportPage")
-    public String SummaryExportPage() {
+    public String SummaryExportPage(HttpSession session) {
 
 //        System.out.println("Summary Export Controller Hit");
+    	
+    	
+        Map<String, Object> previousClosing =summaryExportService.getPreviousClosingBalance();
+
+        if (previousClosing != null && !previousClosing.isEmpty()) {
+
+            session.setAttribute("openingMwpa", previousClosing.get("MWPA"));
+            session.setAttribute("openingEft", previousClosing.get("EFT"));
+            session.setAttribute("openingNre", previousClosing.get("NRE"));
+            session.setAttribute("openingAssn", previousClosing.get("ASSN"));
+            session.setAttribute("openingTof", previousClosing.get("TOF"));
+            session.setAttribute("openingSdMed", previousClosing.get("SD_MED"));
+            session.setAttribute("openingTpp", previousClosing.get("TPP"));
+            session.setAttribute("openingLegal", previousClosing.get("LEGAL1"));
+            session.setAttribute("openingOmbudsman", previousClosing.get("OMBUDSMAN"));
+            session.setAttribute("openingChequeNre", previousClosing.get("CHEQUE_NRE"));
+            session.setAttribute("openingTotal", previousClosing.get("TOTAL"));
+        }
 
         return "SummaryExportPage";
     }
 
     @GetMapping("/EditTable")
-    public String editTable() {
+    public String editTable(@RequestParam(value = "actionDate", required = false) String actionDate,
+            Model model) {
 
 //        System.out.println("Edit Table Controller Hit");
+    	
+    	 model.addAttribute("actionDate", actionDate);
 
         return "editTable";
     }
 
     @GetMapping("/TOFControl")
-    public String tofControl() {
+    public String tofControl(@RequestParam(value = "actionDate", required = false) String actionDate,
+            Model model) {
 
 //        System.out.println("TOF Control Page Opened");
 
+   	 model.addAttribute("actionDate", actionDate);
+   	 
         return "TOFControl";
     }
     
@@ -64,10 +89,11 @@ public class SummaryExportController {
             @RequestParam("status") String[] status,
             @RequestParam("volume") String[] volume,
             @RequestParam("note") String[] note,
+            @RequestParam("actionDate") String actionDate,
             HttpSession session) {
 
         // Database Save
-        summaryExportService.saveTatSummary(status, volume, note);
+        summaryExportService.saveTatSummary(status, volume, note,actionDate);
 
         // Dashboard ke liye
         List<Map<String, Object>> tatSummaryList = new ArrayList<>();
@@ -442,13 +468,16 @@ public class SummaryExportController {
             @RequestParam("action5") String action5,
             @RequestParam("action6") String action6,
             @RequestParam("action7") String action7,
+
+@RequestParam(value = "actionDate", required = false) String actionDate,
+
             HttpSession session
 
     ) {
     	
     	
-    	System.out.println("===== SAVE BUTTON CLICKED =====");
-        System.out.println("Opening MWPA = " + openingMwpa);
+//    	System.out.println("===== SAVE BUTTON CLICKED =====");
+//        System.out.println("Opening MWPA = " + openingMwpa);
 
 
         summaryExportService.saveSummaryExport(
@@ -480,6 +509,7 @@ public class SummaryExportController {
                 okTotal,
                 notOkTotal,
                 closingTotal
+             
         );
         
      // Opening Balance - Session
@@ -543,13 +573,15 @@ public class SummaryExportController {
         }
         
         summaryExportService.saveHeaderData(
+        		
                 action1,
                 action2,
                 action3,
                 action4,
                 action5,
                 action6,
-                action7
+                action7,
+                actionDate
         );
 
         return "redirect:/SummaryExport/SummaryExportPage";
@@ -562,10 +594,11 @@ public class SummaryExportController {
             @RequestParam("grandTotal") int grandTotal,
             @RequestParam("remark") String[] remark,
             @RequestParam("count") String[] count,
+            @RequestParam("actionDate") String actionDate,
             HttpSession session) {
 
         // Database Save
-        summaryExportService.saveTOFControl(remark, count);
+        summaryExportService.saveTOFControl(remark, count,actionDate);
 
         // Dashboard List
         List<Map<String, Object>> tofControlList = new ArrayList<>();

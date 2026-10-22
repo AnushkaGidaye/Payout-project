@@ -219,7 +219,7 @@ public class RegisterUplController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Epm Call Log File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Epm Call Log not uploaded sucessfully !!!!");
+				m.addAttribute("notvalidationMessage", "Epm Call Log not uploaded sucessfully !!!!");
 			}
 
 		}
@@ -244,7 +244,7 @@ public class RegisterUplController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "Sampling Status Conso File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Sampling Status Conso not uploaded sucessfully !!!!");
+				m.addAttribute("notvalidationMessage", "Sampling Status Conso not uploaded sucessfully !!!!");
 			}
 
 		}
@@ -268,7 +268,7 @@ public class RegisterUplController {
 			if (i == 1) {
 				m.addAttribute("validationMessage", "TOF File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "TOF File not uploaded sucessfully !!!!");
+				m.addAttribute("notvalidationMessage", "TOF File not uploaded sucessfully !!!!");
 			}
 
 		}
@@ -297,7 +297,7 @@ public class RegisterUplController {
 			if (!newDate.equals(oldDate))  {
 				m.addAttribute("validationMessage", "Register MIS File uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "!!!MIS Of Register not uploaded sucessfully !!!!");
+				m.addAttribute("notvalidationMessage", "!!!MIS Of Register not uploaded sucessfully !!!!");
 			}
 
 		}

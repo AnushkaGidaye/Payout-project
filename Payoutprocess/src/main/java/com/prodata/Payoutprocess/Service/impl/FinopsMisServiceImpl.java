@@ -333,6 +333,43 @@ public class FinopsMisServiceImpl implements FinopsMisService {
 	
 
 	@Override
+	public void insertOwnershipOther(String subtype, String ownerwiseSubtypes, String pdownership, String ownership,
+			List<MapSqlParameterSource> paramList2) {
+		MapSqlParameterSource param = new MapSqlParameterSource();
+		param.addValue("subtype", subtype);
+		param.addValue("ownerwiseSubtypes", ownerwiseSubtypes);
+		param.addValue("pdownership", pdownership);
+		param.addValue("ownership", ownership);
+		paramList2.add(param);
+	}
+
+
+
+
+	@Override
+	public String insertOwnershipOther(List<MapSqlParameterSource> paramList, HttpSession s) {
+		UserModel user = (UserModel) s.getAttribute("user");
+		String username = user.getEmpid();
+
+		jdbctemplate.update("truncate table [payout].[dbo].[tbl_FinopsOwnershipOther]");
+		String sql = "insert into [payout].[dbo].[tbl_FinopsOwnershipOther] ( [Subtype],[OwnerwiseSubtypes],[PDOWNERSHIP],[OWNERSHIP],[upl_date],[upl_name]) "
+				+ "values(:subtype,:ownerwiseSubtypes,:pdownership,:ownership, (SELECT CAST( GETDATE() AS Date )),('" + username + "'))";
+
+		int[] rowAff = namedJdbcTemplate.batchUpdate(sql, paramList.toArray(new SqlParameterSource[paramList.size()]));
+
+
+
+		return rowAff.toString();
+
+	}
+
+
+
+	//========================================================================================================================
+
+	
+
+	@Override
 	public void insertSubtypeRem(String subtype, List<MapSqlParameterSource> paramList) {
 		MapSqlParameterSource param = new MapSqlParameterSource();
 		param.addValue("subtype", subtype);
@@ -612,6 +649,7 @@ public class FinopsMisServiceImpl implements FinopsMisService {
         return rowAff.toString();
 
 	}
+
 
 
 

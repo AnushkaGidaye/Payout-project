@@ -1043,10 +1043,10 @@
                                             <option>Hold File</option>
 											<option>TOT Cheque</option>
 											<option>TOT Electronic</option>
-											<option>DisbursalSpoolFile9AM</option>
-											<option>DisbursalSpoolFile4PM</option>
-											<option>DisbursalSpoolFile6PM</option>
-											<option>DisbursalSpoolFile8PM</option>
+<!-- 											<option>DisbursalSpoolFile9AM</option> -->
+<!-- 											<option>DisbursalSpoolFile4PM</option> -->
+<!-- 											<option>DisbursalSpoolFile6PM</option> -->
+<!-- 											<option>DisbursalSpoolFile8PM</option> -->
 											<option>DisbursalTotFile</option>
 
 

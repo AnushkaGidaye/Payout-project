@@ -54,21 +54,21 @@ public class ExRefundExportFile6PM  implements  RefundService{
 		
 		
 		int vol1 = jdbctemplate.queryForObject(
-				"select COUNT(*) from  [payout].[dbo].[tbl_ExRefund] where Remarks='Spool Amount Match with Call Disc.' and DownloadFlag is null",Integer.class);
+				"select COUNT(*) from  [payout].[dbo].[tbl_ExRefund] where Remarks='Spool Amount Match with Call Disc.' and DownloadFlag is null and SpoolFlag6PM='Y' and todayflag is null",Integer.class);
 
 
 		
 //		System.out.println(vol1);
 		
 		int vol2 = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='No Amount in Call Disc.' and DownloadFlag is null",Integer.class);
+				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='No Amount in Call Disc.' and DownloadFlag is null and SpoolFlag6PM='Y' and todayflag is null",Integer.class);
 
 		int vol3 = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='Spool Amount Not Match with Call Disc' and DownloadFlag is null",Integer.class);
+				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='Spool Amount Not Match with Call Disc' and DownloadFlag is null and SpoolFlag6PM='Y' and todayflag is null",Integer.class);
 
 		
 		int vol4 = jdbctemplate.queryForObject(
-				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='No Amt and No call log found in CNC' and DownloadFlag is null",Integer.class);
+				"select COUNT(*) from [payout].[dbo].[tbl_ExRefund] where Remarks='No Amt and No call log found in CNC' and DownloadFlag is null and SpoolFlag6PM='Y' and todayflag is null",Integer.class);
 
 //		String vol4 = jdbctemplate.queryForObject(
 //				"select COUNT(*)  from [payout].[dbo].[ReversalReprocess] where Vendor='3I - INFOTECH' and OWNERSHIP='3I - INFOTECH' and [Aging Tat]='11-15 Days' and FinalReprocessStatus='Pending' and convert(date,ReprocessRequestDate,105) between '"
@@ -374,7 +374,7 @@ public class ExRefundExportFile6PM  implements  RefundService{
 		headerCell22.setCellStyle(style);
 
 
-		List<ExRefundModel> transactionList = cncexportservice.exRefund();
+		List<ExRefundModel> transactionList = cncexportservice.exRefund6pm();
 		for (int row = 1; row <= transactionList.size(); row++) {
 			XSSFRow empDataRow = sheet.createRow(row);
 

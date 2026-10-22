@@ -63,6 +63,9 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set ChannelDescription='ICICI Channel'  where ChannelDescription is not null");
+		
+		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile]  set ChannelDescription='Other Channel' where ChannelDescription is null");
+
 		jdbctemplate.update(
 				"update a set a.subgrpAssigneeByFinops=b.subgroup,a.Reason=b.[notes by assignor],a.DateAssign=b.dateassign  from [payout].[dbo].[tbl_FinopsMISBaseFile] a ,[payout].[dbo].[tbl_assigneeByFinopsMIS] b where a.callid=b.callid");
 		jdbctemplate.update(
@@ -134,9 +137,15 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update a set a.PrnSpool=b.REQNNO from [payout].[dbo].[tbl_FinopsMISBaseFile]  a, [payout].[dbo].[tbl_disbursalspool] b where a.Policyno=b.CHDRNUM");
 	   jdbctemplate.update("update a set a.StopCallID=b.CallId,a.STOPPAYMENTSTATUS=b.PRNNo from  [payout].[dbo].[tbl_FinopsMISBaseFile]  a,[payout].[dbo].[tbl_StopPaymentFinops] b where a.Callid=b.CallId");
-		jdbctemplate.update(
-				"update a set a.OwnerWiseSubtypes=b.OwnerwiseSubtypes,a.OWNERSHIP=b.OWNERSHIP,a.PD_OWNERSHIP=b.PDOWNERSHIP from [payout].[dbo].[tbl_FinopsMISBaseFile] a, [payout].[dbo].[tbl_FinopsOwnership] b  where a.subtype=b.subtype");
+		
+	   jdbctemplate.update(
+				"update a set a.OwnerWiseSubtypes=b.OwnerwiseSubtypes,a.OWNERSHIP=b.OWNERSHIP,a.PD_OWNERSHIP=b.PDOWNERSHIP from [payout].[dbo].[tbl_FinopsMISBaseFile] a, [payout].[dbo].[tbl_FinopsOwnership] b  where a.subtype=b.subtype and  a.ChannelDescription='ICICI Channel'");
 
+	   // add new 
+	   jdbctemplate.update(
+				"update a set a.OwnerWiseSubtypes=b.OwnerwiseSubtypes,a.OWNERSHIP=b.OWNERSHIP,a.PD_OWNERSHIP=b.PDOWNERSHIP from [payout].[dbo].[tbl_FinopsMISBaseFile] a, [payout].[dbo].[tbl_FinopsOwnershipOther] b  where a.subtype=b.subtype and  a.ChannelDescription='Other Channel'");
+
+	
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes=Subtype  where OwnerwiseSubtypes is null");
 		jdbctemplate.update(
@@ -159,12 +168,12 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Excess Refund (GL)',PD_OWNERSHIP='Dinesh Rajbhar',OWNERSHIP='CAMS - MUMBAI' where Prodcode like 'G%'   and OwnerWiseSubtypes='Excess Refund'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Mangesh G' , OWNERSHIP='IPRU',RegulatoryTAT='Non Regulatory'where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='Finops- Annuity'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Sagar G' , OWNERSHIP='IPRU',RegulatoryTAT='Non Regulatory'where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='Finops- Annuity'");
 	
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Ankesh Shigvan' , OWNERSHIP='IPRU' where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='SPC'");
 		jdbctemplate.update(
-				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Vilas Gad', OWNERSHIP='IPRU',RegulatoryTAT='Non Regulatory' where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='Finops'");
+				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set PD_OWNERSHIP='Bhagyashri P', OWNERSHIP='IPRU',RegulatoryTAT='Non Regulatory' where  OwnerWiseSubtypes='Cheque Reprocessing' and Callcategory='InternalTrackin' and Callsource='Finops'");
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set RegulatoryTAT='Regulatory'  where Callcategory='Request'");
 		jdbctemplate.update(
@@ -176,8 +185,6 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (DATAMATICS)',PD_OWNERSHIP='DATAMATICS' ,OWNERSHIP='DATAMATICS' where allCordysVendor='DATAMATICS' and OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
 		
-		
-
 		jdbctemplate.update(
 				"update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (PD)',PD_OWNERSHIP='Akshata Labde',OWNERSHIP='PRODATA' where OwnerWiseSubtypes='Surrender & Partial Withdrawal'");
 		
@@ -233,8 +240,24 @@ public class FinopsMISRepoImpl implements FinopsMisRepo {
 
 		
 	    
-		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile]  set ChannelDescription='Other Channel' where ChannelDescription is null");
-	   
+//		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile]  set ChannelDescription='Other Channel' where ChannelDescription is null");
+//	   
+//		
+//		
+//		
+//		
+//		
+//		
+//		//new query
+//		
+//		  jdbctemplate.update(
+//					"update a set a.OWNERSHIP=b.OWNERSHIP,a.PD_OWNERSHIP=b.PDOWNERSHIP from [payout].[dbo].[tbl_FinopsMISBaseFile] a, [payout].[dbo].[tbl_FinopsOwnershipOther] b  where a.subtype=b.subtype and a.OwnerWiseSubtypes=b.OwnerwiseSubtypes and  a.ChannelDescription='Other Channel'");
+//
+//			
+		
+		
+		
+		
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set STANDARDREMARK='Under Processing-Hold Release Today' ,FinalREMARK='WIP',HOLD=null,HOLDReason='null' where HOLD like 'spl%' and (Days not in ('0','1','2','3') or Prodcode like 'G%' or ChannelDescription='ICICI Channel')");
 		
 		jdbctemplate.update("update [payout].[dbo].[tbl_FinopsMISBaseFile] set OwnerWiseSubtypes='Surrender & Partial Withdrawal (CAMS)',PD_OWNERSHIP='CAMS - CHENNAI', OWNERSHIP='CAMS - CHENNAI'  where UNCLAIMSTATUS='Belong to CAMS'");

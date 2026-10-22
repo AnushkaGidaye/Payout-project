@@ -412,20 +412,20 @@ public class CentralFileUploadController {
 	}
 
 	@PostMapping("/upldisSpoolFile")
-	public String upldisSpoolFile(Model m, @RequestParam("dis9Val") String dis9Val, @RequestParam("disbursalDate") String spoolDate, @RequestParam("spool") String spool,HttpSession s) {
+	public String upldisSpoolFile(Model m, @RequestParam("disVal") String disVal, @RequestParam("disbursalDate") String spoolDate, @RequestParam("spool") String spool,HttpSession s) {
 
 		UserModel user = (UserModel) s.getAttribute("user");
 		String userName = user.getEmpid();
 		
 		if (spoolDate == null || spoolDate.isEmpty() || spool == null || spool.isEmpty()) {
 
-			m.addAttribute("validationMessage", "Please select Date and Time before upload");
-			return "header";
+			m.addAttribute("validationMessageass", "Please select Date and Time before upload");
+			return "Exception";
 		}
 
 		String tableName = "tbl_disbursalspool9AM";
 
-		if (dis9Val.contains("dis9Val")) {
+		if (disVal.contains("disVal")) {
 
 			int i;
 			i = uplserviceimpl.uplDisSpool();
@@ -454,19 +454,19 @@ public class CentralFileUploadController {
 //			Jdbctemplate.update("delete from tbl_ClientMergerdisbursalspool where upl_date !=(select MAX (upl_date) from tbl_ClientMergerdisbursalspool where SpoolFlag9AM='Y')");
 
 			if (i == 2) {
-			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile9AM and file format must be .xlsx");
+			    m.addAttribute("validationMessageass","Filename should be DisbursalSpoolFile9AM and file format must be .xlsx");
 			    
-			    return "header";
+			    return "Exception";
 			}
 			if (i == 1) {
-				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded sucessfully");
+				m.addAttribute("validationMessageass", "Disbursal Spool File 9AM uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded Unsucessfully");
+				m.addAttribute("notvalidationMessageass", "Disbursal Spool File 9AM uploaded Unsucessfully");
 			}
 
 		}
 
-		return "header";
+		return "Exception";
 	}
 
 
@@ -556,9 +556,12 @@ public class CentralFileUploadController {
 
 			uplserviceimpl.insertSpoolData(tableName, spoolDate, spool);
 
+	
 			Jdbctemplate.update(
 					"update [payout].[dbo].[tbl_disbursalspool6PM] set  [upl_date] =(SELECT CAST( GETDATE() AS Date) ) where [upl_date] is null");
+			
 			Jdbctemplate.update("update [payout].[dbo].[tbl_disbursalspool6PM] set upl_name = '" + userName + "'");
+			
 			Jdbctemplate.update(
 					"INSERT INTO [payout].[dbo].[tbl_CentrDisbursalSpoolConso] SELECT * FROM [payout].[dbo].[tbl_disbursalspool]\r\n"
 							+ "		  d WHERE NOT EXISTS ( SELECT 1 FROM [payout].[dbo].[tbl_CentrDisbursalSpoolConso] c WHERE c.REQNNO = d.REQNNO )");
@@ -570,11 +573,12 @@ public class CentralFileUploadController {
 
 //			Jdbctemplate.update("update [payout].[dbo].[tbl_ClientMergerdisbursalspool] set SpoolFlag6PM='Y'  where SpoolFlag6PM is null");
 			
-			System.out.println("Value of i = " + i);
+//			System.out.println("Value of i = " + i);
 			
 			if (i == 2) {
 				
-				 System.out.println("Inside i == 2");
+//				 System.out.println("Inside i == 2");
+				 
 			    m.addAttribute("validationMessageass","Filename should be DisbursalSpoolFile6PM and file format must be .xlsx");
 			    
 			    return "Exception";
@@ -583,18 +587,18 @@ public class CentralFileUploadController {
 		
 			if (i == 1) {
 
-				 System.out.println("Inside i == 1");
+//				 System.out.println("Inside i == 1");
 				 
 				m.addAttribute("validationMessageass", "Disbursal Spool File 6PM uploaded sucessfully");
 				
-				 System.out.println("Message added successfully");
+//				 System.out.println("Message added successfully");
 				 
 				 return "Exception";
 
 
 			} else {
 				
-				 System.out.println("Inside else");
+//				 System.out.println("Inside else");
 				
 				m.addAttribute("notvalidationMessageass", "Disbursal Spool File 6pm uploaded Unsucessfully");
 				

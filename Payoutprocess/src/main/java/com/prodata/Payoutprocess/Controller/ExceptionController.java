@@ -631,15 +631,15 @@ public class ExceptionController {
 //			Jdbctemplate.update("delete from tbl_ClientMergerdisbursalspool where upl_date !=(select MAX (upl_date) from tbl_ClientMergerdisbursalspool where SpoolFlag9AM='Y')");
 
 			if (i == 2) {
-			    m.addAttribute("validationMessage","Filename should be DisbursalSpoolFile9AM and file format must be .xlsx");
+			    m.addAttribute("validationMessageass","Filename should be DisbursalSpoolFile9AM and file format must be .xlsx");
 			    
 			    return "Exception";
 			}
 			if (i == 1) {
 				
-				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded sucessfully");
+				m.addAttribute("validationMessageass", "Disbursal Spool File 9AM uploaded sucessfully");
 			} else {
-				m.addAttribute("validationMessage", "Disbursal Spool File 9AM uploaded Unsucessfully");
+				m.addAttribute("notvalidationMessageass", "Disbursal Spool File 9AM uploaded Unsucessfully");
 			}
 
 		}
