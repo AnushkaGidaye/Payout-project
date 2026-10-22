@@ -203,7 +203,7 @@ public class UplServiceImpl {
 //		File directory = new File("C:\\ChequeAutomation\\");
 		File directory = new File("//192.168.6.211/upload/Payout Upload/");
 		String[] n = directory.list();
-
+		
 		File file = null;
 		for (String string : n) {
 			if (string.contains("DisbursalSpoolFile9AM")) {

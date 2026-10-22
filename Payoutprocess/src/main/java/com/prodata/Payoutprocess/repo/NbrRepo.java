@@ -77,6 +77,8 @@ public interface NbrRepo {
 	List<String> exportFetchFileName();
 
 	List<NbrModel> MISExport(String startdate, String enddate);
+	
+	List<NbrModel>NBR_SplitFile(String startdate, String enddate);
 
 	List<NbrModel> bulkAssCreationfile(String startdate, String enddate);
 

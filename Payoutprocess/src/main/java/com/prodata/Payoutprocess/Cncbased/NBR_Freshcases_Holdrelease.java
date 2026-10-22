@@ -460,13 +460,13 @@ for (int i = 0; i <= 50; i++) {             //added
 			 
 //			"//C://Users/DELL/Desktop/branch/MISNBR" + today + ".xlsx")) {
 
-			"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
+		//	"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
 		
-	//	"C:\\NBROUTPUT\\NBR_Freshcases_Holdrelease_" + today + ".xlsx")) {
+		"C:\\NBROUTPUT\\NBR_Freshcases_Holdrelease_" + today + ".xlsx")) {
 		workbook.write(outputStream);
 		
-	//	String fileName ="C:\\\\NBROUTPUT\\\\NBR_Freshcases_Holdrelease_" + today 
-		String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
+		String fileName ="C:\\\\NBROUTPUT\\\\NBR_Freshcases_Holdrelease_" + today 
+	//	String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
 				+ ".xlsx";
 		
 		File file = new File(fileName);

@@ -153,7 +153,6 @@ public class CoInitedServiceImpl implements CoInitedService {
 		
 	}
 	
-	
 	// ================================================================================================================================================================================================
 
 	
@@ -221,11 +220,8 @@ public class CoInitedServiceImpl implements CoInitedService {
 		param.addValue("delayRemark", delayRemark);
 		param.addValue("reprocessPRN", reprocessPRN);
 		paramList.add(param);
-		
-
-		
+			
 	}
-
 	
 	// ================================================================================================================================================================================================
 
@@ -306,16 +302,6 @@ public class CoInitedServiceImpl implements CoInitedService {
         paramList.add(param);
 
 	}
-
-
-
-
-
-
-
-
-	
-	
 	
 }
 

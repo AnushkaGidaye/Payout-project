@@ -145,5 +145,14 @@ public interface NbrUploadService {
 		    String tracker, String callSourceRef, String state, String aging,
 		    String agingHHMM, String hni, String prodCode, String nri,
 		    String applicationNo, String policyNo, String channelDescription9,
-		    String notesbyAssignor, HttpSession session);  
+		    String notesbyAssignor, HttpSession session);
+
+	public String insertPRNupload(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	void insertPRNupload(String callID, String prn, List<MapSqlParameterSource> paramList);
+	
+    public String insertRemarkupload(List<MapSqlParameterSource> paramList, HttpSession s);
+	
+	void insertRemarkupload(String callID, String finalremark,String assignmentremark ,List<MapSqlParameterSource> paramList); 
+	
 }

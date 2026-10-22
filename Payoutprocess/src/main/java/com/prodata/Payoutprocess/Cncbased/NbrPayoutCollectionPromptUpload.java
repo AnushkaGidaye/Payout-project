@@ -1,12 +1,14 @@
 package com.prodata.Payoutprocess.Cncbased;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.DataFormatter;
-import org.apache.poi.xssf.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -19,116 +21,78 @@ import com.prodata.Payoutprocess.Service.UploadProcessor;
 @Service
 public class NbrPayoutCollectionPromptUpload implements UploadProcessor {
 
-	@Autowired
-	NbrUploadService nbrUploadService;
+    @Autowired
+    NbrUploadService nbrUploadService;
 
-	@Autowired
-	JdbcTemplate jdbctemplate;
+    @Autowired
+    JdbcTemplate jdbctemplate;
 
-	@Override
-	public String processFile(MultipartFile file, HttpSession s) {
+    @Override
+    public String processFile(MultipartFile file, HttpSession s) {
 
-		try {
+        try {
 
-			XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
-			XSSFSheet sheet = workbook.getSheetAt(0);
+            XSSFWorkbook workbook = new XSSFWorkbook(file.getInputStream());
+            XSSFSheet sheet = workbook.getSheetAt(0);
 
-			DataFormatter formatter = new DataFormatter();
+            DataFormatter formatter = new DataFormatter();
 
-			Map<String, Integer> columnMap = new HashMap<String, Integer>();
+            List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
 
-			XSSFRow headerRow = sheet.getRow(0);
+            for (int rowIndx = 1; rowIndx <= sheet.getLastRowNum(); rowIndx++) {
 
-			for (int i = 0; i < headerRow.getLastCellNum(); i++) {
+                XSSFRow row = sheet.getRow(rowIndx);
 
-				String colName = getCellValue(headerRow.getCell(i), formatter);
+                if (row == null)
+                    continue;
 
-				if (colName != null && !colName.equals("")) {
-					colName = colName.replaceAll("\\s+", "").toLowerCase();
-					columnMap.put(colName, i);
-				}
-			}
+                String contractNumber = formatter.formatCellValue(row.getCell(0));
+                String receiptNumber = formatter.formatCellValue(row.getCell(1));
+                String custFullName = formatter.formatCellValue(row.getCell(2));
+                String payType = formatter.formatCellValue(row.getCell(3));
+                String receiptDate = formatter.formatCellValue(row.getCell(4));
+                String origAmount = formatter.formatCellValue(row.getCell(5));
+                String chequeNumber = formatter.formatCellValue(row.getCell(6));
+                String chequeDate = formatter.formatCellValue(row.getCell(7));
+                String chequeType = formatter.formatCellValue(row.getCell(8));
+                String bankCode = formatter.formatCellValue(row.getCell(9));
+                String moneyRealizationDate = formatter.formatCellValue(row.getCell(10));
+                String reverseRept = formatter.formatCellValue(row.getCell(11));
 
-			List<MapSqlParameterSource> paramList = new ArrayList<MapSqlParameterSource>();
+                nbrUploadService.insertpayoutcollection(
+                        contractNumber,
+                        receiptNumber,
+                        custFullName,
+                        payType,
+                        receiptDate,
+                        origAmount,
+                        chequeNumber,
+                        chequeDate,
+                        chequeType,
+                        bankCode,
+                        moneyRealizationDate,
+                        reverseRept,
+                        paramList);
+            }
 
-			for (int rowIndx = 1; rowIndx <= sheet.getLastRowNum(); rowIndx++) {
+        //    workbook.close();
 
-				XSSFRow row = sheet.getRow(rowIndx);
+            System.out.println("Records Read : " + paramList.size());
 
-				if (row == null)
-					continue;
+            nbrUploadService.insertpayoutcollection(paramList, s);
 
-				String contractNumber = getValue(row, columnMap, "Contract Number", formatter);
-				String receiptNumber = getValue(row, columnMap, "Receipt Number", formatter);
-				String custFullName = getValue(row, columnMap, "Cust_Full_Name", formatter);
-				String payType = getValue(row, columnMap, "Pay Type", formatter);
-				String receiptDate = getValue(row, columnMap, "Receipt Date", formatter);
-				String origAmount = getValue(row, columnMap, "Orig Amount", formatter);
-				String chequeNumber = getValue(row, columnMap, "Cheque Number", formatter);
-				String chequeDate = getValue(row, columnMap, "Cheque Date", formatter);
-				String chequeType = getValue(row, columnMap, "Cheque Type", formatter);
-				String bankCode = getValue(row, columnMap, "Bank Code", formatter);
-				String moneyRealizationDate = getValue(row, columnMap, "Money Realization Date", formatter);
-				String reverseRept = getValue(row, columnMap, "Reverse Rept", formatter);
+            jdbctemplate.update(
+                    "UPDATE [payout].[dbo].[Nbr_FileName] " +
+                    "SET flag='N' " +
+                    "WHERE FileName='Payout_Collection_Prompt'");
 
-				nbrUploadService.insertpayoutcollection(
-						contractNumber,
-						receiptNumber,
-						custFullName,
-						payType,
-						receiptDate,
-						origAmount,
-						chequeNumber,
-						chequeDate,
-						chequeType,
-						bankCode,
-						moneyRealizationDate,
-						reverseRept,
-						paramList);
-			}
+        } catch (Exception e) {
 
-			nbrUploadService.insertpayoutcollection(paramList, s);
+            System.out.println("ERROR : " + e.getMessage());
+            e.printStackTrace();
+            return "column";
+        }
 
-			jdbctemplate.update(
-					"update [payout].[dbo].[Nbr_FileName] set flag='N' where [FileName]='Payout_Collection_Prompt'");
-
-		} catch (Exception e) {
-			e.printStackTrace();
-			return "column";
-		}
-
-		return "payoutcollectionsucess";
-	}
-
-	private String getValue(XSSFRow row, Map<String, Integer> columnMap, String columnName, DataFormatter formatter) {
-
-		String key = columnName.replaceAll("\\s+", "").toLowerCase();
-
-		Integer index = columnMap.get(key);
-
-		if (index == null)
-			return "";
-
-		return getCellValue(row.getCell(index), formatter);
-	}
-
-	private String getCellValue(Cell cell, DataFormatter formatter) {
-
-		try {
-
-			if (cell == null)
-				return "";
-
-			if (cell.getCellType() == Cell.CELL_TYPE_BLANK)
-				return "";
-
-			if (cell.getCellType() == 5)
-				return "";
-
-			return formatter.formatCellValue(cell).trim();
-
-		} catch (Exception e) {
-			return "";
-		}
-	}
+        return "payoutcollectionsucess";
+    }
 }
