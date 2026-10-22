@@ -71,6 +71,17 @@ public class NberUploadRepoImpl implements NbrUploadRepo {
 	}
 	
 	@Override
+	public String insertPRNupload(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	
+	@Override
+	public String insertRemarkupload(String query, List<MapSqlParameterSource> params) {
+		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
+		return rowAff.toString();
+	}
+	@Override
 	public String insertCallClosedNbr(String query, List<MapSqlParameterSource> params) {
 		int[] rowAff = jdbcTemplate.batchUpdate(query, params.toArray(new SqlParameterSource[params.size()]));
 		return rowAff.toString();

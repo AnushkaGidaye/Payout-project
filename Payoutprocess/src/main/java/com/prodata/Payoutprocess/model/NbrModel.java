@@ -17,7 +17,10 @@ public class NbrModel {
 			DelayReason,CallClosedAgeing,DisbursalStatus,Ipru,Holdcallid1,Holdowner1,HoldDate1,CallReceivedBy1,Holdcallid2,
 			Holdowner2,HoldDate2,CallReceivedBy2,Holdcallid3,Holdowner3,Stp,Mode2,AgentCode,PbCases,AccountNo,IfscCode,
 			NmCode,Mode,Re1Checking,Ownership,FirstRemark,LastRemark,Ageing_HHMM,Tot_Ele_DisbursalStatus,PaymentReason,Agentid,
-			Bankcode,Cordyprn,Vendor,Vendor2,CordyNmCode;
+			Bankcode,Cordyprn,Vendor,Vendor2,CordyNmCode,
+			ownername, policyamount, policystatus, calldesc, amount1, authcode1, chequetype1, nmcode1, prn1, amount2, authcode2, 
+			chequetype2, nmcode2, prn2, amount3, authcode3, chequetype3, nmcode3, prn3, amount4, authcode4, chequetype4, nmcode4,
+			prn4, amount5, authcode5, chequetype5, nmcode5, prn5, amount6, authcode6, chequetype6, nmcode6, prn6;
 	        
 
 	/**
@@ -32,6 +35,414 @@ public class NbrModel {
 
 	
 	
+	public String getOwnername() {
+		return ownername;
+	}
+
+
+
+	public void setOwnername(String ownername) {
+		this.ownername = ownername;
+	}
+
+
+
+	public String getPolicyamount() {
+		return policyamount;
+	}
+
+
+
+	public void setPolicyamount(String policyamount) {
+		this.policyamount = policyamount;
+	}
+
+
+
+	public String getPolicystatus() {
+		return policystatus;
+	}
+
+
+
+	public void setPolicystatus(String policystatus) {
+		this.policystatus = policystatus;
+	}
+
+
+
+	public String getCalldesc() {
+		return calldesc;
+	}
+
+
+
+	public void setCalldesc(String calldesc) {
+		this.calldesc = calldesc;
+	}
+
+
+
+	public String getAmount1() {
+		return amount1;
+	}
+
+
+
+	public void setAmount1(String amount1) {
+		this.amount1 = amount1;
+	}
+
+
+
+	public String getAuthcode1() {
+		return authcode1;
+	}
+
+
+
+	public void setAuthcode1(String authcode1) {
+		this.authcode1 = authcode1;
+	}
+
+
+
+	public String getChequetype1() {
+		return chequetype1;
+	}
+
+
+
+	public void setChequetype1(String chequetype1) {
+		this.chequetype1 = chequetype1;
+	}
+
+
+
+	public String getNmcode1() {
+		return nmcode1;
+	}
+
+
+
+	public void setNmcode1(String nmcode1) {
+		this.nmcode1 = nmcode1;
+	}
+
+
+
+	public String getPrn1() {
+		return prn1;
+	}
+
+
+
+	public void setPrn1(String prn1) {
+		this.prn1 = prn1;
+	}
+
+
+
+	public String getAmount2() {
+		return amount2;
+	}
+
+
+
+	public void setAmount2(String amount2) {
+		this.amount2 = amount2;
+	}
+
+
+
+	public String getAuthcode2() {
+		return authcode2;
+	}
+
+
+
+	public void setAuthcode2(String authcode2) {
+		this.authcode2 = authcode2;
+	}
+
+
+
+	public String getChequetype2() {
+		return chequetype2;
+	}
+
+
+
+	public void setChequetype2(String chequetype2) {
+		this.chequetype2 = chequetype2;
+	}
+
+
+
+	public String getNmcode2() {
+		return nmcode2;
+	}
+
+
+
+	public void setNmcode2(String nmcode2) {
+		this.nmcode2 = nmcode2;
+	}
+
+
+
+	public String getPrn2() {
+		return prn2;
+	}
+
+
+
+	public void setPrn2(String prn2) {
+		this.prn2 = prn2;
+	}
+
+
+
+	public String getAmount3() {
+		return amount3;
+	}
+
+
+
+	public void setAmount3(String amount3) {
+		this.amount3 = amount3;
+	}
+
+
+
+	public String getAuthcode3() {
+		return authcode3;
+	}
+
+
+
+	public void setAuthcode3(String authcode3) {
+		this.authcode3 = authcode3;
+	}
+
+
+
+	public String getChequetype3() {
+		return chequetype3;
+	}
+
+
+
+	public void setChequetype3(String chequetype3) {
+		this.chequetype3 = chequetype3;
+	}
+
+
+
+	public String getNmcode3() {
+		return nmcode3;
+	}
+
+
+
+	public void setNmcode3(String nmcode3) {
+		this.nmcode3 = nmcode3;
+	}
+
+
+
+	public String getPrn3() {
+		return prn3;
+	}
+
+
+
+	public void setPrn3(String prn3) {
+		this.prn3 = prn3;
+	}
+
+
+
+	public String getAmount4() {
+		return amount4;
+	}
+
+
+
+	public void setAmount4(String amount4) {
+		this.amount4 = amount4;
+	}
+
+
+
+	public String getAuthcode4() {
+		return authcode4;
+	}
+
+
+
+	public void setAuthcode4(String authcode4) {
+		this.authcode4 = authcode4;
+	}
+
+
+
+	public String getChequetype4() {
+		return chequetype4;
+	}
+
+
+
+	public void setChequetype4(String chequetype4) {
+		this.chequetype4 = chequetype4;
+	}
+
+
+
+	public String getNmcode4() {
+		return nmcode4;
+	}
+
+
+
+	public void setNmcode4(String nmcode4) {
+		this.nmcode4 = nmcode4;
+	}
+
+
+
+	public String getPrn4() {
+		return prn4;
+	}
+
+
+
+	public void setPrn4(String prn4) {
+		this.prn4 = prn4;
+	}
+
+
+
+	public String getAmount5() {
+		return amount5;
+	}
+
+
+
+	public void setAmount5(String amount5) {
+		this.amount5 = amount5;
+	}
+
+
+
+	public String getAuthcode5() {
+		return authcode5;
+	}
+
+
+
+	public void setAuthcode5(String authcode5) {
+		this.authcode5 = authcode5;
+	}
+
+
+
+	public String getChequetype5() {
+		return chequetype5;
+	}
+
+
+
+	public void setChequetype5(String chequetype5) {
+		this.chequetype5 = chequetype5;
+	}
+
+
+
+	public String getNmcode5() {
+		return nmcode5;
+	}
+
+
+
+	public void setNmcode5(String nmcode5) {
+		this.nmcode5 = nmcode5;
+	}
+
+
+
+	public String getPrn5() {
+		return prn5;
+	}
+
+
+
+	public void setPrn5(String prn5) {
+		this.prn5 = prn5;
+	}
+
+
+
+	public String getAmount6() {
+		return amount6;
+	}
+
+
+
+	public void setAmount6(String amount6) {
+		this.amount6 = amount6;
+	}
+
+
+
+	public String getAuthcode6() {
+		return authcode6;
+	}
+
+
+
+	public void setAuthcode6(String authcode6) {
+		this.authcode6 = authcode6;
+	}
+
+
+
+	public String getChequetype6() {
+		return chequetype6;
+	}
+
+
+
+	public void setChequetype6(String chequetype6) {
+		this.chequetype6 = chequetype6;
+	}
+
+
+
+	public String getNmcode6() {
+		return nmcode6;
+	}
+
+
+
+	public void setNmcode6(String nmcode6) {
+		this.nmcode6 = nmcode6;
+	}
+
+
+
+	public String getPrn6() {
+		return prn6;
+	}
+
+
+
+	public void setPrn6(String prn6) {
+		this.prn6 = prn6;
+	}
+
+
+
 	public String getCloseDesc() {
 		return closeDesc;
 	}
@@ -1213,7 +1624,17 @@ public class NbrModel {
 				+ Ownership + ", FirstRemark=" + FirstRemark + ", LastRemark=" + LastRemark + ", Ageing_HHMM="
 				+ Ageing_HHMM + ", Tot_Ele_DisbursalStatus=" + Tot_Ele_DisbursalStatus + ", PaymentReason="
 				+ PaymentReason + ", Agentid=" + Agentid + ", Bankcode=" + Bankcode + ", Cordyprn=" + Cordyprn
-				+ ", Vendor=" + Vendor + ", Vendor2=" + Vendor2 + ", CordyNmCode=" + CordyNmCode + "]";
+				+ ", Vendor=" + Vendor + ", Vendor2=" + Vendor2 + ", CordyNmCode=" + CordyNmCode + ", ownername="
+				+ ownername + ", policyamount=" + policyamount + ", policystatus=" + policystatus + ", calldesc="
+				+ calldesc + ", amount1=" + amount1 + ", authcode1=" + authcode1 + ", chequetype1=" + chequetype1
+				+ ", nmcode1=" + nmcode1 + ", prn1=" + prn1 + ", amount2=" + amount2 + ", authcode2=" + authcode2
+				+ ", chequetype2=" + chequetype2 + ", nmcode2=" + nmcode2 + ", prn2=" + prn2 + ", amount3=" + amount3
+				+ ", authcode3=" + authcode3 + ", chequetype3=" + chequetype3 + ", nmcode3=" + nmcode3 + ", prn3="
+				+ prn3 + ", amount4=" + amount4 + ", authcode4=" + authcode4 + ", chequetype4=" + chequetype4
+				+ ", nmcode4=" + nmcode4 + ", prn4=" + prn4 + ", amount5=" + amount5 + ", authcode5=" + authcode5
+				+ ", chequetype5=" + chequetype5 + ", nmcode5=" + nmcode5 + ", prn5=" + prn5 + ", amount6=" + amount6
+				+ ", authcode6=" + authcode6 + ", chequetype6=" + chequetype6 + ", nmcode6=" + nmcode6 + ", prn6="
+				+ prn6 + "]";
 	}
 
 

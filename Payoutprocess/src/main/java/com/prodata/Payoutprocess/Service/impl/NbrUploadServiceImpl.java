@@ -83,7 +83,7 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 		param.addValue("reverseRept", reverseRept);
 		paramList.add(param);
 	}
-
+	
 	@Override
 	public String insertpayoutcollection(List<MapSqlParameterSource> paramList, HttpSession s) {
 
@@ -94,10 +94,12 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 		String sql = "insert into [payout].[dbo].[Nbr_Payout_Collection_Prompt_freelook] ([Contract_Number],[Receipt_Number],[Cust_Full_Name],[Pay_Type],[Receipt_Date],[Orig_Amount],[Cheque_Number],[Cheque_Date],[Cheque_Type],[Bank_Code],[Money_Realization_Date],[Reverse_Rept],[upl_date],[upl_name]) values  (:contractNumber,:receiptNumber,:custFullName,:payType,:receiptDate,:origAmount,:chequeNumber,:chequeDate,:chequeType,:bankCode,:moneyRealizationDate,:reverseRept,(SELECT CAST( GETDATE() AS Date )),('"
 				+ username + "'))";
 		
-	 		 	
+		System.out.println("ParamList Size = " + paramList.size() + " First Record = " + (paramList.isEmpty() ? "No Data" : paramList.get(0).getValues()));	
+		System.out.println(sql);
 		return nberUploadRepo.insertpayoutcollection(sql, paramList);
 	}
-
+	
+	
 //	@Override
 //	public void insertsparrcassignment (String callID, String custType, String recvdDate, String recvdTime,
 //			String dateAssign, String timeAssign, String assignedBy, String callCategory, String masterCallType,
@@ -418,8 +420,8 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 			            "Lot, ClientID, ClientName, PolicyStatusNew, LPSAmount, MedicalCharges, MedicalFlag, FinalAmount, " +
 			            "ReceiptDate, ChequeNo, ChequeType, NMCode, AuthCode, HoldReason, PRN, FinalRemarks, " +
 			            "AssignmentRemark, STP, CordyPRN, Status, Vendor, XX, XXX, BlankColumn, " +
-			            "upl_date, upl_name) VALUES " +
-			            "(:CallID, :RecvdDateTime, :CurrentDate, :Days, :CallType, :ContactedBy, :SubType, :CallCategory, " +
+			            "upl_date, upl_name) VALUES (" +
+			            ":CallID, :RecvdDateTime, :CurrentDate, :Days, :CallType, :ContactedBy, :SubType, :CallCategory, " +
 			            ":PolicyNo, :Owner, :Source, :CallDesc, :CustID, :ApplicationNo, :CallStatus, :TAT, " +
 			            ":ExpectedClosureDateTime, :RecvdBy, :RecvdTime, :Reference, " +
 			            ":ProdCode, :NRI, :AgentID, :AdvisorName, :PolicyStatus, :GreenChannelPartner, " +
@@ -428,8 +430,11 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 			            ":AssignmentRemark, :STP, :CordyPRN, :Status, :Vendor, :XX, :XXX, :BlankColumn, " +
 			           " (SELECT CAST(GETDATE() AS DATE)),('"+ username +"'))";
 			    
-			    
 			    String result = nberUploadRepo.insertcncreportpbcasesNbr(sql, paramList);
+			    
+			    jdbctemplate.update("update NRB_CNC_PB_Cases set FinalRemarks='Payment processed/Disbursal-pending' where FinalRemarks='Payment processed done'");
+
+			  //  jdbctemplate.update("update NRB_CNC_PB_Cases set FinalRemarks='Hold Cases' where FinalRemarks in ('Policy on hold_DOR','Policy on hold')");
 			    
 			    jdbctemplate.update(
 			    	    "INSERT INTO tbl_Nbr_newMISExport " +
@@ -445,6 +450,7 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 			    	    "FROM NRB_CNC_PB_Cases xyz " +
 
 			    	    "WHERE NOT EXISTS (SELECT 1 FROM tbl_Nbr_newMISExport abc WHERE abc.Callid = xyz.CallID )" );
+			    
 			    
 			    return result;
 			    
@@ -563,6 +569,29 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 		            + "(SELECT CAST(GETDATE() AS DATE)),('" + username + "'))";
 
 		    return nberUploadRepo.insertCordysStatusNbr(sql, paramList);
+		    
+//		 // update first remark
+//			String morningQuery = "UPDATE mis SET mis.First_Remark = cs.STATUS "
+//					+ "FROM [payout].[dbo].[tbl_Nbr_newMISExport] mis INNER JOIN "
+//					+ "(SELECT Callid, MAX(STATUS) AS STATUS FROM [payout].[dbo].[Cordys_Status_Details_Nbr] "
+//					+ "GROUP BY Callid) cs ON mis.Callid = cs.CALLID WHERE mis.First_Remark IS NULL";
+//			
+//			// update last remark
+//			String eveningQuery = "UPDATE mis SET mis.Last_Remark = cs.STATUS "
+//					+ "FROM [payout].[dbo].[tbl_Nbr_newMISExport] mis INNER JOIN "
+//					+ "(SELECT Callid, MAX(STATUS) AS STATUS FROM [payout].[dbo].[Cordys_Status_Details_Nbr] "
+//					+ "GROUP BY Callid) cs ON mis.Callid = cs.CALLID WHERE mis.First_Remark IS NOT NULL";
+//			
+//			jdbctemplate.update("UPDATE a SET a.STP = CASE WHEN b.STP_FLAG = 'Y' THEN 'STP' ELSE a.STP END, "
+//					+ "a.First_Remark = CASE WHEN b.STP_FLAG = 'Y' THEN 'STP CASE' " + "   ELSE ISNULL(b.STATUS, '-') END, "
+//					+ "a.PRN = ISNULL(b.PRN_No, '-'), " + "a.NM_code = ISNULL(b.NMCODE, '-'), "
+//					+ "a.Account_no = ISNULL(b.BANK_ACCOUNT_NO, '-'), " + "a.IFSC_CODE = ISNULL(b.IFSC_CODE, '-'), "
+//					+ "a.[Medical_charges] = b.[MEDICAL_CHARGES], " + "a.Medical_Flag = b.[MEDICAL_CHARGES_APPLICABLE] "
+//					+ "FROM [payout].[dbo].[tbl_Nbr_newMISExport] a "
+//					+ "LEFT JOIN [payout].[dbo].[Cordys_Status_Details_Nbr] b "
+//					+ "ON LTRIM(RTRIM(a.Callid)) = LTRIM(RTRIM(b.CALLID))");
+//			
+//		    return result;
 		}
 		
 		@Override
@@ -608,25 +637,196 @@ public class NbrUploadServiceImpl implements NbrUploadService {
             paramList.add(param);
 		}
 		
+//		@Override
+//		public String insertAssignedbyNbr(List<MapSqlParameterSource> paramList, HttpSession s) {
+//
+//		    UserModel user = (UserModel) s.getAttribute("user");
+//		    String username = user.getEmpid();
+//
+//		    jdbctemplate.update("truncate table [payout].[dbo].[Nbr_Assignedby_Data]");
+//		    String sql = "insert into [payout].[dbo].[Nbr_Assignedby_Data] "
+//		            + "([CallID],[CustType],[RecvdDate],[RecvdTime],[RecvdBy],[DateAssign],[TimeAssign],[GroupName],[Assignee],"
+//		            + "[SubGroup],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],"
+//		            + "[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],"
+//		            + "[Notes_by_Assignor],[upl_date],[upl_name]) "
+//		            + "values (:callID,:custType,:recvdDate,:recvdTime,:recvdBy,:dateAssign,:timeAssign,:groupName,:assignee,"
+//		            + ":subGroup,:assignedBy,:callCategory,:masterCallType,:callType,:subType,:owner,:commitTAT,:escDate,"
+//		            + ":tracker,:callSourceRef,:state,:aging,:agingHHMM,:hni,:prodCode,:nri,:applicationNo,:policyNo,"
+//		            + ":notesByAssignor,(SELECT CAST(GETDATE() AS DATE)),('" + username + "'))";
+//
+////		    jdbctemplate.update("UPDATE mis SET mis.Assignment_date = abd.DateAssign, mis.Assignment_remark = abd.Notes_by_Assignor ,mis.Subgroup = abd.SubGroup "
+////		    		+ "FROM [payout].[dbo].[tbl_Nbr_newMISExport] mis INNER JOIN [payout].[dbo].[Nbr_Assignedby_Data] abd ON mis.Callid = abd.CallID ");
+//		    
+//		    jdbctemplate.update("UPDATE mis SET mis.Assignment_date=abd.DateAssign, mis.Assignment_remark=abd.Notes_by_Assignor, mis.Subgroup=abd.SubGroup " +
+//		            "FROM tbl_Nbr_newMISExport mis INNER JOIN Nbr_Assignedby_Data abd ON mis.Callid=abd.CallID " +
+//		            "WHERE abd.SubType='New Business Refund'");
+//		    
+//		    jdbctemplate.update("UPDATE tbl_Nbr_newMISExport SET Final_Remarks = CASE " +
+//		            "WHEN Subgroup='SPC' THEN 'Assigned to SPC' WHEN Subgroup='Branch' THEN 'Assigned to Branch' ELSE Final_Remarks END " +
+//		            "WHERE Subgroup IN ('SPC','Branch')");
+//		  
+//		    jdbctemplate.update(
+//		    	    "UPDATE tbl_Nbr_newMISExport " +
+//		    	    "SET Final_Remarks = CASE " +
+//		    	    "WHEN Subgroup='CSU-Corres' AND (" +
+//		    	    "Assignment_Remark='Receipting has been cancelled no amount available in suspense hence kindly close the call,' OR " +
+//		    	    "Assignment_Remark='Receipting not done no amount available in suspense hence kindly close the call,' OR " +
+//		    	    "Assignment_Remark='No amount available in suspense hence kindly close the call,' OR " +
+//		    	    "Assignment_Remark='Policy status inforce kindly call log under correct CT/ST hence close the call,' OR " +
+//		    	    "Assignment_Remark LIKE 'Payment processed done successfully%' OR " +
+//		    	    "Assignment_Remark='100% TOF done no amount available in suspense hence close the call' OR " +
+//		    	    "Assignment_Remark LIKE '%close the call%' OR " +
+//		    	    "Assignment_Remark LIKE '%PRN%' OR " +
+//		    	    "Assignment_Remark LIKE '%UTRN%' OR " +
+//		    	    "Assignment_Remark LIKE 'Payment processed%') " +
+//		    	    "THEN 'Assigned to CSU closure' " +
+//		    	    "WHEN Subgroup='CSU-Corres' THEN 'Assigned to CSU requirement' " +
+//		    	    "ELSE Final_Remarks END " +
+//		    	    "WHERE Subgroup='CSU-Corres'"
+//		    	);
+//		    
+//		    return nberUploadRepo.insertAssignedbyNbr(sql, paramList);
+//		}
+//		
 		@Override
 		public String insertAssignedbyNbr(List<MapSqlParameterSource> paramList, HttpSession s) {
 
 		    UserModel user = (UserModel) s.getAttribute("user");
 		    String username = user.getEmpid();
 
-		    jdbctemplate.update("truncate table [payout].[dbo].[Nbr_Assignedby_Data]");
-		    String sql = "insert into [payout].[dbo].[Nbr_Assignedby_Data] "
+		    // 1. Truncate table
+		    jdbctemplate.update("TRUNCATE TABLE [payout].[dbo].[Nbr_Assignedby_Data]");
+
+		    // 2. Insert query
+		    String sql = "INSERT INTO [payout].[dbo].[Nbr_Assignedby_Data] "
 		            + "([CallID],[CustType],[RecvdDate],[RecvdTime],[RecvdBy],[DateAssign],[TimeAssign],[GroupName],[Assignee],"
 		            + "[SubGroup],[AssignedBy],[CallCategory],[MasterCallType],[CallType],[SubType],[Owner],[CommitTAT],[EscDate],"
 		            + "[Tracker],[CallSourceRef],[State],[AGING],[Aging_HHMM],[HNI],[ProdCode],[NRI],[ApplicationNo],[PolicyNo],"
 		            + "[Notes_by_Assignor],[upl_date],[upl_name]) "
-		            + "values (:callID,:custType,:recvdDate,:recvdTime,:recvdBy,:dateAssign,:timeAssign,:groupName,:assignee,"
+		            + "VALUES (:callID,:custType,:recvdDate,:recvdTime,:recvdBy,:dateAssign,:timeAssign,:groupName,:assignee,"
 		            + ":subGroup,:assignedBy,:callCategory,:masterCallType,:callType,:subType,:owner,:commitTAT,:escDate,"
 		            + ":tracker,:callSourceRef,:state,:aging,:agingHHMM,:hni,:prodCode,:nri,:applicationNo,:policyNo,"
-		            + ":notesByAssignor,(SELECT CAST(GETDATE() AS DATE)),('"
-		            + username + "'))";
+		            + ":notesByAssignor,(SELECT CAST(GETDATE() AS DATE)),('" + username + "'))";
 
-		    return nberUploadRepo.insertAssignedbyNbr(sql, paramList);
+		    // 3. First insert all uploaded records
+		    String result = nberUploadRepo.insertAssignedbyNbr(sql, paramList);
+
+		    // 4.Update assigned_by data in MIS
+		    jdbctemplate.update("UPDATE mis SET mis.Assignment_date = abd.DateAssign, mis.Assignment_remark = abd.Notes_by_Assignor FROM [payout].[dbo].[tbl_Nbr_newMISExport] mis INNER JOIN [payout].[dbo].[Nbr_Assignedby_Data] abd ON mis.Callid = abd.CallID");
+		    
+		    // 5. Update Assignment details
+		    jdbctemplate.update(
+		            "UPDATE mis " +
+		            "SET mis.Assignment_date = abd.DateAssign, " +
+		            "mis.Assignment_remark = abd.Notes_by_Assignor, " +
+		            "mis.Subgroup = abd.SubGroup " +
+		            "FROM tbl_Nbr_newMISExport mis " +
+		            "INNER JOIN Nbr_Assignedby_Data abd ON mis.Callid = abd.CallID " +
+		            "WHERE abd.SubType = 'New Business Refund'"
+		    );
+
+		    // 6. Update SPC / Branch remarks
+		    jdbctemplate.update(
+		            "UPDATE tbl_Nbr_newMISExport " +
+		            "SET Final_Remarks = CASE " +
+		            "WHEN Subgroup = 'SPC' THEN 'Assigned to SPC' " +
+		            "WHEN Subgroup = 'Branch' THEN 'Assigned to Branch' " +
+		            "ELSE Final_Remarks END " +
+		            "WHERE Subgroup IN ('SPC','Branch')"
+		    );
+
+		    // 7. Update CSU remarks
+		    jdbctemplate.update(
+		    	    "UPDATE tbl_Nbr_newMISExport " +
+		    	    "SET Final_Remarks = CASE " +
+		    	    "WHEN (" +
+		    	    "Assignment_Remark='Receipting has been cancelled no amount available in suspense hence kindly close the call,' OR " +
+		    	    "Assignment_Remark='Receipting not done no amount available in suspense hence kindly close the call,' OR " +
+		    	    "Assignment_Remark='No amount available in suspense hence kindly close the call,' OR " +
+		    	    "Assignment_Remark='Policy status inforce kindly call log under correct CT/ST hence close the call,' OR " +
+		    	    "Assignment_Remark LIKE 'Payment processed done successfully%' OR " +
+		    	    "Assignment_Remark='100% TOF done no amount available in suspense hence kindly close the call' OR " +
+		    	    "Assignment_Remark LIKE '%close the call%' OR " +
+		    	    "Assignment_Remark LIKE '%PRN%' OR " +
+		    	    "Assignment_Remark LIKE '%UTRN%' OR " +
+		    	    "Assignment_Remark LIKE 'Payment processed%' OR " +
+		    	    "Assignment_Remark LIKE '%call is closed%' OR " +
+		    	    "Assignment_Remark LIKE '%Policy status Inforce hence call log under correct CT/ST%' OR " +
+		    	    "Assignment_Remark LIKE '%status Inforce kindly call log under correct CT/ST%') " +
+		    	    "THEN 'Assigned to CSU closure' " +
+		    	    "ELSE 'Assigned to CSU requirement' " +
+		    	    "END " +
+		    	    "WHERE Subgroup='CSU-Corres'"
+		    	);
+		   
+		    return result;
+		}
+		@Override
+		public void insertPRNupload(String callID, String prn,List<MapSqlParameterSource> paramList) {
+
+		    MapSqlParameterSource param = new MapSqlParameterSource();
+
+		    param.addValue("callID", callID);
+		    param.addValue("prn", prn);
+            paramList.add(param);
+		}
+		
+		@Override
+		public String insertPRNupload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		    UserModel user = (UserModel) s.getAttribute("user");
+		    String username = user.getEmpid();
+		    
+		    jdbctemplate.update("truncate table Nbr_PRN_Upload");
+
+		    String sql = "INSERT INTO [payout].[dbo].[Nbr_PRN_Upload] ([CallID],[PRN],[upl_date],[upl_name]) VALUES (:callID, :prn, CAST(GETDATE() AS DATE), '" + username + "')";
+
+		    String result = nberUploadRepo.insertPRNupload(sql, paramList);
+
+		//   jdbctemplate.update(
+		   //     "UPDATE m SET m.Final_Remarks='Payment processed/Disbursal-pending',m.PRN = p.PRN FROM tbl_Nbr_newMISExport m INNER JOIN Nbr_PRN_Upload p ON LTRIM(RTRIM(m.CallID))=LTRIM(RTRIM(p.CallID))");
+
+		//   jdbctemplate.update("UPDATE m SET m.PRN = p.PRN FROM tbl_Nbr_newMISExport m INNER JOIN Nbr_PRN_Upload p ON LTRIM(RTRIM(m.CallID))=LTRIM(RTRIM(p.CallID))");
+		   
+		   jdbctemplate.update(
+				    "UPDATE m SET m.PRN = p.PRN FROM tbl_Nbr_newMISExport m INNER JOIN Nbr_PRN_Upload p ON LTRIM(RTRIM(m.CallID)) = LTRIM(RTRIM(p.CallID)) WHERE p.PRN IS NOT NULL AND LTRIM(RTRIM(p.PRN)) <> ''");
+		   
+		    return result;
+		}
+		
+		@Override
+		public void insertRemarkupload(String callID, String finalremark, String assignmentremark,List<MapSqlParameterSource> paramList) {
+
+		    MapSqlParameterSource param = new MapSqlParameterSource();
+
+		    param.addValue("callID", callID);
+		    param.addValue("finalremark", finalremark);
+		    param.addValue("assignmentremark", assignmentremark);
+            paramList.add(param);
+		}
+		
+		@Override
+		public String insertRemarkupload(List<MapSqlParameterSource> paramList, HttpSession s) {
+
+		    UserModel user = (UserModel) s.getAttribute("user");
+		    String username = user.getEmpid();
+		    
+		    jdbctemplate.update("truncate table Nbr_Remarks_Upload");
+
+		    String sql = "INSERT INTO [payout].[dbo].[Nbr_Remarks_Upload] "
+		            + "([CallID],[FinalRemark],[AssignmentRemark],[upl_date],[upl_name]) "
+		            + "VALUES (:callID, :finalremark, :assignmentremark, CAST(GETDATE() AS DATE), '" + username + "')";
+		    
+		    String result = nberUploadRepo.insertRemarkupload(sql, paramList);
+		    
+		    jdbctemplate.update(
+		            "UPDATE a SET a.Final_Remarks = b.FinalRemark, a.Assignment_Remark = b.AssignmentRemark FROM tbl_Nbr_newMISExport a INNER JOIN Nbr_Remarks_Upload b ON LTRIM(RTRIM(a.CallID)) = LTRIM(RTRIM(b.CallID))");
+		    
+		    jdbctemplate.update("update tbl_Nbr_newMISExport set Hold_Flag= null");
+
+		    jdbctemplate.update("update tbl_Nbr_newMISExport set Hold_Flag='Y' where Final_Remarks in ('Policy on hold','Policy on hold_DOR')");
+		    
+		    return result;
 		}
 		
 		@Override
@@ -689,13 +889,40 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 		    paramList.add(param);
 		}
 		
+//		@Override
+//		public String insertCallClosedNbr(List<MapSqlParameterSource> paramList, HttpSession s) {
+//
+//		    UserModel user = (UserModel) s.getAttribute("user");
+//		    String username = user.getEmpid();
+//
+//		    jdbctemplate.update("truncate table [payout].[dbo].[Nbr_CallClosed_Today]");
+//
+//		    String sql = "insert into [payout].[dbo].[Nbr_CallClosed_Today] "
+//		            + "([CallID],[CallType],[Tracker],[CallStatus],[ClosedBy],[ClosedDate],[RecvdBy],[SubType],"
+//		            + "[CommitTAT],[OriginalTat],[CloseReason],[Location1],[Owner],[Defect_Reason],[CallCategory],"
+//		            + "[CustID],[CustType],[ApplicationNo],[PolicyNo],[HNI],[Status],[PruCustID],[AgentType],[ClientType],"
+//		            + "[DocPin],[CallSourceRef],[ClosureType],[AreaCode],[TATDate],[strField2],[ClosedTime],[AllotedId],"
+//		            + "[RecvdTime],[ReOpenedBy],[ReOpenedDateTime],[ReOpenedClosedBy],[ReOpenedClosedDateTime],[SentDt],[RecdDt],[upl_date],[upl_name]) "
+//		            + "values "
+//		            + "(:callId,:callType,:tracker,:callStatus,:closedBy,:closedDate,:recvdBy,:subType,"
+//		            + ":commitTAT,:originalTat,:closeReason,:location1,:owner,:defectReason,:callCategory,"
+//		            + ":custId,:custType,:applicationNo,:policyNo,:hni,:status,:pruCustID,:agentType,:clientType,"
+//		            + ":docPin,:callSourceRef,:closureType,:areaCode,:tatDate,:strField2,:closedTime,:allotedId,"
+//		            + ":recvdTime,:reopenedBy,:reopenedDateTime,:reopenedClosedBy,:reopenedClosedDateTime,:sentDt,:recdDt,"
+//		            + "(SELECT CAST(GETDATE() AS DATE)),('" + username + "'))";
+//	    
+//		    jdbctemplate.update("update a set a.Final_Remarks='Call closed' from tbl_Nbr_newMISExport a,Nbr_CallClosed_Today b where a.Callid=b.CallID");
+//
+//		    return nberUploadRepo.insertCallClosedNbr(sql, paramList);
+//		}
+		
 		@Override
 		public String insertCallClosedNbr(List<MapSqlParameterSource> paramList, HttpSession s) {
 
 		    UserModel user = (UserModel) s.getAttribute("user");
 		    String username = user.getEmpid();
 
-		    jdbctemplate.update("truncate table [payout].[dbo].[Nbr_CallClosed_Today]");
+		    jdbctemplate.update("TRUNCATE TABLE [payout].[dbo].[Nbr_CallClosed_Today]");
 
 		    String sql = "insert into [payout].[dbo].[Nbr_CallClosed_Today] "
 		            + "([CallID],[CallType],[Tracker],[CallStatus],[ClosedBy],[ClosedDate],[RecvdBy],[SubType],"
@@ -711,7 +938,19 @@ public class NbrUploadServiceImpl implements NbrUploadService {
 		            + ":recvdTime,:reopenedBy,:reopenedDateTime,:reopenedClosedBy,:reopenedClosedDateTime,:sentDt,:recdDt,"
 		            + "(SELECT CAST(GETDATE() AS DATE)),('" + username + "'))";
 
-		    return nberUploadRepo.insertCallClosedNbr(sql, paramList);
+		    
+		    // First insert the uploaded data
+		    String result = nberUploadRepo.insertCallClosedNbr(sql, paramList);
+
+		    jdbctemplate.update(
+					"update a set a.Call_close_Assignment_date = b.ClosedDate from tbl_Nbr_newMISExport a,Nbr_CallClosed_Today b where a.Callid=b.CallID");
+		    
+		    // Then update Final_Remarks
+		    jdbctemplate.update(
+		        "UPDATE a SET a.Final_Remarks = 'Call closed' FROM tbl_Nbr_newMISExport a INNER JOIN Nbr_CallClosed_Today b ON a.Callid = b.CallID"
+		    );
+
+		    return result;
 		}
 		
 		@Override

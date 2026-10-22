@@ -579,13 +579,13 @@ public class NBR_MIS implements ExportProcessor {
 				 
 //				"//C://Users/DELL/Desktop/branch/MISNBR" + today + ".xlsx")) {
 
-				"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
+			//	"//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today + ".xlsx")) {
 			
-		//	"C:\\NBROUTPUT\\NBR_MIS_" + today + ".xlsx")) {
+			"C:\\NBROUTPUT\\NBR_MIS_" + today + ".xlsx")) {
 			workbook.write(outputStream);
 			
-		//	String fileName ="C:\\\\NBROUTPUT\\\\NBR_MIS_" + today 
-			String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
+			String fileName ="C:\\\\NBROUTPUT\\\\NBR_MIS_" + today 
+			//String fileName = "//192.168.6.211//upload/payout/Cncbased Export/FL-CFI/MISNBR" + today
 					+ ".xlsx";
 			
 			File file = new File(fileName);

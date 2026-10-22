@@ -52,6 +52,7 @@ import com.prodata.Payoutprocess.Cncbased.NbrBulkCallCloseExport;
 import com.prodata.Payoutprocess.Cncbased.NbrMISExport;
 import com.prodata.Payoutprocess.Cncbased.NBR_MIS;
 import com.prodata.Payoutprocess.Cncbased.NBR_Freshcases_Holdrelease;
+import com.prodata.Payoutprocess.Cncbased.NBR_Split;
 import com.prodata.Payoutprocess.Service.ExportProcessor;
 import com.prodata.Payoutprocess.repo.FreelookRepo;
 import com.prodata.Payoutprocess.repo.NbrRepo;
@@ -99,8 +100,11 @@ public class NBRExportController {
 			}else if ("NBR Freshcases File".equalsIgnoreCase(freelookdropdown)) {                  
 				
 				export=context.getBean(NBR_Freshcases_Holdrelease.class);
-
-			}
+            
+			}else if ("NBR Split File".equalsIgnoreCase(freelookdropdown)) {                  
+				
+				export=context.getBean(NBR_Split.class);
+         	}
 
 			response = export.fileexport(startdate, enddate, s);
 		} catch (Exception e) {

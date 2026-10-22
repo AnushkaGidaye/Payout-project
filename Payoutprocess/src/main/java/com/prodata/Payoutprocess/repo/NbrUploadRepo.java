@@ -26,6 +26,10 @@ public interface NbrUploadRepo {
 	
 	public String insertAssignedbyNbr(String sql, List<MapSqlParameterSource> params);
 	
+	public String insertPRNupload(String sql, List<MapSqlParameterSource> params);
+	
+	public String insertRemarkupload(String sql, List<MapSqlParameterSource> params);
+	
 	public String insertCallClosedNbr(String sql, List<MapSqlParameterSource> params);
 	
 	public String insertDisbursalSpoolCases(String sql, List<MapSqlParameterSource> params);

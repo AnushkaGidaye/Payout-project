@@ -35,12 +35,32 @@ public class NbrCNCreportPBCasesUpload implements UploadProcessor {
     }
 
     // ✅ Safe getter
+//    private String getValue(XSSFRow row, Map<String, Integer> map, String col, DataFormatter formatter) {
+//        Integer index = map.get(normalize(col));
+//        if (index == null) return "";
+//        return clean(formatter.formatCellValue(row.getCell(index)));
+//    }
+
     private String getValue(XSSFRow row, Map<String, Integer> map, String col, DataFormatter formatter) {
+
         Integer index = map.get(normalize(col));
         if (index == null) return "";
-        return clean(formatter.formatCellValue(row.getCell(index)));
-    }
 
+        XSSFCell cell = row.getCell(index);
+
+        if (cell == null) {
+            return "";
+        }
+
+        String value = clean(formatter.formatCellValue(cell));
+
+        // If DataFormatter blank then take cell actual value 
+        if (value.isEmpty()) {
+            value = clean(cell.toString());
+        }
+
+        return value;
+    }
     @Override
     public String processFile(MultipartFile file, HttpSession s) {
 
@@ -112,18 +132,22 @@ public class NbrCNCreportPBCasesUpload implements UploadProcessor {
                 String authCode = getValue(row, columnIndexMap, "AuthCode", formatter);
                 String holdReason = getValue(row, columnIndexMap, "HoldReason", formatter);
                 String prn = getValue(row, columnIndexMap, "PRN", formatter);
-                String finalRemarks = getValue(row, columnIndexMap, "FinalRemarks", formatter);
+               // String finalRemarks = getValue(row, columnIndexMap, "FinalRemarks", formatter);
                 String assignmentRemark = getValue(row, columnIndexMap, "AssignmentRemark", formatter);
                 String stp = getValue(row, columnIndexMap, "STP", formatter);
                 String cordyPrn = getValue(row, columnIndexMap, "CordyPRN", formatter);
                 String status = getValue(row, columnIndexMap, "Status", formatter);
                 String vendor = getValue(row, columnIndexMap, "Vendor", formatter);
-
+                
                 // Extra columns
                 String xx = getValue(row, columnIndexMap, "xx", formatter);
                 String xxx = getValue(row, columnIndexMap, "xxx", formatter);
                 String blankColumn = getValue(row, columnIndexMap, "-", formatter); // handles "-"
-
+                
+                String finalRemarks = getValue(row, columnIndexMap, "FinalRemark", formatter);
+            //    Integer idx = columnIndexMap.get("finalremark"); XSSFCell cell = row.getCell(idx);
+            //   String finalRemarks = cell == null ? "" : cell.toString().trim(); 
+                
                 nbrUploadService.insertcncreportpbcasesNbr(
                         callid, recvdDateTime, currentDate, days, callType, contactedBy, subType,
                         callCategory, policyNo, owner, source, callDesc, custID, applicationNo,

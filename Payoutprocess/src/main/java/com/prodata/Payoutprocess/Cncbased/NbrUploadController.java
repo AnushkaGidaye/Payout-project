@@ -107,6 +107,14 @@ public class NbrUploadController {
 			}else if ("Disbursal Spool Cases".equalsIgnoreCase(dropdownfiles)) {
 
 					fileProcessor = context.getBean(DisbursalSpoolUpload.class);
+			
+			}else if ("PRN Upload".equalsIgnoreCase(dropdownfiles)) {
+
+				fileProcessor = context.getBean(PrnRemarkUpload.class);
+			
+			}else if ("Remarks_Upload".equalsIgnoreCase(dropdownfiles)) {
+
+				fileProcessor = context.getBean(Remarks_Upload.class);
 				
 		}else {
 
@@ -162,21 +170,23 @@ public class NbrUploadController {
 
 			model.addAttribute("validationMessage", "Disbursal Spool Cases Sucessfully Uploaded ...!");
 		} 
-		
-		 
+		else if (response.equals("PRNuploadsuccess")) {
+
+			model.addAttribute("validationMessage", "PRN Upload Sucessfully Uploaded ...!");
+		}
+		else if (response.equals("remarksuploadsuccess")) {
+
+			model.addAttribute("validationMessage", "Remarks_Upload Sucessfully Uploaded ...!");
+		}
 		 else if (response.equals("column")) {
 				model.addAttribute("notvalidationMessage", "Please Check File and Column");
 
 			}
 	 
- 
-		
 		List<String> uploadList = nbrRepo.fetchFileName();
 		model.addAttribute("uploadList", uploadList);
 
 		return "NewBusinessRefund";
 	}
 
- 
- 
 }

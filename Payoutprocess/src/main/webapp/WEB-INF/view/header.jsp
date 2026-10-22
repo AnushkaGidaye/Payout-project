@@ -31,7 +31,49 @@
 	color: green;
 	font-size: 25px;
 	font-style: bold;
-}
+
+	}
+	.main-navbar {
+	    margin-left: 0 !important;
+	    width: 100%;
+	}
+
+	.main-navbar .container {
+	    max-width: 100%;
+	}
+
+	/* Dropdown alignment */
+	.dropdown-mega {
+	    position: static;
+	}
+
+	.dropdown-mega > .dropdown-menu {
+	    left: 0;
+	    right: 0;
+	    width: 100%;
+	    max-width: 100%;
+	    box-sizing: border-box;
+	}
+
+	/* Co Initiated dropdown content */
+	.coi-dropdown-content {
+	    margin-left: 0 !important;
+	    min-width: 0 !important;
+	    width: 100%;
+	    box-sizing: border-box;
+	}
+
+	.coi-dropdown-content .navbar-nav {
+	    display: flex;
+	    flex-wrap: wrap;
+	    justify-content: space-around;
+	    gap: 8px;
+	}
+
+	.coi-dropdown-content .nav-item {
+	    padding-right: 0 !important;
+	}
+	
 </style>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </head>
@@ -72,7 +114,7 @@
 
 
 	<div class="main">
-		<nav class="navbar navbar-expand-lg" style="margin-left: -522px;">
+		<nav class="navbar navbar-expand-lg main-navbar">
 			<div class="container">
 				<button class="navbar-toggler collapsed" type="button"
 					data-bs-toggle="collapse" data-bs-target="#navbar-content">
@@ -113,7 +155,7 @@
 						</a>
 							<div class="dropdown-menu shadow">
 								<div class="mega-content px-md-3">
-									<div class="border container-fluid" style="margin-left: 486px;">
+									<div class="border container-fluid coi-dropdown-content">
 										<div class="row">
 											<ul class="navbar-nav mx-auto mb-2 mb-lg-0">
 												<li class="nav-item" style="padding-right: 10%;"><a
@@ -142,15 +184,16 @@
 						</li>
 						<li class="nav-item"><a class="nav-link"
 							href="../autoSampling/autoSamplingPage">Auto Sampling</a></li>
-
-					</ul>
+                    </ul>
 					</li>
+
 					<li class="nav-item" style="padding-right: 10%;"><a
 						class="nav-link" href="../CoiClientMerger/monitoringPage">Application
 							Monitoring</a></li>
 							
-				
-
+						<li class="nav-item" style="padding-right: 10%;">                                           <!-- added -->
+						  <a class="nav-link" href="${pageContext.request.contextPath}/coiTracker/login">COI Tracker</a>
+							 </li>
 					</ul>
 				</div>
 			</div>
@@ -158,8 +201,7 @@
 	</div>
 	</li>
 
-
-	<li class="nav-item dropdown dropdown-mega position-static"><a
+<li class="nav-item dropdown dropdown-mega position-static"><a
 		class="nav-link1 dropdown-toggle" href="#" data-bs-toggle="dropdown"
 		data-bs-auto-close="outside">&#128183; <b>Assignment Based</b>
 	</a>
