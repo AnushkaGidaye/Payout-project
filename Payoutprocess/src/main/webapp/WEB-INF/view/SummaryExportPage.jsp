@@ -80,9 +80,19 @@ cal.add(java.util.Calendar.DATE, -1);
 					<th width="4%">Top</th>
 					<th width="18%">7 Items</th>
 					<th width="8%">Type</th>
-					<th>Action <%=new SimpleDateFormat("dd-MM-yyyy").format(cal.getTime())%>
-					</th>
-					<th width="10%">Action</th>
+<%-- 					<th>Action <%=new SimpleDateFormat("dd-MM-yyyy").format(cal.getTime())%> --%>
+<!-- 					</th> -->
+				
+<th>
+    Action
+    <input type="text"
+           id="actionDate"
+           name="actionDate"
+           class="action-date"
+           value="<%=new SimpleDateFormat("dd-MM-yyyy").format(cal.getTime())%>"
+           autocomplete="off">
+</th>
+	<th width="10%">Action</th>
 				</tr>
 
 
@@ -94,8 +104,12 @@ cal.add(java.util.Calendar.DATE, -1);
 						value="> 07 days ${sessionScope.grandTotal} cases please refer below summary.">
 					</td>
 					<td align="center">
-						<button type="button" class="btn-edit"
-							onclick="window.location.href='${pageContext.request.contextPath}/SummaryExport/EditTable';">
+<!-- 						<button type="button" class="btn-edit" -->
+<%-- 							onclick="window.location.href='${pageContext.request.contextPath}/SummaryExport/EditTable';"> --%>
+<!-- 							Edit Table</button> -->
+
+<button type="button" class="btn-edit"
+							onclick="openEditTable('${pageContext.request.contextPath}');">
 							Edit Table</button>
 					</td>
 				</tr>
@@ -119,8 +133,12 @@ cal.add(java.util.Calendar.DATE, -1);
 						value="TOF Control MIS - Total Cases received - ${empty sessionScope.totalCases ? 0 : sessionScope.totalCases} TOF Done ${empty sessionScope.tofDone ? 0 : sessionScope.tofDone} Pending - ${empty sessionScope.pending ? 0 : sessionScope.pending} Call Closed - ${empty sessionScope.callClosed ? 0 : sessionScope.callClosed}">
 					</td>
 					<td align="center">
-						<button type="button" class="btn-edit"
-							onclick="window.location.href='${pageContext.request.contextPath}/SummaryExport/TOFControl';">
+<!-- 						<button type="button" class="btn-edit" -->
+<%-- 							onclick="window.location.href='${pageContext.request.contextPath}/SummaryExport/TOFControl';"> --%>
+<!-- 							Edit Table</button> -->
+
+<button type="button" class="btn-edit" name="actionDate" 
+							onclick="openEditTableTof('${pageContext.request.contextPath}');">
 							Edit Table</button>
 					</td>
 				</tr>

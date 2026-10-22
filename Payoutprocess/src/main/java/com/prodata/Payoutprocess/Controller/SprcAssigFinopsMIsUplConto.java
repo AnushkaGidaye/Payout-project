@@ -73,8 +73,9 @@ public class SprcAssigFinopsMIsUplConto implements UploadProcessor {
 						: row.getCell(9).getStringCellValue();
 				String subtype = row.getCell(10).getStringCellValue().equals("null") ? ""
 						: row.getCell(10).getStringCellValue();
-				String owner = row.getCell(11).getStringCellValue().equals("null") ? ""
-						: row.getCell(11).getStringCellValue();
+//				String owner = row.getCell(11).getStringCellValue().equals("null") ? "" : row.getCell(11).getStringCellValue();
+				String owner = row.getCell(11) == null ? "" : row.getCell(11).getStringCellValue();
+
 				
 //				Double suspensAmt = row.getCell(5) != null ? row.getCell(5).getNumericCellValue() : 0;
 

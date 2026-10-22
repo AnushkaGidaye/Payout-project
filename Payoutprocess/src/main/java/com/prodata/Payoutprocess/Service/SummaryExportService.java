@@ -1,5 +1,7 @@
 package com.prodata.Payoutprocess.Service;
 
+import java.util.Map;
+
 import javax.servlet.http.HttpServletResponse;
 
 import com.prodata.Payoutprocess.Controller.SummaryExportController;
@@ -94,7 +96,7 @@ public interface SummaryExportService {
     		int okTotal,
     		int notOkTotal,
     		int closingTotal
-
+    		
 
     		);
     
@@ -105,15 +107,18 @@ public interface SummaryExportService {
             String action4,
             String action5,
             String action6,
-            String action7);
+            String action7,
+            String actionDate);
+    
+    
 	void saveSummaryExport(SummaryExportController bean);
 	
 	void saveTatSummary(String[] status,
             String[] volume,
-            String[] note);
+            String[] note, String actionDate);
 	
 	void saveTOFControl(String[] remark,
-            String[] count);
+            String[] count,String actionDate);
 	
 	void saveIPRUFollowUp(String[] remark,
             String[] day0,
@@ -138,5 +143,8 @@ public interface SummaryExportService {
 	);
 
 	void saveEODPendingStatus(String[] owner, String[] day0, String[] day1to3, String[] day3plus);
+	
+	  Map<String, Object> getPreviousClosingBalance();
+
 
 }

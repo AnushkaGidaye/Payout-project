@@ -634,8 +634,8 @@ public class UplServiceImpl {
 
 //		jdbctemplate.update(sql, spoolDate, spool);
 		
-//		System.out.println("Inserted rows = " + spoolDate);
-//		System.out.println("Inserted rows = " + spool);
+		System.out.println("Inserted rows = " + spoolDate);
+		System.out.println("Inserted rows = " + spool);
 	}
 
 }

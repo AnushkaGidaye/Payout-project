@@ -61,6 +61,12 @@ public interface FinopsMisService {
 
 	public String insertOwnership(List<MapSqlParameterSource> paramList, HttpSession s);
 
+	
+	public void insertOwnershipOther(String subtype, String ownerwiseSubtypes, String pdownership, String ownership,
+			List<MapSqlParameterSource> paramList);
+
+	public String insertOwnershipOther(List<MapSqlParameterSource> paramList, HttpSession s);
+
 //====================================================================================================================================================
 	
 	public void insertSubtypeRem(String subtype,List<MapSqlParameterSource> paramList);

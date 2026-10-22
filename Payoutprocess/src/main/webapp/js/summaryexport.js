@@ -510,16 +510,51 @@ function calculateGrandTotal() {
 
 $(document).ready(function () {
 
-    console.log("Document Ready");
+//    console.log("Document Ready");
 
     // JSP already has oninput/onkeyup,
     // so no addEventListener needed here.
 
     calculateGrandTotal();
+    
+       $("#actionDate").datepicker({
+        dateFormat: "dd-mm-yy",
+        changeMonth: true,
+        changeYear: true
+    });
+
+
+
 
 });
 
+function openEditTable(contextPath) {
 
+    var actionDate = $("#actionDate").val();
+
+    if (!actionDate) {
+        alert("Please select Action Date.");
+        return;
+    }
+
+    window.location.href =
+        contextPath + "/SummaryExport/EditTable?actionDate="
+        + encodeURIComponent(actionDate);
+}
+
+function openEditTableTof(contextPath) {
+
+    var actionDate = $("#actionDate").val();
+
+    if (!actionDate) {
+        alert("Please select Action Date.");
+        return;
+    }
+
+    window.location.href =
+        contextPath + "/SummaryExport/TOFControl?actionDate="
+        + encodeURIComponent(actionDate);
+}
 
 
 

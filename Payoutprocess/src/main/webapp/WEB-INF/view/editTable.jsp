@@ -93,6 +93,13 @@ input[type="number"]{
 
 <form action="${pageContext.request.contextPath}/SummaryExport/saveTatSummary" method="post">
 	<input type="hidden" id="grandTotalHidden" name="grandTotal">
+	
+	    <!-- Dashboard varun selected Action Date -->
+	
+    <input type="hidden"
+           id="actionDate"
+           name="actionDate"
+           value="${param.actionDate}">
 
 	<table>
 	    ....

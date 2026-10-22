@@ -7,19 +7,20 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.prodata.Payoutprocess.Service.SummaryExportService;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import org.apache.poi.ss.usermodel.*;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+
 
 @Service
 public class SummaryExportServiceImpl implements SummaryExportService {
@@ -65,7 +66,7 @@ public class SummaryExportServiceImpl implements SummaryExportService {
 			int closingTpp, int closingLegal, int closingOmbudsman, int closingChequeNre,
 
 			int openingTotal, int freshTotal, int grandTotal, int identifiedTotal, int okTotal, int notOkTotal,
-			int closingTotal) {
+			int closingTotal)  {
 
 		jdbcTemplate.update("DELETE FROM Summary_Export_Exceptiona3 WHERE SaveDate = CAST(GETDATE() AS DATE)");
 
@@ -101,29 +102,51 @@ public class SummaryExportServiceImpl implements SummaryExportService {
 	// =========================
 	@Override
 	public void saveHeaderData(String action1, String action2, String action3, String action4, String action5,
-			String action6, String action7) {
+			String action6, String action7,String actionDate) {
+		
+
+	    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+	    LocalDate selectedDate = LocalDate.parse(actionDate, formatter);
+
+	    java.sql.Date actionSqlDate = java.sql.Date.valueOf(selectedDate);
+
 
 		jdbcTemplate.update("DELETE FROM Summary_Export_Header WHERE SaveDate = CAST(GETDATE() AS DATE)");
 
-		String sql = "INSERT INTO Summary_Export_Header (SaveDate,TopNo,ItemName,ItemType,ActionText) "
-				+ "VALUES (CAST(GETDATE() AS DATE),?,?,?,?)";
+		String sql = "INSERT INTO Summary_Export_Header (SaveDate,TopNo,ItemName,ItemType,ActionText,ActionDate) "
+				+ "VALUES (CAST(GETDATE() AS DATE),?,?,?,?,?)";
 
-		jdbcTemplate.update(sql, 1, "Tracking of TAT", "Quantity", action1);
-		jdbcTemplate.update(sql, 2, "Client level checks", "Quality", action2);
-		jdbcTemplate.update(sql, 3, "TOF control", "Control", action3);
-		jdbcTemplate.update(sql, 4, "D1 & D2 upload control", "Control", action4);
-		jdbcTemplate.update(sql, 5, "Items not covered by CNC", "MIS", action5);
-		jdbcTemplate.update(sql, 6, "Client escalations", "Complaints", action6);
-		jdbcTemplate.update(sql, 7, "Customers Complaints", "Email", action7);
+		jdbcTemplate.update(sql, 1, "Tracking of TAT", "Quantity", action1,actionSqlDate);
+		jdbcTemplate.update(sql, 2, "Client level checks", "Quality", action2,actionSqlDate);
+		jdbcTemplate.update(sql, 3, "TOF control", "Control", action3,actionSqlDate);
+		jdbcTemplate.update(sql, 4, "D1 & D2 upload control", "Control", action4,actionSqlDate);
+		jdbcTemplate.update(sql, 5, "Items not covered by CNC", "MIS", action5,actionSqlDate);
+		jdbcTemplate.update(sql, 6, "Client escalations", "Complaints", action6,actionSqlDate);
+		jdbcTemplate.update(sql, 7, "Customers Complaints", "Email", action7,actionSqlDate);
 	}
 
 	@Override
-	public void saveTatSummary(String[] status, String[] volume, String[] note) {
+	public void saveTatSummary(String[] status, String[] volume, String[] note,String actionDate) {
 
-		jdbcTemplate.update("DELETE FROM TAT_SUMMARY_DETAILS WHERE SaveDate = CAST(GETDATE() AS DATE)");
+//		jdbcTemplate.update("DELETE FROM TAT_SUMMARY_DETAILS WHERE SaveDate = CAST(GETDATE() AS DATE)");
+		
 
-		String sql = "INSERT INTO TAT_SUMMARY_DETAILS (SaveDate, Status, Volume, Note) "
-				+ "VALUES (CAST(GETDATE() AS DATE), ?, ?, ?)";
+		
+		 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+		 
+
+		 LocalDate selectedSaveDate = LocalDate.parse(actionDate, formatter);
+		 
+		 
+
+//		String sql = "INSERT INTO TAT_SUMMARY_DETAILS (SaveDate, Status, Volume, Note,ActionDate) "
+//				+ "VALUES (CAST(GETDATE() AS DATE), ?, ?, ?,?)";
+	
+	jdbcTemplate.update("DELETE FROM TAT_SUMMARY_DETAILS WHERE SaveDate = ?",java.sql.Date.valueOf(selectedSaveDate));
+
+		String sql = "INSERT INTO TAT_SUMMARY_DETAILS (SaveDate, Status, Volume, Note,ActionDate) "
+				+ "VALUES (?, ?, ?, ?,CAST(GETDATE() AS DATE))";
+
 
 		for (int i = 0; i < status.length; i++) {
 
@@ -134,7 +157,9 @@ public class SummaryExportServiceImpl implements SummaryExportService {
 			}
 
 			if (vol > 0) {
-				jdbcTemplate.update(sql, status[i], vol, note[i]);
+//				jdbcTemplate.update(sql, status[i], vol, note[i],actionDate);
+				jdbcTemplate.update(sql,java.sql.Date.valueOf(selectedSaveDate), status[i], vol, note[i]);
+
 			}
 		}
 	}
@@ -1067,12 +1092,20 @@ normalStyle.setBorderTop(CellStyle.BORDER_THIN);
 	}
 
 	@Override
-	public void saveTOFControl(String[] remark, String[] count) {
+	public void saveTOFControl(String[] remark, String[] count,String actionDate) {
 
-		jdbcTemplate.update("DELETE FROM TOF_CONTROL_DETAILS WHERE SaveDate = CAST(GETDATE() AS DATE)");
+		  DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-		String sql = "INSERT INTO TOF_CONTROL_DETAILS (SaveDate, Remark, Count) "
-				+ "VALUES (CAST(GETDATE() AS DATE), ?, ?)";
+		  LocalDate selectedSaveDate = LocalDate.parse(actionDate, formatter);
+
+		
+//		jdbcTemplate.update("DELETE FROM TOF_CONTROL_DETAILS WHERE SaveDate = CAST(GETDATE() AS DATE)");
+		  
+			jdbcTemplate.update("DELETE FROM TOF_CONTROL_DETAILS WHERE SaveDate = ?",java.sql.Date.valueOf(selectedSaveDate));
+
+
+		String sql = "INSERT INTO TOF_CONTROL_DETAILS (SaveDate, Remark, Count,ActionDate) "
+				+ "VALUES (?, ?, ?,CAST(GETDATE() AS DATE))";
 
 		for (int i = 0; i < remark.length; i++) {
 
@@ -1083,7 +1116,7 @@ normalStyle.setBorderTop(CellStyle.BORDER_THIN);
 			}
 
 			if (cnt > 0) {
-				jdbcTemplate.update(sql, remark[i], cnt);
+				jdbcTemplate.update(sql,   java.sql.Date.valueOf(selectedSaveDate), remark[i], cnt);
 			}
 		}
 	}
@@ -1213,5 +1246,25 @@ normalStyle.setBorderTop(CellStyle.BORDER_THIN);
 		// TODO Auto-generated method stub
 
 	}
+	
+	
+	public Map<String, Object> getPreviousClosingBalance() {
+
+        String sql = "SELECT TOP 1 " +
+                "MWPA, EFT, NRE, ASSN, TOF, SD_MED, TPP, LEGAL1, " +
+                "OMBUDSMAN, CHEQUE_NRE, TOTAL " +
+                "FROM Summary_Export_Exceptiona3 " +
+                "WHERE RowType = 'Closing Balance' " +
+                "AND SaveDate < CAST(GETDATE() AS DATE) " +
+                "ORDER BY SaveDate DESC, Id DESC";
+
+        try {
+            return jdbcTemplate.queryForMap(sql);
+        } catch (EmptyResultDataAccessException e) {
+            return new HashMap<>();
+        }
+    }
+	
 
 }
+

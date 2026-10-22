@@ -67,7 +67,9 @@ public class AssignByFinopsMisUPlController implements UploadProcessor{
 				String mastercalltype = row.getCell(12).getStringCellValue().equals("null") ? "" : row.getCell(12).getStringCellValue();
 				String calltype = row.getCell(13).getStringCellValue().equals("null") ? "" : row.getCell(13).getStringCellValue();
 				String subtype = row.getCell(14).getStringCellValue().equals("null") ? "" : row.getCell(14).getStringCellValue();
-				String owner = row.getCell(15).getStringCellValue().equals("null") ? "" : row.getCell(15).getStringCellValue();
+//				String owner = row.getCell(15).getStringCellValue().equals("null") ? "" : row.getCell(15).getRawValue();
+				String owner = row.getCell(15) == null ? "" : row.getCell(15).getStringCellValue();
+
 
 //				String committat = row.getCell(16).getStringCellValue().equals("null") ? "" : row.getCell(16).getStringCellValue();
 				Double committat = row.getCell(16).getNumericCellValue();
