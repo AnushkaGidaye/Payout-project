@@ -208,7 +208,7 @@
 		<div class="dropdown-menu shadow">
 			<div class="mega-content px-md-4">
 				<div class="container-fluid">
-					<div class="border" style="margin-left: 471px;">
+					<div class="border">
 						<div class="row">
 
 							<div class="col-sm-3 col-md-3">
@@ -231,8 +231,16 @@
 									data-bs-auto-close="outside">IncidentReport</a>
 								
 							</div>
+							
+							<div class="col-sm-3 col-md-3">
 
-
+								<a class="custom"
+								   href="${pageContext.request.contextPath}/activityTracker/login"
+								   data-bs-auto-close="outside">
+								    Activity Tracker
+								</a>
+														
+													</div>
 						</div>
 
 					</div>
@@ -246,7 +254,7 @@
 		class="nav-link1 dropdown-toggle" href="#" data-bs-toggle="dropdown"
 		data-bs-auto-close="outside">&#128183; <b>CNC Based</b>
 	</a>
-		<div class="dropdown-menu shadow" style="margin-left: 500px;">
+		<div class="dropdown-menu shadow">
 			<div class="mega-content px-md-4">
 				<div class="container-fluid">
 					<div class="border">
@@ -924,7 +932,7 @@
 	</a>
 		<div class="dropdown-menu shadow">
 			<div class="mega-content px-md-4">
-				<div class="border container-fluid" style="margin-left: 479px;">
+				<div class="border container-fluid">
 					<div class="row">
 
 						<div class="col-sm-6 col-md-6">
@@ -957,7 +965,7 @@
 		<div class="dropdown-menu shadow">
 			<div class="mega-content px-md-4">
 				<div class="container-fluid">
-					<div class="border" style="margin-left: 474px;">
+					<div class="border">
 						<div class="row">
 
 
@@ -1159,8 +1167,7 @@
 	</a>
 		<div class="dropdown-menu shadow">
 			<div class="mega-content px-md-4">
-				<div class="border container-fluid"
-					style="margin-left: 469px; width: fit-content;">
+				<div class="border container-fluid">
 					<div class="row">
 
 						<div class="col-sm-6 col-md-6">
@@ -1196,8 +1203,7 @@
 	</a>
 		<div class="dropdown-menu shadow">
 			<div class="mega-content px-md-4">
-				<div class="border container-fluid"
-					style="margin-left: 469px; width: fit-content;">
+				<div class="border container-fluid">
 					<div class="row">
 
 <!--						<div class="col-sm-6 col-md-6">-->
@@ -1267,8 +1273,7 @@
 	</a>
 		<div class="dropdown-menu shadow">
 			<div class="mega-content px-md-4">
-				<div class="border container-fluid"
-					style="margin-left: 469px; width: fit-content;">
+				<div class="border container-fluid">
 					<div class="row">
 
 						<div class="col-sm-6 col-md-6">

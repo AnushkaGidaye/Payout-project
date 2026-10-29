@@ -274,13 +274,33 @@ body {
 
 
 <div style="text-align:center; margin-top:18px;">
+
     <a href="${pageContext.request.contextPath}/coiTracker/changePassword"
-       style="color:#0d6b5e; font-size:14px; font-weight:bold;
-              text-decoration:none;">
+       style="display:inline-block;
+              min-width:180px;
+              box-sizing:border-box;
+              padding:8px 12px;
+              border:1px solid #0d6b5e;
+              border-radius:5px;
+              color:#0d6b5e;
+              font-size:14px;
+              font-weight:bold;
+              text-decoration:none;
+              margin-bottom:10px;">
         Change Password
     </a>
-</div>
 
+    <br>
+
+    <a href="${pageContext.request.contextPath}/user/main"
+       style="color:#0f5268;
+              font-size:14px;
+              font-weight:bold;
+              text-decoration:none;">
+        Back to Payout
+    </a>
+
+</div>
 
 <div class="footer-text">
     COI Tracker

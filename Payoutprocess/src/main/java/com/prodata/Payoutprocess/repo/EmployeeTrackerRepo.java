@@ -63,30 +63,17 @@ public class EmployeeTrackerRepo {
     // ---------------------------------------------------------
     // Update one employee activity
     // ---------------------------------------------------------
-    public void updateEmployeeData(
-            int employeeId,
-            int trackerId,
-            String employeeValue,
-            String employeeIndProd,
-            Date trackerDate) {
 
-        String sql =
-                "UPDATE tbl_CoiEmployeeTracker " +
-                "SET employee_value = ?, " +
-                "employee_ind_prod = ?, " +
-                "updated_date = GETDATE() " +
-                "WHERE employee_id = ? " +
-                "AND tracker_id = ? " +
-                "AND tracker_date = ?";
+public void updateEmployeeData(int employeeId, int trackerId, String employeeValue,
+        String employeeIndProd, Date trackerDate) {
 
-        jdbcTemplate.update(
-                sql,
-                employeeValue,
-                employeeIndProd,
-                employeeId,
-                trackerId,
-                trackerDate);
-    }
+    String sql = "UPDATE tbl_CoiEmployeeTracker SET employee_value = ?, "
+            + "employee_ind_prod = ?, updated_date = GETDATE() "
+            + "WHERE employee_id = ? AND tracker_id = ? AND tracker_date = ?";
+
+    jdbcTemplate.update(sql, employeeValue, employeeIndProd, employeeId, trackerId, trackerDate);
+}
+
 
 
     // ---------------------------------------------------------
