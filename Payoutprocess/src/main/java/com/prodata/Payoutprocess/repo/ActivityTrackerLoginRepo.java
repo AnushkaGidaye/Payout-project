@@ -1,4 +1,3 @@
-
 package com.prodata.Payoutprocess.repo;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +39,7 @@ public class ActivityTrackerLoginRepo {
                 int processId = rs.getInt("process_id");
                 login.setProcessId(rs.wasNull() ? null : processId);
                 login.setStatus(rs.getString("status"));
-
+                
                 return login;
             }, username, password);
 

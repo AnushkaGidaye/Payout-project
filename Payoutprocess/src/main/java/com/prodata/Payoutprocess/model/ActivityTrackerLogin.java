@@ -9,6 +9,7 @@ public class ActivityTrackerLogin {
     private String role;
     private String processName;
     private String status;
+    private Integer processId;
 
     public String getActualEmployeeId() {
         return actualEmployeeId;
@@ -57,8 +58,6 @@ public class ActivityTrackerLogin {
     public void setStatus(String status) {
         this.status = status;
     }
-    
-    private Integer processId;
 
     public Integer getProcessId() {
         return processId;
@@ -66,7 +65,7 @@ public class ActivityTrackerLogin {
 
     public void setProcessId(Integer processId) {
         this.processId = processId;
-    }
+    } 
     
 }
 

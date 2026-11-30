@@ -49,21 +49,60 @@ public class ActivityTrackerLoginController {
         }
 
         // Activity Tracker ke separate session attributes
+     // Activity Tracker ke separate session attributes
         session.setAttribute("activityTrackerUsername", login.getUsername());
+
         session.setAttribute("activityTrackerEmployee",
                              login.getEmployeeName());
-        session.setAttribute("activityTrackerRole", login.getRole());
+
+        session.setAttribute("activityTrackerEmployeeName",
+                             login.getEmployeeName());
+
+        session.setAttribute("activityTrackerRole",
+                             login.getRole());
+
         session.setAttribute("activityTrackerProcess",
                              login.getProcessName());
+
         session.setAttribute("activityTrackerEmployeeId",
                              login.getActualEmployeeId());
 
+        session.setAttribute("activityTrackerActualEmployeeId",
+                             login.getActualEmployeeId());
+
+        session.setAttribute("activityTrackerProcessId",
+                             login.getProcessId());
+        
         if ("ADMIN".equalsIgnoreCase(login.getRole())) {
             return "redirect:/activityTracker/admin";
         }
 
         if ("USER".equalsIgnoreCase(login.getRole())) {
-            return "redirect:/activityTracker/user";
+
+            if (login.getProcessId() != null) {
+
+                if (login.getProcessId() == 1) {
+                    return "redirect:/activityTracker/user/sru";
+                }
+
+                if (login.getProcessId() == 2) {
+                    return "redirect:/activityTracker/user/surrender";
+                }
+
+                if (login.getProcessId() == 3) {
+                    return "redirect:/activityTracker/user/nb";
+                }
+                if (login.getProcessId() == 6) {
+                    return "redirect:/activityTracker/user/unclaim";
+                }
+
+                if (login.getProcessId() == 7) {
+                    return "redirect:/activityTracker/user/repat";
+                }
+            }
+
+            model.addAttribute("error", "Invalid process assigned to user.");
+            return "activityTrackerLogin";
         }
 
         session.removeAttribute("activityTrackerUsername");
@@ -124,14 +163,22 @@ public class ActivityTrackerLoginController {
         return "redirect:/activityTracker/login?passwordChanged=true";
     }
 
-    @GetMapping("/activityTracker/logout")
-    public String logout(HttpSession session) {
-        session.removeAttribute("activityTrackerUsername");
-        session.removeAttribute("activityTrackerEmployee");
-        session.removeAttribute("activityTrackerRole");
-        session.removeAttribute("activityTrackerProcess");
-        session.removeAttribute("activityTrackerEmployeeId");
 
-        return "redirect:/activityTracker/login";
-    }
+@GetMapping("/activityTracker/logout")
+public String logout(HttpSession session) {
+
+    session.removeAttribute("activityTrackerUsername");
+    session.removeAttribute("activityTrackerEmployee");
+    session.removeAttribute("activityTrackerEmployeeName");
+    session.removeAttribute("activityTrackerRole");
+    session.removeAttribute("activityTrackerProcess");
+    session.removeAttribute("activityTrackerEmployeeId");
+    session.removeAttribute("activityTrackerActualEmployeeId");
+    session.removeAttribute("activityTrackerProcessId");
+
+
+    return "redirect:/activityTracker/login";
+}
+
+    
 }
