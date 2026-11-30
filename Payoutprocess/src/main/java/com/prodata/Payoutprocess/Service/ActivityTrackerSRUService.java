@@ -45,12 +45,7 @@ public class ActivityTrackerSRUService {
             String remarks) {
 
         activityTrackerSRURepo.saveSRUEntry(
-                activityId,
-                employeeId,
-                activityDate,
-                employeeValue,
-                activityTime,
-                remarks
+                activityId,employeeId,activityDate,employeeValue,activityTime,remarks
         );
     }
 }
