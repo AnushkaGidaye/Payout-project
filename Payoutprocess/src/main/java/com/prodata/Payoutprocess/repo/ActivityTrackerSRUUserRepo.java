@@ -18,11 +18,8 @@ public class ActivityTrackerSRUUserRepo {
 
         String sql =
             "SELECT activity_id, source_sr_no, activity_name, " +
-            "activity_type, automation, average_volume, " +
-            "standard_time_minutes " +
-            "FROM dbo.Tracker_Activity_Master " +
-            "WHERE process_id = 1 AND is_active = 1 " +
-            "ORDER BY TRY_CONVERT(INT, source_sr_no), activity_id";
+            "activity_type, automation, average_volume, standard_time_minutes FROM dbo.Tracker_Activity_Master WHERE process_id = 1 AND "
+            + "is_active = 1 ORDER BY TRY_CONVERT(INT, source_sr_no), activity_id";
 
         return jdbcTemplate.queryForList(sql);
     }
